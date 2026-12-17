@@ -36,13 +36,13 @@ One direction is a computation with origin \( P \). For the other, fix \( P \in 
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Let \( A = P + U \) with \( U \) a subspace, and let \( P + \u_1, \dots, P + \u_k \in A \) with \( \sum_i t_i = 1 \). Computing the affine combination with origin \( P \) (@def-affine-combination),
+\( (\impby) \) Let \( A = P + U \) with \( U \) a subspace, and let \( P + \u_1, \dots, P + \u_k \in A \) with \( \sum_i t_i = 1 \). Computing the affine combination with origin \( P \) (@def-affine-combination),
 \[
 \sum_{i} t_i(P + \u_i) = P + \sum_i t_i\u_i \in P + U ,
 \]
 since \( U \) is closed under linear combinations. And \( A \ni P \) is non-empty.
 
-\( (\Rightarrow) \) Let \( A \) be a flat, fix \( P \in A \) and put \( U = \{ \overrightarrow{PX} : X \in A \} \). Then \( \0 = \overrightarrow{PP} \in U \). If \( \u = \overrightarrow{PX} \in U \) and \( \lambda \in F \), the point \( \lambda X + (1 - \lambda)P \) lies in \( A \) and equals \( P + \lambda\u \) when computed with origin \( P \), so \( \lambda\u \in U \). If also \( \w = \overrightarrow{PY} \in U \), the point \( X + Y - P \) lies in \( A \) (weights \( 1 + 1 - 1 = 1 \)) and equals \( P + (\u + \w) \), so \( \u + \w \in U \). By @thm-subspace-test, \( U \) is a subspace, and \( A = P + U \) by construction.
+\( (\imp) \) Let \( A \) be a flat, fix \( P \in A \) and put \( U = \{ \overrightarrow{PX} : X \in A \} \). Then \( \0 = \overrightarrow{PP} \in U \). If \( \u = \overrightarrow{PX} \in U \) and \( \lambda \in F \), the point \( \lambda X + (1 - \lambda)P \) lies in \( A \) and equals \( P + \lambda\u \) when computed with origin \( P \), so \( \lambda\u \in U \). If also \( \w = \overrightarrow{PY} \in U \), the point \( X + Y - P \) lies in \( A \) (weights \( 1 + 1 - 1 = 1 \)) and equals \( P + (\u + \w) \), so \( \u + \w \in U \). By @thm-subspace-test, \( U \) is a subspace, and \( A = P + U \) by construction.
 
 (a) Let \( X, Y \in A \). Then \( \overrightarrow{XY} = \overrightarrow{XP} + \overrightarrow{PY} \in U \) by Chasles, since \( U \) is closed under negation and addition; so \( \{\overrightarrow{XY} : X, Y \in A\} \subseteq U \). Conversely each \( \u \in U \) is \( \overrightarrow{PX} \) for some \( X \in A \), and \( P \in A \). Hence the two sets are equal, and the right-hand side mentions only \( A \).
 
@@ -132,13 +132,13 @@ Put \( W = \vec{A} + \vec{B} + \Span(\overrightarrow{PQ}) \), a subspace of \( V
 
 Conversely, \( A \vee B \) is a flat containing \( P \), so \( A \vee B = P + U \) by @prp-flat-is-coset (b), where \( U \) is the direction space of \( A \vee B \). Since \( A \subseteq A \vee B \) and \( P \in A \), part (a) of that proposition gives \( \vec{A} \subseteq U \). Since \( Q \in A \vee B \), also \( \overrightarrow{PQ} \in U \). And for \( \b \in \vec{B} \) the point \( Q + \b \) lies in \( B \subseteq A \vee B \), so \( \overrightarrow{PQ} + \b = \overrightarrow{P\,(Q + \b)} \in U \), and therefore \( \b \in U \). Hence \( W \subseteq U \), that is, \( C \subseteq A \vee B \). The two inclusions give (a).
 
-(b) \( (\Leftarrow) \) Suppose \( \overrightarrow{PQ} = \a + \b \) with \( \a \in \vec{A} \), \( \b \in \vec{B} \). Put \( X = P + \a \), a point of \( A \). Then
+(b) \( (\impby) \) Suppose \( \overrightarrow{PQ} = \a + \b \) with \( \a \in \vec{A} \), \( \b \in \vec{B} \). Put \( X = P + \a \), a point of \( A \). Then
 \[
 \overrightarrow{QX} = \overrightarrow{QP} + \overrightarrow{PX} = -(\a + \b) + \a = -\b \in \vec{B} ,
 \]
 so \( X \in Q + \vec{B} = B \). Hence \( X \in A \cap B \).
 
-\( (\Rightarrow) \) If \( X \in A \cap B \), then \( \overrightarrow{PX} \in \vec{A} \) and \( \overrightarrow{XQ} \in \vec{B} \) by @prp-flat-is-coset (a), so \( \overrightarrow{PQ} = \overrightarrow{PX} + \overrightarrow{XQ} \in \vec{A} + \vec{B} \). The last clause is @prp-flat-intersection applied to the two flats \( A \) and \( B \).
+\( (\imp) \) If \( X \in A \cap B \), then \( \overrightarrow{PX} \in \vec{A} \) and \( \overrightarrow{XQ} \in \vec{B} \) by @prp-flat-is-coset (a), so \( \overrightarrow{PQ} = \overrightarrow{PX} + \overrightarrow{XQ} \in \vec{A} + \vec{B} \). The last clause is @prp-flat-intersection applied to the two flats \( A \) and \( B \).
 
 (c) *Case 1: \( A \cap B \ne \emptyset \).* By (b), \( \overrightarrow{PQ} \in \vec{A} + \vec{B} \), so \( W = \vec{A} + \vec{B} \). By (a) and @thm-dimension-formula-subspace-dim,
 \[
@@ -446,9 +446,9 @@ A flat is a coset \( \p + U \) by @prp-flat-is-coset, Chapter 5 turns \( U \) in
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (b). By @prp-flat-is-coset, \( A = \p + U \) with \( U = \vec{A} \) and \( \dim U = k \). By @thm-subspace-is-solution-set (a) there is \( \M \in M_{(n-k)\times n}(F) \) with \( \nul(\M) = U \) whose rows \( \a_1\tp, \dots, \a_{n-k}\tp \) are the ones corresponding to a basis \( (\varphi_{\a_1}, \dots, \varphi_{\a_{n-k}}) \) of \( U^0 \) under the isomorphism \( \a \mapsto \varphi_{\a} \) of @thm-functionals-on-fn; an injective linear map preserves independence (@thm-injective-preserves-independence), so those rows are linearly independent. Put \( \c = \M\p \). Then \( \p \) solves \( \M\x = \c \), so by @thm-general-solution-structure the solution set is \( \p + \nul(\M) = \p + U = A \).
+(a) \( \imp \) (b). By @prp-flat-is-coset, \( A = \p + U \) with \( U = \vec{A} \) and \( \dim U = k \). By @thm-subspace-is-solution-set (a) there is \( \M \in M_{(n-k)\times n}(F) \) with \( \nul(\M) = U \) whose rows \( \a_1\tp, \dots, \a_{n-k}\tp \) are the ones corresponding to a basis \( (\varphi_{\a_1}, \dots, \varphi_{\a_{n-k}}) \) of \( U^0 \) under the isomorphism \( \a \mapsto \varphi_{\a} \) of @thm-functionals-on-fn; an injective linear map preserves independence (@thm-injective-preserves-independence), so those rows are linearly independent. Put \( \c = \M\p \). Then \( \p \) solves \( \M\x = \c \), so by @thm-general-solution-structure the solution set is \( \p + \nul(\M) = \p + U = A \).
 
-(b) \( \Rightarrow \) (a). The set \( A \) is non-empty, so it has an element \( \p \), and @thm-general-solution-structure gives \( A = \p + \nul(\M) \), a coset, hence a flat by @prp-flat-is-coset with \( \vec{A} = \nul(\M) \). The rows of \( \M \) are independent, so \( \rank\M = \dim\row(\M) = n - k \) by @thm-row-rank-equals-column-rank, and @thm-rank-nullity-matrix gives \( \dim A = \nullity(\M) = n - (n-k) = k \).
+(b) \( \imp \) (a). The set \( A \) is non-empty, so it has an element \( \p \), and @thm-general-solution-structure gives \( A = \p + \nul(\M) \), a coset, hence a flat by @prp-flat-is-coset with \( \vec{A} = \nul(\M) \). The rows of \( \M \) are independent, so \( \rank\M = \dim\row(\M) = n - k \) by @thm-row-rank-equals-column-rank, and @thm-rank-nullity-matrix gives \( \dim A = \nullity(\M) = n - (n-k) = k \).
 
 *Minimality.* Suppose \( \B \in M_{m \times n}(F) \) and \( \d \in F^m \) satisfy \( \{\x : \B\x = \d\} = A \). Fix \( \p \in A \). For any \( \x \), \( \B\x = \d \) holds if and only if \( \B(\x - \p) = \0 \), so \( \x \in A \) if and only if \( \x - \p \in \nul(\B) \); that is, \( A = \p + \nul(\B) \). Comparing with \( A = \p + \vec{A} \) and using @prp-flat-is-coset (a), \( \nul(\B) = \vec{A} = U \). By @thm-subspace-is-solution-set (b), \( m \ge n - k \).
 

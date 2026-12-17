@@ -81,17 +81,17 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \). Then \( \A^{m} \to 0 \) if and only if
 :::
 
 ::: {.idea}
-\( (\Leftarrow) \) Pass to the Jordan form and look at one entry: it is \( \binom{m}{j}\lambda^{m-j} \), a polynomial in \( m \) times a geometric sequence that decays, and geometric decay wins. \( (\Rightarrow) \) The other direction needs no Jordan form at all: an eigenvector turns \( \A^{m} \) into \( \lambda^{m} \).
+\( (\impby) \) Pass to the Jordan form and look at one entry: it is \( \binom{m}{j}\lambda^{m-j} \), a polynomial in \( m \) times a geometric sequence that decays, and geometric decay wins. \( (\imp) \) The other direction needs no Jordan form at all: an eigenvector turns \( \A^{m} \) into \( \lambda^{m} \).
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Suppose \( \lvert\lambda\rvert < 1 \) for every \( \lambda \in \spec(\A) \). By @thm-jordan-canonical-form, \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) a Jordan matrix, whose diagonal entries \( \lambda_i \) are the eigenvalues of \( \A \) (@cor-jordan-invariants (a)). By @thm-block-diagonal-arithmetic (b), \( \J^{m} \) is the direct sum of the blocks \( \J_{k_i}(\lambda_i)^{m} \), so each entry of \( \J^{m} \) is either \( 0 \) for every \( m \) or of the form \( \binom{m}{j}\lambda_i^{\,m-j} \) with \( 0 \le j \le k_i - 1 \). For the latter, with \( r = \lvert\lambda_i\rvert < 1 \), if \( r = 0 \) the entry is \( 0 \) for \( m > j \); otherwise, for \( m \ge j \),
+\( (\impby) \) Suppose \( \lvert\lambda\rvert < 1 \) for every \( \lambda \in \spec(\A) \). By @thm-jordan-canonical-form, \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) a Jordan matrix, whose diagonal entries \( \lambda_i \) are the eigenvalues of \( \A \) (@cor-jordan-invariants (a)). By @thm-block-diagonal-arithmetic (b), \( \J^{m} \) is the direct sum of the blocks \( \J_{k_i}(\lambda_i)^{m} \), so each entry of \( \J^{m} \) is either \( 0 \) for every \( m \) or of the form \( \binom{m}{j}\lambda_i^{\,m-j} \) with \( 0 \le j \le k_i - 1 \). For the latter, with \( r = \lvert\lambda_i\rvert < 1 \), if \( r = 0 \) the entry is \( 0 \) for \( m > j \); otherwise, for \( m \ge j \),
 \[
 \Bigl\lvert\binom{m}{j}\lambda_i^{\,m-j}\Bigr\rvert \le m^{j}r^{\,m-j} = r^{-j}\,m^{j}r^{m} \longrightarrow 0
 \]
 by (B1), the factor \( r^{-j} \) being a constant. So \( \J^{m} \to 0 \), and \( \A^{m} \to \P\,0\,\P^{-1} = 0 \) by @lem-powers-transfer-along-similarity (a).
 
-\( (\Rightarrow) \) Suppose \( \A^{m} \to 0 \) and let \( \lambda \in \spec(\A) \) with eigenvector \( \v \ne \0 \). Then \( \A^{m}\v = \lambda^{m}\v \) for every \( m \) (induction on \( m \)). Pick a coordinate \( r \) with \( v_r \ne 0 \). The \( r \)-th entry of \( \A^{m}\v \) is a linear combination of entries of \( \A^{m} \) with coefficients \( v_1, \dots, v_n \), so it tends to \( 0 \) by (B3); that entry is \( \lambda^{m}v_r \), so \( \lambda^{m} \to 0 \) and hence \( \lvert\lambda\rvert^{m} = \lvert\lambda^{m}\rvert \to 0 \) by (B3). If \( \lvert\lambda\rvert \ge 1 \), then \( \lvert\lambda\rvert^{m} \ge 1 \) for every \( m \) and the limit cannot be \( 0 \). Hence \( \lvert\lambda\rvert < 1 \). This proves the theorem.
+\( (\imp) \) Suppose \( \A^{m} \to 0 \) and let \( \lambda \in \spec(\A) \) with eigenvector \( \v \ne \0 \). Then \( \A^{m}\v = \lambda^{m}\v \) for every \( m \) (induction on \( m \)). Pick a coordinate \( r \) with \( v_r \ne 0 \). The \( r \)-th entry of \( \A^{m}\v \) is a linear combination of entries of \( \A^{m} \) with coefficients \( v_1, \dots, v_n \), so it tends to \( 0 \) by (B3); that entry is \( \lambda^{m}v_r \), so \( \lambda^{m} \to 0 \) and hence \( \lvert\lambda\rvert^{m} = \lvert\lambda^{m}\rvert \to 0 \) by (B3). If \( \lvert\lambda\rvert \ge 1 \), then \( \lvert\lambda\rvert^{m} \ge 1 \) for every \( m \) and the limit cannot be \( 0 \). Hence \( \lvert\lambda\rvert < 1 \). This proves the theorem.
 :::
 
 Note the asymmetry: the hard direction needs the Jordan form, the easy one needs only an eigenvector. That pattern repeats in the next two theorems.
@@ -118,9 +118,9 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \), with Jordan form \( \J \). The sequenc
 ::: {.proof}
 Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) (@thm-jordan-canonical-form). By @lem-powers-transfer-along-similarity (b), \( (\A^{m}) \) is bounded if and only if \( (\J^{m}) \) is, and by @thm-block-diagonal-arithmetic (b) the latter holds if and only if every block sequence \( \bigl(\J_{k_i}(\lambda_i)^{m}\bigr) \) is bounded. The three reformulations in (ii) are @cor-jordan-invariants (a), (b) and (c): all \( \lambda \)-blocks have size \( 1 \) exactly when their number equals their total size, and exactly when the largest of their sizes is \( 1 \).
 
-\( (\Leftarrow) \) Assume (i) and (ii), and fix a block \( \J_k(\lambda) \) of \( \J \). If \( \lvert\lambda\rvert < 1 \), then \( \J_k(\lambda)^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero applied to the single block \( \J_k(\lambda) \), whose only eigenvalue is \( \lambda \), hence \( \bigl(\J_k(\lambda)^{m}\bigr) \) is bounded by (B3). If \( \lvert\lambda\rvert = 1 \), then \( k = 1 \) by (ii), so \( \J_k(\lambda)^{m} = (\lambda^{m}) \) is a \( 1 \times 1 \) matrix of modulus \( \lvert\lambda\rvert^{m} = 1 \). Either way the block sequence is bounded, so \( (\J^{m}) \) is bounded and so is \( (\A^{m}) \).
+\( (\impby) \) Assume (i) and (ii), and fix a block \( \J_k(\lambda) \) of \( \J \). If \( \lvert\lambda\rvert < 1 \), then \( \J_k(\lambda)^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero applied to the single block \( \J_k(\lambda) \), whose only eigenvalue is \( \lambda \), hence \( \bigl(\J_k(\lambda)^{m}\bigr) \) is bounded by (B3). If \( \lvert\lambda\rvert = 1 \), then \( k = 1 \) by (ii), so \( \J_k(\lambda)^{m} = (\lambda^{m}) \) is a \( 1 \times 1 \) matrix of modulus \( \lvert\lambda\rvert^{m} = 1 \). Either way the block sequence is bounded, so \( (\J^{m}) \) is bounded and so is \( (\A^{m}) \).
 
-\( (\Rightarrow) \) Assume \( (\A^{m}) \) is bounded, hence so is \( (\J^{m}) \), hence so is every block sequence.
+\( (\imp) \) Assume \( (\A^{m}) \) is bounded, hence so is \( (\J^{m}) \), hence so is every block sequence.
 
 *Proof of (i).* Let \( \lambda \) be an eigenvalue and \( \J_k(\lambda) \) one of its blocks. The \( (1,1) \)-entry of \( \J_k(\lambda)^{m} \) is \( \lambda^{m} \), so \( \bigl(\lvert\lambda\rvert^{m}\bigr) \) is bounded; by (B2) this forces \( \lvert\lambda\rvert \le 1 \).
 
@@ -155,7 +155,7 @@ For the shape of the answer, take the Jordan form and let \( m \to \infty \) in 
 ::: {.proof}
 Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) (@thm-jordan-canonical-form), and let \( \sB = (\b_1, \dots, \b_n) \) be the corresponding Jordan basis, the columns of \( \P \). For each \( i \) let \( C_i \subseteq \nC^{n} \) be the span of the \( k_i \) basis vectors belonging to block \( i \), so that \( \nC^{n} = C_1 \oplus \dots \oplus C_d \).
 
-\( (\Leftarrow) \) Suppose every eigenvalue satisfies (i) or (ii). Fix a block. If \( \lvert\lambda_i\rvert < 1 \), then \( \J_{k_i}(\lambda_i)^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero applied to the block \( \J_{k_i}(\lambda_i) \), whose only eigenvalue is \( \lambda_i \). If \( \lambda_i = 1 \), then \( k_i = 1 \) by (ii) and \( \J_1(1)^{m} = (1) \) for every \( m \). By @thm-block-diagonal-arithmetic (b), \( \J^{m} \) is the direct sum of these, so
+\( (\impby) \) Suppose every eigenvalue satisfies (i) or (ii). Fix a block. If \( \lvert\lambda_i\rvert < 1 \), then \( \J_{k_i}(\lambda_i)^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero applied to the block \( \J_{k_i}(\lambda_i) \), whose only eigenvalue is \( \lambda_i \). If \( \lambda_i = 1 \), then \( k_i = 1 \) by (ii) and \( \J_1(1)^{m} = (1) \) for every \( m \). By @thm-block-diagonal-arithmetic (b), \( \J^{m} \) is the direct sum of these, so
 \[
 \J^{m} \longrightarrow \E ,
 \]
@@ -172,7 +172,7 @@ because \( \E \) fixes each basis vector of the first family and kills each of t
 \]
 Indeed each \( C_i \) with \( \lambda_i = \mu \) is killed by \( (\A - \mu \I)^{k_i} \), hence lies in \( G_\mu(\A) \) (@cor-generalized-eigenspace-is-kernel (a)); the sum on the left is direct and has dimension \( \sum_{\lambda_i = \mu}k_i = a_{\A}(\mu) \) by @cor-jordan-invariants (a); and \( \dim G_\mu(\A) = a_{\A}(\mu) \) by @thm-generalized-eigenspace-decomposition (c). An inclusion of subspaces with equal dimensions is an equality (@thm-dim-impl-eq, applied inside \( G_\mu(\A) \)). Hence \( W = \bigoplus_{\lambda \ne 1}G_\lambda(\A) \), and \( U = G_1(\A) \) if \( 1 \in \spec(\A) \), with \( U = \{\0\} \) otherwise. Finally, when \( 1 \in \spec(\A) \), condition (ii) says all \( 1 \)-blocks have size \( 1 \), so \( g_{\A}(1) = a_{\A}(1) \) by @cor-jordan-invariants (a), (b); since \( E_1(\A) \subseteq G_1(\A) \) with \( \dim E_1(\A) = g_{\A}(1) = a_{\A}(1) = \dim G_1(\A) \), we get \( G_1(\A) = E_1(\A) \). So \( \lim_m \A^{m} = \vPi \) as stated.
 
-\( (\Rightarrow) \) Suppose \( (\A^{m}) \) converges. By @lem-powers-transfer-along-similarity (a) so does \( (\J^{m}) \), hence so does each block sequence. Fix a block \( \J_k(\lambda) \).
+\( (\imp) \) Suppose \( (\A^{m}) \) converges. By @lem-powers-transfer-along-similarity (a) so does \( (\J^{m}) \), hence so does each block sequence. Fix a block \( \J_k(\lambda) \).
 
 *Case \( \lvert\lambda\rvert > 1 \).* Impossible: a convergent sequence is bounded (B3), so this is excluded by @thm-matrix-powers-bounded.
 
@@ -233,7 +233,7 @@ Let \( \A \in M_n(\nR) \) be stochastic (@def-stochastic-matrix), \( n \ge 1 \).
 :::
 
 ::: {.proof}
-(a) By @prp-stochastic-properties (b), every \( \A^{m} \) is stochastic, so its entries are non-negative and each of its columns sums to \( 1 \); hence every entry lies in \( [0, 1] \) and \( (\A^{m}) \) is bounded with \( c = 1 \). Now apply the \( (\Rightarrow) \) direction of @thm-matrix-powers-bounded. Since \( 1 \in \spec(\A) \) by @prp-stochastic-properties (c), the \( 1 \)-blocks exist and all have size \( 1 \), so \( a_{\A}(1) = g_{\A}(1) \) by @cor-jordan-invariants (a), (b).
+(a) By @prp-stochastic-properties (b), every \( \A^{m} \) is stochastic, so its entries are non-negative and each of its columns sums to \( 1 \); hence every entry lies in \( [0, 1] \) and \( (\A^{m}) \) is bounded with \( c = 1 \). Now apply the \( (\imp) \) direction of @thm-matrix-powers-bounded. Since \( 1 \in \spec(\A) \) by @prp-stochastic-properties (c), the \( 1 \)-blocks exist and all have size \( 1 \), so \( a_{\A}(1) = g_{\A}(1) \) by @cor-jordan-invariants (a), (b).
 
 (b) By (a), every eigenvalue has \( \lvert\lambda\rvert \le 1 \) and every eigenvalue of modulus \( 1 \) has only \( 1 \times 1 \) blocks. So the criterion of @thm-matrix-powers-converge — each eigenvalue has \( \lvert\lambda\rvert < 1 \), or equals \( 1 \) with only \( 1 \times 1 \) blocks — holds precisely when no eigenvalue \( \lambda \ne 1 \) has \( \lvert\lambda\rvert = 1 \). The limit is the one given by @thm-matrix-powers-converge.
 :::
@@ -278,13 +278,13 @@ Telescoping gives \( (\I - \A)(\I + \A + \dots + \A^{K}) = \I - \A^{K+1} \), an 
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Suppose \( \lvert\lambda\rvert < 1 \) for every \( \lambda \in \spec(\A) \). In particular \( 1 \notin \spec(\A) \), so \( 0 \notin \spec(\I - \A) \) — a vector with \( (\I-\A)\v = \0 \) is a vector with \( \A\v = \v \) — and \( \I - \A \) is invertible (@thm-invertible-tfae-eigen). Put \( \S_K = \sum_{k=0}^{K}\A^{k} \). Multiplying out and canceling,
+\( (\impby) \) Suppose \( \lvert\lambda\rvert < 1 \) for every \( \lambda \in \spec(\A) \). In particular \( 1 \notin \spec(\A) \), so \( 0 \notin \spec(\I - \A) \) — a vector with \( (\I-\A)\v = \0 \) is a vector with \( \A\v = \v \) — and \( \I - \A \) is invertible (@thm-invertible-tfae-eigen). Put \( \S_K = \sum_{k=0}^{K}\A^{k} \). Multiplying out and canceling,
 \[
 (\I - \A)\S_K = \sum_{k=0}^{K}\A^{k} - \sum_{k=1}^{K+1}\A^{k} = \I - \A^{K+1},
 \]
 hence \( \S_K = (\I-\A)^{-1}\bigl(\I - \A^{K+1}\bigr) \). By @thm-matrix-powers-converge-to-zero, \( \A^{K+1} \to 0 \). Each entry of \( \S_K \) is a fixed linear combination of the entries of \( \I - \A^{K+1} \), with coefficients from \( (\I-\A)^{-1} \), so by (B3) it converges to the corresponding combination for \( \I \), that is, \( \S_K \to (\I-\A)^{-1}\I = (\I-\A)^{-1} \).
 
-\( (\Rightarrow) \) Suppose \( \sum_k \A^{k} \) converges. Fix a position \( (r,s) \); the series of complex numbers \( \sum_k (\A^{k})_{rs} \) converges, so \( (\A^{k})_{rs} \to 0 \) by (B4). This holds at every position, so \( \A^{k} \to 0 \), and @thm-matrix-powers-converge-to-zero gives \( \lvert\lambda\rvert < 1 \) for every eigenvalue. This proves the theorem.
+\( (\imp) \) Suppose \( \sum_k \A^{k} \) converges. Fix a position \( (r,s) \); the series of complex numbers \( \sum_k (\A^{k})_{rs} \) converges, so \( (\A^{k})_{rs} \to 0 \) by (B4). This holds at every position, so \( \A^{k} \to 0 \), and @thm-matrix-powers-converge-to-zero gives \( \lvert\lambda\rvert < 1 \) for every eigenvalue. This proves the theorem.
 :::
 
 ::: {#exm-neumann-2x2}

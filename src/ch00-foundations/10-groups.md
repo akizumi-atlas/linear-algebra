@@ -99,9 +99,9 @@ Let \( G \) be a group and \( H \subseteq G \). Then \( H \) is a subgroup of \(
 :::
 
 ::: {.proof}
-(\( \Rightarrow \)) If \( H \) is a subgroup, then \( e \in H \), so \( H \neq \emptyset \). For \( a, b \in H \) we have \( b^{-1} \in H \), and then \( ab^{-1} \in H \).
+(\( \imp \)) If \( H \) is a subgroup, then \( e \in H \), so \( H \neq \emptyset \). For \( a, b \in H \) we have \( b^{-1} \in H \), and then \( ab^{-1} \in H \).
 
-(\( \Leftarrow \)) Suppose \( H \neq \emptyset \) and \( ab^{-1} \in H \) for all \( a, b \in H \). Pick \( h \in H \). Taking \( a = b = h \) gives \( e = hh^{-1} \in H \). For \( b \in H \), taking \( a = e \) gives \( b^{-1} = eb^{-1} \in H \). For \( a, b \in H \), we now know \( b^{-1} \in H \), so \( ab = a(b^{-1})^{-1} \in H \) by @thm-group-basic-properties. Hence \( H \) is a subgroup. This proves the theorem.
+(\( \impby \)) Suppose \( H \neq \emptyset \) and \( ab^{-1} \in H \) for all \( a, b \in H \). Pick \( h \in H \). Taking \( a = b = h \) gives \( e = hh^{-1} \in H \). For \( b \in H \), taking \( a = e \) gives \( b^{-1} = eb^{-1} \in H \). For \( a, b \in H \), we now know \( b^{-1} \in H \), so \( ab = a(b^{-1})^{-1} \in H \) by @thm-group-basic-properties. Hence \( H \) is a subgroup. This proves the theorem.
 :::
 
 For example, \( 2\nZ = \{2k : k \in \nZ\} \) is a subgroup of \( (\nZ, +) \). In additive notation the test reads "\( a - b \in H \)", and \( 2k - 2l = 2(k - l) \in 2\nZ \), while \( 0 \in 2\nZ \). By contrast \( \nN \subseteq \nZ \) is non-empty and closed under \( + \), but \( 0 - 1 = -1 \notin \nN \): the test fails, because \( \nN \) lacks inverses. The set of odd integers fails more badly, since it does not contain \( 0 \). In \( \GL_n(F) \), the invertible diagonal matrices form a subgroup: \( \I_n \) is one, and by @exm-inverse-matrices the inverse of \( \diag(d_1, \dots, d_n) \) is \( \diag(d_1^{-1}, \dots, d_n^{-1}) \), so \( \D\E^{-1} \) is again diagonal with non-zero diagonal entries. Every group \( G \) has the subgroups \( \{e\} \) and \( G \).

@@ -200,7 +200,7 @@ r_1 = \frac{2 + 5}{d} = \frac{7}{d}, \qquad r_2 = 1\cdot d + 1 = d + 1, \qquad r
 \]
 with centers \( 6 \), \( -1 \), \( -1 \). The first disc is disjoint from the other two exactly when the distance \( 7 \) between the centers exceeds the sum of the radii:
 \[
-\frac{7}{d} + d + 1 < 7 \iff d^2 - 6d + 7 < 0 \iff 3 - \sqrt2 < d < 3 + \sqrt2 ,
+\frac{7}{d} + d + 1 < 7 \eqv d^2 - 6d + 7 < 0 \eqv 3 - \sqrt2 < d < 3 + \sqrt2 ,
 \]
 where we multiplied by \( d > 0 \). For instance \( d = 2 \) gives \( \D^{-1}\A\D = \begin{psmallmatrix} 6 & 1 & 5/2 \\ 2 & -1 & 1 \\ 2 & 1 & -1 \end{psmallmatrix} \) and the discs
 \[

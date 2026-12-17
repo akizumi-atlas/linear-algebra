@@ -20,13 +20,13 @@ Let \( V \) be a finite-dimensional inner product space over \( \nR \) and let \
 :::
 
 ::: {.idea}
-\( (\Leftarrow) \) In such a basis the matrix is diagonal, and a real diagonal matrix is its own transpose. \( (\Rightarrow) \) Induct on \( \dim V \). Peel off one unit eigenvector \( \e_1 \), which exists by @thm-self-adjoint-has-eigenvalue; the line \( U = \Span(\e_1) \) is invariant, so @thm-self-adjoint-invariant-complement makes \( U^{\perp} \) invariant with a self-adjoint restriction. That restriction lives on a space of dimension \( \dim V - 1 \), so the inductive hypothesis applies to it, and the basis it returns is already orthogonal to \( \e_1 \).
+\( (\impby) \) In such a basis the matrix is diagonal, and a real diagonal matrix is its own transpose. \( (\imp) \) Induct on \( \dim V \). Peel off one unit eigenvector \( \e_1 \), which exists by @thm-self-adjoint-has-eigenvalue; the line \( U = \Span(\e_1) \) is invariant, so @thm-self-adjoint-invariant-complement makes \( U^{\perp} \) invariant with a self-adjoint restriction. That restriction lives on a space of dimension \( \dim V - 1 \), so the inductive hypothesis applies to it, and the basis it returns is already orthogonal to \( \e_1 \).
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Let \( \sB \) be an orthonormal basis of eigenvectors, so \( \D \coloneqq \mtx{T}{\sB}{\sB} \) is diagonal with real entries. Since \( \sB \) is orthonormal, \( \mtx{T^{*}}{\sB}{\sB} = \D^{*} = \D\tp = \D \) by @thm-matrix-of-adjoint, the last equality because a diagonal matrix equals its transpose. Two operators with the same matrix in one basis are equal (@thm-linear-maps-isomorphic-to-matrices), so \( T^{*} = T \).
+\( (\impby) \) Let \( \sB \) be an orthonormal basis of eigenvectors, so \( \D \coloneqq \mtx{T}{\sB}{\sB} \) is diagonal with real entries. Since \( \sB \) is orthonormal, \( \mtx{T^{*}}{\sB}{\sB} = \D^{*} = \D\tp = \D \) by @thm-matrix-of-adjoint, the last equality because a diagonal matrix equals its transpose. Two operators with the same matrix in one basis are equal (@thm-linear-maps-isomorphic-to-matrices), so \( T^{*} = T \).
 
-\( (\Rightarrow) \) Induct on \( n = \dim V \). If \( n = 0 \) the empty list is an orthonormal basis and there is nothing to prove. Let \( n \ge 1 \) and suppose the statement holds for every real inner product space of dimension \( n - 1 \).
+\( (\imp) \) Induct on \( n = \dim V \). If \( n = 0 \) the empty list is an orthonormal basis and there is nothing to prove. Let \( n \ge 1 \) and suppose the statement holds for every real inner product space of dimension \( n - 1 \).
 
 Since \( V \neq \{\0\} \) and \( T \) is self-adjoint, \( T \) has an eigenvalue \( \lambda \in \nR \) by @thm-self-adjoint-has-eigenvalue, say \( T\v = \lambda\v \) with \( \v \neq \0 \). Put \( \e_1 = \v/\norm{\v} \), a unit eigenvector, and \( U = \Span(\e_1) \). Then \( U \) is \( T \)-invariant, because \( T(c\e_1) = c\lambda\e_1 \in U \).
 
@@ -52,9 +52,9 @@ The diagonal of \( \D \) is the eigenvalue list of \( \A \) with multiplicity, i
 ::: {.proof}
 Apply @thm-spectral-real to \( T_{\A} \) on \( \nR^n \) with the standard inner product, for which the standard basis is orthonormal, so that \( \A\tp = \A \) is exactly self-adjointness (@thm-matrix-of-adjoint).
 
-\( (\Rightarrow) \) Let \( (\q_1, \dots, \q_n) \) be an orthonormal basis with \( \A\q_j = \lambda_j\q_j \), and let \( \Q \) have these columns; it is orthogonal by @thm-isometry-characterizations (f). Column \( j \) of \( \A\Q \) is \( \lambda_j\q_j \), which is column \( j \) of \( \Q\D \) for \( \D = \diag(\lambda_1, \dots, \lambda_n) \). So \( \A\Q = \Q\D \) and \( \A = \Q\D\Q^{-1} = \Q\D\Q\tp \). The eigenvalues are real because \( \A \) is self-adjoint (@thm-self-adjoint-real-eigenvalues), so \( \D \) is a real matrix.
+\( (\imp) \) Let \( (\q_1, \dots, \q_n) \) be an orthonormal basis with \( \A\q_j = \lambda_j\q_j \), and let \( \Q \) have these columns; it is orthogonal by @thm-isometry-characterizations (f). Column \( j \) of \( \A\Q \) is \( \lambda_j\q_j \), which is column \( j \) of \( \Q\D \) for \( \D = \diag(\lambda_1, \dots, \lambda_n) \). So \( \A\Q = \Q\D \) and \( \A = \Q\D\Q^{-1} = \Q\D\Q\tp \). The eigenvalues are real because \( \A \) is self-adjoint (@thm-self-adjoint-real-eigenvalues), so \( \D \) is a real matrix.
 
-\( (\Leftarrow) \) If \( \A = \Q\D\Q\tp \) with \( \D \) real diagonal, then
+\( (\impby) \) If \( \A = \Q\D\Q\tp \) with \( \D \) real diagonal, then
 \[
 \A\tp = (\Q\D\Q\tp)\tp = \Q\D\tp\Q\tp = \Q\D\Q\tp = \A .
 \]

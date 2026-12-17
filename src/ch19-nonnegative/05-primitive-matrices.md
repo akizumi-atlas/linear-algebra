@@ -157,9 +157,9 @@ One direction is already proved. For the other, the limit theorem gives a **posi
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) This is @prp-primitive-basic (c).
+\( (\imp) \) This is @prp-primitive-basic (c).
 
-\( (\Leftarrow) \) By the last sentence of @thm-primitive-limit, \( (\A/\rho)^{m} \to \L \) with \( \L > 0 \). Each of the \( n^{2} \) entries of \( (\A/\rho)^{m} \) converges to a positive number \( c_{ij} \), so it is positive for all \( m \) beyond some \( m_{ij} \): this is the definition of the limit with \( \varepsilon = c_{ij}/2 \). For \( m \) larger than the largest of these finitely many \( m_{ij} \), \( (\A/\rho)^{m} > 0 \), and hence \( \A^{m} = \rho^{m}(\A/\rho)^{m} > 0 \). So \( \A \) is primitive.
+\( (\impby) \) By the last sentence of @thm-primitive-limit, \( (\A/\rho)^{m} \to \L \) with \( \L > 0 \). Each of the \( n^{2} \) entries of \( (\A/\rho)^{m} \) converges to a positive number \( c_{ij} \), so it is positive for all \( m \) beyond some \( m_{ij} \): this is the definition of the limit with \( \varepsilon = c_{ij}/2 \). For \( m \) larger than the largest of these finitely many \( m_{ij} \), \( (\A/\rho)^{m} > 0 \), and hence \( \A^{m} = \rho^{m}(\A/\rho)^{m} > 0 \). So \( \A \) is primitive.
 :::
 
 The hypothesis \( \rho(\A) > 0 \) excludes only the \( 1 \times 1 \) zero matrix: for \( n \ge 2 \) it holds for every irreducible \( \A \ge 0 \) by @thm-perron-frobenius (d), and for \( n = 1 \), \( \rho((a)) = a \).

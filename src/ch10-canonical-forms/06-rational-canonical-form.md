@@ -97,7 +97,7 @@ and the directness of Step 1 forces \( f_i(T)\w_i = \0 \) for every \( i \le q \
 \[
 \y_i = g_i(T)\,p^{l_i}(T)\u_i = g_i(T)\z_i \in Z(\z_i; T) \qquad (i \le q) .
 \]
-For \( i > q \), \( \y_i \in Z(\u_i;T) = Z(\z_i;T) \) by definition. So the relation \( \y_1 + \dots + \y_m = \0 \) is a relation between vectors of the independent subspaces \( Z(\z_1;T), \dots, Z(\z_m;T) \) of Step 3, and every \( \y_i = \0 \). By @thm-direct-sum-k-criteria ((b) \( \Rightarrow \) (a)) the sum \( \sum_i Z(\u_i;T) \) is direct, and by the count its dimension is \( n \), so it is all of \( V \) (@thm-dim-impl-eq).
+For \( i > q \), \( \y_i \in Z(\u_i;T) = Z(\z_i;T) \) by definition. So the relation \( \y_1 + \dots + \y_m = \0 \) is a relation between vectors of the independent subspaces \( Z(\z_1;T), \dots, Z(\z_m;T) \) of Step 3, and every \( \y_i = \0 \). By @thm-direct-sum-k-criteria ((b) \( \imp \) (a)) the sum \( \sum_i Z(\u_i;T) \) is direct, and by the count its dimension is \( n \), so it is all of \( V \) (@thm-dim-impl-eq).
 
 Finally the exponents. We have \( k_1 = l_1 + 1 = e \), the \( k_i \) with \( i \le q \) decrease because the \( l_i \) do, and the remaining ones equal \( 1 \le k_q \); so after listing the pieces in this order, \( e = k_1 \ge \dots \ge k_m \ge 1 \). The dimension formula \( \dim V = d\sum_i k_i \) is the count above. This completes the induction.
 :::
@@ -136,7 +136,7 @@ Run the plan. Primary decomposition gives one piece per prime; @thm-primary-cycl
 \[
 V_i = Z(\v_{i1}; T) \oplus \dots \oplus Z(\v_{i m_i}; T), \qquad m_{T,\v_{ij}} = p_i^{e_{ij}} .
 \]
-Combining with Step 1, \( V \) is the direct sum of **all** the subspaces \( Z(\v_{ij}; T) \): a basis of \( V \) is obtained by concatenating bases of the \( V_i \), each of which is a concatenation of bases of its own pieces, so @thm-direct-sum-k-criteria ((d) \( \Rightarrow \) (a)) applies.
+Combining with Step 1, \( V \) is the direct sum of **all** the subspaces \( Z(\v_{ij}; T) \): a basis of \( V \) is obtained by concatenating bases of the \( V_i \), each of which is a concatenation of bases of its own pieces, so @thm-direct-sum-k-criteria ((d) \( \imp \) (a)) applies.
 
 **Step 3.** Let \( r = \max_i m_i \) and, for \( 1 \le j \le r \), put \( j' = r + 1 - j \) and
 \[
@@ -154,13 +154,13 @@ the left side is contained in the right, because the right side is a \( T \)-inv
 \[
 \dim Z(\v_j;T) = \deg d_j = \sum_{i} \deg p_i^{e_{ij'}} = \sum_{i} \dim Z(\v_{ij'};T),
 \]
-by @thm-cyclic-subspace-basis (a) and @thm-direct-sum-k-criteria ((a) \( \Rightarrow \) (e)); so they are equal (@thm-dim-impl-eq).
+by @thm-cyclic-subspace-basis (a) and @thm-direct-sum-k-criteria ((a) \( \imp \) (e)); so they are equal (@thm-dim-impl-eq).
 
 *The decomposition.* Each subspace \( Z(\v_{i j_0};T) \), with \( 1 \le j_0 \le m_i \), occurs in exactly one of the sums just displayed, namely the one with \( j = r + 1 - j_0 \); so every pair \( (i, j_0) \) is used exactly once and
 \[
 \sum_{j=1}^{r} Z(\v_j; T) = \sum_{i,j} Z(\v_{ij}; T) = V ,
 \]
-and \( \sum_j \dim Z(\v_j;T) = \sum_{i,j}\dim Z(\v_{ij};T) = \dim V \). By @thm-direct-sum-k-criteria ((e) \( \Rightarrow \) (a)) the sum over \( j \) is direct, and it equals \( V \).
+and \( \sum_j \dim Z(\v_j;T) = \sum_{i,j}\dim Z(\v_{ij};T) = \dim V \). By @thm-direct-sum-k-criteria ((e) \( \imp \) (a)) the sum over \( j \) is direct, and it equals \( V \).
 
 (c) Each \( Z(\v_j;T) \) is \( T \)-invariant and non-zero, so choose a basis \( \sB_j \) of \( Z(\v_j;T) \) for each \( j \) and let \( \sB \) be \( \sB_1, \dots, \sB_r \) written one after another. By @thm-direct-sum-invariant-block-diagonal, \( \sB \) is a basis of \( V \) and \( \mtx{T}{\sB}{\sB} = \mtx{T|_{Z(\v_1;T)}}{\sB_1}{\sB_1} \oplus \dots \oplus \mtx{T|_{Z(\v_r;T)}}{\sB_r}{\sB_r} \). Then \( x\I - \mtx{T}{\sB}{\sB} \) is block diagonal with the blocks \( x\I - \mtx{T|_{Z(\v_j;T)}}{\sB_j}{\sB_j} \), so @thm-det-block-triangular, applied \( r - 1 \) times, gives
 \[
@@ -209,7 +209,7 @@ the formula for \( c \) holding because a monic common divisor of \( g \) and \(
 
 Every element of \( Z \) is \( h(T)\u \) for some \( h \in F[x] \) (@prp-cyclic-subspace-smallest (a)), and
 \[
-p(T)^{k}h(T)\u = \0 \iff g \mid p^{k}h \iff t \mid h ,
+p(T)^{k}h(T)\u = \0 \eqv g \mid p^{k}h \eqv t \mid h ,
 \]
 where the second equivalence holds because \( g = ct \) and \( p^k = c\,(p^k/c) \) with \( \gcd(t, p^k/c) = 1 \): from \( ct \mid c(p^k/c)h \) we get \( t \mid (p^k/c)h \), hence \( t \mid h \) (@thm-coprime-divides-product), and conversely \( t \mid h \) gives \( g = ct \mid c\,h \mid p^{k}h \) since \( c \mid p^k \). So
 \[
@@ -255,7 +255,7 @@ c_p(k) = \#\{\, j : v_p(d_j) \ge k \,\} \qquad (k \ge 1) ,
 \]
 so the left-hand side, which is defined from \( T \), \( p \) and \( k \) alone, computes the right-hand side. Divisibility makes the exponents non-decreasing, \( v_p(d_1) \le \dots \le v_p(d_r) \), so for each \( k \) the set \( \{\, j : v_p(d_j) \ge k \,\} \) is the set of the **last** \( c_p(k) \) indices:
 \[
-v_p(d_j) \ge k \iff j \ge r + 1 - c_p(k) \iff c_p(k) \ge r + 1 - j . \tag{$\ast$}
+v_p(d_j) \ge k \eqv j \ge r + 1 - c_p(k) \eqv c_p(k) \ge r + 1 - j . \tag{$\ast$}
 \]
 First, \( r \) is determined. Each \( d_j \) is non-constant, so \( v_p(d_1) \ge 1 \) for some monic irreducible \( p \); for that \( p \), \( (\ast) \) with \( k = 1 \) and \( j = 1 \) gives \( c_p(1) \ge r \), while \( c_p(1) \le r \) always. Hence \( r = \max_p c_p(1) \). Next, for each \( p \) and each \( j \), counting the \( k \ge 1 \) for which \( (\ast) \) holds gives
 \[
@@ -334,13 +334,13 @@ Let \( \A, \B \in M_n(F) \) with \( n \ge 1 \). The following are equivalent:
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (d). If \( \B = \P^{-1}\A \P \), then \( p(\B)^k = \P^{-1}p(\A)^k\P \) (@prp-similarity-invariants (c)), so the two have the same rank (@prp-similarity-invariants (a)) and hence the same nullity (@thm-rank-nullity-matrix).
+(a) \( \imp \) (d). If \( \B = \P^{-1}\A \P \), then \( p(\B)^k = \P^{-1}p(\A)^k\P \) (@prp-similarity-invariants (c)), so the two have the same rank (@prp-similarity-invariants (a)) and hence the same nullity (@thm-rank-nullity-matrix).
 
-(d) \( \Rightarrow \) (b). By @cor-invariant-factors-unique (c), the invariant factors of a matrix are computed from the numbers \( \dim\ker p(\cdot)^{k} \) alone: those numbers give the counts \( c_p(k) \), which give the length \( r \) and the exponents \( v_p(d_j) \). Equal numbers therefore give equal invariant factors.
+(d) \( \imp \) (b). By @cor-invariant-factors-unique (c), the invariant factors of a matrix are computed from the numbers \( \dim\ker p(\cdot)^{k} \) alone: those numbers give the counts \( c_p(k) \), which give the length \( r \) and the exponents \( v_p(d_j) \). Equal numbers therefore give equal invariant factors.
 
-(b) \( \Leftrightarrow \) (c). The elementary divisors are the prime powers in the factorizations of the invariant factors (@def-invariant-factors), so (b) \( \Rightarrow \) (c). Conversely, \( c_p(k) \) is the number of elementary divisors of the form \( p^{f} \) with \( f \ge k \) (@cor-invariant-factors-unique (b) and (c)), so the list of elementary divisors determines every \( c_p(k) \), hence the invariant factors by @cor-invariant-factors-unique (c); so (c) \( \Rightarrow \) (b).
+(b) \( \eqv \) (c). The elementary divisors are the prime powers in the factorizations of the invariant factors (@def-invariant-factors), so (b) \( \imp \) (c). Conversely, \( c_p(k) \) is the number of elementary divisors of the form \( p^{f} \) with \( f \ge k \) (@cor-invariant-factors-unique (b) and (c)), so the list of elementary divisors determines every \( c_p(k) \), hence the invariant factors by @cor-invariant-factors-unique (c); so (c) \( \imp \) (b).
 
-(b) \( \Rightarrow \) (a). Both matrices are similar to \( \C(d_1) \oplus \dots \oplus \C(d_r) \) (@thm-rational-canonical-form), and similarity is an equivalence relation (@exm-similarity).
+(b) \( \imp \) (a). Both matrices are similar to \( \C(d_1) \oplus \dots \oplus \C(d_r) \) (@thm-rational-canonical-form), and similarity is an equivalence relation (@exm-similarity).
 :::
 
 So the invariant factors are a **complete set of similarity invariants over every field**, which is the promise of Chapter 7 kept in full; @cor-similar-iff-same-jordan-form was the special case in which \( p_{\A} \) splits. Counting similarity classes becomes counting divisibility chains: over any field, the classes of \( n \times n \) matrices with a given characteristic polynomial \( p \) correspond to the ways of writing \( p = d_1\cdots d_r \) with \( d_1 \mid \dots \mid d_r \) monic and non-constant.
@@ -410,7 +410,7 @@ Let \( K \) be a subfield of \( L \) and let \( \A, \B \in M_n(K) \), \( n \ge 1
 \[
 \begin{aligned}
 &\A = \Q^{-1}\B \Q \ \text{ for some invertible } \Q \in M_n(L) \\
-&\qquad \implies \A = \P^{-1}\B \P \ \text{ for some invertible } \P \in M_n(K) .
+&\qquad \imp \A = \P^{-1}\B \P \ \text{ for some invertible } \P \in M_n(K) .
 \end{aligned}
 \]
 :::
@@ -424,7 +424,7 @@ Let \( p \in K[x] \) be monic irreducible and \( k \ge 1 \). The matrices \( p(\
 \[
 \dim\ker p(\A)^{k} = n - \rank p(\A)^k = n - \rank p(\B)^k = \dim\ker p(\B)^{k}
 \]
-over \( K \), by @thm-rank-nullity-matrix. As \( p \) and \( k \) were arbitrary, @cor-similar-iff-same-invariant-factors ((d) \( \Rightarrow \) (a)) gives \( \A \sim \B \) over \( K \).
+over \( K \), by @thm-rank-nullity-matrix. As \( p \) and \( k \) were arbitrary, @cor-similar-iff-same-invariant-factors ((d) \( \imp \) (a)) gives \( \A \sim \B \) over \( K \).
 :::
 
 The invariant factors are computed in \( K[x] \) and never need a root; that is the whole reason. Note what the corollary does **not** say: the invariant factors themselves do change with the field, since the irreducible polynomials do. Over \( \nQ \) the matrix \( \C\big((x^2+1)^2\big) \) has the single invariant factor \( (x^2+1)^2 \) and the single elementary divisor \( (x^2+1)^2 \); over \( \nC \) its invariant factor is unchanged, but its elementary divisors are \( (x-i)^2 \) and \( (x+i)^2 \), and its Jordan form is \( \J_2(i) \oplus \J_2(-i) \). What is field-independent is the **answer to the similarity question**, not the bookkeeping.
@@ -693,9 +693,9 @@ Let \( \A \in M_n(F) \) with \( n \ge 1 \).
 ::::
 
 ::: {.solution}
-(a) \( (\Leftarrow) \) If \( m_{\A} = p_{\A} \), then \( \A \) is cyclic (@thm-cyclic-iff-min-equals-char) and, in the basis generated by a cyclic vector, its matrix is \( \C(m_{\A}) = \C(p_{\A}) \); so \( \A \sim \C(p_{\A}) \) (@thm-similar-iff-same-operator).
+(a) \( (\impby) \) If \( m_{\A} = p_{\A} \), then \( \A \) is cyclic (@thm-cyclic-iff-min-equals-char) and, in the basis generated by a cyclic vector, its matrix is \( \C(m_{\A}) = \C(p_{\A}) \); so \( \A \sim \C(p_{\A}) \) (@thm-similar-iff-same-operator).
 
-\( (\Rightarrow) \) Suppose \( \A \sim \C(q) \) for some monic \( q \). By @thm-companion-char-min, \( m_{\C(q)} = p_{\C(q)} = q \). Similar matrices share both polynomials (@thm-charpoly-similarity-invariant, @thm-minimal-polynomial-similarity), so \( m_{\A} = p_{\A} = q \), and the companion matrix is \( \C(p_{\A}) \).
+\( (\imp) \) Suppose \( \A \sim \C(q) \) for some monic \( q \). By @thm-companion-char-min, \( m_{\C(q)} = p_{\C(q)} = q \). Similar matrices share both polynomials (@thm-charpoly-similarity-invariant, @thm-minimal-polynomial-similarity), so \( m_{\A} = p_{\A} = q \), and the companion matrix is \( \C(p_{\A}) \).
 
 (b) By @thm-rational-canonical-form the form has one block exactly when \( r = 1 \), that is, when \( d_1 = m_{\A} = p_{\A} \) (@thm-cyclic-decomposition (b), (c)). Now apply (a).
 

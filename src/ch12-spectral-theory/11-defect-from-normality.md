@@ -42,13 +42,13 @@ By @cor-schur-matrix there are a unitary \( \U \) and an upper triangular \( \T 
 \]{#eq-schur-split}
 The second sum is a sum of non-negative reals, so it is \( \ge 0 \), and the inequality follows. Moreover equality holds if and only if that sum is \( 0 \), which happens if and only if \( t_{ij} = 0 \) for all \( i < j \), that is, if and only if **this** \( \T \) is diagonal.
 
-\( (\Leftarrow) \) Suppose \( \A \) is normal. Then so is \( \T = \U^{*}\A\U \): using \( \U\U^{*} = \I \) in the middle of each product,
+\( (\impby) \) Suppose \( \A \) is normal. Then so is \( \T = \U^{*}\A\U \): using \( \U\U^{*} = \I \) in the middle of each product,
 \[
 \T^{*}\T = \U^{*}\A^{*}\A\U = \U^{*}\A\A^{*}\U = \T\T^{*} .
 \]
 A normal upper triangular matrix is diagonal (@lem-triangular-normal-diagonal), so \( \T \) is diagonal and @eq-schur-split gives equality.
 
-\( (\Rightarrow) \) Suppose equality holds. Then, as noted, \( \T \) is diagonal, so \( \A = \U\T\U^{*} \) exhibits \( \A \) as unitarily diagonalizable, and @cor-spectral-complex-matrix makes \( \A \) normal.
+\( (\imp) \) Suppose equality holds. Then, as noted, \( \T \) is diagonal, so \( \A = \U\T\U^{*} \) exhibits \( \A \) as unitarily diagonalizable, and @cor-spectral-complex-matrix makes \( \A \) normal.
 
 This proves the inequality and both halves of the equality case.
 :::
@@ -266,9 +266,9 @@ both of which are Hermitian, with \( \A = \H + i\K \). The following are equival
 ::: {.proof}
 Let \( T = T_{\A} \) on \( \nC^n \) with its standard inner product, for which the standard basis is orthonormal; then \( T^{*} = T_{\A^{*}} \) by @thm-matrix-of-adjoint, and \( T \) is normal exactly when \( \A \) is.
 
-(a), (b), (c) and (d) are equivalent by @thm-normal-characterizations applied to \( T \), whose four conditions are these four read for \( T \) instead of \( \A \). (a) \( \Leftrightarrow \) (e) is @thm-spectral-complex, again for \( T \). (a) \( \Leftrightarrow \) (f) is @cor-spectral-complex-matrix. (a) \( \Leftrightarrow \) (h) is @thm-normal-trace-criterion, since \( \norm{\A}_F^2 = \tr(\A^{*}\A) \). (a) \( \Rightarrow \) (g) is @cor-normal-commuting-poly, applied to \( T \) and read back as matrices.
+(a), (b), (c) and (d) are equivalent by @thm-normal-characterizations applied to \( T \), whose four conditions are these four read for \( T \) instead of \( \A \). (a) \( \eqv \) (e) is @thm-spectral-complex, again for \( T \). (a) \( \eqv \) (f) is @cor-spectral-complex-matrix. (a) \( \eqv \) (h) is @thm-normal-trace-criterion, since \( \norm{\A}_F^2 = \tr(\A^{*}\A) \). (a) \( \imp \) (g) is @cor-normal-commuting-poly, applied to \( T \) and read back as matrices.
 
-It remains to prove (g) \( \Rightarrow \) (a). Suppose \( \A^{*} = p(\A) \) with \( p = c_0 + c_1x + \dots + c_dx^d \). Every power of \( \A \) commutes with \( \A \), hence so does any linear combination of powers:
+It remains to prove (g) \( \imp \) (a). Suppose \( \A^{*} = p(\A) \) with \( p = c_0 + c_1x + \dots + c_dx^d \). Every power of \( \A \) commutes with \( \A \), hence so does any linear combination of powers:
 \[
 p(\A)\A = \sum_{k=0}^{d} c_k\A^{k+1} = \A\,p(\A) .
 \]
@@ -307,7 +307,7 @@ The operator versions of (a)–(g) hold verbatim on any finite-dimensional compl
 
 (e) False. The matrices \( \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \) and \( \diag(1, 2) \) are similar, since the first is diagonalizable with eigenvalues \( 1 \) and \( 2 \), yet their defects are \( 1 \) and \( 0 \). What is true is that \( \Delta \) is unchanged by **unitary** similarity; see @exr-defect-from-normality-c1.
 
-(f) That the Frobenius norm is unchanged by unitary factors (@lem-frobenius-unitarily-invariant), so that \( \norm{\A}_F = \norm{\T}_F \); and that a normal upper triangular matrix is diagonal (@lem-triangular-normal-diagonal), which is what makes the equality case work in the direction \( (\Leftarrow) \).
+(f) That the Frobenius norm is unchanged by unitary factors (@lem-frobenius-unitarily-invariant), so that \( \norm{\A}_F = \norm{\T}_F \); and that a normal upper triangular matrix is diagonal (@lem-triangular-normal-diagonal), which is what makes the equality case work in the direction \( (\impby) \).
 :::
 
 ### B. Practice

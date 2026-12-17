@@ -53,9 +53,9 @@ Let \( \A \in M_m(\nC) \), \( \B \in M_n(\nC) \), and \( \K = \I_n \otimes \A - 
 
 ::: {.enumerate options="label=(\alph*)"}
 1. The minimum defining \( \operatorname{sep}_F(\A, \B) \) exists, and \( \operatorname{sep}_F(\A, \B) = \sigma_{mn}(\K) \), the smallest singular value of \( \K \).
-2. \( \operatorname{sep}_F(\A, \B) > 0 \) if and only if \( \spec(\A) \cap \spec(\B) = \varnothing \).
+2. \( \operatorname{sep}_F(\A, \B) > 0 \) if and only if \( \spec(\A) \cap \spec(\B) = \emptyset \).
 3. \( \operatorname{sep}_F(\A, \B) \le \min_{i,j}\lvert\lambda_i - \mu_j\rvert \).
-4. If \( \spec(\A) \cap \spec(\B) = \varnothing \), then for every \( \C \) the unique solution of \( \A\X - \X\B = \C \) satisfies
+4. If \( \spec(\A) \cap \spec(\B) = \emptyset \), then for every \( \C \) the unique solution of \( \A\X - \X\B = \C \) satisfies
    \[
    \norm{\X}_F \le \frac{\norm{\C}_F}{\operatorname{sep}_F(\A, \B)} ,
    \]
@@ -72,7 +72,7 @@ Part (a) is the isometry \( \vecop \) plus the fact that the smallest stretch of
 ::: {.proof}
 (a) Let \( \X \in M_{m \times n}(\nC) \) and \( \x = \vecop\X \). The entries of \( \x \) are those of \( \X \), so \( \norm{\x}_2 = \norm{\X}_F \), and likewise \( \norm{\A\X - \X\B}_F = \norm{\K\x}_2 \) by @eq-sylvester-kronecker. Since \( \vecop \) is a bijection from \( M_{m \times n}(\nC) \) onto \( \nC^{mn} \) (@def-vec-operator), the set whose minimum defines \( \operatorname{sep}_F(\A, \B) \) equals \( \{\norm{\K\x}_2 : \norm{\x}_2 = 1\} \). By @lem-stretch-in-singular-coordinates (b) with \( k \) equal to the size \( mn \) of \( \K \), the head subspace is all of \( \nC^{mn} \), and the minimum of \( \norm{\K\x}/\norm{\x} \) over \( \x \ne \0 \) exists and equals \( \sigma_{mn}(\K) \). Restricting to unit vectors changes nothing, since the quotient is unchanged when \( \x \) is scaled.
 
-(b) By @thm-svd, the number of non-zero singular values of \( \K \) is \( \rank\K \). Since \( \sigma_{mn}(\K) \) is the smallest, it is non-zero exactly when all \( mn \) of them are, that is, when \( \rank\K = mn \), which says that \( \K \) is invertible (@thm-invertible-tfae-det (d)). By @eq-sylvester-kronecker, \( \K \) is invertible exactly when \( \cS \) is, and by @thm-sylvester-equation ((a) \( \Leftrightarrow \) (b)) that happens exactly when \( \spec(\A) \cap \spec(\B) = \varnothing \). Combining with (a) proves (b).
+(b) By @thm-svd, the number of non-zero singular values of \( \K \) is \( \rank\K \). Since \( \sigma_{mn}(\K) \) is the smallest, it is non-zero exactly when all \( mn \) of them are, that is, when \( \rank\K = mn \), which says that \( \K \) is invertible (@thm-invertible-tfae-det (d)). By @eq-sylvester-kronecker, \( \K \) is invertible exactly when \( \cS \) is, and by @thm-sylvester-equation ((a) \( \eqv \) (b)) that happens exactly when \( \spec(\A) \cap \spec(\B) = \emptyset \). Combining with (a) proves (b).
 
 (c) Fix \( i, j \). Choose an eigenvector \( \x \) of \( \A \) for \( \lambda_i \), and, by @prp-left-eigenvectors-transpose (b), a left eigenvector \( \y \) of \( \B \) for \( \mu_j \), so that \( \y\tp\B = \mu_j\y\tp \) (@def-left-eigenvector). Scale both to length \( 1 \), and put \( \X = \x\y\tp \). Its \( (p, q) \) entry is \( x_py_q \), so
 \[
@@ -229,7 +229,7 @@ The **singular-pair trick.** A single pair of vectors sees the whole spectral no
 :::
 
 ::: {.proof}
-**Existence and uniqueness.** Let \( \lambda \in \spec(\A) \) with unit eigenvector \( \x \). Then \( \lambda = \inner{\A\x}{\x} \ge \alpha \), because \( \inner{(\A - \alpha\I_m)\x}{\x} \ge 0 \) by @def-positive-semidefinite and @def-loewner-order. Likewise every \( \mu \in \spec(\B) \) satisfies \( \mu \le \beta < \alpha \). So \( \spec(\A) \cap \spec(\B) = \varnothing \), and @thm-sylvester-equation gives exactly one solution \( \X \).
+**Existence and uniqueness.** Let \( \lambda \in \spec(\A) \) with unit eigenvector \( \x \). Then \( \lambda = \inner{\A\x}{\x} \ge \alpha \), because \( \inner{(\A - \alpha\I_m)\x}{\x} \ge 0 \) by @def-positive-semidefinite and @def-loewner-order. Likewise every \( \mu \in \spec(\B) \) satisfies \( \mu \le \beta < \alpha \). So \( \spec(\A) \cap \spec(\B) = \emptyset \), and @thm-sylvester-equation gives exactly one solution \( \X \).
 
 **The spectral norm.** Put \( s = \norm{\X}_2 \), which equals \( \sigma_1(\X) \) by @thm-operator-norm-formulas (c). If \( s = 0 \) there is nothing to prove. Otherwise \( \X \) has rank at least \( 1 \), and @thm-svd with @eq-singular-vector-pairing (for \( i = 1 \)) gives unit vectors \( \u \in \nC^m \) and \( \v \in \nC^n \) with
 \[
@@ -323,7 +323,7 @@ The reason is visible: \( \C \) is an eigenvector of \( \S \) for its smallest e
 
 (c) True. For every \( \X \), \( (\A + c\I_m)\X - \X(\B + c\I_n) = \A\X + c\X - \X\B - c\X = \A\X - \X\B \), so the two minima are taken over the same set of values.
 
-(d) If \( \spec(\A) \cap \spec(\B) = \varnothing \), the unique solution satisfies \( \norm{\X}_F \le \norm{\C}_F/\operatorname{sep}_F(\A, \B) \), and equality holds for some \( \C \ne \0 \) (@prp-sep-properties (d)).
+(d) If \( \spec(\A) \cap \spec(\B) = \emptyset \), the unique solution satisfies \( \norm{\X}_F \le \norm{\C}_F/\operatorname{sep}_F(\A, \B) \), and equality holds for some \( \C \ne \0 \) (@prp-sep-properties (d)).
 
 (e) By \( \u^{*} \) on the left and \( \v \) on the right, where \( \u, \v \) are unit vectors with \( \X\v = s\u \) and \( \X^{*}\u = s\v \), \( s = \norm{\X}_2 \). The hypotheses give \( \u^{*}\A\u \ge \alpha \) and \( \v^{*}\B\v \le \beta \), which make \( \u^{*}\C\v = s(\u^{*}\A\u - \v^{*}\B\v) \) at least \( s(\alpha - \beta) \).
 :::

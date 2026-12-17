@@ -20,13 +20,13 @@ Let \( \A, \B \in M_{m \times n}(F) \) with \( F = \nR \) or \( \nC \), and let 
 :::
 
 ::: {.idea}
-(a) \( \Rightarrow \) (b) is the dictionary of Sections 3 and 4 read in one direction: a unitarily invariant norm is a symmetric gauge evaluated at the singular values, and a symmetric gauge is monotone under weak majorization of non-negative vectors. For (b) \( \Rightarrow \) (a) we need, for each \( k \), a unitarily invariant norm that computes the \( k \)-th running total. The Ky Fan \( k \)-norm is exactly that, so the \( p \) inequalities in (a) are \( p \) of the infinitely many inequalities in (b).
+(a) \( \imp \) (b) is the dictionary of Sections 3 and 4 read in one direction: a unitarily invariant norm is a symmetric gauge evaluated at the singular values, and a symmetric gauge is monotone under weak majorization of non-negative vectors. For (b) \( \imp \) (a) we need, for each \( k \), a unitarily invariant norm that computes the \( k \)-th running total. The Ky Fan \( k \)-norm is exactly that, so the \( p \) inequalities in (a) are \( p \) of the infinitely many inequalities in (b).
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (b). Let \( \uinorm{\cdot} \) be a unitarily invariant norm and let \( \Phi \) be its symmetric gauge, so that \( \uinorm{\M} = \Phi(\sigma(\M)) \) for every \( \M \) (@thm-von-neumann-correspondence). The vectors \( \sigma(\A) \) and \( \sigma(\B) \) have non-negative entries (@def-singular-values), so @thm-gauge-monotone-under-majorization (b) applies to the hypothesis \( \sigma(\A) \prec_w \sigma(\B) \) and gives \( \Phi(\sigma(\A)) \le \Phi(\sigma(\B)) \), which is \( \uinorm{\A} \le \uinorm{\B} \).
+(a) \( \imp \) (b). Let \( \uinorm{\cdot} \) be a unitarily invariant norm and let \( \Phi \) be its symmetric gauge, so that \( \uinorm{\M} = \Phi(\sigma(\M)) \) for every \( \M \) (@thm-von-neumann-correspondence). The vectors \( \sigma(\A) \) and \( \sigma(\B) \) have non-negative entries (@def-singular-values), so @thm-gauge-monotone-under-majorization (b) applies to the hypothesis \( \sigma(\A) \prec_w \sigma(\B) \) and gives \( \Phi(\sigma(\A)) \le \Phi(\sigma(\B)) \), which is \( \uinorm{\A} \le \uinorm{\B} \).
 
-(b) \( \Rightarrow \) (a). Fix \( k \in \{1, \dots, p\} \). Section 3's \( k \)-th Ky Fan gauge \( \Phi_k(\x) = \sum_{i\le k}\lvert x\rvert^{\downarrow}_i \) (@def-ky-fan-gauge) is a symmetric gauge function, so by @thm-von-neumann-correspondence
+(b) \( \imp \) (a). Fix \( k \in \{1, \dots, p\} \). Section 3's \( k \)-th Ky Fan gauge \( \Phi_k(\x) = \sum_{i\le k}\lvert x\rvert^{\downarrow}_i \) (@def-ky-fan-gauge) is a symmetric gauge function, so by @thm-von-neumann-correspondence
 \[
 \uinorm{\M}_{(k)} \coloneqq \Phi_k(\sigma(\M)) = \sum_{i=1}^{k}\sigma_i(\M)
 \]
@@ -257,7 +257,7 @@ The failure is not an accident of the example. Take \( \B = -\A \) for any \( \A
 ::::
 
 ::: {.solution}
-(a) For \( \A, \B \) of the same size, \( \sigma(\A) \prec_w \sigma(\B) \) if and only if \( \uinorm{\A} \le \uinorm{\B} \) for every unitarily invariant norm. The direction (b) \( \Rightarrow \) (a) is the one needing new input, and it is proved by applying the hypothesis to the Ky Fan \( k \)-norms.
+(a) For \( \A, \B \) of the same size, \( \sigma(\A) \prec_w \sigma(\B) \) if and only if \( \uinorm{\A} \le \uinorm{\B} \) for every unitarily invariant norm. The direction (b) \( \imp \) (a) is the one needing new input, and it is proved by applying the hypothesis to the Ky Fan \( k \)-norms.
 
 (b) \( \uinorm{\M}_{(k)} = \sum_{i\le k}\sigma_i(\M) \) (@def-ky-fan-norm). It is the unitarily invariant norm attached by @thm-von-neumann-correspondence to the \( k \)-th Ky Fan gauge @def-ky-fan-gauge, evaluated at \( \sigma(\M) \).
 

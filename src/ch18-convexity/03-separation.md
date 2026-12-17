@@ -63,21 +63,21 @@ Then \( \y_0 \in K \), and \( K \) is bounded, since \( \norm{\y} \le \norm{\x} 
 \]
 for every \( k \); the right-hand side tends to \( R \), and a non-strict inequality survives a limit, so \( \norm{\x - \y} \le R \). By @cor-closed-bounded-compact, the form in which Chapter 16 carried **the compactness of closed bounded sets, fact (A3) of Chapter 16's introduction**, over to every finite-dimensional space, \( K \) is compact. The function \( f(\y) = \norm{\x - \y} \) is continuous, since \( \lvert f(\y) - f(\y')\rvert \le \norm{\y - \y'} \) by @lem-reverse-triangle-norm. By **the extreme value theorem, fact (A4) of Chapter 16's introduction**, \( f \) attains a minimum on \( K \) at some \( \p \in K \). Every \( \y \in C \setminus K \) has \( f(\y) > R \ge f(\p) \). So \( \norm{\x - \p} \le \norm{\x - \y} \) for every \( \y \in C \).
 
-*(b), \( (\Rightarrow) \).* Let \( \p \) be a nearest point and let \( \y \in C \). For \( 0 < t \le 1 \), the point \( \p + t(\y - \p) = (1 - t)\p + t\y \) lies in \( C \) by @def-convex-set. Hence, expanding with @thm-norm-properties (c) over \( \nR \),
+*(b), \( (\imp) \).* Let \( \p \) be a nearest point and let \( \y \in C \). For \( 0 < t \le 1 \), the point \( \p + t(\y - \p) = (1 - t)\p + t\y \) lies in \( C \) by @def-convex-set. Hence, expanding with @thm-norm-properties (c) over \( \nR \),
 \[
 \norm{\x - \p}^2 \le \norm{(\x - \p) - t(\y - \p)}^2
 = \norm{\x - \p}^2 - 2t\inner{\x - \p}{\y - \p} + t^2\norm{\y - \p}^2 .
 \]
 Cancel \( \norm{\x - \p}^2 \) and divide by \( 2t > 0 \): \( \inner{\x - \p}{\y - \p} \le \tfrac{t}{2}\norm{\y - \p}^2 \). This holds for every \( t = 1/k \), and letting \( k \to \infty \) gives @eq-variational-inequality.
 
-*(b), \( (\Leftarrow) \), and uniqueness.* Let \( \p \in C \) satisfy @eq-variational-inequality, and let \( \y \in C \). The same expansion with \( t = 1 \) gives
+*(b), \( (\impby) \), and uniqueness.* Let \( \p \in C \) satisfy @eq-variational-inequality, and let \( \y \in C \). The same expansion with \( t = 1 \) gives
 \[
 \begin{aligned}
 \norm{\x - \y}^2 &= \norm{\x - \p}^2 - 2\inner{\x - \p}{\y - \p} + \norm{\y - \p}^2 \\
 &\ge \norm{\x - \p}^2 + \norm{\y - \p}^2 .
 \end{aligned} \tag{$\ast$}
 \]
-So \( \norm{\x - \y} \ge \norm{\x - \p} \), and \( \p \) is a nearest point. Finally, the nearest point \( \p \) found in the existence step satisfies @eq-variational-inequality by \( (\Rightarrow) \), so \( (\ast) \) applies to it; for \( \y \in C \) with \( \y \ne \p \) it gives \( \norm{\x - \y}^2 \ge \norm{\x - \p}^2 + \norm{\y - \p}^2 > \norm{\x - \p}^2 \), and \( \y \) is not a nearest point. This proves the theorem.
+So \( \norm{\x - \y} \ge \norm{\x - \p} \), and \( \p \) is a nearest point. Finally, the nearest point \( \p \) found in the existence step satisfies @eq-variational-inequality by \( (\imp) \), so \( (\ast) \) applies to it; for \( \y \in C \) with \( \y \ne \p \) it gives \( \norm{\x - \y}^2 \ge \norm{\x - \p}^2 + \norm{\y - \p}^2 > \norm{\x - \p}^2 \), and \( \y \) is not a nearest point. This proves the theorem.
 :::
 
 The inequality \( (\ast) \) is Pythagoras with the equality relaxed to an inequality. That is exactly the relation with Chapter 11, and it deserves to be said precisely.
@@ -127,7 +127,7 @@ Where did the proof of @thm-nearest-point use that \( C \) is closed, and where 
 :::
 
 ::: {.solution}
-Closedness was used in the existence step, to make \( K \) closed and hence compact; the open disc fails there, since the minimizing candidates converge to a point outside it. Convexity was used in \( (\Rightarrow) \), to know that \( (1 - t)\p + t\y \in C \), and uniqueness rests on that step. The circle fails there: with \( \x = \0 \), \( \p = \e_1 \) and \( \y = -\e_1 \), \( \inner{\x - \p}{\y - \p} = 2 > 0 \).
+Closedness was used in the existence step, to make \( K \) closed and hence compact; the open disc fails there, since the minimizing candidates converge to a point outside it. Convexity was used in \( (\imp) \), to know that \( (1 - t)\p + t\y \in C \), and uniqueness rests on that step. The circle fails there: with \( \x = \0 \), \( \p = \e_1 \) and \( \y = -\e_1 \), \( \inner{\x - \p}{\y - \p} = 2 > 0 \).
 :::
 
 ::: {.warning}
@@ -199,10 +199,10 @@ A point on the edge of \( C \) cannot be cut off, because it belongs to \( C \).
 ::: {#def-interior-point}
 [Interior Point, Closure, Boundary Point]
 
-Let \( S \subseteq V \). A point \( \x \in V \) is an **interior point** of \( S \) if there is a real \( r > 0 \) such that **every** \( \y \) with \( \norm{\y - \x} < r \) lies in \( S \); the set of interior points is written \( \interior{S} \). The **closure** \( \closure{S} \) of \( S \) is the set of limits of all convergent sequences of points of \( S \). A **boundary point** of \( S \) is a point of \( \closure{S} \) that is not an interior point of \( S \).
+Let \( S \subseteq V \). A point \( \x \in V \) is an **interior point** of \( S \) if there is a real \( r > 0 \) such that **every** \( \y \) with \( \norm{\y - \x} < r \) lies in \( S \); the set of interior points is written \( \interior{S} \). The **closure** \( \clos{S} \) of \( S \) is the set of limits of all convergent sequences of points of \( S \). A **boundary point** of \( S \) is a point of \( \clos{S} \) that is not an interior point of \( S \).
 :::
 
-Constant sequences show \( S \subseteq \closure{S} \), and by @def-closed-set, \( S \) is closed exactly when \( \closure{S} = S \). By @thm-norm-equivalence neither notion depends on the norm used: a ball of radius \( r \) for one norm contains a ball of positive radius for any other. For the closed unit disc of \( \nR^2 \), the interior points are those with \( \norm{\x} < 1 \), and the boundary points form the unit circle. A segment in \( \nR^2 \) has no interior points at all, so every one of its points is a boundary point; that is the case the next lemma isolates.
+Constant sequences show \( S \subseteq \clos{S} \), and by @def-closed-set, \( S \) is closed exactly when \( \clos{S} = S \). By @thm-norm-equivalence neither notion depends on the norm used: a ball of radius \( r \) for one norm contains a ball of positive radius for any other. For the closed unit disc of \( \nR^2 \), the interior points are those with \( \norm{\x} < 1 \), and the boundary points form the unit circle. A segment in \( \nR^2 \) has no interior points at all, so every one of its points is a boundary point; that is the case the next lemma isolates.
 
 ::: {#lem-convex-solid-or-flat}
 [A Convex Set Is Solid or Flat]
@@ -240,8 +240,8 @@ The second ingredient says that from an interior point one can see the whole clo
 Let \( C \subseteq V \) be convex.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \closure{C} \) is closed and convex.
-2. If \( \z \in \interior{C} \), \( \w \in \closure{C} \) and \( 0 < t \le 1 \), then \( (1 - t)\w + t\z \in \interior{C} \).
+1. \( \clos{C} \) is closed and convex.
+2. If \( \z \in \interior{C} \), \( \w \in \clos{C} \) and \( 0 < t \le 1 \), then \( (1 - t)\w + t\z \in \interior{C} \).
 :::
 :::
 
@@ -250,7 +250,7 @@ Part (a) pushes limits through: a limit of limits is a limit, and a convex combi
 :::
 
 ::: {.proof}
-(a) Let \( \x_k \in \closure{C} \) with \( \x_k \to \x \). Each \( \x_k \) is a limit of points of \( C \), so there is \( \c_k \in C \) with \( \norm{\c_k - \x_k} < 1/k \). Then \( \norm{\c_k - \x} \le 1/k + \norm{\x_k - \x} \to 0 \), so \( \x \in \closure{C} \). For convexity, let \( \x = \lim\c_k \) and \( \y = \lim\d_k \) with \( \c_k, \d_k \in C \), and \( 0 \le s \le 1 \). The points \( s\c_k + (1 - s)\d_k \) lie in \( C \) and converge to \( s\x + (1 - s)\y \), by @cor-triangle-inequality, so that point lies in \( \closure{C} \).
+(a) Let \( \x_k \in \clos{C} \) with \( \x_k \to \x \). Each \( \x_k \) is a limit of points of \( C \), so there is \( \c_k \in C \) with \( \norm{\c_k - \x_k} < 1/k \). Then \( \norm{\c_k - \x} \le 1/k + \norm{\x_k - \x} \to 0 \), so \( \x \in \clos{C} \). For convexity, let \( \x = \lim\c_k \) and \( \y = \lim\d_k \) with \( \c_k, \d_k \in C \), and \( 0 \le s \le 1 \). The points \( s\c_k + (1 - s)\d_k \) lie in \( C \) and converge to \( s\x + (1 - s)\y \), by @cor-triangle-inequality, so that point lies in \( \clos{C} \).
 
 (b) Take \( \rho > 0 \) with every point within distance \( \rho \) of \( \z \) in \( C \), and put \( \p = (1 - t)\w + t\z \). If \( t = 1 \) then \( \p = \z \) and there is nothing to prove, so let \( t < 1 \). Choose \( \w' \in C \) with \( (1 - t)\norm{\w - \w'} < t\rho/2 \), possible because \( \w \) is a limit of points of \( C \). Let \( \norm{\q - \p} < t\rho/2 \), and put \( \z' = \bigl(\q - (1 - t)\w'\bigr)/t \), so that \( \q = (1 - t)\w' + t\z' \). Since \( \p = (1 - t)\w + t\z \),
 \[
@@ -260,7 +260,7 @@ Part (a) pushes limits through: a limit of limits is a limit, and a convex combi
 Hence \( \z' \in C \), and \( \q \in C \) by @def-convex-set. So every point within \( t\rho/2 \) of \( \p \) lies in \( C \), and \( \p \in \interior{C} \).
 :::
 
-Now the theorem. It asks only that \( \x_0 \) not be an interior point, which covers the boundary points of \( C \) and also the points outside \( \closure{C} \).
+Now the theorem. It asks only that \( \x_0 \) not be an interior point, which covers the boundary points of \( C \) and also the points outside \( \clos{C} \).
 
 ::: {#thm-supporting-hyperplane}
 [Supporting Hyperplane Theorem]
@@ -273,7 +273,7 @@ If moreover \( \x_0 \in C \), the affine hyperplane \( \{\y : \inner{\a}{\y} = \
 :::
 
 ::: {.idea}
-Approach \( \x_0 \) from outside \( \closure{C} \) and cut off each approximating point with @thm-separation-point. The normal vectors, scaled to length \( 1 \), live on the compact unit sphere, so a subsequence converges, and in the limit the strict inequalities become the non-strict one we want. The only thing that could go wrong is that there are no points outside \( \closure{C} \) near \( \x_0 \). @lem-convex-solid-or-flat and @lem-closure-convex rule that out: if \( C \) is flat, its own hyperplane serves; if \( C \) is solid, pushing \( \x_0 \) directly away from an interior point leaves \( \closure{C} \) at once.
+Approach \( \x_0 \) from outside \( \clos{C} \) and cut off each approximating point with @thm-separation-point. The normal vectors, scaled to length \( 1 \), live on the compact unit sphere, so a subsequence converges, and in the limit the strict inequalities become the non-strict one we want. The only thing that could go wrong is that there are no points outside \( \clos{C} \) near \( \x_0 \). @lem-convex-solid-or-flat and @lem-closure-convex rule that out: if \( C \) is flat, its own hyperplane serves; if \( C \) is solid, pushing \( \x_0 \) directly away from an interior point leaves \( \clos{C} \) at once.
 :::
 
 ::: {.proof}
@@ -281,11 +281,11 @@ If \( C = \emptyset \), any non-zero \( \a \) works, and one exists because \( V
 
 *Case 1: \( C \) has no interior point.* By @lem-convex-solid-or-flat there are \( \a \ne \0 \) and \( c \) with \( \inner{\a}{\y} = c \) for all \( \y \in C \). If \( \inner{\a}{\x_0} \ge c \), then \( \a \) works. Otherwise \( -\a \) works, since \( \inner{-\a}{\y} = -c < -\inner{\a}{\x_0} \).
 
-*Case 2: \( C \) has an interior point \( \z \).* For \( k \ge 1 \) let \( \x_k = \x_0 + \tfrac1k(\x_0 - \z) \). We claim \( \x_k \notin \closure{C} \). Indeed, with \( t = \tfrac{1}{k+1} \),
+*Case 2: \( C \) has an interior point \( \z \).* For \( k \ge 1 \) let \( \x_k = \x_0 + \tfrac1k(\x_0 - \z) \). We claim \( \x_k \notin \clos{C} \). Indeed, with \( t = \tfrac{1}{k+1} \),
 \[
 (1 - t)\x_k + t\z = \tfrac{k}{k+1}\x_0 + \tfrac{1}{k+1}(\x_0 - \z) + \tfrac{1}{k+1}\z = \x_0 ,
 \]
-so if \( \x_k \) were in \( \closure{C} \), then \( \x_0 \) would be an interior point of \( C \) by @lem-closure-convex (b), contrary to the hypothesis. By @lem-closure-convex (a), \( \closure{C} \) is non-empty, closed and convex, so @thm-separation-point, applied to \( \closure{C} \) and \( \x_k \), gives \( \b_k \ne \0 \) with \( \inner{\b_k}{\y} \le \inner{\b_k}{\x_k} \) for all \( \y \in \closure{C} \), in particular for all \( \y \in C \). Put \( \a_k = \b_k/\norm{\b_k} \), a unit vector satisfying the same inequality.
+so if \( \x_k \) were in \( \clos{C} \), then \( \x_0 \) would be an interior point of \( C \) by @lem-closure-convex (b), contrary to the hypothesis. By @lem-closure-convex (a), \( \clos{C} \) is non-empty, closed and convex, so @thm-separation-point, applied to \( \clos{C} \) and \( \x_k \), gives \( \b_k \ne \0 \) with \( \inner{\b_k}{\y} \le \inner{\b_k}{\x_k} \) for all \( \y \in \clos{C} \), in particular for all \( \y \in C \). Put \( \a_k = \b_k/\norm{\b_k} \), a unit vector satisfying the same inequality.
 
 The unit sphere of \( V \) is compact by @cor-closed-bounded-compact, which rests on **fact (A3) of Chapter 16's introduction**. So a subsequence \( (\a_{k_j}) \) converges to some \( \a \) with \( \norm{\a} = 1 \); in particular \( \a \ne \0 \). Fix \( \y \in C \). Then \( \inner{\a_{k_j}}{\y - \x_{k_j}} \le 0 \) for every \( j \), and \( \x_k \to \x_0 \) because \( \norm{\x_k - \x_0} = \norm{\x_0 - \z}/k \). By @thm-cauchy-schwarz,
 \[
@@ -584,7 +584,7 @@ Let \( C_1, C_2 \subseteq V \) be non-empty, closed and convex, and put \( \delt
 \]
 so \( \norm{\y - \x} \ge 2\varepsilon/\norm{\a} \). Hence \( \delta \ge 2\varepsilon/\norm{\a} > 0 \).
 
-(b) Let \( D = \{\y - \x : \x \in C_1, \y \in C_2\} \), which is convex by the computation in the proof of @thm-separating-hyperplane. Every \( \d \in D \) has \( \norm{\d} \ge \delta \), and so does every point of \( \closure{D} \): if \( \d_k \to \d \) with \( \d_k \in D \), then \( \norm{\d} \ge \norm{\d_k} - \norm{\d_k - \d} \ge \delta - \norm{\d_k - \d} \) for every \( k \), and the right side tends to \( \delta \). So \( \0 \notin \closure{D} \), and \( \closure{D} \) is non-empty, closed and convex by @lem-closure-convex (a). By @thm-separation-point there is \( \b \ne \0 \) with \( \inner{\b}{\d} \le -\norm{\b}^2 \) on \( \closure{D} \supseteq D \). With \( \a = -\b \), this is \( \inner{\a}{\x} + \norm{\a}^2 \le \inner{\a}{\y} \) for all \( \x \in C_1 \), \( \y \in C_2 \), and the last paragraph of the proof of @thm-separating-hyperplane (a) turns it into strict separation with \( \varepsilon = \tfrac12\norm{\a}^2 \).
+(b) Let \( D = \{\y - \x : \x \in C_1, \y \in C_2\} \), which is convex by the computation in the proof of @thm-separating-hyperplane. Every \( \d \in D \) has \( \norm{\d} \ge \delta \), and so does every point of \( \clos{D} \): if \( \d_k \to \d \) with \( \d_k \in D \), then \( \norm{\d} \ge \norm{\d_k} - \norm{\d_k - \d} \ge \delta - \norm{\d_k - \d} \) for every \( k \), and the right side tends to \( \delta \). So \( \0 \notin \clos{D} \), and \( \clos{D} \) is non-empty, closed and convex by @lem-closure-convex (a). By @thm-separation-point there is \( \b \ne \0 \) with \( \inner{\b}{\d} \le -\norm{\b}^2 \) on \( \clos{D} \supseteq D \). With \( \a = -\b \), this is \( \inner{\a}{\x} + \norm{\a}^2 \le \inner{\a}{\y} \) for all \( \x \in C_1 \), \( \y \in C_2 \), and the last paragraph of the proof of @thm-separating-hyperplane (a) turns it into strict separation with \( \varepsilon = \tfrac12\norm{\a}^2 \).
 
 (c) The points \( (t, 1/t) \in A \) and \( (t, 0) \in B \) are at distance \( 1/t \), so \( \delta \le 1/t \) for every \( t > 0 \), and \( \delta = 0 \). By (a), \( A \) and \( B \) are not strictly separated.
 :::

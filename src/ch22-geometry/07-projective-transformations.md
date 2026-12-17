@@ -81,9 +81,9 @@ One direction is the computation \( [\lambda T\x] = [T\x] \). For the other, put
 :::
 
 ::: {.proof}
-(a) \( (\Leftarrow) \) If \( S = \lambda T \) with \( \lambda \ne 0 \), then for every \( \x \ne \0 \) we have \( S\x = \lambda(T\x) \), so \( [S\x] = [T\x] \) by @def-homogeneous-coordinates. Hence \( [S] = [T] \).
+(a) \( (\impby) \) If \( S = \lambda T \) with \( \lambda \ne 0 \), then for every \( \x \ne \0 \) we have \( S\x = \lambda(T\x) \), so \( [S\x] = [T\x] \) by @def-homogeneous-coordinates. Hence \( [S] = [T] \).
 
-\( (\Rightarrow) \) Suppose \( [S] = [T] \). Put \( R = T^{-1}S \in \GL(V) \). For every \( \x \ne \0 \), \( [S\x] = [T\x] \) gives \( S\x = \mu\, T\x \) for some \( \mu \in F^{\times} \), hence \( R\x = T^{-1}S\x = \mu\x \). So for each \( \x \ne \0 \) there is a scalar \( \lambda_{\x} \in F^{\times} \) with \( R\x = \lambda_{\x}\x \).
+\( (\imp) \) Suppose \( [S] = [T] \). Put \( R = T^{-1}S \in \GL(V) \). For every \( \x \ne \0 \), \( [S\x] = [T\x] \) gives \( S\x = \mu\, T\x \) for some \( \mu \in F^{\times} \), hence \( R\x = T^{-1}S\x = \mu\x \). So for each \( \x \ne \0 \) there is a scalar \( \lambda_{\x} \in F^{\times} \) with \( R\x = \lambda_{\x}\x \).
 
 We show \( \lambda_{\x} \) does not depend on \( \x \). Let \( \x, \y \ne \0 \).
 
@@ -241,9 +241,9 @@ Let \( n \ge 1 \). A projectivity of \( \nP^n(F) \) fixes each of the \( n+1 \) 
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) If \( \D = \diag(d_0, \dots, d_n) \) with all \( d_i \ne 0 \), then \( \D\e_i = d_i\e_i \), so \( [\D][\e_i] = [\e_i] \).
+\( (\impby) \) If \( \D = \diag(d_0, \dots, d_n) \) with all \( d_i \ne 0 \), then \( \D\e_i = d_i\e_i \), so \( [\D][\e_i] = [\e_i] \).
 
-\( (\Rightarrow) \) Let \( [\A] \) fix each \( [\e_i] \). Then \( \A\e_i = d_i\e_i \) for some \( d_i \in F^{\times} \). But \( \A\e_i \) is the \( i \)-th column of \( \A \) (@thm-three-views-of-product), so every column of \( \A \) has a single non-zero entry, on the diagonal: \( \A = \diag(d_0, \dots, d_n) \).
+\( (\imp) \) Let \( [\A] \) fix each \( [\e_i] \). Then \( \A\e_i = d_i\e_i \) for some \( d_i \in F^{\times} \). But \( \A\e_i \) is the \( i \)-th column of \( \A \) (@thm-three-views-of-product), so every column of \( \A \) has a single non-zero entry, on the diagonal: \( \A = \diag(d_0, \dots, d_n) \).
 
 For the last sentence, by @thm-pgl (a) we have \( [\D] = [\I_{n+1}] \) if and only if \( \D = \lambda\I_{n+1} \), that is, if and only if \( d_0 = \dots = d_n \). So the group is trivial exactly when every tuple \( (d_0, \dots, d_n) \in (F^{\times})^{n+1} \) is constant, which, since \( n \ge 1 \), happens exactly when \( F^{\times} \) has one element, that is, when \( F = \nF_2 \).
 :::
@@ -374,7 +374,7 @@ Both halves come from the uniqueness in @thm-fundamental-theorem-of-projective-g
 \bigl(g(A), g(B); g(C), g(D)\bigr) = f'\bigl(g(D)\bigr) = f(D) = (A, B; C, D) .
 \]
 
-(b) \( (\Rightarrow) \) is (a). \( (\Leftarrow) \) Let \( h \colon L \to L' \) be the unique projectivity with \( h(A) = A' \), \( h(B) = B' \), \( h(C) = C' \) (@thm-fundamental-theorem-of-projective-geometry, \( n = 1 \)). Let \( f' \) be the normalizing map for \( (A', B', C') \). By (a),
+(b) \( (\imp) \) is (a). \( (\impby) \) Let \( h \colon L \to L' \) be the unique projectivity with \( h(A) = A' \), \( h(B) = B' \), \( h(C) = C' \) (@thm-fundamental-theorem-of-projective-geometry, \( n = 1 \)). Let \( f' \) be the normalizing map for \( (A', B', C') \). By (a),
 \[
 f'\bigl(h(D)\bigr) = (A', B'; C', h(D)) = (A, B; C, D) = (A', B'; C', D') = f'(D') .
 \]
@@ -516,13 +516,13 @@ an invertible affine map with linear part \( \x \mapsto \M\x \) (@def-affine-map
 ::: {.proof}
 Write \( H = \Span(\e_1, \dots, \e_n) = \{\x \in F^{n+1} : x_0 = 0\} \), so \( H_{\infty} = \nP(H) \), and let \( g = [\A] \) with \( \A \in \GL_{n+1}(F) \).
 
-\( (\Rightarrow) \) Suppose \( g(H_{\infty}) = H_{\infty} \). By @prp-projectivity-preserves-subspaces, \( \nP(\A H) = \nP(H) \), and hence \( \A H = H \): a non-zero \( \h \in \A H \) has \( [\h] \in \nP(H) \), so \( \h \in H \), and conversely. Thus \( \A\e_j \in H \) for \( j = 1, \dots, n \), which says the columns \( 1, \dots, n \) of \( \A \) have zero entry in row \( 0 \). Writing column \( 0 \) as \( (a, \b) \) with \( a \in F \) and \( \b \in F^n \), and the lower right \( n \times n \) block as \( \M \),
+\( (\imp) \) Suppose \( g(H_{\infty}) = H_{\infty} \). By @prp-projectivity-preserves-subspaces, \( \nP(\A H) = \nP(H) \), and hence \( \A H = H \): a non-zero \( \h \in \A H \) has \( [\h] \in \nP(H) \), so \( \h \in H \), and conversely. Thus \( \A\e_j \in H \) for \( j = 1, \dots, n \), which says the columns \( 1, \dots, n \) of \( \A \) have zero entry in row \( 0 \). Writing column \( 0 \) as \( (a, \b) \) with \( a \in F \) and \( \b \in F^n \), and the lower right \( n \times n \) block as \( \M \),
 \[
 \A = \begin{pmatrix} a & \0\tp \\ \b & \M \end{pmatrix} .
 \]
 Here \( \M \) is invertible: \( \A \) restricts to an injective map \( H \to H \), which is therefore surjective (@cor-rank-nullity-consequences (e)), and that restriction is \( \M \) in the basis \( (\e_1, \dots, \e_n) \) of \( H \). And \( a \ne 0 \): if \( a = 0 \) then column \( 0 \) of \( \A \) lies in \( H = \A H \), so \( \A\e_0 = \A\h \) for some \( \h \in H \), and injectivity would give \( \e_0 \in H \), which is false. Replacing \( \A \) by \( a^{-1}\A \), which by @thm-pgl (a) induces the same projectivity, puts \( \A \) in the stated form with \( 1 \) in the corner.
 
-\( (\Leftarrow) \) For \( \A \) of the stated form and \( \x \in H \), the first entry of \( \A\x \) is \( 1 \cdot 0 + \0\tp\x' = 0 \) where \( \x' \) collects the last \( n \) entries, so \( \A H \subseteq H \); and \( \A \) is invertible, since \( \A\x = \0 \) forces \( x_0 = 0 \) and then \( \M\x' = \0 \), so \( \x' = \0 \). By @cor-rank-nullity-consequences (e) again \( \A H = H \), and @prp-projectivity-preserves-subspaces gives \( g(H_{\infty}) = H_{\infty} \).
+\( (\impby) \) For \( \A \) of the stated form and \( \x \in H \), the first entry of \( \A\x \) is \( 1 \cdot 0 + \0\tp\x' = 0 \) where \( \x' \) collects the last \( n \) entries, so \( \A H \subseteq H \); and \( \A \) is invertible, since \( \A\x = \0 \) forces \( x_0 = 0 \) and then \( \M\x' = \0 \), so \( \x' = \0 \). By @cor-rank-nullity-consequences (e) again \( \A H = H \), and @prp-projectivity-preserves-subspaces gives \( g(H_{\infty}) = H_{\infty} \).
 
 *The action on the chart.* Since \( g \) is a bijection of \( \nP^n(F) \) mapping \( H_{\infty} \) onto \( H_{\infty} \), it maps the complement \( \{x_0 \ne 0\} \) onto itself. A point of the chart is \( [1 : \x] \) with \( \x \in F^n \), and
 \[

@@ -146,7 +146,7 @@ Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), and le
 2. \( T \) is surjective if and only if \( \rank T = \dim W \).
 3. If \( \dim V > \dim W \), then \( T \) is **not** injective.
 4. If \( \dim V < \dim W \), then \( T \) is **not** surjective.
-5. If \( \dim V = \dim W \), then \( T \) is injective \( \iff \) \( T \) is surjective \( \iff \) \( T \) is bijective.
+5. If \( \dim V = \dim W \), then \( T \) is injective \( \eqv \) \( T \) is surjective \( \eqv \) \( T \) is bijective.
 :::
 :::
 

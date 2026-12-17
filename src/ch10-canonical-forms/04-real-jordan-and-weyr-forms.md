@@ -374,9 +374,9 @@ Both parts come from one observation: a Weyr basis is a Jordan basis in a differ
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) A Weyr matrix is upper triangular, so if \( T \) has a Weyr form then \( T \) is triangularizable and \( p_T \) splits (@def-triangularizable, @thm-triangularization).
+\( (\imp) \) A Weyr matrix is upper triangular, so if \( T \) has a Weyr form then \( T \) is triangularizable and \( p_T \) splits (@def-triangularizable, @thm-triangularization).
 
-\( (\Leftarrow) \) Suppose \( p_T \) splits, and let \( \lambda \) be an eigenvalue. By @thm-jordan-canonical-form there is a Jordan basis; fix its part inside \( G_\lambda(T) \), a concatenation of Jordan chains of \( N = T - \lambda\,\id_V \) of lengths \( k_1 \ge k_2 \ge \dots \ge k_r \ge 1 \) summing to \( a(\lambda) \) (@thm-nilpotent-structure, after reindexing so that the lengths decrease). Write \( \b_{i,1}, \dots, \b_{i,k_i} \) for the \( i \)-th chain in the order of @def-jordan-chain, so that
+\( (\impby) \) Suppose \( p_T \) splits, and let \( \lambda \) be an eigenvalue. By @thm-jordan-canonical-form there is a Jordan basis; fix its part inside \( G_\lambda(T) \), a concatenation of Jordan chains of \( N = T - \lambda\,\id_V \) of lengths \( k_1 \ge k_2 \ge \dots \ge k_r \ge 1 \) summing to \( a(\lambda) \) (@thm-nilpotent-structure, after reindexing so that the lengths decrease). Write \( \b_{i,1}, \dots, \b_{i,k_i} \) for the \( i \)-th chain in the order of @def-jordan-chain, so that
 \[
 N\b_{i,1} = \0, \qquad N\b_{i,j} = \b_{i,j-1} \quad (2 \le j \le k_i) .
 \]

@@ -197,15 +197,15 @@ Moreover, if \( \x \) and \( \y \) are both decreasing, \( \D \) may be taken to
 :::
 
 ::: {.idea}
-\( (\Leftarrow) \) is Chapter 19's @prp-doubly-stochastic-image-majorized and needs nothing new.
+\( (\impby) \) is Chapter 19's @prp-doubly-stochastic-image-majorized and needs nothing new.
 
-For \( (\Rightarrow) \), sort both vectors first, since neither side of the equivalence sees the order. Then count agreements. @lem-t-transform-step raises that count by at least one, keeps both hypotheses alive, and therefore may be applied again; the count is at most \( n \), so the process stops, at \( \y \) turned into \( \x \). The bound \( n - 1 \) comes from noticing that the count can never be exactly \( n - 1 \): two vectors with equal totals that agree in all but one coordinate agree in that one too.
+For \( (\imp) \), sort both vectors first, since neither side of the equivalence sees the order. Then count agreements. @lem-t-transform-step raises that count by at least one, keeps both hypotheses alive, and therefore may be applied again; the count is at most \( n \), so the process stops, at \( \y \) turned into \( \x \). The bound \( n - 1 \) comes from noticing that the count can never be exactly \( n - 1 \): two vectors with equal totals that agree in all but one coordinate agree in that one too.
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) If \( \x = \D\y \) with \( \D \in \Omega_n \), then \( \x \prec \y \) by @prp-doubly-stochastic-image-majorized.
+\( (\impby) \) If \( \x = \D\y \) with \( \D \in \Omega_n \), then \( \x \prec \y \) by @prp-doubly-stochastic-image-majorized.
 
-\( (\Rightarrow) \) Suppose \( \x \prec \y \).
+\( (\imp) \) Suppose \( \x \prec \y \).
 
 **Step 1: the decreasing case.** Assume first that \( \x \) and \( \y \) are both decreasing. For \( \u, \v \in \nR^n \) write \( \operatorname{dis}(\u, \v) \) for the number of indices \( i \) with \( u_i \ne v_i \). We claim:
 
@@ -300,9 +300,9 @@ Let \( \x, \y \in \nR^n \). Then
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) By @thm-hardy-littlewood-polya, \( \x = \D\y \) with \( \D \in \Omega_n \). By @thm-birkhoff, \( \D \in \conv\{\P_\sigma : \sigma \in S_n\} \), so by @thm-convex-hull-combinations, \( \D = \sum_{i=1}^{m}t_i\P_{\sigma_i} \) with \( t_i \ge 0 \) and \( \sum_i t_i = 1 \). Hence \( \x = \sum_i t_i\P_{\sigma_i}\y \), a convex combination of the vectors \( \P_\sigma\y \), which lies in their convex hull by @thm-convex-hull-combinations.
+\( (\imp) \) By @thm-hardy-littlewood-polya, \( \x = \D\y \) with \( \D \in \Omega_n \). By @thm-birkhoff, \( \D \in \conv\{\P_\sigma : \sigma \in S_n\} \), so by @thm-convex-hull-combinations, \( \D = \sum_{i=1}^{m}t_i\P_{\sigma_i} \) with \( t_i \ge 0 \) and \( \sum_i t_i = 1 \). Hence \( \x = \sum_i t_i\P_{\sigma_i}\y \), a convex combination of the vectors \( \P_\sigma\y \), which lies in their convex hull by @thm-convex-hull-combinations.
 
-\( (\Leftarrow) \) By @thm-convex-hull-combinations, \( \x = \sum_i t_i\P_{\sigma_i}\y \) with \( (t_1, \dots, t_m) \) a list of non-negative weights adding up to \( 1 \). Put \( \D = \sum_i t_i\P_{\sigma_i} \). Its entries are non-negative, and \( \D\1 = \sum_i t_i\1 = \1 \), \( \1\tp\D = \1\tp \), so \( \D \in \Omega_n \) and \( \x = \D\y \). By @prp-doubly-stochastic-image-majorized, \( \x \prec \y \).
+\( (\impby) \) By @thm-convex-hull-combinations, \( \x = \sum_i t_i\P_{\sigma_i}\y \) with \( (t_1, \dots, t_m) \) a list of non-negative weights adding up to \( 1 \). Put \( \D = \sum_i t_i\P_{\sigma_i} \). Its entries are non-negative, and \( \D\1 = \sum_i t_i\1 = \1 \), \( \1\tp\D = \1\tp \), so \( \D \in \Omega_n \) and \( \x = \D\y \). By @prp-doubly-stochastic-image-majorized, \( \x \prec \y \).
 :::
 
 The set \( \conv\{\P_\sigma\y\} \) is the **permutation polytope** of \( \y \): the convex hull of the \( n! \) rearrangements of \( \y \). It lies in the affine subspace where the coordinate sum equals \( \sum_i y_i \), so its dimension is at most \( n - 1 \). For \( n = 3 \) and distinct entries it is a hexagon.

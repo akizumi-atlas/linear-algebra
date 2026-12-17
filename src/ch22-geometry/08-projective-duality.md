@@ -135,7 +135,7 @@ Write \( S = \nP(U) \) and \( T = \nP(U') \), which is legitimate and unambiguou
 \dim S^{0} = \dim U^{0} - 1 = n - \dim U = n - (\dim S + 1) = n - 1 - \dim S .
 \]
 
-(b) \( (\Rightarrow) \) If \( S \subseteq T \), then \( U \subseteq U' \) by @lem-projective-subspaces-and-subspaces (a), so \( (U')^{0} \subseteq U^{0} \) by @thm-annihilator-properties (a), so \( T^{0} \subseteq S^{0} \) by the same lemma. \( (\Leftarrow) \) Suppose \( T^{0} \subseteq S^{0} \), so \( (U')^{0} \subseteq U^{0} \). Applying @thm-annihilator-properties (a) inside \( V^{*} \) gives \( U^{00} \subseteq (U')^{00} \). By @cor-annihilator-of-annihilator, \( U^{00} = \ev_V(U) \) and \( (U')^{00} = \ev_V(U') \), so \( \ev_V(U) \subseteq \ev_V(U') \). Since \( \ev_V \) is injective (@thm-double-dual-isomorphism), \( U \subseteq U' \), and \( S \subseteq T \).
+(b) \( (\imp) \) If \( S \subseteq T \), then \( U \subseteq U' \) by @lem-projective-subspaces-and-subspaces (a), so \( (U')^{0} \subseteq U^{0} \) by @thm-annihilator-properties (a), so \( T^{0} \subseteq S^{0} \) by the same lemma. \( (\impby) \) Suppose \( T^{0} \subseteq S^{0} \), so \( (U')^{0} \subseteq U^{0} \). Applying @thm-annihilator-properties (a) inside \( V^{*} \) gives \( U^{00} \subseteq (U')^{00} \). By @cor-annihilator-of-annihilator, \( U^{00} = \ev_V(U) \) and \( (U')^{00} = \ev_V(U') \), so \( \ev_V(U) \subseteq \ev_V(U') \). Since \( \ev_V \) is injective (@thm-double-dual-isomorphism), \( U \subseteq U' \), and \( S \subseteq T \).
 
 (c) By @lem-projective-subspaces-and-subspaces (c), \( S \vee T = \nP(U + U') \), and \( (U + U')^{0} = U^{0} \cap (U')^{0} \) by @thm-annihilator-properties (c). Applying \( \nP(\cdot) \) and @lem-projective-subspaces-and-subspaces (b),
 \[
@@ -226,7 +226,7 @@ Let \( T \colon V \to W \) be an isomorphism of \( (n+1) \)-dimensional spaces, 
 ::: {.proof}
 Write \( S = \nP(U) \), so \( [T](S) = \nP(T(U)) \) by @prp-projectivity-preserves-subspaces. For \( \psi \in W^{*} \),
 \[
-\psi \in T(U)^{0} \iff \psi(T\u) = 0 \text{ for all } \u \in U \iff (T'\psi)(\u) = 0 \text{ for all } \u \in U,
+\psi \in T(U)^{0} \eqv \psi(T\u) = 0 \text{ for all } \u \in U \eqv (T'\psi)(\u) = 0 \text{ for all } \u \in U,
 \]
 the second step by @def-dual-map, and the right-hand condition says \( T'\psi \in U^{0} \). Hence \( T(U)^{0} = (T')^{-1}(U^{0}) \). Applying \( \nP(\cdot) \) and @prp-projectivity-preserves-subspaces to the isomorphism \( (T')^{-1} \) gives the claim.
 :::
@@ -254,7 +254,7 @@ Let \( \dim V = n + 1 \ge 1 \), and let \( S \mapsto S^{0} \) be the corresponde
 
 (b) By @thm-duality-correspondence (a), \( \dim S^{0} = n - 1 - \dim S \). So \( \dim S = d \) gives \( \dim S^{0} = n-1-d \); conversely \( \dim S^{0} = n - 1 - d \) gives \( n - 1 - \dim S = n - 1 - d \), hence \( \dim S = d \).
 
-(c) \( (\Rightarrow) \) is @thm-duality-correspondence (c). \( (\Leftarrow) \) If \( R^{0} = S^{0} \cap T^{0} = (S \vee T)^{0} \), then \( R = S \vee T \) by the equality clause of (a).
+(c) \( (\imp) \) is @thm-duality-correspondence (c). \( (\impby) \) If \( R^{0} = S^{0} \cap T^{0} = (S \vee T)^{0} \), then \( R = S \vee T \) by the equality clause of (a).
 
 (d) The same argument with the second identity of @thm-duality-correspondence (c).
 

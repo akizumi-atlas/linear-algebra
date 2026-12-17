@@ -180,36 +180,36 @@ Let \( \A \in M_n(F) \) be Hermitian. The following are equivalent.
 :::
 
 ::: {.idea}
-The spectral theorem makes (a) and (b) two readings of one diagonal matrix, since an orthonormal change of basis does not change the sign of a quadratic form. From (b) the square root of Chapter 12 produces \( \C \), and \( \C \) is its own \( \B \). The step \( (c) \Rightarrow (a) \) is the identity \( \inner{\B^{*}\B\x}{\x} = \norm{\B\x}^2 \), one line of moving \( \B^{*} \) across. For (e), a principal submatrix is what the form does to vectors supported on a few coordinates, which gives \( (a) \Rightarrow (e) \) at once; the return trip uses @lem-det-shift-principal-minors to show that \( \det(\A + t\I) > 0 \) for every \( t > 0 \), so that no \( -t \) can be an eigenvalue.
+The spectral theorem makes (a) and (b) two readings of one diagonal matrix, since an orthonormal change of basis does not change the sign of a quadratic form. From (b) the square root of Chapter 12 produces \( \C \), and \( \C \) is its own \( \B \). The step \( (c) \imp (a) \) is the identity \( \inner{\B^{*}\B\x}{\x} = \norm{\B\x}^2 \), one line of moving \( \B^{*} \) across. For (e), a principal submatrix is what the form does to vectors supported on a few coordinates, which gives \( (a) \imp (e) \) at once; the return trip uses @lem-det-shift-principal-minors to show that \( \det(\A + t\I) > 0 \) for every \( t > 0 \), so that no \( -t \) can be an eigenvalue.
 :::
 
 ::: {.proof}
-**(a) \( \Leftrightarrow \) (b).** \( (\Rightarrow) \) Let \( \A\v = \lambda\v \) with \( \v \ne \0 \). By @thm-self-adjoint-real-eigenvalues, \( \lambda \in \nR \), and
+**(a) \( \eqv \) (b).** \( (\imp) \) Let \( \A\v = \lambda\v \) with \( \v \ne \0 \). By @thm-self-adjoint-real-eigenvalues, \( \lambda \in \nR \), and
 \[
 0 \le \inner{\A\v}{\v} = \inner{\lambda\v}{\v} = \lambda\norm{\v}^2 ,
 \]
-so \( \lambda \ge 0 \), as \( \norm{\v}^2 > 0 \). \( (\Leftarrow) \) By @cor-spectral-complex-matrix (over \( \nC \)) or @cor-spectral-real-matrix (over \( \nR \)), \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1, \dots, \lambda_n) \) the eigenvalues. Put \( \y = \U^{*}\x \). Then
+so \( \lambda \ge 0 \), as \( \norm{\v}^2 > 0 \). \( (\impby) \) By @cor-spectral-complex-matrix (over \( \nC \)) or @cor-spectral-real-matrix (over \( \nR \)), \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1, \dots, \lambda_n) \) the eigenvalues. Put \( \y = \U^{*}\x \). Then
 \[
 \inner{\A\x}{\x} = \x^{*}\U\D\U^{*}\x = \y^{*}\D\y = \sum_{i} \lambda_i\lvert y_i\rvert^2 \ge 0 ,
 \]
 every term being a product of two non-negative reals.
 
-**(b) \( \Rightarrow \) (d).** A Hermitian matrix has an orthonormal basis of eigenvectors, so the operator \( T_{\A} \) on \( F^n \) satisfies the hypothesis of @thm-normal-square-root, whose spectral condition \( \spec(T_{\A}) \subseteq [0, \infty) \) is exactly (b). That theorem gives a unique \( \C \) with an orthonormal eigenbasis, non-negative spectrum and \( \C^2 = \A \), and it is self-adjoint; by the equivalence just proved, applied to \( \C \), this says \( \C \succeq 0 \). Conversely any \( \C \succeq 0 \) with \( \C^2 = \A \) is Hermitian with non-negative spectrum, hence is that one. So there is exactly one such \( \C \).
+**(b) \( \imp \) (d).** A Hermitian matrix has an orthonormal basis of eigenvectors, so the operator \( T_{\A} \) on \( F^n \) satisfies the hypothesis of @thm-normal-square-root, whose spectral condition \( \spec(T_{\A}) \subseteq [0, \infty) \) is exactly (b). That theorem gives a unique \( \C \) with an orthonormal eigenbasis, non-negative spectrum and \( \C^2 = \A \), and it is self-adjoint; by the equivalence just proved, applied to \( \C \), this says \( \C \succeq 0 \). Conversely any \( \C \succeq 0 \) with \( \C^2 = \A \) is Hermitian with non-negative spectrum, hence is that one. So there is exactly one such \( \C \).
 
-**(d) \( \Rightarrow \) (c).** Take \( \B = \C \); then \( \B^{*}\B = \C^{*}\C = \C^2 = \A \).
+**(d) \( \imp \) (c).** Take \( \B = \C \); then \( \B^{*}\B = \C^{*}\C = \C^2 = \A \).
 
-**(c) \( \Rightarrow \) (a).** Conjugate-transposing twice, \( (\B^{*}\B)^{*} = \B^{*}(\B^{*})^{*} = \B^{*}\B \), which is (P1). And for every \( \x \),
+**(c) \( \imp \) (a).** Conjugate-transposing twice, \( (\B^{*}\B)^{*} = \B^{*}(\B^{*})^{*} = \B^{*}\B \), which is (P1). And for every \( \x \),
 \[
 \inner{\B^{*}\B\x}{\x} = \x^{*}\B^{*}\B\x = (\B\x)^{*}(\B\x) = \norm{\B\x}^2 \ \ge\ 0 ,
 \]
 which is (P2). Both facts are recorded in operator form in @exr-self-adjoint-operators-c1 (a), applied to the map \( \x \mapsto \B\x \).
 
-**(a) \( \Rightarrow \) (e).** Let \( I = \{i_1 < \dots < i_k\} \). Given \( \y \in F^k \), let \( \x \in F^n \) have \( x_{i_p} = y_p \) and all other entries \( 0 \). Then \( \x^{*}\A\x = \y^{*}\A_{I,I}\y \), because the terms \( \conj{x_i}a_{ij}x_j \) with \( i \notin I \) or \( j \notin I \) vanish. So \( \A_{I,I} \) is Hermitian and satisfies (P2), that is \( \A_{I,I} \succeq 0 \). By the equivalence (a) \( \Leftrightarrow \) (b) applied to \( \A_{I,I} \), all its eigenvalues are \( \ge 0 \). Diagonalizing it as \( \A_{I,I} = \U\D\U^{*} \) as above, with \( \U^{*} = \U^{-1} \), and taking determinants (@thm-det-multiplicative, @cor-det-inverse),
+**(a) \( \imp \) (e).** Let \( I = \{i_1 < \dots < i_k\} \). Given \( \y \in F^k \), let \( \x \in F^n \) have \( x_{i_p} = y_p \) and all other entries \( 0 \). Then \( \x^{*}\A\x = \y^{*}\A_{I,I}\y \), because the terms \( \conj{x_i}a_{ij}x_j \) with \( i \notin I \) or \( j \notin I \) vanish. So \( \A_{I,I} \) is Hermitian and satisfies (P2), that is \( \A_{I,I} \succeq 0 \). By the equivalence (a) \( \eqv \) (b) applied to \( \A_{I,I} \), all its eigenvalues are \( \ge 0 \). Diagonalizing it as \( \A_{I,I} = \U\D\U^{*} \) as above, with \( \U^{*} = \U^{-1} \), and taking determinants (@thm-det-multiplicative, @cor-det-inverse),
 \[
 \det \A_{I,I} = \det \D = \lambda_1\cdots\lambda_k \ge 0 .
 \]
 
-**(e) \( \Rightarrow \) (b).** Let \( t > 0 \) be real. Every \( E_k(\A) \ge 0 \) by hypothesis and \( E_0(\A) = 1 \), so @lem-det-shift-principal-minors gives
+**(e) \( \imp \) (b).** Let \( t > 0 \) be real. Every \( E_k(\A) \ge 0 \) by hypothesis and \( E_0(\A) = 1 \), so @lem-det-shift-principal-minors gives
 \[
 \det(\A + t\I) = \sum_{k=0}^{n} E_k(\A)t^{\,n-k} \ge t^{\,n} > 0 .
 \]
@@ -236,19 +236,19 @@ Let \( \A \in M_n(F) \) be Hermitian, and for \( 1 \le k \le n \) let \( \A_k \)
 :::
 
 ::: {.idea}
-Steps (a) \( \Leftrightarrow \) (b) \( \Leftrightarrow \) (c) repeat the previous proof with strict inequalities. For (a) \( \Rightarrow \) (d), a leading principal submatrix inherits definiteness, and a determinant is a product of eigenvalues. The content is (d) \( \Rightarrow \) (a), and it is an induction on \( n \) that peels off the last row and column. The inductive hypothesis makes the corner \( \A_{n-1} \) definite, hence invertible, and one shear — the congruence by \( \S = \begin{psmallmatrix} \I & -\A_{n-1}^{-1}\b \\ \0\tp & 1\end{psmallmatrix} \), which is exactly the block elimination of Chapter 8 — clears the border and turns \( \A \) into \( \A_{n-1} \oplus (s) \) with one scalar \( s \) left over. Determinants identify the sign of \( s \), and @prp-congruence-positivity carries the verdict back.
+Steps (a) \( \eqv \) (b) \( \eqv \) (c) repeat the previous proof with strict inequalities. For (a) \( \imp \) (d), a leading principal submatrix inherits definiteness, and a determinant is a product of eigenvalues. The content is (d) \( \imp \) (a), and it is an induction on \( n \) that peels off the last row and column. The inductive hypothesis makes the corner \( \A_{n-1} \) definite, hence invertible, and one shear — the congruence by \( \S = \begin{psmallmatrix} \I & -\A_{n-1}^{-1}\b \\ \0\tp & 1\end{psmallmatrix} \), which is exactly the block elimination of Chapter 8 — clears the border and turns \( \A \) into \( \A_{n-1} \oplus (s) \) with one scalar \( s \) left over. Determinants identify the sign of \( s \), and @prp-congruence-positivity carries the verdict back.
 :::
 
 ::: {.proof}
-**(a) \( \Leftrightarrow \) (b).** As in @thm-psd-characterizations, with \( \ge \) replaced by \( > \) throughout: for \( (\Rightarrow) \), \( 0 < \lambda\norm{\v}^2 \) forces \( \lambda > 0 \); for \( (\Leftarrow) \), \( \sum_i\lambda_i\lvert y_i\rvert^2 > 0 \) whenever \( \y = \U^{*}\x \ne \0 \), which happens exactly when \( \x \ne \0 \) because \( \U^{*} \) is invertible.
+**(a) \( \eqv \) (b).** As in @thm-psd-characterizations, with \( \ge \) replaced by \( > \) throughout: for \( (\imp) \), \( 0 < \lambda\norm{\v}^2 \) forces \( \lambda > 0 \); for \( (\impby) \), \( \sum_i\lambda_i\lvert y_i\rvert^2 > 0 \) whenever \( \y = \U^{*}\x \ne \0 \), which happens exactly when \( \x \ne \0 \) because \( \U^{*} \) is invertible.
 
-**(b) \( \Rightarrow \) (c).** Let \( \C \succeq 0 \) with \( \C^2 = \A \) (@thm-psd-characterizations (d)). Since every eigenvalue of \( \A \) is positive, \( 0 \notin \spec(\A) \) and \( \A \) is invertible (@thm-invertible-tfae-eigen). If \( \C\x = \0 \) then \( \A\x = \C^2\x = \0 \), so \( \x = \0 \); hence \( \C \) is invertible too (@thm-invertible-tfae). Take \( \B = \C \).
+**(b) \( \imp \) (c).** Let \( \C \succeq 0 \) with \( \C^2 = \A \) (@thm-psd-characterizations (d)). Since every eigenvalue of \( \A \) is positive, \( 0 \notin \spec(\A) \) and \( \A \) is invertible (@thm-invertible-tfae-eigen). If \( \C\x = \0 \) then \( \A\x = \C^2\x = \0 \), so \( \x = \0 \); hence \( \C \) is invertible too (@thm-invertible-tfae). Take \( \B = \C \).
 
-**(c) \( \Rightarrow \) (a).** For \( \x \ne \0 \), \( \B\x \ne \0 \), so \( \inner{\B^{*}\B\x}{\x} = \norm{\B\x}^2 > 0 \).
+**(c) \( \imp \) (a).** For \( \x \ne \0 \), \( \B\x \ne \0 \), so \( \inner{\B^{*}\B\x}{\x} = \norm{\B\x}^2 > 0 \).
 
-**(a) \( \Rightarrow \) (d).** As in the proof of (a) \( \Rightarrow \) (e) of @thm-psd-characterizations with \( I = \{1, \dots, k\} \), the corner \( \A_k \) satisfies \( \y^{*}\A_k\y = \x^{*}\A\x > 0 \) for \( \y \ne \0 \), so \( \A_k \succ 0 \). Its eigenvalues are positive, and \( \det \A_k \) is their product, computed as in the proof of @thm-psd-characterizations, so \( \det \A_k > 0 \).
+**(a) \( \imp \) (d).** As in the proof of (a) \( \imp \) (e) of @thm-psd-characterizations with \( I = \{1, \dots, k\} \), the corner \( \A_k \) satisfies \( \y^{*}\A_k\y = \x^{*}\A\x > 0 \) for \( \y \ne \0 \), so \( \A_k \succ 0 \). Its eigenvalues are positive, and \( \det \A_k \) is their product, computed as in the proof of @thm-psd-characterizations, so \( \det \A_k > 0 \).
 
-**(d) \( \Rightarrow \) (a).** Induct on \( n \). For \( n = 1 \), \( \A = (a_{11}) \) with \( a_{11} = \det \A_1 > 0 \), and \( \inner{\A x}{x} = a_{11}\lvert x\rvert^2 > 0 \) for \( x \ne 0 \).
+**(d) \( \imp \) (a).** Induct on \( n \). For \( n = 1 \), \( \A = (a_{11}) \) with \( a_{11} = \det \A_1 > 0 \), and \( \inner{\A x}{x} = a_{11}\lvert x\rvert^2 > 0 \) for \( x \ne 0 \).
 
 Let \( n \ge 2 \), and write
 \[
@@ -356,9 +356,9 @@ For a general \( \A \in M_{m \times n}(F) \), one always has \( \A^{*}\A \succeq
 :::
 
 ::: {.proof}
-Let \( \A \in M_{m \times n}(F) \). Then \( \A^{*}\A \) is positive semidefinite by @thm-psd-characterizations ((c) \( \Rightarrow \) (a)). Whether it is definite is decided by the identity \( \inner{\A^{*}\A\x}{\x} = \x^{*}\A^{*}\A\x = \norm{\A\x}^2 \), computed in the proof of @thm-psd-characterizations ((c) \( \Rightarrow \) (a)) and recorded in operator form in @exr-self-adjoint-operators-c1 (a): the left side is \( > 0 \) for every \( \x \ne \0 \) exactly when \( \A\x \ne \0 \) for every \( \x \ne \0 \), that is, exactly when \( \nul(\A) = \{\0\} \), that is, exactly when the columns of \( \A \) are linearly independent. The same conclusion comes from @lem-kernel-normal-equations, which says \( \nul(\A^{*}\A) = \nul(\A) \) and so lets one read the condition off \( \A \) directly.
+Let \( \A \in M_{m \times n}(F) \). Then \( \A^{*}\A \) is positive semidefinite by @thm-psd-characterizations ((c) \( \imp \) (a)). Whether it is definite is decided by the identity \( \inner{\A^{*}\A\x}{\x} = \x^{*}\A^{*}\A\x = \norm{\A\x}^2 \), computed in the proof of @thm-psd-characterizations ((c) \( \imp \) (a)) and recorded in operator form in @exr-self-adjoint-operators-c1 (a): the left side is \( > 0 \) for every \( \x \ne \0 \) exactly when \( \A\x \ne \0 \) for every \( \x \ne \0 \), that is, exactly when \( \nul(\A) = \{\0\} \), that is, exactly when the columns of \( \A \) are linearly independent. The same conclusion comes from @lem-kernel-normal-equations, which says \( \nul(\A^{*}\A) = \nul(\A) \) and so lets one read the condition off \( \A \) directly.
 
-Now let \( \A \) be square. Then "\( \nul(\A) = \{\0\} \)" is item (b) of @thm-invertible-tfae, which gives (a) \( \Leftrightarrow \) (b). Also \( \A \) is invertible if and only if \( \A^{*} \) is, since \( (\A^{-1})^{*} \) is a two-sided inverse of \( \A^{*} \) and conversely; applying (a) \( \Leftrightarrow \) (b) to \( \A^{*} \) therefore gives (a) \( \Leftrightarrow \) (c).
+Now let \( \A \) be square. Then "\( \nul(\A) = \{\0\} \)" is item (b) of @thm-invertible-tfae, which gives (a) \( \eqv \) (b). Also \( \A \) is invertible if and only if \( \A^{*} \) is, since \( (\A^{-1})^{*} \) is a two-sided inverse of \( \A^{*} \) and conversely; applying (a) \( \eqv \) (b) to \( \A^{*} \) therefore gives (a) \( \eqv \) (c).
 :::
 
 The two new items look like a detour — why test \( \A^{*}\A \) when \( \A \) itself is available? Because \( \A^{*}\A \) is Hermitian and positive, and everything in this chapter applies to it. Chapter 11 already used it once, in the normal equations of least squares; Section 8 will use it again, to build the singular value decomposition of a matrix that is not even square, and that decomposition supplies the last item of the list: a square matrix is invertible exactly when none of its singular values is zero.
@@ -529,7 +529,7 @@ Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
 ::::
 
 ::: {.solution}
-(a) For \( i = j \) the claim is \( a_{ii}^2 \le a_{ii}^2 \). For \( i \ne j \), take \( I = \{i, j\} \). By the proof of @thm-psd-characterizations ((a) \( \Rightarrow \) (e)), \( \A_{I,I} \succeq 0 \), and @exm-two-by-two-criterion gives \( a_{ii}a_{jj} - \lvert a_{ij}\rvert^2 = \det \A_{I,I} \ge 0 \).
+(a) For \( i = j \) the claim is \( a_{ii}^2 \le a_{ii}^2 \). For \( i \ne j \), take \( I = \{i, j\} \). By the proof of @thm-psd-characterizations ((a) \( \imp \) (e)), \( \A_{I,I} \succeq 0 \), and @exm-two-by-two-criterion gives \( a_{ii}a_{jj} - \lvert a_{ij}\rvert^2 = \det \A_{I,I} \ge 0 \).
 
 (b) If \( a_{ii} = 0 \), then (a) gives \( \lvert a_{ij}\rvert^2 \le 0 \cdot a_{jj} = 0 \) for every \( j \), so \( a_{ij} = 0 \); and \( a_{ji} = \conj{a_{ij}} = 0 \) since \( \A \) is Hermitian.
 

@@ -23,11 +23,11 @@ In that case, if \( d_1, \dots, d_n \) are the diagonal entries of \( \mtx{T}{\s
 ::: {.proof}
 Write \( \mtx{T}{\sB}{\sB} = (a_{ij}) \), so that \( T\v_j = \sum_i a_{ij}\v_i \) with unique coefficients (@def-matrix-of-linear-map, @thm-unique-representation).
 
-(a) \( \Leftrightarrow \) (b). If \( a_{ij} = 0 \) for \( i > j \), then \( T\v_j = \sum_{i \le j} a_{ij}\v_i \in U_j \). Conversely, if \( T\v_j \in U_j \), it has a representation using only \( \v_1, \dots, \v_j \); by uniqueness, \( a_{ij} = 0 \) for \( i > j \).
+(a) \( \eqv \) (b). If \( a_{ij} = 0 \) for \( i > j \), then \( T\v_j = \sum_{i \le j} a_{ij}\v_i \in U_j \). Conversely, if \( T\v_j \in U_j \), it has a representation using only \( \v_1, \dots, \v_j \); by uniqueness, \( a_{ij} = 0 \) for \( i > j \).
 
-(b) \( \Rightarrow \) (c). For \( j \le k \), \( T\v_j \in U_j \subseteq U_k \), so \( U_k \) is invariant by @lem-invariance-on-spanning-list.
+(b) \( \imp \) (c). For \( j \le k \), \( T\v_j \in U_j \subseteq U_k \), so \( U_k \) is invariant by @lem-invariance-on-spanning-list.
 
-(c) \( \Rightarrow \) (b). \( \v_k \in U_k \), so \( T\v_k \in U_k \) by invariance.
+(c) \( \imp \) (b). \( \v_k \in U_k \), so \( T\v_k \in U_k \) by invariance.
 
 Finally, suppose (a) holds and let \( \u = \sum_{j \le k} b_j\v_j \in U_k \). For \( j < k \), \( (T - d_k\,\id_V)\v_j = T\v_j - d_k\v_j \in U_j \subseteq U_{k-1} \). For \( j = k \), \( (T - d_k\,\id_V)\v_k = \sum_{i \le k} a_{ik}\v_i - a_{kk}\v_k = \sum_{i < k} a_{ik}\v_i \in U_{k-1} \), since \( d_k = a_{kk} \). By linearity, \( (T - d_k\,\id_V)\u \in U_{k-1} \).
 :::
@@ -85,9 +85,9 @@ where \( \bar T \) is the induced operator on the smaller space \( V/U \). The f
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Let \( \mtx{T}{\sB}{\sB} \) be upper triangular with diagonal entries \( d_1, \dots, d_n \). The matrix \( x\I_n - \mtx{T}{\sB}{\sB} \) is upper triangular with diagonal entries \( x - d_i \), and @thm-det-triangular holds over \( F[x] \) (the remark at the end of Chapter 7, §4). So \( p_T = (x - d_1)\cdots(x - d_n) \) by @def-charpoly-operator, which splits (@def-polynomial-splits).
+\( (\imp) \) Let \( \mtx{T}{\sB}{\sB} \) be upper triangular with diagonal entries \( d_1, \dots, d_n \). The matrix \( x\I_n - \mtx{T}{\sB}{\sB} \) is upper triangular with diagonal entries \( x - d_i \), and @thm-det-triangular holds over \( F[x] \) (the remark at the end of Chapter 7, §4). So \( p_T = (x - d_1)\cdots(x - d_n) \) by @def-charpoly-operator, which splits (@def-polynomial-splits).
 
-\( (\Leftarrow) \) We prove, by induction on \( n \ge 1 \), that every operator on an \( n \)-dimensional space whose characteristic polynomial splits is triangularizable. For \( n = 1 \), every \( 1 \times 1 \) matrix is upper triangular.
+\( (\impby) \) We prove, by induction on \( n \ge 1 \), that every operator on an \( n \)-dimensional space whose characteristic polynomial splits is triangularizable. For \( n = 1 \), every \( 1 \times 1 \) matrix is upper triangular.
 
 Let \( n \ge 2 \), and assume the statement for spaces of dimension \( n - 1 \). Since \( p_T \) is monic of degree \( n \) (@thm-charpoly-coefficients) and splits, \( p_T = (x - c_1)(x - c_2)\cdots(x - c_n) \) with \( c_i \in F \). As \( p_T(c_1) = 0 \), @thm-eigenvalue-characterizations gives an eigenvector \( \v_1 \) with \( T\v_1 = c_1\v_1 \). Let \( U = \Span(\v_1) \). It is \( T \)-invariant (@prp-one-dimensional-invariant), \( \dim U = 1 \), and \( U \ne V \) since \( n \ge 2 \). Let \( \bar T \) be the induced operator on \( V/U \) (@def-restriction-operator), a space of dimension \( n - 1 \ge 1 \) (@thm-dimension-quotient).
 
@@ -149,7 +149,7 @@ In particular, any two triangular forms of \( T \) have the same diagonal entrie
 :::
 
 ::: {.proof}
-(a) was shown in the proof of @thm-triangularization, \( (\Rightarrow) \).
+(a) was shown in the proof of @thm-triangularization, \( (\imp) \).
 
 (b) By @thm-eigenvalue-characterizations, the eigenvalues are the roots of \( p_T \) in \( F \), and \( \lambda \) is a root of \( \prod_i (x - d_i) \) exactly when \( \prod_i (\lambda - d_i) = 0 \), that is, when \( \lambda = d_i \) for some \( i \) (@thm-field-basic-properties). By @thm-multiplicity-of-product, \( a_T(\lambda) = \operatorname{mult}_\lambda(p_T) = \sum_i \operatorname{mult}_\lambda(x - d_i) \). Each term is \( 1 \) if \( d_i = \lambda \) and \( 0 \) otherwise, by @thm-remainder-theorem (b), since \( x - d_i \) is not divisible by \( (x - \lambda)^2 \) for degree reasons. So the sum counts the indices with \( d_i = \lambda \).
 

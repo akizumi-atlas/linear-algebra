@@ -147,9 +147,9 @@ Let \( F \) be a field and \( m \) a positive integer. Then \( m \cdot 1_F \ne 0
 ::: {.proof}
 If \( \operatorname{char} F = 0 \), then \( m \cdot 1_F \ne 0 \) for every positive integer \( m \) (@def-characteristic), and \( 0 \) divides no positive integer, so both sides of the equivalence hold. Assume from now on that \( p \coloneqq \operatorname{char} F > 0 \), so \( p \) is the **smallest** positive integer with \( p\cdot 1_F = 0 \).
 
-(\( \Rightarrow \)) We prove the contrapositive: if \( p \mid m \), then \( m\cdot 1_F = 0 \). Write \( m = qp \) with \( q \ge 1 \). By @lem-integer-multiples, \( m\cdot 1_F = (qp)\cdot 1_F = (q\cdot 1_F)(p\cdot 1_F) = (q\cdot 1_F)\cdot 0 = 0 \).
+(\( \imp \)) We prove the contrapositive: if \( p \mid m \), then \( m\cdot 1_F = 0 \). Write \( m = qp \) with \( q \ge 1 \). By @lem-integer-multiples, \( m\cdot 1_F = (qp)\cdot 1_F = (q\cdot 1_F)(p\cdot 1_F) = (q\cdot 1_F)\cdot 0 = 0 \).
 
-(\( \Leftarrow \)) Suppose, for a contradiction, that some positive integer \( m \) has \( m\cdot 1_F = 0 \) and \( p \nmid m \). Choose such an \( m \) as small as possible. Now \( m \ne p \), since \( p \mid p \), and \( m > p \), since \( p \) is the smallest positive integer killing \( 1_F \). So \( m - p \) is a positive integer, and by @lem-integer-multiples
+(\( \impby \)) Suppose, for a contradiction, that some positive integer \( m \) has \( m\cdot 1_F = 0 \) and \( p \nmid m \). Choose such an \( m \) as small as possible. Now \( m \ne p \), since \( p \mid p \), and \( m > p \), since \( p \) is the smallest positive integer killing \( 1_F \). So \( m - p \) is a positive integer, and by @lem-integer-multiples
 \[
   (m - p)\cdot 1_F + p \cdot 1_F = m \cdot 1_F = 0 ,
 \]

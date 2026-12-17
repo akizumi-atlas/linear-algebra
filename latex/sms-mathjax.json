@@ -1,0 +1,204 @@
+{
+ "Lin": [
+  "\\mathcal{L}(#1, #2)",
+  2
+ ],
+ "O": "\\mathbf{O}",
+ "Span": "\\operatorname{span}",
+ "Zmod": [
+  "\\mathbb{Z}/#1\\mathbb{Z}",
+  1
+ ],
+ "abs": [
+  "\\lvert #1 \\rvert",
+  1
+ ],
+ "adjoint": [
+  "#1^{*}",
+  1
+ ],
+ "card": [
+  "\\lvert #1 \\rvert",
+  1
+ ],
+ "ceil": [
+  "\\lceil #1 \\rceil",
+  1
+ ],
+ "clos": [
+  "\\overline{#1}",
+  1
+ ],
+ "compl": [
+  "#1^{\\complsym}",
+  1
+ ],
+ "complsym": "\\complement",
+ "congmod": [
+  "#1 \\equiv #2 \\pmod{#3}",
+  3
+ ],
+ "conj": [
+  "\\overline{#1}",
+  1
+ ],
+ "cvec": [
+  "\\mathbf{#1}",
+  1
+ ],
+ "dd": "\\mathop{}\\!\\mathrm{d}",
+ "defeq": "\\coloneqq",
+ "defiff": "\\mathrel{:\\Longleftrightarrow}",
+ "divides": "\\mid",
+ "dom": [
+  "\\operatorname{dom} #1",
+  1
+ ],
+ "dual": [
+  "#1^{*}",
+  1
+ ],
+ "dualmapof": [
+  "#1'",
+  1
+ ],
+ "elem": [
+  "#1",
+  1
+ ],
+ "eqcl": [
+  "[#1]",
+  1
+ ],
+ "eqv": "\\Longleftrightarrow",
+ "eu": "e",
+ "evalat": [
+  "\\left. #1 \\right|_{#2}^{#3}",
+  3
+ ],
+ "existsunique": "\\exists!\\,",
+ "family": [
+  "(#1)_{#2}",
+  2
+ ],
+ "floor": [
+  "\\lfloor #1 \\rfloor",
+  1
+ ],
+ "fun": [
+  "#1\\colon #2 \\to #3",
+  3
+ ],
+ "funset": [
+  "#2^{#1}",
+  2
+ ],
+ "id": "\\mathrm{id}",
+ "im": "\\operatorname{im}",
+ "imageset": [
+  "#1(#2)",
+  2
+ ],
+ "imagpart": [
+  "\\operatorname{Im} #1",
+  1
+ ],
+ "imp": "\\Longrightarrow",
+ "impby": "\\Longleftarrow",
+ "ind": "\\mathbf{1}",
+ "inj": "\\hookrightarrow",
+ "inner": [
+  "\\langle #1, #2 \\rangle",
+  2
+ ],
+ "interderiv": "\\mathrel{\\dashv\\vdash}",
+ "interior": [
+  "\\operatorname{int}(#1)",
+  1
+ ],
+ "interval": [
+  "#1#2, #3#4",
+  4
+ ],
+ "intrange": [
+  "\\{#1, \\dots, #2\\}",
+  2
+ ],
+ "inv": [
+  "#1^{-1}",
+  1
+ ],
+ "iter": [
+  "#1^{\\circ #2}",
+  2
+ ],
+ "iu": "i",
+ "lequiv": "\\mathrel{\\equiv}",
+ "lfalse": "\\bot",
+ "liff": "\\mathrel{\\leftrightarrow}",
+ "limp": "\\mathrel{\\to}",
+ "ltrue": "\\top",
+ "nC": "\\mathbb{C}",
+ "nF": "\\mathbb{F}",
+ "nN": "\\mathbb{N}",
+ "nQ": "\\mathbb{Q}",
+ "nR": "\\mathbb{R}",
+ "nZ": "\\mathbb{Z}",
+ "norm": [
+  "\\lVert #1 \\rVert",
+  1
+ ],
+ "pair": [
+  "(#1, #2)",
+  2
+ ],
+ "pd": "\\uppartial",
+ "pderiv": [
+  "\\frac{\\pd #1}{\\pd #2}",
+  2
+ ],
+ "powerset": [
+  "\\mathcal{P}(#1)",
+  1
+ ],
+ "preimageset": [
+  "#1^{-1}(#2)",
+  2
+ ],
+ "quot": [
+  "#1/{#2}",
+  2
+ ],
+ "realpart": [
+  "\\operatorname{Re} #1",
+  1
+ ],
+ "rel": [
+  "\\mathrel{#1}",
+  1
+ ],
+ "restr": [
+  "#1|_{#2}",
+  2
+ ],
+ "setb": [
+  "\\{\\, #1 : #2 \\,\\}",
+  2
+ ],
+ "setlist": [
+  "\\{#1\\}",
+  1
+ ],
+ "subst": [
+  "#1[#3/#2]",
+  3
+ ],
+ "surj": "\\twoheadrightarrow",
+ "symdiff": "\\mathbin{\\triangle}",
+ "td": [
+  "\\frac{\\dd #1}{\\dd #2}",
+  2
+ ],
+ "tp": "^{\\top}",
+ "uppartial": "\\partial"
+}

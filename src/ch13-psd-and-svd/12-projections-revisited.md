@@ -27,25 +27,25 @@ Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( 
 :::
 
 ::: {.idea}
-Conditions (a) and (b) say one thing twice, once about the operator and once about its two subspaces. Going from (b) to (c) is a computation Chapter 11 has already done for \( P_U \). Coming back from (c) is the four-subspaces theorem: \( \ker P^{*} \) is always \( (\im P)^{\perp} \), so once \( P^{*} = P \) the kernel is forced; normality is the same remark with \( \ker P^{*} \) replaced by \( \ker P \). The one direction with work in it is (e) \( \Rightarrow \) (b), where a bound on lengths has to become a statement about angles. Feed \( P \) a vector \( \u + t\w \) with \( \u \in \im P \) and \( \w \in \ker P \): its image is \( \u \) whatever \( t \) is, so choosing \( t \) to make \( \norm{\u + t\w} \) as small as possible squeezes \( \inner{\u}{\w} \) to zero.
+Conditions (a) and (b) say one thing twice, once about the operator and once about its two subspaces. Going from (b) to (c) is a computation Chapter 11 has already done for \( P_U \). Coming back from (c) is the four-subspaces theorem: \( \ker P^{*} \) is always \( (\im P)^{\perp} \), so once \( P^{*} = P \) the kernel is forced; normality is the same remark with \( \ker P^{*} \) replaced by \( \ker P \). The one direction with work in it is (e) \( \imp \) (b), where a bound on lengths has to become a statement about angles. Feed \( P \) a vector \( \u + t\w \) with \( \u \in \im P \) and \( \w \in \ker P \): its image is \( \u \) whatever \( t \) is, so choosing \( t \) to make \( \norm{\u + t\w} \) as small as possible squeezes \( \inner{\u}{\w} \) to zero.
 :::
 
 ::: {.proof}
-**(a) \( \Leftrightarrow \) (b).** Write \( U = \im P \). \( (\Rightarrow) \) If \( P = P_U \), then \( \ker P = \ker P_U = U^{\perp} \), since \( P_U \) is the projection onto \( U \) along \( U^{\perp} \) (@def-orthogonal-projection and @thm-projection-direct-sum (b)). \( (\Leftarrow) \) If \( \ker P = U^{\perp} \), then \( P \) is a projection with image \( U \) and kernel \( U^{\perp} \), and so is \( P_U \); by the uniqueness in @thm-projection-direct-sum (b), applied to \( V = U \oplus U^{\perp} \), the two are equal.
+**(a) \( \eqv \) (b).** Write \( U = \im P \). \( (\imp) \) If \( P = P_U \), then \( \ker P = \ker P_U = U^{\perp} \), since \( P_U \) is the projection onto \( U \) along \( U^{\perp} \) (@def-orthogonal-projection and @thm-projection-direct-sum (b)). \( (\impby) \) If \( \ker P = U^{\perp} \), then \( P \) is a projection with image \( U \) and kernel \( U^{\perp} \), and so is \( P_U \); by the uniqueness in @thm-projection-direct-sum (b), applied to \( V = U \oplus U^{\perp} \), the two are equal.
 
-**(b) \( \Rightarrow \) (c).** By the equivalence just proved, \( P = P_U \) with \( U = \im P \). By @thm-projection-formula (b), \( \inner{P\u}{\v} = \inner{\u}{P\v} \) for all \( \u, \v \in V \). That is the defining identity of the adjoint, so \( P^{*} = P \) by the uniqueness in @def-adjoint.
+**(b) \( \imp \) (c).** By the equivalence just proved, \( P = P_U \) with \( U = \im P \). By @thm-projection-formula (b), \( \inner{P\u}{\v} = \inner{\u}{P\v} \) for all \( \u, \v \in V \). That is the defining identity of the adjoint, so \( P^{*} = P \) by the uniqueness in @def-adjoint.
 
-**(c) \( \Rightarrow \) (d).** If \( P^{*} = P \) then \( P^{*}P = P^2 = PP^{*} \), which is @def-normal-operator.
+**(c) \( \imp \) (d).** If \( P^{*} = P \) then \( P^{*}P = P^2 = PP^{*} \), which is @def-normal-operator.
 
-**(d) \( \Rightarrow \) (b).** Since \( P \) is normal, \( \ker P = \ker P^{*} \) by @cor-normal-kernel (a). By @thm-four-subspaces-orthogonal (a), \( \ker P^{*} = (\im P)^{\perp} \). Combining the two gives (b).
+**(d) \( \imp \) (b).** Since \( P \) is normal, \( \ker P = \ker P^{*} \) by @cor-normal-kernel (a). By @thm-four-subspaces-orthogonal (a), \( \ker P^{*} = (\im P)^{\perp} \). Combining the two gives (b).
 
-**(b) \( \Rightarrow \) (e).** Let \( \v \in V \) and split it as \( \v = P\v + (\v - P\v) \). The first piece lies in \( \im P \), and the second lies in \( \ker P \), because \( P(\v - P\v) = P\v - P^2\v = \0 \). By (b) the two pieces are orthogonal, so @thm-pythagoras gives
+**(b) \( \imp \) (e).** Let \( \v \in V \) and split it as \( \v = P\v + (\v - P\v) \). The first piece lies in \( \im P \), and the second lies in \( \ker P \), because \( P(\v - P\v) = P\v - P^2\v = \0 \). By (b) the two pieces are orthogonal, so @thm-pythagoras gives
 \[
 \norm{\v}^2 = \norm{P\v}^2 + \norm{\v - P\v}^2 \ge \norm{P\v}^2 ,
 \]
 and taking non-negative square roots gives \( \norm{P\v} \le \norm{\v} \).
 
-**(e) \( \Rightarrow \) (b).** We first show \( \inner{\u}{\w} = 0 \) for every \( \u \in \im P \) and every \( \w \in \ker P \). There is nothing to prove when \( \w = \0 \), so assume \( \w \ne \0 \), write \( z = \inner{\u}{\w} \), and put
+**(e) \( \imp \) (b).** We first show \( \inner{\u}{\w} = 0 \) for every \( \u \in \im P \) and every \( \w \in \ker P \). There is nothing to prove when \( \w = \0 \), so assume \( \w \ne \0 \), write \( z = \inner{\u}{\w} \), and put
 \[
 t = -\frac{z}{\norm{\w}^2}, \qquad \v = \u + t\w ,
 \]
@@ -73,7 +73,7 @@ Let \( U \) be a subspace of a finite-dimensional inner product space \( V \). A
 :::
 
 ::: {.proof}
-\( P_U \) has image \( U \) and is self-adjoint by @thm-idempotent-orthogonal-iff-selfadjoint, (a) \( \Rightarrow \) (c). Conversely, let \( P \) be a self-adjoint projection with \( \im P = U \). By the same theorem, (c) \( \Rightarrow \) (b), \( \ker P = U^{\perp} \), which is also \( \ker P_U \). Two projections with the same image and the same kernel are equal, by the uniqueness in @thm-projection-direct-sum (b).
+\( P_U \) has image \( U \) and is self-adjoint by @thm-idempotent-orthogonal-iff-selfadjoint, (a) \( \imp \) (c). Conversely, let \( P \) be a self-adjoint projection with \( \im P = U \). By the same theorem, (c) \( \imp \) (b), \( \ker P = U^{\perp} \), which is also \( \ker P_U \). Two projections with the same image and the same kernel are equal, by the uniqueness in @thm-projection-direct-sum (b).
 :::
 
 Chapter 4's own example is now decided by inspection. On \( \nR^2 \) with the dot product, \( P(x, y) = (x, 0) \) and \( P'(x, y) = (x - y, 0) \) are both projections onto the \( x \)-axis, with standard matrices
@@ -321,9 +321,9 @@ Let \( P \) and \( Q \) be orthogonal projections on a finite-dimensional inner 
 :::
 
 ::: {.solution}
-(a) \( (\Leftarrow) \) Suppose \( PQ = QP \). Then \( (PQ)^2 = P(QP)Q = P(PQ)Q = P^2Q^2 = PQ \), so \( PQ \) is a projection, and \( (PQ)^{*} = Q^{*}P^{*} = QP = PQ \) by @thm-adjoint-properties (c) and self-adjointness of \( P \) and \( Q \). By @thm-idempotent-orthogonal-iff-selfadjoint, \( PQ \) is an orthogonal projection.
+(a) \( (\impby) \) Suppose \( PQ = QP \). Then \( (PQ)^2 = P(QP)Q = P(PQ)Q = P^2Q^2 = PQ \), so \( PQ \) is a projection, and \( (PQ)^{*} = Q^{*}P^{*} = QP = PQ \) by @thm-adjoint-properties (c) and self-adjointness of \( P \) and \( Q \). By @thm-idempotent-orthogonal-iff-selfadjoint, \( PQ \) is an orthogonal projection.
 
-\( (\Rightarrow) \) Suppose \( PQ \) is an orthogonal projection. Then \( PQ = (PQ)^{*} = Q^{*}P^{*} = QP \).
+\( (\imp) \) Suppose \( PQ \) is an orthogonal projection. Then \( PQ = (PQ)^{*} = Q^{*}P^{*} = QP \).
 
 (b) Assume \( PQ = QP \), so \( PQ \) is an orthogonal projection by (a), and by clause (a) of @thm-idempotent-orthogonal-iff-selfadjoint it equals \( P_{\im(PQ)} \). It remains to show \( \im(PQ) = U \cap W \). \( (\subseteq) \) Every value \( PQ\v \) lies in \( \im P = U \); and \( PQ\v = QP\v \) lies in \( \im Q = W \). \( (\supseteq) \) If \( \v \in U \cap W \), then \( Q\v = \v \) and \( P\v = \v \), since a projection fixes its image (@thm-projection-direct-sum (a)), so \( PQ\v = \v \) and \( \v \in \im(PQ) \).
 

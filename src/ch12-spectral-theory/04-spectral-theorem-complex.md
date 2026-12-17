@@ -76,17 +76,17 @@ Let \( V \) be a finite-dimensional inner product space over \( \nC \) and let \
 :::
 
 ::: {.idea}
-\( (\Leftarrow) \) is a one-line check: in such a basis the matrix of \( T \) is diagonal, the matrix of \( T^{*} \) is its conjugate transpose, and two diagonal matrices commute. \( (\Rightarrow) \) is Schur plus the lemma: take an orthonormal basis making the matrix triangular, observe that normality of \( T \) is normality of that matrix because the basis is orthonormal, and apply @lem-triangular-normal-diagonal. A diagonal matrix in the basis \( \sB \) says precisely that each vector of \( \sB \) is an eigenvector.
+\( (\impby) \) is a one-line check: in such a basis the matrix of \( T \) is diagonal, the matrix of \( T^{*} \) is its conjugate transpose, and two diagonal matrices commute. \( (\imp) \) is Schur plus the lemma: take an orthonormal basis making the matrix triangular, observe that normality of \( T \) is normality of that matrix because the basis is orthonormal, and apply @lem-triangular-normal-diagonal. A diagonal matrix in the basis \( \sB \) says precisely that each vector of \( \sB \) is an eigenvector.
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Suppose \( \sB = (\e_1, \dots, \e_n) \) is an orthonormal basis with \( T\e_j = \lambda_j\e_j \) for each \( j \). Then \( \D \coloneqq \mtx{T}{\sB}{\sB} = \diag(\lambda_1, \dots, \lambda_n) \), and since \( \sB \) is orthonormal, \( \mtx{T^{*}}{\sB}{\sB} = \D^{*} = \diag(\conj{\lambda_1}, \dots, \conj{\lambda_n}) \) by @thm-matrix-of-adjoint. Both products are the same diagonal matrix:
+\( (\impby) \) Suppose \( \sB = (\e_1, \dots, \e_n) \) is an orthonormal basis with \( T\e_j = \lambda_j\e_j \) for each \( j \). Then \( \D \coloneqq \mtx{T}{\sB}{\sB} = \diag(\lambda_1, \dots, \lambda_n) \), and since \( \sB \) is orthonormal, \( \mtx{T^{*}}{\sB}{\sB} = \D^{*} = \diag(\conj{\lambda_1}, \dots, \conj{\lambda_n}) \) by @thm-matrix-of-adjoint. Both products are the same diagonal matrix:
 \[
 \D^{*}\D = \D\D^{*} = \diag\bigl(\lvert\lambda_1\rvert^2, \dots, \lvert\lambda_n\rvert^2\bigr) .
 \]
 Taking the matrix of an operator in a fixed basis turns composition into matrix multiplication and is injective (@thm-matrix-of-composition, @thm-linear-maps-isomorphic-to-matrices), so \( T^{*}T = TT^{*} \).
 
-\( (\Rightarrow) \) Suppose \( T \) is normal. By Schur's theorem (@thm-schur-triangularization) there is an orthonormal basis \( \sB = (\e_1, \dots, \e_n) \) of \( V \) in which \( \T \coloneqq \mtx{T}{\sB}{\sB} \) is upper triangular. Because \( \sB \) is orthonormal, @thm-matrix-of-adjoint gives \( \mtx{T^{*}}{\sB}{\sB} = \T^{*} \), so the equation \( T^{*}T = TT^{*} \) reads \( \T^{*}\T = \T\T^{*} \): the matrix \( \T \) is normal. By @lem-triangular-normal-diagonal, \( \T \) is diagonal, say \( \T = \diag(\lambda_1, \dots, \lambda_n) \). Reading off the \( j \)-th column (@def-matrix-of-linear-map), \( T\e_j = \lambda_j\e_j \), and \( \e_j \neq \0 \) because \( \norm{\e_j} = 1 \). So \( \sB \) is an orthonormal basis of eigenvectors of \( T \). This proves the theorem.
+\( (\imp) \) Suppose \( T \) is normal. By Schur's theorem (@thm-schur-triangularization) there is an orthonormal basis \( \sB = (\e_1, \dots, \e_n) \) of \( V \) in which \( \T \coloneqq \mtx{T}{\sB}{\sB} \) is upper triangular. Because \( \sB \) is orthonormal, @thm-matrix-of-adjoint gives \( \mtx{T^{*}}{\sB}{\sB} = \T^{*} \), so the equation \( T^{*}T = TT^{*} \) reads \( \T^{*}\T = \T\T^{*} \): the matrix \( \T \) is normal. By @lem-triangular-normal-diagonal, \( \T \) is diagonal, say \( \T = \diag(\lambda_1, \dots, \lambda_n) \). Reading off the \( j \)-th column (@def-matrix-of-linear-map), \( T\e_j = \lambda_j\e_j \), and \( \e_j \neq \0 \) because \( \norm{\e_j} = 1 \). So \( \sB \) is an orthonormal basis of eigenvectors of \( T \). This proves the theorem.
 :::
 
 ::: {#cor-spectral-complex-matrix}
@@ -102,9 +102,9 @@ A matrix admitting such a factorization is called **unitarily diagonalizable**. 
 ::: {.proof}
 Apply @thm-spectral-complex to the operator \( T_{\A} \) on \( \nC^n \) with its standard inner product, for which the standard basis is orthonormal.
 
-\( (\Rightarrow) \) Let \( (\u_1, \dots, \u_n) \) be an orthonormal basis of eigenvectors, \( \A\u_j = \lambda_j\u_j \), and let \( \U \) be the matrix with these columns; it is unitary because its columns are orthonormal (@thm-isometry-characterizations (f)). Then \( \A\U \) has \( j \)-th column \( \lambda_j\u_j \), which is the \( j \)-th column of \( \U\D \) for \( \D = \diag(\lambda_1, \dots, \lambda_n) \). So \( \A\U = \U\D \) and \( \A = \U\D\U^{-1} = \U\D\U^{*} \).
+\( (\imp) \) Let \( (\u_1, \dots, \u_n) \) be an orthonormal basis of eigenvectors, \( \A\u_j = \lambda_j\u_j \), and let \( \U \) be the matrix with these columns; it is unitary because its columns are orthonormal (@thm-isometry-characterizations (f)). Then \( \A\U \) has \( j \)-th column \( \lambda_j\u_j \), which is the \( j \)-th column of \( \U\D \) for \( \D = \diag(\lambda_1, \dots, \lambda_n) \). So \( \A\U = \U\D \) and \( \A = \U\D\U^{-1} = \U\D\U^{*} \).
 
-\( (\Leftarrow) \) If \( \A = \U\D\U^{*} \) then \( \A^{*} = \U\D^{*}\U^{*} \), and
+\( (\impby) \) If \( \A = \U\D\U^{*} \) then \( \A^{*} = \U\D^{*}\U^{*} \), and
 \[
 \A^{*}\A = \U\D^{*}\D\U^{*} = \U\D\D^{*}\U^{*} = \A\A^{*},
 \]
@@ -185,7 +185,7 @@ Fix an orthonormal basis \( (\e_1, \dots, \e_n) \) of eigenvectors, \( T\e_j = \
 \[
 \inner{T\v}{\v} = \Bigl\langle \sum_j c_j\lambda_j\e_j, \sum_i c_i\e_i \Bigr\rangle = \sum_j \lambda_j\lvert c_j\rvert^2 .
 \]
-\( (\Leftarrow) \) If every \( \lambda_j \) is a non-negative real, this is a sum of non-negative reals. \( (\Rightarrow) \) Taking \( \v = \e_j \) gives \( \inner{T\e_j}{\e_j} = \lambda_j \), which is then a non-negative real by hypothesis.
+\( (\impby) \) If every \( \lambda_j \) is a non-negative real, this is a sum of non-negative reals. \( (\imp) \) Taking \( \v = \e_j \) gives \( \inner{T\e_j}{\e_j} = \lambda_j \), which is then a non-negative real by hypothesis.
 :::
 
 Part (c) names a class that Chapter 13 takes as its subject: the **positive** operators. Over \( \nC \) the hypothesis of normality is not really needed in (c), because \( \inner{T\v}{\v} \) real for every \( \v \) already forces \( T = T^{*} \): apply @thm-complex-zero-test to the operator \( T - T^{*} \), for which \( \inner{(T - T^{*})\v}{\v} = \inner{T\v}{\v} - \conj{\inner{T\v}{\v}} = 0 \). Over \( \nR \) that shortcut is unavailable, and Section 5 shows the quarter turn defeating it.
@@ -434,7 +434,7 @@ and \( \W \) is unitary because \( \Unit(n) \) is closed under products and inve
 
 (b) \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \B = \0 \) both have characteristic polynomial \( x^2 \); they are not even similar, since similar matrices have equal rank. A pair that is similar but not unitarily similar: \( \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) and \( \diag(1, 2) \). In both cases the violated hypothesis is normality of one of the two matrices.
 
-(c) \( (\Rightarrow) \) A unitary similarity is a similarity. \( (\Leftarrow) \) Similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant), so if both are normal, (a) upgrades the similarity to a unitary one.
+(c) \( (\imp) \) A unitary similarity is a similarity. \( (\impby) \) Similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant), so if both are normal, (a) upgrades the similarity to a unitary one.
 :::
 
 ::: {#exr-spectral-theorem-complex-c3}

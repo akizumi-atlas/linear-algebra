@@ -69,9 +69,9 @@ Let \( K \) be a field of characteristic \( 0 \), let \( \A \in M_n(K) \) with \
 ::: {.proof}
 By @lem-minimal-polynomial-field-extension the minimal polynomial is the same polynomial \( m = m_{\A} \) whether computed over \( K \) or over \( L \). By @thm-diagonalizable-iff-minimal-distinct-linear, \( \A \) is diagonalizable over \( L \) if and only if \( m \) is a product of distinct linear factors in \( L[x] \), that is, if and only if \( m \) splits over \( L \) — which it does by hypothesis — with **no repeated root**.
 
-\( (\Leftarrow) \) Suppose \( m \) has no repeated root in \( L \). If some irreducible \( p \in K[x] \) satisfied \( m = p^2h \), then \( p \mid m \) and \( m \) splits over \( L \), so \( p \) has a root \( \lambda \in L \); by @thm-multiplicity-of-product, \( \operatorname{mult}_\lambda(m) \ge 2\operatorname{mult}_\lambda(p) \ge 2 \), and \( \lambda \) would be a repeated root of \( m \). So no such \( p \) exists and \( \A \) is semisimple over \( K \).
+\( (\impby) \) Suppose \( m \) has no repeated root in \( L \). If some irreducible \( p \in K[x] \) satisfied \( m = p^2h \), then \( p \mid m \) and \( m \) splits over \( L \), so \( p \) has a root \( \lambda \in L \); by @thm-multiplicity-of-product, \( \operatorname{mult}_\lambda(m) \ge 2\operatorname{mult}_\lambda(p) \ge 2 \), and \( \lambda \) would be a repeated root of \( m \). So no such \( p \) exists and \( \A \) is semisimple over \( K \).
 
-\( (\Rightarrow) \) Suppose \( m = p_1\cdots p_k \) with \( p_1, \dots, p_k \in K[x] \) distinct monic irreducibles. The formal derivative is computed from the coefficients (@def-formal-derivative), so each \( p_i' \) is the same polynomial whether read in \( K[x] \) or in \( L[x] \).
+\( (\imp) \) Suppose \( m = p_1\cdots p_k \) with \( p_1, \dots, p_k \in K[x] \) distinct monic irreducibles. The formal derivative is computed from the coefficients (@def-formal-derivative), so each \( p_i' \) is the same polynomial whether read in \( K[x] \) or in \( L[x] \).
 
 *No \( p_i \) has a repeated root in \( L \).* Since \( K \) has characteristic \( 0 \) and \( \deg p_i \ge 1 \), the derivative \( p_i' \) is non-zero of degree \( \deg p_i - 1 \), so \( p_i \nmid p_i' \); as \( p_i \) is irreducible, @lem-irreducible-gcd gives \( \gcd(p_i, p_i') = 1 \), and by @cor-bezout-polynomials there are \( a, b \in K[x] \) with \( ap_i + bp_i' = 1 \). If \( \lambda \in L \) were a repeated root of \( p_i \), then \( p_i(\lambda) = p_i'(\lambda) = 0 \) by @thm-repeated-root-derivative (a), applied in \( L[x] \); evaluating the identity at \( \lambda \) would give \( 1 = 0 \).
 
@@ -237,7 +237,7 @@ The splitting exists in greater generality. Over a perfect field, every \( T \) 
 ::::
 
 ::: {.solution}
-(a) \( T \) is semisimple if \( m_T \) is a product of **distinct monic irreducible** polynomials over \( F \) (@def-semisimple-operator). Requiring those irreducibles to be **linear** gives @thm-diagonalizable-iff-minimal-distinct-linear, the criterion for diagonalizability. So diagonalizable \( \Rightarrow \) semisimple, and the converse holds when \( m_T \) splits.
+(a) \( T \) is semisimple if \( m_T \) is a product of **distinct monic irreducible** polynomials over \( F \) (@def-semisimple-operator). Requiring those irreducibles to be **linear** gives @thm-diagonalizable-iff-minimal-distinct-linear, the criterion for diagonalizability. So diagonalizable \( \imp \) semisimple, and the converse holds when \( m_T \) splits.
 
 (b) If \( p_T \) splits, then \( T = S + N \) with \( S \) diagonalizable, \( N \) nilpotent and \( SN = NS \); such \( S \) and \( N \) are unique, and both are polynomials in \( T \) (@thm-jordan-chevalley).
 

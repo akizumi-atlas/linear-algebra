@@ -479,9 +479,9 @@ Let \( \lambda \) be a simple eigenvalue of \( \A \in M_n(\nC) \). Prove that:
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) This is @prp-eigenvalue-condition-properties (c).
+(a) \( (\imp) \) This is @prp-eigenvalue-condition-properties (c).
 
-\( (\Leftarrow) \) Let \( \lambda_1, \dots, \lambda_n \) be the distinct eigenvalues, with right eigenvectors \( \x_1, \dots, \x_n \). Since \( \kappa_{\A}(\lambda_j) = 1 \), @prp-eigenvalue-condition-properties (a) says that a left eigenvector for \( \lambda_j \) is a multiple of \( \x_j \), so \( \x_j \) itself is one: \( \x_j^{*}\A = \lambda_j\x_j^{*} \). Let \( i \ne j \). Computing \( \x_j^{*}\A\x_i \) in two ways,
+\( (\impby) \) Let \( \lambda_1, \dots, \lambda_n \) be the distinct eigenvalues, with right eigenvectors \( \x_1, \dots, \x_n \). Since \( \kappa_{\A}(\lambda_j) = 1 \), @prp-eigenvalue-condition-properties (a) says that a left eigenvector for \( \lambda_j \) is a multiple of \( \x_j \), so \( \x_j \) itself is one: \( \x_j^{*}\A = \lambda_j\x_j^{*} \). Let \( i \ne j \). Computing \( \x_j^{*}\A\x_i \) in two ways,
 \[
 \lambda_j\,\x_j^{*}\x_i = (\x_j^{*}\A)\x_i = \x_j^{*}(\A\x_i) = \lambda_i\,\x_j^{*}\x_i ,
 \]

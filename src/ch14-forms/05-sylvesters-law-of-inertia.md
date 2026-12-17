@@ -106,9 +106,9 @@ Let \( \A, \B \in M_n(\nR) \) be symmetric. Then:
 ::: {.proof}
 (a) The congruence to \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \0_{n_0} \) is @eq-real-canonical-form, obtained from @thm-symmetric-form-diagonalizable followed by the scaling and sorting described above. That matrix is itself diagonal with inertia \( (n_+, n_-, n_0) \), so by @thm-sylvester-inertia no matrix of the same shape with a different triple can be congruent to \( \A \).
 
-(b) \( (\Rightarrow) \) A congruence \( \B = \P\tp\A\P \) with \( \P \) invertible is a change of basis for the form (@thm-change-of-basis-form), so an orthogonal basis diagonalizing \( \B \) yields one diagonalizing \( \A \) with the same diagonal, and @thm-sylvester-inertia makes the inertia equal.
+(b) \( (\imp) \) A congruence \( \B = \P\tp\A\P \) with \( \P \) invertible is a change of basis for the form (@thm-change-of-basis-form), so an orthogonal basis diagonalizing \( \B \) yields one diagonalizing \( \A \) with the same diagonal, and @thm-sylvester-inertia makes the inertia equal.
 
-\( (\Leftarrow) \) If \( \A \) and \( \B \) have the same inertia, each is congruent to the same matrix \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \0_{n_0} \) by (a), hence to each other, since congruence is an equivalence relation (@prp-congruence-equivalence).
+\( (\impby) \) If \( \A \) and \( \B \) have the same inertia, each is congruent to the same matrix \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \0_{n_0} \) by (a), hence to each other, since congruence is an equivalence relation (@prp-congruence-equivalence).
 
 (c) By (b) the classes correspond to the triples \( (n_+, n_-, n_0) \) of non-negative integers summing to \( n \), equivalently to the pairs \( (n_+, n_-) \) with \( n_+ + n_- \le n \). For each value \( k = n_+ + n_- \in \{0, 1, \dots, n\} \) there are \( k + 1 \) choices of \( n_+ \), so the total is \( 1 + 2 + \dots + (n+1) = \tfrac12(n+1)(n+2) \). This proves the corollary.
 :::

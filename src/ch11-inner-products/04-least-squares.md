@@ -58,15 +58,15 @@ Moreover such an \( \x \) always exists. A vector satisfying these conditions is
 ::::
 
 ::: {.idea}
-Condition (a) is a minimization over \( \x \); condition (b) is the same minimization rewritten in \( F^m \), where @thm-best-approximation has already solved it. So (a) \( \Leftrightarrow \) (b) is a translation, not an argument. The content is (b) \( \Leftrightarrow \) (c): saying \( \A\x = P_U\b \) is the same as saying the residual is perpendicular to \( U \), and "perpendicular to every column of \( \A \)" is what \( \A^{*}(\b - \A\x) = \0 \) says. Existence is free, because \( P_U\b \) lies in \( U = \col(\A) \) and so is \( \A\x \) for some \( \x \).
+Condition (a) is a minimization over \( \x \); condition (b) is the same minimization rewritten in \( F^m \), where @thm-best-approximation has already solved it. So (a) \( \eqv \) (b) is a translation, not an argument. The content is (b) \( \eqv \) (c): saying \( \A\x = P_U\b \) is the same as saying the residual is perpendicular to \( U \), and "perpendicular to every column of \( \A \)" is what \( \A^{*}(\b - \A\x) = \0 \) says. Existence is free, because \( P_U\b \) lies in \( U = \col(\A) \) and so is \( \A\x \) for some \( \x \).
 :::
 
 ::: {.proof}
-Since \( \{ \A\z : \z \in F^n \} = \col(\A) = U \) (@thm-matrix-times-vector-columns), condition (a) says that \( \A\x \) is a vector of \( U \) at least as close to \( \b \) as every other vector of \( U \). By @thm-best-approximation the unique such vector is \( P_U\b \). Hence (a) \( \Leftrightarrow \) (b).
+Since \( \{ \A\z : \z \in F^n \} = \col(\A) = U \) (@thm-matrix-times-vector-columns), condition (a) says that \( \A\x \) is a vector of \( U \) at least as close to \( \b \) as every other vector of \( U \). By @thm-best-approximation the unique such vector is \( P_U\b \). Hence (a) \( \eqv \) (b).
 
-(b) \( \Leftrightarrow \) (c). Write \( \b = P_U\b + (\b - P_U\b) \), the splitting of @thm-orthogonal-decomposition (a) with \( \b - P_U\b \in U^{\perp} \). For \( \x \in F^n \) we have \( \A\x \in U \), so \( \b - \A\x \in U^{\perp} \) holds if and only if \( \A\x \) is the \( U \)-part of \( \b \), that is, if and only if \( \A\x = P_U\b \). It remains to see that
+(b) \( \eqv \) (c). Write \( \b = P_U\b + (\b - P_U\b) \), the splitting of @thm-orthogonal-decomposition (a) with \( \b - P_U\b \in U^{\perp} \). For \( \x \in F^n \) we have \( \A\x \in U \), so \( \b - \A\x \in U^{\perp} \) holds if and only if \( \A\x \) is the \( U \)-part of \( \b \), that is, if and only if \( \A\x = P_U\b \). It remains to see that
 \[
-\b - \A\x \in U^{\perp} \iff \A^{*}\A\x = \A^{*}\b .
+\b - \A\x \in U^{\perp} \eqv \A^{*}\A\x = \A^{*}\b .
 \]
 Put \( \r = \b - \A\x \). By @prp-orthogonal-complement-subspace, \( \r \in U^{\perp} \) if and only if \( \r \) is orthogonal to every \( \A\z \), and by @lem-conjugate-transpose-pairing,
 \[
@@ -128,9 +128,9 @@ In that case the least-squares solution is \( \x = (\A^{*}\A)^{-1}\A^{*}\b \).
 ::::
 
 ::: {.proof}
-By @thm-least-squares the least-squares solutions are the solutions of \( \A^{*}\A\x = \A^{*}\b \), a consistent system; by @thm-general-solution-structure its solution set is a coset of \( \nul(\A^{*}\A) \), which is \( \nul(\A) \) by @lem-kernel-normal-equations. So the solution is unique, for one \( \b \) or for all, exactly when \( \nul(\A) = \{\0\} \). Now \( \nul(\A) = \{\0\} \) says precisely that the only vanishing linear combination of the columns of \( \A \) is the trivial one, that is, that the columns are independent; and by @thm-rank-nullity-matrix this is the same as \( \rank\A = n \). This proves (a) \( \Leftrightarrow \) (b).
+By @thm-least-squares the least-squares solutions are the solutions of \( \A^{*}\A\x = \A^{*}\b \), a consistent system; by @thm-general-solution-structure its solution set is a coset of \( \nul(\A^{*}\A) \), which is \( \nul(\A) \) by @lem-kernel-normal-equations. So the solution is unique, for one \( \b \) or for all, exactly when \( \nul(\A) = \{\0\} \). Now \( \nul(\A) = \{\0\} \) says precisely that the only vanishing linear combination of the columns of \( \A \) is the trivial one, that is, that the columns are independent; and by @thm-rank-nullity-matrix this is the same as \( \rank\A = n \). This proves (a) \( \eqv \) (b).
 
-(b) \( \Leftrightarrow \) (c). The matrix \( \A^{*}\A \) is \( n \times n \), so it is invertible if and only if \( \nul(\A^{*}\A) = \{\0\} \) (@thm-invertible-tfae). By @lem-kernel-normal-equations this happens exactly when \( \nul(\A) = \{\0\} \).
+(b) \( \eqv \) (c). The matrix \( \A^{*}\A \) is \( n \times n \), so it is invertible if and only if \( \nul(\A^{*}\A) = \{\0\} \) (@thm-invertible-tfae). By @lem-kernel-normal-equations this happens exactly when \( \nul(\A) = \{\0\} \).
 
 Finally, if \( \A^{*}\A \) is invertible, multiplying the normal equations on the left by \( (\A^{*}\A)^{-1} \) gives the stated formula.
 :::
@@ -245,9 +245,9 @@ The subspace \( K^{\perp} \) has a matrix description that makes \( \x_{\min} \)
 \[
 \begin{aligned}
 \x \in \col(\A^{*})^{\perp}
-  &\iff \inner{\x}{\A^{*}\y} = 0 \ \text{ for all } \y \in F^m \\
-  &\iff \inner{\A\x}{\y} = 0 \ \text{ for all } \y \in F^m \\
-  &\iff \A\x = \0,
+  &\eqv \inner{\x}{\A^{*}\y} = 0 \ \text{ for all } \y \in F^m \\
+  &\eqv \inner{\A\x}{\y} = 0 \ \text{ for all } \y \in F^m \\
+  &\eqv \A\x = \0,
 \end{aligned}
 \]
 where the first step is @def-orthogonal-complement together with \( \col(\A^{*}) = \{\A^{*}\y : \y \in F^m\} \) (@thm-matrix-times-vector-columns), the second is @lem-conjugate-transpose-pairing, and the last uses the choice \( \y = \A\x \) with positive definiteness. So \( \nul(\A) = \col(\A^{*})^{\perp} \), and applying \( \perp \) once more (@thm-orthogonal-decomposition (b)) gives

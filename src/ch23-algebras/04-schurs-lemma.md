@@ -136,9 +136,9 @@ Let \( V \) be a finite-dimensional vector space over \( F \) and let \( \cF \su
 ::: {.proof}
 (a) A generated subalgebra contains its generators, and every subalgebra contains the identity (@def-subalgebra), which in \( \cL(V) \) is \( \id_V \). The span description is @prp-generated-is-span-of-words applied to the set \( \cF \) inside the algebra \( \cL(V) \).
 
-(b) \( (\Leftarrow) \) holds because \( \cF \subseteq A(\cF) \). \( (\Rightarrow) \) If \( SU \subseteq U \) for every \( S \in \cF \), then applying the members one at a time gives \( S_1\cdots S_mU \subseteq U \) for every word, and \( \id_VU \subseteq U \); a subspace is closed under linear combinations, so \( A(\cF)U \subseteq U \).
+(b) \( (\impby) \) holds because \( \cF \subseteq A(\cF) \). \( (\imp) \) If \( SU \subseteq U \) for every \( S \in \cF \), then applying the members one at a time gives \( S_1\cdots S_mU \subseteq U \) for every word, and \( \id_VU \subseteq U \); a subspace is closed under linear combinations, so \( A(\cF)U \subseteq U \).
 
-(c) \( (\Leftarrow) \) again holds because \( \cF \subseteq A(\cF) \). \( (\Rightarrow) \) If \( S \) commutes with each \( S_i \) then it commutes with \( S_1\cdots S_m \), by moving \( S \) across one factor at a time; it commutes with \( \id_V \); and the set of operators commuting with \( S \) is a subspace, so it contains the span.
+(c) \( (\impby) \) again holds because \( \cF \subseteq A(\cF) \). \( (\imp) \) If \( S \) commutes with each \( S_i \) then it commutes with \( S_1\cdots S_m \), by moving \( S \) across one factor at a time; it commutes with \( \id_V \); and the set of operators commuting with \( S \) is a subspace, so it contains the span.
 
 (d) Let \( S \in \cF \). By hypothesis \( S \) commutes with every member of \( \cF \), so by (c) it commutes with every element of \( A(\cF) \). Now fix \( a \in A(\cF) \). What we have just shown says that every member of \( \cF \) commutes with \( a \); applying (c) to \( a \) in place of \( S \), the element \( a \) commutes with every element of \( A(\cF) \). As \( a \) was arbitrary, \( A(\cF) \) is commutative.
 :::

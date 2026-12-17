@@ -37,7 +37,7 @@ The name records the second description: \( m_T \) is the annihilating polynomia
 
 Let \( V \) be finite-dimensional and \( T \in \cL(V) \). For every \( p \in F[x] \),
 \[
-p(T) = 0 \iff m_T \mid p .
+p(T) = 0 \eqv m_T \mid p .
 \]
 In particular, a non-zero polynomial that annihilates \( T \) has degree at least \( \deg m_T \). If \( V \ne \{\0\} \), then \( \deg m_T \ge 1 \).
 :::
@@ -108,30 +108,30 @@ Let \( V \) be finite-dimensional, \( T \in \cL(V) \) and \( \lambda \in F \). T
 :::
 
 ::: {.idea}
-\( (\Leftarrow) \) is a one-liner: apply \( m_T(T) = 0 \) to an eigenvector \( \v \). Since \( T \) scales \( \v \) by \( \lambda \), every polynomial in \( T \) scales \( \v \) by the value of the polynomial at \( \lambda \). For \( (\Rightarrow) \), a root gives a factor: \( m_T = (x - \lambda)q \). The cofactor \( q \) has smaller degree, so by minimality it does **not** kill \( T \), and some vector \( \w \) survives it. Then \( q(T)\w \) is non-zero and is killed by \( T - \lambda\,\id_V \). The eigenvector is manufactured by the part of \( m_T \) we removed.
+\( (\impby) \) is a one-liner: apply \( m_T(T) = 0 \) to an eigenvector \( \v \). Since \( T \) scales \( \v \) by \( \lambda \), every polynomial in \( T \) scales \( \v \) by the value of the polynomial at \( \lambda \). For \( (\imp) \), a root gives a factor: \( m_T = (x - \lambda)q \). The cofactor \( q \) has smaller degree, so by minimality it does **not** kill \( T \), and some vector \( \w \) survives it. Then \( q(T)\w \) is non-zero and is killed by \( T - \lambda\,\id_V \). The eigenvector is manufactured by the part of \( m_T \) we removed.
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Let \( \v \ne \0 \) with \( T\v = \lambda\v \). Then \( T^{j}\v = \lambda^{j}\v \) for every \( j \ge 0 \), by induction: it holds for \( j = 0 \), and \( T^{j+1}\v = T^{j}(T\v) = T^{j}(\lambda\v) = \lambda T^{j}\v = \lambda^{j+1}\v \), the first equality by @def-polynomial-of-operator. Writing \( p = \sum_j c_jx^j \), @def-polynomial-of-operator gives \( p(T)\v = \sum_j c_jT^{j}\v = p(\lambda)\v \) for every \( p \in F[x] \). With \( p = m_T \),
+\( (\impby) \) Let \( \v \ne \0 \) with \( T\v = \lambda\v \). Then \( T^{j}\v = \lambda^{j}\v \) for every \( j \ge 0 \), by induction: it holds for \( j = 0 \), and \( T^{j+1}\v = T^{j}(T\v) = T^{j}(\lambda\v) = \lambda T^{j}\v = \lambda^{j+1}\v \), the first equality by @def-polynomial-of-operator. Writing \( p = \sum_j c_jx^j \), @def-polynomial-of-operator gives \( p(T)\v = \sum_j c_jT^{j}\v = p(\lambda)\v \) for every \( p \in F[x] \). With \( p = m_T \),
 \[
 \0 = m_T(T)\v = m_T(\lambda)\v .
 \]
 Since \( \v \ne \0 \), @thm-zero-product gives \( m_T(\lambda) = 0 \).
 
-\( (\Rightarrow) \) Suppose \( m_T(\lambda) = 0 \). By @thm-remainder-theorem (b), \( m_T = (x - \lambda)q \) for some \( q \in F[x] \), and \( q \) is monic with \( \deg q = \deg m_T - 1 \) by @thm-degree-of-product. By @thm-minimal-polynomial-divides, a non-zero polynomial of degree less than \( \deg m_T \) does not annihilate \( T \); so \( q(T) \ne 0 \), and there is \( \w \in V \) with \( \v \coloneqq q(T)\w \ne \0 \). By @thm-evaluation-homomorphism (b),
+\( (\imp) \) Suppose \( m_T(\lambda) = 0 \). By @thm-remainder-theorem (b), \( m_T = (x - \lambda)q \) for some \( q \in F[x] \), and \( q \) is monic with \( \deg q = \deg m_T - 1 \) by @thm-degree-of-product. By @thm-minimal-polynomial-divides, a non-zero polynomial of degree less than \( \deg m_T \) does not annihilate \( T \); so \( q(T) \ne 0 \), and there is \( \w \in V \) with \( \v \coloneqq q(T)\w \ne \0 \). By @thm-evaluation-homomorphism (b),
 \[
 (T - \lambda\,\id_V)\v = (T - \lambda\,\id_V)\,q(T)\w = m_T(T)\w = \0 .
 \]
 So \( T\v = \lambda\v \) with \( \v \ne \0 \), and \( \lambda \) is an eigenvalue of \( T \).
 
-If \( \dim V \ge 1 \), the eigenvalues of \( T \) are exactly the roots of \( p_T \) in \( F \) (@thm-eigenvalue-characterizations, (a) \( \Leftrightarrow \) (e)), so \( m_T \) and \( p_T \) have the same roots in \( F \). This proves the theorem.
+If \( \dim V \ge 1 \), the eigenvalues of \( T \) are exactly the roots of \( p_T \) in \( F \) (@thm-eigenvalue-characterizations, (a) \( \eqv \) (e)), so \( m_T \) and \( p_T \) have the same roots in \( F \). This proves the theorem.
 :::
 
 So the minimal polynomial knows the spectrum, just as the characteristic polynomial does, although the multiplicities of the roots may differ. The examples bear this out. \( \diag(1, 1, 2) \) has spectrum \( \{1, 2\} \), the roots of \( (x - 1)(x - 2) \). \( \J \) has spectrum \( \{1\} \), the root of \( (x - 1)^2 \). The rotation \( R \) of \( \nR^2 \) by a right angle has \( m_R = x^2 + 1 \) (the check after @thm-annihilator-ideal), with no real root, and indeed \( \spec(R) = \emptyset \) over \( \nR \). Its minimal polynomial has no linear factor at all.
 
 Two consequences are worth stating.
 
-- **Invertibility.** Taking \( \lambda = 0 \): for \( V \ne \{\0\} \), \( T \) is invertible if and only if \( m_T(0) \ne 0 \). Indeed \( m_T(0) = 0 \) if and only if \( 0 \in \spec(T) \), if and only if \( T = T - 0\,\id_V \) is not invertible (@thm-eigenvalue-characterizations, (a) \( \Leftrightarrow \) (c) with \( \lambda = 0 \); for matrices this is @thm-invertible-tfae-eigen). Chapter 6 proved the same statement without eigenvalues (@exr-polynomials-of-operators-c1 (c)).
+- **Invertibility.** Taking \( \lambda = 0 \): for \( V \ne \{\0\} \), \( T \) is invertible if and only if \( m_T(0) \ne 0 \). Indeed \( m_T(0) = 0 \) if and only if \( 0 \in \spec(T) \), if and only if \( T = T - 0\,\id_V \) is not invertible (@thm-eigenvalue-characterizations, (a) \( \eqv \) (c) with \( \lambda = 0 \); for matrices this is @thm-invertible-tfae-eigen). Chapter 6 proved the same statement without eigenvalues (@exr-polynomials-of-operators-c1 (c)).
 - **Over \( \nC \).** If \( F = \nC \) and \( V \ne \{\0\} \), then \( m_T \) splits (@cor-complex-polynomial-splits), and its roots are the distinct eigenvalues \( \lambda_1, \dots, \lambda_k \). So
   \[
   m_T = (x - \lambda_1)^{s_1} \cdots (x - \lambda_k)^{s_k} \qquad \text{with every } s_i \ge 1 .

@@ -95,9 +95,9 @@ Part (a) is the theorem with a unitary \( \X \). For (b), write \( \X = \W\vSigm
 ::: {.proof}
 (a) By @cor-spectral-complex-matrix, \( \A = \U\vLambda\U^{*} \) with \( \U \) unitary and \( \vLambda = \diag(\lambda_1, \dots, \lambda_n) \), so \( \U^{-1} = \U^{*} \). A unitary matrix preserves \( \norm{\cdot}_2 \) (@thm-isometry-characterizations), so \( \norm{\U}_2 = \norm{\U^{*}}_2 = 1 \) and \( \kappa_2(\U) = 1 \). Now apply @thm-bauer-fike with \( \X = \U \) and \( p = 2 \).
 
-(b) \( (\Leftarrow) \) If \( \A \) is normal, the \( \U \) of (a) diagonalizes \( \A \) with \( \kappa_2(\U) = 1 \), and every \( \kappa_2(\X) \ge 1 \) by @prp-condition-number-properties (a). So the infimum is \( 1 \).
+(b) \( (\impby) \) If \( \A \) is normal, the \( \U \) of (a) diagonalizes \( \A \) with \( \kappa_2(\U) = 1 \), and every \( \kappa_2(\X) \ge 1 \) by @prp-condition-number-properties (a). So the infimum is \( 1 \).
 
-\( (\Rightarrow) \) First we prove that every invertible \( \X \) with \( \X^{-1}\A\X = \vLambda \) diagonal satisfies
+\( (\imp) \) First we prove that every invertible \( \X \) with \( \X^{-1}\A\X = \vLambda \) diagonal satisfies
 \[
 \begin{aligned}
 \norm{\A^{*}\A - \A\A^{*}}_F

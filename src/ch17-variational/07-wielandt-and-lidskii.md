@@ -147,7 +147,7 @@ For \( \x_j = \u_{i_j} \) each term is \( \inner{\A\u_{i_j}}{\u_{i_j}} = \lambda
 
 **Step 2. Leading indices, and a selection.** Let \( \cW = (W_1, \dots, W_k) \) be an arbitrary flag of type \( (i_1, \dots, i_k) \). For \( \x \in F^n \) write \( c_p(\x) = \inner{\x}{\u_p} \), so that \( \x = \sum_p c_p(\x)\u_p \) by @thm-orthonormal-coordinates (a). Then \( \x \in L_p \) exactly when \( c_1(\x) = \dots = c_{p-1}(\x) = 0 \). The **leading index** \( \ell(\x) \) of a non-zero \( \x \) is the smallest \( p \) with \( c_p(\x) \ne 0 \), so that
 \[
-\x \in L_p \iff \ell(\x) \ge p \qquad (\x \ne \0) .
+\x \in L_p \eqv \ell(\x) \ge p \qquad (\x \ne \0) .
 \]
 For a subspace \( V \subseteq F^n \), let \( J(V) \) be the set of \( p \in \{1, \dots, n\} \) with \( V \cap L_{p+1} \ne V \cap L_p \). These are the indices at which the chain \( V = V \cap L_1 \supseteq V \cap L_2 \supseteq \dots \supseteq V \cap L_{n+1} = \{\0\} \) gets strictly smaller.
 

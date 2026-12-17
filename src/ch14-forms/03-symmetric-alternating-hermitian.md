@@ -38,9 +38,9 @@ Let \( \sB \) be a basis of \( V \) and \( \A = \mtx{\beta}{\sB}{\sB} \). Then \
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( \beta \) is symmetric. Writing \( \sB = (\v_1, \dots, \v_n) \), the entries of \( \A \) are \( a_{ij} = \beta(\v_i, \v_j) \), so \( a_{ij} = \beta(\v_j, \v_i) = a_{ji} \), which is @def-symmetric-matrix.
+\( (\imp) \) Suppose \( \beta \) is symmetric. Writing \( \sB = (\v_1, \dots, \v_n) \), the entries of \( \A \) are \( a_{ij} = \beta(\v_i, \v_j) \), so \( a_{ij} = \beta(\v_j, \v_i) = a_{ji} \), which is @def-symmetric-matrix.
 
-\( (\Leftarrow) \) Suppose \( \A\tp = \A \), and let \( \u, \v \in V \). By @thm-form-matrix-determines,
+\( (\impby) \) Suppose \( \A\tp = \A \), and let \( \u, \v \in V \). By @thm-form-matrix-determines,
 \[
 \beta(\u, \v) = \coord{\u}{\sB}\tp \A \coord{\v}{\sB} .
 \]
@@ -78,9 +78,9 @@ Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( \A = \mtx{\beta
 ::: {.proof}
 (a) repeats the proof of @prp-form-symmetry-matrix with a minus sign throughout.
 
-(b) \( (\Rightarrow) \) If \( \beta \) is alternating then \( a_{ii} = \beta(\v_i, \v_i) = 0 \), and \( \beta \) is skew-symmetric by @thm-alternating-properties (a), so \( \A\tp = -\A \) by (a).
+(b) \( (\imp) \) If \( \beta \) is alternating then \( a_{ii} = \beta(\v_i, \v_i) = 0 \), and \( \beta \) is skew-symmetric by @thm-alternating-properties (a), so \( \A\tp = -\A \) by (a).
 
-\( (\Leftarrow) \) Suppose \( \A\tp = -\A \) with zero diagonal, and let \( \v \in V \) have coordinates \( \coord{\v}{\sB} = (c_1, \dots, c_n) \). By @thm-form-matrix-determines and bilinearity,
+\( (\impby) \) Suppose \( \A\tp = -\A \) with zero diagonal, and let \( \v \in V \) have coordinates \( \coord{\v}{\sB} = (c_1, \dots, c_n) \). By @thm-form-matrix-determines and bilinearity,
 \[
 \beta(\v, \v) = \sum_{i, j} c_ic_j a_{ij}
 = \sum_{i} c_i^2 a_{ii} + \sum_{i < j} c_ic_j\bigl(a_{ij} + a_{ji}\bigr),
@@ -449,9 +449,9 @@ Let \( \operatorname{char} F \ne 2 \) and let \( \beta \) be any bilinear form o
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) Suppose \( \beta_1(\v,\v) = \beta_2(\v,\v) \) for all \( \v \). Then \( \delta = \beta_1 - \beta_2 \) is bilinear with \( \delta(\v,\v) = 0 \) for all \( \v \), which is @def-alternating-form at \( k = 2 \).
+(a) \( (\imp) \) Suppose \( \beta_1(\v,\v) = \beta_2(\v,\v) \) for all \( \v \). Then \( \delta = \beta_1 - \beta_2 \) is bilinear with \( \delta(\v,\v) = 0 \) for all \( \v \), which is @def-alternating-form at \( k = 2 \).
 
-\( (\Leftarrow) \) If \( \delta = \beta_1 - \beta_2 \) is alternating then \( \beta_1(\v,\v) - \beta_2(\v,\v) = \delta(\v,\v) = 0 \) for every \( \v \).
+\( (\impby) \) If \( \delta = \beta_1 - \beta_2 \) is alternating then \( \beta_1(\v,\v) - \beta_2(\v,\v) = \delta(\v,\v) = 0 \) for every \( \v \).
 
 (b) Existence: by @thm-symmetric-alternating-decomposition write \( \beta = \beta_s + \beta_a \); then \( \beta_s \) is symmetric with the same quadratic form, since \( \beta_a(\v,\v) = 0 \). Uniqueness: two symmetric forms with the same \( q \) are equal by @thm-polarization-forms.
 

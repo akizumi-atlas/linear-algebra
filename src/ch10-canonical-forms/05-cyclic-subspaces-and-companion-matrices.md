@@ -76,7 +76,7 @@ Equivalently, \( m_{T,\v} \) is the monic polynomial of **least degree** with \(
 
 **Well-definedness.** Three checks. *Ideal:* if \( p, q \in I_{\v} \), then \( (p + q)(T)\v = p(T)\v + q(T)\v = \0 \), and for any \( h \in F[x] \), \( (hp)(T)\v = h(T)\big(p(T)\v\big) = \0 \), using @thm-evaluation-homomorphism (a), (b); so \( I_\v \) is an ideal (@def-ideal-polynomials). *Non-zero:* \( m_T \in I_{\v} \), since \( m_T(T) = 0 \) as an operator (@def-minimal-polynomial), and \( m_T \ne 0 \). *Monic generator:* a non-zero ideal of \( F[x] \) has exactly one monic generator, which is its non-zero element of least degree (@thm-ideals-principal). As with the minimal polynomial, the divisibility statement is the one we use:
 \[
-p(T)\v = \0 \iff m_{T,\v} \mid p . \tag{$\ast$}
+p(T)\v = \0 \eqv m_{T,\v} \mid p . \tag{$\ast$}
 \]
 
 In words: \( m_{T,\v} \) records which polynomials in \( T \) kill this one vector. Two degenerate cases: \( m_{T,\0} = 1 \), because every polynomial kills \( \0 \); and if \( \v \ne \0 \), then \( \deg m_{T,\v} \ge 1 \), since the constant \( 1 \) does not kill \( \v \). If \( \v \) is an eigenvector for \( \lambda \), then \( m_{T,\v} = x - \lambda \).
@@ -276,20 +276,20 @@ In that case \( \v \) is a cyclic vector if and only if \( m_{T,\v} = m_T \), an
 :::
 
 ::: {.proof}
-(b) \( \Leftrightarrow \) (c). Always \( m_T \mid p_T \) with both monic and \( \deg p_T = n \) (@cor-minimal-divides-characteristic, @thm-charpoly-coefficients). So \( \deg m_T = n \) if and only if \( m_T = p_T \) (@prp-divisibility-properties (c), (d)).
+(b) \( \eqv \) (c). Always \( m_T \mid p_T \) with both monic and \( \deg p_T = n \) (@cor-minimal-divides-characteristic, @thm-charpoly-coefficients). So \( \deg m_T = n \) if and only if \( m_T = p_T \) (@prp-divisibility-properties (c), (d)).
 
-(a) \( \Rightarrow \) (b). Let \( \v \) be cyclic. Then \( \v \ne \0 \), since \( Z(\0; T) = \{\0\} \ne V \), and by @thm-cyclic-subspace-basis (a), (d),
+(a) \( \imp \) (b). Let \( \v \) be cyclic. Then \( \v \ne \0 \), since \( Z(\0; T) = \{\0\} \ne V \), and by @thm-cyclic-subspace-basis (a), (d),
 \[
 n = \dim V = \dim Z(\v; T) = \deg m_{T,\v} \le \deg m_T \le n .
 \]
 So all these numbers are equal; in particular \( \deg m_T = n \) and \( m_{T,\v} = m_T \), the two being monic with \( m_{T,\v} \mid m_T \) of equal degree.
 
-(b) \( \Rightarrow \) (a). By @prp-vector-with-full-annihilator there is \( \v \) with \( m_{T,\v} = m_T \), and then \( \dim Z(\v; T) = \deg m_T = n \) by @thm-cyclic-subspace-basis (a). A subspace of the same dimension as \( V \) is \( V \) (@thm-dim-impl-eq), so \( Z(\v;T) = V \) and \( \v \) is cyclic.
+(b) \( \imp \) (a). By @prp-vector-with-full-annihilator there is \( \v \) with \( m_{T,\v} = m_T \), and then \( \dim Z(\v; T) = \deg m_T = n \) by @thm-cyclic-subspace-basis (a). A subspace of the same dimension as \( V \) is \( V \) (@thm-dim-impl-eq), so \( Z(\v;T) = V \) and \( \v \) is cyclic.
 
-For the final statements, the computation in (a) \( \Rightarrow \) (b) shows a cyclic vector has \( m_{T,\v} = m_T \); conversely if \( m_{T,\v} = m_T \) and (b) holds, the argument of (b) \( \Rightarrow \) (a) shows \( \v \) is cyclic. The matrix is then \( \C(m_{T,\v}) = \C(m_T) \) by @thm-cyclic-subspace-basis (b). For a matrix \( \A \), apply all of this to \( T_{\A} \), using \( m_{\A} = m_{T_{\A}} \) and \( p_{\A} = p_{T_{\A}} \).
+For the final statements, the computation in (a) \( \imp \) (b) shows a cyclic vector has \( m_{T,\v} = m_T \); conversely if \( m_{T,\v} = m_T \) and (b) holds, the argument of (b) \( \imp \) (a) shows \( \v \) is cyclic. The matrix is then \( \C(m_{T,\v}) = \C(m_T) \) by @thm-cyclic-subspace-basis (b). For a matrix \( \A \), apply all of this to \( T_{\A} \), using \( m_{\A} = m_{T_{\A}} \) and \( p_{\A} = p_{T_{\A}} \).
 :::
 
-The implication (a) \( \Rightarrow \) (b) was @exr-minimal-polynomial-c1 (a) in Chapter 9, where the converse was promised for this chapter; the promise is now paid off, and the proof shows what the missing vector is made of — one contribution from each primary piece, chosen to need the full exponent. Two consequences are worth naming. First, an operator with \( n \) distinct eigenvalues is cyclic, since then \( m_T = p_T \) has \( n \) distinct roots (@thm-diagonalizable-iff-minimal-distinct-linear). Second, **a matrix is similar to a companion matrix if and only if \( m_{\A} = p_{\A} \)**: one direction is the last sentence of the theorem, and the other follows from @thm-companion-char-min together with the fact that similar matrices share both polynomials. Section 6 makes this the first case of a general normal form.
+The implication (a) \( \imp \) (b) was @exr-minimal-polynomial-c1 (a) in Chapter 9, where the converse was promised for this chapter; the promise is now paid off, and the proof shows what the missing vector is made of — one contribution from each primary piece, chosen to need the full exponent. Two consequences are worth naming. First, an operator with \( n \) distinct eigenvalues is cyclic, since then \( m_T = p_T \) has \( n \) distinct roots (@thm-diagonalizable-iff-minimal-distinct-linear). Second, **a matrix is similar to a companion matrix if and only if \( m_{\A} = p_{\A} \)**: one direction is the last sentence of the theorem, and the other follows from @thm-companion-char-min together with the fact that similar matrices share both polynomials. Section 6 makes this the first case of a general normal form.
 
 ::: {.warning}
 **A cyclic vector need not exist, and when it exists it is far from unique.** For \( T = \id \) on \( F^2 \) we have \( m_T = x - 1 \) of degree \( 1 < 2 \), so no vector is cyclic: indeed \( Z(\v; \id) = \Span(\v) \) is a line for every \( \v \ne \0 \). At the other extreme, if \( \v \) is cyclic, then so is \( c\v \) for every \( c \ne 0 \), and usually many more vectors are: for \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) over \( \nQ \), a vector \( (s, t) \) is cyclic exactly when \( t \ne 0 \), since \( \big((s,t), (s + t, t)\big) \) has determinant \( -t^2 \). So "the" cyclic vector is never a well-defined object; only the polynomial \( m_T \) is.
@@ -537,7 +537,7 @@ Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \) and \( T \in \cL(V
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) Let \( \v \) be cyclic and let \( U \) be \( T \)-invariant with \( \v \in U \). By @prp-cyclic-subspace-smallest (c), \( V = Z(\v;T) \subseteq U \), so \( U = V \). \( (\Leftarrow) \) If \( \v \) is not cyclic, then \( U = Z(\v;T) \) is itself a \( T \)-invariant subspace containing \( \v \) with \( U \ne V \) (@prp-cyclic-subspace-smallest (b)).
+(a) \( (\imp) \) Let \( \v \) be cyclic and let \( U \) be \( T \)-invariant with \( \v \in U \). By @prp-cyclic-subspace-smallest (c), \( V = Z(\v;T) \subseteq U \), so \( U = V \). \( (\impby) \) If \( \v \) is not cyclic, then \( U = Z(\v;T) \) is itself a \( T \)-invariant subspace containing \( \v \) with \( U \ne V \) (@prp-cyclic-subspace-smallest (b)).
 
 (b) For \( c \ne 0 \), \( p(T)(c\v) = c\,p(T)\v \), so \( p(T)(c\v) = \0 \) if and only if \( p(T)\v = \0 \) (as \( c \ne 0 \) and by @thm-zero-product). Hence \( m_{T,c\v} = m_{T,\v} \), and @thm-cyclic-iff-min-equals-char makes \( c\v \) cyclic as well. Over an infinite field the vectors \( c\v \), \( c \ne 0 \), are pairwise distinct (if \( c\v = c'\v \) with \( \v \ne \0 \), then \( c = c' \)), so there are infinitely many.
 

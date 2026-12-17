@@ -27,17 +27,17 @@ To describe \( U \) by equations, we need equations that hold on \( U \), that i
 
 Let \( V \) be a finite-dimensional vector space and \( U \) a subspace. For \( \v \in V \),
 \[
-\v \in U \quad \iff \quad \varphi(\v) = 0 \text{ for every } \varphi \in U^{0} .
+\v \in U \quad \eqv \quad \varphi(\v) = 0 \text{ for every } \varphi \in U^{0} .
 \]
 If \( (\varphi_1, \dots, \varphi_k) \) is a basis of \( U^{0} \), then \( U = \ker\varphi_1 \cap \dots \cap \ker\varphi_k \).
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) This is @def-annihilator.
+\( (\imp) \) This is @def-annihilator.
 
-\( (\Leftarrow) \) Suppose \( \v \notin U \). Then \( \v + U \) is a non-zero vector of \( V/U \) by @lem-coset-equality (b), and \( V/U \) is finite-dimensional (@thm-dimension-quotient). By @thm-functionals-separate-points there is \( \psi \in (V/U)^{*} \) with \( \psi(\v + U) \ne 0 \). By @thm-dual-of-quotient, \( \varphi = \psi \circ \pi \) lies in \( U^{0} \), and \( \varphi(\v) = \psi(\v + U) \ne 0 \). This proves the contrapositive.
+\( (\impby) \) Suppose \( \v \notin U \). Then \( \v + U \) is a non-zero vector of \( V/U \) by @lem-coset-equality (b), and \( V/U \) is finite-dimensional (@thm-dimension-quotient). By @thm-functionals-separate-points there is \( \psi \in (V/U)^{*} \) with \( \psi(\v + U) \ne 0 \). By @thm-dual-of-quotient, \( \varphi = \psi \circ \pi \) lies in \( U^{0} \), and \( \varphi(\v) = \psi(\v + U) \ne 0 \). This proves the contrapositive.
 
-For the last statement, \( U \subseteq \ker\varphi_i \) for each \( i \) since \( \varphi_i \in U^{0} \). Conversely, if \( \varphi_i(\v) = 0 \) for all \( i \), then every \( \varphi = \sum_i c_i\varphi_i \in U^{0} \) has \( \varphi(\v) = 0 \), so \( \v \in U \) by \( (\Leftarrow) \).
+For the last statement, \( U \subseteq \ker\varphi_i \) for each \( i \) since \( \varphi_i \in U^{0} \). Conversely, if \( \varphi_i(\v) = 0 \) for all \( i \), then every \( \varphi = \sum_i c_i\varphi_i \in U^{0} \) has \( \varphi(\v) = 0 \), so \( \v \in U \) by \( (\impby) \).
 :::
 
 The lemma is @cor-annihilator-of-annihilator in disguise. That corollary says \( U^{00} = U \) under \( V \cong V^{**} \); the lemma unpacks it into a statement about vectors. In \( F^n \), with rows in place of functionals, it becomes the main theorem of this section.
@@ -118,7 +118,7 @@ The only thing to see is what step 2 computes. The \( i \)-th entry of \( \M\n \
 ::: {.proof}
 For \( \n \in F^n \), the \( i \)-th entry of \( \M\n \) is \( \v_i\tp\n = \n\tp\v_i = \varphi_{\n}(\v_i) \), where the middle equality holds because both sides equal \( \sum_j (\v_i)_j n_j \). Hence
 \[
-\n \in \nul(\M) \iff \varphi_{\n}(\v_i) = 0 \text{ for all } i \iff \varphi_{\n} \in \{\v_1, \dots, \v_p\}^{0} = U^{0},
+\n \in \nul(\M) \eqv \varphi_{\n}(\v_i) = 0 \text{ for all } i \eqv \varphi_{\n} \in \{\v_1, \dots, \v_p\}^{0} = U^{0},
 \]
 where the last equality is @thm-annihilator-properties (b). So the isomorphism \( \n \mapsto \varphi_{\n} \) maps \( \nul(\M) \) onto \( U^{0} \). An isomorphism carries a basis to a basis (@thm-isomorphism-preserves-bases), so \( (\varphi_{\n_1}, \dots, \varphi_{\n_d}) \) is a basis of \( U^{0} \). In particular \( d = \dim U^{0} = n - \dim U \) by @thm-dimension-annihilator, and the \( \n_j \), hence the rows \( \n_j\tp \), are independent. By @thm-subspace-is-solution-set (a), the matrix \( \A \) with rows \( \n_1\tp, \dots, \n_d\tp \) satisfies \( \nul(\A) = U \).
 :::
@@ -197,9 +197,9 @@ Let \( \A \in M_{m \times n}(F) \) and \( \B \in M_{p \times n}(F) \). Then \( \
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) If \( \row(\A) = \row(\B) \), then \( \nul(\A)^{0} = \nul(\B)^{0} \) by @thm-row-space-annihilates-null-space, so \( \nul(\A) = \nul(\B) \) by @cor-subspaces-determined-by-annihilator.
+\( (\impby) \) If \( \row(\A) = \row(\B) \), then \( \nul(\A)^{0} = \nul(\B)^{0} \) by @thm-row-space-annihilates-null-space, so \( \nul(\A) = \nul(\B) \) by @cor-subspaces-determined-by-annihilator.
 
-\( (\Rightarrow) \) If \( \nul(\A) = \nul(\B) \), then \( \{ \varphi_{\a} : \a\tp \in \row(\A) \} = \nul(\A)^{0} = \{ \varphi_{\a} : \a\tp \in \row(\B) \} \) by @thm-row-space-annihilates-null-space. Since \( \a\tp \mapsto \varphi_{\a} \) is injective, \( \row(\A) = \row(\B) \).
+\( (\imp) \) If \( \nul(\A) = \nul(\B) \), then \( \{ \varphi_{\a} : \a\tp \in \row(\A) \} = \nul(\A)^{0} = \{ \varphi_{\a} : \a\tp \in \row(\B) \} \) by @thm-row-space-annihilates-null-space. Since \( \a\tp \mapsto \varphi_{\a} \) is injective, \( \row(\A) = \row(\B) \).
 :::
 
 Chapter 3 showed that row operations preserve the null space (@thm-row-ops-row-space). The corollary gives a converse in terms of row spaces: two systems in the same unknowns have the same solutions **exactly** when each equation of one is a combination of the equations of the other.
@@ -263,15 +263,15 @@ A dependence \( \sum c_i\varphi_i = 0 \) says that \( \sum c_iy_i = 0 \) for eve
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (b). Suppose \( \Phi \) is not surjective. Then \( \im\Phi \) is a proper subspace of \( F^k \), so \( \dim\im\Phi < k \) and, by @thm-dimension-annihilator, \( (\im\Phi)^{0} \ne \{0\} \). Take a non-zero functional in it; as at the start of this section it is \( \varphi_{\c} \), \( \y \mapsto c_1y_1 + \dots + c_ky_k \), for a non-zero \( \c \in F^k \). For every \( \v \in V \), \( \Phi(\v) \in \im\Phi \), so
+(a) \( \imp \) (b). Suppose \( \Phi \) is not surjective. Then \( \im\Phi \) is a proper subspace of \( F^k \), so \( \dim\im\Phi < k \) and, by @thm-dimension-annihilator, \( (\im\Phi)^{0} \ne \{0\} \). Take a non-zero functional in it; as at the start of this section it is \( \varphi_{\c} \), \( \y \mapsto c_1y_1 + \dots + c_ky_k \), for a non-zero \( \c \in F^k \). For every \( \v \in V \), \( \Phi(\v) \in \im\Phi \), so
 \[
 (c_1\varphi_1 + \dots + c_k\varphi_k)(\v) = \varphi_{\c}(\Phi(\v)) = 0 .
 \]
 Thus \( c_1\varphi_1 + \dots + c_k\varphi_k = 0 \) with \( \c \ne \0 \), and the list is dependent. This proves the contrapositive.
 
-(b) \( \Rightarrow \) (a). Suppose \( \Phi \) is surjective and \( c_1\varphi_1 + \dots + c_k\varphi_k = 0 \). For each \( j \), choose \( \v_j \) with \( \Phi(\v_j) = \e_j \), that is, \( \varphi_i(\v_j) = \delta_{ij} \). Evaluating the relation at \( \v_j \) gives \( c_j = 0 \). So the list is independent.
+(b) \( \imp \) (a). Suppose \( \Phi \) is surjective and \( c_1\varphi_1 + \dots + c_k\varphi_k = 0 \). For each \( j \), choose \( \v_j \) with \( \Phi(\v_j) = \e_j \), that is, \( \varphi_i(\v_j) = \delta_{ij} \). Evaluating the relation at \( \v_j \) gives \( c_j = 0 \). So the list is independent.
 
-(b) \( \Leftrightarrow \) (c). By @thm-first-isomorphism, \( V/\ker\Phi \cong \im\Phi \), and \( \ker\Phi = \bigcap_i \ker\varphi_i \). So the codimension of \( \bigcap_i\ker\varphi_i \) is \( \dim\im\Phi \), which equals \( k \) exactly when \( \im\Phi = F^k \) (@thm-dim-impl-eq).
+(b) \( \eqv \) (c). By @thm-first-isomorphism, \( V/\ker\Phi \cong \im\Phi \), and \( \ker\Phi = \bigcap_i \ker\varphi_i \). So the codimension of \( \bigcap_i\ker\varphi_i \) is \( \dim\im\Phi \), which equals \( k \) exactly when \( \im\Phi = F^k \) (@thm-dim-impl-eq).
 :::
 
 For \( V = F^n \) and \( \varphi_i = \varphi_{\a_i} \), the map \( \Phi \) is \( T_{\A} \), where \( \A \) has rows \( \a_i\tp \). The theorem then says: the rows of \( \A \) are independent if and only if \( \A\x = \b \) is solvable for **every** \( \b \in F^k \). Independent equations never contradict each other.
@@ -463,7 +463,7 @@ Let \( \A \in M_{m \times n}(F) \) and \( \b \in F^m \), and suppose the solutio
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if \( \B \in M_{p \times n}(F) \), \( \c \in F^p \) and \( \B\x = \c \) has the same solution set \( S \), then \( \nul(\B) = \nul(\A) \).
 2. Deduce that every system with solution set \( S \) has at least \( \rank \A \) equations, and that some system with solution set \( S \) has exactly \( \rank \A \) equations.
-3. Show by an example that (b) fails without the hypothesis \( S \ne \varnothing \).
+3. Show by an example that (b) fails without the hypothesis \( S \ne \emptyset \).
 :::
 :::
 

@@ -379,7 +379,7 @@ Let \( \A \in M_m(F) \) and \( \C \in M_{m \times n}(F) \), and consider \( \A \
 
 (b) Write \( \vecop \X \) and \( \vecop \C \) as stacks of the columns \( \x_j \) and \( \c_j \). By @thm-block-multiplication, \( (\A \oplus \dots \oplus \A)\vecop \X \) is the stack of the \( \A\x_j \). So the system says \( \A\x_j = \c_j \) for \( j = 1, \dots, n \), and the unknowns of different columns never meet.
 
-(c) \( (\Leftarrow) \) If \( \A \) is invertible, then \( \A \X = \C \) forces \( \X = \A^{-1}\C \), and this \( \X \) is a solution. \( (\Rightarrow) \) Suppose \( \A \X = \C \) is solvable for every \( \C \). Given \( \c \in F^m \), take \( \C \) with every column equal to \( \c \); by (b), a solution gives \( \x \) with \( \A\x = \c \). So \( \A\x = \c \) is solvable for every \( \c \), and \( \A \) is invertible by @thm-invertible-tfae ((e) \( \Rightarrow \) (a)).
+(c) \( (\impby) \) If \( \A \) is invertible, then \( \A \X = \C \) forces \( \X = \A^{-1}\C \), and this \( \X \) is a solution. \( (\imp) \) Suppose \( \A \X = \C \) is solvable for every \( \C \). Given \( \c \in F^m \), take \( \C \) with every column equal to \( \c \); by (b), a solution gives \( \x \) with \( \A\x = \c \). So \( \A\x = \c \) is solvable for every \( \c \), and \( \A \) is invertible by @thm-invertible-tfae ((e) \( \imp \) (a)).
 
 (d) By @thm-vec-identity with the left factor \( \I_2 \), \( \vecop(\X \A) = (\A\tp \otimes \I_2)\vecop \X \). With \( \A\tp = \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix} \), \( \vecop \X = (x_{11}, x_{21}, x_{12}, x_{22}) \) and \( \vecop \C = (3, 0, 7, 1) \), the system is
 \[

@@ -38,11 +38,11 @@ Now the reading through the signature, which makes all five conditions into stat
 Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of dimension \( n \), with inertia \( (n_+, n_-, n_0) \) (@def-signature). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \beta \) is positive definite \( \iff \) \( (n_+, n_-, n_0) = (n, 0, 0) \);
-2. \( \beta \) is positive semidefinite \( \iff \) \( n_- = 0 \);
-3. \( \beta \) is negative definite \( \iff \) \( (n_+, n_-, n_0) = (0, n, 0) \);
-4. \( \beta \) is negative semidefinite \( \iff \) \( n_+ = 0 \);
-5. \( \beta \) is indefinite \( \iff \) \( n_+ > 0 \) and \( n_- > 0 \).
+1. \( \beta \) is positive definite \( \eqv \) \( (n_+, n_-, n_0) = (n, 0, 0) \);
+2. \( \beta \) is positive semidefinite \( \eqv \) \( n_- = 0 \);
+3. \( \beta \) is negative definite \( \eqv \) \( (n_+, n_-, n_0) = (0, n, 0) \);
+4. \( \beta \) is negative semidefinite \( \eqv \) \( n_+ = 0 \);
+5. \( \beta \) is indefinite \( \eqv \) \( n_+ > 0 \) and \( n_- > 0 \).
 :::
 :::
 
@@ -56,13 +56,13 @@ By @thm-symmetric-form-diagonalizable there is an orthogonal basis \( \sB = (\v_
 q(\v) = \sum_{i=1}^{n} d_i c_i^2 .
 \]
 
-(b) \( (\Rightarrow) \) If some \( d_j < 0 \) then \( q(\v_j) = d_j < 0 \), so \( \beta \) is not positive semidefinite. \( (\Leftarrow) \) If no \( d_i \) is negative then every term \( d_ic_i^2 \) is \( \ge 0 \), so \( q(\v) \ge 0 \).
+(b) \( (\imp) \) If some \( d_j < 0 \) then \( q(\v_j) = d_j < 0 \), so \( \beta \) is not positive semidefinite. \( (\impby) \) If no \( d_i \) is negative then every term \( d_ic_i^2 \) is \( \ge 0 \), so \( q(\v) \ge 0 \).
 
-(a) \( (\Rightarrow) \) A positive definite \( \beta \) is positive semidefinite, so \( n_- = 0 \) by (b); and if some \( d_j = 0 \) then \( q(\v_j) = 0 \) with \( \v_j \ne \0 \), a contradiction. Hence \( n_0 = 0 \) and \( n_+ = n \). \( (\Leftarrow) \) If every \( d_i > 0 \) and \( \v \ne \0 \), some \( c_j \ne 0 \), so \( q(\v) \ge d_jc_j^2 > 0 \), the other terms being \( \ge 0 \).
+(a) \( (\imp) \) A positive definite \( \beta \) is positive semidefinite, so \( n_- = 0 \) by (b); and if some \( d_j = 0 \) then \( q(\v_j) = 0 \) with \( \v_j \ne \0 \), a contradiction. Hence \( n_0 = 0 \) and \( n_+ = n \). \( (\impby) \) If every \( d_i > 0 \) and \( \v \ne \0 \), some \( c_j \ne 0 \), so \( q(\v) \ge d_jc_j^2 > 0 \), the other terms being \( \ge 0 \).
 
 (c) and (d) follow by applying (a) and (b) to \( -\beta \), whose diagonal entries are \( -d_i \) and whose inertia is therefore \( (n_-, n_+, n_0) \).
 
-(e) \( (\Rightarrow) \) Suppose \( q(\u) > 0 \) and \( q(\w) < 0 \). Then \( \beta \) is neither positive semidefinite nor negative semidefinite, so \( n_- > 0 \) by (b) and \( n_+ > 0 \) by (d). \( (\Leftarrow) \) If \( n_+ > 0 \) and \( n_- > 0 \), some \( d_i > 0 \) and some \( d_j < 0 \), and the basis vectors \( \v_i, \v_j \) are the required \( \u, \w \). This proves the theorem.
+(e) \( (\imp) \) Suppose \( q(\u) > 0 \) and \( q(\w) < 0 \). Then \( \beta \) is neither positive semidefinite nor negative semidefinite, so \( n_- > 0 \) by (b) and \( n_+ > 0 \) by (d). \( (\impby) \) If \( n_+ > 0 \) and \( n_- > 0 \), some \( d_i > 0 \) and some \( d_j < 0 \), and the basis vectors \( \v_i, \v_j \) are the required \( \u, \w \). This proves the theorem.
 :::
 
 So the five words sort the \( \tfrac12(n+1)(n+2) \) congruence classes of @cor-real-symmetric-classification into named families, and every one of them is decided by counting signs. Two of these five verdicts were already settled in Chapter 13 by other means, and it is worth putting the tests side by side.
@@ -73,8 +73,8 @@ So the five words sort the \( \tfrac12(n+1)(n+2) \) congruence classes of @cor-r
 Let \( \beta \) be a symmetric bilinear form on an \( n \)-dimensional real vector space, \( \A = \mtx{\beta}{\sB}{\sB} \) its matrix in any basis, and \( \A_k \) the top-left \( k \times k \) corner of \( \A \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \beta \) is positive definite \( \iff \) every eigenvalue of \( \A \) is positive \( \iff \) \( \det \A_k > 0 \) for \( k = 1, \dots, n \);
-2. \( \beta \) is negative definite \( \iff \) every eigenvalue of \( \A \) is negative \( \iff \) \( (-1)^k\det \A_k > 0 \) for \( k = 1, \dots, n \).
+1. \( \beta \) is positive definite \( \eqv \) every eigenvalue of \( \A \) is positive \( \eqv \) \( \det \A_k > 0 \) for \( k = 1, \dots, n \);
+2. \( \beta \) is negative definite \( \eqv \) every eigenvalue of \( \A \) is negative \( \eqv \) \( (-1)^k\det \A_k > 0 \) for \( k = 1, \dots, n \).
 :::
 :::
 
@@ -104,7 +104,7 @@ Here is the use. A differentiable function \( f \colon \nR^n \to \nR \) is const
 Let \( f \) be a real-valued function on an open set \( U \subseteq \nR^n \), twice continuously differentiable on \( U \), and let \( \a \in U \). The **Hessian** of \( f \) at \( \a \) is the matrix
 \[
 \H_f(\a) \in M_n(\nR), \qquad
-\bigl(\H_f(\a)\bigr)_{ij} = \frac{\partial^2 f}{\partial x_i\,\partial x_j}(\a) .
+\bigl(\H_f(\a)\bigr)_{ij} = \frac{\pd^2 f}{\pd x_i\,\pd x_j}(\a) .
 \]
 A point \( \a \in U \) with \( \nabla f(\a) = \0 \) is a **critical point** of \( f \).
 :::
@@ -112,7 +112,7 @@ A point \( \a \in U \) with \( \nabla f(\a) = \0 \) is a **critical point** of \
 Two facts about \( \H_f(\a) \) are needed, and neither is linear algebra. They are exactly the analysis this book imports, so we set them out as assumptions rather than let them pass unnoticed. Let \( f \) be twice continuously differentiable on an open \( U \subseteq \nR^n \) and let \( \a \in U \).
 
 ::: {.enumerate options="label=(A\arabic*)"}
-1. *(Symmetry of the second derivatives.)* The mixed partial derivatives satisfy \( \partial^2f/\partial x_i\partial x_j = \partial^2f/\partial x_j\partial x_i \) on \( U \), so \( \H_f(\a) \) is a **symmetric** matrix.
+1. *(Symmetry of the second derivatives.)* The mixed partial derivatives satisfy \( \pd^2f/\pd x_i\pd x_j = \pd^2f/\pd x_j\pd x_i \) on \( U \), so \( \H_f(\a) \) is a **symmetric** matrix.
 2. *(Taylor's theorem with a second-order remainder.)* For every \( \h \) small enough that \( \a + \h \in U \),
 \[
 f(\a + \h) = f(\a) + \nabla f(\a)\cdot\h + \tfrac12\,\h\tp\H_f(\a)\h + r(\h),
@@ -246,7 +246,7 @@ with inertia \( (1, 0, 1) \): positive semidefinite, not definite, not indefinit
 ::: {.solution}
 (a) \( \beta \) is indefinite if there exist \( \u \) and \( \w \) in \( V \) with \( q(\u) > 0 \) and \( q(\w) < 0 \), where \( q(\v) = \beta(\v,\v) \).
 
-(b) Negative semidefinite \( \iff n_+ = 0 \); positive definite \( \iff (n_+, n_-, n_0) = (n, 0, 0) \), equivalently \( n_+ = n \). Both are @thm-definiteness-by-signature.
+(b) Negative semidefinite \( \eqv n_+ = 0 \); positive definite \( \eqv (n_+, n_-, n_0) = (n, 0, 0) \), equivalently \( n_+ = n \). Both are @thm-definiteness-by-signature.
 
 (c) Incorrect. The form \( q(x_1,x_2) = -x_1^2 \) has inertia \( (0,1,1) \); it is not positive semidefinite, since \( q(\e_1) = -1 \), and not indefinite, since \( q \) is never positive. Failing (b) of @def-definiteness-of-a-form means only \( n_- > 0 \); being indefinite needs \( n_+ > 0 \) as well.
 

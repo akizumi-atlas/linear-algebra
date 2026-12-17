@@ -213,9 +213,9 @@ A non-zero \( \z \in V \otimes W \) is a product state if and only if its Schmid
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) If \( r = 1 \) then \( \z = \sigma_1\x_1\otimes\y_1 = (\sigma_1\x_1)\otimes\y_1 \), a simple tensor.
+\( (\impby) \) If \( r = 1 \) then \( \z = \sigma_1\x_1\otimes\y_1 = (\sigma_1\x_1)\otimes\y_1 \), a simple tensor.
 
-\( (\Rightarrow) \) Suppose \( \z = \v\otimes\w \). Neither factor is \( \0 \), since \( \z \ne \0 \). Put \( \x_1 = \v/\norm{\v} \) and \( \y_1 = \w/\norm{\w} \), which is legitimate because \( \norm{\v}, \norm{\w} > 0 \). Then \( \z = \sigma_1\x_1\otimes\y_1 \) with \( \sigma_1 = \norm{\v}\norm{\w} > 0 \), and the one-term lists \( (\x_1) \), \( (\y_1) \) are orthonormal. This is an expression of the shape @eq-schmidt with one term, so the uniqueness clause of @thm-schmidt-decomposition gives \( r = 1 \).
+\( (\imp) \) Suppose \( \z = \v\otimes\w \). Neither factor is \( \0 \), since \( \z \ne \0 \). Put \( \x_1 = \v/\norm{\v} \) and \( \y_1 = \w/\norm{\w} \), which is legitimate because \( \norm{\v}, \norm{\w} > 0 \). Then \( \z = \sigma_1\x_1\otimes\y_1 \) with \( \sigma_1 = \norm{\v}\norm{\w} > 0 \), and the one-term lists \( (\x_1) \), \( (\y_1) \) are orthonormal. This is an expression of the shape @eq-schmidt with one term, so the uniqueness clause of @thm-schmidt-decomposition gives \( r = 1 \).
 :::
 
 ::: {.warning}

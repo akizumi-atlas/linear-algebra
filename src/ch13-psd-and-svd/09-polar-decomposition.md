@@ -41,7 +41,7 @@ the last equality because \( \A^{*}\A = \V\vSigma\U^{*}\U\vSigma\V^{*} = \V\vSig
 
 **The factor \( \lvert\A\rvert \) is determined**, since \( \A^{*}\A \) is and the square root is unique.
 
-**Uniqueness of \( \W \).** \( (\Rightarrow) \) Suppose \( \A \) is invertible. Then \( \lvert\A\rvert^2 = \A^{*}\A \) is invertible, so \( \lvert\A\rvert \) is, and any \( \W \) with \( \A = \W\lvert\A\rvert \) satisfies \( \W = \A\lvert\A\rvert^{-1} \): there is only one. \( (\Leftarrow) \) Suppose \( \A \) is not invertible, so there is a non-zero \( \z \in \ker\A \). Let \( \H = \H_{\z} \) be the Householder reflection of @def-householder-reflection, which is unitary with \( \H\z = -\z \) and \( \H\v = \v \) for every \( \v \perp \z \) (@prp-householder-properties (c), (d)). By @prp-absolute-value-properties, \( \nul\lvert\A\rvert = \nul\A \), and \( \lvert\A\rvert \) is self-adjoint, so
+**Uniqueness of \( \W \).** \( (\imp) \) Suppose \( \A \) is invertible. Then \( \lvert\A\rvert^2 = \A^{*}\A \) is invertible, so \( \lvert\A\rvert \) is, and any \( \W \) with \( \A = \W\lvert\A\rvert \) satisfies \( \W = \A\lvert\A\rvert^{-1} \): there is only one. \( (\impby) \) Suppose \( \A \) is not invertible, so there is a non-zero \( \z \in \ker\A \). Let \( \H = \H_{\z} \) be the Householder reflection of @def-householder-reflection, which is unitary with \( \H\z = -\z \) and \( \H\v = \v \) for every \( \v \perp \z \) (@prp-householder-properties (c), (d)). By @prp-absolute-value-properties, \( \nul\lvert\A\rvert = \nul\A \), and \( \lvert\A\rvert \) is self-adjoint, so
 \[
 \col\lvert\A\rvert = \col\bigl(\lvert\A\rvert^{*}\bigr) = \bigl(\nul\lvert\A\rvert\bigr)^{\perp} = (\nul\A)^{\perp} \subseteq \z^{\perp}
 \]
@@ -412,7 +412,7 @@ Let \( \A \in M_n(\nC) \).
 ::: {.solution}
 (a) From \( \A = \Q\P \) we get \( \A^{*}\A = \P^{*}\Q^{*}\Q\P = \P^{*}\P = \P^2 \), using \( \Q^{*}\Q = \I \) and \( \P^{*} = \P \). So \( \P \) is a positive semidefinite square root of \( \A^{*}\A \). Such a square root is unique (@thm-psd-square-root), and \( \lvert\A\rvert \) is one by definition (@def-matrix-absolute-value). Hence \( \P = \lvert\A\rvert \).
 
-(b) \( (\Rightarrow) \) If \( \A \) is unitary then \( \A^{*}\A = \I \), and \( \I \succeq 0 \) with \( \I^2 = \I \), so \( \lvert\A\rvert = \I \) by uniqueness. \( (\Leftarrow) \) If \( \lvert\A\rvert = \I \) then \( \A^{*}\A = \lvert\A\rvert^2 = \I \), which for a square matrix says \( \A \) is unitary (@def-unitary-orthogonal).
+(b) \( (\imp) \) If \( \A \) is unitary then \( \A^{*}\A = \I \), and \( \I \succeq 0 \) with \( \I^2 = \I \), so \( \lvert\A\rvert = \I \) by uniqueness. \( (\impby) \) If \( \lvert\A\rvert = \I \) then \( \A^{*}\A = \lvert\A\rvert^2 = \I \), which for a square matrix says \( \A \) is unitary (@def-unitary-orthogonal).
 :::
 
 ::: {#exr-polar-decomposition-c2}
@@ -428,11 +428,11 @@ Let \( \A \in M_n(\nC) \) be invertible with polar decomposition \( \A = \W\lver
 :::
 
 ::: {.solution}
-(a) \( \Rightarrow \) (b). If \( \A^{*}\A = \A\A^{*} \), then \( \lvert\A\rvert \) and \( \lvert\A^{*}\rvert \) are positive semidefinite square roots of the same matrix, hence equal by @thm-psd-square-root.
+(a) \( \imp \) (b). If \( \A^{*}\A = \A\A^{*} \), then \( \lvert\A\rvert \) and \( \lvert\A^{*}\rvert \) are positive semidefinite square roots of the same matrix, hence equal by @thm-psd-square-root.
 
-(b) \( \Rightarrow \) (c). By @thm-polar-decomposition, \( \lvert\A^{*}\rvert = \W\lvert\A\rvert\W^{*} \). If this equals \( \lvert\A\rvert \), multiply on the right by \( \W \) to get \( \lvert\A\rvert\W = \W\lvert\A\rvert \).
+(b) \( \imp \) (c). By @thm-polar-decomposition, \( \lvert\A^{*}\rvert = \W\lvert\A\rvert\W^{*} \). If this equals \( \lvert\A\rvert \), multiply on the right by \( \W \) to get \( \lvert\A\rvert\W = \W\lvert\A\rvert \).
 
-(c) \( \Rightarrow \) (a). Write \( \P = \lvert\A\rvert \), so \( \A = \W\P = \P\W \). Then
+(c) \( \imp \) (a). Write \( \P = \lvert\A\rvert \), so \( \A = \W\P = \P\W \). Then
 \[
 \A\A^{*} = \W\P\P^{*}\W^{*} = \W\P^2\W^{*} = \P^2\W\W^{*} = \P^2 ,
 \]

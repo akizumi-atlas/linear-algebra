@@ -91,7 +91,7 @@ and one checks \( q(\A)^2 = 0 \). The spectral mapping theorem sees only eigenva
 :::
 
 ::: {.warning}
-**Without splitting, spectral mapping fails.** For the real rotation \( \R \) above, \( \spec(\R) = \varnothing \) in \( \nR \), so \( q(\spec(\R)) = \varnothing \) for \( q = x^2 \), while \( \spec(\R^2) = \spec(-\I) = \{-1\} \). Over \( \nC \) the theorem is restored: \( \spec(\R) = \{i, -i\} \), both square to \( -1 \), and \( p_{\R^2} = (x + 1)^2 \). Also, the theorem is about eigenvalues and algebraic multiplicities only: \( \A = \diag(1, -1) \) has two one-dimensional eigenspaces, while \( \A^2 = \I \) has the single eigenspace \( \nR^2 \).
+**Without splitting, spectral mapping fails.** For the real rotation \( \R \) above, \( \spec(\R) = \emptyset \) in \( \nR \), so \( q(\spec(\R)) = \emptyset \) for \( q = x^2 \), while \( \spec(\R^2) = \spec(-\I) = \{-1\} \). Over \( \nC \) the theorem is restored: \( \spec(\R) = \{i, -i\} \), both square to \( -1 \), and \( p_{\R^2} = (x + 1)^2 \). Also, the theorem is about eigenvalues and algebraic multiplicities only: \( \A = \diag(1, -1) \) has two one-dimensional eigenspaces, while \( \A^2 = \I \) has the single eigenspace \( \nR^2 \).
 :::
 
 ::: {.check}
@@ -123,21 +123,21 @@ The same holds for \( \A \in M_n(F) \) when \( F \) is a subfield of \( \nC \), 
 :::
 
 ::: {.idea}
-**Plan:** (a) \( \Rightarrow \) (b) \( \Rightarrow \) (c) \( \Rightarrow \) (d) \( \Rightarrow \) (a), and (c) \( \Rightarrow \) (e) \( \Rightarrow \) (b). All but one arrow are short. For (e) \( \Rightarrow \) (b), suppose some eigenvalue is non-zero. Group the non-zero eigenvalues into distinct values \( \mu_1, \dots, \mu_r \) with multiplicities \( m_1, \dots, m_r \ge 1 \). The vanishing traces say \( \sum_j m_j\mu_j^k = 0 \) for \( k = 1, \dots, r \): a square linear system for the vector \( (m_1, \dots, m_r) \), whose matrix is a Vandermonde matrix times the invertible \( \diag(\mu_j) \). So the \( m_j \) would be \( 0 \), but they are positive integers, and positive integers are non-zero in \( \nC \).
+**Plan:** (a) \( \imp \) (b) \( \imp \) (c) \( \imp \) (d) \( \imp \) (a), and (c) \( \imp \) (e) \( \imp \) (b). All but one arrow are short. For (e) \( \imp \) (b), suppose some eigenvalue is non-zero. Group the non-zero eigenvalues into distinct values \( \mu_1, \dots, \mu_r \) with multiplicities \( m_1, \dots, m_r \ge 1 \). The vanishing traces say \( \sum_j m_j\mu_j^k = 0 \) for \( k = 1, \dots, r \): a square linear system for the vector \( (m_1, \dots, m_r) \), whose matrix is a Vandermonde matrix times the invertible \( \diag(\mu_j) \). So the \( m_j \) would be \( 0 \), but they are positive integers, and positive integers are non-zero in \( \nC \).
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (b). Let \( \A^{s} = 0 \) with \( s \ge 1 \). If \( \A\v = \lambda\v \) with \( \v \ne \0 \), then \( \A^{s}\v = \lambda^{s}\v \) by induction on \( s \), so \( \lambda^{s}\v = \0 \) and \( \lambda^{s} = 0 \) by @thm-zero-product; hence \( \lambda = 0 \), since a product of non-zero scalars is non-zero (@thm-field-basic-properties (f)). So \( \spec(\A) \subseteq \{0\} \). Conversely \( \A \) is not injective: if it were, its \( s \)-fold composite \( \A^{s} \) would be injective too (@thm-composition-preserves (a)), whereas \( \A^{s} = 0 \) is not injective on \( \nC^{n} \ne \{\0\} \). Hence \( 0 \in \spec(\A) \) by @thm-eigenvalue-characterizations ((b) \( \Rightarrow \) (a)), and \( \spec(\A) = \{0\} \).
+(a) \( \imp \) (b). Let \( \A^{s} = 0 \) with \( s \ge 1 \). If \( \A\v = \lambda\v \) with \( \v \ne \0 \), then \( \A^{s}\v = \lambda^{s}\v \) by induction on \( s \), so \( \lambda^{s}\v = \0 \) and \( \lambda^{s} = 0 \) by @thm-zero-product; hence \( \lambda = 0 \), since a product of non-zero scalars is non-zero (@thm-field-basic-properties (f)). So \( \spec(\A) \subseteq \{0\} \). Conversely \( \A \) is not injective: if it were, its \( s \)-fold composite \( \A^{s} \) would be injective too (@thm-composition-preserves (a)), whereas \( \A^{s} = 0 \) is not injective on \( \nC^{n} \ne \{\0\} \). Hence \( 0 \in \spec(\A) \) by @thm-eigenvalue-characterizations ((b) \( \imp \) (a)), and \( \spec(\A) = \{0\} \).
 
-(b) \( \Rightarrow \) (c). By @cor-complex-polynomial-splits, \( p_{\A} = (x - z_1)\cdots(x - z_n) \) with \( z_i \in \nC \). Each \( z_i \) is an eigenvalue (@thm-eigenvalue-characterizations), hence \( 0 \), so \( p_{\A} = x^n \).
+(b) \( \imp \) (c). By @cor-complex-polynomial-splits, \( p_{\A} = (x - z_1)\cdots(x - z_n) \) with \( z_i \in \nC \). Each \( z_i \) is an eigenvalue (@thm-eigenvalue-characterizations), hence \( 0 \), so \( p_{\A} = x^n \).
 
-(c) \( \Rightarrow \) (d). By @cor-complex-triangularizable, \( \A = \P \U \P^{-1} \) with \( \P \) invertible and \( \U \) upper triangular, and by @thm-diagonal-of-triangular-form the diagonal entries of \( \U \) are the roots of \( p_{\A} = x^n \), all \( 0 \). Then \( \U\e_1 = \0 \) and \( \U\e_j \in \Span(\e_1, \dots, \e_{j-1}) \) for \( j \ge 2 \), since column \( j \) of \( \U \) has zeros from row \( j \) down. By induction on \( j \), \( \U^j\e_j = \0 \), hence \( \U^n\e_j = \U^{n-j}\U^j\e_j = \0 \) for every \( j \), and \( \U^n = 0 \). By @prp-similarity-invariants (c), \( \A^n = \P \U^n\P^{-1} = 0 \).
+(c) \( \imp \) (d). By @cor-complex-triangularizable, \( \A = \P \U \P^{-1} \) with \( \P \) invertible and \( \U \) upper triangular, and by @thm-diagonal-of-triangular-form the diagonal entries of \( \U \) are the roots of \( p_{\A} = x^n \), all \( 0 \). Then \( \U\e_1 = \0 \) and \( \U\e_j \in \Span(\e_1, \dots, \e_{j-1}) \) for \( j \ge 2 \), since column \( j \) of \( \U \) has zeros from row \( j \) down. By induction on \( j \), \( \U^j\e_j = \0 \), hence \( \U^n\e_j = \U^{n-j}\U^j\e_j = \0 \) for every \( j \), and \( \U^n = 0 \). By @prp-similarity-invariants (c), \( \A^n = \P \U^n\P^{-1} = 0 \).
 
-(d) \( \Rightarrow \) (a). Take \( s = n \).
+(d) \( \imp \) (a). Take \( s = n \).
 
-(c) \( \Rightarrow \) (e). The list of eigenvalues of \( \A \) with multiplicity is \( 0, \dots, 0 \), so by @cor-trace-det-of-polynomial, \( \tr \A^k = 0^k + \dots + 0^k = 0 \) for every \( k \ge 1 \).
+(c) \( \imp \) (e). The list of eigenvalues of \( \A \) with multiplicity is \( 0, \dots, 0 \), so by @cor-trace-det-of-polynomial, \( \tr \A^k = 0^k + \dots + 0^k = 0 \) for every \( k \ge 1 \).
 
-(e) \( \Rightarrow \) (b). By @cor-complex-polynomial-splits, \( p_{\A} \) splits; let \( \lambda_1, \dots, \lambda_n \) be the list of its roots with multiplicity. Since \( n \ge 1 \), \( \spec(\A) \) is non-empty, so it suffices to show that every \( \lambda_i = 0 \). Suppose not, let \( \mu_1, \dots, \mu_r \) (\( 1 \le r \le n \)) be the distinct non-zero values among the \( \lambda_i \), and let \( m_j \ge 1 \) be the number of indices \( i \) with \( \lambda_i = \mu_j \). For \( 1 \le k \le r \), the zero eigenvalues contribute \( 0^k = 0 \), so by @cor-trace-det-of-polynomial and (e),
+(e) \( \imp \) (b). By @cor-complex-polynomial-splits, \( p_{\A} \) splits; let \( \lambda_1, \dots, \lambda_n \) be the list of its roots with multiplicity. Since \( n \ge 1 \), \( \spec(\A) \) is non-empty, so it suffices to show that every \( \lambda_i = 0 \). Suppose not, let \( \mu_1, \dots, \mu_r \) (\( 1 \le r \le n \)) be the distinct non-zero values among the \( \lambda_i \), and let \( m_j \ge 1 \) be the number of indices \( i \) with \( \lambda_i = \mu_j \). For \( 1 \le k \le r \), the zero eigenvalues contribute \( 0^k = 0 \), so by @cor-trace-det-of-polynomial and (e),
 \[
 \sum_{j=1}^{r} m_j\,\mu_j^{\,k} = \tr \A^k = 0 .
 \]
@@ -361,7 +361,7 @@ For \( k = 1 \) this is \( \frac15\begin{pmatrix} 8 - 3 & 8 + 2 \\ 12 + 3 & 12 -
 
 (e) A non-zero \( \y \in F^n \) with \( \y\tp \A = \lambda\y\tp \) for some \( \lambda \in F \). Equivalently, \( \y \) is an eigenvector of \( \A\tp \) for \( \lambda \) (@prp-left-eigenvectors-transpose).
 
-(f) True. By @thm-nilpotent-trace-powers with \( n = 3 \), (e) \( \Rightarrow \) (d).
+(f) True. By @thm-nilpotent-trace-powers with \( n = 3 \), (e) \( \imp \) (d).
 :::
 
 ### B. Practice
@@ -383,7 +383,7 @@ The list of eigenvalues of \( \A \) with multiplicity is \( 1, 1, -2 \), since \
 
 (a) With \( q = x^2 + x + 1 \), \( q(1) = 3 \) and \( q(-2) = 4 - 2 + 1 = 3 \). By @thm-spectral-mapping, \( p_{q(\A)} = (x - 3)^3 \), and by @cor-trace-det-of-polynomial, \( \tr q(\A) = 9 \) and \( \det q(\A) = 27 \ne 0 \). So \( \A^2 + \A + \I \) is invertible (@thm-invertible-tfae-det).
 
-(b) With \( r = x^2 + x - 2 = (x - 1)(x + 2) \), \( r(1) = r(-2) = 0 \), so \( p_{r(\A)} = x^3 \) by @thm-spectral-mapping. By @thm-nilpotent-trace-powers ((c) \( \Rightarrow \) (d)), \( r(\A)^3 = 0 \), so \( \A^2 + \A - 2\I \) is nilpotent.
+(b) With \( r = x^2 + x - 2 = (x - 1)(x + 2) \), \( r(1) = r(-2) = 0 \), so \( p_{r(\A)} = x^3 \) by @thm-spectral-mapping. By @thm-nilpotent-trace-powers ((c) \( \imp \) (d)), \( r(\A)^3 = 0 \), so \( \A^2 + \A - 2\I \) is nilpotent.
 
 (c) By @cor-trace-det-of-polynomial, \( \tr \A^5 = 1 + 1 + (-2)^5 = -30 \). Also \( \det \A = 1 \cdot 1 \cdot (-2) = -2 \ne 0 \) (@thm-trace-det-eigenvalues), so \( \A \) is invertible and \( \det(\A^{-1}) = (\det \A)^{-1} = -\frac12 \) (@cor-det-inverse).
 :::
@@ -511,7 +511,7 @@ Equal characteristic polynomials have the same roots (@thm-eigenvalue-characteri
 
 (b) Let \( \zeta = e^{2\pi i/n} \) and \( \C = \diag(1, \zeta, \dots, \zeta^{n-1}) \). For \( 1 \le k \le n - 1 \), \( \zeta^k \ne 1 \) and \( (\zeta^k)^n = 1 \), so \( \tr \C^k = \sum_{j=0}^{n-1} (\zeta^k)^j = \frac{(\zeta^k)^n - 1}{\zeta^k - 1} = 0 \) by the geometric sum. But \( \C^k \) has the entry \( 1 \) in position \( (1, 1) \) for all \( k \), so \( \C \) is not nilpotent.
 
-(c) By @exr-commutators-and-shoda-c2 (a), \( \tr \C^k = 0 \) for every \( k \ge 1 \), in particular for \( k = 1, \dots, n \). By @thm-nilpotent-trace-powers ((e) \( \Rightarrow \) (d)), \( \C^n = 0 \).
+(c) By @exr-commutators-and-shoda-c2 (a), \( \tr \C^k = 0 \) for every \( k \ge 1 \), in particular for \( k = 1, \dots, n \). By @thm-nilpotent-trace-powers ((e) \( \imp \) (d)), \( \C^n = 0 \).
 
 (d) \( \C = \I_2 \): \( \tr \C^k = 1 + 1 = 0 \) in \( \nF_2 \) for every \( k \), and \( \C^k = \I_2 \ne 0 \).
 :::

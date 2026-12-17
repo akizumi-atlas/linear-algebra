@@ -61,7 +61,7 @@ so that \( \{1, \dots, n\} \) is the disjoint union of \( \sS_1, \dots, \sS_k \)
 \[
 \sum_j c_j\mu_j\e_j = T\v = \lambda_i\v = \sum_j c_j\lambda_i\e_j .
 \]
-Coordinates in a basis are unique, so \( c_j(\mu_j - \lambda_i) = 0 \) for every \( j \), and hence \( c_j = 0 \) unless \( j \in \sS_i \). In particular \( \sS_i \ne \varnothing \), because \( E_i \ne \{\0\} \).
+Coordinates in a basis are unique, so \( c_j(\mu_j - \lambda_i) = 0 \) for every \( j \), and hence \( c_j = 0 \) unless \( j \in \sS_i \). In particular \( \sS_i \ne \emptyset \), because \( E_i \ne \{\0\} \).
 
 **Step 2 (a).** By Step 1, \( V = \Span(\sB) = E_1 + \dots + E_k \). If \( i \ne j \), then \( \sS_i \) and \( \sS_j \) are disjoint and \( \sB \) is orthonormal, so every spanning vector of \( E_i \) is orthogonal to every spanning vector of \( E_j \); hence \( E_i \perp E_j \). Pairwise orthogonal subspaces are independent: if \( \u_1 + \dots + \u_k = \0 \) with \( \u_i \in E_i \), then pairing with \( \u_l \) kills every term but one and leaves \( \norm{\u_l}^2 = 0 \), so \( \u_l = \0 \). By @thm-direct-sum-criteria the sum is direct.
 
@@ -701,7 +701,7 @@ Let \( T \in \cL(V) \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambd
 ::::
 
 ::: {.solution}
-(a) \( (\Leftarrow) \) is immediate from @def-function-of-normal-operator. For \( (\Rightarrow) \), fix \( i \) and pick \( \v \in E_{\lambda_i}(T) \) with \( \v \ne \0 \), which is possible because \( \lambda_i \) is an eigenvalue. Then \( P_i\v = \v \) and \( P_j\v = \0 \) for \( j \ne i \), since \( E_i \subseteq \ker P_j \) (@thm-spectral-resolution (a), (b)). Hence
+(a) \( (\impby) \) is immediate from @def-function-of-normal-operator. For \( (\imp) \), fix \( i \) and pick \( \v \in E_{\lambda_i}(T) \) with \( \v \ne \0 \), which is possible because \( \lambda_i \) is an eigenvalue. Then \( P_i\v = \v \) and \( P_j\v = \0 \) for \( j \ne i \), since \( E_i \subseteq \ker P_j \) (@thm-spectral-resolution (a), (b)). Hence
 \[
 \0 = f(T)\v = \sum_{j}f(\lambda_j)P_j\v = f(\lambda_i)\v ,
 \]

@@ -43,14 +43,14 @@ Hence \( \varphi + \psi \in S^{0} \) and \( c\varphi \in S^{0} \), and \( S^{0} 
 [First Annihilators]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For any vector space \( V \), find \( \{\0\}^{0} \), \( \varnothing^{0} \) and \( V^{0} \).
+1. For any vector space \( V \), find \( \{\0\}^{0} \), \( \emptyset^{0} \) and \( V^{0} \).
 2. In \( M_2(F) \), find the annihilator of the single matrix \( \E_{11} \).
 3. In \( \nR[x]_{\le 2} \), find the annihilator of \( S = \{1, x\} \).
 :::
 ::::
 
 ::: {.solution}
-(a) Every functional sends \( \0 \) to \( 0 \) (@thm-zero-maps-to-zero), so \( \{\0\}^{0} = V^{*} \). The condition "for all \( \s \in \varnothing \)" holds vacuously, so \( \varnothing^{0} = V^{*} \). A functional in \( V^{0} \) takes the value \( 0 \) at every vector, so it is the zero functional, and \( V^{0} = \{0\} \). These degenerate cases fix the direction of everything that follows: the smallest subspace of \( V \) has the largest annihilator, and the largest has the smallest.
+(a) Every functional sends \( \0 \) to \( 0 \) (@thm-zero-maps-to-zero), so \( \{\0\}^{0} = V^{*} \). The condition "for all \( \s \in \emptyset \)" holds vacuously, so \( \emptyset^{0} = V^{*} \). A functional in \( V^{0} \) takes the value \( 0 \) at every vector, so it is the zero functional, and \( V^{0} = \{0\} \). These degenerate cases fix the direction of everything that follows: the smallest subspace of \( V \) has the largest annihilator, and the largest has the smallest.
 
 (b) Let \( \varepsilon_{ij}(\A) = a_{ij} \) be the dual basis of the standard basis \( (\E_{11}, \E_{12}, \E_{21}, \E_{22}) \). By @thm-dual-basis (c), every \( \psi \in M_2(F)^{*} \) is \( \psi = \sum_{i,j} \psi(\E_{ij})\,\varepsilon_{ij} \). Such a \( \psi \) lies in \( \{\E_{11}\}^{0} \) exactly when \( \psi(\E_{11}) = 0 \). Hence
 \[
@@ -316,7 +316,7 @@ Extend the combined list to a basis of \( V \) by vectors \( \y_1, \dots, \y_r \
 \]
 Then \( \psi \) kills a basis of \( U \), so \( \psi \in U^{0} \) (@thm-annihilator-properties (b)). Put \( \chi \coloneqq \varphi - \psi \). Then \( \chi(\x_i) = \varphi(\x_i) - 0 = 0 \), because \( \x_i \in U \cap W \) and \( \varphi \in (U \cap W)^{0} \); and \( \chi(\w_j) = \varphi(\w_j) - \varphi(\w_j) = 0 \). So \( \chi \) kills a basis of \( W \), and \( \chi \in W^{0} \). Hence \( \varphi = \psi + \chi \in U^{0} + W^{0} \).
 
-(b) Replace the finite lists by sets. By @thm-every-space-has-basis, \( U \cap W \) has a basis \( X \), and by @thm-basis-extension-general it extends to a basis \( X \cup P \) of \( U \) and to a basis \( X \cup Q \) of \( W \), with \( P \cap X = Q \cap X = \varnothing \). First, \( P \cap Q = \varnothing \): a vector of \( P \cap Q \) lies in \( U \cap W = \Span X \), which contradicts the independence of \( X \cup P \). So every vector of \( X \cup P \cup Q \) lies in exactly one of \( X \), \( P \), \( Q \). A linear relation among finitely many distinct vectors of \( X \cup P \cup Q \) splits into an \( X \)-part, a \( P \)-part and a \( Q \)-part, and the independence argument of (a) applies word for word; so \( X \cup P \cup Q \) is independent. By @thm-basis-extension-general it extends to a basis \( B \) of \( V \). Every \( \v \in V \) is a finite combination \( \v = \sum_{\b} c_{\b}\b \) of distinct vectors of \( B \), with unique coefficients because \( B \) is independent. Define
+(b) Replace the finite lists by sets. By @thm-every-space-has-basis, \( U \cap W \) has a basis \( X \), and by @thm-basis-extension-general it extends to a basis \( X \cup P \) of \( U \) and to a basis \( X \cup Q \) of \( W \), with \( P \cap X = Q \cap X = \emptyset \). First, \( P \cap Q = \emptyset \): a vector of \( P \cap Q \) lies in \( U \cap W = \Span X \), which contradicts the independence of \( X \cup P \). So every vector of \( X \cup P \cup Q \) lies in exactly one of \( X \), \( P \), \( Q \). A linear relation among finitely many distinct vectors of \( X \cup P \cup Q \) splits into an \( X \)-part, a \( P \)-part and a \( Q \)-part, and the independence argument of (a) applies word for word; so \( X \cup P \cup Q \) is independent. By @thm-basis-extension-general it extends to a basis \( B \) of \( V \). Every \( \v \in V \) is a finite combination \( \v = \sum_{\b} c_{\b}\b \) of distinct vectors of \( B \), with unique coefficients because \( B \) is independent. Define
 \[
 \psi(\v) \coloneqq \sum_{\b \in Q} c_{\b}\,\varphi(\b),
 \]

@@ -239,7 +239,7 @@ Since \( \mu \) is real, \( \mu\operatorname{Re}\inner{\x}{\v} = \operatorname{R
 \]
 and dividing by \( \norm{\x + t\v}^2 \ne 0 \) gives @eq-rayleigh-expansion.
 
-(a) Put \( \w = \A\x - \mu\x \). \( (\Leftarrow) \) If \( \A\x = \mu\x \) then \( \w = \0 \) and every \( \inner{\w}{\v} \) vanishes. \( (\Rightarrow) \) Take \( \v = \w \): the hypothesis gives \( \operatorname{Re}\inner{\w}{\w} = \norm{\w}^2 = 0 \), so \( \w = \0 \) by positive definiteness, that is \( \A\x = \mu\x \). Since \( \x \ne \0 \), this exhibits \( \x \) as an eigenvector for the eigenvalue \( \mu \).
+(a) Put \( \w = \A\x - \mu\x \). \( (\impby) \) If \( \A\x = \mu\x \) then \( \w = \0 \) and every \( \inner{\w}{\v} \) vanishes. \( (\imp) \) Take \( \v = \w \): the hypothesis gives \( \operatorname{Re}\inner{\w}{\w} = \norm{\w}^2 = 0 \), so \( \w = \0 \) by positive definiteness, that is \( \A\x = \mu\x \). Since \( \x \ne \0 \), this exhibits \( \x \) as an eigenvector for the eigenvalue \( \mu \).
 
 (b) Suppose \( \x \) maximizes \( R_{\A} \) and, for a contradiction, that \( c \coloneqq 2\operatorname{Re}\inner{\A\x - \mu\x}{\v} \ne 0 \) for some \( \v \); then \( \v \ne \0 \). Put \( d = \inner{\A\v}{\v} - \mu\norm{\v}^2 \), and let \( t \) be any real number with
 \[

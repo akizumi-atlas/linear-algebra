@@ -56,33 +56,33 @@ In that case, if \( \sB \) is a basis of eigenvectors, then \( \mtx{T}{\sB}{\sB}
 (For \( k = 0 \) the sum in (c) is \( \{\0\} \) and the sum in (d) is \( 0 \); all five conditions are then false, since \( n \ge 1 \).)
 
 ::: {.idea}
-**Plan:** prove (a) \( \Rightarrow \) (b) \( \Rightarrow \) (c) \( \Rightarrow \) (d) \( \Rightarrow \) (e) \( \Rightarrow \) (b) \( \Rightarrow \) (a).
+**Plan:** prove (a) \( \imp \) (b) \( \imp \) (c) \( \imp \) (d) \( \imp \) (e) \( \imp \) (b) \( \imp \) (a).
 
-① (a) \( \Leftrightarrow \) (b) is the unwinding of columns from Section 2.
+① (a) \( \eqv \) (b) is the unwinding of columns from Section 2.
 ② From a basis of eigenvectors, the eigenspaces add up to \( V \), and @cor-eigenspaces-direct-sum makes the sum direct.
 ③ Dimensions add in a direct sum.
-④ (d) \( \Rightarrow \) (e) is a sandwich: \( n = \sum g \le \sum a \le n \), so every inequality is an equality.
-⑤ (e) \( \Rightarrow \) (b) runs the sandwich backwards and glues bases of the eigenspaces together.
+④ (d) \( \imp \) (e) is a sandwich: \( n = \sum g \le \sum a \le n \), so every inequality is an equality.
+⑤ (e) \( \imp \) (b) runs the sandwich backwards and glues bases of the eigenspaces together.
 
 The hard work was done in Sections 2 and 3; this proof only assembles it.
 :::
 
 ::: {.proof}
-(a) \( \Leftrightarrow \) (b). Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \). By @def-matrix-of-linear-map, column \( j \) of \( \mtx{T}{\sB}{\sB} \) is \( \coord{T\v_j}{\sB} \), and this column is \( d_j\e_j \) if and only if \( T\v_j = d_j\v_j \). Hence \( \mtx{T}{\sB}{\sB} = \diag(d_1, \dots, d_n) \) if and only if \( T\v_j = d_j\v_j \) for every \( j \). Since basis vectors are non-zero, this says that every \( \v_j \) is an eigenvector of \( T \), for the eigenvalue \( d_j \). So a basis makes \( \mtx{T}{\sB}{\sB} \) diagonal exactly when it consists of eigenvectors, which also proves the final statement about the diagonal entries, apart from the count.
+(a) \( \eqv \) (b). Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \). By @def-matrix-of-linear-map, column \( j \) of \( \mtx{T}{\sB}{\sB} \) is \( \coord{T\v_j}{\sB} \), and this column is \( d_j\e_j \) if and only if \( T\v_j = d_j\v_j \). Hence \( \mtx{T}{\sB}{\sB} = \diag(d_1, \dots, d_n) \) if and only if \( T\v_j = d_j\v_j \) for every \( j \). Since basis vectors are non-zero, this says that every \( \v_j \) is an eigenvector of \( T \), for the eigenvalue \( d_j \). So a basis makes \( \mtx{T}{\sB}{\sB} \) diagonal exactly when it consists of eigenvectors, which also proves the final statement about the diagonal entries, apart from the count.
 
-(b) \( \Rightarrow \) (c). Let \( \sB \) be a basis of eigenvectors. Each vector of \( \sB \) lies in \( E_{\lambda_i}(T) \) for some \( i \), so \( \sB \subseteq E_{\lambda_1}(T) + \dots + E_{\lambda_k}(T) \). This sum is a subspace (@thm-subspace-sum) containing a spanning list of \( V \), so it equals \( V \). By @cor-eigenspaces-direct-sum the sum is direct.
+(b) \( \imp \) (c). Let \( \sB \) be a basis of eigenvectors. Each vector of \( \sB \) lies in \( E_{\lambda_i}(T) \) for some \( i \), so \( \sB \subseteq E_{\lambda_1}(T) + \dots + E_{\lambda_k}(T) \). This sum is a subspace (@thm-subspace-sum) containing a spanning list of \( V \), so it equals \( V \). By @cor-eigenspaces-direct-sum the sum is direct.
 
-(c) \( \Rightarrow \) (d). By @thm-direct-sum-k-criteria ((a) \( \Rightarrow \) (e)), \( n = \dim V = \sum_i \dim E_{\lambda_i}(T) \).
+(c) \( \imp \) (d). By @thm-direct-sum-k-criteria ((a) \( \imp \) (e)), \( n = \dim V = \sum_i \dim E_{\lambda_i}(T) \).
 
-(d) \( \Rightarrow \) (e). By @thm-geometric-le-algebraic, \( g_T(\lambda_i) \le a_T(\lambda_i) \) for each \( i \). The eigenvalues are exactly the roots of \( p_T \) in \( F \) (@thm-eigenvalue-characterizations), so by @thm-roots-with-multiplicity, \( \sum_i a_T(\lambda_i) \le \deg p_T = n \) (@thm-charpoly-coefficients). With (d),
+(d) \( \imp \) (e). By @thm-geometric-le-algebraic, \( g_T(\lambda_i) \le a_T(\lambda_i) \) for each \( i \). The eigenvalues are exactly the roots of \( p_T \) in \( F \) (@thm-eigenvalue-characterizations), so by @thm-roots-with-multiplicity, \( \sum_i a_T(\lambda_i) \le \deg p_T = n \) (@thm-charpoly-coefficients). With (d),
 \[
 n = \sum_{i=1}^{k} g_T(\lambda_i) \le \sum_{i=1}^{k} a_T(\lambda_i) \le n .
 \]
 Hence both inequalities are equalities. The second equality, \( \sum_i a_T(\lambda_i) = \deg p_T \), means that \( p_T \) splits over \( F \) (@thm-roots-with-multiplicity). The first says \( \sum_i \big(a_T(\lambda_i) - g_T(\lambda_i)\big) = 0 \), a sum of non-negative integers, so every term is \( 0 \) and \( g_T(\lambda_i) = a_T(\lambda_i) \) for each \( i \).
 
-(e) \( \Rightarrow \) (b). Since \( p_T \) splits, @thm-roots-with-multiplicity gives \( \sum_i a_T(\lambda_i) = n \), and so \( \sum_i g_T(\lambda_i) = n \) by (e). For each \( i \) let \( \sB_i \) be a basis of \( E_{\lambda_i}(T) \), of length \( g_T(\lambda_i) \), and let \( \sB \) be the list \( \sB_1, \dots, \sB_k \). The sum \( W = E_{\lambda_1}(T) + \dots + E_{\lambda_k}(T) \) is direct (@cor-eigenspaces-direct-sum), so by @thm-direct-sum-k-criteria ((a) \( \Rightarrow \) (d)), \( \sB \) is a basis of \( W \), and \( \dim W = n = \dim V \). By @thm-dim-impl-eq, \( W = V \). So \( \sB \) is a basis of \( V \), and its vectors are eigenvectors, being non-zero vectors of eigenspaces.
+(e) \( \imp \) (b). Since \( p_T \) splits, @thm-roots-with-multiplicity gives \( \sum_i a_T(\lambda_i) = n \), and so \( \sum_i g_T(\lambda_i) = n \) by (e). For each \( i \) let \( \sB_i \) be a basis of \( E_{\lambda_i}(T) \), of length \( g_T(\lambda_i) \), and let \( \sB \) be the list \( \sB_1, \dots, \sB_k \). The sum \( W = E_{\lambda_1}(T) + \dots + E_{\lambda_k}(T) \) is direct (@cor-eigenspaces-direct-sum), so by @thm-direct-sum-k-criteria ((a) \( \imp \) (d)), \( \sB \) is a basis of \( W \), and \( \dim W = n = \dim V \). By @thm-dim-impl-eq, \( W = V \). So \( \sB \) is a basis of \( V \), and its vectors are eigenvectors, being non-zero vectors of eigenspaces.
 
-Finally, suppose \( \sB \) is a basis of eigenvectors, and let \( m_i \) be the number of its vectors with eigenvalue \( \lambda_i \). By (a) \( \Leftrightarrow \) (b), \( \mtx{T}{\sB}{\sB} \) is diagonal with \( \lambda_i \) appearing \( m_i \) times, so \( p_T = \prod_i (x - \lambda_i)^{m_i} \) (the triangular case after @def-characteristic-polynomial). Since the \( \lambda_i \) are distinct, \( (x - \lambda_i)^{m_i} \) divides \( p_T \) and the remaining factors do not vanish at \( \lambda_i \), so \( m_i = a_T(\lambda_i) \) by @lem-multiplicity-cofactor; and \( a_T(\lambda_i) = g_T(\lambda_i) \) by (e). This proves the theorem.
+Finally, suppose \( \sB \) is a basis of eigenvectors, and let \( m_i \) be the number of its vectors with eigenvalue \( \lambda_i \). By (a) \( \eqv \) (b), \( \mtx{T}{\sB}{\sB} \) is diagonal with \( \lambda_i \) appearing \( m_i \) times, so \( p_T = \prod_i (x - \lambda_i)^{m_i} \) (the triangular case after @def-characteristic-polynomial). Since the \( \lambda_i \) are distinct, \( (x - \lambda_i)^{m_i} \) divides \( p_T \) and the remaining factors do not vanish at \( \lambda_i \), so \( m_i = a_T(\lambda_i) \) by @lem-multiplicity-cofactor; and \( a_T(\lambda_i) = g_T(\lambda_i) \) by (e). This proves the theorem.
 :::
 
 This is the theorem promised in Chapter 1, §7: **an operator is diagonalizable exactly when its eigenspaces split \( V \) as a direct sum**, and then \( T \) acts on the \( i \)-th piece as the scalar \( \lambda_i \). In the language of @thm-direct-sum-invariant-block-diagonal, the pieces are invariant, the blocks are \( \lambda_i\I_{g(\lambda_i)} \), and the matrix is block diagonal with scalar blocks.
@@ -98,7 +98,7 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n
 :::
 
 ::: {.proof}
-Let \( \lambda_1, \dots, \lambda_n \) be the eigenvalues. Each \( \lambda_i \) is an eigenvalue, so \( E_{\lambda_i}(T) \ne \{\0\} \) (@def-eigenspace) and \( \dim E_{\lambda_i}(T) \ge 1 \), so \( \sum_i \dim E_{\lambda_i}(T) \ge n \), and by @cor-eigenspaces-direct-sum the sum is at most \( n \). Hence it equals \( n \), and \( T \) is diagonalizable by @thm-diagonalization ((d) \( \Rightarrow \) (a)).
+Let \( \lambda_1, \dots, \lambda_n \) be the eigenvalues. Each \( \lambda_i \) is an eigenvalue, so \( E_{\lambda_i}(T) \ne \{\0\} \) (@def-eigenspace) and \( \dim E_{\lambda_i}(T) \ge 1 \), so \( \sum_i \dim E_{\lambda_i}(T) \ge n \), and by @cor-eigenspaces-direct-sum the sum is at most \( n \). Hence it equals \( n \), and \( T \) is diagonalizable by @thm-diagonalization ((d) \( \imp \) (a)).
 :::
 
 So a matrix whose characteristic polynomial has \( n \) distinct roots in \( F \) is diagonalizable over \( F \); for example \( \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} \) is, because its eigenvalues \( 2 \) and \( 3 \) are distinct. This is the generic situation, but it is only a sufficient condition.
@@ -455,7 +455,7 @@ Let \( n \ge 1 \) and \( \tau \colon M_n(F) \to M_n(F) \), \( \tau(\X) = \X\tp \
 
 A symmetric \( \X = (x_{ij}) \) is determined by its entries on and above the diagonal, and \( \X = \sum_i x_{ii}\E_{ii} + \sum_{i < j} x_{ij}(\E_{ij} + \E_{ji}) \). These \( n + \binom{n}{2} \) matrices are symmetric and independent, since their non-zero entries sit in disjoint positions. So \( \dim E_1(\tau) = n(n+1)/2 \). A skew-symmetric \( \X \) has \( x_{ii} = -x_{ii} \), so \( 2x_{ii} = 0 \) and \( x_{ii} = 0 \) (as \( 2 \ne 0 \)); and \( \X = \sum_{i < j} x_{ij}(\E_{ij} - \E_{ji}) \), with these \( \binom{n}{2} \) matrices independent for the same reason. So \( \dim E_{-1}(\tau) = n(n-1)/2 \).
 
-The eigenvalues of \( \tau \) lie among \( \pm 1 \) (as in @exr-eigenvalues-and-eigenvectors-b2), and \( n(n+1)/2 + n(n-1)/2 = n^2 = \dim M_n(F) \). If \( n \ge 2 \), both eigenspaces are non-zero, and the dimensions of the eigenspaces add up to \( n^2 \); if \( n = 1 \), \( \tau = \id \) and \( E_1(\tau) \) is everything. Either way @thm-diagonalization ((d) \( \Rightarrow \) (a)) shows that \( \tau \) is diagonalizable.
+The eigenvalues of \( \tau \) lie among \( \pm 1 \) (as in @exr-eigenvalues-and-eigenvectors-b2), and \( n(n+1)/2 + n(n-1)/2 = n^2 = \dim M_n(F) \). If \( n \ge 2 \), both eigenspaces are non-zero, and the dimensions of the eigenspaces add up to \( n^2 \); if \( n = 1 \), \( \tau = \id \) and \( E_1(\tau) \) is everything. Either way @thm-diagonalization ((d) \( \imp \) (a)) shows that \( \tau \) is diagonalizable.
 
 (b) In a basis \( \sB \) of eigenvectors, \( \mtx{\tau}{\sB}{\sB} = \diag(1, \dots, 1, -1, \dots, -1) \) with \( n(n+1)/2 \) ones and \( n(n-1)/2 \) entries \( -1 \) (@thm-diagonalization). This matrix is triangular, so
 \[

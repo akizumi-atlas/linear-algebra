@@ -55,8 +55,8 @@ Everything is @thm-cyclic-subspace-basis read one index at a time. That theorem 
 
 (b) By @thm-cyclic-subspace-basis (a), the list \( (\b, \A\b, \dots, \A^{d-1}\b) \) is a basis of \( Z(\b;\A) \). If \( k \le d \), the first \( k \) entries of that list are a sublist of a basis, hence independent, so \( \dim\cK_k = k \). If \( k > d \), then \( \cK_k \subseteq Z(\b;\A) \), because every \( \A^{j}\b \) lies there (@prp-cyclic-subspace-smallest (a)); and \( \cK_k \supseteq \cK_d = Z(\b;\A) \), since \( \cK_d \) already contains a basis of it. So \( \cK_k = Z(\b;\A) \) and \( \dim\cK_k = d \). In both cases \( \dim\cK_k = \min(k,d) \).
 
-(c) \( (\Leftarrow) \) If \( k \ge d \), then (b) gives \( \dim\cK_{k+1} = d = \dim\cK_k \), and with \( \cK_k \subseteq \cK_{k+1} \) from (a) this forces equality; and the common space is \( Z(\b;\A) \), \( \A \)-invariant by @prp-cyclic-subspace-smallest (b).
-\( (\Rightarrow) \) If \( k < d \), then (b) gives \( \dim\cK_{k+1} = k+1 > k = \dim\cK_k \), so the two differ. This proves the proposition.
+(c) \( (\impby) \) If \( k \ge d \), then (b) gives \( \dim\cK_{k+1} = d = \dim\cK_k \), and with \( \cK_k \subseteq \cK_{k+1} \) from (a) this forces equality; and the common space is \( Z(\b;\A) \), \( \A \)-invariant by @prp-cyclic-subspace-smallest (b).
+\( (\imp) \) If \( k < d \), then (b) gives \( \dim\cK_{k+1} = k+1 > k = \dim\cK_k \), so the two differ. This proves the proposition.
 :::
 
 ::: {.warning}

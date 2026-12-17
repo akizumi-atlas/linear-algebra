@@ -178,7 +178,7 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 | `\operatorname{aff} S` | the **affine hull**, the set of affine combinations; a coset \( \x_0 + W_S \) (Ch 18 §01, `def-affine-hull`, `prp-affine-hull-coset`). No macro |
 | `[\x, \y]` | the **segment** \( \{(1-t)\x + t\y : 0 \le t \le 1\} \) (Ch 18 §01). Always with bold vector arguments; not the commutator \( [A, B] \) |
 | `\Delta_n` | the **standard simplex** \( \{t \in \nR^n : t_i \ge 0,\ \sum t_i = 1\} = \conv\{\e_1, \dots, \e_n\} \): n weights (Ch 18 §01, `def-standard-simplex`). Mixed strategies of a game live here (Ch 18 §07) |
-| `\interior S`, `\closure S` | interior and closure of a subset of a finite-dimensional real space (Ch 18 §03, `def-interior-point`); closed and open are defined sequentially in `def-closed-set` (§01) |
+| `\interior{S}`, `\clos{S}` | interior and closure of a subset of a finite-dimensional real space (Ch 18 §03, `def-interior-point`); closed and open are defined sequentially in `def-closed-set` (§01) |
 | `P_C(\x)`, `d(\x, C)` | the **nearest point** of a non-empty closed convex set C to x, and the distance (Ch 18 §03, `thm-nearest-point`). For a subspace this is the orthogonal projection of Ch 11 |
 | `p_K`, `h_K`, `K^{\circ}` | the **gauge**, **support function** (value \( +\infty \) allowed) and **polar set** of K (Ch 18 §04) |
 | `\norm{\cdot}_{*}`, `\norm{\cdot}_{**}` | the **dual norm** \( \norm{\y}_* = \max_{\norm{\x}\le 1}\inner{\x}{\y} \) and the bidual, which is the norm itself (Ch 18 §04, `def-dual-norm`, `thm-dual-dual-norm`). Dual of \( \norm{\cdot}_p \) is \( \norm{\cdot}_q \) |

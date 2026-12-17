@@ -40,7 +40,7 @@ In particular \( \x^{\star} \) is the **unique** minimizer of \( \phi \).
 :::
 
 ::: {.proof}
-\( \A \) is invertible, since \( \A \succ 0 \) has only positive eigenvalues (@thm-pd-characterizations, (a) \( \Rightarrow \) (b)), so \( \x^{\star} \) is defined and \( \A\x^{\star} = \b \). Expand, using \( \A\tp = \A \):
+\( \A \) is invertible, since \( \A \succ 0 \) has only positive eigenvalues (@thm-pd-characterizations, (a) \( \imp \) (b)), so \( \x^{\star} \) is defined and \( \A\x^{\star} = \b \). Expand, using \( \A\tp = \A \):
 \[
 \begin{aligned}
 \tfrac12\norm{\x - \x^{\star}}_{\A}^{2}

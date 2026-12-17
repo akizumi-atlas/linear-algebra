@@ -170,17 +170,17 @@ If \( \x \) has **non-negative** entries, then \( \z \) may be taken with non-ne
 :::
 
 ::: {.idea}
-\( (\Leftarrow) \) is two easy monotonicity steps. For \( (\Rightarrow) \), sort both vectors and think of the deficit \( \sum_i y_i - \sum_i x_i \) as water to be poured into \( \x \). Pouring it into the **top** entries would break the partial-sum inequalities immediately, so pour it into the bottom: raise every entry of \( \x \) that lies below a level \( c \) up to \( c \), and choose \( c \) so that the totals match. Choosing \( c \) needs no analysis: on each interval between consecutive entries of \( \x \) the total is an affine function of \( c \), so the right \( c \) can be written down.
+\( (\impby) \) is two easy monotonicity steps. For \( (\imp) \), sort both vectors and think of the deficit \( \sum_i y_i - \sum_i x_i \) as water to be poured into \( \x \). Pouring it into the **top** entries would break the partial-sum inequalities immediately, so pour it into the bottom: raise every entry of \( \x \) that lies below a level \( c \) up to \( c \), and choose \( c \) so that the totals match. Choosing \( c \) needs no analysis: on each interval between consecutive entries of \( \x \) the total is an affine function of \( c \), so the right \( c \) can be written down.
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Suppose \( \x \le \z \) entrywise and \( \z \prec \y \). Fix \( k \) and let \( I \) be a set of \( k \) indices carrying the \( k \) largest entries of \( \x \), so that \( \sum_{i \le k}x^{\downarrow}_i = \sum_{i \in I}x_i \). Then
+\( (\impby) \) Suppose \( \x \le \z \) entrywise and \( \z \prec \y \). Fix \( k \) and let \( I \) be a set of \( k \) indices carrying the \( k \) largest entries of \( \x \), so that \( \sum_{i \le k}x^{\downarrow}_i = \sum_{i \in I}x_i \). Then
 \[
 \sum_{i\le k}x^{\downarrow}_i = \sum_{i\in I}x_i \ \le\ \sum_{i\in I}z_i \ \le\ \sum_{i\le k}z^{\downarrow}_i ,
 \]
 the last step because the sum of **any** \( k \) entries of \( \z \) is at most the sum of its \( k \) largest. Hence \( \x \prec_w \z \), and \( \z \prec \y \) gives \( \sum_{i\le k}z^{\downarrow}_i \le \sum_{i\le k}y^{\downarrow}_i \) for \( k < n \) and equality of totals at \( k = n \); in both cases \( \sum_{i\le k}z^{\downarrow}_i \le \sum_{i\le k}y^{\downarrow}_i \). Combining, \( \x \prec_w \y \).
 
-\( (\Rightarrow) \) Suppose \( \x \prec_w \y \). Majorization and weak majorization depend only on the decreasing rearrangements (@def-majorization and the remark after it), and the entrywise relation \( \x \le \z \) is preserved by applying one permutation to both sides. So it is enough to construct \( \z \) when \( \x = \x^{\downarrow} \) and \( \y = \y^{\downarrow} \): for general \( \x \), choose \( \P_\sigma \) with \( \P_\sigma\x = \x^{\downarrow} \), build \( \z' \) for the pair \( (\x^{\downarrow}, \y^{\downarrow}) \), and take \( \z = \P_\sigma^{-1}\z' \).
+\( (\imp) \) Suppose \( \x \prec_w \y \). Majorization and weak majorization depend only on the decreasing rearrangements (@def-majorization and the remark after it), and the entrywise relation \( \x \le \z \) is preserved by applying one permutation to both sides. So it is enough to construct \( \z \) when \( \x = \x^{\downarrow} \) and \( \y = \y^{\downarrow} \): for general \( \x \), choose \( \P_\sigma \) with \( \P_\sigma\x = \x^{\downarrow} \), build \( \z' \) for the pair \( (\x^{\downarrow}, \y^{\downarrow}) \), and take \( \z = \P_\sigma^{-1}\z' \).
 
 So let \( x_1 \ge \dots \ge x_n \) and \( y_1 \ge \dots \ge y_n \) with \( \sum_{i\le k}x_i \le \sum_{i\le k}y_i \) for every \( k \). Write \( S = \sum_{i=1}^{n}y_i \) and, for \( 0 \le k \le n-1 \),
 \[
@@ -420,7 +420,7 @@ Let \( \x, \y \in \nR^n \) have non-negative entries.
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) is @thm-gauge-monotone-under-majorization (b). \( (\Leftarrow) \) Apply the hypothesis to the Ky Fan gauges \( \Phi_k \) of @def-ky-fan-gauge, \( k = 1, \dots, n \). Since \( \x \) and \( \y \) have non-negative entries, \( \lvert\x\rvert^{\downarrow} = \x^{\downarrow} \) and likewise for \( \y \), so \( \Phi_k(\x) = \sum_{i\le k}x^{\downarrow}_i \) and \( \Phi_k(\y) = \sum_{i\le k}y^{\downarrow}_i \). The inequalities \( \Phi_k(\x) \le \Phi_k(\y) \) for \( k = 1, \dots, n \) are exactly (M1) extended to \( k = n \), which is @def-majorization's \( \x \prec_w \y \).
+(a) \( (\imp) \) is @thm-gauge-monotone-under-majorization (b). \( (\impby) \) Apply the hypothesis to the Ky Fan gauges \( \Phi_k \) of @def-ky-fan-gauge, \( k = 1, \dots, n \). Since \( \x \) and \( \y \) have non-negative entries, \( \lvert\x\rvert^{\downarrow} = \x^{\downarrow} \) and likewise for \( \y \), so \( \Phi_k(\x) = \sum_{i\le k}x^{\downarrow}_i \) and \( \Phi_k(\y) = \sum_{i\le k}y^{\downarrow}_i \). The inequalities \( \Phi_k(\x) \le \Phi_k(\y) \) for \( k = 1, \dots, n \) are exactly (M1) extended to \( k = n \), which is @def-majorization's \( \x \prec_w \y \).
 
 (b) This is a restatement of @def-majorization: \( \x \prec \y \) means (M1) for \( k \le n-1 \) together with equality of totals, and \( \x \prec_w \y \) means (M1) for \( k \le n \). Given equality of totals, the case \( k = n \) of (M1) is automatic, so the two lists of conditions agree.
 

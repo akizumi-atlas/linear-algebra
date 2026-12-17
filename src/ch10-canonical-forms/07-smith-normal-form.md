@@ -50,9 +50,9 @@ Let \( \U \in M_n(F[x]) \). Then \( \U \) has an inverse in \( M_n(F[x]) \) if a
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( \U \W = \I \) with \( \W \in M_n(F[x]) \). Taking determinants and using multiplicativity over the commutative ring \( F[x] \) (@thm-det-multiplicative and the remark on commutative rings after it), \( \det \U \cdot \det \W = 1 \). By @thm-degree-of-product, \( \deg(\det \U) + \deg(\det \W) = \deg 1 = 0 \), and degrees of non-zero polynomials are \( \ge 0 \), so \( \deg(\det \U) = 0 \); that is, \( \det \U \in F \setminus\{0\} \).
+\( (\imp) \) Suppose \( \U \W = \I \) with \( \W \in M_n(F[x]) \). Taking determinants and using multiplicativity over the commutative ring \( F[x] \) (@thm-det-multiplicative and the remark on commutative rings after it), \( \det \U \cdot \det \W = 1 \). By @thm-degree-of-product, \( \deg(\det \U) + \deg(\det \W) = \deg 1 = 0 \), and degrees of non-zero polynomials are \( \ge 0 \), so \( \deg(\det \U) = 0 \); that is, \( \det \U \in F \setminus\{0\} \).
 
-\( (\Leftarrow) \) Suppose \( \det \U = c \in F \setminus\{0\} \). The adjugate identity
+\( (\impby) \) Suppose \( \det \U = c \in F \setminus\{0\} \). The adjugate identity
 \[
 \U \adj \U = \adj \U\; \U = (\det \U)\,\I
 \]
@@ -308,19 +308,19 @@ Let \( F \) be a field, \( n \ge 1 \) and \( \A, \B \in M_n(F) \). Then
 :::
 
 ::: {.idea}
-\( (\Rightarrow) \) is a one-line computation: a constant invertible \( \P \) is also an invertible polynomial matrix.
+\( (\imp) \) is a one-line computation: a constant invertible \( \P \) is also an invertible polynomial matrix.
 
-\( (\Leftarrow) \) is the substance, and the whole difficulty is that the matrices \( \U, \V \) witnessing the equivalence have polynomial entries, while we must produce a **constant** \( \P \). The trick is to divide \( \U \) by \( x\I - \B \) and keep only the constant remainder \( \P \). Comparing degrees in the resulting identity shows that \( \P \) alone already conjugates: \( \P(x\I - \A) = (x\I - \B)\P \), that is, \( \P \A = \B \P \). Running the same argument on the inverted relation produces a second constant \( \P' \) with \( \P'\B = \A \P' \), and multiplying the two expressions for \( \V^{-1} \) and \( \V \) shows \( \P \P' = \I \), so \( \P \) is invertible.
+\( (\impby) \) is the substance, and the whole difficulty is that the matrices \( \U, \V \) witnessing the equivalence have polynomial entries, while we must produce a **constant** \( \P \). The trick is to divide \( \U \) by \( x\I - \B \) and keep only the constant remainder \( \P \). Comparing degrees in the resulting identity shows that \( \P \) alone already conjugates: \( \P(x\I - \A) = (x\I - \B)\P \), that is, \( \P \A = \B \P \). Running the same argument on the inverted relation produces a second constant \( \P' \) with \( \P'\B = \A \P' \), and multiplying the two expressions for \( \V^{-1} \) and \( \V \) shows \( \P \P' = \I \), so \( \P \) is invertible.
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( \B = \P^{-1}\A \P \) with \( \P \in M_n(F) \) invertible. Then, inside \( M_n(F[x]) \),
+\( (\imp) \) Suppose \( \B = \P^{-1}\A \P \) with \( \P \in M_n(F) \) invertible. Then, inside \( M_n(F[x]) \),
 \[
 x\I - \B = \P^{-1}(x\I)\P - \P^{-1}\A \P = \P^{-1}(x\I - \A)\P ,
 \]
 and \( \P^{-1}, \P \in M_n(F) \subseteq M_n(F[x]) \) have non-zero constant determinants, hence are invertible over \( F[x] \) (@prp-polynomial-matrix-invertible). So \( x\I - \A \approx x\I - \B \).
 
-\( (\Leftarrow) \) Suppose
+\( (\impby) \) Suppose
 \[
 x\I - \B = \U(x\I - \A)\V \tag{$\ast$}
 \]
@@ -388,7 +388,7 @@ In particular the invariant factors of \( \A \) are exactly the non-constant dia
 :::
 
 ::: {.proof}
-By @thm-rational-canonical-form, \( \A \sim \C(d_1) \oplus \dots \oplus \C(d_r) \) with \( d_i \) monic, \( \deg d_i = k_i \ge 1 \) and \( \sum k_i = n \). By the \( (\Rightarrow) \) direction of @thm-similar-iff-xi-minus-a-equivalent it is enough to find the Smith normal form of
+By @thm-rational-canonical-form, \( \A \sim \C(d_1) \oplus \dots \oplus \C(d_r) \) with \( d_i \) monic, \( \deg d_i = k_i \ge 1 \) and \( \sum k_i = n \). By the \( (\imp) \) direction of @thm-similar-iff-xi-minus-a-equivalent it is enough to find the Smith normal form of
 \[
 x\I_n - \big(\C(d_1) \oplus \dots \oplus \C(d_r)\big) = \big(x\I_{k_1} - \C(d_1)\big) \oplus \dots \oplus \big(x\I_{k_r} - \C(d_r)\big),
 \]

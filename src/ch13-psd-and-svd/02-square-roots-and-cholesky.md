@@ -176,15 +176,15 @@ for some lower triangular \( \L \in M_n(F) \) whose diagonal entries are **real 
 :::
 
 ::: {.idea}
-\( (\Leftarrow) \) is one line: such an \( \L \) is invertible, and \( \L\L^{*} = (\L^{*})^{*}\L^{*} \) is @thm-pd-characterizations (c) with \( \B = \L^{*} \).
+\( (\impby) \) is one line: such an \( \L \) is invertible, and \( \L\L^{*} = (\L^{*})^{*}\L^{*} \) is @thm-pd-characterizations (c) with \( \B = \L^{*} \).
 
-\( (\Rightarrow) \) is Chapter 3's elimination with its hypothesis supplied, run symmetrically. One pass clears the first column and the first row at once and leaves a smaller matrix that is again positive definite, so an induction produces \( \A = \M\D\M^{*} \) with \( \M \) unit lower triangular and every pivot \( d_k > 0 \). Absorbing \( \D^{1/2} \) into \( \M \) finishes it. For uniqueness, strip the positive diagonal off each candidate \( \L \); what is left is an LU factorization of \( \A \), and Chapter 3 already proved those unique.
+\( (\imp) \) is Chapter 3's elimination with its hypothesis supplied, run symmetrically. One pass clears the first column and the first row at once and leaves a smaller matrix that is again positive definite, so an induction produces \( \A = \M\D\M^{*} \) with \( \M \) unit lower triangular and every pivot \( d_k > 0 \). Absorbing \( \D^{1/2} \) into \( \M \) finishes it. For uniqueness, strip the positive diagonal off each candidate \( \L \); what is left is an LU factorization of \( \A \), and Chapter 3 already proved those unique.
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Suppose \( \A = \L\L^{*} \) with \( \L \) lower triangular and every \( \ell_{kk} > 0 \). Then \( \L \) is invertible by @lem-triangular-invertible, hence so is \( \L^{*} \), and \( \A = (\L^{*})^{*}\L^{*} \) is positive definite by @thm-pd-characterizations ((c) \( \Rightarrow \) (a)).
+\( (\impby) \) Suppose \( \A = \L\L^{*} \) with \( \L \) lower triangular and every \( \ell_{kk} > 0 \). Then \( \L \) is invertible by @lem-triangular-invertible, hence so is \( \L^{*} \), and \( \A = (\L^{*})^{*}\L^{*} \) is positive definite by @thm-pd-characterizations ((c) \( \imp \) (a)).
 
-\( (\Rightarrow) \) Suppose \( \A \succ 0 \).
+\( (\imp) \) Suppose \( \A \succ 0 \).
 
 ::: {.claim}
 There are a unit lower triangular \( \M \in M_n(F) \) and a diagonal \( \D = \diag(d_1, \dots, d_n) \) whose entries are **real and strictly positive**, with \( \A = \M\D\M^{*} \).
@@ -428,7 +428,7 @@ Let \( \A, \B \in M_n(F) \) with \( \A \succeq 0 \) and \( \B \succeq 0 \).
 \]
 Now \( \A^{1/2}\B\A^{1/2} = (\A^{1/2})^{*}\B\A^{1/2} \succeq 0 \) by @prp-congruence-positivity (a), since \( \A^{1/2} \) is Hermitian. The trace of a positive semidefinite matrix is \( \ge 0 \) by @exr-positive-definite-matrices-c1 (a). Hence \( \tr(\A\B) \ge 0 \).
 
-(b) \( (\Leftarrow) \) is clear. \( (\Rightarrow) \) Suppose \( \tr(\A\B) = 0 \). By (a), \( \C \coloneqq \A^{1/2}\B\A^{1/2} \succeq 0 \) and \( \tr \C = 0 \), so \( \C = 0 \) by @exr-positive-definite-matrices-c1 (b). Put \( \M = \B^{1/2}\A^{1/2} \). Then
+(b) \( (\impby) \) is clear. \( (\imp) \) Suppose \( \tr(\A\B) = 0 \). By (a), \( \C \coloneqq \A^{1/2}\B\A^{1/2} \succeq 0 \) and \( \tr \C = 0 \), so \( \C = 0 \) by @exr-positive-definite-matrices-c1 (b). Put \( \M = \B^{1/2}\A^{1/2} \). Then
 \[
 \M^{*}\M = \A^{1/2}\B^{1/2}\B^{1/2}\A^{1/2} = \A^{1/2}\B\A^{1/2} = \C = 0 ,
 \]

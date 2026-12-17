@@ -354,8 +354,8 @@ Only (a) needs an argument, and it is one chain of equivalences: \( T^{*}\w = \0
 (a) Let \( \w \in W \). Then
 \[
 \begin{aligned}
-\w \in \ker T^{*} \iff T^{*}\w = \0 &\iff \inner{\v}{T^{*}\w} = 0 \text{ for all } \v \in V \\
-&\iff \inner{T\v}{\w} = 0 \text{ for all } \v \in V \iff \w \in (\im T)^{\perp} .
+\w \in \ker T^{*} \eqv T^{*}\w = \0 &\eqv \inner{\v}{T^{*}\w} = 0 \text{ for all } \v \in V \\
+&\eqv \inner{T\v}{\w} = 0 \text{ for all } \v \in V \eqv \w \in (\im T)^{\perp} .
 \end{aligned}
 \]
 The second equivalence is non-degeneracy: forwards it is immediate, and backwards we take \( \v = T^{*}\w \) and get \( \norm{T^{*}\w}^2 = 0 \). The third is @def-adjoint. The fourth is @def-orthogonal-complement together with conjugate symmetry, since \( \inner{T\v}{\w} = 0 \) if and only if \( \inner{\w}{T\v} = 0 \), and the vectors \( T\v \) are exactly the elements of \( \im T \). Every step is reversible, so both inclusions come at once.

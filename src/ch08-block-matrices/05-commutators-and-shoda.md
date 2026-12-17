@@ -186,9 +186,9 @@ One direction is @prp-commutator-properties (c). For the other: ① by @lem-trac
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) If \( \A = [\X, \Y] \), then \( \tr \A = 0 \) by @prp-commutator-properties (c).
+\( (\imp) \) If \( \A = [\X, \Y] \), then \( \tr \A = 0 \) by @prp-commutator-properties (c).
 
-\( (\Leftarrow) \) Suppose \( \tr \A = 0 \). By @lem-trace-zero-similar-zero-diagonal there is an invertible \( \P \) such that \( \Z = (z_{ij}) \coloneqq \P^{-1}\A \P \) has \( z_{ii} = 0 \) for all \( i \).
+\( (\impby) \) Suppose \( \tr \A = 0 \). By @lem-trace-zero-similar-zero-diagonal there is an invertible \( \P \) such that \( \Z = (z_{ij}) \coloneqq \P^{-1}\A \P \) has \( z_{ii} = 0 \) for all \( i \).
 
 For \( 1 \le i \le n \) let \( x_i \coloneqq (i-1) \cdot 1 \in F \), and \( \X_0 \coloneqq \diag(x_1, \dots, x_n) \). For \( i < j \), @lem-integer-multiples gives \( x_j - x_i = (j - i) \cdot 1 \), which is non-zero because \( j - i \ge 1 \) and \( F \) has characteristic \( 0 \) (@def-characteristic). So the \( x_i \) are distinct, and we may define \( \Y_0 = (y_{ij}) \in M_n(F) \) by
 \[

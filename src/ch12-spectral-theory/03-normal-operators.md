@@ -94,7 +94,7 @@ Condition (a) says that the operator \( S = T^{*}T - TT^{*} \) is zero. That ope
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (c). For all \( \u, \v \in V \), by @def-adjoint and \( T^{**} = T \) (@thm-adjoint-properties (d)),
+(a) \( \imp \) (c). For all \( \u, \v \in V \), by @def-adjoint and \( T^{**} = T \) (@thm-adjoint-properties (d)),
 \[
 \inner{T\u}{T\v} = \inner{T^{*}T\u}{\v},
 \qquad
@@ -102,9 +102,9 @@ Condition (a) says that the operator \( S = T^{*}T - TT^{*} \) is zero. That ope
 \]
 Since \( T^{*}T = TT^{*} \), the two right-hand sides agree.
 
-(c) \( \Rightarrow \) (b). Take \( \u = \v \). Then \( \norm{T\v}^2 = \norm{T^{*}\v}^2 \), and both norms are non-negative reals, so they are equal.
+(c) \( \imp \) (b). Take \( \u = \v \). Then \( \norm{T\v}^2 = \norm{T^{*}\v}^2 \), and both norms are non-negative reals, so they are equal.
 
-(b) \( \Rightarrow \) (a). Put \( S = T^{*}T - TT^{*} \). Then \( S \) is self-adjoint: by @thm-adjoint-properties (a), (c) and (d),
+(b) \( \imp \) (a). Put \( S = T^{*}T - TT^{*} \). Then \( S \) is self-adjoint: by @thm-adjoint-properties (a), (c) and (d),
 \[
 S^{*} = (T^{*}T)^{*} - (TT^{*})^{*} = T^{*}T^{**} - T^{**}T^{*} = T^{*}T - TT^{*} = S .
 \]
@@ -134,7 +134,7 @@ TT^{*} &= (A + iB)(A - iB) = A^2 + B^2 + i(BA - AB), \\
 T^{*}T &= (A - iB)(A + iB) = A^2 + B^2 + i(AB - BA) .
 \end{aligned}
 \]
-Subtracting, \( TT^{*} - T^{*}T = 2i(BA - AB) \). So \( T \) is normal exactly when \( AB = BA \), which is (a) \( \Leftrightarrow \) (d). This proves the theorem.
+Subtracting, \( TT^{*} - T^{*}T = 2i(BA - AB) \). So \( T \) is normal exactly when \( AB = BA \), which is (a) \( \eqv \) (d). This proves the theorem.
 :::
 
 Condition (b) is the one to remember. It says that \( T \) and \( T^{*} \) stretch every single vector by the same amount, even though they need not move it in the same direction. Everything in the next three sections is squeezed out of that sentence. Condition (d) records that normality over \( \nC \) is the operator analogue of the fact that any two real numbers commute: split \( T \) into a "real part" and an "imaginary part", and normality is precisely the failure of those two parts to interfere.
@@ -401,7 +401,7 @@ Let \( \A = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix} \in M_2(\nC) \).
 \end{aligned}
 \]
 
-(b) \( (\Rightarrow) \) If \( \A \) is normal, comparing the \( (1,1) \) entries gives \( \lvert a\rvert^2 = \lvert a\rvert^2 + \lvert b\rvert^2 \), so \( \lvert b\rvert^2 = 0 \) and \( b = 0 \). \( (\Leftarrow) \) A diagonal matrix is normal, since \( \D^{*}\D = \D\D^{*} = \diag(\lvert a\rvert^2, \lvert d\rvert^2) \).
+(b) \( (\imp) \) If \( \A \) is normal, comparing the \( (1,1) \) entries gives \( \lvert a\rvert^2 = \lvert a\rvert^2 + \lvert b\rvert^2 \), so \( \lvert b\rvert^2 = 0 \) and \( b = 0 \). \( (\impby) \) A diagonal matrix is normal, since \( \D^{*}\D = \D\D^{*} = \diag(\lvert a\rvert^2, \lvert d\rvert^2) \).
 
 (c) A unitary matrix is normal, so by (b) it must be diagonal, \( \diag(a, d) \), and then \( \A^{*}\A = \diag(\lvert a\rvert^2, \lvert d\rvert^2) = \I \) forces \( \lvert a\rvert = \lvert d\rvert = 1 \). Conversely every such matrix is unitary. So the upper triangular unitary matrices are exactly \( \diag(a, d) \) with \( \lvert a\rvert = \lvert d\rvert = 1 \).
 :::

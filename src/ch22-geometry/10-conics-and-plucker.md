@@ -50,13 +50,13 @@ Both parts reduce the extra freedom — the scalar \( c \) — to something alre
 :::
 
 ::: {.proof}
-(a) \( (\Leftarrow) \) It is enough to show that a symmetric \( \A \) of rank \( r \ge 1 \) is congruent to \( \I_r \oplus \0 \), since a congruence is the case \( c = 1 \) and congruence is an equivalence relation (@prp-congruence-equivalence). By @thm-symmetric-form-diagonalizable, \( \A \simeq \D = \diag(d_1, \dots, d_{n+1}) \), and congruence preserves rank (@thm-congruence-preserves-rank), so exactly \( r \) of the \( d_i \) are non-zero; permuting the basis, a congruence by a permutation matrix, we may assume these are \( d_1, \dots, d_r \). Since \( F \) is algebraically closed, choose \( s_i \) with \( s_i^2 = d_i \) for \( i \le r \) and put \( t_i = 1/s_i \) for \( i \le r \), \( t_i = 1 \) otherwise; by @prp-diagonal-entries-square-classes the congruence by \( \diag(t_1, \dots, t_{n+1}) \) replaces \( d_i \) by \( t_i^2d_i \), giving \( \I_r \oplus \0 \). (For \( F = \nC \) this is @cor-complex-symmetric-classification.)
+(a) \( (\impby) \) It is enough to show that a symmetric \( \A \) of rank \( r \ge 1 \) is congruent to \( \I_r \oplus \0 \), since a congruence is the case \( c = 1 \) and congruence is an equivalence relation (@prp-congruence-equivalence). By @thm-symmetric-form-diagonalizable, \( \A \simeq \D = \diag(d_1, \dots, d_{n+1}) \), and congruence preserves rank (@thm-congruence-preserves-rank), so exactly \( r \) of the \( d_i \) are non-zero; permuting the basis, a congruence by a permutation matrix, we may assume these are \( d_1, \dots, d_r \). Since \( F \) is algebraically closed, choose \( s_i \) with \( s_i^2 = d_i \) for \( i \le r \) and put \( t_i = 1/s_i \) for \( i \le r \), \( t_i = 1 \) otherwise; by @prp-diagonal-entries-square-classes the congruence by \( \diag(t_1, \dots, t_{n+1}) \) replaces \( d_i \) by \( t_i^2d_i \), giving \( \I_r \oplus \0 \). (For \( F = \nC \) this is @cor-complex-symmetric-classification.)
 
-\( (\Rightarrow) \) Suppose \( \A' = c\,\P\tp\A\P \) with \( c \ne 0 \). Choose \( s \in F \) with \( s^2 = c \); then \( \A' = (s\P)\tp\A(s\P) \) with \( s\P \) invertible, so \( \A' \simeq \A \) and @thm-congruence-preserves-rank gives \( \rank\A' = \rank\A \). The ranks of a non-zero form run over \( 1, \dots, n+1 \), and the normal form is the \( \I_r \oplus \0 \) produced above, whose quadratic form is \( x_0^2 + \dots + x_{r-1}^2 \).
+\( (\imp) \) Suppose \( \A' = c\,\P\tp\A\P \) with \( c \ne 0 \). Choose \( s \in F \) with \( s^2 = c \); then \( \A' = (s\P)\tp\A(s\P) \) with \( s\P \) invertible, so \( \A' \simeq \A \) and @thm-congruence-preserves-rank gives \( \rank\A' = \rank\A \). The ranks of a non-zero form run over \( 1, \dots, n+1 \), and the normal form is the \( \I_r \oplus \0 \) produced above, whose quadratic form is \( x_0^2 + \dots + x_{r-1}^2 \).
 
-(b) \( (\Leftarrow) \) If the inertias agree, @cor-real-symmetric-classification (b) gives \( \A' \simeq \A \), which is the case \( c = 1 \). If they agree after interchanging \( n_+ \) and \( n_- \), then \( \A' \) has the same inertia as \( -\A \), so \( \A' \simeq -\A = (-1)\A \), which is the case \( c = -1 \) composed with a congruence.
+(b) \( (\impby) \) If the inertias agree, @cor-real-symmetric-classification (b) gives \( \A' \simeq \A \), which is the case \( c = 1 \). If they agree after interchanging \( n_+ \) and \( n_- \), then \( \A' \) has the same inertia as \( -\A \), so \( \A' \simeq -\A = (-1)\A \), which is the case \( c = -1 \) composed with a congruence.
 
-\( (\Rightarrow) \) Let \( \A' = c\,\P\tp\A\P \). If \( c > 0 \), put \( s = \sqrt c \) and argue as in (a): \( \A' \simeq \A \), so the inertias agree by @cor-real-symmetric-classification (b). If \( c < 0 \), put \( s = \sqrt{-c} \); then \( \A' = (s\P)\tp(-\A)(s\P) \simeq -\A \). Diagonalizing \( \A \) with \( n_+ \) positive and \( n_- \) negative entries diagonalizes \( -\A \) with the two counts interchanged, so the inertia of \( -\A \), hence of \( \A' \), is \( (n_-, n_+, n_0) \) by @thm-sylvester-inertia. This proves the theorem.
+\( (\imp) \) Let \( \A' = c\,\P\tp\A\P \). If \( c > 0 \), put \( s = \sqrt c \) and argue as in (a): \( \A' \simeq \A \), so the inertias agree by @cor-real-symmetric-classification (b). If \( c < 0 \), put \( s = \sqrt{-c} \); then \( \A' = (s\P)\tp(-\A)(s\P) \simeq -\A \). Diagonalizing \( \A \) with \( n_+ \) positive and \( n_- \) negative entries diagonalizes \( -\A \) with the two counts interchanged, so the inertia of \( -\A \), hence of \( \A' \), is \( (n_-, n_+, n_0) \) by @thm-sylvester-inertia. This proves the theorem.
 :::
 
 For \( n = 2 \) the list is short enough to write out, and worth memorizing.
@@ -401,11 +401,11 @@ the **Klein quadric**.
 :::
 
 ::: {.idea}
-\( (\Rightarrow) \) is an identity: substitute \( p_{ij} = u_iw_j - u_jw_i \) and watch twelve terms cancel in six pairs. \( (\Leftarrow) \) needs a way to produce the two vectors, and the right one is to look for them in a kernel. The map \( \v \mapsto \v\wedge\omega \) has a matrix, and pairing it against a second vector turns it into a bilinear form \( B(\v,\v')\,\e_{0123} = \v\wedge\v'\wedge\omega \) — which is alternating, because \( \v\wedge\v = \0 \). Two facts about alternating matrices then finish it: the determinant of a \( 4\times4 \) one is the square of its Pfaffian, which here is the left-hand side of @eq-plucker-relation, and the rank of an alternating matrix is even. A vanishing Pfaffian therefore drops the rank from \( 4 \) to \( 2 \), leaving a kernel of dimension \( 2 \), and the two vectors are there.
+\( (\imp) \) is an identity: substitute \( p_{ij} = u_iw_j - u_jw_i \) and watch twelve terms cancel in six pairs. \( (\impby) \) needs a way to produce the two vectors, and the right one is to look for them in a kernel. The map \( \v \mapsto \v\wedge\omega \) has a matrix, and pairing it against a second vector turns it into a bilinear form \( B(\v,\v')\,\e_{0123} = \v\wedge\v'\wedge\omega \) — which is alternating, because \( \v\wedge\v = \0 \). Two facts about alternating matrices then finish it: the determinant of a \( 4\times4 \) one is the square of its Pfaffian, which here is the left-hand side of @eq-plucker-relation, and the rank of an alternating matrix is even. A vanishing Pfaffian therefore drops the rank from \( 4 \) to \( 2 \), leaving a kernel of dimension \( 2 \), and the two vectors are there.
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( p_{ij} = u_iw_j - u_jw_i \). Expanding the three products,
+\( (\imp) \) Suppose \( p_{ij} = u_iw_j - u_jw_i \). Expanding the three products,
 \[
 \begin{aligned}
 p_{01}p_{23} &= u_0u_2w_1w_3 - u_0u_3w_1w_2 - u_1u_2w_0w_3 + u_1u_3w_0w_2 , \\
@@ -415,7 +415,7 @@ p_{03}p_{12} &= u_0u_1w_2w_3 - u_0u_2w_1w_3 - u_1u_3w_0w_2 + u_2u_3w_0w_1 .
 \]
 Each of the six monomials appears in exactly two of the three lines, and forming \( p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} \) cancels both copies every time. Monomial by monomial: \( u_0u_2w_1w_3 \) carries \( +1 \) in the first line and \( -1 \) in the third, contributing \( (+1) - 0 + (-1) = 0 \); \( u_0u_3w_1w_2 \) carries \( -1 \) in the first and \( -1 \) in the second, contributing \( (-1) - (-1) + 0 = 0 \); \( u_1u_2w_0w_3 \) likewise \( (-1) - (-1) + 0 = 0 \); \( u_1u_3w_0w_2 \) gives \( (+1) - 0 + (-1) = 0 \); \( u_0u_1w_2w_3 \) gives \( 0 - 1 + 1 = 0 \); and \( u_2u_3w_0w_1 \) gives \( 0 - 1 + 1 = 0 \). The total is \( 0 \). This direction used nothing about \( F \) and did not need \( \u\wedge\w \ne \0 \).
 
-\( (\Leftarrow) \) Suppose \( \omega \ne \0 \) satisfies @eq-plucker-relation. Since \( \dim\Lambda^4F^4 = 1 \) with basis \( \e_{0123} \) (@cor-top-exterior-power-is-a-line), there is a unique scalar \( B(\v,\v') \) with
+\( (\impby) \) Suppose \( \omega \ne \0 \) satisfies @eq-plucker-relation. Since \( \dim\Lambda^4F^4 = 1 \) with basis \( \e_{0123} \) (@cor-top-exterior-power-is-a-line), there is a unique scalar \( B(\v,\v') \) with
 \[
 \v\wedge\v'\wedge\omega = B(\v,\v')\,\e_{0123} ,
 \]
@@ -450,7 +450,7 @@ three distinct members of the basis of \( \Lambda^3F^4 \) given by @thm-exterior
 \]
 so \( c_2 = c_3 = 0 \). Hence \( \omega = c_1\,\u\wedge\w \) with \( c_1 \ne 0 \), and \( \omega = (c_1\u)\wedge\w \) is a wedge.
 
-*The bijection.* If \( L \) is a line then \( [L] = [\u\wedge\w] \) satisfies @eq-plucker-relation by \( (\Rightarrow) \), and the relation is a homogeneous condition of degree \( 2 \), so it depends only on the point of \( \nP^5 \). Injectivity is @prp-plucker-well-defined (b). For surjectivity, let \( [\omega] \in \cK \). By \( (\Leftarrow) \), \( \omega = \u\wedge\w \), and \( \omega \ne \0 \) forces \( (\u,\w) \) independent by @thm-wedge-nonzero-iff-independent, so \( W = \Span(\u,\w) \) is \( 2 \)-dimensional and \( L = \nP(W) \) is a line with \( [L] = [\omega] \). This proves the theorem.
+*The bijection.* If \( L \) is a line then \( [L] = [\u\wedge\w] \) satisfies @eq-plucker-relation by \( (\imp) \), and the relation is a homogeneous condition of degree \( 2 \), so it depends only on the point of \( \nP^5 \). Injectivity is @prp-plucker-well-defined (b). For surjectivity, let \( [\omega] \in \cK \). By \( (\impby) \), \( \omega = \u\wedge\w \), and \( \omega \ne \0 \) forces \( (\u,\w) \) independent by @thm-wedge-nonzero-iff-independent, so \( W = \Span(\u,\w) \) is \( 2 \)-dimensional and \( L = \nP(W) \) is a line with \( [L] = [\omega] \). This proves the theorem.
 :::
 
 ::: {.remark}

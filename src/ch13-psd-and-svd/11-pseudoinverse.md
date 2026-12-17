@@ -378,9 +378,9 @@ Section 6 cleared the corner with the shear \( \begin{psmallmatrix} \I & -\A^{-1
 ::: {.proof}
 Suppose first that \( \M \succeq 0 \). Taking \( \v = (\x, \0) \) gives \( \inner{\A\x}{\x} \ge 0 \), so \( \A \succeq 0 \). For the column condition, let \( \x \in \nul(\A) \) and \( \y \in F^l \), and put \( \v_t = (t\x, \y) \) for \( t \in \nR \). Then
 \[
-\inner{\M\v_t}{\v_t} = t^2\inner{\A\x}{\x} + 2t\,\Re\inner{\B\y}{\x} + \inner{\C\y}{\y} = 2t\,\Re\inner{\B\y}{\x} + \inner{\C\y}{\y} ,
+\inner{\M\v_t}{\v_t} = t^2\inner{\A\x}{\x} + 2t\,\realpart{\inner{\B\y}{\x}} + \inner{\C\y}{\y} = 2t\,\realpart{\inner{\B\y}{\x}} + \inner{\C\y}{\y} ,
 \]
-using \( \A\x = \0 \). A real affine function of \( t \) that is non-negative for every \( t \) has zero slope, so \( \Re\inner{\B\y}{\x} = 0 \) for all \( \y \); replacing \( \y \) by \( i\y \) over \( \nC \) kills the imaginary part too. Hence \( \inner{\B\y}{\x} = 0 \) for every \( \y \), that is \( \B^{*}\x = \0 \). So \( \nul(\A) \subseteq \nul(\B^{*}) \), and taking orthogonal complements with @thm-four-subspaces-orthogonal gives \( \col(\B) \subseteq \col(\A) \), since \( \A \) is self-adjoint.
+using \( \A\x = \0 \). A real affine function of \( t \) that is non-negative for every \( t \) has zero slope, so \( \realpart{\inner{\B\y}{\x}} = 0 \) for all \( \y \); replacing \( \y \) by \( i\y \) over \( \nC \) kills the imaginary part too. Hence \( \inner{\B\y}{\x} = 0 \) for every \( \y \), that is \( \B^{*}\x = \0 \). So \( \nul(\A) \subseteq \nul(\B^{*}) \), and taking orthogonal complements with @thm-four-subspaces-orthogonal gives \( \col(\B) \subseteq \col(\A) \), since \( \A \) is self-adjoint.
 
 Now assume \( \A \succeq 0 \) and \( \col(\B) \subseteq \col(\A) \); we show \( \M \succeq 0 \) is equivalent to \( \C - \B^{*}\A^{+}\B \succeq 0 \), which finishes both directions. By @thm-pseudoinverse-properties (a), \( \A\A^{+} = P_{\col(\A)} \), so \( \A\A^{+}\B = \B \); taking adjoints, and using that \( \A \) and \( \A^{+} \) are self-adjoint (@thm-pseudoinverse-properties (c)), also \( \B^{*}\A^{+}\A = \B^{*} \). Put
 \[
@@ -586,9 +586,9 @@ Let \( \A \in M_{m \times n}(F) \).
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) If \( \A^{+} = \A^{*} \), then (P1) reads \( \A\A^{*}\A = \A \).
+(a) \( (\imp) \) If \( \A^{+} = \A^{*} \), then (P1) reads \( \A\A^{*}\A = \A \).
 
-\( (\Leftarrow) \) Suppose \( \A\A^{*}\A = \A \) and put \( \X = \A^{*} \). Then (P1) is the hypothesis; (P2) is \( \A^{*}\A\A^{*} = (\A\A^{*}\A)^{*} = \A^{*} \); (P3) is \( (\A\A^{*})^{*} = \A\A^{*} \), true for every \( \A \); and (P4) is \( (\A^{*}\A)^{*} = \A^{*}\A \), likewise. By @thm-penrose-conditions, \( \A^{+} = \A^{*} \).
+\( (\impby) \) Suppose \( \A\A^{*}\A = \A \) and put \( \X = \A^{*} \). Then (P1) is the hypothesis; (P2) is \( \A^{*}\A\A^{*} = (\A\A^{*}\A)^{*} = \A^{*} \); (P3) is \( (\A\A^{*})^{*} = \A\A^{*} \), true for every \( \A \); and (P4) is \( (\A^{*}\A)^{*} = \A^{*}\A \), likewise. By @thm-penrose-conditions, \( \A^{+} = \A^{*} \).
 
 (b) With \( \A = \U\vSigma\V^{*} \) we have \( \A^{*} = \V\vSigma^{*}\U^{*} \) and \( \A^{+} = \V\vSigma^{+}\U^{*} \). Since \( \U \) and \( \V \) are invertible, \( \A^{+} = \A^{*} \) if and only if \( \vSigma^{+} = \vSigma^{*} \), that is if and only if \( \sigma_i^{-1} = \sigma_i \) for every \( i \le r \), that is if and only if every non-zero singular value is \( 1 \) (the equation \( \sigma^2 = 1 \) with \( \sigma > 0 \) forces \( \sigma = 1 \)).
 

@@ -298,7 +298,7 @@ The same recipe handles any finite set of nodes \( c_i \) with multiplicities \(
 
 Congruence modulo \( m \) is equality of cosets. The ideal \( \langle m \rangle \) is a subspace of \( F[x] \): it is non-empty and closed under addition and under multiplication by constant polynomials (@def-ideal-polynomials). So the quotient space \( F[x]/\langle m \rangle \) of @def-quotient-space exists, and by @lem-coset-equality (b),
 \[
-f + \langle m \rangle = g + \langle m \rangle \iff f - g \in \langle m \rangle \iff f \equiv g \pmod{m} .
+f + \langle m \rangle = g + \langle m \rangle \eqv f - g \in \langle m \rangle \eqv f \equiv g \pmod{m} .
 \]
 An element of \( F[x]/\langle m \rangle \) is a polynomial "known only modulo \( m \)". We cannot quote @thm-dimension-quotient for its dimension, because \( F[x] \) is infinite-dimensional (@thm-polynomials-infinite-dimensional). The remainder does the job instead.
 

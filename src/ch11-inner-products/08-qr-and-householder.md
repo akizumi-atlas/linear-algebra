@@ -679,9 +679,9 @@ Let \( \A \in M_{m\times n}(F) \) have independent columns, with QR factorizatio
 \]
 and \( s_{ii} \ne 0 \), so \( s_{ij} = 0 \). Together with upper triangularity this gives \( \s_j = s_{jj}\e_j \), and \( \norm{\s_j} = 1 \) gives \( \lvert s_{jj}\rvert = 1 \).
 
-(b) \( (\Leftarrow) \) If \( \lvert d_k\rvert = 1 \) for all \( k \), then \( \D^{*}\D = \I_n \), so \( (\Q\D^{-1})^{*}(\Q\D^{-1}) = (\D^{-1})^{*}\Q^{*}\Q\D^{-1} = (\D\D^{*})^{-1} = \I_n \); the matrix \( \D\R \) is upper triangular and invertible; and \( (\Q\D^{-1})(\D\R) = \Q\R = \A \).
+(b) \( (\impby) \) If \( \lvert d_k\rvert = 1 \) for all \( k \), then \( \D^{*}\D = \I_n \), so \( (\Q\D^{-1})^{*}(\Q\D^{-1}) = (\D^{-1})^{*}\Q^{*}\Q\D^{-1} = (\D\D^{*})^{-1} = \I_n \); the matrix \( \D\R \) is upper triangular and invertible; and \( (\Q\D^{-1})(\D\R) = \Q\R = \A \).
 
-\( (\Rightarrow) \) Suppose \( \A = \Q_1\R_1 \) as stated. Exactly as in the proof of @thm-qr-factorization, \( \R_1^{*}\R_1 = \A^{*}\A = \R^{*}\R \), and \( \S = \R_1\R^{-1} \) is upper triangular with \( \S^{*}\S = \I_n \). By (a), \( \S = \D \) is diagonal with \( \lvert d_k\rvert = 1 \). Then \( \R_1 = \D\R \) and \( \Q_1 = \A\R_1^{-1} = \Q\R\R^{-1}\D^{-1} = \Q\D^{-1} \).
+\( (\imp) \) Suppose \( \A = \Q_1\R_1 \) as stated. Exactly as in the proof of @thm-qr-factorization, \( \R_1^{*}\R_1 = \A^{*}\A = \R^{*}\R \), and \( \S = \R_1\R^{-1} \) is upper triangular with \( \S^{*}\S = \I_n \). By (a), \( \S = \D \) is diagonal with \( \lvert d_k\rvert = 1 \). Then \( \R_1 = \D\R \) and \( \Q_1 = \A\R_1^{-1} = \Q\R\R^{-1}\D^{-1} = \Q\D^{-1} \).
 
 (c) If in addition both \( \R \) and \( \R_1 = \D\R \) have positive real diagonal entries, then \( d_k = (\R_1)_{kk}/(\R)_{kk} \) is a positive real number of modulus \( 1 \), so \( d_k = 1 \) for every \( k \). Hence \( \D = \I_n \), \( \R_1 = \R \) and \( \Q_1 = \Q \).
 :::

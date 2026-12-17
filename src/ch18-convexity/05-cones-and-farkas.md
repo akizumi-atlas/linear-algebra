@@ -187,7 +187,7 @@ Independent columns make \( \x \mapsto \B\x \) injective, and an injective matri
 :::
 
 ::: {.proof}
-If \( k = 0 \), the cone is \( \{\0\} \), which is closed. Let \( k \ge 1 \). Since the columns of \( \B \) are linearly independent, @cor-least-squares-unique ((b) \( \Rightarrow \) (c), with \( F = \nR \), where \( \B^{*} = \B\tp \)) shows that \( \B\tp\B \in M_k(\nR) \) is invertible. Put \( \L = (\B\tp\B)^{-1}\B\tp \in M_{k \times n}(\nR) \), so that \( \L\B = \I_k \).
+If \( k = 0 \), the cone is \( \{\0\} \), which is closed. Let \( k \ge 1 \). Since the columns of \( \B \) are linearly independent, @cor-least-squares-unique ((b) \( \imp \) (c), with \( F = \nR \), where \( \B^{*} = \B\tp \)) shows that \( \B\tp\B \in M_k(\nR) \) is invertible. Put \( \L = (\B\tp\B)^{-1}\B\tp \in M_{k \times n}(\nR) \), so that \( \L\B = \I_k \).
 
 Let \( \y_j \in \operatorname{cone}(\B) \) with \( \y_j \to \y \). Write \( \y_j = \B\x_j \) with \( \x_j \ge \0 \). Then \( \x_j = \L\B\x_j = \L\y_j \). By @eq-euclidean-entry-bound, \( \y_j \to \y \) entrywise. Each entry of \( \L\y_j \) is a fixed linear combination of the entries of \( \y_j \), so by the algebra of limits \( \x_j = \L\y_j \to \L\y \) entrywise. Put \( \x = \L\y \).
 
@@ -389,7 +389,7 @@ the cone of the earlier warning, which is not closed. Then show that for \( \b =
 ::: {.solution}
 *\( K \) is a closed convex cone.* Write \( q_{\k}(s, t) = xs^2 + 2yst + zt^2 \) for \( \k = (x, y, z) \). It is linear in \( \k \): \( q_{a\k + b\k'} = aq_{\k} + bq_{\k'} \). So if \( \k, \k' \in K \) and \( a, b \ge 0 \), then \( q_{a\k + b\k'}(s, t) \ge 0 \) for all \( s, t \), and \( K \) is a convex cone that contains \( \0 \). If \( \k_j \to \k \) with \( \k_j \in K \), then for fixed \( s, t \) the number \( q_{\k_j}(s, t) \) is a fixed linear combination of the entries of \( \k_j \). So it converges to \( q_{\k}(s, t) \), and \( q_{\k}(s, t) \ge 0 \) because a non-strict inequality survives a limit. Hence \( K \) is closed.
 
-*Membership.* By @thm-psd-characterizations (a) \( \Leftrightarrow \) (e), \( (x, y, z) \in K \) exactly when the principal minors \( x \), \( z \) and \( xz - y^2 \) are all \( \ge 0 \).
+*Membership.* By @thm-psd-characterizations (a) \( \eqv \) (e), \( (x, y, z) \in K \) exactly when the principal minors \( x \), \( z \) and \( xz - y^2 \) are all \( \ge 0 \).
 
 *The image.* \( (0, 0) = \P(\0) \in \P(K) \). If \( x > 0 \) and \( y \) is arbitrary, put \( z = y^2/x \). Then \( x \ge 0 \), \( z \ge 0 \) and \( xz - y^2 = 0 \), so \( (x, y, z) \in K \) and \( (x, y) \in \P(K) \). Conversely, if \( (x, y, z) \in K \), then \( x \ge 0 \), and if \( x = 0 \) then \( 0 = xz \ge y^2 \) forces \( y = 0 \). So \( \P(K) \) is exactly the displayed set. It is not closed: \( (1/k, 1) \in \P(K) \) converges to \( (0, 1) \notin \P(K) \).
 

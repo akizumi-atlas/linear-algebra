@@ -181,7 +181,7 @@ Let \( n \ge 2 \) and let \( \cC_n\subseteq M_n(\nC) \) be the algebra of circul
 Now let \( \X \) commute with every circulant and put \( \Y = \F^{*}\X\F \). By @cor-circulants-algebra (c) the circulants are exactly the matrices \( \F\D\F^{*} \) with \( \D \) diagonal, and
 \[
 \X(\F\D\F^{*}) = (\F\D\F^{*})\X
-\iff
+\eqv
 \Y\D = \D\Y ,
 \]
 after multiplying by \( \F^{*} \) on the left and \( \F \) on the right and using \( \F^{*}\F = \I \) (@thm-fourier-matrix-unitary). So \( \X \) commutes with every circulant exactly when \( \Y \) commutes with every diagonal matrix, that is exactly when \( \Y \) is diagonal, that is exactly when \( \X \in \cC_n \). Hence \( \cC_n' = \cC_n \).

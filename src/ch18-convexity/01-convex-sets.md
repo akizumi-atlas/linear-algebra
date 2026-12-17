@@ -423,9 +423,9 @@ Each part unwinds the definitions. For the converse in (a), radii \( 1/k \) buil
 :::
 
 ::: {.proof}
-(a) \( (\Leftarrow) \) Let \( \x_k \to \x \in U \), and take \( r \) as in the hypothesis. Since \( \norm{\x_k - \x} \to 0 \), there is \( N \) with \( \norm{\x_k - \x} < r \) for \( k \ge N \), and then \( \x_k \in U \).
+(a) \( (\impby) \) Let \( \x_k \to \x \in U \), and take \( r \) as in the hypothesis. Since \( \norm{\x_k - \x} \to 0 \), there is \( N \) with \( \norm{\x_k - \x} < r \) for \( k \ge N \), and then \( \x_k \in U \).
 
-\( (\Rightarrow) \) Suppose some \( \x \in U \) has no such \( r \). Then for each \( k \ge 1 \) the radius \( r = 1/k \) fails, so there is \( \x_k \notin U \) with \( \norm{\x_k - \x} < 1/k \). Hence \( \x_k \to \x \in U \) while no \( \x_k \) lies in \( U \), and \( U \) is not open.
+\( (\imp) \) Suppose some \( \x \in U \) has no such \( r \). Then for each \( k \ge 1 \) the radius \( r = 1/k \) fails, so there is \( \x_k \notin U \) with \( \norm{\x_k - \x} < 1/k \). Hence \( \x_k \to \x \in U \) while no \( \x_k \) lies in \( U \), and \( U \) is not open.
 
 (b) Let \( (K_\alpha) \) be closed, and \( \x_k \to \x \) with every \( \x_k \in \bigcap_\alpha K_\alpha \). For each \( \alpha \), the sequence lies in \( K_\alpha \), so \( \x \in K_\alpha \). Hence \( \x \) lies in the intersection. For a union \( K_1 \cup \dots \cup K_m \): if \( \x_k \to \x \) with every \( \x_k \) in the union, then some \( K_i \) contains \( \x_k \) for infinitely many \( k \), because there are only \( m \) sets. Those terms form a subsequence of points of \( K_i \) converging to \( \x \), so \( \x \in K_i \) by closedness of \( K_i \).
 
@@ -578,5 +578,5 @@ Let \( V \) be a real vector space and \( A \subseteq V \) a **non-empty** set c
 ::: {.solution}
 (a) \( \0 = \a - \a \in U \). *Scalars:* let \( \u = \x - \a \in U \) and \( c \in \nR \). The point \( c\x + (1-c)\a \) lies in \( A \) by hypothesis, and it equals \( \a + c\u \); so \( c\u \in U \). *Sums:* let \( \u = \x - \a \) and \( \w = \y - \a \) with \( \x, \y \in A \). The midpoint \( \m = \tfrac12\x + \tfrac12\y \in A \), so \( \tfrac12(\u + \w) = \m - \a \in U \), and by the scalar step with \( c = 2 \), \( \u + \w \in U \). By @thm-subspace-test, \( U \) is a subspace, and \( A = \a + U \) by the definition of \( U \).
 
-(b) \( (\Leftarrow) \) If \( S = \operatorname{aff} S \), then \( S \) is a coset by @prp-affine-hull-coset. \( (\Rightarrow) \) If \( S = \p + W \) is an affine subspace, then \( \operatorname{aff} S \subseteq S \) by the minimality clause of @prp-affine-hull-coset, and \( S \subseteq \operatorname{aff} S \) because each \( \x \in S \) is the affine combination \( 1 \cdot \x \). So \( S = \operatorname{aff} S \).
+(b) \( (\impby) \) If \( S = \operatorname{aff} S \), then \( S \) is a coset by @prp-affine-hull-coset. \( (\imp) \) If \( S = \p + W \) is an affine subspace, then \( \operatorname{aff} S \subseteq S \) by the minimality clause of @prp-affine-hull-coset, and \( S \subseteq \operatorname{aff} S \) because each \( \x \in S \) is the affine combination \( 1 \cdot \x \). So \( S = \operatorname{aff} S \).
 :::
