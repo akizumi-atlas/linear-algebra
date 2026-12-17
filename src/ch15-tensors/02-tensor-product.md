@@ -214,14 +214,14 @@ Now suppose \( \sum_{i,j} c_{ij}\,(\v_i \otimes \w_j) = \0 \). Apply \( f_{pq} \
 So the \( nm \) listed tensors form a basis, and \( \dim(V \otimes W) = nm \). This proves the theorem.
 :::
 
-**Aftermath: the count agrees.** In @thm-multilinear-maps-dimension we found \( \dim \cM(V, W; Z) = (\dim Z)(\dim V)(\dim W) \), and we argued that a universal object \( X \) would have to satisfy \( \dim \cL(X, Z) = \dim \cM(V, W; Z) \), forcing \( \dim X = (\dim V)(\dim W) \). @thm-tensor-basis delivers exactly that number, and the agreement is not a coincidence — it is the universal property, counted. Here is the statement behind it.
+**Aftermath: the count agrees.** In @thm-multilinear-maps-dimension we found \( \dim \cM(V, W; Z) = (\dim Z)(\dim V)(\dim W) \), and we argued that a universal object \( X \) would have to satisfy \( \dim \Lin{X, Z} = \dim \cM(V, W; Z) \), forcing \( \dim X = (\dim V)(\dim W) \). @thm-tensor-basis delivers exactly that number, and the agreement is not a coincidence — it is the universal property, counted. Here is the statement behind it.
 
 ::: {#cor-bilinear-maps-linearized}
 [Bilinear Maps Are Linear Maps on the Tensor Product]
 
 Let \( V, W, Z \) be vector spaces over \( F \). The map
 \[
-\Xi \colon \cL(V \otimes W, Z) \to \cM(V, W; Z), \qquad L \mapsto L \circ \tau,
+\Xi \colon \Lin{V \otimes W, Z} \to \cM(V, W; Z), \qquad L \mapsto L \circ \tau,
 \]
 is an isomorphism of vector spaces. When \( V \), \( W \) and \( Z \) are finite-dimensional, both sides have dimension \( (\dim Z)(\dim V)(\dim W) \).
 :::
@@ -476,7 +476,7 @@ Let \( V \), \( W \) and \( U \) be finite-dimensional over \( F \), with \( \di
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find \( \dim(V \otimes W) \) and \( \dim\bigl((V \otimes W) \otimes U\bigr) \).
-2. Find \( \dim \cL(V \otimes W, U) \) and \( \dim \cM(V, W; U) \), and explain why they agree.
+2. Find \( \dim \Lin{V \otimes W, U} \) and \( \dim \cM(V, W; U) \), and explain why they agree.
 3. Let \( V = F^3 \) with basis \( (\e_1, \e_2, \e_3) \) and \( W = F^4 \) with basis \( (\f_1, \dots, \f_4) \). Write down a basis of \( V \otimes W \) and say which basis vector corresponds to the matrix unit \( \E_{23} \) under \( \Theta \).
 :::
 :::
@@ -484,7 +484,7 @@ Let \( V \), \( W \) and \( U \) be finite-dimensional over \( F \), with \( \di
 ::: {.solution}
 (a) \( \dim(V \otimes W) = 3 \cdot 4 = 12 \) by @thm-tensor-basis, and then \( \dim((V \otimes W) \otimes U) = 12 \cdot 2 = 24 \), applying the theorem again to the pair \( (V \otimes W, U) \).
 
-(b) \( \dim \cL(V \otimes W, U) = (\dim U)\dim(V \otimes W) = 2 \cdot 12 = 24 \) by @thm-linear-maps-isomorphic-to-matrices, and \( \dim \cM(V, W; U) = 2 \cdot 3 \cdot 4 = 24 \) by @eq-multilinear-dimension. They agree because @cor-bilinear-maps-linearized exhibits an isomorphism between the two spaces; the equality of numbers is that isomorphism, counted.
+(b) \( \dim \Lin{V \otimes W, U} = (\dim U)\dim(V \otimes W) = 2 \cdot 12 = 24 \) by @thm-linear-maps-isomorphic-to-matrices, and \( \dim \cM(V, W; U) = 2 \cdot 3 \cdot 4 = 24 \) by @eq-multilinear-dimension. They agree because @cor-bilinear-maps-linearized exhibits an isomorphism between the two spaces; the equality of numbers is that isomorphism, counted.
 
 (c) The \( 12 \) tensors \( \e_i \otimes \f_j \) with \( 1 \le i \le 3 \) and \( 1 \le j \le 4 \). Since \( \Theta(\e_i \otimes \f_j) = \E_{ij} \), the basis vector corresponding to \( \E_{23} \) is \( \e_2 \otimes \f_3 \).
 :::

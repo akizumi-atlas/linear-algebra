@@ -16,7 +16,7 @@ Neither operator equals its adjoint; both **commute** with their adjoints. That 
 
 *A normal operator is one that never gets in its adjoint's way: the two may be applied in either order.*
 
-Recall @def-normal-operator: an operator \( T \in \cL(V) \) is **normal** when \( T^{*}T = TT^{*} \). That is a single equation between two operators, with no vectors and no quantifiers in it, and it is strictly weaker than \( T^{*} = T \). Section 6 of Chapter 11 checked the definition on self-adjoint operators, on unitary ones, on \( i\I \) and on diagonal matrices, and found the \( 2 \times 2 \) Jordan block \( \J_2(0) \) failing it. We take those for granted and go one step further: normality is best understood as a statement about **lengths**, and that is the content of the first theorem below.
+Recall @def-normal-operator: an operator \( T \in \Lin{V} \) is **normal** when \( T^{*}T = TT^{*} \). That is a single equation between two operators, with no vectors and no quantifiers in it, and it is strictly weaker than \( T^{*} = T \). Section 6 of Chapter 11 checked the definition on self-adjoint operators, on unitary ones, on \( i\I \) and on diagonal matrices, and found the \( 2 \times 2 \) Jordan block \( \J_2(0) \) failing it. We take those for granted and go one step further: normality is best understood as a statement about **lengths**, and that is the content of the first theorem below.
 
 Before it, a wider catalog, since the class is larger than Chapter 11's four examples suggest.
 
@@ -70,7 +70,7 @@ The definition compares two operators. The next theorem turns it into a comparis
 ::: {#thm-normal-characterizations}
 [Characterizations of Normality]
 
-Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( T \in \cL(V) \). The following are equivalent.
+Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( T \in \Lin{V} \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is normal.
@@ -144,7 +144,7 @@ The symmetric matrix \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) and the 
 :::
 
 ::: {.solution}
-No. The sum is \( \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = 2\J_2(0) \), which is twice the standard non-normal example: it kills \( \e_1 \) and sends \( \e_2 \) to a vector of length \( 2 \), while its transpose does the opposite, so condition (b) fails at \( \v = \e_1 \). The normal operators do not form a subspace of \( \cL(V) \), and they are not closed under composition either.
+No. The sum is \( \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = 2\J_2(0) \), which is twice the standard non-normal example: it kills \( \e_1 \) and sends \( \e_2 \) to a vector of length \( 2 \), while its transpose does the opposite, so condition (b) fails at \( \v = \e_1 \). The normal operators do not form a subspace of \( \Lin{V} \), and they are not closed under composition either.
 :::
 
 ## What normality buys
@@ -154,7 +154,7 @@ Four consequences, all short, all obtained by turning some statement about \( T 
 ::: {#cor-normal-kernel}
 [Kernel, Image and an Orthogonal Splitting]
 
-Let \( T \in \cL(V) \) be normal on a finite-dimensional inner product space \( V \). Then:
+Let \( T \in \Lin{V} \) be normal on a finite-dimensional inner product space \( V \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \ker T = \ker T^{*} \);
@@ -184,7 +184,7 @@ The sum \( \ker T + \im T \) is one-dimensional, so it is neither direct nor all
 ::: {#thm-normal-eigenvector-shared}
 [An Eigenvector of a Normal Operator Is an Eigenvector of Its Adjoint]
 
-Let \( T \in \cL(V) \) be normal, let \( \lambda \in F \) and let \( \v \in V \). Then
+Let \( T \in \Lin{V} \) be normal, let \( \lambda \in F \) and let \( \v \in V \). Then
 \[
 T\v = \lambda\v
 \quad \text{if and only if} \quad
@@ -213,7 +213,7 @@ The theorem is the reason normal operators are so easy to handle: \( T \) and \(
 ::: {#cor-normal-orthogonal-eigenspaces}
 [Eigenvectors for Distinct Eigenvalues Are Orthogonal]
 
-Let \( T \in \cL(V) \) be normal, let \( \lambda \neq \mu \) be eigenvalues of \( T \), and let \( T\u = \lambda\u \) and \( T\v = \mu\v \). Then \( \inner{\u}{\v} = 0 \). Hence \( E_{\lambda}(T) \perp E_{\mu}(T) \) whenever \( \lambda \neq \mu \).
+Let \( T \in \Lin{V} \) be normal, let \( \lambda \neq \mu \) be eigenvalues of \( T \), and let \( T\u = \lambda\u \) and \( T\v = \mu\v \). Then \( \inner{\u}{\v} = 0 \). Hence \( E_{\lambda}(T) \perp E_{\mu}(T) \) whenever \( \lambda \neq \mu \).
 :::
 
 ::: {.proof}
@@ -227,7 +227,7 @@ the last step because a scalar leaves the second slot conjugated. Subtracting, \
 ::: {#thm-normal-powers}
 [A Normal Operator Has No Hidden Kernel]
 
-Let \( T \in \cL(V) \) be normal. Then \( \ker T^{k} = \ker T \) for every integer \( k \ge 1 \). In particular, if \( T^{k} = 0 \) for some \( k \ge 1 \) — that is, if \( T \) is **nilpotent** (@def-nilpotent) — then \( T = 0 \).
+Let \( T \in \Lin{V} \) be normal. Then \( \ker T^{k} = \ker T \) for every integer \( k \ge 1 \). In particular, if \( T^{k} = 0 \) for some \( k \ge 1 \) — that is, if \( T \) is **nilpotent** (@def-nilpotent) — then \( T = 0 \).
 :::
 
 ::: {.idea}
@@ -262,7 +262,7 @@ Before the warning, one structural fact deserves to be stated where later sectio
 ::: {#prp-normal-invariant-reducing}
 [An Invariant Subspace of a Normal Operator Is Reducing]
 
-Let \( T \in \cL(V) \) be normal on a finite-dimensional inner product space, and let \( U \subseteq V \) be \( T \)-invariant. Then \( U \) is \( T^{*} \)-invariant, \( U^{\perp} \) is \( T \)-invariant, and \( T|_U \) is a normal operator on \( U \).
+Let \( T \in \Lin{V} \) be normal on a finite-dimensional inner product space, and let \( U \subseteq V \) be \( T \)-invariant. Then \( U \) is \( T^{*} \)-invariant, \( U^{\perp} \) is \( T \)-invariant, and \( T|_U \) is a normal operator on \( U \).
 :::
 
 ::: {.idea}
@@ -411,7 +411,7 @@ Let \( \A = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix} \in M_2(\nC) \).
 ::: {#exr-normal-operators-c1}
 [C1: A normal operator with no proper invariant subspace]
 
-Let \( V \) be a finite-dimensional complex inner product space with \( V \neq \{\0\} \), and let \( T \in \cL(V) \) be normal. Suppose the only \( T \)-invariant subspaces of \( V \) are \( \{\0\} \) and \( V \).
+Let \( V \) be a finite-dimensional complex inner product space with \( V \neq \{\0\} \), and let \( T \in \Lin{V} \) be normal. Suppose the only \( T \)-invariant subspaces of \( V \) are \( \{\0\} \) and \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( \dim V = 1 \).
@@ -433,7 +433,7 @@ Let \( V \) be a finite-dimensional complex inner product space with \( V \neq \
 ::: {#exr-normal-operators-c2}
 [C2: Arithmetic of normal operators]
 
-Let \( S, T \in \cL(V) \) be normal.
+Let \( S, T \in \Lin{V} \) be normal.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( T^{*} \) is normal and that \( cT \) is normal for every \( c \in F \).

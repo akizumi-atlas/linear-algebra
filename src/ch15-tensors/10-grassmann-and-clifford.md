@@ -38,9 +38,9 @@ R(\w_1, \dots, \w_l) \colon \Lambda^{k}V \to \Lambda^{k+l}V
 \]
 with \( R(\w_1, \dots, \w_l)(\u_1 \wedge \dots \wedge \u_k) \) equal to the displayed wedge.
 
-Now let the \( \w \)'s vary. The assignment \( (\w_1, \dots, \w_l) \mapsto R(\w_1, \dots, \w_l) \), with values in the vector space \( \cL(\Lambda^kV, \Lambda^{k+l}V) \), is \( l \)-linear and alternating: two linear maps on \( \Lambda^kV \) are equal as soon as they agree on the wedges \( \u_1 \wedge \dots \wedge \u_k \), which span \( \Lambda^kV \) (@thm-exterior-power-basis), and on those the required identities are the linearity and the alternation of the wedge of \( k+l \) vectors in its last \( l \) slots. So @def-exterior-power applies again and gives a unique linear map
+Now let the \( \w \)'s vary. The assignment \( (\w_1, \dots, \w_l) \mapsto R(\w_1, \dots, \w_l) \), with values in the vector space \( \Lin{\Lambda^kV, \Lambda^{k+l}V} \), is \( l \)-linear and alternating: two linear maps on \( \Lambda^kV \) are equal as soon as they agree on the wedges \( \u_1 \wedge \dots \wedge \u_k \), which span \( \Lambda^kV \) (@thm-exterior-power-basis), and on those the required identities are the linearity and the alternation of the wedge of \( k+l \) vectors in its last \( l \) slots. So @def-exterior-power applies again and gives a unique linear map
 \[
-\Lambda^{l}V \to \cL(\Lambda^{k}V, \Lambda^{k+l}V),
+\Lambda^{l}V \to \Lin{\Lambda^{k}V, \Lambda^{k+l}V},
 \qquad \w_1 \wedge \dots \wedge \w_l \mapsto R(\w_1, \dots, \w_l) .
 \]
 Reading a linear map into a space of linear maps as a bilinear map gives the required product, with the stated values. It is unique because the wedges span both factors and a bilinear map is determined on a pair of spanning sets. This proves the proposition.
@@ -333,7 +333,7 @@ Two families of operators on \( \Lambda V \) do the work: wedging a basis vector
 ::: {#lem-clifford-operators}
 [Creation and Deletion Operators]
 
-Let \( (\e_1, \dots, \e_n) \) be a basis of \( V \), and for \( S \subseteq [n] \) let \( \e_S \) be as in @thm-exterior-algebra-structure. For \( i \in [n] \) write \( \sigma(i, S) = \lvert \{ j \in S : j < i \} \rvert \). Let \( E_i \in \cL(\Lambda V) \) be left multiplication by \( \e_i \), that is, \( E_i(\omega) = \e_i \wedge \omega \), and let \( D_i \in \cL(\Lambda V) \) be the unique linear map with
+Let \( (\e_1, \dots, \e_n) \) be a basis of \( V \), and for \( S \subseteq [n] \) let \( \e_S \) be as in @thm-exterior-algebra-structure. For \( i \in [n] \) write \( \sigma(i, S) = \lvert \{ j \in S : j < i \} \rvert \). Let \( E_i \in \Lin{\Lambda V} \) be left multiplication by \( \e_i \), that is, \( E_i(\omega) = \e_i \wedge \omega \), and let \( D_i \in \Lin{\Lambda V} \) be the unique linear map with
 \[
 D_i(\e_S) =
 \begin{cases}
@@ -388,11 +388,11 @@ the map \( \iota \) is injective, and \( C \) is isomorphic to \( \Lambda V \) *
 :::
 
 ::: {.idea}
-Build a representation. ① Turn each basis vector \( \e_i \) into the operator \( c_i = E_i + d_iD_i \) on \( \Lambda V \), where \( d_i = q(\e_i) \); @lem-clifford-operators makes these anticommute and gives \( c_i^2 = d_i\,\id \), which is exactly (C1). ② The universal property then hands us an algebra homomorphism \( C \to \cL(\Lambda V) \). ③ Evaluate at the element \( 1 \in \Lambda^0V \): the sorted product for the index set \( S \) is sent to \( \e_S \), because at each step the new index is smaller than all the ones already there, so the deletion half contributes nothing. Distinct basis vectors come out, so the sorted products were independent.
+Build a representation. ① Turn each basis vector \( \e_i \) into the operator \( c_i = E_i + d_iD_i \) on \( \Lambda V \), where \( d_i = q(\e_i) \); @lem-clifford-operators makes these anticommute and gives \( c_i^2 = d_i\,\id \), which is exactly (C1). ② The universal property then hands us an algebra homomorphism \( C \to \Lin{\Lambda V} \). ③ Evaluate at the element \( 1 \in \Lambda^0V \): the sorted product for the index set \( S \) is sent to \( \e_S \), because at each step the new index is smaller than all the ones already there, so the deletion half contributes nothing. Distinct basis vectors come out, so the sorted products were independent.
 :::
 
 ::: {.proof}
-An orthogonal basis exists by @thm-symmetric-form-diagonalizable, since \( \operatorname{char} F \ne 2 \). Write \( d_i = q(\e_i) \) and \( c_i = E_i + d_iD_i \in \cL(\Lambda V) \), with \( E_i, D_i \) as in @lem-clifford-operators. By @prp-clifford-spanning the sorted products span \( C \) and \( \dim_F C \le 2^n \), so only independence is left.
+An orthogonal basis exists by @thm-symmetric-form-diagonalizable, since \( \operatorname{char} F \ne 2 \). Write \( d_i = q(\e_i) \) and \( c_i = E_i + d_iD_i \in \Lin{\Lambda V} \), with \( E_i, D_i \) as in @lem-clifford-operators. By @prp-clifford-spanning the sorted products span \( C \) and \( \dim_F C \le 2^n \), so only independence is left.
 
 **Step 1: the \( c_i \) satisfy the Clifford relations.** Expanding the product and collecting the four brackets,
 \[
@@ -406,14 +406,14 @@ By @lem-clifford-operators the first and last brackets are \( 0 \) and each midd
 c_i^2 = E_i^2 + d_i(E_iD_i + D_iE_i) + d_i^2D_i^2 = d_i\,\id ,
 \]
 with no division by \( 2 \) anywhere.
-Now \( \cL(\Lambda V) \) is an \( F \)-algebra under composition (@def-algebra-over-field). Let \( f \colon V \to \cL(\Lambda V) \) be the linear map with \( f(\e_i) = c_i \), which exists and is unique by @thm-linear-map-from-any-basis. For \( \v = \sum_i x_i\e_i \),
+Now \( \Lin{\Lambda V} \) is an \( F \)-algebra under composition (@def-algebra-over-field). Let \( f \colon V \to \Lin{\Lambda V} \) be the linear map with \( f(\e_i) = c_i \), which exists and is unique by @thm-linear-map-from-any-basis. For \( \v = \sum_i x_i\e_i \),
 \[
 f(\v)^2 = \sum_{i} x_i^2 c_i^2 + \sum_{i < j} x_ix_j(c_ic_j + c_jc_i)
 = \Bigl(\sum_i d_ix_i^2\Bigr)\id ,
 \]
 the cross terms vanishing because \( i \ne j \) there. Since the basis is orthogonal, \( \beta(\e_i, \e_j) = 0 \) for \( i \ne j \), so \( q(\v) = \beta(\v,\v) = \sum_i d_ix_i^2 \). Hence \( f(\v)^2 = q(\v)\,\id \), which is (C1) for \( f \).
 
-**Step 2: the induced homomorphism.** By the universal property (C2) of @def-clifford-algebra there is an algebra homomorphism \( \Psi \colon C \to \cL(\Lambda V) \) with \( \Psi\iota = f \). Define the linear map
+**Step 2: the induced homomorphism.** By the universal property (C2) of @def-clifford-algebra there is an algebra homomorphism \( \Psi \colon C \to \Lin{\Lambda V} \) with \( \Psi\iota = f \). Define the linear map
 \[
 \Phi \colon C \to \Lambda V,
 \qquad \Phi(x) = \Psi(x)(1),

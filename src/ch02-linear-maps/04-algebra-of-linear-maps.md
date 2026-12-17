@@ -15,7 +15,7 @@ Each is built from two simpler maps, the identity \( \id \) and differentiation 
 ::: {#def-space-of-linear-maps}
 [The space of linear maps]
 
-Let \( V \) and \( W \) be vector spaces over **the same field** \( F \). We write \( \cL(V, W) \) for the set of **all** linear maps \( V \to W \), and \( \cL(V) \coloneqq \cL(V, V) \) for the set of linear operators on \( V \) (@def-linear-transformation). For \( S, T \in \cL(V, W) \) and \( c \in F \), the **sum** \( S + T \) and the **scalar multiple** \( cT \) are the functions \( V \to W \) defined by
+Let \( V \) and \( W \) be vector spaces over **the same field** \( F \). We write \( \Lin{V, W} \) for the set of **all** linear maps \( V \to W \), and \( \Lin{V} \coloneqq \Lin{V, V} \) for the set of linear operators on \( V \) (@def-linear-transformation). For \( S, T \in \Lin{V, W} \) and \( c \in F \), the **sum** \( S + T \) and the **scalar multiple** \( cT \) are the functions \( V \to W \) defined by
 \[
 (S + T)(\v) \coloneqq S\v + T\v, \qquad (cT)(\v) \coloneqq c\,(T\v) \qquad \text{for every } \v \in V .
 \]
@@ -25,35 +25,35 @@ As in @def-linear-transformation, we write \( T\v \) for \( T(\v) \) when no bra
 
 We have used these operations before without naming them: the operations on \( F^X \) in @exm-vector-spaces (d) are defined by the same pointwise recipe, with values added in \( F \) instead of \( W \).
 
-It turns out that the recipe never leaves the world of linear maps, and that \( \cL(V, W) \) is itself a vector space. This is the first sign that maps between vector spaces are as good as vectors.
+It turns out that the recipe never leaves the world of linear maps, and that \( \Lin{V, W} \) is itself a vector space. This is the first sign that maps between vector spaces are as good as vectors.
 
 ::: {#thm-linear-maps-vector-space}
-[\( \cL(V, W) \) Is a Vector Space]
+[\( \Lin{V, W} \) Is a Vector Space]
 
-Let \( V \) and \( W \) be vector spaces over \( F \). If \( S, T \in \cL(V, W) \) and \( c \in F \), then \( S + T \) and \( cT \) are linear. With the operations of @def-space-of-linear-maps, \( \cL(V, W) \) is a vector space over \( F \). Its zero vector is the zero map \( \v \mapsto \0_W \), and the negative of \( T \) is \( (-1)T \colon \v \mapsto -T\v \).
+Let \( V \) and \( W \) be vector spaces over \( F \). If \( S, T \in \Lin{V, W} \) and \( c \in F \), then \( S + T \) and \( cT \) are linear. With the operations of @def-space-of-linear-maps, \( \Lin{V, W} \) is a vector space over \( F \). Its zero vector is the zero map \( \v \mapsto \0_W \), and the negative of \( T \) is \( (-1)T \colon \v \mapsto -T\v \).
 :::
 
 ::: {.idea}
-There are two layers. The set \( W^V \) of **all** functions \( V \to W \), with the pointwise operations, is a vector space, for the same reason \( F^X \) is: each axiom is checked one input at a time, where it becomes an axiom of \( W \). Then \( \cL(V, W) \) sits inside \( W^V \), so the Subspace Test finishes the job, and its three conditions are exactly "the zero map is linear", "a sum of linear maps is linear" and "a multiple of a linear map is linear".
+There are two layers. The set \( W^V \) of **all** functions \( V \to W \), with the pointwise operations, is a vector space, for the same reason \( F^X \) is: each axiom is checked one input at a time, where it becomes an axiom of \( W \). Then \( \Lin{V, W} \) sits inside \( W^V \), so the Subspace Test finishes the job, and its three conditions are exactly "the zero map is linear", "a sum of linear maps is linear" and "a multiple of a linear map is linear".
 :::
 
 ::: {.proof}
-Let \( W^V \) be the set of all functions \( V \to W \), with the operations of @def-space-of-linear-maps applied to arbitrary functions. The verification in @exm-vector-spaces (d) goes through word for word with \( W \) in place of \( F \): two functions \( V \to W \) are equal when they agree at every \( \v \in V \) (@def-function), and at each \( \v \) every axiom for \( W^V \) becomes the same axiom in \( W \), with zero function \( \v \mapsto \0_W \) and negative \( \v \mapsto -f(\v) \). Hence \( W^V \) is a vector space over \( F \), and \( \cL(V, W) \subseteq W^V \). We apply @thm-subspace-test.
+Let \( W^V \) be the set of all functions \( V \to W \), with the operations of @def-space-of-linear-maps applied to arbitrary functions. The verification in @exm-vector-spaces (d) goes through word for word with \( W \) in place of \( F \): two functions \( V \to W \) are equal when they agree at every \( \v \in V \) (@def-function), and at each \( \v \) every axiom for \( W^V \) becomes the same axiom in \( W \), with zero function \( \v \mapsto \0_W \) and negative \( \v \mapsto -f(\v) \). Hence \( W^V \) is a vector space over \( F \), and \( \Lin{V, W} \subseteq W^V \). We apply @thm-subspace-test.
 
-(1) The zero map is linear: \( \0_W = \0_W + \0_W \) and \( \0_W = c\,\0_W \) by @thm-scalar-zero-vector. So \( \0 \in \cL(V, W) \).
+(1) The zero map is linear: \( \0_W = \0_W + \0_W \) and \( \0_W = c\,\0_W \) by @thm-scalar-zero-vector. So \( \0 \in \Lin{V, W} \).
 
-(2) Let \( S, T \in \cL(V, W) \), \( \u, \v \in V \) and \( a \in F \). By the definition of \( S + T \), the linearity of \( S \) and \( T \), and the axioms of \( W \),
+(2) Let \( S, T \in \Lin{V, W} \), \( \u, \v \in V \) and \( a \in F \). By the definition of \( S + T \), the linearity of \( S \) and \( T \), and the axioms of \( W \),
 \[
 (S + T)(\u + \v) = S\u + S\v + T\u + T\v = (S + T)\u + (S + T)\v,
 \]
 \[
 (S + T)(a\v) = aS\v + aT\v = a\,(S\v + T\v) = a\,(S + T)\v .
 \]
-So \( S + T \in \cL(V, W) \).
+So \( S + T \in \Lin{V, W} \).
 
-(3) Let \( c \in F \) and \( T \in \cL(V, W) \). Then \( (cT)(\u + \v) = c\,(T\u + T\v) = (cT)\u + (cT)\v \), and \( (cT)(a\v) = c\,(aT\v) = (ca)T\v = (ac)T\v = a\,(cT)\v \), using the axioms of \( W \) and commutativity of multiplication in \( F \). So \( cT \in \cL(V, W) \).
+(3) Let \( c \in F \) and \( T \in \Lin{V, W} \). Then \( (cT)(\u + \v) = c\,(T\u + T\v) = (cT)\u + (cT)\v \), and \( (cT)(a\v) = c\,(aT\v) = (ca)T\v = (ac)T\v = a\,(cT)\v \), using the axioms of \( W \) and commutativity of multiplication in \( F \). So \( cT \in \Lin{V, W} \).
 
-By @thm-subspace-test, \( \cL(V, W) \) is a subspace of \( W^V \), hence a vector space over \( F \) with the same zero and negatives. The negative of \( T \) in \( W^V \) is \( \v \mapsto -T\v = (-1)T\v \), by @thm-negation-scalar. This proves the theorem.
+By @thm-subspace-test, \( \Lin{V, W} \) is a subspace of \( W^V \), hence a vector space over \( F \) with the same zero and negatives. The negative of \( T \) in \( W^V \) is \( \v \mapsto -T\v = (-1)T\v \), by @thm-negation-scalar. This proves the theorem.
 :::
 
 The step that used commutativity of \( F \) is worth a second look: \( cT \) is linear because \( c \) can be moved past the scalar \( a \). This is one place where "\( F \) is a field" is used silently.
@@ -65,7 +65,7 @@ For \( \A \in M_{m \times n}(F) \), write \( T_\A \colon F^n \to F^m \), \( \x \
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( T_\A + T_\B = T_{\A + \B} \) and \( cT_\A = T_{c\A} \) for \( \A, \B \in M_{m \times n}(F) \) and \( c \in F \).
-2. Describe \( \cL(V, W) \) when \( V = \{\0\} \), and when \( W = \{\0\} \).
+2. Describe \( \Lin{V, W} \) when \( V = \{\0\} \), and when \( W = \{\0\} \).
 3. On \( \nR[x]_{\le 2} \), write \( T(p) = p' - 2p \) in terms of \( \id \) and \( D \), and compute \( T(1 + x^2) \).
 :::
 :::
@@ -80,19 +80,19 @@ For \( \A \in M_{m \times n}(F) \), write \( T_\A \colon F^n \to F^m \), \( \x \
 \]
 The maps agree at every \( \x \), so they are equal. So adding and scaling matrix maps is adding and scaling matrices.
 
-(b) If \( V = \{\0\} \), a linear map must send \( \0 \) to \( \0_W \), so the zero map is the **only** element: \( \cL(\{\0\}, W) = \{0\} \). If \( W = \{\0\} \), every function \( V \to \{\0\} \) is the zero map, and it is linear, so again \( \cL(V, \{\0\}) = \{0\} \). These degenerate cases matter because formulas like "\( \dim \cL(V, W) = \dim V \cdot \dim W \)", which we prove in Chapter 4, must give \( 0 \) here, and they do.
+(b) If \( V = \{\0\} \), a linear map must send \( \0 \) to \( \0_W \), so the zero map is the **only** element: \( \Lin{\{\0\}, W} = \{0\} \). If \( W = \{\0\} \), every function \( V \to \{\0\} \) is the zero map, and it is linear, so again \( \Lin{V, \{\0\}} = \{0\} \). These degenerate cases matter because formulas like "\( \dim \Lin{V, W} = \dim V \cdot \dim W \)", which we prove in Chapter 4, must give \( 0 \) here, and they do.
 
 (c) \( T = D - 2\id \), which is linear by @thm-linear-maps-vector-space. With \( p = 1 + x^2 \), \( p' = 2x \), so \( T(p) = 2x - 2 - 2x^2 \).
 :::
 
-Here is a non-example by minimal change. Keep \( D \) on \( \nR[x]_{\le 2} \), but replace \( \id \) by the evaluation map \( E(p) = p(0) \in \nR \). Both maps are linear and both are defined on \( \nR[x]_{\le 2} \). But \( D \) lands in \( \nR[x]_{\le 2} \) and \( E \) lands in \( \nR \), so \( D + E \) would require adding a polynomial to a number. The clause that fails is "\( S, T \in \cL(V, W) \)" with the **same \( W \)**: the sum is not defined.
+Here is a non-example by minimal change. Keep \( D \) on \( \nR[x]_{\le 2} \), but replace \( \id \) by the evaluation map \( E(p) = p(0) \in \nR \). Both maps are linear and both are defined on \( \nR[x]_{\le 2} \). But \( D \) lands in \( \nR[x]_{\le 2} \) and \( E \) lands in \( \nR \), so \( D + E \) would require adding a polynomial to a number. The clause that fails is "\( S, T \in \Lin{V, W} \)" with the **same \( W \)**: the sum is not defined.
 
 ## Composition
 
-Addition makes \( \cL(V, W) \) a vector space, but the operation that really matters for maps is doing one after another. For functions, Chapter 0 wrote this as \( S \circ T \) (@def-composition). For linear maps we drop the circle.
+Addition makes \( \Lin{V, W} \) a vector space, but the operation that really matters for maps is doing one after another. For functions, Chapter 0 wrote this as \( S \circ T \) (@def-composition). For linear maps we drop the circle.
 
 ::: {.remark}
-**Notation.** For \( T \in \cL(U, V) \) and \( S \in \cL(V, W) \), we write \( ST \coloneqq S \circ T \colon U \to W \), so \( (ST)\u = S(T\u) \). **The map written on the right acts first.** For an operator \( T \in \cL(V) \), \( T^2 = TT \) means "apply \( T \) twice", never "square the output".
+**Notation.** For \( T \in \Lin{U, V} \) and \( S \in \Lin{V, W} \), we write \( ST \coloneqq S \circ T \colon U \to W \), so \( (ST)\u = S(T\u) \). **The map written on the right acts first.** For an operator \( T \in \Lin{V} \), \( T^2 = TT \) means "apply \( T \) twice", never "square the output".
 :::
 
 Is \( ST \) linear, and how does composition interact with the sum? It turns out that composition behaves like a multiplication: associative, with identities, and distributive over addition on both sides.
@@ -103,10 +103,10 @@ Is \( ST \) linear, and how does composition interact with the sum? It turns out
 Let \( U, V, W, X \) be vector spaces over \( F \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. **(Linearity)** If \( T \in \cL(U, V) \) and \( S \in \cL(V, W) \), then \( ST \in \cL(U, W) \).
-2. **(Associativity)** If \( T \in \cL(U, V) \), \( S \in \cL(V, W) \) and \( R \in \cL(W, X) \), then \( R(ST) = (RS)T \).
-3. **(Identities)** If \( T \in \cL(U, V) \), then \( T\id_U = T = \id_V T \).
-4. **(Distributivity)** If \( T, T_1, T_2 \in \cL(U, V) \), \( S, S_1, S_2 \in \cL(V, W) \) and \( c \in F \), then
+1. **(Linearity)** If \( T \in \Lin{U, V} \) and \( S \in \Lin{V, W} \), then \( ST \in \Lin{U, W} \).
+2. **(Associativity)** If \( T \in \Lin{U, V} \), \( S \in \Lin{V, W} \) and \( R \in \Lin{W, X} \), then \( R(ST) = (RS)T \).
+3. **(Identities)** If \( T \in \Lin{U, V} \), then \( T\id_U = T = \id_V T \).
+4. **(Distributivity)** If \( T, T_1, T_2 \in \Lin{U, V} \), \( S, S_1, S_2 \in \Lin{V, W} \) and \( c \in F \), then
 \[
 \begin{aligned}
 (S_1 + S_2)T &= S_1T + S_2T, \\
@@ -140,7 +140,7 @@ S(T_1 + T_2)\u = S(T_1\u + T_2\u) = ST_1\u + ST_2\u = (ST_1 + ST_2)\u .
 Finally \( (cS)(T\u) = c\,(ST\u) \) by definition, and \( S(cT\u) = c\,(ST\u) \) because \( S \) is linear. This proves the theorem.
 :::
 
-In short, \( \cL(V) \) carries a vector space structure and a multiplication (composition) that is associative, has the unit \( \id_V \), distributes over addition, and lets scalars move freely through products. A vector space with such a multiplication is called an **algebra** over \( F \); \( M_n(F) \) is the other algebra we know (@thm-matrix-multiplication-properties). The two will turn out to be the same algebra in disguise when we write operators as matrices in Chapter 4.
+In short, \( \Lin{V} \) carries a vector space structure and a multiplication (composition) that is associative, has the unit \( \id_V \), distributes over addition, and lets scalars move freely through products. A vector space with such a multiplication is called an **algebra** over \( F \); \( M_n(F) \) is the other algebra we know (@thm-matrix-multiplication-properties). The two will turn out to be the same algebra in disguise when we write operators as matrices in Chapter 4.
 
 ::: {#exm-rotation-projection-dont-commute}
 [Rotate, Then Project]
@@ -157,7 +157,7 @@ At \( (1, 0) \): \( PR(1, 0) = (0, 0) \), while \( RP(1, 0) = (0, 1) \). So \( P
 :::
 
 ::: {.warning}
-**Composition is not commutative, and the order is read right to left.** In @exm-rotation-projection-dont-commute, \( PR \neq RP \). It can be worse: for \( T \in \cL(\nR^2, \nR^3) \) and \( S \in \cL(\nR^3, \nR^2) \), both \( ST \in \cL(\nR^2) \) and \( TS \in \cL(\nR^3) \) are defined, but they live on different spaces, so they cannot even be compared. And for \( T \in \cL(\nR^2, \nR^3) \), \( S \in \cL(\nR^3, \nR^4) \), \( ST \) is defined but \( TS \) is not. The thing you do first goes on the **right**.
+**Composition is not commutative, and the order is read right to left.** In @exm-rotation-projection-dont-commute, \( PR \neq RP \). It can be worse: for \( T \in \Lin{\nR^2, \nR^3} \) and \( S \in \Lin{\nR^3, \nR^2} \), both \( ST \in \Lin{\nR^2} \) and \( TS \in \Lin{\nR^3} \) are defined, but they live on different spaces, so they cannot even be compared. And for \( T \in \Lin{\nR^2, \nR^3} \), \( S \in \Lin{\nR^3, \nR^4} \), \( ST \) is defined but \( TS \) is not. The thing you do first goes on the **right**.
 :::
 
 ::: {.check}
@@ -165,7 +165,7 @@ Let \( T \colon \nR^3 \to \nR^2 \) and \( S \colon \nR^2 \to \nR^4 \) be linear.
 :::
 
 ::: {.solution}
-\( ST = S \circ T \) first applies \( T \colon \nR^3 \to \nR^2 \), then \( S \colon \nR^2 \to \nR^4 \), so \( ST \in \cL(\nR^3, \nR^4) \). \( TS \) would apply \( S \) first, landing in \( \nR^4 \), where \( T \) is not defined; so \( TS \) is not defined.
+\( ST = S \circ T \) first applies \( T \colon \nR^3 \to \nR^2 \), then \( S \colon \nR^2 \to \nR^4 \), so \( ST \in \Lin{\nR^3, \nR^4} \). \( TS \) would apply \( S \) first, landing in \( \nR^4 \), where \( T \) is not defined; so \( TS \) is not defined.
 :::
 
 Because of the missing commutativity, school identities about products must be rechecked. By distributivity (@thm-composition-linear (d)),
@@ -176,16 +176,16 @@ which equals \( S^2 + 2ST + T^2 \) only if \( ST = TS \). With \( P \) and \( R 
 
 ## Operators, powers and polynomials
 
-Composition of operators on one space \( V \) never leaves \( \cL(V) \), so we may compose an operator with itself as often as we like. Repeated composition leads to powers, and combinations of powers to polynomials, exactly as for square matrices (@def-polynomial-of-matrix).
+Composition of operators on one space \( V \) never leaves \( \Lin{V} \), so we may compose an operator with itself as often as we like. Repeated composition leads to powers, and combinations of powers to polynomials, exactly as for square matrices (@def-polynomial-of-matrix).
 
 ::: {#def-polynomial-of-operator}
 [Powers and Polynomials of an Operator]
 
-Let \( V \) be a vector space over \( F \) and \( T \in \cL(V) \). The **powers** of \( T \) are defined recursively by
+Let \( V \) be a vector space over \( F \) and \( T \in \Lin{V} \). The **powers** of \( T \) are defined recursively by
 \[
 T^0 \coloneqq \id_V, \qquad T^{k+1} \coloneqq T^k T \quad (k \in \nN).
 \]
-For \( p = a_0 + a_1x + \dots + a_Nx^N \in F[x] \), the operator \( p(T) \in \cL(V) \) is
+For \( p = a_0 + a_1x + \dots + a_Nx^N \in F[x] \), the operator \( p(T) \in \Lin{V} \) is
 \[
 p(T) \coloneqq a_0\id_V + a_1T + a_2T^2 + \dots + a_NT^N .
 \]
@@ -198,7 +198,7 @@ Plugging in an operator respects sums and products of polynomials, just as plugg
 ::: {#thm-polynomial-of-operator-properties}
 [Polynomials in One Operator]
 
-Let \( T \in \cL(V) \) and \( p, q \in F[x] \). Then:
+Let \( T \in \Lin{V} \) and \( p, q \in F[x] \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T^jT^k = T^{j+k} \) for all \( j, k \in \nN \);
@@ -217,7 +217,7 @@ The proof of @thm-polynomial-of-matrix-properties used four matrix rules: associ
 T^jT^{k+1} = T^j(T^kT) = (T^jT^k)T = T^{j+k}T = T^{j+k+1} .
 \]
 
-(b) Let \( p = \sum_{i=0}^{m} a_ix^i \) and \( q = \sum_{j=0}^{l} b_jx^j \). The statement for sums holds because \( (a_i + b_i)T^i = a_iT^i + b_iT^i \) in the vector space \( \cL(V) \) (@thm-linear-maps-vector-space). For products, the coefficient of \( x^k \) in \( pq \) is \( \sum_{i+j=k} a_ib_j \) (@def-polynomial-ring), so
+(b) Let \( p = \sum_{i=0}^{m} a_ix^i \) and \( q = \sum_{j=0}^{l} b_jx^j \). The statement for sums holds because \( (a_i + b_i)T^i = a_iT^i + b_iT^i \) in the vector space \( \Lin{V} \) (@thm-linear-maps-vector-space). For products, the coefficient of \( x^k \) in \( pq \) is \( \sum_{i+j=k} a_ib_j \) (@def-polynomial-ring), so
 \[
 \begin{aligned}
 (pq)(T) &= \sum_k \Bigl( \sum_{i+j=k} a_ib_j \Bigr) T^k = \sum_{i=0}^{m} \sum_{j=0}^{l} (a_ib_j)\,T^iT^j \\
@@ -234,7 +234,7 @@ In practice, (b) says that **a factorization of \( p \) is a factorization of \(
 ::: {#exm-differentiation-nilpotent}
 [Differentiation Is Nilpotent]
 
-Let \( n \ge 0 \) and let \( D \in \cL(F[x]_{\le n}) \) be (formal) differentiation (@exm-differentiation), \( D(a_0 + a_1x + \dots + a_nx^n) = a_1 + 2a_2x + \dots + na_nx^{n-1} \), where \( ka_k \) means \( a_k \) added to itself \( k \) times. Show that \( D^{n+1} = 0 \). Show also that \( D^n \neq 0 \) when \( F = \nR \).
+Let \( n \ge 0 \) and let \( D \in \Lin{F[x]_{\le n}} \) be (formal) differentiation (@exm-differentiation), \( D(a_0 + a_1x + \dots + a_nx^n) = a_1 + 2a_2x + \dots + na_nx^{n-1} \), where \( ka_k \) means \( a_k \) added to itself \( k \) times. Show that \( D^{n+1} = 0 \). Show also that \( D^n \neq 0 \) when \( F = \nR \).
 :::
 
 ::: {.solution}
@@ -254,7 +254,7 @@ An operator \( T \) with \( T^k = 0 \) for some \( k \ge 1 \) is called **nilpot
 ::: {#exm-operator-polynomial-relations}
 [Operators That Satisfy a Polynomial]
 
-With \( P \) and \( R \) as in @exm-rotation-projection-dont-commute, find non-zero polynomials \( p \) and \( q \) with \( p(P) = 0 \) and \( q(R) = 0 \). Also, for an arbitrary \( p \in F[x] \), compute \( p(\id_V) \) and \( p(Z) \), where \( Z \in \cL(V) \) is the zero operator.
+With \( P \) and \( R \) as in @exm-rotation-projection-dont-commute, find non-zero polynomials \( p \) and \( q \) with \( p(P) = 0 \) and \( q(R) = 0 \). Also, for an arbitrary \( p \in F[x] \), compute \( p(\id_V) \) and \( p(Z) \), where \( Z \in \Lin{V} \) is the zero operator.
 :::
 
 ::: {.solution}
@@ -287,11 +287,11 @@ Polynomial relations such as \( P^2 = P \), \( R^2 = -\id \) and \( D^{n+1} = 0 
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For \( S, T \in \cL(V, W) \) and \( c \in F \), define \( S + T \) and \( cT \). Why must \( S \) and \( T \) have the same codomain?
-2. True or false: for all \( S, T \in \cL(V) \), \( ST = TS \). Justify your answer.
-3. Let \( T \in \cL(\nR^5, \nR^2) \) and \( S \in \cL(\nR^2, \nR^5) \). Which of \( ST \), \( TS \) are defined, and in which spaces do they lie?
-4. For \( T \in \cL(V) \) and \( p = 4 \) (a constant polynomial), what is \( p(T) \)?
-5. True or false: for all \( S, T \in \cL(V) \), \( (S + T)^2 = S^2 + 2ST + T^2 \). Justify your answer.
+1. For \( S, T \in \Lin{V, W} \) and \( c \in F \), define \( S + T \) and \( cT \). Why must \( S \) and \( T \) have the same codomain?
+2. True or false: for all \( S, T \in \Lin{V} \), \( ST = TS \). Justify your answer.
+3. Let \( T \in \Lin{\nR^5, \nR^2} \) and \( S \in \Lin{\nR^2, \nR^5} \). Which of \( ST \), \( TS \) are defined, and in which spaces do they lie?
+4. For \( T \in \Lin{V} \) and \( p = 4 \) (a constant polynomial), what is \( p(T) \)?
+5. True or false: for all \( S, T \in \Lin{V} \), \( (S + T)^2 = S^2 + 2ST + T^2 \). Justify your answer.
 :::
 :::
 
@@ -300,7 +300,7 @@ Polynomial relations such as \( P^2 = P \), \( R^2 = -\id \) and \( D^{n+1} = 0 
 
 (b) False. In @exm-rotation-projection-dont-commute, \( PR(1, 0) = (0, 0) \) but \( RP(1, 0) = (0, 1) \).
 
-(c) Both are defined. \( ST \) applies \( T \) first: \( ST \in \cL(\nR^5) \). \( TS \) applies \( S \) first: \( TS \in \cL(\nR^2) \).
+(c) Both are defined. \( ST \) applies \( T \) first: \( ST \in \Lin{\nR^5} \). \( TS \) applies \( S \) first: \( TS \in \Lin{\nR^2} \).
 
 (d) \( p(T) = 4\id_V \), by @def-polynomial-of-operator.
 
@@ -312,7 +312,7 @@ Polynomial relations such as \( P^2 = P \), \( R^2 = -\id \) and \( D^{n+1} = 0 
 ::: {#exr-algebra-of-linear-maps-b1}
 [B1: Computing compositions]
 
-Let \( S, T \in \cL(\nR^2) \) be given by \( S(x, y) = (x + y, \, y) \) and \( T(x, y) = (y, \, x) \).
+Let \( S, T \in \Lin{\nR^2} \) be given by \( S(x, y) = (x + y, \, y) \) and \( T(x, y) = (y, \, x) \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Compute \( ST \), \( TS \) and \( 2S - T \).
@@ -342,13 +342,13 @@ where the first equality is @def-polynomial-of-operator, \( S^{k+1} = S^kS \).
 
 Let \( U \) be a subspace of \( V \), and let
 \[
-\mathcal{A}_U \coloneqq \{ T \in \cL(V) : T\u \in U \text{ for every } \u \in U \} .
+\mathcal{A}_U \coloneqq \{ T \in \Lin{V} : T\u \in U \text{ for every } \u \in U \} .
 \]
-Prove that \( \mathcal{A}_U \) is a subspace of \( \cL(V) \), that \( \id_V \in \mathcal{A}_U \), and that \( ST \in \mathcal{A}_U \) whenever \( S, T \in \mathcal{A}_U \).
+Prove that \( \mathcal{A}_U \) is a subspace of \( \Lin{V} \), that \( \id_V \in \mathcal{A}_U \), and that \( ST \in \mathcal{A}_U \) whenever \( S, T \in \mathcal{A}_U \).
 :::
 
 ::: {.solution}
-We use @thm-subspace-test in the vector space \( \cL(V) \) (@thm-linear-maps-vector-space).
+We use @thm-subspace-test in the vector space \( \Lin{V} \) (@thm-linear-maps-vector-space).
 
 (1) The zero map sends every \( \u \in U \) to \( \0 \), and \( \0 \in U \) because \( U \) is a subspace. So \( 0 \in \mathcal{A}_U \).
 
@@ -356,13 +356,13 @@ We use @thm-subspace-test in the vector space \( \cL(V) \) (@thm-linear-maps-vec
 
 (3) Let \( c \in F \) and \( T \in \mathcal{A}_U \). For \( \u \in U \), \( (cT)\u = c\,T\u \in U \), since \( U \) is closed under scalar multiplication. Therefore \( cT \in \mathcal{A}_U \).
 
-Hence \( \mathcal{A}_U \) is a subspace of \( \cL(V) \). Next, \( \id_V\u = \u \in U \) for every \( \u \in U \), so \( \id_V \in \mathcal{A}_U \). Finally let \( S, T \in \mathcal{A}_U \) and \( \u \in U \). Then \( T\u \in U \), and applying the hypothesis on \( S \) to the vector \( T\u \in U \) gives \( ST\u = S(T\u) \in U \). This shows \( ST \in \mathcal{A}_U \).
+Hence \( \mathcal{A}_U \) is a subspace of \( \Lin{V} \). Next, \( \id_V\u = \u \in U \) for every \( \u \in U \), so \( \id_V \in \mathcal{A}_U \). Finally let \( S, T \in \mathcal{A}_U \) and \( \u \in U \). Then \( T\u \in U \), and applying the hypothesis on \( S \) to the vector \( T\u \in U \) gives \( ST\u = S(T\u) \in U \). This shows \( ST \in \mathcal{A}_U \).
 :::
 
 ::: {#exr-algebra-of-linear-maps-b3}
 [B3: A polynomial that kills \( D \)]
 
-Let \( D \in \cL(\nR[x]_{\le 2}) \) be differentiation.
+Let \( D \in \Lin{\nR[x]_{\le 2}} \) be differentiation.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find a non-zero polynomial \( p \) with \( p(D) = 0 \).
@@ -392,12 +392,12 @@ using \( D^3 = 0 \) from (a). Therefore \( (\id + D)^3(x^2) = x^2 + 3 \cdot 2x +
 ::: {#exr-algebra-of-linear-maps-c1}
 [C1: The Heisenberg relation]
 
-Let \( F \) be a field, let \( D \in \cL(F[x]) \) be formal differentiation, \( D(\sum_k a_kx^k) = \sum_{k \ge 1} ka_kx^{k-1} \) (@exm-differentiation), and let \( S \in \cL(F[x]) \) be multiplication by \( x \), \( S(p) = xp \) (the map \( M \) of @exm-multiplication-by-x).
+Let \( F \) be a field, let \( D \in \Lin{F[x]} \) be formal differentiation, \( D(\sum_k a_kx^k) = \sum_{k \ge 1} ka_kx^{k-1} \) (@exm-differentiation), and let \( S \in \Lin{F[x]} \) be multiplication by \( x \), \( S(p) = xp \) (the map \( M \) of @exm-multiplication-by-x).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( DS - SD = \id \).
-2. Let \( T \in \cL(F^n, F^m) \). Prove that \( T = T_\A \), where \( \A \in M_{m \times n}(F) \) is the matrix with columns \( T\e_1, \dots, T\e_n \).
-3. Now suppose that \( F \) has **characteristic \( 0 \)** (@def-characteristic), and let \( n \ge 1 \). Deduce that there are no operators \( D', S' \in \cL(F^n) \) with \( D'S' - S'D' = \id \).
+2. Let \( T \in \Lin{F^n, F^m} \). Prove that \( T = T_\A \), where \( \A \in M_{m \times n}(F) \) is the matrix with columns \( T\e_1, \dots, T\e_n \).
+3. Now suppose that \( F \) has **characteristic \( 0 \)** (@def-characteristic), and let \( n \ge 1 \). Deduce that there are no operators \( D', S' \in \Lin{F^n} \) with \( D'S' - S'D' = \id \).
 4. Show that the assumption on the characteristic in (c) cannot be dropped.
 :::
 
@@ -417,7 +417,7 @@ T\x = x_1T\e_1 + \dots + x_nT\e_n = \A\x = T_\A(\x).
 \]
 Since \( \x \) was arbitrary, \( T = T_\A \).
 
-(c) Suppose, for a contradiction, that \( D', S' \in \cL(F^n) \) satisfy \( D'S' - S'D' = \id \). By (b), \( D' = T_\A \) and \( S' = T_\B \) for some \( \A, \B \in M_n(F) \), and \( \id = T_{\I_n} \). By associativity of matrix multiplication, \( T_\A T_\B(\x) = \A(\B\x) = (\A\B)\x \), so \( T_\A T_\B = T_{\A\B} \), and similarly \( T_\B T_\A = T_{\B\A} \). With @exm-sum-of-matrix-maps (a),
+(c) Suppose, for a contradiction, that \( D', S' \in \Lin{F^n} \) satisfy \( D'S' - S'D' = \id \). By (b), \( D' = T_\A \) and \( S' = T_\B \) for some \( \A, \B \in M_n(F) \), and \( \id = T_{\I_n} \). By associativity of matrix multiplication, \( T_\A T_\B(\x) = \A(\B\x) = (\A\B)\x \), so \( T_\A T_\B = T_{\A\B} \), and similarly \( T_\B T_\A = T_{\B\A} \). With @exm-sum-of-matrix-maps (a),
 \[
 T_{\A\B - \B\A} = T_\A T_\B - T_\B T_\A = \id = T_{\I_n} .
 \]
@@ -433,12 +433,12 @@ Since \( n \ge 1 \) and \( F \) has characteristic \( 0 \), \( n \cdot 1 \neq 0 
 ::: {#exr-algebra-of-linear-maps-c2}
 [C2: Commuting nilpotent operators]
 
-Let \( S, T \in \cL(V) \).
+Let \( S, T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Suppose \( ST = TS \). Prove that \( (S + T)^n = \sum_{k=0}^{n} \binom{n}{k} S^kT^{n-k} \) for every \( n \in \nN \), where \( \binom{n}{k} S^kT^{n-k} \) means \( S^kT^{n-k} \) added to itself \( \binom{n}{k} \) times.
 2. Deduce that if \( ST = TS \), \( S^a = 0 \) and \( T^b = 0 \) for some \( a, b \ge 1 \), then \( (S + T)^{a+b-1} = 0 \).
-3. Show that (b) fails without \( ST = TS \): give nilpotent \( S, T \in \cL(\nR^2) \) such that \( S + T \) is not nilpotent.
+3. Show that (b) fails without \( ST = TS \): give nilpotent \( S, T \in \Lin{\nR^2} \) such that \( S + T \) is not nilpotent.
 :::
 
 *Hint: for (c), try maps that send one standard basis vector to the other and the other to \( \0 \).*

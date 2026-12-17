@@ -4,7 +4,7 @@ So far we have diagonalized or triangularized one operator at a time. Many probl
 
 ## When can two operators share a basis?
 
-Let \( V \) be finite-dimensional and \( S, T \in \cL(V) \). Suppose one basis \( \sB \) makes both \( \mtx{S}{\sB}{\sB} \) and \( \mtx{T}{\sB}{\sB} \) diagonal. Diagonal matrices multiply entry by entry on the diagonal, so \( \mtx{S}{\sB}{\sB}\mtx{T}{\sB}{\sB} = \mtx{T}{\sB}{\sB}\mtx{S}{\sB}{\sB} \). By @cor-matrix-of-polynomial-of-operator this says \( \mtx{ST}{\sB}{\sB} = \mtx{TS}{\sB}{\sB} \), and since \( T \mapsto \mtx{T}{\sB}{\sB} \) is injective (@thm-linear-maps-isomorphic-to-matrices), \( ST = TS \). So **sharing a diagonalizing basis forces commuting**. The same is not true for triangular matrices: \( \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) and \( \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix} \) are both upper triangular, and their products in the two orders are \( \begin{pmatrix} 1 & 2 \\ 0 & 4 \end{pmatrix} \) and \( \begin{pmatrix} 1 & 1 \\ 0 & 4 \end{pmatrix} \). We will see, though, that commuting is a convenient sufficient condition in the triangular case as well.
+Let \( V \) be finite-dimensional and \( S, T \in \Lin{V} \). Suppose one basis \( \sB \) makes both \( \mtx{S}{\sB}{\sB} \) and \( \mtx{T}{\sB}{\sB} \) diagonal. Diagonal matrices multiply entry by entry on the diagonal, so \( \mtx{S}{\sB}{\sB}\mtx{T}{\sB}{\sB} = \mtx{T}{\sB}{\sB}\mtx{S}{\sB}{\sB} \). By @cor-matrix-of-polynomial-of-operator this says \( \mtx{ST}{\sB}{\sB} = \mtx{TS}{\sB}{\sB} \), and since \( T \mapsto \mtx{T}{\sB}{\sB} \) is injective (@thm-linear-maps-isomorphic-to-matrices), \( ST = TS \). So **sharing a diagonalizing basis forces commuting**. The same is not true for triangular matrices: \( \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) and \( \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix} \) are both upper triangular, and their products in the two orders are \( \begin{pmatrix} 1 & 2 \\ 0 & 4 \end{pmatrix} \) and \( \begin{pmatrix} 1 & 1 \\ 0 & 4 \end{pmatrix} \). We will see, though, that commuting is a convenient sufficient condition in the triangular case as well.
 
 The question for this section is the converse: if \( ST = TS \), can we find a common basis? Here are the commuting pairs to keep in mind.
 
@@ -21,7 +21,7 @@ How does the hypothesis \( ST = TS \) interact with eigenvectors? Take \( T\v = 
 ::: {#thm-commuting-preserves-eigenspaces}
 [Commuting Operators Preserve Eigenspaces]
 
-Let \( V \) be a vector space over \( F \), and let \( S, T \in \cL(V) \) with \( ST = TS \). Then for every \( \lambda \in F \), the eigenspace \( E_\lambda(T) \) is \( S \)-invariant.
+Let \( V \) be a vector space over \( F \), and let \( S, T \in \Lin{V} \) with \( ST = TS \). Then for every \( \lambda \in F \), the eigenspace \( E_\lambda(T) \) is \( S \)-invariant.
 :::
 
 ::: {.proof}
@@ -57,7 +57,7 @@ Here is the plan for finding a common eigenvector of commuting \( S \) and \( T 
 ::: {#lem-invariant-charpoly-splits}
 [Restrictions and Quotients Inherit Splitting]
 
-Let \( V \) be a finite-dimensional vector space over \( F \), let \( T \in \cL(V) \), and let \( U \) be a \( T \)-invariant subspace with \( \{\0\} \ne U \ne V \). If \( p_T \) splits over \( F \), then \( p_{T|_U} \) and \( p_{\bar T} \) split over \( F \), where \( \bar T \) is the induced operator on \( V/U \).
+Let \( V \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and let \( U \) be a \( T \)-invariant subspace with \( \{\0\} \ne U \ne V \). If \( p_T \) splits over \( F \), then \( p_{T|_U} \) and \( p_{\bar T} \) split over \( F \), where \( \bar T \) is the induced operator on \( V/U \).
 :::
 
 ::: {.idea}
@@ -81,12 +81,12 @@ Adding, and using @thm-multiplicity-of-product and then @thm-roots-with-multipli
 So both inequalities above are equalities, and \( f \) and \( g \) split over \( F \) by @thm-roots-with-multiplicity.
 :::
 
-Now the common eigenvector. We prove it for a whole family of commuting operators at once, possibly infinite, since the proof costs no more and the next theorems need it. A family \( \cF \subseteq \cL(V) \) is **commuting** if \( ST = TS \) for all \( S, T \in \cF \).
+Now the common eigenvector. We prove it for a whole family of commuting operators at once, possibly infinite, since the proof costs no more and the next theorems need it. A family \( \cF \subseteq \Lin{V} \) is **commuting** if \( ST = TS \) for all \( S, T \in \cF \).
 
 ::: {#thm-commuting-common-eigenvector}
 [Commuting Operators Have a Common Eigenvector]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), and let \( \cF \subseteq \cL(V) \) be a non-empty commuting family such that \( p_T \) splits over \( F \) for every \( T \in \cF \). Then there is a non-zero \( \v \in V \) that is an eigenvector of **every** \( T \in \cF \). This applies to every commuting family when \( F = \nC \).
+Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family such that \( p_T \) splits over \( F \) for every \( T \in \cF \). Then there is a non-zero \( \v \in V \) that is an eigenvector of **every** \( T \in \cF \). This applies to every commuting family when \( F = \nC \).
 :::
 
 ::: {.idea}
@@ -118,7 +118,7 @@ Section 7 triangularized one operator by splitting off an eigenvector and passin
 ::: {#thm-simultaneous-triangularization}
 [Simultaneous Triangularization]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( \cF \subseteq \cL(V) \) be a non-empty commuting family such that \( p_T \) splits over \( F \) for every \( T \in \cF \). Then there is **one** basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular for **every** \( T \in \cF \).
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family such that \( p_T \) splits over \( F \) for every \( T \in \cF \). Then there is **one** basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular for **every** \( T \in \cF \).
 
 In particular, if \( \A_1, \dots, \A_r \in M_n(\nC) \) commute pairwise, there is an invertible \( \P \in M_n(\nC) \) such that \( \P^{-1}\A_i\P \) is upper triangular for every \( i \).
 :::
@@ -156,7 +156,7 @@ Diagonalization is the stronger wish, and it needs a stronger hypothesis: each o
 ::: {#def-simultaneously-diagonalizable}
 [Simultaneously Diagonalizable]
 
-Let \( V \) be finite-dimensional. A family \( \cF \subseteq \cL(V) \) is **simultaneously diagonalizable** if there is **one** basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is diagonal for **every** \( T \in \cF \). Matrices \( \A_1, \dots, \A_r \in M_n(F) \) are simultaneously diagonalizable over \( F \) if there is **one** invertible \( \P \in M_n(F) \) with every \( \P^{-1}\A_i\P \) diagonal.
+Let \( V \) be finite-dimensional. A family \( \cF \subseteq \Lin{V} \) is **simultaneously diagonalizable** if there is **one** basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is diagonal for **every** \( T \in \cF \). Matrices \( \A_1, \dots, \A_r \in M_n(F) \) are simultaneously diagonalizable over \( F \) if there is **one** invertible \( \P \in M_n(F) \) with every \( \P^{-1}\A_i\P \) diagonal.
 :::
 
 Equivalently, by the unwinding in Section 4, \( V \) has a basis whose vectors are eigenvectors of every \( T \in \cF \). The opening of this section showed that a simultaneously diagonalizable family is commuting. For diagonalizable operators the converse holds.
@@ -164,7 +164,7 @@ Equivalently, by the unwinding in Section 4, \( V \) has a basis whose vectors a
 ::: {#thm-simultaneous-diagonalization}
 [Simultaneous Diagonalization]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( S, T \in \cL(V) \) be diagonalizable. Then \( S \) and \( T \) are simultaneously diagonalizable if and only if \( ST = TS \).
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( S, T \in \Lin{V} \) be diagonalizable. Then \( S \) and \( T \) are simultaneously diagonalizable if and only if \( ST = TS \).
 
 For matrices: if \( \A, \B \in M_n(F) \) are diagonalizable over \( F \), there is an invertible \( \P \in M_n(F) \) with \( \P^{-1}\A \P \) and \( \P^{-1}\B \P \) both diagonal if and only if \( \A \B = \B \A \).
 :::
@@ -232,16 +232,16 @@ Notice that neither matrix alone determines \( \P \): \( \A \) cannot tell \( \v
 **Commuting does not make an operator diagonalizable.** The theorem assumes that both \( S \) and \( T \) are diagonalizable. \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) commutes with \( \I_2 \), and \( \I_2 \) is diagonal, but \( \J \) is not diagonalizable (Section 4), so no basis makes both diagonal. What survives is @thm-simultaneous-triangularization: \( \J \) and \( \I_2 \) are already upper triangular together.
 :::
 
-The theorem extends from two operators to any number, and even to infinitely many. An infinite family looks hopeless for an induction, but it lives inside the finite-dimensional space \( \cL(V) \), so finitely many of its members already span everything the family spans.
+The theorem extends from two operators to any number, and even to infinitely many. An infinite family looks hopeless for an induction, but it lives inside the finite-dimensional space \( \Lin{V} \), so finitely many of its members already span everything the family spans.
 
 ::: {#thm-simultaneous-diagonalization-family}
 [Simultaneous Diagonalization of a Commuting Family]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( \cF \subseteq \cL(V) \) be a family of diagonalizable operators. Then \( \cF \) is simultaneously diagonalizable if and only if it is commuting.
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( \cF \subseteq \Lin{V} \) be a family of diagonalizable operators. Then \( \cF \) is simultaneously diagonalizable if and only if it is commuting.
 :::
 
 ::: {.idea}
-① **Finite first.** For finitely many commuting diagonalizable \( T_1, \dots, T_r \), induct on \( r \): split \( V \) into eigenspaces of \( T_1 \), and on each piece apply the case \( r - 1 \) to the restrictions of \( T_2, \dots, T_r \). ② **Reduce to finite.** A longest linearly independent list \( T_1, \dots, T_r \) taken from \( \cF \) spans every member of \( \cF \), and has length at most \( \dim\cL(V) \). ③ A basis that diagonalizes \( T_1, \dots, T_r \) diagonalizes every linear combination of them.
+① **Finite first.** For finitely many commuting diagonalizable \( T_1, \dots, T_r \), induct on \( r \): split \( V \) into eigenspaces of \( T_1 \), and on each piece apply the case \( r - 1 \) to the restrictions of \( T_2, \dots, T_r \). ② **Reduce to finite.** A longest linearly independent list \( T_1, \dots, T_r \) taken from \( \cF \) spans every member of \( \cF \), and has length at most \( \dim\Lin{V} \). ③ A basis that diagonalizes \( T_1, \dots, T_r \) diagonalizes every linear combination of them.
 :::
 
 ::: {.proof}
@@ -249,9 +249,9 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge
 
 \( (\impby) \) Suppose \( \cF \) is commuting. If \( \cF \) is empty, any basis works; assume not.
 
-**Step 1: finitely many operators.** We prove by induction on \( r \ge 1 \): for every non-zero finite-dimensional space \( W \) and all pairwise commuting diagonalizable \( T_1, \dots, T_r \in \cL(W) \), some basis of \( W \) consists of eigenvectors of every \( T_i \). For \( r = 1 \) this is @thm-diagonalization. Let \( r \ge 2 \), and let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T_1 \), with \( U_j = E_{\lambda_j}(T_1) \ne \{\0\} \). By @thm-diagonalization (c), \( W = U_1 \oplus \dots \oplus U_k \). Each \( U_j \) is \( T_i \)-invariant for every \( i \) (@thm-commuting-preserves-eigenspaces), each \( T_i|_{U_j} \) is diagonalizable (@cor-restriction-diagonalizable), and the restrictions \( T_2|_{U_j}, \dots, T_r|_{U_j} \) commute pairwise, since they agree with \( T_2, \dots, T_r \) on \( U_j \). By the induction hypothesis, \( U_j \) has a basis \( \sB_j \) of common eigenvectors of \( T_2, \dots, T_r \); they are eigenvectors of \( T_1 \) too, as non-zero vectors of \( U_j \). The list \( \sB_1, \dots, \sB_k \) is a basis of \( W \) by @thm-direct-sum-k-criteria ((a) \( \imp \) (d)). This completes the induction.
+**Step 1: finitely many operators.** We prove by induction on \( r \ge 1 \): for every non-zero finite-dimensional space \( W \) and all pairwise commuting diagonalizable \( T_1, \dots, T_r \in \Lin{W} \), some basis of \( W \) consists of eigenvectors of every \( T_i \). For \( r = 1 \) this is @thm-diagonalization. Let \( r \ge 2 \), and let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T_1 \), with \( U_j = E_{\lambda_j}(T_1) \ne \{\0\} \). By @thm-diagonalization (c), \( W = U_1 \oplus \dots \oplus U_k \). Each \( U_j \) is \( T_i \)-invariant for every \( i \) (@thm-commuting-preserves-eigenspaces), each \( T_i|_{U_j} \) is diagonalizable (@cor-restriction-diagonalizable), and the restrictions \( T_2|_{U_j}, \dots, T_r|_{U_j} \) commute pairwise, since they agree with \( T_2, \dots, T_r \) on \( U_j \). By the induction hypothesis, \( U_j \) has a basis \( \sB_j \) of common eigenvectors of \( T_2, \dots, T_r \); they are eigenvectors of \( T_1 \) too, as non-zero vectors of \( U_j \). The list \( \sB_1, \dots, \sB_k \) is a basis of \( W \) by @thm-direct-sum-k-criteria ((a) \( \imp \) (d)). This completes the induction.
 
-**Step 2: a finite spanning subfamily.** Let \( N = \dim\cL(V) = (\dim V)^2 \) (@thm-linear-maps-isomorphic-to-matrices). Every linearly independent list in \( \cL(V) \) has length at most \( N \) (@thm-basis-extension), so among the linearly independent lists of members of \( \cF \) there is one of greatest length, say \( (T_1, \dots, T_r) \), with \( r \ge 1 \) because a single non-zero member is independent (if every member of \( \cF \) is \( 0 \), any basis works). For every \( T \in \cF \), the list \( (T_1, \dots, T_r, T) \) is longer, hence dependent, so \( T \in \Span(T_1, \dots, T_r) \) by @lem-append-independent.
+**Step 2: a finite spanning subfamily.** Let \( N = \dim\Lin{V} = (\dim V)^2 \) (@thm-linear-maps-isomorphic-to-matrices). Every linearly independent list in \( \Lin{V} \) has length at most \( N \) (@thm-basis-extension), so among the linearly independent lists of members of \( \cF \) there is one of greatest length, say \( (T_1, \dots, T_r) \), with \( r \ge 1 \) because a single non-zero member is independent (if every member of \( \cF \) is \( 0 \), any basis works). For every \( T \in \cF \), the list \( (T_1, \dots, T_r, T) \) is longer, hence dependent, so \( T \in \Span(T_1, \dots, T_r) \) by @lem-append-independent.
 
 **Step 3.** By Step 1 there is a basis \( \sB \) of \( V \) with every \( \mtx{T_i}{\sB}{\sB} \) diagonal. For \( T \in \cF \), write \( T = c_1T_1 + \dots + c_rT_r \); then \( \mtx{T}{\sB}{\sB} = c_1\mtx{T_1}{\sB}{\sB} + \dots + c_r\mtx{T_r}{\sB}{\sB} \) (@cor-matrix-of-polynomial-of-operator), a linear combination of diagonal matrices, hence diagonal. So \( \sB \) diagonalizes every member of \( \cF \).
 :::
@@ -276,7 +276,7 @@ A typical infinite family is \( \{ p(T) : p \in F[x] \} \) for a diagonalizable 
 ::::
 
 ::: {.solution}
-(a) If \( S, T \in \cL(V) \) and \( ST = TS \), then \( E_\lambda(T) \) is \( S \)-invariant for every \( \lambda \in F \) (@thm-commuting-preserves-eigenspaces).
+(a) If \( S, T \in \Lin{V} \) and \( ST = TS \), then \( E_\lambda(T) \) is \( S \)-invariant for every \( \lambda \in F \) (@thm-commuting-preserves-eigenspaces).
 
 (b) False. \( T = \I_2 \) commutes with \( S = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \); the vector \( \e_2 \) is an eigenvector of \( T \), but \( S\e_2 = (1, 1) \) is not a multiple of \( \e_2 \).
 

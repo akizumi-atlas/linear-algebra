@@ -17,7 +17,7 @@ Let \( n \ge 1 \) and \( \A, \B \in M_n(F) \). The **commutator** of \( \A \) an
 \[
 [\A, \B] \coloneqq \A \B - \B \A \in M_n(F) .
 \]
-A matrix \( \C \in M_n(F) \) is **a commutator** if \( \C = [\X, \Y] \) for **some** \( \X, \Y \in M_n(F) \). For operators \( S, T \in \cL(V) \) on a vector space \( V \), we write likewise \( [S, T] \coloneqq ST - TS \in \cL(V) \).
+A matrix \( \C \in M_n(F) \) is **a commutator** if \( \C = [\X, \Y] \) for **some** \( \X, \Y \in M_n(F) \). For operators \( S, T \in \Lin{V} \) on a vector space \( V \), we write likewise \( [S, T] \coloneqq ST - TS \in \Lin{V} \).
 :::
 
 In words: \( [\A, \B] \) is "\( \A \) then \( \B \)" minus "\( \B \) then \( \A \)", in that order, and it is the zero matrix exactly when \( \A \) and \( \B \) commute. The second sentence of the definition is about a single matrix: being a commutator means that **there exist** two matrices whose commutator it is, and it says nothing about which ones.
@@ -30,7 +30,7 @@ In words: \( [\A, \B] \) is "\( \A \) then \( \B \)" minus "\( \B \) then \( \A 
 [\E_{ij}, \E_{jk}] = \E_{ik} - 0 = \E_{ik}, \qquad\text{and}\qquad [\E_{ij}, \E_{ji}] = \E_{ii} - \E_{jj} \quad (i \ne j).
 \]
 For instance \( [\E_{12}, \E_{21}] = \diag(1, -1) \) in \( M_2(F) \), and \( [\E_{11}, \E_{12}] = \E_{12} \). Both have trace \( 0 \).
-3. **Operators on an infinite-dimensional space.** On \( F[x] \), with \( D \) differentiation and \( S \) multiplication by \( x \), @exr-algebra-of-linear-maps-c1 (a) shows \( [D, S] = \id \). So the identity **is** a commutator of operators on \( F[x] \). This does not contradict anything, because there is no trace on \( \cL(F[x]) \): the trace was defined only on finite-dimensional spaces (@def-trace-operator).
+3. **Operators on an infinite-dimensional space.** On \( F[x] \), with \( D \) differentiation and \( S \) multiplication by \( x \), @exr-algebra-of-linear-maps-c1 (a) shows \( [D, S] = \id \). So the identity **is** a commutator of operators on \( F[x] \). This does not contradict anything, because there is no trace on \( \Lin{F[x]} \): the trace was defined only on finite-dimensional spaces (@def-trace-operator).
 
 **Non-example by minimal change.** Change the minus sign to a plus: \( \A \B + \B \A \). It is still linear in \( \A \) and in \( \B \), and it is still built from the two products \( \A \B \) and \( \B \A \). What is lost is the trace: \( \tr(\A \B + \B \A) = 2\tr(\A \B) \), which has no reason to vanish. For example \( \E_{12}\E_{21} + \E_{21}\E_{12} = \E_{11} + \E_{22} = \I_2 \), with trace \( 2 \). It also no longer detects commuting: \( \A \A + \A \A = 2\A^2 \) is non-zero for \( \A = \I_n \) over \( \nQ \), although \( \A \) commutes with itself.
 

@@ -24,7 +24,7 @@ Let \( \A \in M_n(F) \). Then \( \A \) is **positive semidefinite**, written \( 
 
 It is **positive definite**, written \( \A \succ 0 \), if (P1) holds and \( \inner{\A\x}{\x} > 0 \) for every **non-zero** \( \x \in F^n \).
 
-The same words apply to an operator \( T \in \cL(V) \) on a finite-dimensional inner product space: \( T \) is positive semidefinite if \( T^{*} = T \) and \( \inner{T\v}{\v} \ge 0 \) for every \( \v \in V \), and positive definite if the inequality is strict for \( \v \ne \0 \).
+The same words apply to an operator \( T \in \Lin{V} \) on a finite-dimensional inner product space: \( T \) is positive semidefinite if \( T^{*} = T \) and \( \inner{T\v}{\v} \ge 0 \) for every \( \v \in V \), and positive definite if the inequality is strict for \( \v \ne \0 \).
 :::
 
 In words: (P1) puts \( \A \) in the class where the analogy with real numbers is available at all, and (P2) says that the number \( \inner{\A\x}{\x} = \x^{*}\A\x \) is never negative. The word **every** in (P2) is the whole content; a single vector proves nothing. In the definite case the vector \( \x = \0 \) has to be excluded, since \( \inner{\A\0}{\0} = 0 \) for every \( \A \) whatsoever.

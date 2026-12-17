@@ -4,16 +4,16 @@ Chapter 4 raised a question it could not answer: given an operator \( T \) on a 
 
 ## Subspaces an operator maps into itself
 
-After a vector space we studied its subspaces, and after linear maps their kernels and images. For an operator \( T \in \cL(V) \), the domain and the codomain are the same space, so a new question makes sense: which subspaces of \( V \) are compatible with \( T \)?
+After a vector space we studied its subspaces, and after linear maps their kernels and images. For an operator \( T \in \Lin{V} \), the domain and the codomain are the same space, so a new question makes sense: which subspaces of \( V \) are compatible with \( T \)?
 
-Here is the result that makes the question worth asking. Let \( V \) be finite-dimensional, \( T \in \cL(V) \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Take a basis \( (\u_1, \dots, \u_k) \) of \( U \) and extend it to a basis \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \). By @thm-invariant-subspace-block-triangular, the lower-left \( l \times k \) block of \( \mtx{T}{\sB}{\sB} \) is zero **if and only if** \( T\u \in U \) for every \( \u \in U \). For example, the cyclic shift \( T(x, y, z) = (y, z, x) \) on \( \nR^3 \) keeps the plane \( x + y + z = 0 \) in place, and in @exm-cyclic-shift-block-triangular this produced a matrix with a zero corner. The property "\( T \) maps \( U \) into \( U \)" is what we need to control, so it gets a name.
+Here is the result that makes the question worth asking. Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Take a basis \( (\u_1, \dots, \u_k) \) of \( U \) and extend it to a basis \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \). By @thm-invariant-subspace-block-triangular, the lower-left \( l \times k \) block of \( \mtx{T}{\sB}{\sB} \) is zero **if and only if** \( T\u \in U \) for every \( \u \in U \). For example, the cyclic shift \( T(x, y, z) = (y, z, x) \) on \( \nR^3 \) keeps the plane \( x + y + z = 0 \) in place, and in @exm-cyclic-shift-block-triangular this produced a matrix with a zero corner. The property "\( T \) maps \( U \) into \( U \)" is what we need to control, so it gets a name.
 
 *A subspace is invariant under \( T \) when \( T \) never moves a vector of the subspace out of it.*
 
 ::: {#def-invariant-subspace}
 [Invariant Subspace]
 
-Let \( V \) be a vector space over \( F \) and \( T \in \cL(V) \). A subspace \( U \) of \( V \) is **invariant under \( T \)**, or **\( T \)-invariant**, if
+Let \( V \) be a vector space over \( F \) and \( T \in \Lin{V} \). A subspace \( U \) of \( V \) is **invariant under \( T \)**, or **\( T \)-invariant**, if
 \[
 T\u \in U \qquad \text{for every } \u \in U,
 \]
@@ -27,7 +27,7 @@ Checking "for every \( \u \in U \)" looks like infinitely many checks. Linearity
 ::: {#lem-invariance-on-spanning-list}
 [Invariance Can Be Checked on a Spanning List]
 
-Let \( T \in \cL(V) \) and \( U = \Span(\u_1, \dots, \u_k) \). Then \( U \) is \( T \)-invariant if and only if \( T\u_i \in U \) for each \( i = 1, \dots, k \).
+Let \( T \in \Lin{V} \) and \( U = \Span(\u_1, \dots, \u_k) \). Then \( U \) is \( T \)-invariant if and only if \( T\u_i \in U \) for each \( i = 1, \dots, k \).
 :::
 
 ::: {.proof}
@@ -36,7 +36,7 @@ Let \( T \in \cL(V) \) and \( U = \Span(\u_1, \dots, \u_k) \). Then \( U \) is \
 
 **Examples.**
 
-- **The trivial subspaces.** For every \( T \in \cL(V) \), both \( \{\0\} \) and \( V \) are \( T \)-invariant: \( T\0 = \0 \) (@thm-zero-maps-to-zero), and \( T\v \in V \) always. These are the degenerate cases, and they matter as a warning about what the word does **not** tell us: invariance carries information only for subspaces strictly between \( \{\0\} \) and \( V \). At the other extreme, for \( T = c\,\id_V \) **every** subspace is invariant, since \( c\u \in U \) whenever \( \u \in U \).
+- **The trivial subspaces.** For every \( T \in \Lin{V} \), both \( \{\0\} \) and \( V \) are \( T \)-invariant: \( T\0 = \0 \) (@thm-zero-maps-to-zero), and \( T\v \in V \) always. These are the degenerate cases, and they matter as a warning about what the word does **not** tell us: invariance carries information only for subspaces strictly between \( \{\0\} \) and \( V \). At the other extreme, for \( T = c\,\id_V \) **every** subspace is invariant, since \( c\u \in U \) whenever \( \u \in U \).
 - **Kernel and image.** \( \ker T \) is invariant: if \( \u \in \ker T \), then \( T\u = \0 \in \ker T \). So is \( \im T \): if \( \w \in \im T \), then \( T\w \) is \( T \) of something, so \( T\w \in \im T \). More generally, for every polynomial \( p \in F[x] \), the subspaces \( \ker p(T) \) and \( \im p(T) \) are \( T \)-invariant, by @thm-kernel-image-of-polynomial-invariant (b). For instance \( \ker(T - c\,\id_V) \) is invariant for every scalar \( c \).
 - **A line in the plane.** Let \( \A = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} \) act on \( \nR^2 \). The line \( \Span(\e_1) \) is invariant, by @lem-invariance-on-spanning-list, because \( \A\e_1 = (2, 0) = 2\e_1 \in \Span(\e_1) \). The line \( \Span((1, 1)) \) is invariant as well, since \( \A(1, 1) = (3, 3) = 3\,(1, 1) \).
 - **Polynomials of bounded degree.** Let \( D \colon F[x] \to F[x] \) be differentiation (@exm-differentiation). For each \( k \in \nN \), the subspace \( F[x]_{\le k} \) is \( D \)-invariant, because differentiating does not raise the degree. It is spanned by \( 1, x, \dots, x^k \), and \( D(x^j) = jx^{j-1} \in F[x]_{\le k} \).
@@ -48,7 +48,7 @@ The examples with lines all have the same shape, which is worth recording now, b
 ::: {#prp-one-dimensional-invariant}
 [Invariant Lines]
 
-Let \( T \in \cL(V) \) and \( \v \in V \) with \( \v \ne \0 \). Then \( \Span(\v) \) is \( T \)-invariant if and only if \( T\v = \lambda\v \) for some \( \lambda \in F \).
+Let \( T \in \Lin{V} \) and \( \v \in V \) with \( \v \ne \0 \). Then \( \Span(\v) \) is \( T \)-invariant if and only if \( T\v = \lambda\v \) for some \( \lambda \in F \).
 :::
 
 ::: {.proof}
@@ -103,7 +103,7 @@ An invariant subspace \( U \) lets us split \( T \) into two smaller operators. 
 ::: {#def-restriction-operator}
 [Restriction and Induced Operator]
 
-Let \( T \in \cL(V) \) and let \( U \) be a \( T \)-invariant subspace of \( V \).
+Let \( T \in \Lin{V} \) and let \( U \) be a \( T \)-invariant subspace of \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. The **restriction** of \( T \) to \( U \) is the operator \( T|_U \colon U \to U \), \( \u \mapsto T\u \).
@@ -131,7 +131,7 @@ With these names, the matrix theorem of Chapter 8 reads as follows. We add the c
 ::: {#thm-invariant-subspace-matrix}
 [Invariant Subspaces and Block Triangular Matrices]
 
-Let \( V \) be finite-dimensional, \( T \in \cL(V) \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Let \( \sB_U = (\u_1, \dots, \u_k) \) be a basis of \( U \), extended to a basis \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \), and put \( \bar\sB = (\w_1 + U, \dots, \w_l + U) \).
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Let \( \sB_U = (\u_1, \dots, \u_k) \) be a basis of \( U \), extended to a basis \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \), and put \( \bar\sB = (\w_1 + U, \dots, \w_l + U) \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( U \) is \( T \)-invariant if and only if \( \mtx{T}{\sB}{\sB} \) has zero lower-left \( l \times k \) block.
@@ -169,7 +169,7 @@ Invariant subspaces can be combined. Sums and intersections of invariant subspac
 ::: {#prp-invariant-sum-intersection}
 [Sums and Intersections of Invariant Subspaces]
 
-Let \( T \in \cL(V) \) and let \( U_1, \dots, U_k \) be \( T \)-invariant subspaces of \( V \). Then \( U_1 + \dots + U_k \) and \( U_1 \cap \dots \cap U_k \) are \( T \)-invariant.
+Let \( T \in \Lin{V} \) and let \( U_1, \dots, U_k \) be \( T \)-invariant subspaces of \( V \). Then \( U_1 + \dots + U_k \) and \( U_1 \cap \dots \cap U_k \) are \( T \)-invariant.
 :::
 
 ::: {.proof}
@@ -181,7 +181,7 @@ When \( V \) is a **direct** sum of invariant subspaces, all the off-diagonal bl
 ::: {#thm-direct-sum-invariant-block-diagonal}
 [Invariant Direct Sums and Block Diagonal Matrices]
 
-Let \( V \) be finite-dimensional with \( V = U_1 \oplus \dots \oplus U_k \), where each \( U_i \ne \{\0\} \) has a basis \( \sB_i \) of length \( n_i \). Let \( \sB \) be the list \( \sB_1, \dots, \sB_k \) written one after another, and \( T \in \cL(V) \). Then \( \sB \) is a basis of \( V \), and the following are equivalent:
+Let \( V \) be finite-dimensional with \( V = U_1 \oplus \dots \oplus U_k \), where each \( U_i \ne \{\0\} \) has a basis \( \sB_i \) of length \( n_i \). Let \( \sB \) be the list \( \sB_1, \dots, \sB_k \) written one after another, and \( T \in \Lin{V} \). Then \( \sB \) is a basis of \( V \), and the following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. each \( U_i \) is \( T \)-invariant;
@@ -232,8 +232,8 @@ The question has a trap: "invariant subspace" requires a subspace, and a union o
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define what it means for a subspace \( U \) of \( V \) to be invariant under \( T \in \cL(V) \).
-2. True or false: for every \( T \in \cL(V) \), the subspaces \( \ker T \) and \( \im T \) are \( T \)-invariant. Justify your answer.
+1. Define what it means for a subspace \( U \) of \( V \) to be invariant under \( T \in \Lin{V} \).
+2. True or false: for every \( T \in \Lin{V} \), the subspaces \( \ker T \) and \( \im T \) are \( T \)-invariant. Justify your answer.
 3. True or false: if \( U \) is \( T \)-invariant, then \( T\u = \u \) for every \( \u \in U \). Justify your answer.
 4. True or false: if \( U \) is invariant under \( S \) and under \( T \), then \( U \) is invariant under \( S + T \) and under \( ST \). Justify your answer.
 5. For \( \v \ne \0 \), what condition on \( T\v \) makes \( \Span(\v) \) invariant?
@@ -278,7 +278,7 @@ Compare with the identity \( \I_2 \), for which every line is invariant: changin
 :::: {#exr-invariant-subspaces-b2}
 [B2: Kernels of \( T - c\,\id \)]
 
-Let \( T \in \cL(V) \) and \( c \in F \).
+Let \( T \in \Lin{V} \) and \( c \in F \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove directly from the definition that \( \ker(T - c\,\id_V) \) is \( T \)-invariant.
@@ -360,7 +360,7 @@ In each case \( W_j \subseteq U \subseteq W_j \), so \( U = W_j \).
 [C2: Invariance under the inverse]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( V \) be finite-dimensional, \( T \in \cL(V) \) invertible, and \( U \) a \( T \)-invariant subspace. Prove that \( T(U) = U \), and deduce that \( U \) is \( T^{-1} \)-invariant.
+1. Let \( V \) be finite-dimensional, \( T \in \Lin{V} \) invertible, and \( U \) a \( T \)-invariant subspace. Prove that \( T(U) = U \), and deduce that \( U \) is \( T^{-1} \)-invariant.
 2. Show that (a) fails without finite dimension. On \( V = F^{\nZ} \), the space of all functions \( \nZ \to F \) written as two-sided sequences \( (s_n)_{n \in \nZ} \), let \( (Ss)_n = s_{n-1} \). Show that \( S \) is invertible, that \( U = \{ s : s_n = 0 \text{ for all } n < 0 \} \) is \( S \)-invariant, and that \( U \) is **not** \( S^{-1} \)-invariant.
 :::
 
@@ -368,7 +368,7 @@ In each case \( W_j \subseteq U \subseteq W_j \), so \( U = W_j \).
 ::::
 
 ::: {.solution}
-(a) The restriction \( T|_U \in \cL(U) \) exists by invariance. Its kernel is \( \ker T \cap U = \{\0\} \), since \( T \) is injective, so \( T|_U \) is injective (@thm-injective-iff-trivial-kernel). The space \( U \) is finite-dimensional (@thm-subspace-dimension), so by @thm-invertible-operator-tfae, \( T|_U \) is surjective onto \( U \). That is, \( T(U) = U \).
+(a) The restriction \( T|_U \in \Lin{U} \) exists by invariance. Its kernel is \( \ker T \cap U = \{\0\} \), since \( T \) is injective, so \( T|_U \) is injective (@thm-injective-iff-trivial-kernel). The space \( U \) is finite-dimensional (@thm-subspace-dimension), so by @thm-invertible-operator-tfae, \( T|_U \) is surjective onto \( U \). That is, \( T(U) = U \).
 
 Now let \( \u \in U \). By surjectivity of \( T|_U \), there is \( \u' \in U \) with \( T\u' = \u \). Applying \( T^{-1} \) gives \( T^{-1}\u = \u' \in U \). Hence \( U \) is \( T^{-1} \)-invariant.
 

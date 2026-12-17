@@ -67,7 +67,7 @@ Note what the proof did **not** need: no eigenvector was chosen, no dimension wa
 ::: {#thm-spectral-complex}
 [Complex Spectral Theorem]
 
-Let \( V \) be a finite-dimensional inner product space over \( \nC \) and let \( T \in \cL(V) \). The following are equivalent.
+Let \( V \) be a finite-dimensional inner product space over \( \nC \) and let \( T \in \Lin{V} \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is normal.
@@ -161,7 +161,7 @@ Once the eigenvalues sit on a diagonal, every question about \( T \) that is inv
 ::: {#cor-normal-spectral-corollaries}
 [The Spectrum Decides]
 
-Let \( T \in \cL(V) \) be normal on a finite-dimensional complex inner product space.
+Let \( T \in \Lin{V} \) be normal on a finite-dimensional complex inner product space.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is self-adjoint if and only if every eigenvalue of \( T \) is real.
@@ -195,7 +195,7 @@ The next corollary is a small shock. The adjoint is defined through the inner pr
 ::: {#cor-normal-commuting-poly}
 [The Adjoint of a Normal Operator Is a Polynomial in It]
 
-Let \( T \in \cL(V) \) be normal on a finite-dimensional complex inner product space, with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \). Then there is a polynomial \( p \in \nC[x] \) of degree less than \( k \) with \( T^{*} = p(T) \).
+Let \( T \in \Lin{V} \) be normal on a finite-dimensional complex inner product space, with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \). Then there is a polynomial \( p \in \nC[x] \) of degree less than \( k \) with \( T^{*} = p(T) \).
 :::
 
 ::: {.proof}
@@ -276,7 +276,7 @@ so \( \A \) is not normal and no such \( \Q \) exists. The obstruction is visibl
 :::
 
 ::: {.solution}
-(a) For a finite-dimensional inner product space \( V \) over \( \nC \) and \( T \in \cL(V) \): \( T \) is normal if and only if \( V \) has an orthonormal basis of eigenvectors of \( T \) (@thm-spectral-complex). Matrix form: \( \A \in M_n(\nC) \) is normal if and only if \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D \) diagonal (@cor-spectral-complex-matrix).
+(a) For a finite-dimensional inner product space \( V \) over \( \nC \) and \( T \in \Lin{V} \): \( T \) is normal if and only if \( V \) has an orthonormal basis of eigenvectors of \( T \) (@thm-spectral-complex). Matrix form: \( \A \in M_n(\nC) \) is normal if and only if \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D \) diagonal (@cor-spectral-complex-matrix).
 
 (b) Schur's theorem. It needs an eigenvalue at every stage of its induction, which over \( \nC \) comes from @thm-fundamental-theorem-of-algebra; over \( \nR \) an operator may have none at all, and then there is no triangular form to start from.
 
@@ -395,7 +395,7 @@ Determine which of the following matrices are unitarily diagonalizable over \( \
 ::: {#exr-spectral-theorem-complex-c1}
 [C1: Operators of finite order]
 
-Let \( T \in \cL(V) \) be normal on a finite-dimensional complex inner product space, and suppose \( T^{k} = \id_V \) for some integer \( k \ge 1 \).
+Let \( T \in \Lin{V} \) be normal on a finite-dimensional complex inner product space, and suppose \( T^{k} = \id_V \) for some integer \( k \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that every eigenvalue of \( T \) is a \( k \)-th root of unity.

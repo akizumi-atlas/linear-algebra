@@ -171,9 +171,9 @@ The same peeling move as in @thm-tensor-power-exists, applied to the two blocks 
 ::: {.proof}
 Fix \( \u_1, \dots, \u_k \in V \). The map \( V^l \to V^{\otimes(k+l)} \) sending \( (\w_1, \dots, \w_l) \) to \( \u_1 \otimes \dots \otimes \u_k \otimes \w_1 \otimes \dots \otimes \w_l \) is \( l \)-linear, since \( \mu_{k+l} \) is \( (k+l) \)-linear and the first \( k \) arguments are fixed. By (T1) for \( V^{\otimes l} \) it induces a unique linear map \( R(\u_1, \dots, \u_k) \colon V^{\otimes l} \to V^{\otimes (k+l)} \).
 
-Next, \( (\u_1, \dots, \u_k) \mapsto R(\u_1, \dots, \u_k) \) is \( k \)-linear as a map into \( \cL(V^{\otimes l}, V^{\otimes (k+l)}) \). Indeed, two linear maps \( V^{\otimes l} \to V^{\otimes(k+l)} \) are equal as soon as they agree on simple tensors, and on a simple tensor both sides of each linearity identity reduce to linearity of \( \mu_{k+l} \) in one of its first \( k \) slots. By (T1) for \( V^{\otimes k} \) we get a linear map
+Next, \( (\u_1, \dots, \u_k) \mapsto R(\u_1, \dots, \u_k) \) is \( k \)-linear as a map into \( \Lin{V^{\otimes l}, V^{\otimes (k+l)}} \). Indeed, two linear maps \( V^{\otimes l} \to V^{\otimes(k+l)} \) are equal as soon as they agree on simple tensors, and on a simple tensor both sides of each linearity identity reduce to linearity of \( \mu_{k+l} \) in one of its first \( k \) slots. By (T1) for \( V^{\otimes k} \) we get a linear map
 \[
-M \colon V^{\otimes k} \to \cL\bigl(V^{\otimes l},\, V^{\otimes(k+l)}\bigr),
+M \colon V^{\otimes k} \to \Lin{V^{\otimes l}, V^{\otimes(k+l)}},
 \]
 and we set \( x \cdot y = M(x)(y) \). This is linear in \( x \) because \( M \) is linear, and linear in \( y \) because each \( M(x) \) is linear, so it is bilinear, and on simple tensors it is the displayed concatenation.
 

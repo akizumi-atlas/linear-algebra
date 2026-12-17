@@ -2,11 +2,11 @@
 
 Among complex numbers, the real ones are those fixed by conjugation: \( \conj{z} = z \). Among operators on an inner product space, conjugation is replaced by the adjoint, and the operators fixed by it are the **self-adjoint** ones, \( T^{*} = T \). The analogy is not decoration. Self-adjoint operators have real eigenvalues, they come with a real-valued quantity \( \inner{T\v}{\v} \) attached to every vector, they can be compared and ordered, and over \( \nR \) they are exactly the operators the spectral theorem applies to. This section collects everything about them that does not need a spectral theorem, and in doing so assembles every ingredient the real spectral theorem of Section 5 will use.
 
-Throughout, \( V \) is a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \), and \( T \in \cL(V) \).
+Throughout, \( V \) is a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \), and \( T \in \Lin{V} \).
 
 ## The operators fixed by starring
 
-Chapter 11 already made the definition, so we only recall it: \( T \in \cL(V) \) is **self-adjoint** when \( T^{*} = T \), equivalently when
+Chapter 11 already made the definition, so we only recall it: \( T \in \Lin{V} \) is **self-adjoint** when \( T^{*} = T \), equivalently when
 \[
 \inner{T\u}{\v} = \inner{\u}{T\v} \qquad \text{for all } \u, \v \in V
 \]
@@ -56,7 +56,7 @@ The first theorem is the operator version of "a number equal to its own conjugat
 ::: {#thm-self-adjoint-real-eigenvalues}
 [Self-adjoint Operators Have Real Eigenvalues]
 
-Let \( V \) be a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \) and let \( T \in \cL(V) \) be self-adjoint. Then every eigenvalue of \( T \) is real.
+Let \( V \) be a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \) and let \( T \in \Lin{V} \) be self-adjoint. Then every eigenvalue of \( T \) is real.
 :::
 
 ::: {.idea}
@@ -84,7 +84,7 @@ Over \( \nC \) an eigenvalue is free (@thm-complex-operator-has-eigenvalue). Ove
 ::: {#thm-self-adjoint-has-eigenvalue}
 [Real Self-adjoint Operators Have an Eigenvalue]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional inner product space over \( \nR \) and let \( T \in \cL(V) \) be self-adjoint. Then:
+Let \( V \ne \{\0\} \) be a finite-dimensional inner product space over \( \nR \) and let \( T \in \Lin{V} \) be self-adjoint. Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. every root of \( p_T \) in \( \nC \) is real, so \( p_T \) splits over \( \nR \);
@@ -125,7 +125,7 @@ The second theorem is the same move with two vectors instead of one, and it is t
 ::: {#thm-self-adjoint-orthogonal-eigenspaces}
 [Distinct Eigenvalues Give Orthogonal Eigenvectors]
 
-Let \( T \in \cL(V) \) be self-adjoint, and let \( \u, \v \in V \) satisfy \( T\u = \lambda\u \) and \( T\v = \mu\v \) with \( \lambda \ne \mu \). Then \( \inner{\u}{\v} = 0 \). Consequently \( E_\lambda(T) \perp E_\mu(T) \) for distinct eigenvalues \( \lambda, \mu \).
+Let \( T \in \Lin{V} \) be self-adjoint, and let \( \u, \v \in V \) satisfy \( T\u = \lambda\u \) and \( T\v = \mu\v \) with \( \lambda \ne \mu \). Then \( \inner{\u}{\v} = 0 \). Consequently \( E_\lambda(T) \perp E_\mu(T) \) for distinct eigenvalues \( \lambda, \mu \).
 :::
 
 ::: {.proof}
@@ -173,11 +173,11 @@ Section 5 will prove the real spectral theorem by the move named at the front of
 ::: {#thm-self-adjoint-invariant-complement}
 [Self-adjointness Passes to Orthogonal Complements]
 
-Let \( T \in \cL(V) \) be self-adjoint and let \( U \subseteq V \) be a \( T \)-invariant subspace. Then:
+Let \( T \in \Lin{V} \) be self-adjoint and let \( U \subseteq V \) be a \( T \)-invariant subspace. Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( U^{\perp} \) is \( T \)-invariant;
-2. \( T|_U \in \cL(U) \) and \( T|_{U^{\perp}} \in \cL(U^{\perp}) \) are self-adjoint, for the inner products inherited from \( V \).
+2. \( T|_U \in \Lin{U} \) and \( T|_{U^{\perp}} \in \Lin{U^{\perp}} \) are self-adjoint, for the inner products inherited from \( V \).
 :::
 :::
 
@@ -200,7 +200,7 @@ An operator carries the function \( \v \mapsto \inner{T\v}{\v} \), sometimes cal
 ::: {#thm-self-adjoint-zero-test}
 [The Zero Test for Self-adjoint Operators]
 
-Let \( V \) be a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \) and let \( T \in \cL(V) \) be **self-adjoint**. If \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \), then \( T = 0 \).
+Let \( V \) be a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \) and let \( T \in \Lin{V} \) be **self-adjoint**. If \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \), then \( T = 0 \).
 :::
 
 ::: {.idea}
@@ -230,7 +230,7 @@ Now drop the hypothesis. Over \( \nC \) nothing is lost.
 ::: {#thm-complex-zero-test}
 [The Zero Test over the Complex Numbers]
 
-Let \( V \) be a finite-dimensional **complex** inner product space and let \( T \in \cL(V) \) be any operator. If \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \), then \( T = 0 \).
+Let \( V \) be a finite-dimensional **complex** inner product space and let \( T \in \Lin{V} \) be any operator. If \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \), then \( T = 0 \).
 :::
 
 ::: {.idea}
@@ -279,7 +279,7 @@ Yes. Put \( S = T - T^{*} \). For every \( \v \), \( \inner{T^{*}\v}{\v} = \inne
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. State what it means for \( T \in \cL(V) \) to be self-adjoint, in terms of \( T^{*} \) and in terms of inner products, and say what the matrix condition is and in which bases it may be used.
+1. State what it means for \( T \in \Lin{V} \) to be self-adjoint, in terms of \( T^{*} \) and in terms of inner products, and say what the matrix condition is and in which bases it may be used.
 2. True or false: a symmetric matrix in \( M_2(\nC) \) has real eigenvalues. Justify your answer.
 3. Which field does @thm-self-adjoint-has-eigenvalue concern, and which earlier theorem supplies the eigenvalue it borrows?
 4. True or false: if \( T \) is self-adjoint and \( U \) is any subspace, then \( U^{\perp} \) is \( T \)-invariant. Justify your answer.
@@ -313,7 +313,7 @@ Determine which of the following operators are self-adjoint. Justify your answer
 1. \( T_{\A} \) on \( \nC^2 \), \( \A = \begin{pmatrix} 1 & 2 + i \\ 2 - i & -5 \end{pmatrix} \), standard inner product.
 2. \( T_{\B} \) on \( \nC^2 \), \( \B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \), standard inner product.
 3. \( T_{\C} \) on \( \nR^3 \), \( \C = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 1 & 3 \\ 0 & 3 & 1 \end{pmatrix} \), standard inner product.
-4. \( S^{*}S \), for an arbitrary \( S \in \cL(V, W) \) between finite-dimensional inner product spaces.
+4. \( S^{*}S \), for an arbitrary \( S \in \Lin{V, W} \) between finite-dimensional inner product spaces.
 5. \( P_U - P_{U^{\perp}} \), for a subspace \( U \) of a finite-dimensional \( V \).
 6. \( T(x_1, x_2) = (x_2, x_1) \) on \( \nR^2 \) with the standard inner product, whose matrix in the basis \( \sC = ((1, 0), (1, 2)) \) is \( \begin{pmatrix} -\tfrac12 & \tfrac32 \\ \tfrac12 & \tfrac12 \end{pmatrix} \), which is not symmetric.
 :::
@@ -375,7 +375,7 @@ The eigenvalues are \( 5, 2, 2 \) in that order.
 :::: {#exr-self-adjoint-operators-b3}
 [B3: A self-adjoint square root of zero]
 
-Let \( T \in \cL(V) \) be self-adjoint with \( T^2 = 0 \). Prove that \( T = 0 \). Deduce that a self-adjoint \( T \) with \( T^k = 0 \) for some \( k \ge 1 \) is zero.
+Let \( T \in \Lin{V} \) be self-adjoint with \( T^2 = 0 \). Prove that \( T = 0 \). Deduce that a self-adjoint \( T \) with \( T^k = 0 \) for some \( k \ge 1 \) is zero.
 ::::
 
 ::: {.solution}
@@ -393,7 +393,7 @@ For the deduction, use strong induction on \( k \) (@thm-strong-induction). If \
 :::: {#exr-self-adjoint-operators-c1}
 [C1: The operator \( S^{*}S \)]
 
-Let \( S \in \cL(V, W) \) between finite-dimensional inner product spaces over \( F \), and set \( T = S^{*}S \in \cL(V) \).
+Let \( S \in \Lin{V, W} \) between finite-dimensional inner product spaces over \( F \), and set \( T = S^{*}S \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( T \) is self-adjoint and that \( \inner{T\v}{\v} \ge 0 \) for every \( \v \in V \), with equality if and only if \( S\v = \0 \).
@@ -421,12 +421,12 @@ Operators with the property in (a) are called **positive**, and they are the sub
 :::: {#exr-self-adjoint-operators-c2}
 [C2: Sums and products]
 
-Let \( S, T \in \cL(V) \) be self-adjoint.
+Let \( S, T \in \Lin{V} \) be self-adjoint.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( S + T \) and \( cT \) are self-adjoint for every **real** scalar \( c \), and show by example that \( cT \) need not be self-adjoint for \( c \in \nC \).
 2. Prove that \( ST \) is self-adjoint if and only if \( ST = TS \).
-3. Give self-adjoint \( S, T \in \cL(\nC^2) \) with \( ST \) not self-adjoint.
+3. Give self-adjoint \( S, T \in \Lin{\nC^2} \) with \( ST \) not self-adjoint.
 :::
 ::::
 
@@ -445,11 +445,11 @@ Both are Hermitian. But \( \A\B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \
 :::: {#exr-self-adjoint-operators-c3}
 [C3: What the real quadratic form does determine]
 
-Let \( V \) be a finite-dimensional inner product space over \( \nR \) and \( T \in \cL(V) \). Call \( T \) **skew-adjoint** if \( T^{*} = -T \).
+Let \( V \) be a finite-dimensional inner product space over \( \nR \) and \( T \in \Lin{V} \). Call \( T \) **skew-adjoint** if \( T^{*} = -T \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \) if and only if \( T \) is skew-adjoint.
-2. Deduce that every \( T \in \cL(V) \) can be written uniquely as \( T = A + B \) with \( A \) self-adjoint and \( B \) skew-adjoint, and that \( \inner{T\v}{\v} = \inner{A\v}{\v} \) for every \( \v \).
+2. Deduce that every \( T \in \Lin{V} \) can be written uniquely as \( T = A + B \) with \( A \) self-adjoint and \( B \) skew-adjoint, and that \( \inner{T\v}{\v} = \inner{A\v}{\v} \) for every \( \v \).
 3. Conclude that over \( \nR \) the function \( \v \mapsto \inner{T\v}{\v} \) determines \( A \) and nothing about \( B \). Contrast this with the complex case.
 :::
 ::::

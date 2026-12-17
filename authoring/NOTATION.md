@@ -46,7 +46,7 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 |---|---|
 | `T, S \colon V \to W` | linear maps (always T, S, R; never f for a linear map) |
 | `ST` | composition of linear maps: first T, then S |
-| `\cL(V, W)`, `\cL(V)` | all linear maps V → W; operators on V |
+| `\Lin{V, W}`, `\Lin{V}` | all linear maps V → W; operators on V |
 | `T_A` | the map \( F^n \to F^m \), \( \x \mapsto A\x \) |
 | `\ker T`, `\im T` | kernel, image |
 | `\col(A)`, `\row(A)`, `\nul(A)` | column space (in F^m), row space (in M_{1×n}(F)), null space (in F^n) |
@@ -142,7 +142,7 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 | `\cH(\A)` | the **Hermitian dilation** of \( \A \in M_{m \times n} \): the \( (m+n) \times (m+n) \) Hermitian matrix with blocks \( \0, \A \) on top and \( \A^{*}, \0 \) below, whose eigenvalues are \( \pm\sigma_i(\A) \) and zeros (Ch 17 §09). Calligraphic, so it never meets the Hessian \( \H_f(\a) \) of Ch 14 §06, which is bold |
 | `\operatorname{rad}(\beta)` | radical of a bilinear form (Ch 14 §01): { v ∈ V : β(u, v) = 0 for every u ∈ V }, the kernel of v ↦ β(·, v). β is non-degenerate exactly when it is {0}. Spelled out with `\operatorname`, not a macro |
 | `V \otimes W`, `\v \otimes \w` | tensor product |
-| `\cM(V_1, \dots, V_k; W)` | the space of **multilinear maps** \( V_1 \times \dots \times V_k \to W \) (Ch 15 §01), with the pointwise operations. The semicolon separates inputs from output, which is what distinguishes it from `\cL(V, W)`; for \( k = 1 \) the two agree, and for \( W = F \) its elements are the multilinear forms of Ch 7 §02 |
+| `\cM(V_1, \dots, V_k; W)` | the space of **multilinear maps** \( V_1 \times \dots \times V_k \to W \) (Ch 15 §01), with the pointwise operations. The semicolon separates inputs from output, which is what distinguishes it from `\Lin{V, W}`; for \( k = 1 \) the two agree, and for \( W = F \) its elements are the multilinear forms of Ch 7 §02 |
 | `F^{(S)}` | the **free vector space** on a set \( S \) over \( F \) (Ch 15 §02): the finitely supported functions \( S \to F \), with basis \( \{\delta_s\}_{s \in S} \). The parentheses are obligatory: \( F^{S} \) is **all** functions \( S \to F \) (Ch 1 §01), and the two differ as soon as \( S \) is infinite. Ch 1 §08 met the case \( S = \nN \) |
 | `\Lambda^{k} V`, `\v_1 \wedge \dots \wedge \v_k` | exterior power |
 | `\Sym^{k} V` | symmetric power |
@@ -158,7 +158,7 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 | `\sB \otimes \sC` | the ordered product basis of \( V \otimes W \): \( \v_i \otimes \w_k \) in dictionary order, first factor slow (Ch 15 §03). That ordering is what makes the matrix of \( S \otimes T \) equal \( [S] \otimes [T] \); the other order gives \( [T] \otimes [S] \) |
 | `V^{\otimes p}`, `T^p_q(V)` | tensor powers, with \( V^{\otimes 0} = F \), and mixed tensors \( V^{\otimes p} \otimes (V^{*})^{\otimes q} \) of type (p, q) (Ch 15 §§04, 06) |
 | `C`, `C^a_b` | contraction \( V^{*} \otimes V \to F \), and contraction of the a-th upper against the b-th lower slot (Ch 15 §04). Under \( \Theta \) it is the trace |
-| `\Theta` | the natural isomorphism \( V^{*} \otimes W \to \cL(V, W) \) (Ch 15 §§02–04). §02's matrix model \( F^m \otimes F^n \cong M_{m \times n} \) is the same map, and §11 uses the letter again for \( V \otimes W \to \cL(W^{*}, V) \) — the same construction with the factors read the other way round, which §11 says where it does it |
+| `\Theta` | the natural isomorphism \( V^{*} \otimes W \to \Lin{V, W} \) (Ch 15 §§02–04). §02's matrix model \( F^m \otimes F^n \cong M_{m \times n} \) is the same map, and §11 uses the letter again for \( V \otimes W \to \Lin{W^{*}, V} \) — the same construction with the factors read the other way round, which §11 says where it does it |
 | `(V^{\otimes k})^{S_k}` | the symmetric tensors: the elements fixed by every permutation of the slots (Ch 15 §07). Equal in dimension to \( \Sym^k V \) over every field, but **not** the same object — the natural map between them fails to be an isomorphism when \( \operatorname{char} F \le k \) |
 | `T^{i_1 \dots i_p}_{j_1 \dots j_q}` | components of a tensor: upper indices for \( V \), lower for \( V^{*} \) (Ch 15 §05, which also states the summation convention and confines it to that section) |
 | `\vecop X` | vectorization of a matrix: its columns stacked into one column, rendered vec X (Ch 8) |
@@ -265,7 +265,7 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 
 | Type | Meaning |
 |---|---|
-| `\End(V)` | \( \cL(V) \) regarded as an **algebra** under composition (Ch 23 §01, and used in §§05–07 where the algebra structure is the point). The same object as \( \cL(V) \); the letter changes, not the space |
+| `\End(V)` | \( \Lin{V} \) regarded as an **algebra** under composition (Ch 23 §01, and used in §§05–07 where the algebra structure is the point). The same object as \( \Lin{V} \); the letter changes, not the space |
 | `\cT_n` | the **upper triangular** matrices in \( M_n(F) \) (Ch 23 §01, `exm-first-subalgebras` (b); used in §02). \( \cN \) is its ideal of strictly upper triangular matrices (Ch 23 §02, reused §03) |
 | `F\langle S\rangle` | the **subalgebra generated** by a set \( S \) (Ch 23 §01, `def-generated-subalgebra`): the span of the words in \( S \), with the empty word \( 1_A \). Distinct from Ch 6's \( \langle p\rangle \), the **ideal** generated by a polynomial, and from \( \langle g\rangle \), the cyclic subgroup generated by a group element (Ch 23 §08, `lem-element-has-finite-order`) |
 | `F[T]`, `F[\A]` | the algebra of **polynomials in one operator or matrix**, of dimension \( \deg m_T \) (Ch 23 §01, `prp-polynomial-algebra-dimension`). The bracket is Ch 6's evaluation bracket, not Ch 23's group-algebra bracket |
@@ -273,11 +273,11 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 | `L_a` | **left multiplication** by \( a \), \( x \mapsto ax \) (Ch 23 §01, `thm-cayley-for-algebras`); the regular representation is \( a \mapsto L_a \) |
 | `S'`, `S''`, `Z(A)` | the **commutant** of a set, the **double commutant** \( (S')' \), and the **center** \( Z(A) = A' \cap A \) (Ch 23 §01, `def-commutant`, `prp-center-of-matrix-algebra`). The prime asks nothing of \( S \): not that it be a subspace, not that its members commute |
 | `C_j`, `L_W`, `R_U` | the \( j \)-th **column ideal** of \( M_n(F) \), and the left and right ideals attached to a subspace by column space and row space (Ch 23 §02, `prp-left-ideals-of-matrix-algebra`) |
-| `A/\cI`, `\pi` | the **quotient algebra** by a two-sided ideal and the quotient homomorphism (Ch 23 §02, `def-quotient-algebra`). \( \cI \) is Ch 15 §10's letter for a two-sided ideal, kept. The letter \( \pi \) is re-used for the slot projections of §§05–06 and for a representation on \( \cL(V,W) \) in §08; each use is local and declared |
+| `A/\cI`, `\pi` | the **quotient algebra** by a two-sided ideal and the quotient homomorphism (Ch 23 §02, `def-quotient-algebra`). \( \cI \) is Ch 15 §10's letter for a two-sided ideal, kept. The letter \( \pi \) is re-used for the slot projections of §§05–06 and for a representation on \( \Lin{V,W} \) in §08; each use is local and declared |
 | `\operatorname{rad} A` | the **radical of an algebra**: the elements killed by every irreducible representation (Ch 23 §03, `def-algebra-radical`). Spelled with `\operatorname`, like Ch 14 §01's \( \operatorname{rad}(\beta) \), the radical of a bilinear form; the argument tells them apart |
 | \( A \)-space, `a\v` | a space carrying an **action** of \( A \), that is, an algebra homomorphism \( A \to \End(V) \), with \( \rho(a)\v \) written \( a\v \) and \( 1_A\v = \v \) (Ch 23 §03, `def-representation-of-an-algebra`). An **irreducible**, equivalently **simple**, \( A \)-space is `def-simple-module`; the word is Ch 6's for a polynomial and Ch 19 §02's for a non-negative matrix as well |
 | `\End_A(V)`, \( A \)-map | the **equivariant maps**, \( f(a\v) = af(\v) \) (Ch 23 §04, `def-intertwining-map`). The subscript is never dropped. Ch 23 §06 writes \( \operatorname{Hom}_A(V,W) \) for the same maps between two spaces, and §08 writes \( \cL_G(V,W) \) for the group version; each says where it does so |
-| `A(\cF)` | the **subalgebra generated by a family** \( \cF \subseteq \cL(V) \) (Ch 23 §04, `lem-family-and-generated-algebra`): \( F\langle\cF\rangle \) with the family notation of Ch 9 |
+| `A(\cF)` | the **subalgebra generated by a family** \( \cF \subseteq \Lin{V} \) (Ch 23 §04, `lem-family-and-generated-algebra`): \( F\langle\cF\rangle \) with the family notation of Ch 9 |
 | `\R`, `\Q` | the **rotation** of \( \nR^2 \) through \( 2\pi/n \) and the **quarter turn** \( \begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix} \) (Ch 23 §§04–06). Ch 11 writes the plane rotation as \( \R_\theta \), always with its angle; Ch 23 drops the subscript because one angle is in play at a time. Ch 22 §04's \( \Q \) is a general orthogonal linear part, a different use of the letter in a chapter Ch 23 never cites. The quarter turn is this chapter's standing witness against algebraic closure |
 | `\v\varphi` | the **rank-one operator** \( \x \mapsto \varphi(\x)\v \), a bold vector times a functional (Ch 23 §05, `thm-burnside`) |
 | `\tilde s`, `V^n` | the operator acting **slotwise** on \( n \) copies of \( V \), and that copied space (Ch 23 §05, `thm-double-commutant`) |

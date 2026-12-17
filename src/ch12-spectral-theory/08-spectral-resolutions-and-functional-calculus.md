@@ -2,7 +2,7 @@
 
 The last two sections produce an orthonormal basis of eigenvectors. A basis, though, is a choice: permute it, or rotate inside the eigenspace of a repeated eigenvalue, and the basis changes while the operator does not. This section rewrites the same information with nothing chosen — a list of eigenvalues, and the orthogonal projections onto their eigenspaces — and then spends it. Once an operator is written as \( \lambda_1P_1 + \dots + \lambda_kP_k \), any function whatsoever on those \( k \) numbers produces a new operator, and powers, square roots and exponentials all become one line of arithmetic on the spectrum.
 
-Throughout, \( V \) is a **non-zero** finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \), and \( T \in \cL(V) \). We say that \( T \) satisfies
+Throughout, \( V \) is a **non-zero** finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \), and \( T \in \Lin{V} \). We say that \( T \) satisfies
 
 \[
 (\ast) \qquad V \text{ has an orthonormal basis of eigenvectors of } T .
@@ -19,9 +19,9 @@ Here is the observation the section runs on. Let \( (\e_1, \dots, \e_n) \) be an
 ::: {#def-spectral-resolution}
 [Spectral Resolution]
 
-Let \( T \in \cL(V) \) satisfy \( (\ast) \), let \( \lambda_1, \dots, \lambda_k \) be the **distinct** eigenvalues of \( T \), and write \( E_i = E_{\lambda_i}(T) \) for the corresponding eigenspaces. Let
+Let \( T \in \Lin{V} \) satisfy \( (\ast) \), let \( \lambda_1, \dots, \lambda_k \) be the **distinct** eigenvalues of \( T \), and write \( E_i = E_{\lambda_i}(T) \) for the corresponding eigenspaces. Let
 \[
-P_i \coloneqq P_{E_i} \in \cL(V)
+P_i \coloneqq P_{E_i} \in \Lin{V}
 \]
 be the **orthogonal** projection onto \( E_i \) (@def-orthogonal-projection). The identity
 \[
@@ -35,7 +35,7 @@ Two clauses carry weight. The eigenvalues are listed **once each**, so \( k \) i
 :::: {#thm-spectral-resolution}
 [The Spectral Resolution and Its Projections]
 
-Let \( T \in \cL(V) \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \), eigenspaces \( E_i = E_{\lambda_i}(T) \) and \( P_i = P_{E_i} \). Then:
+Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \), eigenspaces \( E_i = E_{\lambda_i}(T) \) and \( P_i = P_{E_i} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( V = E_1 \oplus \dots \oplus E_k \), and \( E_i \perp E_j \) whenever \( i \ne j \);
@@ -162,11 +162,11 @@ The projections in @def-spectral-resolution were built from the eigenspaces, so 
 :::: {#thm-spectral-resolution-unique}
 [Uniqueness of the Spectral Resolution]
 
-Let \( V \) be a non-zero finite-dimensional inner product space over \( F \) and let \( T \in \cL(V) \). Suppose
+Let \( V \) be a non-zero finite-dimensional inner product space over \( F \) and let \( T \in \Lin{V} \). Suppose
 \[
 T = \mu_1Q_1 + \mu_2Q_2 + \dots + \mu_mQ_m ,
 \]
-where \( \mu_1, \dots, \mu_m \in F \) are **distinct** and \( Q_1, \dots, Q_m \in \cL(V) \) are **non-zero** operators satisfying
+where \( \mu_1, \dots, \mu_m \in F \) are **distinct** and \( Q_1, \dots, Q_m \in \Lin{V} \) are **non-zero** operators satisfying
 
 ::: {.enumerate options="label=(R\arabic*)"}
 1. \( Q_i^{*} = Q_i \) and \( Q_i^2 = Q_i \) for every \( i \);
@@ -240,9 +240,9 @@ and the same computation repeated gives \( T^m = \sum_i\lambda_i^mP_i \). So \( 
 ::: {#def-function-of-normal-operator}
 [Function of an Operator]
 
-Let \( T \in \cL(V) \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) and spectral resolution \( T = \sum_i\lambda_iP_i \). For **any** function \( f \colon \spec(T) \to F \), define
+Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) and spectral resolution \( T = \sum_i\lambda_iP_i \). For **any** function \( f \colon \spec(T) \to F \), define
 \[
-f(T) \coloneqq \sum_{i=1}^{k}f(\lambda_i)\,P_i \ \in \cL(V) .
+f(T) \coloneqq \sum_{i=1}^{k}f(\lambda_i)\,P_i \ \in \Lin{V} .
 \]
 :::
 
@@ -258,19 +258,19 @@ The notation is, on its face, dangerous. For a polynomial \( p \) the symbol \( 
 :::: {#thm-functional-calculus-properties}
 [Properties of the Functional Calculus]
 
-Let \( T \in \cL(V) \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) and resolution of the identity \( (P_1, \dots, P_k) \). Let \( f, g \colon \spec(T) \to F \) and \( c \in F \), with \( f + g \), \( cf \) and \( fg \) taken pointwise.
+Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) and resolution of the identity \( (P_1, \dots, P_k) \). Let \( f, g \colon \spec(T) \to F \) and \( c \in F \), with \( f + g \), \( cf \) and \( fg \) taken pointwise.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. **(Compatibility)** For every \( p \in F[x] \), the operator \( p(T) \) of @def-polynomial-of-operator equals \( \sum_ip(\lambda_i)P_i \); that is, it agrees with @def-function-of-normal-operator applied to the restriction of \( p \) to \( \spec(T) \).
 2. **(Algebra homomorphism)** \( (f + g)(T) = f(T) + g(T) \), \( (cf)(T) = c\,f(T) \), \( (fg)(T) = f(T)g(T) = g(T)f(T) \), and \( 1(T) = \id_V \).
 3. **(Adjoints)** \( f(T)^{*} = \conj{f}(T) \), where \( \conj{f}(\lambda) = \conj{f(\lambda)} \). In particular \( f(T) \) is self-adjoint when \( f \) is real-valued, and unitary when \( \lvert f(\lambda_i) \rvert = 1 \) for every \( i \).
 4. **(Spectral mapping)** \( f(T) \) satisfies \( (\ast) \), with the same orthonormal eigenbasis as \( T \), and \( \spec(f(T)) = f(\spec(T)) \).
-5. **(Commutation)** If \( S \in \cL(V) \) commutes with \( T \), then \( S \) commutes with every \( P_i \) and hence with \( f(T) \). In particular \( T \) and \( f(T) \) commute.
+5. **(Commutation)** If \( S \in \Lin{V} \) commutes with \( T \), then \( S \) commutes with every \( P_i \) and hence with \( f(T) \). In particular \( T \) and \( f(T) \) commute.
 :::
 ::::
 
 ::: {.idea}
-Everything rests on one multiplication table, \( P_iP_j = \delta_{ij}P_i \). It says that the operators \( \sum_ic_iP_i \) multiply exactly the way the coefficient lists \( (c_1, \dots, c_k) \) multiply coordinatewise, so \( \cL(V) \) contains a copy of the algebra of all \( F \)-valued functions on \( \spec(T) \), and \( f \mapsto f(T) \) is the obvious map into it. That makes (b) and (c) one-line computations. The one statement needing an argument is (a) — that the copy sitting inside is the *same* copy Chapter 2 built by substituting \( T \) into polynomials — and the argument is to compute the powers of \( T \). For (e), a commuting \( S \) preserves each eigenspace, and an operator preserving all the summands of an orthogonal direct sum commutes with the projections onto them.
+Everything rests on one multiplication table, \( P_iP_j = \delta_{ij}P_i \). It says that the operators \( \sum_ic_iP_i \) multiply exactly the way the coefficient lists \( (c_1, \dots, c_k) \) multiply coordinatewise, so \( \Lin{V} \) contains a copy of the algebra of all \( F \)-valued functions on \( \spec(T) \), and \( f \mapsto f(T) \) is the obvious map into it. That makes (b) and (c) one-line computations. The one statement needing an argument is (a) — that the copy sitting inside is the *same* copy Chapter 2 built by substituting \( T \) into polynomials — and the argument is to compute the powers of \( T \). For (e), a commuting \( S \) preserves each eigenspace, and an operator preserving all the summands of an orthogonal direct sum commutes with the projections onto them.
 :::
 
 ::: {.proof}
@@ -326,7 +326,7 @@ Part (a) is what makes the notation honest. Writing \( \sqrt{T} \), \( e^{T} \) 
 :::
 
 ::: {.check}
-Let \( T \in \cL(V) \) satisfy \( (\ast) \) with \( \spec(T) = \{0, 1\} \). Identify \( T \).
+Let \( T \in \Lin{V} \) satisfy \( (\ast) \) with \( \spec(T) = \{0, 1\} \). Identify \( T \).
 :::
 
 ::: {.solution}
@@ -342,7 +342,7 @@ Note first that over \( \nC \) the hypothesis is stronger than it looks. If \( T
 :::: {#thm-normal-square-root}
 [The Square Root of a Non-negative Normal Operator]
 
-Let \( V \) be a non-zero finite-dimensional inner product space over \( F \) and let \( T \in \cL(V) \) satisfy \( (\ast) \) with \( \spec(T) \subseteq [0, \infty) \). Then there is **exactly one** operator \( S \in \cL(V) \) such that
+Let \( V \) be a non-zero finite-dimensional inner product space over \( F \) and let \( T \in \Lin{V} \) satisfy \( (\ast) \) with \( \spec(T) \subseteq [0, \infty) \). Then there is **exactly one** operator \( S \in \Lin{V} \) such that
 
 ::: {.enumerate options="label=(\roman*)"}
 1. \( S \) satisfies \( (\ast) \);
@@ -514,7 +514,7 @@ Hermitian with spectrum \( \{\pi/4,\, 7\pi/4\} \). Leaving \( [0, 2\pi) \), the 
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Define the spectral resolution of \( T \), and say which operators have one over \( \nC \) and which over \( \nR \).
-2. List the properties of the family \( (P_1, \dots, P_k) \) given by @thm-spectral-resolution, and say how many terms the resolution of a self-adjoint \( T \in \cL(\nR^5) \) with eigenvalues \( 2, 2, 2, 7, 7 \) has.
+2. List the properties of the family \( (P_1, \dots, P_k) \) given by @thm-spectral-resolution, and say how many terms the resolution of a self-adjoint \( T \in \Lin{\nR^5} \) with eigenvalues \( 2, 2, 2, 7, 7 \) has.
 3. True or false: if \( T = \mu_1Q_1 + \mu_2Q_2 \) with \( \mu_1 \ne \mu_2 \) and \( Q_1, Q_2 \) non-zero operators satisfying \( Q_i^2 = Q_i \), \( Q_1Q_2 = Q_2Q_1 = 0 \) and \( Q_1 + Q_2 = \id_V \), then \( T \) is normal. Justify your answer.
 4. Define \( f(T) \) for a function \( f \) on \( \spec(T) \), and say exactly how much information about \( f \) it uses.
 5. State @thm-functional-calculus-properties (a) and explain in one sentence why the rest of the section would be unusable without it.
@@ -642,7 +642,7 @@ Determine which of the following displays the spectral resolution of the operato
 :::: {#exr-spectral-resolutions-and-functional-calculus-c1}
 [C1: The projections are polynomials in the operator]
 
-Let \( T \in \cL(V) \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \in F \) and resolution of the identity \( (P_1, \dots, P_k) \).
+Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \in F \) and resolution of the identity \( (P_1, \dots, P_k) \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( P_i = \ell_i(T) \), where \( \ell_i \in F[x] \) is the \( i \)-th Lagrange basis polynomial for the nodes \( \lambda_1, \dots, \lambda_k \).
@@ -671,12 +671,12 @@ Explicitly, \( p = \sum_if(\lambda_i)\ell_i \).
 :::: {#exr-spectral-resolutions-and-functional-calculus-c2}
 [C2: When the projections have rank one]
 
-Let \( T \in \cL(V) \) satisfy \( (\ast) \), with \( \dim V = n \) and resolution of the identity \( (P_1, \dots, P_k) \).
+Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with \( \dim V = n \) and resolution of the identity \( (P_1, \dots, P_k) \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \rank P_i = \dim E_{\lambda_i}(T) \) and that \( \sum_i\rank P_i = n \).
 2. Deduce that every \( P_i \) has rank \( 1 \) if and only if \( T \) has \( n \) distinct eigenvalues.
-3. Suppose every \( P_i \) has rank \( 1 \). Prove that every \( S \in \cL(V) \) commuting with \( T \) is a polynomial in \( T \).
+3. Suppose every \( P_i \) has rank \( 1 \). Prove that every \( S \in \Lin{V} \) commuting with \( T \) is a polynomial in \( T \).
 :::
 ::::
 
@@ -691,11 +691,11 @@ Let \( T \in \cL(V) \) satisfy \( (\ast) \), with \( \dim V = n \) and resolutio
 :::: {#exr-spectral-resolutions-and-functional-calculus-c3}
 [C3: What the functional calculus forgets]
 
-Let \( T \in \cL(V) \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \), and let \( f, g \colon \spec(T) \to F \).
+Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \), and let \( f, g \colon \spec(T) \to F \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( f(T) = 0 \) if and only if \( f(\lambda_i) = 0 \) for every \( i \). Deduce that \( f(T) = g(T) \) if and only if \( f = g \).
-2. Deduce that \( \{ p(T) : p \in F[x] \} = \Span(P_1, \dots, P_k) \), a subspace of \( \cL(V) \) of dimension exactly \( k \).
+2. Deduce that \( \{ p(T) : p \in F[x] \} = \Span(P_1, \dots, P_k) \), a subspace of \( \Lin{V} \) of dimension exactly \( k \).
 3. Deduce that \( m_T = (x - \lambda_1)(x - \lambda_2)\cdots(x - \lambda_k) \), so that the minimal polynomial of an operator satisfying \( (\ast) \) has no repeated root.
 :::
 ::::

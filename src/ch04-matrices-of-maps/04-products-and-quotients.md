@@ -588,7 +588,7 @@ which rearranges to the formula.
 ::: {#exr-products-and-quotients-c2}
 [C2: The operator induced on a quotient]
 
-Let \( V \) be finite-dimensional, \( T \in \cL(V) \), and \( U \) a subspace with \( T\u \in U \) for every \( \u \in U \).
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( T\u \in U \) for every \( \u \in U \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \bar T(\v + U) \coloneqq T\v + U \) is a well-defined linear operator on \( V/U \).

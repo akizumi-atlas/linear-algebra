@@ -2,8 +2,8 @@
 % STANDARD-MATH-SYMBOLS
 % ======================================================================================
 % The series' notation registry (standard-math-symbols). latex/sms.sty and
-% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols f9eebe1,
-% 2026-12-17); refresh both together, never edit them here. The PDF loads sms.sty; the
+% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols 85c45b5,
+% 2026-12-18); refresh both together, never edit them here. The PDF loads sms.sty; the
 % website reads sms-mathjax.json because this file loads sms (build/macros.py).
 % Every name sms defines belongs to the registry: do not define it again below, or the PDF
 % and the website disagree. sms replaces latex/latex-template.sty's \abs, \norm, \floor,
@@ -16,6 +16,8 @@
 % \sgn \spec \codim \vol \conv \ev \vecop \fl), the groups and spaces (\GL \SL \Orth \SO \Unit
 % \Sp \Hom \End \Sym), \coord, \mtx and \uinorm, removed here; \ker (LaTeX's own), \limi,
 % \limz, \boundary (now \bdry), \charp, \Mat and \Alt were retired unused.
+% Since 85c45b5 the space of linear maps is \Lin{V, W}, with \Lin{V} for the operators on
+% V (was \cL(V, W), \cL(V)); \cL stays the script letter, as in \cL_G(V, W) (Ch 23).
 \usepackage{sms}
 
 \def \sA {\mathcal{A}}

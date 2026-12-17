@@ -4,7 +4,7 @@ The rational canonical form of the previous section is a complete answer to the 
 
 ## The space as a module over the polynomials
 
-Everything in this chapter is built by applying **polynomials** in \( T \) to vectors: the \( T \)-annihilator of a vector, the cyclic subspace \( Z(\v; T) \), the kernels \( \ker p(T) \). Name that structure once. For \( V \) a vector space over \( F \) and \( T \in \cL(V) \), the product
+Everything in this chapter is built by applying **polynomials** in \( T \) to vectors: the \( T \)-annihilator of a vector, the cyclic subspace \( Z(\v; T) \), the kernels \( \ker p(T) \). Name that structure once. For \( V \) a vector space over \( F \) and \( T \in \Lin{V} \), the product
 \[
 F[x] \times V \to V, \qquad p \cdot \v \coloneqq p(T)\,\v
 \]

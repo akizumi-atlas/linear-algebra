@@ -57,7 +57,7 @@ Decide which of the following are multilinear, and with which \( k \).
 1. Any linear map \( T \colon V \to W \), viewed as a function of one vector.
 2. Scalar multiplication \( F \times V \to V \), \( (c, \v) \mapsto c\v \), with \( F \) regarded as a vector space over itself.
 3. Matrix multiplication \( M_{m \times n}(F) \times M_{n \times p}(F) \to M_{m \times p}(F) \), \( (\A, \B) \mapsto \A\B \).
-4. Composition \( \cL(W, Z) \times \cL(V, W) \to \cL(V, Z) \), \( (S, T) \mapsto ST \).
+4. Composition \( \Lin{W, Z} \times \Lin{V, W} \to \Lin{V, Z} \), \( (S, T) \mapsto ST \).
 5. The determinant \( (F^n)^n \to F \) sending \( (\a_1, \dots, \a_n) \) to \( \det \A \), where \( \A \) has columns \( \a_1, \dots, \a_n \).
 6. The evaluation pairing \( V^{*} \times V \to F \), \( (\varphi, \v) \mapsto \varphi(\v) \).
 7. The cross product \( \nR^3 \times \nR^3 \to \nR^3 \).
@@ -167,7 +167,7 @@ and \( (c\beta)(\x_1, \dots, \x_k) \coloneqq c\,\beta(\x_1, \dots, \x_k) \). The
 
 **Well-definedness.** The set of *all* functions \( V_1 \times \cdots \times V_k \to W \) is a vector space under the pointwise operations, by the argument of @exm-vector-spaces (d) with \( F \) replaced by \( W \): two functions are equal when they agree at every point, so each axiom is checked one point at a time and reduces to the corresponding axiom in \( W \). Inside it, \( \cM(V_1, \dots, V_k; W) \) passes @thm-subspace-test. The zero function is \( k \)-linear, since freezing slots leaves the zero map. If \( \beta, \gamma \) are \( k \)-linear and \( c \in F \), then freezing all slots but the \( m \)-th turns \( \beta + \gamma \) and \( c\beta \) into a sum and a scalar multiple of linear maps \( V_m \to W \), which are linear by @thm-linear-maps-vector-space. So \( \cM(V_1, \dots, V_k; W) \) is a subspace, hence a vector space.
 
-Two special cases are old friends. For \( k = 1 \), \( \cM(V; W) = \cL(V, W) \) by @exm-multilinear-maps-first (a). For \( W = F \), the elements are the multilinear forms of @def-multilinear-form; Chapter 7 wrote the space of alternating \( n \)-linear forms on \( F^n \) and proved it one-dimensional (@cor-alternating-forms-one-dimensional), which is a subspace of \( \cM(F^n, \dots, F^n; F) \).
+Two special cases are old friends. For \( k = 1 \), \( \cM(V; W) = \Lin{V, W} \) by @exm-multilinear-maps-first (a). For \( W = F \), the elements are the multilinear forms of @def-multilinear-form; Chapter 7 wrote the space of alternating \( n \)-linear forms on \( F^n \) and proved it one-dimensional (@cor-alternating-forms-one-dimensional), which is a subspace of \( \cM(F^n, \dots, F^n; F) \).
 
 ::: {#thm-multilinear-maps-dimension}
 [Dimension of the Space of Multilinear Maps]
@@ -203,7 +203,7 @@ which is possible, and with unique coefficients, since \( (\w_1, \dots, \w_m) \)
 Hence the \( E^r_I \) form a basis. There are \( n_1n_2\cdots n_k \) index tuples \( I \) and \( m \) choices of \( r \), so the count is \( m\,n_1\cdots n_k \), which is @eq-multilinear-dimension. This proves the theorem.
 :::
 
-**Aftermath.** Two sanity checks. With \( k = 1 \), @eq-multilinear-dimension reads \( \dim \cL(V, W) = (\dim W)(\dim V) \), which is @thm-linear-maps-isomorphic-to-matrices. With \( W = F \) and \( k = 2 \), it reads \( \dim \cM(V_1, V_2; F) = n_1n_2 \), which is the count of \( n_1 \times n_2 \) matrices — and indeed Chapter 14 recorded a bilinear form on a single space by its Gram matrix (@def-form-matrix). The \( n_i \) enter as a **product**, once per slot, and that is the number to remember.
+**Aftermath.** Two sanity checks. With \( k = 1 \), @eq-multilinear-dimension reads \( \dim \Lin{V, W} = (\dim W)(\dim V) \), which is @thm-linear-maps-isomorphic-to-matrices. With \( W = F \) and \( k = 2 \), it reads \( \dim \cM(V_1, V_2; F) = n_1n_2 \), which is the count of \( n_1 \times n_2 \) matrices — and indeed Chapter 14 recorded a bilinear form on a single space by its Gram matrix (@def-form-matrix). The \( n_i \) enter as a **product**, once per slot, and that is the number to remember.
 
 ::: {#exm-dimension-of-bilinear-maps}
 [Counting bilinear maps]
@@ -240,7 +240,7 @@ It gives \( (\dim W) \cdot (\dim V_1) \cdot 0 = 0 \), so the space is \( \{0\} \
 
 ## The problem this chapter solves
 
-We now have a good supply of multilinear maps and we know how many there are. What we do not have is any way to *work* with them. Consider what Chapters 2 to 5 give a linear map \( T \colon V \to W \): a matrix, a kernel, an image, a rank, Rank–Nullity, a dual map, a determinant when \( V = W \), eigenvalues, a Jordan form. A bilinear map \( \beta \colon V \times W \to Z \) has none of these. It has no matrix, because @def-matrix-of-linear-map applies to linear maps. It has no kernel that is a subspace: the set where \( \beta \) vanishes contains \( (\v, \0) \) and \( (\0, \w) \) for all \( \v, \w \) but usually not their sum. It is not an element of \( \cL(V \times W, Z) \), as the previous subsection insisted. Every fact we know about it has had to be proved by hand, one slot at a time.
+We now have a good supply of multilinear maps and we know how many there are. What we do not have is any way to *work* with them. Consider what Chapters 2 to 5 give a linear map \( T \colon V \to W \): a matrix, a kernel, an image, a rank, Rank–Nullity, a dual map, a determinant when \( V = W \), eigenvalues, a Jordan form. A bilinear map \( \beta \colon V \times W \to Z \) has none of these. It has no matrix, because @def-matrix-of-linear-map applies to linear maps. It has no kernel that is a subspace: the set where \( \beta \) vanishes contains \( (\v, \0) \) and \( (\0, \w) \) for all \( \v, \w \) but usually not their sum. It is not an element of \( \Lin{V \times W, Z} \), as the previous subsection insisted. Every fact we know about it has had to be proved by hand, one slot at a time.
 
 The wish is therefore easy to state. **We want to replace multilinearity by linearity.** Concretely, for two spaces \( V \) and \( W \) we want a single vector space — call it \( X \) for now — and a single bilinear map \( \tau \colon V \times W \to X \), so universal that every bilinear map out of \( V \times W \) is \( \tau \) followed by a **linear** map. If that works, then bilinear maps \( V \times W \to Z \) correspond to linear maps \( X \to Z \), and the entire toolkit of Chapters 2 to 5 applies to the latter.
 
@@ -248,7 +248,7 @@ Before building anything, we can predict the size of \( X \), and the prediction
 \[
 \dim \cM(V, W; F) = 1 \cdot \dim V \cdot \dim W,
 \]
-while @thm-linear-maps-isomorphic-to-matrices gives \( \dim \cL(X, F) = \dim X \). A bijection that respects addition and scalars forces these to agree, so
+while @thm-linear-maps-isomorphic-to-matrices gives \( \dim \Lin{X, F} = \dim X \). A bijection that respects addition and scalars forces these to agree, so
 \[
 \dim X = (\dim V)(\dim W).
 \]
@@ -324,7 +324,7 @@ Compute the dimension of each space. The field is \( F \) throughout.
 1. \( \cM(F^4, F^5; F^3) \).
 2. \( \cM(F^2, F^2, F^2; F^2) \).
 3. \( \cM(M_2(F), F^3; F) \).
-4. \( \cM(F^n; W) \) for \( \dim W = m \), and the space \( \cL(F^n, W) \). Compare.
+4. \( \cM(F^n; W) \) for \( \dim W = m \), and the space \( \Lin{F^n, W} \). Compare.
 :::
 :::
 

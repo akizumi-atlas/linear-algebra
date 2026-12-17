@@ -4,12 +4,12 @@ Section 4 found two ways for diagonalization to fail. The field can be too small
 
 ## Triangular matrices and chains of invariant subspaces
 
-As in Section 2, start with the wish and unwind it. Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( T \in \cL(V) \). Column \( j \) of \( \mtx{T}{\sB}{\sB} \) holds the coordinates of \( T\v_j \) (@def-matrix-of-linear-map). The matrix is upper triangular when every entry below the diagonal is \( 0 \) (@def-upper-triangular), that is, when \( T\v_j \) is a combination of \( \v_1, \dots, \v_j \) only. So the first basis vector must be sent to a multiple of itself, the second into the plane of the first two, and so on. In the language of Section 1, each of the growing spans must be invariant. Chapter 2 proved this as an exercise (@exr-matrix-of-a-map-c1), where the word *invariant* was introduced just for that problem; here it is again, with one more piece of information about the diagonal.
+As in Section 2, start with the wish and unwind it. Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( T \in \Lin{V} \). Column \( j \) of \( \mtx{T}{\sB}{\sB} \) holds the coordinates of \( T\v_j \) (@def-matrix-of-linear-map). The matrix is upper triangular when every entry below the diagonal is \( 0 \) (@def-upper-triangular), that is, when \( T\v_j \) is a combination of \( \v_1, \dots, \v_j \) only. So the first basis vector must be sent to a multiple of itself, the second into the plane of the first two, and so on. In the language of Section 1, each of the growing spans must be invariant. Chapter 2 proved this as an exercise (@exr-matrix-of-a-map-c1), where the word *invariant* was introduced just for that problem; here it is again, with one more piece of information about the diagonal.
 
 ::: {#thm-triangular-iff-flag}
 [Triangular Matrices and Chains of Invariant Subspaces]
 
-Let \( V \) be finite-dimensional with basis \( \sB = (\v_1, \dots, \v_n) \), let \( T \in \cL(V) \), and put \( U_0 = \{\0\} \) and \( U_k = \Span(\v_1, \dots, \v_k) \) for \( 1 \le k \le n \). The following are equivalent:
+Let \( V \) be finite-dimensional with basis \( \sB = (\v_1, \dots, \v_n) \), let \( T \in \Lin{V} \), and put \( U_0 = \{\0\} \) and \( U_k = \Span(\v_1, \dots, \v_k) \) for \( 1 \le k \le n \). The following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \mtx{T}{\sB}{\sB} \) is upper triangular;
@@ -39,7 +39,7 @@ The operators for which such a basis exists deserve a name.
 ::: {#def-triangularizable}
 [Triangularizable]
 
-Let \( V \) be a finite-dimensional vector space over \( F \). An operator \( T \in \cL(V) \) is **triangularizable over \( F \)** if there **exists** a basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular. A matrix \( \A \in M_n(F) \) is **triangularizable over \( F \)** if there **exist** an **invertible** \( \P \in M_n(F) \) and an upper triangular \( \U \in M_n(F) \) with \( \P^{-1}\A \P = \U \).
+Let \( V \) be a finite-dimensional vector space over \( F \). An operator \( T \in \Lin{V} \) is **triangularizable over \( F \)** if there **exists** a basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular. A matrix \( \A \in M_n(F) \) is **triangularizable over \( F \)** if there **exist** an **invertible** \( \P \in M_n(F) \) and an upper triangular \( \U \in M_n(F) \) with \( \P^{-1}\A \P = \U \).
 :::
 
 As for diagonalizability, \( \A \) is triangularizable over \( F \) exactly when \( T_{\A} \) is, by @thm-similar-iff-same-operator.
@@ -73,7 +73,7 @@ If \( T \) has a triangular matrix, its characteristic polynomial is a product o
 ::: {#thm-triangularization}
 [Triangularization Theorem]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \). Then \( T \) is triangularizable over \( F \) if and only if \( p_T \) splits over \( F \). The same holds for \( \A \in M_n(F) \) and \( p_{\A} \).
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \). Then \( T \) is triangularizable over \( F \) if and only if \( p_T \) splits over \( F \). The same holds for \( \A \in M_n(F) \) and \( p_{\A} \).
 :::
 
 ::: {.idea}
@@ -137,7 +137,7 @@ A diagonalization displays the eigenvalues. A triangularization does too, with t
 ::: {#thm-diagonal-of-triangular-form}
 [The Diagonal of a Triangular Form]
 
-Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), \( T \in \cL(V) \), and let \( \sB \) be a basis with \( \mtx{T}{\sB}{\sB} \) upper triangular, with diagonal entries \( d_1, \dots, d_n \). Then:
+Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), \( T \in \Lin{V} \), and let \( \sB \) be a basis with \( \mtx{T}{\sB}{\sB} \) upper triangular, with diagonal entries \( d_1, \dots, d_n \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( p_T = (x - d_1)(x - d_2)\cdots(x - d_n) \);
@@ -318,7 +318,7 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \), and let \( \P^{-1}\A \P = \U \) be upp
 :::: {#exr-triangularization-c1}
 [C1: A second proof of Cayley–Hamilton]
 
-Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \) have a basis \( \sB = (\v_1, \dots, \v_n) \) with \( \mtx{T}{\sB}{\sB} \) upper triangular, with diagonal entries \( d_1, \dots, d_n \). Let \( U_0 = \{\0\} \) and \( U_k = \Span(\v_1, \dots, \v_k) \).
+Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \) have a basis \( \sB = (\v_1, \dots, \v_n) \) with \( \mtx{T}{\sB}{\sB} \) upper triangular, with diagonal entries \( d_1, \dots, d_n \). Let \( U_0 = \{\0\} \) and \( U_k = \Span(\v_1, \dots, \v_k) \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( S_k = (T - d_1\,\id_V)(T - d_2\,\id_V)\cdots(T - d_k\,\id_V) \). Prove by induction on \( k \) that \( S_k(U_k) = \{\0\} \) for \( 1 \le k \le n \).

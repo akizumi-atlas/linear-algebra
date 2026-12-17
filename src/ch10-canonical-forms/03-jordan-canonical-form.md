@@ -29,7 +29,7 @@ A **Jordan matrix** is a matrix of the form
 \[
 \J = \J_{k_1}(\lambda_1) \oplus \J_{k_2}(\lambda_2) \oplus \dots \oplus \J_{k_m}(\lambda_m)
 \]
-for some \( m \ge 1 \), sizes \( k_i \ge 1 \) and scalars \( \lambda_i \in F \), **not** assumed distinct. Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \) and \( T \in \cL(V) \). A **Jordan form** of \( T \) is a Jordan matrix \( \J \) with \( \mtx{T}{\sB}{\sB} = \J \) for **some** basis \( \sB \) of \( V \); such a basis is called a **Jordan basis** for \( T \). For \( \A \in M_n(F) \), a **Jordan form** of \( \A \) is a Jordan matrix \( \J \) with \( \A \sim \J \).
+for some \( m \ge 1 \), sizes \( k_i \ge 1 \) and scalars \( \lambda_i \in F \), **not** assumed distinct. Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \) and \( T \in \Lin{V} \). A **Jordan form** of \( T \) is a Jordan matrix \( \J \) with \( \mtx{T}{\sB}{\sB} = \J \) for **some** basis \( \sB \) of \( V \); such a basis is called a **Jordan basis** for \( T \). For \( \A \in M_n(F) \), a **Jordan form** of \( \A \) is a Jordan matrix \( \J \) with \( \A \sim \J \).
 :::
 
 In words: the matrix is block diagonal (@def-block-diagonal), and each diagonal block is a single Jordan block. Different blocks may carry the same eigenvalue or different ones, and the sizes may repeat. A Jordan basis is a basis that is a concatenation of Jordan chains, one chain per block. The two descriptions match for \( \A \in M_n(F) \) and \( T = T_{\A} \), by @thm-similar-iff-same-operator.
@@ -59,7 +59,7 @@ In words: the matrix is block diagonal (@def-block-diagonal), and each diagonal 
 ::: {#thm-jordan-canonical-form}
 [Jordan Canonical Form Theorem]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \).
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. **(Existence)** \( T \) has a Jordan form if and only if \( p_T \) splits over \( F \).
@@ -85,7 +85,7 @@ Existence is an assembly of the two previous sections, in three steps. ① Split
 T|_{G_i} = \lambda_i\,\id_{G_i} + N_i, \qquad N_i = (T - \lambda_i\,\id_V)|_{G_i} \text{ nilpotent}.
 \]
 
-**Step 2. One eigenvalue at a time.** Fix \( i \). By @thm-nilpotent-structure applied to \( N_i \in \cL(G_i) \), there is a basis \( \sB_i \) of \( G_i \), a concatenation of Jordan chains of \( N_i \), with
+**Step 2. One eigenvalue at a time.** Fix \( i \). By @thm-nilpotent-structure applied to \( N_i \in \Lin{G_i} \), there is a basis \( \sB_i \) of \( G_i \), a concatenation of Jordan chains of \( N_i \), with
 \[
 \mtx{N_i}{\sB_i}{\sB_i} = \J_{k_{i1}}(0) \oplus \dots \oplus \J_{k_{i r_i}}(0), \qquad \textstyle\sum_{l} k_{il} = a_i .
 \]
@@ -152,7 +152,7 @@ The Jordan form makes every invariant of Chapter 9 visible at a glance.
 ::: {#cor-jordan-invariants}
 [Invariants from the Jordan Form]
 
-Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), let \( T \in \cL(V) \) with \( p_T \) split, let \( \J \) be a Jordan form of \( T \), and let \( \lambda \in F \). Then:
+Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), let \( T \in \Lin{V} \) with \( p_T \) split, let \( \J \) be a Jordan form of \( T \), and let \( \lambda \in F \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( a_T(\lambda) \) is the **sum of the sizes** of the \( \lambda \)-blocks of \( \J \); in particular \( \lambda \in \spec(T) \) if and only if \( \J \) has a \( \lambda \)-block;

@@ -13,7 +13,7 @@ The other half, that **every** eigenvalue of \( q(T) \) arises this way, can fai
 ::: {#thm-spectral-mapping}
 [Spectral Mapping Theorem]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \). Suppose \( p_T \) splits over \( F \), say
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \). Suppose \( p_T \) splits over \( F \), say
 \[
 p_T(x) = (x - \lambda_1)(x - \lambda_2)\cdots(x - \lambda_n),
 \]
@@ -351,7 +351,7 @@ For \( k = 1 \) this is \( \frac15\begin{pmatrix} 8 - 3 & 8 + 2 \\ 12 + 3 & 12 -
 ::::
 
 ::: {.solution}
-(a) If \( V \) is finite-dimensional with \( \dim V = n \ge 1 \), \( T \in \cL(V) \), and \( p_T = \prod_{i=1}^{n}(x - \lambda_i) \) splits over \( F \), then for every \( q \in F[x] \), \( p_{q(T)} = \prod_i (x - q(\lambda_i)) \) and \( \spec(q(T)) = q(\spec(T)) \) (@thm-spectral-mapping).
+(a) If \( V \) is finite-dimensional with \( \dim V = n \ge 1 \), \( T \in \Lin{V} \), and \( p_T = \prod_{i=1}^{n}(x - \lambda_i) \) splits over \( F \), then for every \( q \in F[x] \), \( p_{q(T)} = \prod_i (x - q(\lambda_i)) \) and \( \spec(q(T)) = q(\spec(T)) \) (@thm-spectral-mapping).
 
 (b) False. The rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) has no real eigenvalue, while \( \R^2 = -\I \) has the real eigenvalue \( -1 \).
 

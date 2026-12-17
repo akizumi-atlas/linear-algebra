@@ -113,10 +113,10 @@ The Quick check used a \( 2 \times 2 \) determinant on an array of coefficients,
 
 Write out the identification for the case at hand. Fix bases \( \sE = (\e_1, \dots, \e_m) \) of \( V \) and \( \sF = (\f_1, \dots, \f_n) \) of \( W \), and let \( (\varphi_1, \dots, \varphi_n) \) be the basis of \( W^{*} \) dual to \( \sF \) (@thm-dual-basis). The map
 \[
-V \times W \to \cL(W^{*}, V),
+V \times W \to \Lin{W^{*}, V},
 \qquad (\v, \w) \mapsto \bigl(\varphi \mapsto \varphi(\w)\,\v\bigr),
 \]
-is bilinear in \( (\v, \w) \), so by @def-tensor-product it induces a linear \( \Theta \colon V \otimes W \to \cL(W^{*}, V) \). It sends \( \e_i \otimes \f_j \) to the map \( \varphi_k \mapsto \delta_{jk}\e_i \), whose matrix from \( (\varphi_1, \dots, \varphi_n) \) to \( \sE \) is the matrix unit \( \E_{ij} \). The matrix units are a basis of \( M_{m \times n}(\nC) \) and taking the matrix of a map in fixed bases is an isomorphism (@thm-linear-maps-isomorphic-to-matrices), so \( \Theta \) carries a basis to a basis and is itself an isomorphism. It is @thm-tensor-hom-iso with the two factors in the other order and \( W \) identified with \( W^{**} \) (@thm-evaluation-natural), and for coordinate spaces it is §02's matrix model @thm-tensor-fn-matrices; the letter is shared for that reason. What matters below is the consequence: the matrix of \( \Theta(\z) \) is the array of coefficients of \( \z \) in the basis \( (\e_i \otimes \f_j) \).
+is bilinear in \( (\v, \w) \), so by @def-tensor-product it induces a linear \( \Theta \colon V \otimes W \to \Lin{W^{*}, V} \). It sends \( \e_i \otimes \f_j \) to the map \( \varphi_k \mapsto \delta_{jk}\e_i \), whose matrix from \( (\varphi_1, \dots, \varphi_n) \) to \( \sE \) is the matrix unit \( \E_{ij} \). The matrix units are a basis of \( M_{m \times n}(\nC) \) and taking the matrix of a map in fixed bases is an isomorphism (@thm-linear-maps-isomorphic-to-matrices), so \( \Theta \) carries a basis to a basis and is itself an isomorphism. It is @thm-tensor-hom-iso with the two factors in the other order and \( W \) identified with \( W^{**} \) (@thm-evaluation-natural), and for coordinate spaces it is §02's matrix model @thm-tensor-fn-matrices; the letter is shared for that reason. What matters below is the consequence: the matrix of \( \Theta(\z) \) is the array of coefficients of \( \z \) in the basis \( (\e_i \otimes \f_j) \).
 
 ::: {#thm-schmidt-decomposition}
 [Schmidt Decomposition]
@@ -383,7 +383,7 @@ Let \( V \) and \( W \) be complex inner product spaces with \( \dim V = m \) an
 ::: {#exr-tensors-in-quantum-mechanics-c1}
 [C1: Acting on one part at a time]
 
-Let \( S \in \cL(V) \) and \( T \in \cL(W) \) be unitary, and let \( \z \in V \otimes W \) be non-zero.
+Let \( S \in \Lin{V} \) and \( T \in \Lin{W} \) be unitary, and let \( \z \in V \otimes W \) be non-zero.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( (S \otimes T)(\z) \) has the same Schmidt coefficients, and hence the same Schmidt rank, as \( \z \).

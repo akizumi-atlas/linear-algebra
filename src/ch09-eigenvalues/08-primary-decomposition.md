@@ -15,7 +15,7 @@ with \( p_1, \dots, p_k \) **distinct** monic irreducible polynomials and expone
 ::: {#thm-primary-decomposition}
 [Primary Decomposition Theorem]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), let \( T \in \cL(V) \), and let \( m_T = p_1^{e_1} \cdots p_k^{e_k} \), where \( p_1, \dots, p_k \) are distinct monic irreducible polynomials and \( e_i \ge 1 \). Put
+Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and let \( m_T = p_1^{e_1} \cdots p_k^{e_k} \), where \( p_1, \dots, p_k \) are distinct monic irreducible polynomials and \( e_i \ge 1 \). Put
 \[
 V_i \coloneqq \ker p_i(T)^{e_i} \qquad (i = 1, \dots, k).
 \]
@@ -41,7 +41,7 @@ In words: (a) every vector is **uniquely** a sum of pieces, one from each \( V_i
 (a) and (d). These follow from the kernel splitting lemma, applied one factor at a time.
 
 ::: {.claim}
-Let \( U \) be a vector space over \( F \), let \( R \in \cL(U) \), and let \( q_1, \dots, q_r \in F[x] \) be pairwise coprime with \( (q_1 \cdots q_r)(R) = 0 \). Then \( U = \ker q_1(R) \oplus \dots \oplus \ker q_r(R) \), and for each \( i \) the projection of \( U \) onto \( \ker q_i(R) \) along the sum of the other summands is \( g_i(R) \) for some \( g_i \in F[x] \).
+Let \( U \) be a vector space over \( F \), let \( R \in \Lin{U} \), and let \( q_1, \dots, q_r \in F[x] \) be pairwise coprime with \( (q_1 \cdots q_r)(R) = 0 \). Then \( U = \ker q_1(R) \oplus \dots \oplus \ker q_r(R) \), and for each \( i \) the projection of \( U \) onto \( \ker q_i(R) \) along the sum of the other summands is \( g_i(R) \) for some \( g_i \in F[x] \).
 :::
 
 ::: {.proof}
@@ -53,7 +53,7 @@ U = \ker q_1(R) \oplus W, \qquad W \coloneqq \ker q(R),
 \]
 with the projections onto the two summands along each other equal to \( (bq)(R) \) and \( (aq_1)(R) \).
 
-The subspace \( W \) is \( R \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)); write \( S = R|_W \). Because \( W \) is \( R \)-invariant, \( S^{j}\w = R^{j}\w \) for every \( j \ge 0 \) and \( \w \in W \), hence \( g(S)\w = g(R)\w \) for every \( g \in F[x] \). In particular \( q(S) = 0 \). By the induction hypothesis applied to \( W \), \( S \in \cL(W) \) and \( q_2, \dots, q_r \),
+The subspace \( W \) is \( R \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)); write \( S = R|_W \). Because \( W \) is \( R \)-invariant, \( S^{j}\w = R^{j}\w \) for every \( j \ge 0 \) and \( \w \in W \), hence \( g(S)\w = g(R)\w \) for every \( g \in F[x] \). In particular \( q(S) = 0 \). By the induction hypothesis applied to \( W \), \( S \in \Lin{W} \) and \( q_2, \dots, q_r \),
 \[
 W = \ker q_2(S) \oplus \dots \oplus \ker q_r(S),
 \]
@@ -125,7 +125,7 @@ The second block has trace \( 0 \) and determinant \( -4 + 5 = 1 \), so its char
 :::
 
 ::: {.check}
-Let \( T \in \cL(V) \), \( V \ne \{\0\} \) finite-dimensional over \( \nQ \), satisfy \( T^3 = T^2 \) but \( T^2 \ne T \). Which polynomials can \( m_T \) be? What are the pieces of the primary decomposition?
+Let \( T \in \Lin{V} \), \( V \ne \{\0\} \) finite-dimensional over \( \nQ \), satisfy \( T^3 = T^2 \) but \( T^2 \ne T \). Which polynomials can \( m_T \) be? What are the pieces of the primary decomposition?
 :::
 
 ::: {.solution}
@@ -139,7 +139,7 @@ When every \( p_i \) is linear and every \( e_i = 1 \), the pieces are kernels o
 ::: {#thm-diagonalizable-iff-minimal-distinct-linear}
 [Diagonalizability via the Minimal Polynomial]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( T \in \cL(V) \). The following are equivalent:
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( T \in \Lin{V} \). The following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is diagonalizable;
@@ -197,7 +197,7 @@ The criterion in terms of a single annihilating polynomial passes easily to smal
 ::: {#cor-restriction-diagonalizable}
 [Restrictions of Diagonalizable Operators]
 
-Let \( V \) be finite-dimensional, \( T \in \cL(V) \) diagonalizable, and \( U \) a \( T \)-invariant subspace. Then \( T|_U \) is diagonalizable. Moreover \( U = \bigoplus_{\lambda \in \spec(T)} \big(U \cap E_\lambda(T)\big) \).
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \) diagonalizable, and \( U \) a \( T \)-invariant subspace. Then \( T|_U \) is diagonalizable. Moreover \( U = \bigoplus_{\lambda \in \spec(T)} \big(U \cap E_\lambda(T)\big) \).
 :::
 
 ::: {.proof}
@@ -221,7 +221,7 @@ On the \( i \)-th piece, \( T|_{V_i} = \lambda_i\,\id_{V_i} + N_i \), where \( N
 ::: {#cor-primary-components-dimension}
 [Dimensions of the Primary Components]
 
-Let \( V \) be finite-dimensional with \( \dim V \ge 1 \), \( T \in \cL(V) \), and suppose \( p_T \) splits over \( F \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) and \( m_T = \prod_i (x - \lambda_i)^{s_i} \). Let \( V_i = \ker(T - \lambda_i\id_V)^{s_i} \). Then
+Let \( V \) be finite-dimensional with \( \dim V \ge 1 \), \( T \in \Lin{V} \), and suppose \( p_T \) splits over \( F \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) and \( m_T = \prod_i (x - \lambda_i)^{s_i} \). Let \( V_i = \ker(T - \lambda_i\id_V)^{s_i} \). Then
 \[
 p_{T|_{V_i}} = (x - \lambda_i)^{\dim V_i} \qquad \text{and} \qquad \dim V_i = a_T(\lambda_i) .
 \]
@@ -378,7 +378,7 @@ Let \( p \) be a prime and \( \A \in M_n(\nF_p) \), \( n \ge 1 \), with \( \A^p 
 :::: {#exr-primary-decomposition-c2}
 [C2: Irreducible minimal polynomials]
 
-Let \( V \ne \{\0\} \) be finite-dimensional, \( T \in \cL(V) \), and suppose \( m_T \) is **irreducible**, of degree \( d \). For \( \v \in V \), let \( W_\v = \{ q(T)\v : q \in F[x] \} \).
+Let \( V \ne \{\0\} \) be finite-dimensional, \( T \in \Lin{V} \), and suppose \( m_T \) is **irreducible**, of degree \( d \). For \( \v \in V \), let \( W_\v = \{ q(T)\v : q \in F[x] \} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( W_\v \) is the smallest \( T \)-invariant subspace of \( V \) containing \( \v \).

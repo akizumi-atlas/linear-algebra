@@ -17,7 +17,7 @@ using \( (\A\tp\b)\tp = \b\tp \A \) (@thm-transpose-properties). So "move, then 
 ::: {#def-dual-map}
 [Dual Map]
 
-Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \in \cL(V, W) \). The **dual map** of \( T \) is the map
+Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \in \Lin{V, W} \). The **dual map** of \( T \) is the map
 \[
 T' \colon W^{*} \to V^{*}, \qquad T'(\psi) \coloneqq \psi T = \psi \circ T .
 \]
@@ -30,7 +30,7 @@ In words, clause by clause:
 - The formula \( (T'\psi)(\v) = \psi(T\v) \) has two steps: to measure \( \v \) with \( T'\psi \), send \( \v \) to \( W \) with \( T \), then apply \( \psi \) there.
 - No basis and no finite dimension are involved.
 
-**Well-definedness.** Two things must be checked. First, \( T'\psi \) must lie in \( V^{*} \): it is the composite of the linear maps \( T \colon V \to W \) and \( \psi \colon W \to F \), so it is linear by @thm-composition-linear (a). Second, \( T' \) should be linear, so that \( T' \in \cL(W^{*}, V^{*}) \). By the distributive laws in @thm-composition-linear (d), for \( \psi_1, \psi_2 \in W^{*} \) and \( c \in F \),
+**Well-definedness.** Two things must be checked. First, \( T'\psi \) must lie in \( V^{*} \): it is the composite of the linear maps \( T \colon V \to W \) and \( \psi \colon W \to F \), so it is linear by @thm-composition-linear (a). Second, \( T' \) should be linear, so that \( T' \in \Lin{W^{*}, V^{*}} \). By the distributive laws in @thm-composition-linear (d), for \( \psi_1, \psi_2 \in W^{*} \) and \( c \in F \),
 \[
 \begin{aligned}
 T'(\psi_1 + \psi_2) &= (\psi_1 + \psi_2)T = \psi_1T + \psi_2T = T'\psi_1 + T'\psi_2, \\
@@ -83,10 +83,10 @@ The first payoff is that duals behave well under the operations on maps, with on
 Let \( U, V, W \) be vector spaces over \( F \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For \( S, T \in \cL(V, W) \) and \( a, b \in F \), \( (aS + bT)' = aS' + bT' \).
-2. For \( T \in \cL(U, V) \) and \( S \in \cL(V, W) \), \( (ST)' = T'S' \).
+1. For \( S, T \in \Lin{V, W} \) and \( a, b \in F \), \( (aS + bT)' = aS' + bT' \).
+2. For \( T \in \Lin{U, V} \) and \( S \in \Lin{V, W} \), \( (ST)' = T'S' \).
 3. \( (\id_V)' = \id_{V^{*}} \).
-4. If \( T \in \cL(V, W) \) is invertible, then \( T' \) is invertible and \( (T')^{-1} = (T^{-1})' \).
+4. If \( T \in \Lin{V, W} \) is invertible, then \( T' \) is invertible and \( (T')^{-1} = (T^{-1})' \).
 :::
 :::
 
@@ -109,14 +109,14 @@ Hence \( (ST)' = T'S' \).
 
 (c) This is @exm-dual-map-examples (d).
 
-(d) Suppose \( T \) is invertible with inverse \( T^{-1} \in \cL(W, V) \). By (b) and (c),
+(d) Suppose \( T \) is invertible with inverse \( T^{-1} \in \Lin{W, V} \). By (b) and (c),
 \[
 T'(T^{-1})' = (T^{-1}T)' = (\id_V)' = \id_{V^{*}}, \qquad (T^{-1})'T' = (TT^{-1})' = (\id_W)' = \id_{W^{*}} .
 \]
 The map \( (T^{-1})' \) is linear, so by @def-invertible-linear-map \( T' \) is invertible with inverse \( (T^{-1})' \). This proves the theorem.
 :::
 
-Part (a) says that \( T \mapsto T' \) is itself a linear map \( \cL(V, W) \to \cL(W^{*}, V^{*}) \). Part (b) is the reversal of the warning. Parts (c) and (d) say that dualizing turns isomorphisms into isomorphisms, so isomorphic spaces have isomorphic duals.
+Part (a) says that \( T \mapsto T' \) is itself a linear map \( \Lin{V, W} \to \Lin{W^{*}, V^{*}} \). Part (b) is the reversal of the warning. Parts (c) and (d) say that dualizing turns isomorphisms into isomorphisms, so isomorphic spaces have isomorphic duals.
 
 ## The matrix of the dual map
 
@@ -125,7 +125,7 @@ Now we fix bases and compute. Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of 
 ::: {#thm-matrix-of-dual-map}
 [The Matrix of the Dual Map Is the Transpose]
 
-Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), with ordered bases \( \sB \) of \( V \) and \( \sC \) of \( W \), and let \( \sB^{*} \) and \( \sC^{*} \) be their dual bases. For every \( T \in \cL(V, W) \),
+Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), with ordered bases \( \sB \) of \( V \) and \( \sC \) of \( W \), and let \( \sB^{*} \) and \( \sC^{*} \) be their dual bases. For every \( T \in \Lin{V, W} \),
 \[
 \mtx{T'}{\sC^{*}}{\sB^{*}} = \left(\mtx{T}{\sB}{\sC}\right)\tp .
 \]
@@ -199,7 +199,7 @@ The kernel and image of \( T' \) are subspaces of \( W^{*} \) and \( V^{*} \). T
 ::: {#thm-kernel-image-dual-map}
 [Kernel and Image of the Dual Map]
 
-Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \in \cL(V, W) \).
+Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \in \Lin{V, W} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \ker T' = (\im T)^{0} \).
@@ -266,7 +266,7 @@ Counting dimensions in the proof of @thm-kernel-image-dual-map already gave \( \
 [Rank of the Dual Map]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), and \( T \in \cL(V, W) \). Then \( \rank T' = \rank T \).
+1. Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), and \( T \in \Lin{V, W} \). Then \( \rank T' = \rank T \).
 2. For every \( \A \in M_{m \times n}(F) \), \( \rank \A\tp = \rank \A \). Equivalently, \( \dim \row(\A) = \dim \col(\A) \): **row rank equals column rank**.
 :::
 :::
@@ -294,7 +294,7 @@ The dictionary also swaps injective and surjective.
 ::: {#cor-injective-iff-dual-surjective}
 [Injective and Surjective Swap Under Duality]
 
-Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), and \( T \in \cL(V, W) \). Then:
+Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), and \( T \in \Lin{V, W} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is surjective if and only if \( T' \) is injective;
@@ -323,7 +323,7 @@ which points **forward** again, because we reversed twice.
 ::: {#thm-evaluation-natural}
 [The Evaluation Map Is Natural]
 
-Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \in \cL(V, W) \). Then
+Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \in \Lin{V, W} \). Then
 \[
 T''\,\ev_V = \ev_W\,T .
 \]
@@ -367,11 +367,11 @@ No such statement holds for \( V \cong V^{*} \). Suppose that for every finite-d
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define the dual map \( T' \) of \( T \in \cL(V, W) \), including its domain and codomain.
+1. Define the dual map \( T' \) of \( T \in \Lin{V, W} \), including its domain and codomain.
 2. State the relation between \( \mtx{T'}{\sC^{*}}{\sB^{*}} \) and \( \mtx{T}{\sB}{\sC} \), with its hypotheses.
 3. True or false: \( (ST)' = S'T' \) whenever \( ST \) is defined. Justify your answer.
 4. True or false: \( \ker T' = (\ker T)^{0} \) for every linear map between finite-dimensional spaces. Justify your answer.
-5. True or false: for \( T \in \cL(\nR^4, \nR^3) \), the dual map \( T' \) is never surjective. Justify your answer.
+5. True or false: for \( T \in \Lin{\nR^4, \nR^3} \), the dual map \( T' \) is never surjective. Justify your answer.
 6. Name the two tools combined to prove \( \rank T' = \rank T \).
 :::
 :::
@@ -448,7 +448,7 @@ The reversal of order is now explained: it is the reversal of arrows under duali
 [C1: The Fredholm alternative]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( V, W \) be finite-dimensional, \( T \in \cL(V, W) \) and \( \w \in W \). Prove that \( T\v = \w \) has a solution \( \v \in V \) if and only if \( \psi(\w) = 0 \) for every \( \psi \in \ker T' \).
+1. Let \( V, W \) be finite-dimensional, \( T \in \Lin{V, W} \) and \( \w \in W \). Prove that \( T\v = \w \) has a solution \( \v \in V \) if and only if \( \psi(\w) = 0 \) for every \( \psi \in \ker T' \).
 2. Deduce: for \( \A \in M_{m \times n}(F) \) and \( \b \in F^m \), the system \( \A\x = \b \) is consistent if and only if \( \y\tp\b = 0 \) for every \( \y \in F^m \) with \( \A\tp\y = \0 \).
 3. Let \( \A = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix} \). Find a single linear condition on \( \b = (b_1, b_2, b_3) \in \nR^3 \) that is equivalent to consistency of \( \A\x = \b \).
 :::
@@ -478,7 +478,7 @@ In words, the system \( x_1 + kx_2 = b_k \) (\( k = 1, 2, 3 \)) asks for a line 
 ::: {#exr-dual-map-c2}
 [C2: Invariant subspaces and annihilators]
 
-Let \( V \) be finite-dimensional, \( T \in \cL(V) \), and \( U \) a subspace of \( V \). Recall that \( U \) is **\( T \)-invariant** if \( T\u \in U \) for every \( \u \in U \). Prove that \( U \) is \( T \)-invariant if and only if \( U^{0} \) is \( T' \)-invariant.
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace of \( V \). Recall that \( U \) is **\( T \)-invariant** if \( T\u \in U \) for every \( \u \in U \). Prove that \( U \) is \( T \)-invariant if and only if \( U^{0} \) is \( T' \)-invariant.
 :::
 
 ::: {.solution}
@@ -490,7 +490,7 @@ Let \( V \) be finite-dimensional, \( T \in \cL(V) \), and \( U \) a subspace of
 ::: {#exr-dual-map-c3}
 [C3: Duality without finite dimension]
 
-Let \( V \) and \( W \) be arbitrary vector spaces over \( F \), and \( T \in \cL(V, W) \).
+Let \( V \) and \( W \) be arbitrary vector spaces over \( F \), and \( T \in \Lin{V, W} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if \( T \) is surjective, then \( T' \) is injective.

@@ -122,7 +122,7 @@ That last observation is the whole theorem. When \( k \) equals \( \dim V \), th
 ::: {#thm-det-is-top-exterior}
 [The Determinant Is the Top Exterior Power]
 
-Let \( V \) be a vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \). Then \( \dim \Lambda^nV = 1 \), and \( \Lambda^nT \) is multiplication by \( \det T \):
+Let \( V \) be a vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \). Then \( \dim \Lambda^nV = 1 \), and \( \Lambda^nT \) is multiplication by \( \det T \):
 \[
 \Lambda^{n}T(\omega) = (\det T)\,\omega
 \qquad \text{for every } \omega \in \Lambda^{n}V .
@@ -187,7 +187,7 @@ It is worth saying plainly, because the temptation to oversell a slick construct
 ::: {#cor-det-multiplicative-again}
 [Multiplicativity and Invertibility, from Functoriality]
 
-Let \( \dim V = n \ge 1 \) and \( S, T \in \cL(V) \).
+Let \( \dim V = n \ge 1 \) and \( S, T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \det(ST) = \det S \, \det T \), and \( \det \id_V = 1 \).
@@ -348,7 +348,7 @@ This is @thm-laplace-expansion (a). The row version follows from it by @thm-det-
 1. State the defining property of \( \Lambda^kT \), and say why a rule given on wedges needs an argument before it defines a map.
 2. State @thm-det-is-top-exterior.
 3. Name one thing this section's construction of the determinant adds to Chapter 7's, and one thing it does not.
-4. True or false: for every \( T \in \cL(V) \) and every \( k \), the map \( \Lambda^kT \) is multiplication by a scalar. Justify your answer.
+4. True or false: for every \( T \in \Lin{V} \) and every \( k \), the map \( \Lambda^kT \) is multiplication by a scalar. Justify your answer.
 5. What are the coordinates of \( \v_1 \wedge \dots \wedge \v_k \) in \( \Lambda^kF^n \), in the basis \( (\e_I) \)?
 :::
 ::::
@@ -356,7 +356,7 @@ This is @thm-laplace-expansion (a). The row version follows from it by @thm-det-
 ::: {.solution}
 (a) \( \Lambda^kT \) is the unique linear map \( \Lambda^kV \to \Lambda^kW \) with \( \Lambda^kT(\v_1 \wedge \dots \wedge \v_k) = T\v_1 \wedge \dots \wedge T\v_k \) (@def-exterior-power-of-map). An element of \( \Lambda^kV \) has many expressions as a sum of wedges, so a rule stated on wedges might assign two different values to one element; the universal property of @def-exterior-power removes the danger by producing the map from an alternating multilinear map upstairs.
 
-(b) If \( \dim V = n \ge 1 \) and \( T \in \cL(V) \), then \( \dim \Lambda^nV = 1 \) and \( \Lambda^nT(\omega) = (\det T)\omega \) for every \( \omega \in \Lambda^nV \).
+(b) If \( \dim V = n \ge 1 \) and \( T \in \Lin{V} \), then \( \dim \Lambda^nV = 1 \) and \( \Lambda^nT(\omega) = (\det T)\omega \) for every \( \omega \in \Lambda^nV \).
 
 (c) It adds that the determinant is the induced map on a line, so that no basis and no similarity-invariance argument is needed to define \( \det T \), and multiplicativity becomes @thm-exterior-power-functorial. It does not add a new value, a new method of computation, or any improvement to \( \det \A\tp = \det \A \).
 
@@ -402,7 +402,7 @@ and the same for the other three: \( \det \A_{\{1,2,4\}} = \det \A_{\{1,3,4\}} =
 ::: {#exr-determinant-as-top-exterior-power-b3}
 [B3: Determinant of an inverse]
 
-Let \( \dim V = n \ge 1 \) and let \( T \in \cL(V) \) be invertible. Using @thm-exterior-power-functorial and @thm-det-is-top-exterior, and no formula for the determinant, prove that \( \Lambda^nT \) is invertible and that \( \det(T^{-1}) = (\det T)^{-1} \).
+Let \( \dim V = n \ge 1 \) and let \( T \in \Lin{V} \) be invertible. Using @thm-exterior-power-functorial and @thm-det-is-top-exterior, and no formula for the determinant, prove that \( \Lambda^nT \) is invertible and that \( \det(T^{-1}) = (\det T)^{-1} \).
 :::
 
 ::: {.solution}

@@ -107,7 +107,7 @@ Applying a linear map to a parallelepiped gives another parallelepiped: by linea
 ::: {#thm-det-volume-scaling}
 [Linear Maps Scale Volume by \( \lvert \det \rvert \)]
 
-Let \( T \in \cL(\nR^n) \) and \( \a_1, \dots, \a_n \in \nR^n \). Then
+Let \( T \in \Lin{\nR^n} \) and \( \a_1, \dots, \a_n \in \nR^n \). Then
 \[
 \vol(T\a_1, \dots, T\a_n) = \lvert \det T \rvert \cdot \vol(\a_1, \dots, \a_n).
 \]
@@ -260,7 +260,7 @@ An invertible operator carries each basis to a basis. Does it keep the orientati
 ::: {#prp-orientation-preserving}
 [Determinant Sign and Orientation]
 
-Let \( V \) be a vector space over \( \nR \) with \( \dim V = n \ge 1 \), let \( T \in \cL(V) \) be invertible, and let \( \sB = (\v_1, \dots, \v_n) \) be any basis of \( V \). Then \( T\sB = (T\v_1, \dots, T\v_n) \) is a basis of \( V \), and
+Let \( V \) be a vector space over \( \nR \) with \( \dim V = n \ge 1 \), let \( T \in \Lin{V} \) be invertible, and let \( \sB = (\v_1, \dots, \v_n) \) be any basis of \( V \). Then \( T\sB = (T\v_1, \dots, T\v_n) \) is a basis of \( V \), and
 \[
 \mtx{\id}{T\sB}{\sB} = \mtx{T}{\sB}{\sB}.
 \]

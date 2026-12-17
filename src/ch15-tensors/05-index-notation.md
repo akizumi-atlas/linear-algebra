@@ -32,7 +32,7 @@ and the evaluation of a functional on a vector is \( \xi(\v) = \xi_i v^i \). The
 
 **Examples.**
 
-1. **Type \( (1,1) \): an operator.** If \( t \in T^1_1(V) \) corresponds to \( S \in \cL(V) \) under @thm-tensor-hom-iso, then \( T^i_j \) is the \( (i, j) \) entry of \( \mtx{S}{\sB}{\sB} \): the tensor \( \v_i \otimes \varphi^j \) is the operator \( \u \mapsto \varphi^j(\u)\v_i \), whose matrix is \( \E_{ij} \). Upper index = row, lower index = column.
+1. **Type \( (1,1) \): an operator.** If \( t \in T^1_1(V) \) corresponds to \( S \in \Lin{V} \) under @thm-tensor-hom-iso, then \( T^i_j \) is the \( (i, j) \) entry of \( \mtx{S}{\sB}{\sB} \): the tensor \( \v_i \otimes \varphi^j \) is the operator \( \u \mapsto \varphi^j(\u)\v_i \), whose matrix is \( \E_{ij} \). Upper index = row, lower index = column.
 2. **Type \( (0,2) \): a bilinear form.** If \( t \in T^0_2(V) \) corresponds to the bilinear form \( \beta \) (@prp-dual-of-tensor and @exr-contraction-and-trace-b3), then \( T_{ij} = \beta(\v_i, \v_j) \), which is the Gram matrix \( \mtx{\beta}{\sB}{\sB} \) of @def-form-matrix. Both indices downstairs.
 3. **Contraction.** In components, @def-contraction-slots is "set an upper index equal to a lower one and sum". For \( t \in T^1_1(V) \),
 \[
@@ -299,7 +299,7 @@ Let \( \dim V = 2 \). For each rule below, determine whether it is a classical t
 1. Type \( (1,1) \): \( A_{\sB} = \I_2 \) for every \( \sB \).
 2. Type \( (1,1) \): \( A_{\sB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) for every \( \sB \).
 3. Type \( (0,2) \): \( A_{\sB} = \0 \) for every \( \sB \).
-4. Type \( (1,1) \): \( A_{\sB} = (\tr \M_{\sB})\I_2 \), where \( \M_{\sB} \) is the matrix in \( \sB \) of one fixed operator \( M \in \cL(V) \).
+4. Type \( (1,1) \): \( A_{\sB} = (\tr \M_{\sB})\I_2 \), where \( \M_{\sB} \) is the matrix in \( \sB \) of one fixed operator \( M \in \Lin{V} \).
 :::
 ::::
 
