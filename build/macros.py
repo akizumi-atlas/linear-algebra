@@ -8,6 +8,12 @@ Supported definitions (one per line or several per line):
     \\def\\name{body}
     \\newcommand{\\name}[n]{body}      (also \\renewcommand, \\providecommand, starred forms)
     \\DeclareMathOperator{\\name}{text} (starred form gives \\operatorname*)
+
+A package the macro file loads (\\usepackage{sms}) can ship its own MathJax table as
+<name>-mathjax.json next to the macro file, in the same form as this module's table
+(name -> body, or [body, nargs]). It is applied before the macro file, so the book's own
+definitions still win. A package that defines its macros with \\NewDocumentCommand, which
+the parser below does not read, reaches the website this way.
 """
 
 import json
@@ -123,11 +129,25 @@ def parse_macros(text: str) -> dict[str, str | list]:
     return macros
 
 
+def package_tables(macros_file: Path, text: str) -> list[Path]:
+    """The <name>-mathjax.json tables of the packages the macro file loads, in load order."""
+    names = []
+    for match in re.finditer(r"\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}",
+                             _strip_comments(text)):
+        names += [name.strip() for name in match.group(1).split(",") if name.strip()]
+    tables = [macros_file.parent / f"{name}-mathjax.json" for name in names]
+    return [table for table in tables if table.is_file()]
+
+
 def mathjax_macros(macros_file: Path) -> dict:
-    """MathJax macro table for the book (engine defaults, the macro file, then overrides)."""
+    """MathJax macro table for the book: engine defaults, the tables of the packages the
+    macro file loads, the macro file, then overrides."""
     macros = dict(WEB_DEFAULTS)
     if macros_file.exists():
-        macros.update(parse_macros(macros_file.read_text(encoding="utf-8")))
+        text = macros_file.read_text(encoding="utf-8")
+        for table in package_tables(macros_file, text):
+            macros.update(json.loads(table.read_text(encoding="utf-8")))
+        macros.update(parse_macros(text))
     macros.update(WEB_OVERRIDES)
     return dict(sorted(macros.items()))
 

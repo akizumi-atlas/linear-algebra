@@ -1,6 +1,8 @@
 """Unit tests for the LaTeX macro -> MathJax conversion (no external tools needed)."""
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -36,6 +38,20 @@ class TestParseMacros(unittest.TestCase):
         macros = mathjax_macros(Path("/nonexistent/macros.tex"))
         self.assertIn("coloneqq", macros)
         self.assertEqual(macros["bm"], [r"\boldsymbol{#1}", 1])
+
+    def test_package_table_applied_before_the_macro_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "sms-mathjax.json").write_text(json.dumps(
+                {"nR": r"\mathbb{R}", "abs": [r"\lvert #1 \rvert", 1]}), encoding="utf-8")
+            (folder / "other-mathjax.json").write_text(json.dumps({"never": "x"}), encoding="utf-8")
+            macros_file = folder / "macros.tex"
+            macros_file.write_text("% \\usepackage{other}\n\\usepackage[opt]{amsmath, sms}\n"
+                                   "\\def\\nR{\\mathbf{R}}\n", encoding="utf-8")
+            macros = mathjax_macros(macros_file)
+        self.assertEqual(macros["abs"], [r"\lvert #1 \rvert", 1])   # from the package table
+        self.assertEqual(macros["nR"], r"\mathbf{R}")                # the book's own wins
+        self.assertNotIn("never", macros)                             # commented-out package
 
     def test_project_macro_file_parses(self):
         macros_file = Path(__file__).resolve().parent.parent / "latex" / "macros.tex"
