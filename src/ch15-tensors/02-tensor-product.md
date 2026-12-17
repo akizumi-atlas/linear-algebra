@@ -331,9 +331,9 @@ Let \( V \) and \( W \) be finite-dimensional, \( \v \in V \) and \( \w \in W \)
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) If \( \v = \0 \), then \( \v \otimes \w = (0 \cdot \0) \otimes \w = 0(\0 \otimes \w) = \0 \), using that a scalar passes across \( \otimes \). The case \( \w = \0 \) is the same with the slots swapped.
+\( (\impby) \) If \( \v = \0 \), then \( \v \otimes \w = (0 \cdot \0) \otimes \w = 0(\0 \otimes \w) = \0 \), using that a scalar passes across \( \otimes \). The case \( \w = \0 \) is the same with the slots swapped.
 
-\( (\Rightarrow) \) Suppose \( \v \ne \0 \) and \( \w \ne \0 \). By @thm-functionals-separate-points (a) there are \( \varphi \in V^{*} \) and \( \psi \in W^{*} \) with \( \varphi(\v) = 1 \) and \( \psi(\w) = 1 \). The map \( (\x, \y) \mapsto \varphi(\x)\psi(\y) \) is bilinear, so (T1) gives a linear \( f \colon V \otimes W \to F \) with \( f(\x \otimes \y) = \varphi(\x)\psi(\y) \). Then \( f(\v \otimes \w) = 1 \ne 0 \), while \( f(\0) = 0 \). Hence \( \v \otimes \w \ne \0 \). This proves the proposition.
+\( (\imp) \) Suppose \( \v \ne \0 \) and \( \w \ne \0 \). By @thm-functionals-separate-points (a) there are \( \varphi \in V^{*} \) and \( \psi \in W^{*} \) with \( \varphi(\v) = 1 \) and \( \psi(\w) = 1 \). The map \( (\x, \y) \mapsto \varphi(\x)\psi(\y) \) is bilinear, so (T1) gives a linear \( f \colon V \otimes W \to F \) with \( f(\x \otimes \y) = \varphi(\x)\psi(\y) \). Then \( f(\v \otimes \w) = 1 \ne 0 \), while \( f(\0) = 0 \). Hence \( \v \otimes \w \ne \0 \). This proves the proposition.
 :::
 
 ::: {.warning}
@@ -357,9 +357,9 @@ The "if" half is the scalar rule. For "only if", the danger is that \( \v' \) po
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) If \( \v' = c\v \) and \( \w' = c^{-1}\w \), then \( \v' \otimes \w' = (c\v) \otimes (c^{-1}\w) = c c^{-1}(\v \otimes \w) = \v \otimes \w \), moving each scalar across \( \otimes \).
+\( (\impby) \) If \( \v' = c\v \) and \( \w' = c^{-1}\w \), then \( \v' \otimes \w' = (c\v) \otimes (c^{-1}\w) = c c^{-1}(\v \otimes \w) = \v \otimes \w \), moving each scalar across \( \otimes \).
 
-\( (\Rightarrow) \) Suppose \( \v \otimes \w = \v' \otimes \w' \ne \0 \). By @prp-simple-tensor-zero all four vectors are non-zero. Suppose, for a contradiction, that \( \v' \notin \Span(\v) \). Then \( (\v, \v') \) is linearly independent, so it extends to a basis of \( V \) (@thm-basis-extension), and the dual basis (@thm-dual-basis) provides \( \varphi \in V^{*} \) with \( \varphi(\v) = 0 \) and \( \varphi(\v') = 1 \). Since \( \w' \ne \0 \), @thm-functionals-separate-points (a) provides \( \psi \in W^{*} \) with \( \psi(\w') = 1 \). By (T1) there is a linear \( f \colon V \otimes W \to F \) with \( f(\x \otimes \y) = \varphi(\x)\psi(\y) \). Evaluating both sides of \( \v \otimes \w = \v' \otimes \w' \),
+\( (\imp) \) Suppose \( \v \otimes \w = \v' \otimes \w' \ne \0 \). By @prp-simple-tensor-zero all four vectors are non-zero. Suppose, for a contradiction, that \( \v' \notin \Span(\v) \). Then \( (\v, \v') \) is linearly independent, so it extends to a basis of \( V \) (@thm-basis-extension), and the dual basis (@thm-dual-basis) provides \( \varphi \in V^{*} \) with \( \varphi(\v) = 0 \) and \( \varphi(\v') = 1 \). Since \( \w' \ne \0 \), @thm-functionals-separate-points (a) provides \( \psi \in W^{*} \) with \( \psi(\w') = 1 \). By (T1) there is a linear \( f \colon V \otimes W \to F \) with \( f(\x \otimes \y) = \varphi(\x)\psi(\y) \). Evaluating both sides of \( \v \otimes \w = \v' \otimes \w' \),
 \[
 0 = \varphi(\v)\psi(\w) = f(\v \otimes \w) = f(\v' \otimes \w') = \varphi(\v')\psi(\w') = 1,
 \]

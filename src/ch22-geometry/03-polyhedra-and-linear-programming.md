@@ -130,11 +130,11 @@ Let \( P = \{\x \in \nR^n : \A\x \le \b\} \) and \( \v \in P \). The following a
 :::
 
 ::: {.proof}
-(a) \( \Leftrightarrow \) (c) is @thm-vertices-basic-feasible.
+(a) \( \eqv \) (c) is @thm-vertices-basic-feasible.
 
-(b) \( \Rightarrow \) (a). Write \( \{\v\} = \{\x \in P : \c\tp\x = \beta\} \) with \( \c\tp\x \le \beta \) on \( P \). By @prp-exposed-face (b), applied with \( \w = \c \) and \( \alpha = \beta \), \( \v \in \operatorname{ext} P \).
+(b) \( \imp \) (a). Write \( \{\v\} = \{\x \in P : \c\tp\x = \beta\} \) with \( \c\tp\x \le \beta \) on \( P \). By @prp-exposed-face (b), applied with \( \w = \c \) and \( \alpha = \beta \), \( \v \in \operatorname{ext} P \).
 
-(c) \( \Rightarrow \) (b). Let \( I = I(\v) \) be the active set and \( \A_I \) the matrix of active rows, of rank \( n \) by hypothesis. Its null space is \( \{\0\} \) by @thm-rank-nullity-matrix, so \( \A_I\x = \b_I \) has at most one solution; since \( \v \) is one, it is the only one. Hence
+(c) \( \imp \) (b). Let \( I = I(\v) \) be the active set and \( \A_I \) the matrix of active rows, of rank \( n \) by hypothesis. Its null space is \( \{\0\} \) by @thm-rank-nullity-matrix, so \( \A_I\x = \b_I \) has at most one solution; since \( \v \) is one, it is the only one. Hence
 \[
 P_I = \{\x \in P : \A_I\x = \b_I\} = \{\v\} ,
 \]

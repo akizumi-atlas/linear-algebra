@@ -172,11 +172,11 @@ Here a sum over the empty family is \( \{\0\} \), so all three hold when \( V = 
 ::::
 
 ::: {.idea}
-For (a) \( \Rightarrow \) (c), induct on \( \dim V \). The smallest non-zero invariant subspace is automatically irreducible: it has no room for a proper one. Split it off using (a), and apply the inductive hypothesis to the complement — which is legitimate precisely because of @lem-invariant-complement-heredity. For (b) \( \Rightarrow \) (a), given an invariant \( U \), build a complement greedily out of the given irreducible pieces: add pieces to \( U \) as long as the sum stays direct, and then show that a piece left outside would have to meet the sum in \( \{\0\} \), so it could have been added too.
+For (a) \( \imp \) (c), induct on \( \dim V \). The smallest non-zero invariant subspace is automatically irreducible: it has no room for a proper one. Split it off using (a), and apply the inductive hypothesis to the complement — which is legitimate precisely because of @lem-invariant-complement-heredity. For (b) \( \imp \) (a), given an invariant \( U \), build a complement greedily out of the given irreducible pieces: add pieces to \( U \) as long as the sum stays direct, and then show that a piece left outside would have to meet the sum in \( \{\0\} \), so it could have been added too.
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (c). Induction on \( \dim V \). If \( \dim V = 0 \) then \( V \) is the empty direct sum and there is nothing to prove. Let \( \dim V \ge 1 \) and suppose the implication holds for every \( A \)-space of smaller dimension.
+(a) \( \imp \) (c). Induction on \( \dim V \). If \( \dim V = 0 \) then \( V \) is the empty direct sum and there is nothing to prove. Let \( \dim V \ge 1 \) and suppose the implication holds for every \( A \)-space of smaller dimension.
 
 Among the non-zero \( A \)-invariant subspaces of \( V \) — there is at least one, namely \( V \) — choose \( W \) of smallest dimension. Then \( W \) is irreducible: it is non-zero, and if \( U \subseteq W \) is \( A \)-invariant with \( U \ne \{\0\} \), then \( U \) is a non-zero \( A \)-invariant subspace of \( V \), so \( \dim U \ge \dim W \) by the choice of \( W \), and \( U = W \) by @thm-dim-impl-eq.
 
@@ -186,9 +186,9 @@ V = W \oplus W_1 \oplus \dots \oplus W_r ,
 \]
 a direct sum of finitely many irreducibles.
 
-(c) \( \Rightarrow \) (b). A direct sum is in particular a sum.
+(c) \( \imp \) (b). A direct sum is in particular a sum.
 
-(b) \( \Rightarrow \) (a). Write \( V = \sum_{i \in I} W_i \) with each \( W_i \) an irreducible \( A \)-invariant subspace, and let \( U \subseteq V \) be \( A \)-invariant. Call a finite subset \( J \subseteq I \) **good** if the sum \( U + \sum_{j \in J} W_j \) is direct. The empty set is good. Every good \( J \) satisfies
+(b) \( \imp \) (a). Write \( V = \sum_{i \in I} W_i \) with each \( W_i \) an irreducible \( A \)-invariant subspace, and let \( U \subseteq V \) be \( A \)-invariant. Call a finite subset \( J \subseteq I \) **good** if the sum \( U + \sum_{j \in J} W_j \) is direct. The empty set is good. Every good \( J \) satisfies
 \[
 \lvert J \rvert \le \dim U + \sum_{j \in J}\dim W_j = \dim\Bigl(U \oplus \bigoplus_{j \in J} W_j\Bigr) \le \dim V ,
 \]
@@ -207,7 +207,7 @@ Then \( \w_i = -\bigl(\u + \sum_{j}\w_j\bigr) \in W_i \cap S = \{\0\} \), so \( 
 The claim gives \( V = \sum_{i}W_i \subseteq S \), so \( V = S = U \oplus W \) with \( W \) invariant. This proves (a).
 :::
 
-Two features of the proof are worth keeping. The complement produced in (b) \( \Rightarrow \) (a) is a sum of some of the given pieces, so nothing new has to be constructed. And the pieces in (c) are far from unique: \( F^2 \) under the scalar matrices is a direct sum of **any** two distinct lines.
+Two features of the proof are worth keeping. The complement produced in (b) \( \imp \) (a) is a sum of some of the given pieces, so nothing new has to be constructed. And the pieces in (c) are far from unique: \( F^2 \) under the scalar matrices is a direct sum of **any** two distinct lines.
 
 ::: {#exm-triangular-not-semisimple}
 [Upper Triangular Matrices Are Not Semisimple]
@@ -362,9 +362,9 @@ No hypothesis is placed on \( F \).
 :::
 
 ::: {.proof}
-By the remark preceding the theorem, "\( T \)-invariant" and "\( F[T] \)-invariant" are the same condition, so (b) \( \Leftrightarrow \) (c) is @thm-semisimple-iff-sum-of-simples applied to \( A = F[T] \).
+By the remark preceding the theorem, "\( T \)-invariant" and "\( F[T] \)-invariant" are the same condition, so (b) \( \eqv \) (c) is @thm-semisimple-iff-sum-of-simples applied to \( A = F[T] \).
 
-(a) \( \Rightarrow \) (c). Write \( m_T = p_1\cdots p_k \) with \( p_1, \dots, p_k \) distinct monic irreducibles, so that every exponent in the factorization is \( 1 \). By @thm-primary-decomposition, \( V = V_1 \oplus \dots \oplus V_k \) with \( V_i = \ker p_i(T) \) a non-zero \( T \)-invariant subspace on which \( m_{T|_{V_i}} = p_i \).
+(a) \( \imp \) (c). Write \( m_T = p_1\cdots p_k \) with \( p_1, \dots, p_k \) distinct monic irreducibles, so that every exponent in the factorization is \( 1 \). By @thm-primary-decomposition, \( V = V_1 \oplus \dots \oplus V_k \) with \( V_i = \ker p_i(T) \) a non-zero \( T \)-invariant subspace on which \( m_{T|_{V_i}} = p_i \).
 
 Fix \( i \) and let \( \v \in V_i \) with \( \v \ne \0 \). Then \( p_i(T)\v = \0 \), so the \( T \)-annihilator \( m_{T,\v} \) divides \( p_i \) (@def-t-annihilator); it is monic of degree at least \( 1 \) because \( \v \ne \0 \), and \( p_i \) is irreducible, so \( m_{T,\v} = p_i \). By @thm-cyclic-subspace-basis (a), the cyclic subspace \( Z(\v; T) \) has dimension \( \deg p_i \), and it is \( T \)-invariant (@prp-cyclic-subspace-smallest).
 
@@ -372,7 +372,7 @@ Fix \( i \) and let \( \v \in V_i \) with \( \v \ne \0 \). Then \( p_i(T)\v = \0
 
 Every non-zero \( \v \in V_i \) lies in \( Z(\v; T) \subseteq V_i \), so \( V_i \) is a sum of irreducible \( T \)-invariant subspaces, and hence so is \( V = V_1 + \dots + V_k \).
 
-(c) \( \Rightarrow \) (a). Write \( V = \sum_{i \in I}W_i \) with each \( W_i \) irreducible.
+(c) \( \imp \) (a). Write \( V = \sum_{i \in I}W_i \) with each \( W_i \) irreducible.
 
 *Each \( m_{T|_{W_i}} \) is irreducible.* Pick \( \w \in W_i \) with \( \w \ne \0 \). Then \( Z(\w; T) \) is a non-zero \( T \)-invariant subspace of \( W_i \), so \( Z(\w; T) = W_i \), and @thm-cyclic-subspace-basis (a), (c) give \( q \coloneqq m_{T|_{W_i}} = m_{T,\w} \) with \( \deg q = \dim W_i \ge 1 \). Suppose \( q \) were not irreducible. Since \( \deg q \ge 1 \), @def-irreducible-polynomial then gives \( q = fg \) with both \( f \) and \( g \) non-constant, and we may take them monic after dividing each by its leading coefficient. So \( 1 \le \deg f < \deg q \) and \( 1 \le \deg g < \deg q \). Put \( \u = g(T)\w \). Then \( \u \ne \0 \): otherwise \( g(T)\w = \0 \) would give \( m_{T,\w} \mid g \) (@def-t-annihilator), impossible since \( g \ne 0 \) has degree less than \( \deg m_{T,\w} \). Also \( f(T)\u = (fg)(T)\w = q(T)\w = \0 \), so \( m_{T,\u} \mid f \) and, by @thm-cyclic-subspace-basis (a), \( \dim Z(\u; T) \le \deg f < \dim W_i \). But \( Z(\u; T) \) is a non-zero \( T \)-invariant subspace of \( W_i \), hence equal to \( W_i \) by irreducibility — a contradiction. So no such factorization exists and \( q \) is irreducible.
 

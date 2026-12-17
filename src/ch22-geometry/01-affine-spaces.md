@@ -59,7 +59,7 @@ Let \( \cA \) be an affine space with direction space \( V \). For all \( P, Q \
 
 (b) \( P + \0 = P \) restates \( \overrightarrow{PP} = \0 \). For the second identity, put \( Q = P + \u \) and \( R = Q + \w \), so that \( \overrightarrow{PQ} = \u \) and \( \overrightarrow{QR} = \w \). By (AS1), \( \overrightarrow{PR} = \u + \w \), which says \( R = P + (\u + \w) \).
 
-(c) \( (\Leftarrow) \) is (a). \( (\Rightarrow) \) If \( \overrightarrow{PQ} = \0 = \overrightarrow{PP} \), then \( Q = P \) by the injectivity in (AS2).
+(c) \( (\impby) \) is (a). \( (\imp) \) If \( \overrightarrow{PQ} = \0 = \overrightarrow{PP} \), then \( Q = P \) by the injectivity in (AS2).
 :::
 
 The clauses in part (b) are the axioms of an action of the additive group of \( V \) on \( \cA \), and the definition is often given that way instead. The two presentations carry the same information.
@@ -260,7 +260,7 @@ The map \( T \) in (b) and (c) is unique, is the same in both, and does not depe
 :::
 
 ::: {.idea}
-The cycle is (a) \( \Rightarrow \) (c) \( \Rightarrow \) (b) \( \Rightarrow \) (a). For (a) \( \Rightarrow \) (c) we must manufacture a linear map out of a condition about weights, so we need the two vector-space axioms written as affine combinations. They are
+The cycle is (a) \( \imp \) (c) \( \imp \) (b) \( \imp \) (a). For (a) \( \imp \) (c) we must manufacture a linear map out of a condition about weights, so we need the two vector-space axioms written as affine combinations. They are
 \[
 O + (\u + \w) = (O + \u) + (O + \w) - O, \qquad O + \lambda\u = \lambda(O + \u) + (1 - \lambda)O ,
 \]
@@ -268,7 +268,7 @@ whose weights add up to \( 1 - 1 + 1 = 1 \) and \( \lambda + (1 - \lambda) = 1 \
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (c). Fix \( O \in \cA \) and define \( T \colon V \to W \) by \( T(\v) = \overrightarrow{f(O)\, f(O + \v)} \); this is a map because \( O + \v \) is a well-defined point. Then \( f(O + \v) = f(O) + T(\v) \) by the definition of \( +\ \) in \( \cB \), so once \( T \) is shown to be linear, taking \( \v = \overrightarrow{OP} \) gives (c).
+(a) \( \imp \) (c). Fix \( O \in \cA \) and define \( T \colon V \to W \) by \( T(\v) = \overrightarrow{f(O)\, f(O + \v)} \); this is a map because \( O + \v \) is a well-defined point. Then \( f(O + \v) = f(O) + T(\v) \) by the definition of \( +\ \) in \( \cB \), so once \( T \) is shown to be linear, taking \( \v = \overrightarrow{OP} \) gives (c).
 
 *Additivity.* Let \( \u, \w \in V \). The three points \( O + \u \), \( O + \w \), \( O \) with weights \( 1, 1, -1 \) have weight sum \( 1 \), and their affine combination, computed with origin \( O \), is \( O + (\u + \w - \0) = O + (\u + \w) \). Applying (a) and computing the right-hand side with origin \( f(O) \),
 \[
@@ -285,13 +285,13 @@ f(O + \lambda\u) = \lambda f(O + \u) + (1 - \lambda)f(O) = f(O) + \lambda T(\u) 
 \]
 so \( T(\lambda\u) = \lambda T(\u) \). Hence \( T \) is linear.
 
-(c) \( \Rightarrow \) (b). Let \( O \) and \( T \) be as in (c) and let \( P, Q \in \cA \). Then \( f(P) = f(O) + T(\overrightarrow{OP}) \) and \( f(Q) = f(O) + T(\overrightarrow{OQ}) \), so by @prp-choice-of-origin applied in \( \cB \) with origin \( f(O) \), and then linearity of \( T \),
+(c) \( \imp \) (b). Let \( O \) and \( T \) be as in (c) and let \( P, Q \in \cA \). Then \( f(P) = f(O) + T(\overrightarrow{OP}) \) and \( f(Q) = f(O) + T(\overrightarrow{OQ}) \), so by @prp-choice-of-origin applied in \( \cB \) with origin \( f(O) \), and then linearity of \( T \),
 \[
 \overrightarrow{f(P)f(Q)} = T(\overrightarrow{OQ}) - T(\overrightarrow{OP}) = T(\overrightarrow{OQ} - \overrightarrow{OP}) = T(\overrightarrow{PQ}) ,
 \]
 the last equality by @prp-choice-of-origin in \( \cA \).
 
-(b) \( \Rightarrow \) (a). Let \( T \) be as in (b), let \( \sum_i t_i = 1 \), and put \( X = \sum_i t_iP_i \). Choose any \( O \in \cA \), so that \( \overrightarrow{OX} = \sum_i t_i\overrightarrow{OP_i} \) by @def-affine-combination. Applying (b) to the pairs \( (O, X) \) and \( (O, P_i) \), and then linearity,
+(b) \( \imp \) (a). Let \( T \) be as in (b), let \( \sum_i t_i = 1 \), and put \( X = \sum_i t_iP_i \). Choose any \( O \in \cA \), so that \( \overrightarrow{OX} = \sum_i t_i\overrightarrow{OP_i} \) by @def-affine-combination. Applying (b) to the pairs \( (O, X) \) and \( (O, P_i) \), and then linearity,
 \[
 \overrightarrow{f(O)f(X)} = T(\overrightarrow{OX}) = \sum_i t_i\, T(\overrightarrow{OP_i}) = \sum_i t_i \overrightarrow{f(O)f(P_i)} .
 \]
@@ -345,9 +345,9 @@ Everything is read off from the identity \( \overrightarrow{f(P)f(Q)} = \vec{f}(
 \]
 Since \( \vec{g} \circ \vec{f} \) is linear (@thm-composition-linear), condition (b) of that theorem holds for \( g \circ f \) with this map, so \( g \circ f \) is affine and, by the uniqueness clause, \( \overrightarrow{g \circ f} = \vec{g} \circ \vec{f} \).
 
-(b) \( (\Leftarrow) \) Suppose \( \vec{f} \) is bijective. If \( f(P) = f(Q) \) then \( \vec{f}(\overrightarrow{PQ}) = \overrightarrow{f(P)f(Q)} = \0 \), so \( \overrightarrow{PQ} = \0 \) and \( P = Q \) by @lem-chasles-consequences (c); thus \( f \) is injective. For surjectivity, fix \( O \in \cA \) and let \( R \in \cB \). As \( \vec{f} \) is onto, \( \overrightarrow{f(O)R} = \vec{f}(\v) \) for some \( \v \in V \), and then \( f(O + \v) = f(O) + \vec{f}(\v) = R \) by part (c) of @thm-affine-map-is-linear-plus-translation.
+(b) \( (\impby) \) Suppose \( \vec{f} \) is bijective. If \( f(P) = f(Q) \) then \( \vec{f}(\overrightarrow{PQ}) = \overrightarrow{f(P)f(Q)} = \0 \), so \( \overrightarrow{PQ} = \0 \) and \( P = Q \) by @lem-chasles-consequences (c); thus \( f \) is injective. For surjectivity, fix \( O \in \cA \) and let \( R \in \cB \). As \( \vec{f} \) is onto, \( \overrightarrow{f(O)R} = \vec{f}(\v) \) for some \( \v \in V \), and then \( f(O + \v) = f(O) + \vec{f}(\v) = R \) by part (c) of @thm-affine-map-is-linear-plus-translation.
 
-\( (\Rightarrow) \) Suppose \( f \) is bijective and fix \( O \in \cA \). If \( \vec{f}(\v) = \0 \), then \( f(O + \v) = f(O) + \0 = f(O) \), so \( O + \v = O \) and \( \v = \0 \); thus \( \vec{f} \) is injective. Given \( \w \in W \), the point \( f(O) + \w \) is \( f(P) \) for some \( P \), and then \( \w = \overrightarrow{f(O)f(P)} = \vec{f}(\overrightarrow{OP}) \); thus \( \vec{f} \) is onto.
+\( (\imp) \) Suppose \( f \) is bijective and fix \( O \in \cA \). If \( \vec{f}(\v) = \0 \), then \( f(O + \v) = f(O) + \0 = f(O) \), so \( O + \v = O \) and \( \v = \0 \); thus \( \vec{f} \) is injective. Given \( \w \in W \), the point \( f(O) + \w \) is \( f(P) \) for some \( P \), and then \( \w = \overrightarrow{f(O)f(P)} = \vec{f}(\overrightarrow{OP}) \); thus \( \vec{f} \) is onto.
 
 For the inverse, let \( R, S \in \cB \) and put \( P = f^{-1}(R) \), \( Q = f^{-1}(S) \). Then \( \vec{f}(\overrightarrow{PQ}) = \overrightarrow{RS} \), so \( \overrightarrow{f^{-1}(R)f^{-1}(S)} = (\vec{f})^{-1}(\overrightarrow{RS}) \). Since \( (\vec{f})^{-1} \) is linear (@thm-inverse-is-linear), \( f^{-1} \) is affine with the stated linear part.
 

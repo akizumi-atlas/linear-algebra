@@ -346,9 +346,9 @@ Let \( F \) be a field and \( f, g \in F[x] \). Then \( f \) and \( g \) are cop
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) This is @cor-bezout-polynomials with \( \gcd(f, g) = 1 \).
+\( (\imp) \) This is @cor-bezout-polynomials with \( \gcd(f, g) = 1 \).
 
-\( (\Leftarrow) \) If \( af + bg = 1 \), then \( 1 \in \langle f, g \rangle \), so \( \langle f, g \rangle = F[x] = \langle 1 \rangle \) by @exm-ideals-polynomials (a). In particular \( f, g \) are not both zero, and the monic generator is \( 1 \). Hence \( \gcd(f, g) = 1 \).
+\( (\impby) \) If \( af + bg = 1 \), then \( 1 \in \langle f, g \rangle \), so \( \langle f, g \rangle = F[x] = \langle 1 \rangle \) by @exm-ideals-polynomials (a). In particular \( f, g \) are not both zero, and the monic generator is \( 1 \). Hence \( \gcd(f, g) = 1 \).
 :::
 
 Examples: for **distinct** \( c, c' \in F \), the polynomials \( x - c \) and \( x - c' \) are coprime, since
@@ -521,7 +521,7 @@ Let \( F \) be a field and \( S \subseteq F \) non-empty. Put \( I(S) = \{ f \in
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. The zero polynomial vanishes everywhere, so \( I(S) \neq \varnothing \). If \( f, g \in I(S) \) and \( h \in F[x] \), then for every \( s \in S \), @thm-evaluation-respects-operations gives \( (f + g)(s) = 0 + 0 = 0 \) and \( (hf)(s) = h(s) \cdot 0 = 0 \). So (I2) and (I3) hold.
+1. The zero polynomial vanishes everywhere, so \( I(S) \neq \emptyset \). If \( f, g \in I(S) \) and \( h \in F[x] \), then for every \( s \in S \), @thm-evaluation-respects-operations gives \( (f + g)(s) = 0 + 0 = 0 \) and \( (hf)(s) = h(s) \cdot 0 = 0 \). So (I2) and (I3) hold.
 2. Let \( P = (x - s_1) \cdots (x - s_k) \). Every multiple \( hP \) vanishes at each \( s_i \), since \( P(s_i) = 0 \); so \( \langle P \rangle \subseteq I(S) \). Conversely, if \( f \in I(S) \), then \( s_1, \dots, s_k \) are distinct roots of \( f \), and @cor-root-bound-general gives \( P \mid f \). Hence \( I(S) = \langle P \rangle \), and since \( P \) is monic, it is the monic generator.
 3. Let \( f \in I(S) \), and suppose \( f \neq 0 \). Since \( S \) is infinite, it contains \( \deg f + 1 \) distinct elements, all roots of \( f \). This contradicts @cor-root-bound-general. Hence \( f = 0 \).
 4. By (b), \( I(\nF_p) = \langle P \rangle \) with \( P = \prod_{c \in \nF_p} (x - c) \). The solution of @exr-division-c3 (a) showed \( P = x^p - x \). Hence \( I(\nF_p) = \langle x^p - x \rangle \).

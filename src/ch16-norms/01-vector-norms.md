@@ -235,7 +235,7 @@ The forward direction is Chapter 11's computation. For the converse there is onl
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( \inner{\v}{\v} = \norm{\v}^2 \) for an inner product on \( V \). By @thm-norm-properties (c) and the same identity with \( -\v \) in place of \( \v \),
+\( (\imp) \) Suppose \( \inner{\v}{\v} = \norm{\v}^2 \) for an inner product on \( V \). By @thm-norm-properties (c) and the same identity with \( -\v \) in place of \( \v \),
 \[
 \begin{aligned}
 \norm{\u + \v}^2 &= \norm{\u}^2 + 2\operatorname{Re}\inner{\u}{\v} + \norm{\v}^2 ,\\
@@ -244,7 +244,7 @@ The forward direction is Chapter 11's computation. For the converse there is onl
 \]
 Adding them gives \( (\ast) \).
 
-\( (\Leftarrow) \) Suppose \( (\ast) \) holds. Regard \( V \) as a vector space over \( \nR \), by restricting which scalars are allowed. This changes nothing about \( \norm{\cdot} \): the vectors, the addition and the values of the norm are the same, and (N2) for real \( c \) is a special case of (N2) for \( c \in F \). Define
+\( (\impby) \) Suppose \( (\ast) \) holds. Regard \( V \) as a vector space over \( \nR \), by restricting which scalars are allowed. This changes nothing about \( \norm{\cdot} \): the vectors, the addition and the values of the norm are the same, and (N2) for real \( c \) is a special case of (N2) for \( c \in F \). Define
 \[
 \beta(\u, \v)
 = \tfrac14\bigl(\norm{\u + \v}^2 - \norm{\u - \v}^2\bigr) .
@@ -328,7 +328,7 @@ Every complex scalar is \( a + bi \) with \( a, b \) real, so (IP1) follows.
 
 So \( \inner{\cdot}{\cdot} \) is an inner product inducing \( \norm{\cdot} \).
 
-**Uniqueness.** Suppose \( \inner{\cdot}{\cdot}' \) is any inner product on \( V \) with \( \inner{\v}{\v}' = \norm{\v}^2 \) for every \( \v \). The two displays of the \( (\Rightarrow) \) direction apply to it verbatim, and subtracting them instead of adding them gives
+**Uniqueness.** Suppose \( \inner{\cdot}{\cdot}' \) is any inner product on \( V \) with \( \inner{\v}{\v}' = \norm{\v}^2 \) for every \( \v \). The two displays of the \( (\imp) \) direction apply to it verbatim, and subtracting them instead of adding them gives
 \[
 \norm{\u + \v}^2 - \norm{\u - \v}^2 = 4\operatorname{Re}\inner{\u}{\v}' ,
 \]
@@ -372,7 +372,7 @@ So the norms of this book split in two. On one side sit \( \norm{\cdot}_2 \), th
 ::: {.solution}
 (a) (N1) positive definiteness, (N2) absolute homogeneity, (N3) the triangle inequality (@def-norm). For \( N(\x) = \lvert x_1\rvert \) only (N1) fails, and only its "only" half: \( N(\e_2) = 0 \) with \( \e_2 \ne \0 \) (@exm-norm-non-example (b)).
 
-(b) Take \( c = 0 \) and any \( \v \): (N2) gives \( \norm{\0} = \norm{0\v} = \lvert 0\rvert\norm{\v} = 0 \). So "\( \v = \0 \Rightarrow \norm{\v} = 0 \)" is automatic, and the only content left in (N1) is the converse, which is why it is the clause that is stated.
+(b) Take \( c = 0 \) and any \( \v \): (N2) gives \( \norm{\0} = \norm{0\v} = \lvert 0\rvert\norm{\v} = 0 \). So "\( \v = \0 \imp \norm{\v} = 0 \)" is automatic, and the only content left in (N1) is the converse, which is why it is the clause that is stated.
 
 (c) False. Take \( N(\x) = \min(\norm{\x}_2, 1) \) on \( \nR^2 \). It is \( \ge 0 \) and vanishes only at \( \0 \), so (N1) holds. For (N3), note first that \( \min(a + b, 1) \le \min(a,1) + \min(b,1) \) for all \( a, b \ge 0 \): if either \( a \ge 1 \) or \( b \ge 1 \) the right side is at least \( 1 \), which bounds the left side; and otherwise the right side is \( a + b \), which is at least \( \min(a+b, 1) \). Applying this to \( a = \norm{\u}_2 \), \( b = \norm{\v}_2 \) and using that \( s \mapsto \min(s,1) \) is increasing gives (N3). But \( N(2\e_1) = 1 \ne 2 = 2N(\e_1) \), so (N2) fails.
 

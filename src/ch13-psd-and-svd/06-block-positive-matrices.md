@@ -65,7 +65,7 @@ be Hermitian, with \( \A \in M_k(F) \), \( \B \in M_{k \times l}(F) \) and \( \C
 \]
 is Hermitian, and
 \[
-\M \succ 0 \iff \M/\A \succ 0 , \qquad\quad \M \succeq 0 \iff \M/\A \succeq 0 .
+\M \succ 0 \eqv \M/\A \succ 0 , \qquad\quad \M \succeq 0 \eqv \M/\A \succeq 0 .
 \]
 :::
 :::
@@ -339,7 +339,7 @@ so that \( \A' \) is the submatrix on rows and columns \( 2, \dots, n \). By @th
 
 the second step being the inductive hypothesis applied to \( \A' \). This is the inequality.
 
-For equality, suppose first that some \( a_{ii} = 0 \). Fix \( j \ne i \) and put \( I = \{i, j\} \). By @thm-psd-characterizations ((a) \( \Rightarrow \) (e)) the principal minor on the rows and columns \( I \) is \( \ge 0 \), so
+For equality, suppose first that some \( a_{ii} = 0 \). Fix \( j \ne i \) and put \( I = \{i, j\} \). By @thm-psd-characterizations ((a) \( \imp \) (e)) the principal minor on the rows and columns \( I \) is \( \ge 0 \), so
 \[
 0 \le \det \A_{I,I} = a_{ii}a_{jj} - \lvert a_{ij}\rvert^2 = -\lvert a_{ij}\rvert^2 ,
 \]

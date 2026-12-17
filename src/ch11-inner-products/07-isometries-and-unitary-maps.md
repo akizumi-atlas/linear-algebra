@@ -117,11 +117,11 @@ If in addition \( \dim W = \dim V \), then (a)--(f) are further equivalent to ea
 :::
 
 ::: {.idea}
-Run the cycle (a) \( \Rightarrow \) (b) \( \Rightarrow \) (c) \( \Rightarrow \) (a). The first step is polarization: lengths are all we are given, and @lem-polarization-identities converts them into an inner product. The second is the adjoint doing its job, \( \inner{T\u}{T\v} = \inner{\u}{T^{*}T\v} \), plus non-degeneracy. The third is the same identity read backwards with \( \u = \v \). Then (b) \( \Rightarrow \) (d) \( \Rightarrow \) (e) \( \Rightarrow \) (b) is a second, shorter cycle, and (c) \( \Leftrightarrow \) (f) is @thm-matrix-of-adjoint. The last two need a dimension count: \( T^{*}T = \id \) makes \( T \) injective, and in equal dimensions injective means invertible.
+Run the cycle (a) \( \imp \) (b) \( \imp \) (c) \( \imp \) (a). The first step is polarization: lengths are all we are given, and @lem-polarization-identities converts them into an inner product. The second is the adjoint doing its job, \( \inner{T\u}{T\v} = \inner{\u}{T^{*}T\v} \), plus non-degeneracy. The third is the same identity read backwards with \( \u = \v \). Then (b) \( \imp \) (d) \( \imp \) (e) \( \imp \) (b) is a second, shorter cycle, and (c) \( \eqv \) (f) is @thm-matrix-of-adjoint. The last two need a dimension count: \( T^{*}T = \id \) makes \( T \) injective, and in equal dimensions injective means invertible.
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (b). Suppose \( \norm{T\v} = \norm{\v} \) for all \( \v \). If \( F = \nR \), then by @lem-polarization-identities (a) applied in \( W \) and then in \( V \), and by the linearity of \( T \),
+(a) \( \imp \) (b). Suppose \( \norm{T\v} = \norm{\v} \) for all \( \v \). If \( F = \nR \), then by @lem-polarization-identities (a) applied in \( W \) and then in \( V \), and by the linearity of \( T \),
 \[
 \begin{aligned}
 \inner{T\u}{T\v}
@@ -131,29 +131,29 @@ Run the cycle (a) \( \Rightarrow \) (b) \( \Rightarrow \) (c) \( \Rightarrow \) 
 \]
 If \( F = \nC \), the same two lines work with @lem-polarization-identities (b), since \( T(\u + i^k\v) = T\u + i^kT\v \).
 
-(b) \( \Rightarrow \) (c). For all \( \u, \v \in V \), @def-adjoint gives \( \inner{\u}{T^{*}T\v} = \inner{T\u}{T\v} = \inner{\u}{\v} \), so \( \inner{\u}{T^{*}T\v - \v} = 0 \) for every \( \u \). Taking \( \u = T^{*}T\v - \v \) makes its norm zero, so \( T^{*}T\v = \v \) for every \( \v \).
+(b) \( \imp \) (c). For all \( \u, \v \in V \), @def-adjoint gives \( \inner{\u}{T^{*}T\v} = \inner{T\u}{T\v} = \inner{\u}{\v} \), so \( \inner{\u}{T^{*}T\v - \v} = 0 \) for every \( \u \). Taking \( \u = T^{*}T\v - \v \) makes its norm zero, so \( T^{*}T\v = \v \) for every \( \v \).
 
-(c) \( \Rightarrow \) (a). \( \norm{T\v}^2 = \inner{T\v}{T\v} = \inner{\v}{T^{*}T\v} = \inner{\v}{\v} = \norm{\v}^2 \), and norms are non-negative, so \( \norm{T\v} = \norm{\v} \).
+(c) \( \imp \) (a). \( \norm{T\v}^2 = \inner{T\v}{T\v} = \inner{\v}{T^{*}T\v} = \inner{\v}{\v} = \norm{\v}^2 \), and norms are non-negative, so \( \norm{T\v} = \norm{\v} \).
 
-(b) \( \Rightarrow \) (d). Let \( (\u_1, \dots, \u_k) \) be orthonormal in \( V \), so \( \inner{\u_i}{\u_j} = \delta_{ij} \). Then \( \inner{T\u_i}{T\u_j} = \inner{\u_i}{\u_j} = \delta_{ij} \), which is exactly what it means for \( (T\u_1, \dots, T\u_k) \) to be orthonormal (@def-orthonormal-list).
+(b) \( \imp \) (d). Let \( (\u_1, \dots, \u_k) \) be orthonormal in \( V \), so \( \inner{\u_i}{\u_j} = \delta_{ij} \). Then \( \inner{T\u_i}{T\u_j} = \inner{\u_i}{\u_j} = \delta_{ij} \), which is exactly what it means for \( (T\u_1, \dots, T\u_k) \) to be orthonormal (@def-orthonormal-list).
 
-(d) \( \Rightarrow \) (e). \( V \) is finite-dimensional, so it has an orthonormal basis by @thm-gram-schmidt, and (d) applies to it.
+(d) \( \imp \) (e). \( V \) is finite-dimensional, so it has an orthonormal basis by @thm-gram-schmidt, and (d) applies to it.
 
-(e) \( \Rightarrow \) (b). Let \( \sB = (\v_1, \dots, \v_n) \) be an orthonormal basis of \( V \) with \( (T\v_1, \dots, T\v_n) \) orthonormal. Given \( \u, \v \in V \), expand them in \( \sB \) as \( \u = \sum_i a_i\v_i \) and \( \v = \sum_j b_j\v_j \). Expanding both slots and using orthonormality twice,
+(e) \( \imp \) (b). Let \( \sB = (\v_1, \dots, \v_n) \) be an orthonormal basis of \( V \) with \( (T\v_1, \dots, T\v_n) \) orthonormal. Given \( \u, \v \in V \), expand them in \( \sB \) as \( \u = \sum_i a_i\v_i \) and \( \v = \sum_j b_j\v_j \). Expanding both slots and using orthonormality twice,
 \[
 \inner{T\u}{T\v} = \sum_{i, j} a_i\conj{b_j}\inner{T\v_i}{T\v_j} = \sum_{i} a_i\conj{b_i} = \sum_{i, j} a_i\conj{b_j}\inner{\v_i}{\v_j} = \inner{\u}{\v},
 \]
 since in both double sums only the terms with \( i = j \) survive.
 
-(c) \( \Leftrightarrow \) (f). Fix orthonormal bases \( \sB \) and \( \sC \) and put \( \A = \mtx{T}{\sB}{\sC} \). By @thm-matrix-of-adjoint, \( \mtx{T^{*}}{\sC}{\sB} = \A^{*} \), and by @thm-matrix-of-composition, \( \mtx{T^{*}T}{\sB}{\sB} = \A^{*}\A \). Since a map is determined by its matrix in fixed bases, \( T^{*}T = \id_V \) if and only if \( \A^{*}\A = \I_n \). The \( (i, j) \) entry of \( \A^{*}\A \) is the standard inner product of column \( j \) with column \( i \), so this says the columns are orthonormal. As (c) does not mention the bases, the condition holds for one pair of orthonormal bases if and only if it holds for every pair.
+(c) \( \eqv \) (f). Fix orthonormal bases \( \sB \) and \( \sC \) and put \( \A = \mtx{T}{\sB}{\sC} \). By @thm-matrix-of-adjoint, \( \mtx{T^{*}}{\sC}{\sB} = \A^{*} \), and by @thm-matrix-of-composition, \( \mtx{T^{*}T}{\sB}{\sB} = \A^{*}\A \). Since a map is determined by its matrix in fixed bases, \( T^{*}T = \id_V \) if and only if \( \A^{*}\A = \I_n \). The \( (i, j) \) entry of \( \A^{*}\A \) is the standard inner product of column \( j \) with column \( i \), so this says the columns are orthonormal. As (c) does not mention the bases, the condition holds for one pair of orthonormal bases if and only if it holds for every pair.
 
 Now assume \( \dim W = \dim V \).
 
-(c) \( \Rightarrow \) (g1). By (c) and @thm-injective-iff-trivial-kernel, \( T \) is injective, so \( \rank T = \dim V = \dim W \) by @thm-rank-nullity, and \( T \) is surjective. Hence \( T \) is invertible, and multiplying \( T^{*}T = \id_V \) on the right by \( T^{-1} \) gives \( T^{*} = T^{-1} \).
+(c) \( \imp \) (g1). By (c) and @thm-injective-iff-trivial-kernel, \( T \) is injective, so \( \rank T = \dim V = \dim W \) by @thm-rank-nullity, and \( T \) is surjective. Hence \( T \) is invertible, and multiplying \( T^{*}T = \id_V \) on the right by \( T^{-1} \) gives \( T^{*} = T^{-1} \).
 
-(g1) \( \Rightarrow \) (g2). \( TT^{*} = TT^{-1} = \id_W \).
+(g1) \( \imp \) (g2). \( TT^{*} = TT^{-1} = \id_W \).
 
-(g2) \( \Rightarrow \) (c). \( TT^{*} = \id_W \) makes \( T \) surjective, hence invertible by the equal dimensions and @thm-rank-nullity, and multiplying on the left by \( T^{-1} \) gives \( T^{*} = T^{-1} \), so \( T^{*}T = \id_V \). This proves the theorem.
+(g2) \( \imp \) (c). \( TT^{*} = \id_W \) makes \( T \) surjective, hence invertible by the equal dimensions and @thm-rank-nullity, and multiplying on the left by \( T^{-1} \) gives \( T^{*} = T^{-1} \), so \( T^{*}T = \id_V \). This proves the theorem.
 :::
 
 Condition (f) is the one to use on a concrete matrix: **check that the columns are orthonormal**. Condition (c) is the one to use in a proof. Condition (e) is the cheapest to verify on an abstract map, since one basis suffices, and (d) is what you get out afterwards.
@@ -632,7 +632,7 @@ Let \( \sigma \in S_n \) and let \( \P_{\sigma} \in M_n(\nR) \) be its permutati
 :::
 
 ::: {.solution}
-(a) \( \norm{c(z)} = \lvert\conj{z}\rvert = \lvert z\rvert = \norm{z} \). But \( c(iz) = \conj{iz} = -i\conj{z} = -ic(z) \neq ic(z) \) unless \( z = 0 \), so \( c \) is not \( \nC \)-linear. And \( \inner{c(1)}{c(i)} = \inner{1}{-i} = 1 \cdot \conj{-i} = i \), while \( \inner{1}{i} = -i \). The proof of (a) \( \Rightarrow \) (b) in @thm-isometry-characterizations uses \( T(\u + i^k\v) = T\u + i^kT\v \), which is exactly what \( c \) does not satisfy.
+(a) \( \norm{c(z)} = \lvert\conj{z}\rvert = \lvert z\rvert = \norm{z} \). But \( c(iz) = \conj{iz} = -i\conj{z} = -ic(z) \neq ic(z) \) unless \( z = 0 \), so \( c \) is not \( \nC \)-linear. And \( \inner{c(1)}{c(i)} = \inner{1}{-i} = 1 \cdot \conj{-i} = i \), while \( \inner{1}{i} = -i \). The proof of (a) \( \imp \) (b) in @thm-isometry-characterizations uses \( T(\u + i^k\v) = T\u + i^kT\v \), which is exactly what \( c \) does not satisfy.
 
 (b) Let \( \u, \w \in V \). Applying the hypothesis to \( \u + \w \) and expanding both slots,
 \[

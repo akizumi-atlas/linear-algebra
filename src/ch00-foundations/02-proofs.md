@@ -74,7 +74,7 @@ A contrapositive proof is a direct proof of a different, equivalent implication.
 
 ## Proof by contradiction
 
-To prove a statement \( S \) by **contradiction**, suppose that \( S \) is false and deduce something impossible: a statement together with its negation. Why does this work? We have shown that the implication \( \neg S \Rightarrow (R \wedge \neg R) \) is true, for some statement \( R \). Its conclusion \( R \wedge \neg R \) is false in every row, so by @def-implication-converse-contrapositive the implication can only be true if its hypothesis \( \neg S \) is false. Hence \( S \) is true.
+To prove a statement \( S \) by **contradiction**, suppose that \( S \) is false and deduce something impossible: a statement together with its negation. Why does this work? We have shown that the implication \( \neg S \imp (R \wedge \neg R) \) is true, for some statement \( R \). Its conclusion \( R \wedge \neg R \) is false in every row, so by @def-implication-converse-contrapositive the implication can only be true if its hypothesis \( \neg S \) is false. Hence \( S \) is true.
 
 Contradiction is the natural tool for statements that say something **cannot** happen, or that there is **no** object of some kind. Such statements give nothing to start from directly, while their negation hands us an object to study.
 
@@ -111,14 +111,14 @@ Therefore \( a^2 \) is even by @def-parity, and hence \( a \) is even by @prp-sq
 The contradiction came from the lowest-terms condition, which is the hypothesis we chose to impose. That is typical: in a contradiction proof, look for the assumption you have not yet used, because the contradiction usually comes from there.
 
 ::: {.remark}
-If a contradiction proof of "\( P \Rightarrow Q \)" assumes \( P \) and \( \neg Q \) and then only ever derives \( \neg P \), it is really a contrapositive proof in disguise. Write it as a contrapositive; it is shorter and clearer.
+If a contradiction proof of "\( P \imp Q \)" assumes \( P \) and \( \neg Q \) and then only ever derives \( \neg P \), it is really a contrapositive proof in disguise. Write it as a contrapositive; it is shorter and clearer.
 :::
 
 A second classic contradiction proof, that there are infinitely many primes, needs one more tool and appears at the end of this section.
 
 ## Proof by cases
 
-When a hypothesis splits naturally into possibilities, handle each one separately. If \( P_1 \vee P_2 \) is true, and both \( P_1 \Rightarrow Q \) and \( P_2 \Rightarrow Q \) are true, then \( Q \) is true: whichever of \( P_1, P_2 \) holds, its implication delivers \( Q \). The cases must **cover every possibility**. They are allowed to overlap.
+When a hypothesis splits naturally into possibilities, handle each one separately. If \( P_1 \vee P_2 \) is true, and both \( P_1 \imp Q \) and \( P_2 \imp Q \) are true, then \( Q \) is true: whichever of \( P_1, P_2 \) holds, its implication delivers \( Q \). The cases must **cover every possibility**. They are allowed to overlap.
 
 ::: {#prp-n-squared-plus-n-even}
 [\( n^2 + n \) is even]
@@ -142,7 +142,7 @@ In both cases \( n^2 + n \) is even by @def-parity. This shows the claim for eve
 
 ## Proving "if and only if"
 
-By the definition of the biconditional in the previous section, \( P \Leftrightarrow Q \) means \( (P \Rightarrow Q) \wedge (Q \Rightarrow P) \). So a proof of an "iff" has **two directions**, labeled \( (\Rightarrow) \) and \( (\Leftarrow) \), and each is proved by any method we like. Often one direction is already known.
+By the definition of the biconditional in the previous section, \( P \eqv Q \) means \( (P \imp Q) \wedge (Q \imp P) \). So a proof of an "iff" has **two directions**, labeled \( (\imp) \) and \( (\impby) \), and each is proved by any method we like. Often one direction is already known.
 
 ::: {#prp-even-iff-square-even}
 [Parity of a square]
@@ -153,9 +153,9 @@ For every integer \( n \), \( n \) is even if and only if \( n^2 \) is even.
 ::: {.proof}
 Let \( n \) be an integer.
 
-\( (\Rightarrow) \) Suppose \( n \) is even, so \( n = 2k \) for some integer \( k \) by @def-parity. Then \( n^2 = 4k^2 = 2(2k^2) \), and \( 2k^2 \) is an integer, so \( n^2 \) is even.
+\( (\imp) \) Suppose \( n \) is even, so \( n = 2k \) for some integer \( k \) by @def-parity. Then \( n^2 = 4k^2 = 2(2k^2) \), and \( 2k^2 \) is an integer, so \( n^2 \) is even.
 
-\( (\Leftarrow) \) This is @prp-square-even.
+\( (\impby) \) This is @prp-square-even.
 
 Both directions hold, so \( n \) is even if and only if \( n^2 \) is even.
 :::
@@ -286,7 +286,7 @@ Where does the inductive step in the horse argument fail?
 :::
 
 ::: {.solution}
-It fails when passing from \( n = 1 \) to \( n + 1 = 2 \). The two groups are then \( \{h_1\} \) and \( \{h_2\} \), which share **no** horse, so nothing links the color of \( h_1 \) to that of \( h_2 \). The sentence "the two groups share a horse" is true only when \( n \ge 2 \). Since the step \( P(1) \Rightarrow P(2) \) is not proved, the chain of dominoes breaks at the very first push, and the base case alone gives nothing.
+It fails when passing from \( n = 1 \) to \( n + 1 = 2 \). The two groups are then \( \{h_1\} \) and \( \{h_2\} \), which share **no** horse, so nothing links the color of \( h_1 \) to that of \( h_2 \). The sentence "the two groups share a horse" is true only when \( n \ge 2 \). Since the step \( P(1) \imp P(2) \) is not proved, the chain of dominoes breaks at the very first push, and the base case alone gives nothing.
 :::
 
 ## Strong induction and well-ordering
@@ -379,7 +379,7 @@ The proofs in this book follow a few conventions. Knowing them makes proofs fast
 
 - **The first sentence does mathematics.** Proofs open with "Let …", "Suppose …", "Since …" or "By …". The motivation has already been given in the Idea block.
 - **Every step names its reason.** Each line cites a hypothesis, a definition, or an earlier result by name, as in "by @prp-square-even". When a display hides a reason, a clause such as "where the first equality uses the induction hypothesis" points to it.
-- **Structure is marked.** Two directions of an iff are labeled \( (\Rightarrow) \) and \( (\Leftarrow) \), cases are labeled *Case 1* and *Case 2*, and inductions name their base case and inductive step.
+- **Structure is marked.** Two directions of an iff are labeled \( (\imp) \) and \( (\impby) \), cases are labeled *Case 1* and *Case 2*, and inductions name their base case and inductive step.
 - **No hidden gaps.** Words like "obviously" and "clearly" never stand in for an argument. If a step is short, it is written out; if it is routine and has been done before, the proof says so.
 - **The ending restates the result**: "This shows …", "This proves …", "as claimed".
 

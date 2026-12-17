@@ -112,7 +112,7 @@ The criterion now costs one line.
 Let \( \A \in M_m(\nC) \) and \( \B \in M_n(\nC) \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \spec(\A) \cap \spec(\B) = \varnothing \): the two matrices have **no common eigenvalue**.
+1. \( \spec(\A) \cap \spec(\B) = \emptyset \): the two matrices have **no common eigenvalue**.
 2. The Sylvester operator \( \cS_{\A,\B} \colon \X \mapsto \A\X - \X\B \) is invertible on \( M_{m \times n}(\nC) \).
 3. For every \( \C \in M_{m \times n}(\nC) \), the equation \( \A\X - \X\B = \C \) has **exactly one** solution \( \X \).
 4. The only \( \X \in M_{m \times n}(\nC) \) with \( \A\X = \X\B \) is \( \X = \0 \).
@@ -171,7 +171,7 @@ None is zero — equivalently \( \spec(\A) = \{1, 2\} \) and \( \spec(\B) = \{0,
 :::
 
 ::: {.warning}
-**The criterion depends on the sign.** For the equation \( \A\X + \X\B = \C \), which is the form Chapter 8 used in @exm-sylvester-equation-vec, the relevant operator is \( \cS_{\A,-\B} \), and \( \spec(-\B) = \{-\mu_j\} \). So the condition is \( \lambda_i + \mu_j \neq 0 \) for all \( i, j \), **not** \( \spec(\A) \cap \spec(\B) = \varnothing \). The two conditions are genuinely different: with \( \A = \diag(1, 2) \) and \( \B = \begin{pmatrix} -1 & 5 \\ 0 & 3 \end{pmatrix} \) the spectra \( \{1, 2\} \) and \( \{-1, 3\} \) are disjoint, yet \( 1 + (-1) = 0 \), so \( \A\X + \X\B = \C \) is not solvable for every \( \C \). Read the sign off the equation before quoting the criterion.
+**The criterion depends on the sign.** For the equation \( \A\X + \X\B = \C \), which is the form Chapter 8 used in @exm-sylvester-equation-vec, the relevant operator is \( \cS_{\A,-\B} \), and \( \spec(-\B) = \{-\mu_j\} \). So the condition is \( \lambda_i + \mu_j \neq 0 \) for all \( i, j \), **not** \( \spec(\A) \cap \spec(\B) = \emptyset \). The two conditions are genuinely different: with \( \A = \diag(1, 2) \) and \( \B = \begin{pmatrix} -1 & 5 \\ 0 & 3 \end{pmatrix} \) the spectra \( \{1, 2\} \) and \( \{-1, 3\} \) are disjoint, yet \( 1 + (-1) = 0 \), so \( \A\X + \X\B = \C \) is not solvable for every \( \C \). Read the sign off the equation before quoting the criterion.
 :::
 
 ## Clearing the corner
@@ -189,7 +189,7 @@ Let \( \A \in M_m(F) \), \( \B \in M_n(F) \) and \( \C \in M_{m \times n}(F) \),
 ::: {.enumerate options="label=(\alph*)"}
 1. If \( \X \in M_{m \times n}(F) \) satisfies \( \A\X - \X\B = -\C \), then with \( \P = \begin{pmatrix} \I_m & \X \\ \0 & \I_n \end{pmatrix} \) we have \( \P^{-1}\M\P = \A \oplus \B \). In particular \( \M \sim \A \oplus \B \).
 2. Conversely, if \( \P^{-1}\M\P = \A \oplus \B \) for some \( \X \in M_{m \times n}(F) \) and the matrix \( \P \) built from it as in (a), then that \( \X \) satisfies \( \A\X - \X\B = -\C \).
-3. If \( F = \nC \) and \( \spec(\A) \cap \spec(\B) = \varnothing \), then a solution \( \X \) exists, and it is unique; so \( \M \sim \A \oplus \B \) for **every** corner \( \C \).
+3. If \( F = \nC \) and \( \spec(\A) \cap \spec(\B) = \emptyset \), then a solution \( \X \) exists, and it is unique; so \( \M \sim \A \oplus \B \) for **every** corner \( \C \).
 :::
 :::
 
@@ -214,7 +214,7 @@ By hypothesis \( \A\X - \X\B = -\C \), so the corner is \( \0 \) and the result 
 
 (b) The computation in (a) used nothing about \( \X \) until the last sentence. So if that \( \P \) satisfies \( \P^{-1}\M\P = \A \oplus \B \), comparing the corners of the two sides gives \( \A\X + \C - \X\B = \0 \), which is the equation.
 
-(c) By @thm-sylvester-equation ((a) \( \Rightarrow \) (c)), the equation \( \A\X - \X\B = -\C \) has exactly one solution. Apply (a).
+(c) By @thm-sylvester-equation ((a) \( \imp \) (c)), the equation \( \A\X - \X\B = -\C \) has exactly one solution. Apply (a).
 :::
 
 ::: {#exm-block-diagonalize-corner}
@@ -267,7 +267,7 @@ By @thm-block-multiplication, the \( (p, q) \) block of \( \D\Z \) is \( \A_p\Z_
 \[
 \A_p\Z_{pq} = \Z_{pq}\A_q \qquad (1 \le p, q \le r).
 \]
-Let \( p \neq q \). Then \( \spec(\A_p) \cap \spec(\A_q) = \varnothing \) by hypothesis, so @thm-sylvester-equation ((a) \( \Rightarrow \) (d)) forces \( \Z_{pq} = \0 \). The diagonal equations \( \A_p\Z_{pp} = \Z_{pp}\A_p \) are the remaining cases \( p = q \), and they carry no information beyond commuting.
+Let \( p \neq q \). Then \( \spec(\A_p) \cap \spec(\A_q) = \emptyset \) by hypothesis, so @thm-sylvester-equation ((a) \( \imp \) (d)) forces \( \Z_{pq} = \0 \). The diagonal equations \( \A_p\Z_{pp} = \Z_{pp}\A_p \) are the remaining cases \( p = q \), and they carry no information beyond commuting.
 :::
 
 Read the statement twice, because a similar-sounding claim is false.
@@ -320,7 +320,7 @@ What makes the equation important is a statement we are not yet equipped to prov
 2. Write down the matrix of the Sylvester operator with respect to the vectorization \( \vecop \), and say which Chapter 8 result produces it.
 3. State the criterion for \( \A\X - \X\B = \C \) to have exactly one solution for every \( \C \), over \( \nC \).
 4. True or false: if \( \A\X - \X\B = \C \) has at least one solution for every \( \C \), then that solution is unique. Justify your answer.
-5. True or false: if \( \spec(\A) \cap \spec(\B) = \varnothing \), then \( \A\X + \X\B = \C \) has exactly one solution for every \( \C \). Justify your answer.
+5. True or false: if \( \spec(\A) \cap \spec(\B) = \emptyset \), then \( \A\X + \X\B = \C \) has exactly one solution for every \( \C \). Justify your answer.
 :::
 ::::
 
@@ -329,7 +329,7 @@ What makes the equation important is a statement we are not yet equipped to prov
 
 (b) \( \K = \I_n \otimes \A - \B\tp \otimes \I_m \), by @eq-sylvester-kronecker; it comes from the vec identity @thm-vec-identity applied twice, with \( \vecop(\A\X) = (\I_n \otimes \A)\vecop\X \) and \( \vecop(\X\B) = (\B\tp \otimes \I_m)\vecop\X \).
 
-(c) Exactly when \( \A \) and \( \B \) have no common eigenvalue, that is \( \spec(\A) \cap \spec(\B) = \varnothing \) (@thm-sylvester-equation).
+(c) Exactly when \( \A \) and \( \B \) have no common eigenvalue, that is \( \spec(\A) \cap \spec(\B) = \emptyset \) (@thm-sylvester-equation).
 
 (d) True. Existence for every \( \C \) says \( \cS_{\A,\B} \) is surjective; an operator on the finite-dimensional space \( M_{m \times n}(F) \) is surjective if and only if it is injective (@thm-invertible-tfae through \( \vecop \), or Rank–Nullity), and injectivity is uniqueness.
 
@@ -473,7 +473,7 @@ Let \( \A \in M_m(\nC) \) and \( \B \in M_n(\nC) \) have eigenvalue lists \( \la
 ::::
 
 ::: {.solution}
-(a) \( d \ge 1 \) says exactly that \( \A \) and \( \B \) have a common eigenvalue, and by @thm-sylvester-equation ((a) \( \Leftrightarrow \) (d)) that is exactly the failure of \( \ker\cS_{\A,\B} = \{\0\} \).
+(a) \( d \ge 1 \) says exactly that \( \A \) and \( \B \) have a common eigenvalue, and by @thm-sylvester-equation ((a) \( \eqv \) (d)) that is exactly the failure of \( \ker\cS_{\A,\B} = \{\0\} \).
 
 (b) The operator \( \cS_{\A,\B} \) has matrix \( \K \) (@eq-sylvester-kronecker), so \( \dim\ker\cS_{\A,\B} = g_{\K}(0) \), the geometric multiplicity of \( 0 \) as an eigenvalue of \( \K \) (when \( 0 \notin \spec(\K) \) both sides are \( 0 \) and there is nothing to prove). By @lem-kronecker-sum-spectrum the eigenvalue list of \( \K \) consists of the \( mn \) differences \( \lambda_i - \mu_j \), so the algebraic multiplicity is \( a_{\K}(0) = d \). By @thm-geometric-le-algebraic, \( g_{\K}(0) \le a_{\K}(0) = d \).
 

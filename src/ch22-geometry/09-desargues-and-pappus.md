@@ -168,9 +168,9 @@ Throughout, (ii) is used in the form: none of \( A, B, C \) lies on \( A'B' \), 
 
 First, the three pairs of corresponding sides are distinct. If \( AB = A'B' \) then \( A' \in AB \), contrary to (ii); the other two pairs are the same argument with the letters advanced.
 
-\( (\Rightarrow) \) Suppose \( O \) lies on \( AA' \), \( BB' \), \( CC' \). We check that \( O \) is none of the six vertices. If \( O = A \), then \( A \in BB' \); since \( A \ne B \), the line through \( A \) and \( B \) is \( AB \), and it contains \( B' \), so \( B' \in AB \), contrary to (ii). If \( O = B \), then \( B \in AA' \) gives \( A' \in AB \) in the same way, and if \( O = C \) then \( C \in AA' \) gives \( A' \in CA \); both contradict (ii). If \( O = A' \), then \( A' \in BB' \); since \( A' \ne B' \), the line through them is \( A'B' \), and it contains \( B \), so \( B \in A'B' \), contrary to (ii). If \( O = B' \) then \( B' \in AA' \) gives \( A \in A'B' \), and if \( O = C' \) then \( C' \in AA' \) gives \( A \in C'A' \); both contradict (ii). So @lem-desargues-from-a-point applies, and its conclusion is that the two triangles are perspective from a line.
+\( (\imp) \) Suppose \( O \) lies on \( AA' \), \( BB' \), \( CC' \). We check that \( O \) is none of the six vertices. If \( O = A \), then \( A \in BB' \); since \( A \ne B \), the line through \( A \) and \( B \) is \( AB \), and it contains \( B' \), so \( B' \in AB \), contrary to (ii). If \( O = B \), then \( B \in AA' \) gives \( A' \in AB \) in the same way, and if \( O = C \) then \( C \in AA' \) gives \( A' \in CA \); both contradict (ii). If \( O = A' \), then \( A' \in BB' \); since \( A' \ne B' \), the line through them is \( A'B' \), and it contains \( B \), so \( B \in A'B' \), contrary to (ii). If \( O = B' \) then \( B' \in AA' \) gives \( A \in A'B' \), and if \( O = C' \) then \( C' \in AA' \) gives \( A \in C'A' \); both contradict (ii). So @lem-desargues-from-a-point applies, and its conclusion is that the two triangles are perspective from a line.
 
-\( (\Leftarrow) \) Suppose the three points
+\( (\impby) \) Suppose the three points
 \[
 R = AB \cap A'B', \qquad P = BC \cap B'C', \qquad Q = CA \cap C'A'
 \]
@@ -482,7 +482,7 @@ Verify the hypotheses of @thm-desargues, then decide whether \( AA' \), \( BB' \
 ::: {.solution}
 Both triples are triangles: \( (\e_0,\e_1,\e_2) \) is a basis, and the determinant of the matrix with rows \( (1,2,2) \), \( (2,1,2) \), \( (2,2,1) \) equals \( 5 \ne 0 \). The six vertices are distinct. No vertex of \( ABC \) lies on a side of \( A'B'C' \), and conversely: the sides of \( ABC \) are the three coordinate lines and every primed point has all coordinates non-zero, while \( A'B' = \{2x_0 + 2x_1 - 3x_2 = 0\} \), \( B'C' = \{-3x_0 + 2x_1 + 2x_2 = 0\} \), \( C'A' = \{2x_0 - 3x_1 + 2x_2 = 0\} \), none of which is satisfied by \( \e_0 \), \( \e_1 \) or \( \e_2 \).
 
-Now \( AB = \{x_2 = 0\} \), and a point of \( A'B' \) with \( x_2 = 0 \) satisfies \( 2x_0 + 2x_1 = 0 \), so \( AB \cap A'B' = [1:-1:0] \). Cyclically, \( BC \cap B'C' = [0:1:-1] \) and \( CA \cap C'A' = [-1:0:1] \). The three vectors sum to \( \0 \), so they are dependent and the points are collinear, on \( \{x_0 + x_1 + x_2 = 0\} \). By the \( (\Leftarrow) \) half of @thm-desargues the three lines \( AA' \), \( BB' \), \( CC' \) are therefore concurrent.
+Now \( AB = \{x_2 = 0\} \), and a point of \( A'B' \) with \( x_2 = 0 \) satisfies \( 2x_0 + 2x_1 = 0 \), so \( AB \cap A'B' = [1:-1:0] \). Cyclically, \( BC \cap B'C' = [0:1:-1] \) and \( CA \cap C'A' = [-1:0:1] \). The three vectors sum to \( \0 \), so they are dependent and the points are collinear, on \( \{x_0 + x_1 + x_2 = 0\} \). By the \( (\impby) \) half of @thm-desargues the three lines \( AA' \), \( BB' \), \( CC' \) are therefore concurrent.
 :::
 
 ### C. Going deeper

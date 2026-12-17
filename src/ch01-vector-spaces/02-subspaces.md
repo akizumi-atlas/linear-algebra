@@ -36,7 +36,7 @@ The two extreme cases come first.
 ::: {#exm-trivial-subspaces}
 [Trivial Subspaces]
 
-Let \( V \) be a vector space over \( F \). Show that \( V \) and \( \{\0\} \) are subspaces of \( V \), and that the empty set \( \varnothing \) is not.
+Let \( V \) be a vector space over \( F \). Show that \( V \) and \( \{\0\} \) are subspaces of \( V \), and that the empty set \( \emptyset \) is not.
 :::
 
 ::: {.solution}
@@ -44,7 +44,7 @@ For \( V \) itself, the restricted operations are the operations of \( V \), and
 
 For \( \{\0\} \), the only sum is \( \0 + \0 = \0 \) by (VS3), and \( a\0 = \0 \) for every \( a \in F \) by @thm-scalar-zero-vector. So both operations stay in \( \{\0\} \), and \( \{\0\} \) with them is the zero space, a vector space as noted in the previous section.
 
-For \( \varnothing \), axiom (VS3) demands that some element \( \0 \) exists in the set. The empty set has no elements, so (VS3) fails and \( \varnothing \) is not a subspace.
+For \( \emptyset \), axiom (VS3) demands that some element \( \0 \) exists in the set. The empty set has no elements, so (VS3) fails and \( \emptyset \) is not a subspace.
 :::
 
 The subspace \( \{\0\} \) is the **zero subspace**. A subspace other than \( V \) is called **proper**. The zero subspace is small, but it is the answer to many questions later: the solutions of a system with only the trivial solution, or the intersection of two lines through the origin that are not equal.
@@ -66,13 +66,13 @@ Let \( V \) be a vector space over \( F \) and let \( U \subseteq V \). Then \( 
 :::
 
 ::: {.idea}
-Sort the eight axioms into two kinds. Six of them, (VS1), (VS2) and (VS5)–(VS8), say "an equation holds **for all** vectors"; they are true in \( V \), so they are automatically true for the fewer vectors in \( U \). The other two, (VS3) and (VS4), say "**there exists** a vector", and a witness must be found **inside** \( U \). Condition (1) supplies the zero. For inverses, the results of the previous section give \( -\u = (-1)\u \), so closure under scaling supplies them for free. For \( (\Rightarrow) \), the only non-obvious point is that the zero vector of \( U \) is the zero vector of \( V \); cancellation in \( V \) settles it.
+Sort the eight axioms into two kinds. Six of them, (VS1), (VS2) and (VS5)–(VS8), say "an equation holds **for all** vectors"; they are true in \( V \), so they are automatically true for the fewer vectors in \( U \). The other two, (VS3) and (VS4), say "**there exists** a vector", and a witness must be found **inside** \( U \). Condition (1) supplies the zero. For inverses, the results of the previous section give \( -\u = (-1)\u \), so closure under scaling supplies them for free. For \( (\imp) \), the only non-obvious point is that the zero vector of \( U \) is the zero vector of \( V \); cancellation in \( V \) settles it.
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( U \) is a subspace of \( V \). Conditions (2) and (3) are the closure condition of @def-subspace. By (VS3) in \( U \), there is \( \z \in U \) with \( \u + \z = \u \) for every \( \u \in U \); in particular \( \z + \z = \z \). By (VS3) in \( V \), also \( \z + \0 = \z \). Hence \( \z + \z = \z + \0 \), and @thm-left-cancellation in \( V \) gives \( \z = \0 \). Therefore \( \0 \in U \), which is (1).
+\( (\imp) \) Suppose \( U \) is a subspace of \( V \). Conditions (2) and (3) are the closure condition of @def-subspace. By (VS3) in \( U \), there is \( \z \in U \) with \( \u + \z = \u \) for every \( \u \in U \); in particular \( \z + \z = \z \). By (VS3) in \( V \), also \( \z + \0 = \z \). Hence \( \z + \z = \z + \0 \), and @thm-left-cancellation in \( V \) gives \( \z = \0 \). Therefore \( \0 \in U \), which is (1).
 
-\( (\Leftarrow) \) Suppose (1), (2) and (3) hold. By (2) and (3), addition and scalar multiplication of \( V \) restrict to functions \( U \times U \to U \) and \( F \times U \to U \). We check the axioms for \( U \) with these operations.
+\( (\impby) \) Suppose (1), (2) and (3) hold. By (2) and (3), addition and scalar multiplication of \( V \) restrict to functions \( U \times U \to U \) and \( F \times U \to U \). We check the axioms for \( U \) with these operations.
 
 - (VS1), (VS2), (VS5), (VS6), (VS7) and (VS8) state that certain equations hold for all vectors and scalars. They hold for all vectors of \( V \), since \( V \) is a vector space, so in particular for all vectors of \( U \).
 - (VS3): by (1), \( \0 \in U \), and \( \u + \0 = \u \) for every \( \u \in U \) by (VS3) in \( V \).
@@ -98,7 +98,7 @@ Condition (1) may be replaced by "\( U \) is non-empty". Indeed, if \( U \) cont
 :::
 
 ::: {.warning}
-**The empty set is never a subspace.** It is tempting to check only (2) and (3). But \( \varnothing \) satisfies both, vacuously: there are no vectors in it to add or scale. It fails only (1). So whichever version of the test you use, do not skip the first condition, and remember that "\( \0 \in U \)" and "\( U \) is non-empty" are interchangeable only in the presence of (3).
+**The empty set is never a subspace.** It is tempting to check only (2) and (3). But \( \emptyset \) satisfies both, vacuously: there are no vectors in it to add or scale. It fails only (1). So whichever version of the test you use, do not skip the first condition, and remember that "\( \0 \in U \)" and "\( U \) is non-empty" are interchangeable only in the presence of (3).
 :::
 
 ## Examples: the three-check move
@@ -321,7 +321,7 @@ Let \( V \) be a vector space over \( F \), and let \( (U_i)_{i \in I} \) be a f
 :::
 
 ::: {.proof}
-Let \( U = \bigcap_{i \in I} U_i \). Each \( U_i \) is a subset of \( V \), so \( U \subseteq V \). We use the subspace test (@thm-subspace-test) for \( U \), and for each \( U_i \) its direction \( (\Rightarrow) \).
+Let \( U = \bigcap_{i \in I} U_i \). Each \( U_i \) is a subset of \( V \), so \( U \subseteq V \). We use the subspace test (@thm-subspace-test) for \( U \), and for each \( U_i \) its direction \( (\imp) \).
 
 (1) For every \( i \in I \), \( \0 \in U_i \), since \( U_i \) is a subspace. Therefore \( \0 \in U \).
 
@@ -365,13 +365,13 @@ Let \( V \) be a vector space over \( F \), and let \( U \) and \( W \) be subsp
 :::
 
 ::: {.idea}
-The direction \( (\Leftarrow) \) is immediate, because the union is then just the bigger of the two. For \( (\Rightarrow) \), a statement of the form "one of two inclusions holds" invites contradiction. If neither inclusion holds, there is a vector \( \u \) of \( U \) outside \( W \) and a vector \( \w \) of \( W \) outside \( U \), exactly like \( (1, 0) \) and \( (0, 1) \) for the axes. Look at \( \u + \w \). It must lie in \( U \) or in \( W \). If it lies in \( U \), subtracting \( \u \) keeps us in \( U \) and leaves \( \w \), which is not in \( U \).
+The direction \( (\impby) \) is immediate, because the union is then just the bigger of the two. For \( (\imp) \), a statement of the form "one of two inclusions holds" invites contradiction. If neither inclusion holds, there is a vector \( \u \) of \( U \) outside \( W \) and a vector \( \w \) of \( W \) outside \( U \), exactly like \( (1, 0) \) and \( (0, 1) \) for the axes. Look at \( \u + \w \). It must lie in \( U \) or in \( W \). If it lies in \( U \), subtracting \( \u \) keeps us in \( U \) and leaves \( \w \), which is not in \( U \).
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) If \( U \subseteq W \), then \( U \cup W = W \), which is a subspace. If \( W \subseteq U \), then \( U \cup W = U \), which is a subspace.
+\( (\impby) \) If \( U \subseteq W \), then \( U \cup W = W \), which is a subspace. If \( W \subseteq U \), then \( U \cup W = U \), which is a subspace.
 
-\( (\Rightarrow) \) Suppose \( U \cup W \) is a subspace of \( V \), and suppose, for a contradiction, that \( U \not\subseteq W \) and \( W \not\subseteq U \). Then there exist \( \u \in U \) with \( \u \notin W \), and \( \w \in W \) with \( \w \notin U \). Both lie in \( U \cup W \), so \( \u + \w \in U \cup W \) by condition (2) of the subspace test (@thm-subspace-test).
+\( (\imp) \) Suppose \( U \cup W \) is a subspace of \( V \), and suppose, for a contradiction, that \( U \not\subseteq W \) and \( W \not\subseteq U \). Then there exist \( \u \in U \) with \( \u \notin W \), and \( \w \in W \) with \( \w \notin U \). Both lie in \( U \cup W \), so \( \u + \w \in U \cup W \) by condition (2) of the subspace test (@thm-subspace-test).
 
 *Case 1: \( \u + \w \in U \).* Since \( U \) is a subspace and \( \u \in U \), condition (3) gives \( (-1)\u \in U \), and \( (-1)\u = -\u \) by @thm-negation-scalar. By condition (2) for \( U \), \( (\u + \w) + (-\u) \in U \). By (VS1), (VS2), (VS4) and (VS3),
 \[
@@ -402,7 +402,7 @@ We now have a supply of vector spaces for free: every subspace of a known space 
 ::: {.enumerate options="label=(\alph*)"}
 1. Define what it means for a subset \( U \) of a vector space \( V \) over \( F \) to be a subspace.
 2. State the subspace test.
-3. True or false: \( \varnothing \) is a subspace of every vector space. Justify your answer.
+3. True or false: \( \emptyset \) is a subspace of every vector space. Justify your answer.
 4. True or false: if \( U \) is a subspace of \( V \) and \( W \) is a subspace of \( U \), then \( W \) is a subspace of \( V \). Justify your answer.
 5. True or false: the union of two subspaces is never a subspace. Justify your answer.
 6. Which condition of the subspace test would you check first to show that \( \{ (x, y, z) \in \nR^3 : x + y + z = 1 \} \) is not a subspace of \( \nR^3 \)? Carry out the check.
@@ -610,22 +610,22 @@ Hence \( U + W \) is a subspace of \( V \). For \( \u \in U \), we have \( \u = 
 Let \( V \) be a vector space over \( F \) and \( U \subseteq V \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( U \) is a subspace of \( V \) if and only if \( U \ne \varnothing \) and \( a\u + \w \in U \) for all \( a \in F \) and \( \u, \w \in U \).
+1. Prove that \( U \) is a subspace of \( V \) if and only if \( U \ne \emptyset \) and \( a\u + \w \in U \) for all \( a \in F \) and \( \u, \w \in U \).
 2. Suppose \( F = \nF_2 \). Prove that \( U \) is a subspace of \( V \) if and only if \( \0 \in U \) and \( U \) is closed under addition.
 3. Show by an example that the statement in (b) is false over \( \nR \).
 :::
 :::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) Suppose \( U \) is a subspace. By the subspace test (@thm-subspace-test), \( \0 \in U \), so \( U \ne \varnothing \). For \( a \in F \) and \( \u, \w \in U \), condition (3) gives \( a\u \in U \), and then condition (2) gives \( a\u + \w \in U \).
+(a) \( (\imp) \) Suppose \( U \) is a subspace. By the subspace test (@thm-subspace-test), \( \0 \in U \), so \( U \ne \emptyset \). For \( a \in F \) and \( \u, \w \in U \), condition (3) gives \( a\u \in U \), and then condition (2) gives \( a\u + \w \in U \).
 
-\( (\Leftarrow) \) Suppose \( U \ne \varnothing \) and \( a\u + \w \in U \) for all \( a \in F \), \( \u, \w \in U \). Pick \( \u_0 \in U \). Taking \( a = -1 \) and \( \u = \w = \u_0 \), and using @thm-negation-scalar and (VS4),
+\( (\impby) \) Suppose \( U \ne \emptyset \) and \( a\u + \w \in U \) for all \( a \in F \), \( \u, \w \in U \). Pick \( \u_0 \in U \). Taking \( a = -1 \) and \( \u = \w = \u_0 \), and using @thm-negation-scalar and (VS4),
 \[
 (-1)\u_0 + \u_0 = -\u_0 + \u_0 = \0 \in U,
 \]
 where \( -\u_0 + \u_0 = \u_0 + (-\u_0) \) by (VS1). This is condition (1). For \( \u, \w \in U \), taking \( a = 1 \) and using (VS8) gives \( \u + \w = 1\u + \w \in U \), which is (2). For \( a \in F \) and \( \u \in U \), taking \( \w = \0 \in U \) and using (VS3) gives \( a\u = a\u + \0 \in U \), which is (3). By the subspace test (@thm-subspace-test), \( U \) is a subspace.
 
-(b) \( (\Rightarrow) \) This is part of the subspace test (@thm-subspace-test). \( (\Leftarrow) \) Suppose \( \0 \in U \) and \( U \) is closed under addition. The only scalars in \( \nF_2 \) are \( 0 \) and \( 1 \). For \( \u \in U \), \( 0\u = \0 \in U \) by @thm-zero-scalar-mult, and \( 1\u = \u \in U \) by (VS8). So \( U \) is closed under scalar multiplication, and by the subspace test (@thm-subspace-test) \( U \) is a subspace.
+(b) \( (\imp) \) This is part of the subspace test (@thm-subspace-test). \( (\impby) \) Suppose \( \0 \in U \) and \( U \) is closed under addition. The only scalars in \( \nF_2 \) are \( 0 \) and \( 1 \). For \( \u \in U \), \( 0\u = \0 \in U \) by @thm-zero-scalar-mult, and \( 1\u = \u \in U \) by (VS8). So \( U \) is closed under scalar multiplication, and by the subspace test (@thm-subspace-test) \( U \) is a subspace.
 
 (c) Take \( V = \nR^2 \) and \( U = \nZ^2 \). Then \( \0 \in U \), and the sum of two integer vectors is an integer vector. But \( \tfrac12 (1, 0) = (\tfrac12, 0) \notin U \), so \( U \) is not a subspace. Over \( \nR \) there are many more scalars to test than \( 0 \) and \( 1 \).
 :::

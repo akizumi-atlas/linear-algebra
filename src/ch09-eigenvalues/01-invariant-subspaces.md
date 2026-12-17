@@ -31,7 +31,7 @@ Let \( T \in \cL(V) \) and \( U = \Span(\u_1, \dots, \u_k) \). Then \( U \) is \
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Each \( \u_i \) lies in \( U \). \( (\Leftarrow) \) Let \( \u = c_1\u_1 + \dots + c_k\u_k \in U \). By @thm-linear-combination, \( T\u = c_1T\u_1 + \dots + c_kT\u_k \), a linear combination of vectors of \( U \), which lies in \( U \) because \( U \) is a subspace (@thm-subspace-test).
+\( (\imp) \) Each \( \u_i \) lies in \( U \). \( (\impby) \) Let \( \u = c_1\u_1 + \dots + c_k\u_k \in U \). By @thm-linear-combination, \( T\u = c_1T\u_1 + \dots + c_kT\u_k \), a linear combination of vectors of \( U \), which lies in \( U \) because \( U \) is a subspace (@thm-subspace-test).
 :::
 
 **Examples.**
@@ -199,11 +199,11 @@ Read the matrix one block of columns at a time. The columns of block \( j \) are
 :::
 
 ::: {.proof}
-By @thm-direct-sum-k-criteria ((a) \( \Rightarrow \) (d)), \( \sB \) is a basis of \( V \). Fix \( j \) and a vector \( \b \) of \( \sB_j \); the column of \( \mtx{T}{\sB}{\sB} \) belonging to \( \b \) is \( \coord{T\b}{\sB} \) (@def-matrix-of-linear-map). We claim: \( T\b \in U_j \) if and only if the entries of this column outside the rows of block \( j \) are all \( 0 \). If \( T\b \in U_j = \Span(\sB_j) \), then \( T\b \) is a combination of \( \sB_j \) alone, which is a representation in the basis \( \sB \) with zero coefficients outside block \( j \); by @thm-unique-representation, it is **the** coordinate vector. Conversely, if those entries vanish, then \( T\b \) is a combination of \( \sB_j \), so it lies in \( U_j \).
+By @thm-direct-sum-k-criteria ((a) \( \imp \) (d)), \( \sB \) is a basis of \( V \). Fix \( j \) and a vector \( \b \) of \( \sB_j \); the column of \( \mtx{T}{\sB}{\sB} \) belonging to \( \b \) is \( \coord{T\b}{\sB} \) (@def-matrix-of-linear-map). We claim: \( T\b \in U_j \) if and only if the entries of this column outside the rows of block \( j \) are all \( 0 \). If \( T\b \in U_j = \Span(\sB_j) \), then \( T\b \) is a combination of \( \sB_j \) alone, which is a representation in the basis \( \sB \) with zero coefficients outside block \( j \); by @thm-unique-representation, it is **the** coordinate vector. Conversely, if those entries vanish, then \( T\b \) is a combination of \( \sB_j \), so it lies in \( U_j \).
 
-(a) \( \Rightarrow \) (b). If \( U_j \) is invariant, then \( T\b \in U_j \) for each \( \b \) in \( \sB_j \), so by the claim every block \( (i, j) \) with \( i \ne j \) is zero. As \( j \) was arbitrary, \( \mtx{T}{\sB}{\sB} \) is block diagonal. Moreover the entries of column \( \b \) in the rows of block \( j \) are the coordinates of \( T\b = T|_{U_j}\b \) in \( \sB_j \), so the \( (j, j) \) block is \( \mtx{T|_{U_j}}{\sB_j}{\sB_j} \).
+(a) \( \imp \) (b). If \( U_j \) is invariant, then \( T\b \in U_j \) for each \( \b \) in \( \sB_j \), so by the claim every block \( (i, j) \) with \( i \ne j \) is zero. As \( j \) was arbitrary, \( \mtx{T}{\sB}{\sB} \) is block diagonal. Moreover the entries of column \( \b \) in the rows of block \( j \) are the coordinates of \( T\b = T|_{U_j}\b \) in \( \sB_j \), so the \( (j, j) \) block is \( \mtx{T|_{U_j}}{\sB_j}{\sB_j} \).
 
-(b) \( \Rightarrow \) (a). If the blocks \( (i, j) \) with \( i \ne j \) vanish, the claim gives \( T\b \in U_j \) for every \( \b \) in \( \sB_j \), and \( U_j \) is invariant by @lem-invariance-on-spanning-list.
+(b) \( \imp \) (a). If the blocks \( (i, j) \) with \( i \ne j \) vanish, the claim gives \( T\b \in U_j \) for every \( \b \) in \( \sB_j \), and \( U_j \) is invariant by @lem-invariance-on-spanning-list.
 
 Finally, \( x\I - \mtx{T}{\sB}{\sB} \) is block diagonal with diagonal blocks \( x\I_{n_j} - \mtx{T|_{U_j}}{\sB_j}{\sB_j} \). Its determinant over \( F[x] \) is the product of the determinants of these blocks (the remark after @thm-det-block-triangular, applied by induction on the number of blocks), which is \( p_T = \prod_j p_{T|_{U_j}} \) by @def-charpoly-operator.
 :::

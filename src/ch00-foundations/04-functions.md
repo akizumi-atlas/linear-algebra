@@ -30,7 +30,7 @@ Check each of the following against the two clauses of @def-function.
 2. \( s \colon \nR^2 \to \nR \), \( s(x, y) = x + y \). The domain is a Cartesian product; each pair gives one sum.
 3. \( \ell \colon \{\text{finite strings of the letters } a, b\} \to \nN \), sending a string to its length. The empty string has length \( 0 \), which is why it matters that \( \nN \) contains \( 0 \).
 4. For any set \( X \), the rule \( x \mapsto x \) is a function \( X \to X \). It looks too simple to matter, but it will play the role that the number \( 1 \) plays for multiplication.
-5. For any set \( Y \), there is exactly one function \( \varnothing \to Y \), the **empty function**. Both clauses are about elements of the domain, and there are none, so they hold vacuously. It is a degenerate case that makes statements like "for every set \( X \)" true without exceptions.
+5. For any set \( Y \), there is exactly one function \( \emptyset \to Y \), the **empty function**. Both clauses are about elements of the domain, and there are none, so they hold vacuously. It is a degenerate case that makes statements like "for every set \( X \)" true without exceptions.
 :::
 :::
 
@@ -72,7 +72,7 @@ As \( x \) runs over \( [-1, 2] \), the square \( x^2 \) takes every value in \(
 
 Next, \( x^2 \in [1, 4] \) means \( 1 \le \lvert x \rvert \le 2 \). Hence \( q^{-1}([1, 4]) = [-2, -1] \cup [1, 2] \).
 
-Finally, no real square lies in \( [-5, -1] \), so \( q^{-1}([-5, -1]) = \varnothing \). A preimage may be empty; that is not an error.
+Finally, no real square lies in \( [-5, -1] \), so \( q^{-1}([-5, -1]) = \emptyset \). A preimage may be empty; that is not an error.
 :::
 
 ::: {.warning}
@@ -194,7 +194,7 @@ For the injective rows: if \( x_1, x_2 \ge 0 \) and \( x_1^2 = x_2^2 \), then \(
 Read the table as a set of minimal changes. Shrinking the domain from \( \nR \) to \( [0, \infty) \) removes the collision between \( -1 \) and \( 1 \), so the injectivity clause now holds. Shrinking the codomain removes the missed targets, so the surjectivity clause now holds. The formula never changed.
 
 ::: {.warning}
-Do not confuse injectivity with the statement "\( x_1 = x_2 \Rightarrow f(x_1) = f(x_2) \)". That implication is true for **every** function; it is the second clause of @def-function. Injectivity is its converse, "\( f(x_1) = f(x_2) \Rightarrow x_1 = x_2 \)", and \( x \mapsto x^2 \) on \( \nR \) satisfies the first but not the second.
+Do not confuse injectivity with the statement "\( x_1 = x_2 \imp f(x_1) = f(x_2) \)". That implication is true for **every** function; it is the second clause of @def-function. Injectivity is its converse, "\( f(x_1) = f(x_2) \imp x_1 = x_2 \)", and \( x \mapsto x^2 \) on \( \nR \) satisfies the first but not the second.
 :::
 
 **Why these definitions.** Surjectivity depends on the codomain, and injectivity on the domain, so neither is a property of a formula alone; this is why @def-function insists on both sets. The names are descriptive: "in-jective" throws the domain *into* the codomain without collisions, and "sur-jective" (French *sur*, onto) lands *onto* all of it. In Chapter 2 we will meet a fast test for linear maps: a linear map is injective exactly when the only input sent to \( \0 \) is \( \0 \). That test is special to linear maps and fails for general functions, which is one reason the general definitions come first.
@@ -324,16 +324,16 @@ Let \( f \colon X \to Y \) with \( X \) **non-empty**. Then \( f \) has a left i
 :::
 
 ::: {.idea}
-\( (\Rightarrow) \) is @thm-composition-partial-converse with \( g \circ f = \id_X \), which is injective. For \( (\Leftarrow) \) we must define \( g(y) \) for every \( y \in Y \). If \( y \) is in the image, injectivity gives a **unique** \( x \) with \( f(x) = y \), and \( g(y) \) must be that \( x \). If \( y \) is not in the image, the condition \( g \circ f = \id_X \) says nothing about \( g(y) \), so we send \( y \) anywhere in \( X \). That is where non-emptiness is used.
+\( (\imp) \) is @thm-composition-partial-converse with \( g \circ f = \id_X \), which is injective. For \( (\impby) \) we must define \( g(y) \) for every \( y \in Y \). If \( y \) is in the image, injectivity gives a **unique** \( x \) with \( f(x) = y \), and \( g(y) \) must be that \( x \). If \( y \) is not in the image, the condition \( g \circ f = \id_X \) says nothing about \( g(y) \), so we send \( y \) anywhere in \( X \). That is where non-emptiness is used.
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( g \circ f = \id_X \). The identity \( \id_X \) is injective, so \( f \) is injective by @thm-composition-partial-converse (a).
+\( (\imp) \) Suppose \( g \circ f = \id_X \). The identity \( \id_X \) is injective, so \( f \) is injective by @thm-composition-partial-converse (a).
 
-\( (\Leftarrow) \) Suppose \( f \) is injective. Since \( X \ne \varnothing \), we may fix some \( x_0 \in X \). Define \( g \colon Y \to X \) as follows. If \( y \in f(X) \), there is some \( x \in X \) with \( f(x) = y \), and this \( x \) is unique because \( f \) is injective; set \( g(y) = x \). If \( y \notin f(X) \), set \( g(y) = x_0 \). Every \( y \) receives exactly one value, so \( g \) is a function. For \( x \in X \), the element \( y = f(x) \) lies in \( f(X) \), and the unique input sent to it is \( x \), so \( g(f(x)) = x \). Hence \( g \circ f = \id_X \), as claimed.
+\( (\impby) \) Suppose \( f \) is injective. Since \( X \ne \emptyset \), we may fix some \( x_0 \in X \). Define \( g \colon Y \to X \) as follows. If \( y \in f(X) \), there is some \( x \in X \) with \( f(x) = y \), and this \( x \) is unique because \( f \) is injective; set \( g(y) = x \). If \( y \notin f(X) \), set \( g(y) = x_0 \). Every \( y \) receives exactly one value, so \( g \) is a function. For \( x \in X \), the element \( y = f(x) \) lies in \( f(X) \), and the unique input sent to it is \( x \), so \( g(f(x)) = x \). Hence \( g \circ f = \id_X \), as claimed.
 :::
 
-The hypothesis \( X \ne \varnothing \) is not decoration. The empty function \( \varnothing \to \{1\} \) is injective (there are no two inputs to collide), but there is no function \( \{1\} \to \varnothing \) at all, since \( 1 \) would have nowhere to go.
+The hypothesis \( X \ne \emptyset \) is not decoration. The empty function \( \emptyset \to \{1\} \) is injective (there are no two inputs to collide), but there is no function \( \{1\} \to \emptyset \) at all, since \( 1 \) would have nowhere to go.
 
 ::: {#thm-right-inverse-iff-surjective}
 [Right inverses and surjectivity]
@@ -342,9 +342,9 @@ Let \( f \colon X \to Y \). Then \( f \) has a right inverse if and only if \( f
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( f \circ g = \id_Y \). The identity \( \id_Y \) is surjective, so \( f \) is surjective by @thm-composition-partial-converse (b).
+\( (\imp) \) Suppose \( f \circ g = \id_Y \). The identity \( \id_Y \) is surjective, so \( f \) is surjective by @thm-composition-partial-converse (b).
 
-\( (\Leftarrow) \) Suppose \( f \) is surjective. For each \( y \in Y \) the set \( f^{-1}(\{y\}) \) is non-empty, so we may choose one element of it and call it \( g(y) \). This defines \( g \colon Y \to X \) with \( f(g(y)) = y \) for every \( y \in Y \), that is, \( f \circ g = \id_Y \).
+\( (\impby) \) Suppose \( f \) is surjective. For each \( y \in Y \) the set \( f^{-1}(\{y\}) \) is non-empty, so we may choose one element of it and call it \( g(y) \). This defines \( g \colon Y \to X \) with \( f(g(y)) = y \) for every \( y \in Y \), that is, \( f \circ g = \id_Y \).
 :::
 
 When \( Y \) is infinite, the step "choose one element from each of infinitely many non-empty sets at once" is an axiom of set theory, the **axiom of choice**; we use it freely and never mention it again in this chapter.
@@ -382,13 +382,13 @@ A function \( f \colon X \to Y \) is invertible if and only if it is bijective. 
 :::
 
 ::: {.idea}
-For \( (\Leftarrow) \) one could combine the two one-sided theorems, but that route needs \( X \ne \varnothing \) and a choice. A bijection makes both unnecessary: every \( y \) has **exactly one** preimage, so \( f^{-1}(y) \) is forced. For uniqueness, the standard move is to assume two inverses \( g \) and \( h \), and sandwich: \( g = g \circ (f \circ h) = (g \circ f) \circ h = h \).
+For \( (\impby) \) one could combine the two one-sided theorems, but that route needs \( X \ne \emptyset \) and a choice. A bijection makes both unnecessary: every \( y \) has **exactly one** preimage, so \( f^{-1}(y) \) is forced. For uniqueness, the standard move is to assume two inverses \( g \) and \( h \), and sandwich: \( g = g \circ (f \circ h) = (g \circ f) \circ h = h \).
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( g \) is an inverse of \( f \). Since \( g \circ f = \id_X \) is injective, \( f \) is injective by @thm-composition-partial-converse (a). Since \( f \circ g = \id_Y \) is surjective, \( f \) is surjective by @thm-composition-partial-converse (b). Hence \( f \) is bijective.
+\( (\imp) \) Suppose \( g \) is an inverse of \( f \). Since \( g \circ f = \id_X \) is injective, \( f \) is injective by @thm-composition-partial-converse (a). Since \( f \circ g = \id_Y \) is surjective, \( f \) is surjective by @thm-composition-partial-converse (b). Hence \( f \) is bijective.
 
-\( (\Leftarrow) \) Suppose \( f \) is bijective, and let \( y \in Y \). Since \( f \) is surjective, some \( x \in X \) has \( f(x) = y \), and since \( f \) is injective, this \( x \) is unique. Define \( g(y) \) to be this \( x \). Then \( f(g(y)) = y \) for every \( y \in Y \), so \( f \circ g = \id_Y \). For \( x \in X \), the unique input sent to \( f(x) \) is \( x \) itself, so \( g(f(x)) = x \), and \( g \circ f = \id_X \). Hence \( g \) is an inverse of \( f \).
+\( (\impby) \) Suppose \( f \) is bijective, and let \( y \in Y \). Since \( f \) is surjective, some \( x \in X \) has \( f(x) = y \), and since \( f \) is injective, this \( x \) is unique. Define \( g(y) \) to be this \( x \). Then \( f(g(y)) = y \) for every \( y \in Y \), so \( f \circ g = \id_Y \). For \( x \in X \), the unique input sent to \( f(x) \) is \( x \) itself, so \( g(f(x)) = x \), and \( g \circ f = \id_X \). Hence \( g \) is an inverse of \( f \).
 
 (Uniqueness) Suppose \( g \) and \( h \) are both inverses of \( f \). Then
 \[
@@ -466,9 +466,9 @@ List the elements of \( X \) as \( x_1, \dots, x_n \); the image \( f(X) \) is t
 ::: {.proof}
 Let \( n = \lvert X \rvert = \lvert Y \rvert \), and write \( X = \{x_1, \dots, x_n\} \) with the \( x_i \) distinct. By @def-image-preimage, \( f(X) \) consists of the entries of the list \( f(x_1), \dots, f(x_n) \).
 
-\( (\Rightarrow) \) Suppose \( f \) is injective. Since the \( x_i \) are distinct, the entries \( f(x_1), \dots, f(x_n) \) are distinct. Hence \( f(X) \) is a subset of \( Y \) with \( n = \lvert Y \rvert \) elements, so \( f(X) = Y \), and \( f \) is surjective.
+\( (\imp) \) Suppose \( f \) is injective. Since the \( x_i \) are distinct, the entries \( f(x_1), \dots, f(x_n) \) are distinct. Hence \( f(X) \) is a subset of \( Y \) with \( n = \lvert Y \rvert \) elements, so \( f(X) = Y \), and \( f \) is surjective.
 
-\( (\Leftarrow) \) We prove the contrapositive (@thm-contrapositive-equivalent). Suppose \( f \) is not injective. Then \( f(x_i) = f(x_j) \) for some \( i \ne j \), so the list \( f(x_1), \dots, f(x_n) \) has a repeated entry and \( f(X) \) has at most \( n - 1 \) elements. Hence \( f(X) \ne Y \), and \( f \) is not surjective.
+\( (\impby) \) We prove the contrapositive (@thm-contrapositive-equivalent). Suppose \( f \) is not injective. Then \( f(x_i) = f(x_j) \) for some \( i \ne j \), so the list \( f(x_1), \dots, f(x_n) \) has a repeated entry and \( f(X) \) has at most \( n - 1 \) elements. Hence \( f(X) \ne Y \), and \( f \) is not surjective.
 
 So if \( f \) is injective or surjective, the two directions show that it is both, that is, bijective.
 :::
@@ -586,7 +586,7 @@ Let \( f \colon X \to Y \) and \( A_1, A_2 \subseteq X \).
 
 (b) Let \( y \in f(A_1 \cap A_2) \). Then \( y = f(a) \) for some \( a \in A_1 \cap A_2 \). Since \( a \in A_1 \), \( y \in f(A_1) \), and since \( a \in A_2 \), \( y \in f(A_2) \). Hence \( y \in f(A_1) \cap f(A_2) \).
 
-(c) Take \( A_1 = \{-1\} \) and \( A_2 = \{1\} \). Then \( A_1 \cap A_2 = \varnothing \), so \( q(A_1 \cap A_2) = \varnothing \), while \( q(A_1) \cap q(A_2) = \{1\} \cap \{1\} = \{1\} \). The inclusion is strict. The collision \( q(-1) = q(1) \) is what goes wrong; for an injective \( f \), equality holds in (b).
+(c) Take \( A_1 = \{-1\} \) and \( A_2 = \{1\} \). Then \( A_1 \cap A_2 = \emptyset \), so \( q(A_1 \cap A_2) = \emptyset \), while \( q(A_1) \cap q(A_2) = \{1\} \cap \{1\} = \{1\} \). The inclusion is strict. The collision \( q(-1) = q(1) \) is what goes wrong; for an injective \( f \), equality holds in (b).
 :::
 
 ### C. Going deeper
@@ -652,11 +652,11 @@ Let \( f \colon X \to Y \).
 :::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) Suppose the equality holds for every \( B \), and let \( y \in Y \). Taking \( B = \{y\} \) gives \( f(f^{-1}(\{y\})) = \{y\} \), so \( y \in f(f^{-1}(\{y\})) \). Hence \( y = f(x) \) for some \( x \), and \( f \) is surjective.
+(a) \( (\imp) \) Suppose the equality holds for every \( B \), and let \( y \in Y \). Taking \( B = \{y\} \) gives \( f(f^{-1}(\{y\})) = \{y\} \), so \( y \in f(f^{-1}(\{y\})) \). Hence \( y = f(x) \) for some \( x \), and \( f \) is surjective.
 
-\( (\Leftarrow) \) Suppose \( f \) is surjective, and let \( B \subseteq Y \). The inclusion \( f(f^{-1}(B)) \subseteq B \) is @prp-image-preimage-inclusions. For the reverse, let \( y \in B \). Since \( f \) is surjective, \( y = f(x) \) for some \( x \in X \). Then \( f(x) \in B \), so \( x \in f^{-1}(B) \), and hence \( y = f(x) \in f(f^{-1}(B)) \). By @thm-double-inclusion, \( f(f^{-1}(B)) = B \).
+\( (\impby) \) Suppose \( f \) is surjective, and let \( B \subseteq Y \). The inclusion \( f(f^{-1}(B)) \subseteq B \) is @prp-image-preimage-inclusions. For the reverse, let \( y \in B \). Since \( f \) is surjective, \( y = f(x) \) for some \( x \in X \). Then \( f(x) \in B \), so \( x \in f^{-1}(B) \), and hence \( y = f(x) \in f(f^{-1}(B)) \). By @thm-double-inclusion, \( f(f^{-1}(B)) = B \).
 
-(b) \( (\Rightarrow) \) Suppose the equality holds for every \( A \), and suppose \( f(x_1) = f(x_2) \). Taking \( A = \{x_1\} \) gives \( f^{-1}(\{f(x_1)\}) = \{x_1\} \). Since \( f(x_2) = f(x_1) \), we have \( x_2 \in f^{-1}(\{f(x_1)\}) = \{x_1\} \), so \( x_2 = x_1 \). Hence \( f \) is injective.
+(b) \( (\imp) \) Suppose the equality holds for every \( A \), and suppose \( f(x_1) = f(x_2) \). Taking \( A = \{x_1\} \) gives \( f^{-1}(\{f(x_1)\}) = \{x_1\} \). Since \( f(x_2) = f(x_1) \), we have \( x_2 \in f^{-1}(\{f(x_1)\}) = \{x_1\} \), so \( x_2 = x_1 \). Hence \( f \) is injective.
 
-\( (\Leftarrow) \) Suppose \( f \) is injective, and let \( A \subseteq X \). The inclusion \( A \subseteq f^{-1}(f(A)) \) is @prp-image-preimage-inclusions. For the reverse, let \( x \in f^{-1}(f(A)) \). Then \( f(x) \in f(A) \), so \( f(x) = f(a) \) for some \( a \in A \). Since \( f \) is injective, \( x = a \in A \). By @thm-double-inclusion, \( f^{-1}(f(A)) = A \).
+\( (\impby) \) Suppose \( f \) is injective, and let \( A \subseteq X \). The inclusion \( A \subseteq f^{-1}(f(A)) \) is @prp-image-preimage-inclusions. For the reverse, let \( x \in f^{-1}(f(A)) \). Then \( f(x) \in f(A) \), so \( f(x) = f(a) \) for some \( a \in A \). Since \( f \) is injective, \( x = a \in A \). By @thm-double-inclusion, \( f^{-1}(f(A)) = A \).
 :::

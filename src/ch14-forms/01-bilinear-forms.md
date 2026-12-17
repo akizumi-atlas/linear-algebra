@@ -280,7 +280,7 @@ Find \( \operatorname{rad}(\beta) \) and decide degeneracy.
 :::
 
 ::: {.warning}
-**Non-degenerate does not mean definite, and the radical is not the set where \( \beta(\v,\v) = 0 \).** Example (b) above is non-degenerate, and the set \( \{\v : \beta(\v,\v) = 0\} \) is the pair of lines \( x_2 = \pm x_1 \) — not a subspace, and not the radical, which is \( \{\0\} \). Example (c) of @exm-bilinear-forms-first has \( \beta(\v,\v) = 0 \) for **every** \( \v \) and is still non-degenerate, since its matrix \( \begin{psmallmatrix} 0 & 1 \\ -1 & 0\end{psmallmatrix} \) is invertible. An inner-product-trained reader expects "\( \beta(\v,\v) = 0 \Rightarrow \v = \0 \)", and that expectation is a theorem about positive definite forms over \( \nR \), not about forms.
+**Non-degenerate does not mean definite, and the radical is not the set where \( \beta(\v,\v) = 0 \).** Example (b) above is non-degenerate, and the set \( \{\v : \beta(\v,\v) = 0\} \) is the pair of lines \( x_2 = \pm x_1 \) — not a subspace, and not the radical, which is \( \{\0\} \). Example (c) of @exm-bilinear-forms-first has \( \beta(\v,\v) = 0 \) for **every** \( \v \) and is still non-degenerate, since its matrix \( \begin{psmallmatrix} 0 & 1 \\ -1 & 0\end{psmallmatrix} \) is invertible. An inner-product-trained reader expects "\( \beta(\v,\v) = 0 \imp \v = \0 \)", and that expectation is a theorem about positive definite forms over \( \nR \), not about forms.
 :::
 
 ::: {.check}

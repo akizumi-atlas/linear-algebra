@@ -1,3 +1,19 @@
+% ======================================================================================
+% STANDARD-MATH-SYMBOLS
+% ======================================================================================
+% The series' notation registry (standard-math-symbols). latex/sms.sty and
+% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols 365caa9,
+% 2026-12-17); refresh both together, never edit them here. The PDF loads sms.sty; the
+% website reads sms-mathjax.json because this file loads sms (build/macros.py).
+% Every name sms defines belongs to the registry: do not define it again below, or the PDF
+% and the website disagree. sms replaces latex/latex-template.sty's \abs, \norm, \floor,
+% \ceil, \id, \dd, \Span and \im with the registry's (fixed-size delimiters; \dd with
+% operator spacing). Removed from this file for that reason: \nC \nF \nN \nQ \nR \nZ, \O,
+% \Span, \im, \id, \dd, \td, \pd, \norm, \abs, \powerset, \card, \interior, \tp, \inner,
+% \conj; and, in conflict with the registry or duplicates, \closure (now \clos), \defeq
+% (now \coloneqq), \diff, \ip, \pdd, \tdd, \hc, \spn, \img.
+\usepackage{sms}
+
 \def \sA {\mathcal{A}}
 \def \sB {\mathcal{B}}
 \def \sC {\mathcal{C}}
@@ -33,10 +49,8 @@
 % Use \ensuremath so macros work in both text and math mode (e.g. in \begin{example}[\nQ ...])
 \def \nA {\ensuremath{\mathbb{A}}}
 \def \nB {\ensuremath{\mathbb{B}}}
-\def \nC {\ensuremath{\mathbb{C}}}
 \def \nD {\ensuremath{\mathbb{D}}}
 \def \nE {\ensuremath{\mathbb{E}}}
-\def \nF {\ensuremath{\mathbb{F}}}
 \def \nG {\ensuremath{\mathbb{G}}}
 \def \nH {\ensuremath{\mathbb{H}}}
 \def \nI {\ensuremath{\mathbb{I}}}
@@ -44,11 +58,8 @@
 \def \nK {\ensuremath{\mathbb{K}}}
 \def \nL {\ensuremath{\mathbb{L}}}
 \def \nM {\ensuremath{\mathbb{M}}}
-\def \nN {\ensuremath{\mathbb{N}}}
 \def \nO {\ensuremath{\mathbb{O}}}
 \def \nP {\ensuremath{\mathbb{P}}}
-\def \nQ {\ensuremath{\mathbb{Q}}}
-\def \nR {\ensuremath{\mathbb{R}}}
 \def \nS {\ensuremath{\mathbb{S}}}
 \def \nT {\ensuremath{\mathbb{T}}}
 \def \nU {\ensuremath{\mathbb{U}}}
@@ -56,7 +67,6 @@
 \def \nW {\ensuremath{\mathbb{W}}}
 \def \nX {\ensuremath{\mathbb{X}}}
 \def \nY {\ensuremath{\mathbb{Y}}}
-\def \nZ {\ensuremath{\mathbb{Z}}}
 
 \def \a {\mathbf{a}}
 \def \b {\mathbf{b}}
@@ -98,7 +108,6 @@
 \def \L {\mathbf{L}}
 \def \M {\mathbf{M}}
 \def \N {\mathbf{N}}
-\def \O {\mathbf{O}}
 \def \P {\mathbf{P}}
 \def \Q {\mathbf{Q}}
 \def \R {\mathbf{R}}
@@ -189,19 +198,12 @@
 \def\tr{\operatorname{tr}}
 \def\rank{\operatorname{rank}}
 \def\nullity{\operatorname{nullity}}
-\def\spn{\operatorname{span}}
-\def\Span{\operatorname{span}}
 \def\col{\operatorname{col}}
 \def\row{\operatorname{row}}
 \def\nul{\operatorname{nul}}
 \def\ker{\operatorname{ker}}
-\def\img{\operatorname{img}}
-\def\im{\operatorname{im}}
 \def\adj{\operatorname{adj}}
 \def\diag{\operatorname{diag}}
-\def\id{\operatorname{id}}
-
-\def \dd {\mathrm{d}}
 
 % ======================================================================================
 % NUMBER SETS
@@ -271,19 +273,6 @@
 \def\cZ{\mathcal{Z}}
 
 % ======================================================================================
-% SPECIAL MATHEMATICAL OPERATORS
-% ======================================================================================
-
-% Differential operator
-\providecommand*{\diff}{\mathop{}\:\!\mathrm d}
-
-% Inner product notation
-\providecommand\ip[2]{\ensuremath{\langle#1,#2\rangle}}
-
-% Definition equals
-\providecommand{\defeq}{\stackrel{\smash{\textnormal{\tiny def}}}{=}}
-
-% ======================================================================================
 % QUANTUM MECHANICS NOTATION
 % ======================================================================================
 
@@ -300,14 +289,6 @@
 % ANALYSIS AND CALCULUS
 % ======================================================================================
 
-% Partial derivatives
-\providecommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
-\providecommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
-
-% Total derivatives
-\providecommand{\td}[2]{\frac{d #1}{d #2}}
-\providecommand{\tdd}[2]{\frac{d^2 #1}{d #2^2}}
-
 % Limits
 \providecommand{\limi}[1]{\lim_{#1 \to \infty}}
 \providecommand{\limz}[1]{\lim_{#1 \to 0}}
@@ -320,16 +301,13 @@
 \providecommand{\tr}{\text{tr}}              % Trace
 \providecommand{\rank}{\text{rank}}          % Rank
 \providecommand{\nullity}{\text{nullity}}    % Nullity
-\providecommand{\spn}{\text{span}}           % Span (renamed to avoid conflict)
 \providecommand{\col}{\text{col}}            % Column space
 \providecommand{\row}{\text{row}}            % Row space
 \providecommand{\nul}{\text{nul}}            % Null space
 
 % Vector operations
-\providecommand{\norm}[1]{\left\| #1 \right\|}
 \providecommand{\uinorm}[1]{\left|\!\left|\!\left| #1 \right|\!\right|\!\right|}
 \providecommand{\fl}{\operatorname{fl}}
-\providecommand{\abs}[1]{\left| #1 \right|}
 
 % ======================================================================================
 % PROBABILITY AND STATISTICS
@@ -350,16 +328,12 @@
 % ======================================================================================
 
 % Set operations
-\providecommand{\powerset}[1]{\mathcal{P}\left( #1 \right)}
-\providecommand{\card}[1]{\left| #1 \right|}
 
 % ======================================================================================
 % TOPOLOGY
 % ======================================================================================
 
 % Topology notation
-\providecommand{\interior}[1]{\text{int}\left( #1 \right)}
-\providecommand{\closure}[1]{\overline{#1}}
 \providecommand{\boundary}[1]{\partial #1}
 
 % ======================================================================================
@@ -401,11 +375,7 @@
 \def\vol{\operatorname{vol}}
 \def\conv{\operatorname{conv}}
 \def\Mat{\operatorname{M}}
-\def\tp{^{\top}}
-\def\hc{^{*}}
 \def\charp{p}
-\providecommand{\inner}[2]{\langle #1, #2 \rangle}
-\providecommand{\conj}[1]{\overline{#1}}
 \providecommand{\coord}[2]{[#1]_{#2}}
 \providecommand{\mtx}[3]{[#1]_{#2}^{#3}}
 \def\ev{\operatorname{ev}}

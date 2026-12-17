@@ -29,15 +29,15 @@ Moreover the list is unique up to an isometry: if \( (\v_1, \dots, \v_k) \) in \
 ::::
 
 ::: {.idea}
-(a) \( \Rightarrow \) (c) is the display above. For (c) \( \Rightarrow \) (b), diagonalize: the spectral theorem writes \( \G = \U\D\U^{*} \) with \( \D \) diagonal and, by @thm-psd-characterizations, with non-negative diagonal. Then \( \D^{1/2}\U^{*} \) is a square root of \( \G \) in the \( \B^{*}\B \) sense, and its rows beyond the \( r \)-th are zero, so the columns already live in \( F^{r} \). For the uniqueness clause, the Gram matrix *is* the recipe for every inner product among the vectors, so the obvious map \( \sum a_j\v_j \mapsto \sum a_j\w_j \) has no choice but to preserve them; the only thing needing care is that it is well defined, and part (b) of @thm-gram-matrix-properties says precisely that.
+(a) \( \imp \) (c) is the display above. For (c) \( \imp \) (b), diagonalize: the spectral theorem writes \( \G = \U\D\U^{*} \) with \( \D \) diagonal and, by @thm-psd-characterizations, with non-negative diagonal. Then \( \D^{1/2}\U^{*} \) is a square root of \( \G \) in the \( \B^{*}\B \) sense, and its rows beyond the \( r \)-th are zero, so the columns already live in \( F^{r} \). For the uniqueness clause, the Gram matrix *is* the recipe for every inner product among the vectors, so the obvious map \( \sum a_j\v_j \mapsto \sum a_j\w_j \) has no choice but to preserve them; the only thing needing care is that it is well defined, and part (b) of @thm-gram-matrix-properties says precisely that.
 :::
 
 ::: {.proof}
-(b) \( \Rightarrow \) (a) is immediate, since \( F^{r} \) with the standard inner product is an inner product space.
+(b) \( \imp \) (a) is immediate, since \( F^{r} \) with the standard inner product is an inner product space.
 
-(a) \( \Rightarrow \) (c). Let \( \G \) be the Gram matrix of \( (\v_1, \dots, \v_k) \). By @thm-gram-matrix-properties (a), \( \G^{*} = \G \), and by (b) of the same theorem \( \x^{*}\G\x = \lVert\sum_j x_j\v_j\rVert^2 \ge 0 \) for every \( \x \in F^k \). Hence \( \G \succeq 0 \) by @def-positive-semidefinite.
+(a) \( \imp \) (c). Let \( \G \) be the Gram matrix of \( (\v_1, \dots, \v_k) \). By @thm-gram-matrix-properties (a), \( \G^{*} = \G \), and by (b) of the same theorem \( \x^{*}\G\x = \lVert\sum_j x_j\v_j\rVert^2 \ge 0 \) for every \( \x \in F^k \). Hence \( \G \succeq 0 \) by @def-positive-semidefinite.
 
-(c) \( \Rightarrow \) (b). Since \( \G \) is Hermitian, the spectral theorem for matrices gives a unitary \( \U \) and a diagonal \( \D \) with \( \G = \U\D\U^{*} \) (@cor-spectral-complex-matrix over \( \nC \); @cor-spectral-real-matrix over \( \nR \), with \( \U \) orthogonal and \( \D \) real). The diagonal entries of \( \D \) are the eigenvalues of \( \G \), so they are real and \( \ge 0 \) by @thm-psd-characterizations, and we may prescribe their order: let \( d_1, \dots, d_r > 0 \) and \( d_{r+1} = \dots = d_k = 0 \). Here \( r \) is the number of non-zero eigenvalues, which is \( \rank \G \), because \( \G \) and \( \D \) have the same rank.
+(c) \( \imp \) (b). Since \( \G \) is Hermitian, the spectral theorem for matrices gives a unitary \( \U \) and a diagonal \( \D \) with \( \G = \U\D\U^{*} \) (@cor-spectral-complex-matrix over \( \nC \); @cor-spectral-real-matrix over \( \nR \), with \( \U \) orthogonal and \( \D \) real). The diagonal entries of \( \D \) are the eigenvalues of \( \G \), so they are real and \( \ge 0 \) by @thm-psd-characterizations, and we may prescribe their order: let \( d_1, \dots, d_r > 0 \) and \( d_{r+1} = \dots = d_k = 0 \). Here \( r \) is the number of non-zero eigenvalues, which is \( \rank \G \), because \( \G \) and \( \D \) have the same rank.
 
 Put \( \B = \D^{1/2}\U^{*} \in M_k(F) \), where \( \D^{1/2} = \diag(\sqrt{d_1}, \dots, \sqrt{d_k}) \). Then
 \[

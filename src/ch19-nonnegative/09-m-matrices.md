@@ -138,35 +138,35 @@ Let \( \A \in M_n(\nR) \), \( n \ge 1 \), be a Z-matrix. The following are equiv
 ::: {.idea}
 Three loops, all passing through (a), (b) or (c).
 
-① (a) \( \Rightarrow \) (b) \( \Rightarrow \) (c) \( \Rightarrow \) (a). The Neumann series writes \( \A^{-1} \) as a sum of non-negative matrices. The vector \( \A^{-1}\1 \) is then a certificate for (c). And a certificate \( \x \) bounds \( \rho(\B) \): rescaling the coordinates by \( \x \) turns \( \B\x < s\x \) into "every row sum is less than \( s \)", and Chapter 16 bounds a spectral radius by row sums.
+① (a) \( \imp \) (b) \( \imp \) (c) \( \imp \) (a). The Neumann series writes \( \A^{-1} \) as a sum of non-negative matrices. The vector \( \A^{-1}\1 \) is then a certificate for (c). And a certificate \( \x \) bounds \( \rho(\B) \): rescaling the coordinates by \( \x \) turns \( \B\x < s\x \) into "every row sum is less than \( s \)", and Chapter 16 bounds a spectral radius by row sums.
 
-② (a) \( \Rightarrow \) (d) \( \Rightarrow \) (e) \( \Rightarrow \) (a). This is @lem-smallest-real-eigenvalue-z-matrix read three ways.
+② (a) \( \imp \) (d) \( \imp \) (e) \( \imp \) (a). This is @lem-smallest-real-eigenvalue-z-matrix read three ways.
 
-③ (c) \( \Rightarrow \) (f) \( \Rightarrow \) (g) \( \Rightarrow \) (b). A certificate survives deletion (@lem-test-vector-principal-submatrix), so every principal submatrix has a non-negative inverse by ①, and one cofactor of that inverse compares two nested minors. The way back from (g) is the induction of Sylvester's criterion: peel off the last row and column, and read the sign of every block of the inverse from Chapter 8's block inverse formula.
+③ (c) \( \imp \) (f) \( \imp \) (g) \( \imp \) (b). A certificate survives deletion (@lem-test-vector-principal-submatrix), so every principal submatrix has a non-negative inverse by ①, and one cofactor of that inverse compares two nested minors. The way back from (g) is the induction of Sylvester's criterion: peel off the last row and column, and read the sign of every block of the inverse from Chapter 8's block inverse formula.
 :::
 
 ::: {.proof}
-**(a) \( \Rightarrow \) (b).** By @lem-smallest-real-eigenvalue-z-matrix (b), \( \A = s\I - \B \) with \( \B \ge 0 \) and \( s > \rho(\B) \ge 0 \); in particular \( s > 0 \). Put \( \C = s^{-1}\B \ge 0 \). Its eigenvalues are the numbers \( \mu/s \), \( \mu \in \spec(\B) \), so \( \rho(\C) = \rho(\B)/s < 1 \). By @thm-neumann-series-spectral, \( \I - \C \) is invertible and \( (\I - \C)^{-1} = \sum_{k \ge 0}\C^k \). Every partial sum \( \sum_{k=0}^{K}\C^k \) is \( \ge 0 \), since sums and products of non-negative matrices are non-negative; a non-strict inequality survives a limit (the algebra of limits quoted in Chapter 16's introduction), so \( (\I - \C)^{-1} \ge 0 \). Hence \( \A = s(\I - \C) \) is invertible with \( \A^{-1} = s^{-1}(\I - \C)^{-1} \ge 0 \).
+**(a) \( \imp \) (b).** By @lem-smallest-real-eigenvalue-z-matrix (b), \( \A = s\I - \B \) with \( \B \ge 0 \) and \( s > \rho(\B) \ge 0 \); in particular \( s > 0 \). Put \( \C = s^{-1}\B \ge 0 \). Its eigenvalues are the numbers \( \mu/s \), \( \mu \in \spec(\B) \), so \( \rho(\C) = \rho(\B)/s < 1 \). By @thm-neumann-series-spectral, \( \I - \C \) is invertible and \( (\I - \C)^{-1} = \sum_{k \ge 0}\C^k \). Every partial sum \( \sum_{k=0}^{K}\C^k \) is \( \ge 0 \), since sums and products of non-negative matrices are non-negative; a non-strict inequality survives a limit (the algebra of limits quoted in Chapter 16's introduction), so \( (\I - \C)^{-1} \ge 0 \). Hence \( \A = s(\I - \C) \) is invertible with \( \A^{-1} = s^{-1}(\I - \C)^{-1} \ge 0 \).
 
-**(b) \( \Rightarrow \) (c).** Put \( \x = \A^{-1}\1 \), so that \( \A\x = \1 > \0 \). Each \( x_i = \sum_j (\A^{-1})_{ij} \) is a sum of non-negative numbers, and it is \( 0 \) only if row \( i \) of \( \A^{-1} \) is zero. That cannot happen: row \( i \) of \( \A^{-1}\A = \I \) is \( \e_i\tp \ne \0 \). Hence \( \x > \0 \).
+**(b) \( \imp \) (c).** Put \( \x = \A^{-1}\1 \), so that \( \A\x = \1 > \0 \). Each \( x_i = \sum_j (\A^{-1})_{ij} \) is a sum of non-negative numbers, and it is \( 0 \) only if row \( i \) of \( \A^{-1} \) is zero. That cannot happen: row \( i \) of \( \A^{-1}\A = \I \) is \( \e_i\tp \ne \0 \). Hence \( \x > \0 \).
 
-**(c) \( \Rightarrow \) (a).** Let \( \x > \0 \) with \( \A\x > \0 \). Choose \( s \ge \max_i a_{ii} \), so that \( \B = s\I - \A \ge 0 \) by @lem-z-matrix-as-shift. Then \( \B\x = s\x - \A\x \), so \( (\B\x)_i < sx_i \) for every \( i \). Let \( \D = \diag(x_1, \dots, x_n) \), invertible because every \( x_i > 0 \). The matrix \( \D^{-1}\B\D \) has entries \( b_{ij}x_j/x_i \ge 0 \), and its \( i \)-th row sum is \( (\B\x)_i/x_i < s \). By @cor-spectral-radius-row-column-bound, \( \rho(\D^{-1}\B\D) \) is at most the largest of these row sums, so \( \rho(\D^{-1}\B\D) < s \). Similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant), hence the same eigenvalues, so \( \rho(\B) < s \). By @lem-smallest-real-eigenvalue-z-matrix (b), \( \A \) is a non-singular M-matrix.
+**(c) \( \imp \) (a).** Let \( \x > \0 \) with \( \A\x > \0 \). Choose \( s \ge \max_i a_{ii} \), so that \( \B = s\I - \A \ge 0 \) by @lem-z-matrix-as-shift. Then \( \B\x = s\x - \A\x \), so \( (\B\x)_i < sx_i \) for every \( i \). Let \( \D = \diag(x_1, \dots, x_n) \), invertible because every \( x_i > 0 \). The matrix \( \D^{-1}\B\D \) has entries \( b_{ij}x_j/x_i \ge 0 \), and its \( i \)-th row sum is \( (\B\x)_i/x_i < s \). By @cor-spectral-radius-row-column-bound, \( \rho(\D^{-1}\B\D) \) is at most the largest of these row sums, so \( \rho(\D^{-1}\B\D) < s \). Similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant), hence the same eigenvalues, so \( \rho(\B) < s \). By @lem-smallest-real-eigenvalue-z-matrix (b), \( \A \) is a non-singular M-matrix.
 
-**(a) \( \Rightarrow \) (d).** Write \( \A = s\I - \B \) with \( \B \ge 0 \) and \( s > \rho(\B) \), by @lem-smallest-real-eigenvalue-z-matrix (b). By part (a) of the same lemma, every \( \lambda \in \spec(\A) \) has \( \operatorname{Re}\lambda \ge s - \rho(\B) > 0 \).
+**(a) \( \imp \) (d).** Write \( \A = s\I - \B \) with \( \B \ge 0 \) and \( s > \rho(\B) \), by @lem-smallest-real-eigenvalue-z-matrix (b). By part (a) of the same lemma, every \( \lambda \in \spec(\A) \) has \( \operatorname{Re}\lambda \ge s - \rho(\B) > 0 \).
 
-**(d) \( \Rightarrow \) (e).** A real eigenvalue is its own real part.
+**(d) \( \imp \) (e).** A real eigenvalue is its own real part.
 
-**(e) \( \Rightarrow \) (a).** Write \( \A = s\I - \B \) with \( \B \ge 0 \) (@lem-z-matrix-as-shift). By @lem-smallest-real-eigenvalue-z-matrix (a), \( s - \rho(\B) \) is a real eigenvalue of \( \A \), so it is positive by (e). Hence \( s > \rho(\B) \), and \( \A \) is a non-singular M-matrix by part (b) of the lemma.
+**(e) \( \imp \) (a).** Write \( \A = s\I - \B \) with \( \B \ge 0 \) (@lem-z-matrix-as-shift). By @lem-smallest-real-eigenvalue-z-matrix (a), \( s - \rho(\B) \) is a real eigenvalue of \( \A \), so it is positive by (e). Hence \( s > \rho(\B) \), and \( \A \) is a non-singular M-matrix by part (b) of the lemma.
 
-**(c) \( \Rightarrow \) (f).** Let \( \x > \0 \) with \( \A\x > \0 \). We show \( \det\A_{S,S} > 0 \) by induction on \( k = \lvert S\rvert \). If \( k = 1 \), say \( S = \{i\} \), then \( a_{ii}x_i > 0 \) by @lem-test-vector-principal-submatrix, so \( \det\A_{S,S} = a_{ii} > 0 \). Let \( k \ge 2 \), and suppose every principal minor of size \( k - 1 \) is positive. Put \( \N = \A_{S,S} \in M_k(\nR) \). By @lem-test-vector-principal-submatrix, \( \N \) is a Z-matrix satisfying (c), so the implications (c) \( \Rightarrow \) (a) \( \Rightarrow \) (b), already proved for Z-matrices of every size, show that \( \N \) is invertible with \( \N^{-1} \ge 0 \). In particular \( \det\N \ne 0 \) (@thm-det-nonzero-iff-invertible). Deleting the last row and column of \( \N \) leaves \( \A_{S',S'} \), where \( S' \) is \( S \) without its largest element; so the \( (k,k) \) cofactor of \( \N \) is \( \det\A_{S',S'} \), which is positive by the induction hypothesis. By @cor-inverse-formula, \( \N^{-1} = (\det\N)^{-1}\adj\N \), whose \( (k,k) \)-entry is therefore
+**(c) \( \imp \) (f).** Let \( \x > \0 \) with \( \A\x > \0 \). We show \( \det\A_{S,S} > 0 \) by induction on \( k = \lvert S\rvert \). If \( k = 1 \), say \( S = \{i\} \), then \( a_{ii}x_i > 0 \) by @lem-test-vector-principal-submatrix, so \( \det\A_{S,S} = a_{ii} > 0 \). Let \( k \ge 2 \), and suppose every principal minor of size \( k - 1 \) is positive. Put \( \N = \A_{S,S} \in M_k(\nR) \). By @lem-test-vector-principal-submatrix, \( \N \) is a Z-matrix satisfying (c), so the implications (c) \( \imp \) (a) \( \imp \) (b), already proved for Z-matrices of every size, show that \( \N \) is invertible with \( \N^{-1} \ge 0 \). In particular \( \det\N \ne 0 \) (@thm-det-nonzero-iff-invertible). Deleting the last row and column of \( \N \) leaves \( \A_{S',S'} \), where \( S' \) is \( S \) without its largest element; so the \( (k,k) \) cofactor of \( \N \) is \( \det\A_{S',S'} \), which is positive by the induction hypothesis. By @cor-inverse-formula, \( \N^{-1} = (\det\N)^{-1}\adj\N \), whose \( (k,k) \)-entry is therefore
 \[
 (\N^{-1})_{kk} = \frac{\det\A_{S',S'}}{\det\N} .
 \]
 This number is \( \ge 0 \) because \( \N^{-1} \ge 0 \), and non-zero because its numerator is. So it is positive, and \( \det\N = \det\A_{S',S'}/(\N^{-1})_{kk} > 0 \).
 
-**(f) \( \Rightarrow \) (g).** A leading principal minor is the principal minor with \( S = [k] \).
+**(f) \( \imp \) (g).** A leading principal minor is the principal minor with \( S = [k] \).
 
-**(g) \( \Rightarrow \) (b).** By induction on \( n \). If \( n = 1 \), then \( \A = (a_{11}) \) with \( a_{11} = \det\A_1 > 0 \), and \( \A^{-1} = (1/a_{11}) \ge 0 \). Let \( n \ge 2 \), and assume the implication for Z-matrices of size \( n - 1 \). Partition
+**(g) \( \imp \) (b).** By induction on \( n \). If \( n = 1 \), then \( \A = (a_{11}) \) with \( a_{11} = \det\A_1 > 0 \), and \( \A^{-1} = (1/a_{11}) \ge 0 \). Let \( n \ge 2 \), and assume the implication for Z-matrices of size \( n - 1 \). Partition
 \[
 \A = \begin{pmatrix} \A_{n-1} & \b \\ \c\tp & a_{nn} \end{pmatrix}, \qquad \b, \c \in \nR^{n-1} .
 \]
@@ -252,7 +252,7 @@ For the M-matrix property, feed \( \K_n \) the vector \( x_i = i(n + 1 - i) \), 
 \[
 -2i^2 + (i-1)^2 + (i+1)^2 = 2 .
 \]
-So \( \K_n\x = 2\1 > \0 \) with \( \x > \0 \), and @thm-m-matrix-characterizations, (c) \( \Rightarrow \) (a), shows that \( \K_n \) is a non-singular M-matrix.
+So \( \K_n\x = 2\1 > \0 \) with \( \x > \0 \), and @thm-m-matrix-characterizations, (c) \( \imp \) (a), shows that \( \K_n \) is a non-singular M-matrix.
 
 *The inverse.* Let \( \G \) be the matrix given by the formula, fix a column \( j \), and put \( g_i = \min(i,j)(n + 1 - \max(i,j))/(n+1) \) for \( 0 \le i \le n + 1 \). Then
 \[
@@ -280,7 +280,7 @@ With \( n + 1 = 5 \), @prp-second-difference-inverse gives
 \]
 *Check of column 2.* \( \K_4 \) applied to \( (3, 6, 4, 2) \) gives \( (6 - 6,\ -3 + 12 - 4,\ -6 + 8 - 2,\ -4 + 4) = (0, 5, 0, 0) \), and dividing by \( 5 \) gives \( \e_2 \), as it must. Each column is a tent: column 2 rises by \( 3 \) per step up to row \( 2 \) and then falls by \( 2 \) per step towards the zero at the fictitious row \( 5 \).
 
-*The certificate.* The row sums of \( 5\K_4^{-1} \) are \( 10, 15, 15, 10 \), so \( \K_4^{-1}\1 = (2, 3, 3, 2) \), which is \( \tfrac12(1\cdot4, 2\cdot3, 3\cdot2, 4\cdot1) = \tfrac12\x \). This is the proof of (b) \( \Rightarrow \) (c) run backwards: the vector \( \A^{-1}\1 \) is always a certificate, and here it is the sampled parabola.
+*The certificate.* The row sums of \( 5\K_4^{-1} \) are \( 10, 15, 15, 10 \), so \( \K_4^{-1}\1 = (2, 3, 3, 2) \), which is \( \tfrac12(1\cdot4, 2\cdot3, 3\cdot2, 4\cdot1) = \tfrac12\x \). This is the proof of (b) \( \imp \) (c) run backwards: the vector \( \A^{-1}\1 \) is always a certificate, and here it is the sampled parabola.
 :::
 
 ## The Leontief input–output model
@@ -315,7 +315,7 @@ The matrix \( \I - \C \) is a Z-matrix, so this is the main theorem read in econ
 ::: {.proof}
 \( \I - \C \) is a Z-matrix with the representation \( s = 1 \), \( \B = \C \), so (iii) says, by @lem-smallest-real-eigenvalue-z-matrix (b), that \( \I - \C \) is a non-singular M-matrix. By @thm-m-matrix-characterizations, (iii) is therefore equivalent to (iv) (condition (b) there) and to (v) (condition (g)). It is also equivalent to (ii): if \( \x \ge \0 \) and \( \x - \C\x > \0 \), then \( \x > \C\x \ge \0 \), so \( \x > \0 \) and condition (c) of the theorem holds; conversely (c) supplies such an \( \x \).
 
-(iv) \( \Rightarrow \) (i): given \( \d \ge \0 \), the vector \( \x = (\I - \C)^{-1}\d \) is a product of non-negative factors, hence \( \ge \0 \), and it solves the system. (i) \( \Rightarrow \) (ii): take \( \d = \1 \).
+(iv) \( \imp \) (i): given \( \d \ge \0 \), the vector \( \x = (\I - \C)^{-1}\d \) is a product of non-negative factors, hence \( \ge \0 \), and it solves the system. (i) \( \imp \) (ii): take \( \d = \1 \).
 
 When they hold, \( \I - \C \) is invertible, so the solution is unique, and \( \rho(\C) < 1 \) gives the series by @thm-neumann-series-spectral. Finally, if every column sum of \( \C \) is less than \( 1 \), then \( \rho(\C) \le \norm{\C}_1 < 1 \) by @cor-spectral-radius-row-column-bound, which is (iii).
 :::
@@ -404,7 +404,7 @@ Some things the chapter did not do. The characterization of possibly singular M-
 
 (b) False. \( \begin{psmallmatrix} 1 & -2 \\ -2 & 1 \end{psmallmatrix} \) is a Z-matrix with positive diagonal, but its determinant is \( 1 - 4 = -3 \), so condition (g) of @thm-m-matrix-characterizations fails.
 
-(c) True. Let \( \A \) be a non-singular M-matrix. By @thm-m-matrix-characterizations there is \( \x > \0 \) with \( \A\x > \0 \). By @lem-test-vector-principal-submatrix, \( \A_{S,S} \) is a Z-matrix with \( \A_{S,S}\x_S > \0 \) and \( \x_S > \0 \), so it is a non-singular M-matrix by (c) \( \Rightarrow \) (a) of the theorem.
+(c) True. Let \( \A \) be a non-singular M-matrix. By @thm-m-matrix-characterizations there is \( \x > \0 \) with \( \A\x > \0 \). By @lem-test-vector-principal-submatrix, \( \A_{S,S} \) is a Z-matrix with \( \A_{S,S}\x_S > \0 \) and \( \x_S > \0 \), so it is a non-singular M-matrix by (c) \( \imp \) (a) of the theorem.
 
 (d) False. The swap \( \P = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) satisfies \( \P^{-1} = \P \ge 0 \), but \( p_{12} = 1 > 0 \), so \( \P \) is not a Z-matrix, and every M-matrix is one.
 
@@ -430,11 +430,11 @@ Determine which of the following are non-singular M-matrices. Justify your answe
 ::::
 
 ::: {.solution}
-(a) Yes. It is a Z-matrix, and every row sums to \( 1 \), so \( \x = \1 > \0 \) gives \( \A\x = \1 > \0 \). By @thm-m-matrix-characterizations, (c) \( \Rightarrow \) (a), it is a non-singular M-matrix. (Its inverse is \( \tfrac14\begin{psmallmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{psmallmatrix} \ge 0 \), as (b) predicts.)
+(a) Yes. It is a Z-matrix, and every row sums to \( 1 \), so \( \x = \1 > \0 \) gives \( \A\x = \1 > \0 \). By @thm-m-matrix-characterizations, (c) \( \imp \) (a), it is a non-singular M-matrix. (Its inverse is \( \tfrac14\begin{psmallmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{psmallmatrix} \ge 0 \), as (b) predicts.)
 
 (b) No. Every row sums to \( 0 \), so \( \A\1 = \0 \) and \( \A \) is singular. (It is a singular M-matrix: with \( s = 2 \), \( \B = 2\I - \A \) has every row sum equal to \( 2 \), so \( \rho(\B) \le 2 \) by @cor-spectral-radius-row-column-bound, while \( \B\1 = 2\1 \) gives \( \rho(\B) \ge 2 \).)
 
-(c) Yes. It is a Z-matrix with leading principal minors \( 2 > 0 \) and \( 4 - 3 = 1 > 0 \), so (g) \( \Rightarrow \) (a) applies. Check: \( \A^{-1} = \begin{psmallmatrix} 2 & 3 \\ 1 & 2 \end{psmallmatrix} \ge 0 \).
+(c) Yes. It is a Z-matrix with leading principal minors \( 2 > 0 \) and \( 4 - 3 = 1 > 0 \), so (g) \( \imp \) (a) applies. Check: \( \A^{-1} = \begin{psmallmatrix} 2 & 3 \\ 1 & 2 \end{psmallmatrix} \ge 0 \).
 
 (d) No. The off-diagonal entries are \( 1 > 0 \), so it is not a Z-matrix. (It is positive definite, and its inverse \( \tfrac13\begin{psmallmatrix} 2 & -1 \\ -1 & 2 \end{psmallmatrix} \) has negative entries.)
 
@@ -463,7 +463,7 @@ Let
 ::::
 
 ::: {.solution}
-(a) \( \A\1 = (1, 0, 0) \), which is not positive. Take \( \x = (3, 5, 6) \): then \( \A\x = (6 - 5,\ -3 + 10 - 6,\ -5 + 6) = (1, 1, 1) > \0 \). Since \( \A \) is a Z-matrix, it is a non-singular M-matrix by @thm-m-matrix-characterizations, (c) \( \Rightarrow \) (a).
+(a) \( \A\1 = (1, 0, 0) \), which is not positive. Take \( \x = (3, 5, 6) \): then \( \A\x = (6 - 5,\ -3 + 10 - 6,\ -5 + 6) = (1, 1, 1) > \0 \). Since \( \A \) is a Z-matrix, it is a non-singular M-matrix by @thm-m-matrix-characterizations, (c) \( \imp \) (a).
 
 (b) \( \det\A_1 = 2 \), \( \det\A_2 = 4 - 1 = 3 \), and, expanding along the first row, \( \det\A = 2(2 - 1) - (-1)(-1 - 0) = 2 - 1 = 1 \). All three are positive, which is condition (g), as (a) and the theorem require.
 
@@ -517,7 +517,7 @@ Let
 ::::
 
 ::: {.solution}
-(a) By @thm-m-matrix-characterizations there is \( \x > \0 \) with \( \A\x > \0 \). Since \( \M - \A \ge 0 \) and \( \x > \0 \), \( (\M - \A)\x \ge \0 \), so \( \M\x = \A\x + (\M - \A)\x > \0 \). As \( \M \) is a Z-matrix, (c) \( \Rightarrow \) (a) of the theorem makes it a non-singular M-matrix, and (a) \( \Rightarrow \) (b) gives \( \M^{-1} \ge 0 \). Next,
+(a) By @thm-m-matrix-characterizations there is \( \x > \0 \) with \( \A\x > \0 \). Since \( \M - \A \ge 0 \) and \( \x > \0 \), \( (\M - \A)\x \ge \0 \), so \( \M\x = \A\x + (\M - \A)\x > \0 \). As \( \M \) is a Z-matrix, (c) \( \imp \) (a) of the theorem makes it a non-singular M-matrix, and (a) \( \imp \) (b) gives \( \M^{-1} \ge 0 \). Next,
 \[
 \A^{-1} - \M^{-1} = \A^{-1}\M\M^{-1} - \A^{-1}\A\M^{-1} = \A^{-1}(\M - \A)\M^{-1} ,
 \]

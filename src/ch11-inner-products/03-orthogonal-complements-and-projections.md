@@ -476,13 +476,13 @@ Let \( V \) be a finite-dimensional inner product space and let \( P \in \cL(V) 
 3. \( \ker P = (\im P)^{\perp} \).
 :::
 
-*Hint: for (b) \( \Rightarrow \) (c), pair a vector of \( \ker P \) with \( P\v \).*
+*Hint: for (b) \( \imp \) (c), pair a vector of \( \ker P \) with \( P\v \).*
 ::::
 
 ::: {.solution}
-(a) \( \Rightarrow \) (b) is @thm-projection-formula (b).
+(a) \( \imp \) (b) is @thm-projection-formula (b).
 
-(b) \( \Rightarrow \) (c). \( (\subseteq) \) Let \( \x \in \ker P \) and let \( P\v \in \im P \) be arbitrary. Then
+(b) \( \imp \) (c). \( (\subseteq) \) Let \( \x \in \ker P \) and let \( P\v \in \im P \) be arbitrary. Then
 \[
 \inner{\x}{P\v} = \conj{\inner{P\v}{\x}} = \conj{\inner{\v}{P\x}} = \conj{\inner{\v}{\0}} = 0,
 \]
@@ -493,5 +493,5 @@ using (b) in the second equality. So \( \x \in (\im P)^{\perp} \).
 \]
 the first equality by (b), the second by \( P^2 = P \), and the third because \( P\x \in \im P \) while \( \x \in (\im P)^{\perp} \). Positive definiteness gives \( P\x = \0 \), so \( \x \in \ker P \).
 
-(c) \( \Rightarrow \) (a). Put \( U = \im P \). By @thm-projection-direct-sum (a), \( V = \im P \oplus \ker P = U \oplus U^{\perp} \), and \( P \) is the identity on \( U \) and zero on \( \ker P = U^{\perp} \). By the uniqueness clause of @thm-projection-direct-sum (b), \( P \) is the projection onto \( U \) along \( U^{\perp} \), which is \( P_U \) by @def-orthogonal-projection.
+(c) \( \imp \) (a). Put \( U = \im P \). By @thm-projection-direct-sum (a), \( V = \im P \oplus \ker P = U \oplus U^{\perp} \), and \( P \) is the identity on \( U \) and zero on \( \ker P = U^{\perp} \). By the uniqueness clause of @thm-projection-direct-sum (b), \( P \) is the projection onto \( U \) along \( U^{\perp} \), which is \( P_U \) by @def-orthogonal-projection.
 :::

@@ -145,7 +145,7 @@ for every \( t > 0 \).
 
 **A second cost, worth naming separately.** The integral in (b) is taken against a measure, and this book constructs no such integral. @def-matrix-integral covers the case \( \dd\nu(s) = w(s)\,\dd s \) with \( w \) continuous, and that is the only case the corollaries below need: each of them starts from a representation written down and verified by hand, with a continuous density. For a general \( \nu \), which is what (b) allows, the argument uses exactly two properties of the integral: it is **linear** in the integrand, and it sends a **non-negative** integrand to a non-negative number. Both are part of the meaning of "integral against a positive measure". For the integral the book does construct they are proved — linearity in the list of properties after @def-matrix-integral, positivity in @lem-integral-preserves-loewner; for a general measure they are quoted, along with (A7) itself.
 
-**Which half rests on it.** Only the hard half. In @thm-loewner below, the implication (ii) \( \Rightarrow \) (i) is proved here from Chapter 17 §11 and @lem-integral-preserves-loewner, with no appeal to (A7) — subject only to the second cost just named, since for a general \( \nu \) the linearity and the positivity of the integral are quoted rather than constructed. The implications (i) \( \Rightarrow \) (iii) \( \Rightarrow \) (ii) — the classification itself — use (A7) and cannot be had without it. Nothing else in this chapter uses (A7); in particular @cor-power-operator-monotone, @cor-log-operator-monotone and @cor-operator-convex-log below, which are what the earlier chapters actually asked for, are proved without it.
+**Which half rests on it.** Only the hard half. In @thm-loewner below, the implication (ii) \( \imp \) (i) is proved here from Chapter 17 §11 and @lem-integral-preserves-loewner, with no appeal to (A7) — subject only to the second cost just named, since for a general \( \nu \) the linearity and the positivity of the integral are quoted rather than constructed. The implications (i) \( \imp \) (iii) \( \imp \) (ii) — the classification itself — use (A7) and cannot be had without it. Nothing else in this chapter uses (A7); in particular @cor-power-operator-monotone, @cor-log-operator-monotone and @cor-operator-convex-log below, which are what the earlier chapters actually asked for, are proved without it.
 
 ## Loewner's theorem
 
@@ -172,15 +172,15 @@ These are the three conditions of @thm-loewner-statement.
 ::: {.idea}
 Three steps, in a cycle.
 
-① (ii) \( \Rightarrow \) (i). At each fixed \( s \ge 0 \) the integrand is \( -1/(t+s) \) plus a constant, and @cor-shifted-inverse-operator-monotone already knows those are operator monotone. Subtracting \( f(\B) \) from \( f(\A) \) kills the constants and leaves an integral of positive semidefinite matrices, which @lem-integral-preserves-loewner declares positive semidefinite.
+① (ii) \( \imp \) (i). At each fixed \( s \ge 0 \) the integrand is \( -1/(t+s) \) plus a constant, and @cor-shifted-inverse-operator-monotone already knows those are operator monotone. Subtracting \( f(\B) \) from \( f(\A) \) kills the constants and leaves an integral of positive semidefinite matrices, which @lem-integral-preserves-loewner declares positive semidefinite.
 
-② (i) \( \Rightarrow \) (iii). Operator monotonicity is monotonicity of every order, and §09 converts that into positivity of every Loewner matrix. (A7) converts that into analyticity.
+② (i) \( \imp \) (iii). Operator monotonicity is monotonicity of every order, and §09 converts that into positivity of every Loewner matrix. (A7) converts that into analyticity.
 
-③ (iii) \( \Rightarrow \) (ii). (A7) again.
+③ (iii) \( \imp \) (ii). (A7) again.
 :::
 
 ::: {.proof}
-**Step 1: (ii) \( \Rightarrow \) (i).** Let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( (0, \infty) \) and \( \A \succeq \B \). For \( s \ge 0 \) put \( g_s(t) = -1/(t+s) \) on \( (0, \infty) \). By @cor-shifted-inverse-operator-monotone, \( g_s \) is operator monotone there, so
+**Step 1: (ii) \( \imp \) (i).** Let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( (0, \infty) \) and \( \A \succeq \B \). For \( s \ge 0 \) put \( g_s(t) = -1/(t+s) \) on \( (0, \infty) \). By @cor-shifted-inverse-operator-monotone, \( g_s \) is operator monotone there, so
 \[
 \R(s) \coloneqq g_s(\A) - g_s(\B) = (\B + s\I)^{-1} - (\A + s\I)^{-1}
 \]
@@ -208,11 +208,11 @@ Let \( \x \in F^n \). Pairing passes inside the integral, so
 \]
 because \( \beta \ge 0 \), \( \x^{*}(\A-\B)\x \ge 0 \), and the integrand \( \x^{*}\R(s)\x \) is non-negative for every \( s \). This last step is @lem-integral-preserves-loewner when \( \dd\nu(s) = w(s)\dd s \) with \( w \) continuous, and in general uses only the linearity and positivity of the integral against a positive measure, as recorded with @thm-pick-nevanlinna. Hence \( f(\A) \succeq f(\B) \). The size \( n \) was arbitrary, so \( f \) is operator monotone (@def-operator-monotone (a)).
 
-**Step 2: (i) \( \Rightarrow \) (iii).** Let \( f \) be operator monotone on \( (0, \infty) \). By @thm-pick-nevanlinna (c), \( f \) is continuously differentiable there. Fix \( n \ge 1 \) and \( t_1, \dots, t_n \in (0, \infty) \). Being operator monotone, \( f \) is in particular monotone of order \( n \), so @thm-loewner-matrix-criterion gives \( L_f(t_1, \dots, t_n) \succeq 0 \). As \( n \) and the points were arbitrary, the hypothesis of @thm-pick-nevanlinna (a) holds with \( I = (0, \infty) \). Since \( \nR \setminus (0, \infty) = (-\infty, 0] \), that clause produces an analytic function on \( \nC \setminus (-\infty, 0] \) restricting to \( f \) and mapping the upper half-plane into its closure. That is (iii).
+**Step 2: (i) \( \imp \) (iii).** Let \( f \) be operator monotone on \( (0, \infty) \). By @thm-pick-nevanlinna (c), \( f \) is continuously differentiable there. Fix \( n \ge 1 \) and \( t_1, \dots, t_n \in (0, \infty) \). Being operator monotone, \( f \) is in particular monotone of order \( n \), so @thm-loewner-matrix-criterion gives \( L_f(t_1, \dots, t_n) \succeq 0 \). As \( n \) and the points were arbitrary, the hypothesis of @thm-pick-nevanlinna (a) holds with \( I = (0, \infty) \). Since \( \nR \setminus (0, \infty) = (-\infty, 0] \), that clause produces an analytic function on \( \nC \setminus (-\infty, 0] \) restricting to \( f \) and mapping the upper half-plane into its closure. That is (iii).
 
-**Step 3: (iii) \( \Rightarrow \) (ii).** This is @thm-pick-nevanlinna (b).
+**Step 3: (iii) \( \imp \) (ii).** This is @thm-pick-nevanlinna (b).
 
-The cycle (i) \( \Rightarrow \) (iii) \( \Rightarrow \) (ii) \( \Rightarrow \) (i) closes, so the three conditions are equivalent.
+The cycle (i) \( \imp \) (iii) \( \imp \) (ii) \( \imp \) (i) closes, so the three conditions are equivalent.
 :::
 
 Step 1 is the step Chapter 17 §11 identified as missing, and it turned out to cost one lemma. Steps 2 and 3 are where the content is, and they are quoted. It is worth being precise about the division: **the book proves that every function of the form (ii) is operator monotone, and quotes that there are no others.**
@@ -506,7 +506,7 @@ The two halves of Chapter 13 §05's "companion fact" are now both in hand: \( \l
 ::::
 
 ::: {.solution}
-(a) It gives two things: that positivity of all the Loewner matrices of \( f \) forces \( f \) to extend analytically across the interval preserving the upper half-plane, and that such a function has the integral representation (ii); a third clause says an operator monotone function is automatically \( C^1 \). The implications (i) \( \Rightarrow \) (iii) and (iii) \( \Rightarrow \) (ii) rest on it. The implication (ii) \( \Rightarrow \) (i) does not.
+(a) It gives two things: that positivity of all the Loewner matrices of \( f \) forces \( f \) to extend analytically across the interval preserving the upper half-plane, and that such a function has the integral representation (ii); a third clause says an operator monotone function is automatically \( C^1 \). The implications (i) \( \imp \) (iii) and (iii) \( \imp \) (ii) rest on it. The implication (ii) \( \imp \) (i) does not.
 
 (b) Every Riemann sum is a sum of non-negative multiples of the values of the integrand, and the integral is a limit of such sums: the positive semidefinite matrices are closed under non-negative combinations and closed under limits (@lem-integral-preserves-loewner).
 

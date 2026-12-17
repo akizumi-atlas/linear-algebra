@@ -463,7 +463,7 @@ If \( \varphi = 0 \), then \( \ker\psi = \ker\varphi = V \), so \( \psi = 0 = 1 
 \]
 so \( \v - \varphi(\v)\u \in \ker\varphi = \ker\psi \). Therefore \( 0 = \psi(\v) - \varphi(\v)\psi(\u) \), that is, \( \psi(\v) = \psi(\u)\varphi(\v) \). Since \( \v \) was arbitrary, \( \psi = c\varphi \) with \( c = \psi(\u) \).
 
-The converse holds only for \( c \neq 0 \): if \( \psi = c\varphi \) with \( c \neq 0 \), then \( \psi(\v) = 0 \iff \varphi(\v) = 0 \). For \( c = 0 \) and \( \varphi \neq 0 \), \( \ker\psi = V \neq \ker\varphi \).
+The converse holds only for \( c \neq 0 \): if \( \psi = c\varphi \) with \( c \neq 0 \), then \( \psi(\v) = 0 \eqv \varphi(\v) = 0 \). For \( c = 0 \) and \( \varphi \neq 0 \), \( \ker\psi = V \neq \ker\varphi \).
 :::
 
 :::: {#exr-linear-functionals-c2}
@@ -488,7 +488,7 @@ Now extend \( S \) to \( F^k \). The subspace \( \im T \subseteq F^k \) has a ba
 \]
 so \( \psi = a_1\varphi_1 + \dots + a_k\varphi_k \). Note that \( V \) was arbitrary; only \( F^k \) needed to be finite-dimensional.
 
-(b) \( (\Leftarrow) \) If the intersection is \( \{\0\} \), it lies in \( \ker\psi \) for every \( \psi \in V^{*} \), so every \( \psi \) is in the span by (a). \( (\Rightarrow) \) Suppose the \( \varphi_i \) span \( V^{*} \), and let \( \v \) lie in every \( \ker\varphi_i \). Every \( \psi \in V^{*} \) is a combination \( \sum c_i\varphi_i \), so \( \psi(\v) = \sum c_i\varphi_i(\v) = 0 \). By @thm-functionals-separate-points (b), \( \v = \0 \).
+(b) \( (\impby) \) If the intersection is \( \{\0\} \), it lies in \( \ker\psi \) for every \( \psi \in V^{*} \), so every \( \psi \) is in the span by (a). \( (\imp) \) Suppose the \( \varphi_i \) span \( V^{*} \), and let \( \v \) lie in every \( \ker\varphi_i \). Every \( \psi \in V^{*} \) is a combination \( \sum c_i\varphi_i \), so \( \psi(\v) = \sum c_i\varphi_i(\v) = 0 \). By @thm-functionals-separate-points (b), \( \v = \0 \).
 :::
 
 :::: {#exr-linear-functionals-c3}

@@ -103,7 +103,7 @@ Now read \( \A \) as an element of \( M_n(\nC) \), acting on \( \nC^n \) with th
 
 (a) By @def-charpoly-operator, \( p_T = p_{\A} \), and the entries of \( x\I - \A \) are real, so this is the same polynomial whether the determinant is expanded over \( \nR \) or over \( \nC \); it lies in \( \nR[x] \subseteq \nC[x] \). Let \( \lambda \in \nC \) be a root of \( p_{\A} \). By @thm-eigenvalue-characterizations, \( \lambda \) is an eigenvalue of \( \A \) over \( \nC \), and \( \A \) is self-adjoint there, so \( \lambda \in \nR \) by @thm-self-adjoint-real-eigenvalues. Since every root of \( p_T \) in \( \nC \) lies in \( \nR \), and \( p_T \) splits over \( \nC \) by @cor-complex-polynomial-splits, it splits over \( \nR \).
 
-(b) \( p_T \) is monic of degree \( n \ge 1 \) (@thm-charpoly-coefficients), so by (a) it has a root \( \lambda \in \nR \). By @thm-eigenvalue-characterizations ((e) \( \Rightarrow \) (a)), \( \lambda \) is an eigenvalue of \( T \). This proves the theorem.
+(b) \( p_T \) is monic of degree \( n \ge 1 \) (@thm-charpoly-coefficients), so by (a) it has a root \( \lambda \in \nR \). By @thm-eigenvalue-characterizations ((e) \( \imp \) (a)), \( \lambda \) is an eigenvalue of \( T \). This proves the theorem.
 :::
 
 ::: {.remark}
@@ -413,7 +413,7 @@ the last step because a norm squared is a non-negative real number and is its ow
 
 (b) Let \( T\v = \lambda\v \) with \( \v \ne \0 \). By @thm-self-adjoint-real-eigenvalues, \( \lambda \in \nR \). By (a), \( 0 \le \inner{T\v}{\v} = \lambda\norm{\v}^2 \), and \( \norm{\v}^2 > 0 \), so \( \lambda \ge 0 \).
 
-(c) \( (\Rightarrow) \) If \( S\v = \0 \) then \( T\v = \0 \), so injectivity of \( T \) forces \( \v = \0 \); and an invertible operator is injective. \( (\Leftarrow) \) If \( S \) is injective and \( T\v = \0 \), then by (a) \( \norm{S\v}^2 = \inner{T\v}{\v} = 0 \), so \( S\v = \0 \) and \( \v = \0 \). Thus \( \ker T = \{\0\} \), so \( T \) is injective, hence bijective by @cor-rank-nullity-consequences (e). This is @cor-rank-adjoint (b) again, seen from the quadratic form.
+(c) \( (\imp) \) If \( S\v = \0 \) then \( T\v = \0 \), so injectivity of \( T \) forces \( \v = \0 \); and an invertible operator is injective. \( (\impby) \) If \( S \) is injective and \( T\v = \0 \), then by (a) \( \norm{S\v}^2 = \inner{T\v}{\v} = 0 \), so \( S\v = \0 \) and \( \v = \0 \). Thus \( \ker T = \{\0\} \), so \( T \) is injective, hence bijective by @cor-rank-nullity-consequences (e). This is @cor-rank-adjoint (b) again, seen from the quadratic form.
 
 Operators with the property in (a) are called **positive**, and they are the subject of Chapter 13; part (b) is the first half of the characterization proved there.
 :::
@@ -455,9 +455,9 @@ Let \( V \) be a finite-dimensional inner product space over \( \nR \) and \( T 
 ::::
 
 ::: {.solution}
-(a) \( (\Leftarrow) \) If \( T^{*} = -T \), then for every \( \v \), \( \inner{T\v}{\v} = \inner{\v}{T^{*}\v} = -\inner{\v}{T\v} = -\inner{T\v}{\v} \), the last step by symmetry of a real inner product. A real number equal to its own negative is \( 0 \).
+(a) \( (\impby) \) If \( T^{*} = -T \), then for every \( \v \), \( \inner{T\v}{\v} = \inner{\v}{T^{*}\v} = -\inner{\v}{T\v} = -\inner{T\v}{\v} \), the last step by symmetry of a real inner product. A real number equal to its own negative is \( 0 \).
 
-\( (\Rightarrow) \) Suppose \( \inner{T\v}{\v} = 0 \) for all \( \v \). Expanding \( \inner{T(\u + \w)}{\u + \w} = 0 \) and canceling the two diagonal terms,
+\( (\imp) \) Suppose \( \inner{T\v}{\v} = 0 \) for all \( \v \). Expanding \( \inner{T(\u + \w)}{\u + \w} = 0 \) and canceling the two diagonal terms,
 \[
 \inner{T\u}{\w} + \inner{T\w}{\u} = 0 .
 \]

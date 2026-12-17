@@ -254,7 +254,7 @@ Let \( F \) be any field and let \( \A, \B \in M_n(F) \) be alternating.
 ::: {.proof}
 (a) By @thm-symplectic-standard-form (a), \( \A \simeq \vOmega_{2m}\oplus\0_{n-2m} \) for some \( m \), and congruence preserves rank (@thm-congruence-preserves-rank), so \( \rank\A = 2m \).
 
-(b) \( (\Rightarrow) \) is @thm-congruence-preserves-rank. \( (\Leftarrow) \) If \( \rank\A = \rank\B = 2m \) then by (a) and @thm-symplectic-standard-form both are congruent to \( \vOmega_{2m}\oplus\0_{n-2m} \), and congruence is an equivalence relation (@prp-congruence-equivalence), so \( \A \simeq \B \).
+(b) \( (\imp) \) is @thm-congruence-preserves-rank. \( (\impby) \) If \( \rank\A = \rank\B = 2m \) then by (a) and @thm-symplectic-standard-form both are congruent to \( \vOmega_{2m}\oplus\0_{n-2m} \), and congruence is an equivalence relation (@prp-congruence-equivalence), so \( \A \simeq \B \).
 
 (c) By (a) and (b) the classes are in bijection with the even integers \( 2m \) satisfying \( 0 \le 2m \le n \), and there are \( \lfloor n/2\rfloor + 1 \) of those.
 

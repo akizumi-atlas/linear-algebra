@@ -124,7 +124,7 @@ Equivalently, a functional \( \varphi \in V^{*} \) annihilates \( U \) if and on
 ::: {.proof}
 Let \( \w \in V \). Then
 \[
-\Phi(\w) \in U^{0} \iff \inner{\u}{\w} = 0 \text{ for every } \u \in U \iff \w \in U^{\perp},
+\Phi(\w) \in U^{0} \eqv \inner{\u}{\w} = 0 \text{ for every } \u \in U \eqv \w \in U^{\perp},
 \]
 the first equivalence being the definition of the annihilator (@def-annihilator) applied to the functional \( \Phi(\w) = \inner{\cdot}{\w} \), and the second the definition of the orthogonal complement (@def-orthogonal-complement). Since \( \Phi \) is a bijection (@cor-riesz-isomorphism), the set \( \Phi(U^{\perp}) \) is therefore exactly \( U^{0} \).
 :::

@@ -311,9 +311,9 @@ The positive definite case of Haynsworth is a theorem Chapter 13 proved by hand,
 
 Let \( 1 \le k \le n - 1 \) and let \( \M = \begin{psmallmatrix} \A & \B \\ \B^{*} & \D\end{psmallmatrix} \in M_n(F) \) be Hermitian with \( \A \in M_k(F) \) and \( \A \succ 0 \). Then
 \[
-\M \succ 0 \iff \M/\A \succ 0 ,
+\M \succ 0 \eqv \M/\A \succ 0 ,
 \qquad
-\M \succeq 0 \iff \M/\A \succeq 0 .
+\M \succeq 0 \eqv \M/\A \succeq 0 .
 \]
 :::
 

@@ -73,8 +73,8 @@ Let \( \P \in M_n(F) \). Substituting \( \B = \Q\tp\A\Q \) and writing \( \R = \
 \[
 \begin{aligned}
 \P\tp\B\P = \B
-&\iff \P\tp\Q\tp\A\Q\P = \Q\tp\A\Q \\
-&\iff (\Q\P\Q^{-1})\tp\A(\Q\P\Q^{-1}) = \A ,
+&\eqv \P\tp\Q\tp\A\Q\P = \Q\tp\A\Q \\
+&\eqv (\Q\P\Q^{-1})\tp\A(\Q\P\Q^{-1}) = \A ,
 \end{aligned}
 \]
 where the second step multiplies on the left by \( (\Q\tp)^{-1} \) and on the right by \( \Q^{-1} \) and uses @thm-transpose-properties; both operations are reversible because \( \Q \) is invertible. So \( \P \in \operatorname{Isom}(\B) \) if and only if \( \R = \Q\P\Q^{-1} \in \operatorname{Isom}(\A) \), which is the claimed equality of sets. Conjugation by \( \Q \) is an isomorphism of groups, being a bijection that respects products.

@@ -54,27 +54,27 @@ Think of an implication as a **promise**. A parent says: "If you finish your hom
 
 Let \( P \) and \( Q \) be statements.
 
-- The **implication** \( P \Rightarrow Q \) ("if \( P \) then \( Q \)") is false when \( P \) is true and \( Q \) is false, and it is true in **every** other case. We call \( P \) the **hypothesis** and \( Q \) the **conclusion**.
-- The **converse** of \( P \Rightarrow Q \) is the implication \( Q \Rightarrow P \).
-- The **contrapositive** of \( P \Rightarrow Q \) is the implication \( \neg Q \Rightarrow \neg P \).
+- The **implication** \( P \imp Q \) ("if \( P \) then \( Q \)") is false when \( P \) is true and \( Q \) is false, and it is true in **every** other case. We call \( P \) the **hypothesis** and \( Q \) the **conclusion**.
+- The **converse** of \( P \imp Q \) is the implication \( Q \imp P \).
+- The **contrapositive** of \( P \imp Q \) is the implication \( \neg Q \imp \neg P \).
 :::
 
 In words: the first clause says an implication can only fail in one way, by a true hypothesis leading to a false conclusion. The converse swaps the roles of hypothesis and conclusion. The contrapositive swaps them **and** negates both.
 
-| \( P \) | \( Q \) | \( P \Rightarrow Q \) |
+| \( P \) | \( Q \) | \( P \imp Q \) |
 |:-:|:-:|:-:|
 | T | T | T |
 | T | F | F |
 | F | T | T |
 | F | F | T |
 
-The implication \( P \Rightarrow Q \) is read in many ways, and all of them mean the same thing:
+The implication \( P \imp Q \) is read in many ways, and all of them mean the same thing:
 
 - "\( P \) implies \( Q \)", "\( Q \) whenever \( P \)", "\( Q \) if \( P \)";
 - "\( P \) only if \( Q \)";
 - "\( P \) is **sufficient** for \( Q \)", "\( Q \) is **necessary** for \( P \)".
 
-The phrase "only if" trips people up. "\( P \) only if \( Q \)" says that \( P \) cannot happen without \( Q \), which is exactly \( P \Rightarrow Q \).
+The phrase "only if" trips people up. "\( P \) only if \( Q \)" says that \( P \) cannot happen without \( Q \), which is exactly \( P \imp Q \).
 
 The last two rows of the table, where the hypothesis is false, are called **vacuous** cases. An implication with a false hypothesis is **vacuously true**.
 
@@ -95,7 +95,7 @@ Yes. No integer is both odd and even, so the hypothesis "\( n \) is odd and \( n
 For this to be true, the implication must be true for **every** integer \( n \). Try \( n = -3 \): the hypothesis \( -3 > 2 \) is false, and the conclusion \( 9 > 4 \) is true. Try \( n = 1 \): the hypothesis \( 1 > 2 \) is false, and the conclusion \( 1 > 4 \) is false. If either row were declared false, this perfectly good theorem would become false. So both vacuous rows must be T. In the same way, a theorem with hypotheses says nothing about objects that fail them, and that is exactly how we want to read it.
 
 ::: {.remark}
-The implication \( P \Rightarrow Q \) does **not** claim that \( P \) causes \( Q \), or that the two are related at all. "If \( 2 + 2 = 4 \), then \( 7 \) is prime" is a true implication, because both parts are true. In practice we only ever prove implications where the hypothesis is used, but the truth value does not depend on that.
+The implication \( P \imp Q \) does **not** claim that \( P \) causes \( Q \), or that the two are related at all. "If \( 2 + 2 = 4 \), then \( 7 \) is prime" is a true implication, because both parts are true. In practice we only ever prove implications where the hypothesis is used, but the truth value does not depend on that.
 :::
 
 The contrapositive is the most useful rewriting of an implication, because it is always interchangeable with the original.
@@ -103,20 +103,20 @@ The contrapositive is the most useful rewriting of an implication, because it is
 ::: {#thm-contrapositive-equivalent}
 [Contrapositive equivalence]
 
-For all statements \( P \) and \( Q \), the implication \( P \Rightarrow Q \) is logically equivalent to its contrapositive \( \neg Q \Rightarrow \neg P \).
+For all statements \( P \) and \( Q \), the implication \( P \imp Q \) is logically equivalent to its contrapositive \( \neg Q \imp \neg P \).
 :::
 
 ::: {.proof}
 Let \( P \) and \( Q \) be statements. We compute both sides in each of the four rows, using @def-connectives for the negations and @def-implication-converse-contrapositive for the implications.
 
-| \( P \) | \( Q \) | \( \neg Q \) | \( \neg P \) | \( P \Rightarrow Q \) | \( \neg Q \Rightarrow \neg P \) |
+| \( P \) | \( Q \) | \( \neg Q \) | \( \neg P \) | \( P \imp Q \) | \( \neg Q \imp \neg P \) |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | T | T | F | F | T | T |
 | T | F | T | F | F | F |
 | F | T | F | T | T | T |
 | F | F | T | T | T | T |
 
-In the second row, \( \neg Q \) is true and \( \neg P \) is false, so \( \neg Q \Rightarrow \neg P \) is false. In every other row the hypothesis \( \neg Q \) is false or the conclusion \( \neg P \) is true, so the contrapositive is true. The last two columns agree in every row. This proves that the two statements are logically equivalent.
+In the second row, \( \neg Q \) is true and \( \neg P \) is false, so \( \neg Q \imp \neg P \) is false. In every other row the hypothesis \( \neg Q \) is false or the conclusion \( \neg P \) is true, so the contrapositive is true. The last two columns agree in every row. This proves that the two statements are logically equivalent.
 :::
 
 So to prove "if \( P \) then \( Q \)" we may instead prove "if \( Q \) fails then \( P \) fails". The next section turns this into a proof technique.
@@ -124,7 +124,7 @@ So to prove "if \( P \) then \( Q \)" we may instead prove "if \( Q \) fails the
 The converse is a different matter. It is a separate statement, and it can be false while the original is true.
 
 ::: {.warning}
-**The converse is not the contrapositive.** "If \( x = 2 \), then \( x^2 = 4 \)" is true for every real number \( x \). Its converse "if \( x^2 = 4 \), then \( x = 2 \)" is false: \( x = -2 \) satisfies the hypothesis and fails the conclusion. Proving \( P \Rightarrow Q \) never proves \( Q \Rightarrow P \).
+**The converse is not the contrapositive.** "If \( x = 2 \), then \( x^2 = 4 \)" is true for every real number \( x \). Its converse "if \( x^2 = 4 \), then \( x = 2 \)" is false: \( x = -2 \) satisfies the hypothesis and fails the conclusion. Proving \( P \imp Q \) never proves \( Q \imp P \).
 :::
 
 Later in the book the converse question comes up constantly. In Chapter 3 we will see that if a square matrix \( \A \) is invertible, then \( \A\x = \0 \) has only the solution \( \x = \0 \). The converse, "if \( \A\x = \0 \) has only the solution \( \x = \0 \), then \( \A \) is invertible", also turns out to be true for square matrices. But it is a separate theorem, it needs its own proof, and that proof takes real work.
@@ -141,16 +141,16 @@ The original is true: if \( n = 6k \) then \( n = 2(3k) \) is even. The contrapo
 
 When an implication and its converse are both true, we say the two statements are equivalent.
 
-The **biconditional** \( P \Leftrightarrow Q \) ("\( P \) if and only if \( Q \)", often written "\( P \) iff \( Q \)") is the statement \( (P \Rightarrow Q) \wedge (Q \Rightarrow P) \). It is true exactly when \( P \) and \( Q \) have the same truth value:
+The **biconditional** \( P \eqv Q \) ("\( P \) if and only if \( Q \)", often written "\( P \) iff \( Q \)") is the statement \( (P \imp Q) \wedge (Q \imp P) \). It is true exactly when \( P \) and \( Q \) have the same truth value:
 
-| \( P \) | \( Q \) | \( P \Rightarrow Q \) | \( Q \Rightarrow P \) | \( P \Leftrightarrow Q \) |
+| \( P \) | \( Q \) | \( P \imp Q \) | \( Q \imp P \) | \( P \eqv Q \) |
 |:-:|:-:|:-:|:-:|:-:|
 | T | T | T | T | T |
 | T | F | F | T | F |
 | F | T | T | F | F |
 | F | F | T | T | T |
 
-The phrase splits in two: "\( P \) if \( Q \)" is \( Q \Rightarrow P \), and "\( P \) only if \( Q \)" is \( P \Rightarrow Q \). Other phrasings are "\( P \) is necessary and sufficient for \( Q \)" and "\( P \) and \( Q \) are equivalent". Proving an "iff" therefore always means proving two implications.
+The phrase splits in two: "\( P \) if \( Q \)" is \( Q \imp P \), and "\( P \) only if \( Q \)" is \( P \imp Q \). Other phrasings are "\( P \) is necessary and sufficient for \( Q \)" and "\( P \) and \( Q \) are equivalent". Proving an "iff" therefore always means proving two implications.
 
 ## Quantifiers
 
@@ -198,7 +198,7 @@ Decide whether each statement is true.
 
 Parts (c) and (d) already show the pattern of the next subsection: "there is no witness" is the same as "everything fails".
 
-**A degenerate case.** What if the range contains no elements at all? Take "every integer \( n \) with \( n^2 < 0 \) satisfies \( n = 7 \)". There are no such integers, so there is nothing that could fail, and the statement is true. It is the quantifier version of vacuous truth: it reads \( \forall n \in \nZ : (n^2 < 0 \Rightarrow n = 7) \), and every instance has a false hypothesis. By contrast, "there exists an integer \( n \) with \( n^2 < 0 \)" is false, because there is no witness. This case matters later: facts about "every element of an empty list" will be vacuously true, and that is what makes certain edge cases of definitions work.
+**A degenerate case.** What if the range contains no elements at all? Take "every integer \( n \) with \( n^2 < 0 \) satisfies \( n = 7 \)". There are no such integers, so there is nothing that could fail, and the statement is true. It is the quantifier version of vacuous truth: it reads \( \forall n \in \nZ : (n^2 < 0 \imp n = 7) \), and every instance has a false hypothesis. By contrast, "there exists an integer \( n \) with \( n^2 < 0 \)" is false, because there is no witness. This case matters later: facts about "every element of an empty list" will be vacuously true, and that is what makes certain edge cases of definitions work.
 
 ::: {.remark}
 We write \( \exists!\, x \in S : P(x) \) for "there exists a **unique** \( x \) in \( S \) with \( P(x) \)". It means two things: some \( x \) satisfies \( P \), and any two elements satisfying \( P \) are equal. The next section shows how each half is proved.
@@ -229,7 +229,7 @@ Statement (ii) says: there is one real number \( y \) that is larger than every 
 The difference is **who chooses first**. In (i), \( x \) is chosen first and \( y \) may depend on it: \( y = x + 1 \) changes with \( x \). In (ii), \( y \) must be fixed before \( x \) is known, so it has to work for all \( x \) at once. Reading quantifiers as a game helps: \( \forall \) is a move by an opponent, \( \exists \) is your reply, and you may only use information already on the table.
 
 ::: {.warning}
-Never swap a \( \forall \) and an \( \exists \) without a proof. The implication "\( \exists y \, \forall x \Rightarrow \forall x \, \exists y \)" is always valid, since the single \( y \) works for each \( x \). The reverse direction fails, as @exm-nested-quantifiers shows. Two quantifiers of the **same** kind, such as \( \forall x \, \forall y \), may be swapped freely.
+Never swap a \( \forall \) and an \( \exists \) without a proof. The implication "\( \exists y \, \forall x \imp \forall x \, \exists y \)" is always valid, since the single \( y \) works for each \( x \). The reverse direction fails, as @exm-nested-quantifiers shows. Two quantifiers of the **same** kind, such as \( \forall x \, \forall y \), may be swapped freely.
 :::
 
 ::: {.check}
@@ -254,21 +254,21 @@ For all statements \( P \) and \( Q \):
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \neg(P \wedge Q) \equiv \neg P \vee \neg Q \);
 2. \( \neg(P \vee Q) \equiv \neg P \wedge \neg Q \);
-3. \( \neg(P \Rightarrow Q) \equiv P \wedge \neg Q \).
+3. \( \neg(P \imp Q) \equiv P \wedge \neg Q \).
 :::
 :::
 
 ::: {.proof}
 Let \( P \) and \( Q \) be statements. We compare truth tables, using @def-connectives and @def-implication-converse-contrapositive.
 
-| \( P \) | \( Q \) | \( \neg(P \wedge Q) \) | \( \neg P \vee \neg Q \) | \( \neg(P \vee Q) \) | \( \neg P \wedge \neg Q \) | \( \neg(P \Rightarrow Q) \) | \( P \wedge \neg Q \) |
+| \( P \) | \( Q \) | \( \neg(P \wedge Q) \) | \( \neg P \vee \neg Q \) | \( \neg(P \vee Q) \) | \( \neg P \wedge \neg Q \) | \( \neg(P \imp Q) \) | \( P \wedge \neg Q \) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | T | T | F | F | F | F | F | F |
 | T | F | T | T | F | F | T | T |
 | F | T | T | T | F | F | F | F |
 | F | F | T | T | T | T | F | F |
 
-For (a), \( P \wedge Q \) is true only in the first row, so its negation is false only there. The statement \( \neg P \vee \neg Q \) is false only when \( \neg P \) and \( \neg Q \) are both false, which is again only the first row. For (b), \( \neg(P \vee Q) \) is true only in the last row, where both parts are false, and so is \( \neg P \wedge \neg Q \). For (c), \( P \Rightarrow Q \) is false only in the second row, so \( \neg(P \Rightarrow Q) \) is true only there, and \( P \wedge \neg Q \) is also true only there. In each case the two columns agree in all four rows, as claimed.
+For (a), \( P \wedge Q \) is true only in the first row, so its negation is false only there. The statement \( \neg P \vee \neg Q \) is false only when \( \neg P \) and \( \neg Q \) are both false, which is again only the first row. For (b), \( \neg(P \vee Q) \) is true only in the last row, where both parts are false, and so is \( \neg P \wedge \neg Q \). For (c), \( P \imp Q \) is false only in the second row, so \( \neg(P \imp Q) \) is true only there, and \( P \wedge \neg Q \) is also true only there. In each case the two columns agree in all four rows, as claimed.
 :::
 
 Law (c) deserves a sentence. The negation of an implication is **not** another implication. To refute "if \( P \) then \( Q \)", you must exhibit a situation where \( P \) holds **and** \( Q \) fails.
@@ -321,14 +321,14 @@ The next two examples negate definitions that will appear over and over. We use 
 A function \( f \) from \( A \) to \( B \) is called **injective** if
 
 \[
-\forall a_1 \in A \ \forall a_2 \in A : \bigl( f(a_1) = f(a_2) \Rightarrow a_1 = a_2 \bigr).
+\forall a_1 \in A \ \forall a_2 \in A : \bigl( f(a_1) = f(a_2) \imp a_1 = a_2 \bigr).
 \]
 
 Write down, with no "not" in front, what it means for \( f \) to be **not** injective. Then show that \( f(x) = x^2 \), from \( \nR \) to \( \nR \), is not injective.
 :::
 
 ::: {.solution}
-By @def-negation-of-quantifiers, both \( \forall \) become \( \exists \), and the inside implication is negated. By law (c) of @thm-de-morgan-logic, \( \neg\bigl(f(a_1) = f(a_2) \Rightarrow a_1 = a_2\bigr) \equiv f(a_1) = f(a_2) \wedge a_1 \ne a_2 \). So \( f \) is not injective if and only if
+By @def-negation-of-quantifiers, both \( \forall \) become \( \exists \), and the inside implication is negated. By law (c) of @thm-de-morgan-logic, \( \neg\bigl(f(a_1) = f(a_2) \imp a_1 = a_2\bigr) \equiv f(a_1) = f(a_2) \wedge a_1 \ne a_2 \). So \( f \) is not injective if and only if
 
 \[
 \exists a_1 \in A \ \exists a_2 \in A : f(a_1) = f(a_2) \text{ and } a_1 \ne a_2.
@@ -367,7 +367,7 @@ The most important negation in the early chapters is that of a statement ending 
 Consider the pairs \( (1, 2) \), \( (2, 4) \), \( (0, 1) \), and the statement
 
 \[
-\forall a, b, c \in \nR : \Bigl( a(1, 2) + b(2, 4) + c(0, 1) = (0, 0) \ \Rightarrow\ a = 0 \wedge b = 0 \wedge c = 0 \Bigr).
+\forall a, b, c \in \nR : \Bigl( a(1, 2) + b(2, 4) + c(0, 1) = (0, 0) \ \imp\ a = 0 \wedge b = 0 \wedge c = 0 \Bigr).
 \]
 
 Negate it, and decide which of the statement and its negation is true.
@@ -443,7 +443,7 @@ Write the negation of each definition as a quantified statement with no \( \neg 
 
 ::: {.enumerate options="label=(\alph*)"}
 1. A function \( f \) from \( \nR \) to \( \nR \) is **bounded** if \( \exists M \in \nR \ \forall x \in \nR : \lvert f(x) \rvert \le M \).
-2. A function \( f \) from \( A \) to \( B \) is injective if \( \forall a_1, a_2 \in A : \bigl(a_1 \ne a_2 \Rightarrow f(a_1) \ne f(a_2)\bigr) \). Compare your answer with @exm-negation-injectivity.
+2. A function \( f \) from \( A \) to \( B \) is injective if \( \forall a_1, a_2 \in A : \bigl(a_1 \ne a_2 \imp f(a_1) \ne f(a_2)\bigr) \). Compare your answer with @exm-negation-injectivity.
 3. "Every pair of reals is a combination of \( (1, 0) \) and \( (1, 1) \)": \( \forall p, q \in \nR \ \exists a, b \in \nR : (p, q) = a(1, 0) + b(1, 1) \), where pairs are added and scaled entry by entry.
 :::
 :::
@@ -451,7 +451,7 @@ Write the negation of each definition as a quantified statement with no \( \neg 
 ::: {.solution}
 (a) By @def-negation-of-quantifiers, \( f \) is not bounded if and only if \( \forall M \in \nR \ \exists x \in \nR : \lvert f(x) \rvert > M \). In words: whatever bound \( M \) is proposed, some value of \( f \) exceeds it in absolute value.
 
-(b) Flip both quantifiers and negate the implication using law (c) of @thm-de-morgan-logic: \( \exists a_1, a_2 \in A : a_1 \ne a_2 \wedge f(a_1) = f(a_2) \). In words: two different inputs share an output. This is the same condition as in @exm-negation-injectivity. That is expected: the given implication is the contrapositive of \( f(a_1) = f(a_2) \Rightarrow a_1 = a_2 \), so by @thm-contrapositive-equivalent the two definitions agree, and so do their negations.
+(b) Flip both quantifiers and negate the implication using law (c) of @thm-de-morgan-logic: \( \exists a_1, a_2 \in A : a_1 \ne a_2 \wedge f(a_1) = f(a_2) \). In words: two different inputs share an output. This is the same condition as in @exm-negation-injectivity. That is expected: the given implication is the contrapositive of \( f(a_1) = f(a_2) \imp a_1 = a_2 \), so by @thm-contrapositive-equivalent the two definitions agree, and so do their negations.
 
 (c) Flip all the quantifiers and negate the equation: \( \exists p, q \in \nR \ \forall a, b \in \nR : (p, q) \ne a(1, 0) + b(1, 1) \). In words: some pair is not a combination of \( (1, 0) \) and \( (1, 1) \), whatever coefficients are used. (The original is in fact true, since \( (p - q)(1, 0) + q(1, 1) = (p, q) \), so this negation is false.)
 :::
@@ -463,7 +463,7 @@ For each statement, decide whether it is true when \( x \) and \( y \) range ove
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \forall x \ \exists y : x < y < x + 1 \).
-2. \( \forall x \ \bigl( x \ne 0 \Rightarrow \exists y : xy = 1 \bigr) \).
+2. \( \forall x \ \bigl( x \ne 0 \imp \exists y : xy = 1 \bigr) \).
 3. \( \exists x \ \forall y : xy = y \).
 4. \( \forall x \ \exists y : y^2 = x \).
 :::
@@ -484,15 +484,15 @@ For each statement, decide whether it is true when \( x \) and \( y \) range ove
 ::: {#exr-logic-c1}
 [C1: Exporting a hypothesis]
 
-Prove that \( P \Rightarrow (Q \Rightarrow R) \) is logically equivalent to \( (P \wedge Q) \Rightarrow R \) for all statements \( P, Q, R \). Explain in one sentence why this lets a theorem with two hypotheses be stated either way.
+Prove that \( P \imp (Q \imp R) \) is logically equivalent to \( (P \wedge Q) \imp R \) for all statements \( P, Q, R \). Explain in one sentence why this lets a theorem with two hypotheses be stated either way.
 :::
 
 ::: {.solution}
 Let \( P, Q, R \) be statements. By @def-implication-converse-contrapositive, an implication is false exactly when its hypothesis is true and its conclusion is false.
 
-The statement \( (P \wedge Q) \Rightarrow R \) is false exactly when \( P \wedge Q \) is true and \( R \) is false, that is, when \( P \) is true, \( Q \) is true and \( R \) is false.
+The statement \( (P \wedge Q) \imp R \) is false exactly when \( P \wedge Q \) is true and \( R \) is false, that is, when \( P \) is true, \( Q \) is true and \( R \) is false.
 
-The statement \( P \Rightarrow (Q \Rightarrow R) \) is false exactly when \( P \) is true and \( Q \Rightarrow R \) is false. By the same definition, \( Q \Rightarrow R \) is false exactly when \( Q \) is true and \( R \) is false. So \( P \Rightarrow (Q \Rightarrow R) \) is false exactly when \( P \) is true, \( Q \) is true and \( R \) is false.
+The statement \( P \imp (Q \imp R) \) is false exactly when \( P \) is true and \( Q \imp R \) is false. By the same definition, \( Q \imp R \) is false exactly when \( Q \) is true and \( R \) is false. So \( P \imp (Q \imp R) \) is false exactly when \( P \) is true, \( Q \) is true and \( R \) is false.
 
 Both statements are false in exactly the same row of the eight-row truth table, and true in the other seven. Hence they are logically equivalent.
 
@@ -503,16 +503,16 @@ Consequently "if \( P \), then (if \( Q \), then \( R \))" and "if \( P \) and \
 [C2: When can a converse fail too?]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Determine whether there exist statements \( P \) and \( Q \) such that both \( P \Rightarrow Q \) and its converse \( Q \Rightarrow P \) are false. Justify your answer.
-2. Give predicates \( P(n) \) and \( Q(n) \) about integers such that both \( \forall n \in \nZ : \bigl(P(n) \Rightarrow Q(n)\bigr) \) and \( \forall n \in \nZ : \bigl(Q(n) \Rightarrow P(n)\bigr) \) are false.
+1. Determine whether there exist statements \( P \) and \( Q \) such that both \( P \imp Q \) and its converse \( Q \imp P \) are false. Justify your answer.
+2. Give predicates \( P(n) \) and \( Q(n) \) about integers such that both \( \forall n \in \nZ : \bigl(P(n) \imp Q(n)\bigr) \) and \( \forall n \in \nZ : \bigl(Q(n) \imp P(n)\bigr) \) are false.
 3. Explain why (a) and (b) do not contradict each other.
 :::
 :::
 
 ::: {.solution}
-(a) No such statements exist. Suppose \( P \Rightarrow Q \) is false. By @def-implication-converse-contrapositive, \( P \) is true and \( Q \) is false. Then \( Q \Rightarrow P \) has a false hypothesis, so it is true. Hence an implication and its converse can never both be false.
+(a) No such statements exist. Suppose \( P \imp Q \) is false. By @def-implication-converse-contrapositive, \( P \) is true and \( Q \) is false. Then \( Q \imp P \) has a false hypothesis, so it is true. Hence an implication and its converse can never both be false.
 
 (b) Let \( P(n) \) be "\( n \) is even" and \( Q(n) \) be "\( n \) is divisible by \( 3 \)". The first universal statement is false: \( n = 2 \) is even and not divisible by \( 3 \). The second is false: \( n = 3 \) is divisible by \( 3 \) and not even.
 
-(c) In (a), \( P \) and \( Q \) are single statements, each with one fixed truth value. In (b), each universal statement is refuted by its own counterexample, and the two counterexamples are **different** integers. At \( n = 2 \) the converse \( Q(2) \Rightarrow P(2) \) is vacuously true, and at \( n = 3 \) the original \( P(3) \Rightarrow Q(3) \) is vacuously true, in line with (a). A "for every" statement can fail at one place while its converse fails somewhere else.
+(c) In (a), \( P \) and \( Q \) are single statements, each with one fixed truth value. In (b), each universal statement is refuted by its own counterexample, and the two counterexamples are **different** integers. At \( n = 2 \) the converse \( Q(2) \imp P(2) \) is vacuously true, and at \( n = 3 \) the original \( P(3) \imp Q(3) \) is vacuously true, in line with (a). A "for every" statement can fail at one place while its converse fails somewhere else.
 :::

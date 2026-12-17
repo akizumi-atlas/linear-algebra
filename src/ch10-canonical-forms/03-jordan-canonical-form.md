@@ -78,7 +78,7 @@ Existence is an assembly of the two previous sections, in three steps. ① Split
 :::
 
 ::: {.proof}
-(a) \( (\Leftarrow) \) Suppose \( p_T \) splits, with distinct eigenvalues \( \lambda_1, \dots, \lambda_d \).
+(a) \( (\impby) \) Suppose \( p_T \) splits, with distinct eigenvalues \( \lambda_1, \dots, \lambda_d \).
 
 **Step 1. Split the space.** By @thm-generalized-eigenspace-decomposition, \( V = G_1 \oplus \dots \oplus G_d \) with \( G_i = G_{\lambda_i}(T) \) non-zero and \( T \)-invariant, \( \dim G_i = a_i \coloneqq a_T(\lambda_i) \), and
 \[
@@ -106,7 +106,7 @@ where the middle equality is the blockwise addition of @thm-block-diagonal-arith
 \]
 which by Step 2 is a direct sum of Jordan blocks, that is, a Jordan matrix. So \( T \) has a Jordan form, and \( \sB \) is a Jordan basis.
 
-\( (\Rightarrow) \) Suppose \( \mtx{T}{\sB}{\sB} = \J \) is a Jordan matrix. Each Jordan block is upper triangular, so \( \J \) is upper triangular, and \( T \) is triangularizable (@def-triangularizable). By @thm-triangularization, \( p_T \) splits over \( F \).
+\( (\imp) \) Suppose \( \mtx{T}{\sB}{\sB} = \J \) is a Jordan matrix. Each Jordan block is upper triangular, so \( \J \) is upper triangular, and \( T \) is triangularizable (@def-triangularizable). By @thm-triangularization, \( p_T \) splits over \( F \).
 
 (b) Let \( \J = \J_{k_1}(\mu_1) \oplus \dots \oplus \J_{k_m}(\mu_m) = \mtx{T}{\sB}{\sB} \), with \( \mu_1, \dots, \mu_m \in F \) not necessarily distinct; fix \( \lambda \in F \) and let \( j \ge 0 \). Then \( \mtx{T - \lambda\,\id_V}{\sB}{\sB} = \J - \lambda \I_n \), which is block diagonal with blocks \( \J_{k_i}(\mu_i) - \lambda \I_{k_i} \), so by @thm-block-diagonal-arithmetic (b),
 \[
@@ -224,11 +224,11 @@ Let \( \A, \B \in M_n(F) \), \( n \ge 1 \), and suppose \( p_{\A} \) splits over
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (c). Similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant). If \( \B = \P^{-1}\A \P \), then \( (\B - \lambda \I)^j = \P^{-1}(\A - \lambda \I)^j\P \) for every \( \lambda \) and \( j \) (@prp-similarity-invariants (c) applied to the polynomial \( (x - \lambda)^j \)), so the ranks agree (@prp-similarity-invariants (a)).
+(a) \( \imp \) (c). Similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant). If \( \B = \P^{-1}\A \P \), then \( (\B - \lambda \I)^j = \P^{-1}(\A - \lambda \I)^j\P \) for every \( \lambda \) and \( j \) (@prp-similarity-invariants (c) applied to the polynomial \( (x - \lambda)^j \)), so the ranks agree (@prp-similarity-invariants (a)).
 
-(c) \( \Rightarrow \) (b). From \( p_{\B} = p_{\A} \) we get that \( p_{\B} \) splits and that \( \spec(\B) = \spec(\A) \) (@thm-eigenvalue-characterizations). By @thm-jordan-canonical-form (a) both matrices have Jordan forms, and by (b) of that theorem the number of \( \lambda \)-blocks of each size in each of them is determined by the ranks \( \rank(\cdot - \lambda \I)^{j} \), with \( j \le n \) sufficing because \( (\A - \lambda \I)^n \) and all higher powers have the same rank (@thm-kernel-chain-stabilizes (d), @thm-rank-nullity). These numbers agree by hypothesis for \( \lambda \in \spec(\A) = \spec(\B) \), and for \( \lambda \notin \spec(\A) \) neither form has a \( \lambda \)-block (@cor-jordan-invariants (a)). So the two Jordan forms have the same blocks.
+(c) \( \imp \) (b). From \( p_{\B} = p_{\A} \) we get that \( p_{\B} \) splits and that \( \spec(\B) = \spec(\A) \) (@thm-eigenvalue-characterizations). By @thm-jordan-canonical-form (a) both matrices have Jordan forms, and by (b) of that theorem the number of \( \lambda \)-blocks of each size in each of them is determined by the ranks \( \rank(\cdot - \lambda \I)^{j} \), with \( j \le n \) sufficing because \( (\A - \lambda \I)^n \) and all higher powers have the same rank (@thm-kernel-chain-stabilizes (d), @thm-rank-nullity). These numbers agree by hypothesis for \( \lambda \in \spec(\A) = \spec(\B) \), and for \( \lambda \notin \spec(\A) \) neither form has a \( \lambda \)-block (@cor-jordan-invariants (a)). So the two Jordan forms have the same blocks.
 
-(b) \( \Rightarrow \) (a). Let \( \J \) be a Jordan form of \( \A \) and \( \J' \) one of \( \B \), with the same blocks in possibly different orders. Then \( \J \sim \J' \), because reordering blocks is a change of basis, as noted after @def-jordan-form. Hence \( \A \sim \J \sim \J' \sim \B \), and similarity is an equivalence relation (@exm-similarity).
+(b) \( \imp \) (a). Let \( \J \) be a Jordan form of \( \A \) and \( \J' \) one of \( \B \), with the same blocks in possibly different orders. Then \( \J \sim \J' \), because reordering blocks is a change of basis, as noted after @def-jordan-form. Hence \( \A \sim \J \sim \J' \sim \B \), and similarity is an equivalence relation (@exm-similarity).
 :::
 
 This is the promise of Chapter 4 kept, and of Chapter 7: when \( p_{\A} \) splits — always, over \( \nC \) — the characteristic polynomial together with the ranks of the powers \( (\A - \lambda \I)^j \) is a **complete** set of similarity invariants. Chapter 4's warning pair is decided instantly: \( \I_2 \) has Jordan form \( \diag(1,1) \) and \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \J_2(1) \) is its own, so they are not similar. And the sharper failure of Chapter 9 becomes transparent.

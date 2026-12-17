@@ -19,7 +19,7 @@ A **relation** on a set \( X \) is a subset \( R \subseteq X \times X \). When \
 1. On \( \nZ \): \( a \le b \). The pairs \( (1, 2) \) and \( (2, 2) \) belong to the relation, \( (2, 1) \) does not.
 2. On \( \nZ \): \( a \mid b \) ("\( a \) divides \( b \)"), meaning \( b = ka \) for some \( k \in \nZ \). So \( 3 \mid 12 \) and \( 3 \mid 0 \), but \( 3 \nmid 5 \).
 3. On \( \nR \): \( x \sim y \) if \( x^2 + y^2 = 1 \). As a subset of \( \nR \times \nR = \nR^2 \) this relation is the unit circle, so a relation can literally be a picture.
-4. On any set \( X \): the **empty relation** \( R = \varnothing \), in which nothing is related to anything, and the **full relation** \( R = X \times X \), in which everything is related to everything. These two extremes are useful test cases for every property below.
+4. On any set \( X \): the **empty relation** \( R = \emptyset \), in which nothing is related to anything, and the **full relation** \( R = X \times X \), in which everything is related to everything. These two extremes are useful test cases for every property below.
 :::
 :::
 
@@ -175,16 +175,16 @@ Let \( \sim \) be an equivalence relation on \( X \), and let \( a, b \in X \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( [a] = [b] \) if and only if \( a \sim b \).
-2. Either \( [a] = [b] \) or \( [a] \cap [b] = \varnothing \).
+2. Either \( [a] = [b] \) or \( [a] \cap [b] = \emptyset \).
 :::
 :::
 
 ::: {.proof}
-(a) \( (\Rightarrow) \) Suppose \( [a] = [b] \). By reflexivity \( a \sim a \), so \( a \in [a] = [b] \), which means \( a \sim b \).
+(a) \( (\imp) \) Suppose \( [a] = [b] \). By reflexivity \( a \sim a \), so \( a \in [a] = [b] \), which means \( a \sim b \).
 
-\( (\Leftarrow) \) Suppose \( a \sim b \). Let \( x \in [a] \), so \( x \sim a \). Since \( a \sim b \), transitivity gives \( x \sim b \), so \( x \in [b] \). Hence \( [a] \subseteq [b] \). By symmetry \( b \sim a \), and swapping the roles of \( a \) and \( b \) in the argument gives \( [b] \subseteq [a] \). By @thm-double-inclusion, \( [a] = [b] \).
+\( (\impby) \) Suppose \( a \sim b \). Let \( x \in [a] \), so \( x \sim a \). Since \( a \sim b \), transitivity gives \( x \sim b \), so \( x \in [b] \). Hence \( [a] \subseteq [b] \). By symmetry \( b \sim a \), and swapping the roles of \( a \) and \( b \) in the argument gives \( [b] \subseteq [a] \). By @thm-double-inclusion, \( [a] = [b] \).
 
-(b) Suppose \( [a] \cap [b] \ne \varnothing \), and let \( c \in [a] \cap [b] \). Then \( c \sim a \) and \( c \sim b \). By symmetry \( a \sim c \), and by transitivity \( a \sim b \). By (a), \( [a] = [b] \).
+(b) Suppose \( [a] \cap [b] \ne \emptyset \), and let \( c \in [a] \cap [b] \). Then \( c \sim a \) and \( c \sim b \). By symmetry \( a \sim c \), and by transitivity \( a \sim b \). By (a), \( [a] = [b] \).
 :::
 
 Part (a) is the working form of the lemma: to show two classes are equal, show one representative is equivalent to the other. The picture of non-overlapping pieces that cover everything has its own name.
@@ -196,7 +196,7 @@ A **partition** of a set \( X \) is a collection \( \mathcal{P} \) of subsets of
 
 ::: {.enumerate options="label=(P\arabic*)"}
 1. every block is **non-empty**;
-2. **distinct** blocks are disjoint: if \( B, B' \in \mathcal{P} \) and \( B \ne B' \), then \( B \cap B' = \varnothing \);
+2. **distinct** blocks are disjoint: if \( B, B' \in \mathcal{P} \) and \( B \ne B' \), then \( B \cap B' = \emptyset \);
 3. the blocks cover \( X \): every \( x \in X \) lies in some block.
 :::
 :::
@@ -204,7 +204,7 @@ A **partition** of a set \( X \) is a collection \( \mathcal{P} \) of subsets of
 By (P2) and (P3), every element of \( X \) lies in **exactly one** block. For example, \( \{ \{1, 3\}, \{2\} \} \) is a partition of \( \{1, 2, 3\} \), while \( \{ \{1, 2\}, \{2, 3\} \} \) is not, because the distinct blocks share \( 2 \) and (P2) fails.
 
 ::: {.check}
-Is \( \{ \{1, 2, 3\}, \varnothing \} \) a partition of \( \{1, 2, 3\} \)? Is \( \{ \{1\}, \{2\} \} \)?
+Is \( \{ \{1, 2, 3\}, \emptyset \} \) a partition of \( \{1, 2, 3\} \)? Is \( \{ \{1\}, \{2\} \} \)?
 :::
 
 ::: {.solution}
@@ -230,7 +230,7 @@ Part (a) is the lemma plus reflexivity: (P1) and (P3) come from \( x \in [x] \),
 :::
 
 ::: {.proof}
-(a) Let \( \mathcal{P} = \{ [x] : x \in X \} \). For every \( x \in X \), reflexivity gives \( x \in [x] \). Hence every class is non-empty, which is (P1), and every element lies in some class, which is (P3). If \( [a] \ne [b] \), then \( [a] \cap [b] = \varnothing \) by @lem-classes-equal-or-disjoint (b), which is (P2). Hence \( \mathcal{P} \) is a partition of \( X \).
+(a) Let \( \mathcal{P} = \{ [x] : x \in X \} \). For every \( x \in X \), reflexivity gives \( x \in [x] \). Hence every class is non-empty, which is (P1), and every element lies in some class, which is (P3). If \( [a] \ne [b] \), then \( [a] \cap [b] = \emptyset \) by @lem-classes-equal-or-disjoint (b), which is (P2). Hence \( \mathcal{P} \) is a partition of \( X \).
 
 (b) *Reflexive.* Let \( x \in X \). By (P3), \( x \) lies in some block, so \( x \sim_{\mathcal{P}} x \).
 *Symmetric.* "\( x \) and \( y \) lie in a common block" does not depend on the order of \( x \) and \( y \).
@@ -405,7 +405,7 @@ Determine which of the following are equivalence relations. For those that are, 
 
 (d) Not an equivalence relation. Reflexivity fails at \( 1 \): the only positive divisor of \( 1 \) is \( 1 \). Transitivity also fails: \( 2 \sim 6 \) (common divisor \( 2 \)) and \( 6 \sim 3 \) (common divisor \( 3 \)), but \( 2 \) and \( 3 \) have no common divisor greater than \( 1 \).
 
-(e) Equivalence relation, since it is "same value" (@exm-equivalence-relations (d)) for the function \( A \mapsto \lvert A \rvert \). There are four classes: \( \{\varnothing\} \); \( \{\{1\}, \{2\}, \{3\}\} \); \( \{\{1,2\}, \{1,3\}, \{2,3\}\} \); \( \{\{1,2,3\}\} \).
+(e) Equivalence relation, since it is "same value" (@exm-equivalence-relations (d)) for the function \( A \mapsto \lvert A \rvert \). There are four classes: \( \{\emptyset\} \); \( \{\{1\}, \{2\}, \{3\}\} \); \( \{\{1,2\}, \{1,3\}, \{2,3\}\} \); \( \{\{1,2,3\}\} \).
 :::
 
 ::: {#exr-relations-b2}

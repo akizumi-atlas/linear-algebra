@@ -62,7 +62,7 @@ with the projection of \( W \) onto its \( i \)-th summand equal to \( h_i(S) \)
 \ker q_i(S) = \{\, \w \in W : q_i(R)\w = \0 \,\} = \ker q_i(R) \cap W = \ker q_i(R) .
 \]
 
-So \( U = \ker q_1(R) + \dots + \ker q_r(R) \), and the sum is direct: if \( \0 = \u_1 + \dots + \u_r \) with \( \u_i \in \ker q_i(R) \), then \( \u_2 + \dots + \u_r \in W \), so \( \u_1 = \0 \) and \( \u_2 + \dots + \u_r = \0 \) by the directness of \( U = \ker q_1(R) \oplus W \), and then every \( \u_i = \0 \) by the directness of \( W \) (@thm-direct-sum-k-criteria, (a) \( \Rightarrow \) (b) and back).
+So \( U = \ker q_1(R) + \dots + \ker q_r(R) \), and the sum is direct: if \( \0 = \u_1 + \dots + \u_r \) with \( \u_i \in \ker q_i(R) \), then \( \u_2 + \dots + \u_r \in W \), so \( \u_1 = \0 \) and \( \u_2 + \dots + \u_r = \0 \) by the directness of \( U = \ker q_1(R) \oplus W \), and then every \( \u_i = \0 \) by the directness of \( W \) (@thm-direct-sum-k-criteria, (a) \( \imp \) (b) and back).
 
 Finally the projections. For \( \v \in U \), the component in \( \ker q_1(R) \) is \( (bq)(R)\v \). For \( i \ge 2 \), the component of \( \v \) in \( \ker q_i(R) \) is the component in \( \ker q_i(S) \) of the \( W \)-part \( (aq_1)(R)\v \), namely \( h_i(S)(aq_1)(R)\v = \big(h_i\,aq_1\big)(R)\v \), the middle step because \( g(S) \) and \( g(R) \) agree on \( W \). Each projection is therefore a polynomial in \( R \).
 :::
@@ -151,15 +151,15 @@ In that case \( \lambda_1, \dots, \lambda_k \) are the distinct eigenvalues of \
 :::
 
 ::: {.idea}
-(a) \( \Rightarrow \) (b): the polynomial \( \prod_i (x - \lambda_i) \) over the distinct eigenvalues kills each vector of an eigenbasis, hence kills \( T \); and \( m_T \) must contain every factor \( x - \lambda_i \), because its roots are the eigenvalues. (b) \( \Rightarrow \) (c) is free. (c) \( \Rightarrow \) (a): \( m_T \) divides a product of distinct linear factors, so it is one, and the primary decomposition with every \( e_i = 1 \) splits \( V \) into eigenspaces.
+(a) \( \imp \) (b): the polynomial \( \prod_i (x - \lambda_i) \) over the distinct eigenvalues kills each vector of an eigenbasis, hence kills \( T \); and \( m_T \) must contain every factor \( x - \lambda_i \), because its roots are the eigenvalues. (b) \( \imp \) (c) is free. (c) \( \imp \) (a): \( m_T \) divides a product of distinct linear factors, so it is one, and the primary decomposition with every \( e_i = 1 \) splits \( V \) into eigenspaces.
 :::
 
 ::: {.proof}
-(a) \( \Rightarrow \) (b). Let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \), let \( \sB \) be a basis of eigenvectors (@thm-diagonalization (b)), and put \( q = (x - \lambda_1)\cdots(x - \lambda_k) \). For \( \v \in \sB \) with eigenvalue \( \lambda_j \), induction on \( i \) gives \( T^{i}\v = \lambda_j^{i}\v \), hence \( q(T)\v = q(\lambda_j)\v = \0 \), as \( x - \lambda_j \) is a factor of \( q \). So \( q(T) \) and the zero operator agree on a basis, and \( q(T) = 0 \) by the uniqueness in @thm-linear-transform-basis. Hence \( m_T \mid q \), and by @lem-monic-divisors \( m_T \) is a product of some of the factors \( x - \lambda_i \). Each \( \lambda_i \) is a root of \( m_T \) by @thm-minimal-polynomial-roots, so no factor is missing, and \( m_T = q \).
+(a) \( \imp \) (b). Let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \), let \( \sB \) be a basis of eigenvectors (@thm-diagonalization (b)), and put \( q = (x - \lambda_1)\cdots(x - \lambda_k) \). For \( \v \in \sB \) with eigenvalue \( \lambda_j \), induction on \( i \) gives \( T^{i}\v = \lambda_j^{i}\v \), hence \( q(T)\v = q(\lambda_j)\v = \0 \), as \( x - \lambda_j \) is a factor of \( q \). So \( q(T) \) and the zero operator agree on a basis, and \( q(T) = 0 \) by the uniqueness in @thm-linear-transform-basis. Hence \( m_T \mid q \), and by @lem-monic-divisors \( m_T \) is a product of some of the factors \( x - \lambda_i \). Each \( \lambda_i \) is a root of \( m_T \) by @thm-minimal-polynomial-roots, so no factor is missing, and \( m_T = q \).
 
-(b) \( \Rightarrow \) (c). Take \( q = m_T \).
+(b) \( \imp \) (c). Take \( q = m_T \).
 
-(c) \( \Rightarrow \) (a). Let \( q = (x - \mu_1)\cdots(x - \mu_r) \) with distinct \( \mu_j \) annihilate \( T \). Each factor \( x - \mu_j \) is monic irreducible, being of degree \( 1 \) (@thm-degree-of-product: a factorization would leave one factor constant). By @thm-minimal-polynomial-divides and @lem-monic-divisors, \( m_T = (x - \lambda_1)\cdots(x - \lambda_k) \) for some distinct \( \lambda_i \) among the \( \mu_j \), and \( k \ge 1 \) since \( V \ne \{\0\} \). By @thm-minimal-polynomial-roots, \( \lambda_1, \dots, \lambda_k \) are exactly the eigenvalues of \( T \). Apply @thm-primary-decomposition with \( p_i = x - \lambda_i \) and \( e_i = 1 \):
+(c) \( \imp \) (a). Let \( q = (x - \mu_1)\cdots(x - \mu_r) \) with distinct \( \mu_j \) annihilate \( T \). Each factor \( x - \mu_j \) is monic irreducible, being of degree \( 1 \) (@thm-degree-of-product: a factorization would leave one factor constant). By @thm-minimal-polynomial-divides and @lem-monic-divisors, \( m_T = (x - \lambda_1)\cdots(x - \lambda_k) \) for some distinct \( \lambda_i \) among the \( \mu_j \), and \( k \ge 1 \) since \( V \ne \{\0\} \). By @thm-minimal-polynomial-roots, \( \lambda_1, \dots, \lambda_k \) are exactly the eigenvalues of \( T \). Apply @thm-primary-decomposition with \( p_i = x - \lambda_i \) and \( e_i = 1 \):
 \[
 V = \ker(T - \lambda_1\id_V) \oplus \dots \oplus \ker(T - \lambda_k\id_V) = E_{\lambda_1}(T) \oplus \dots \oplus E_{\lambda_k}(T).
 \]
@@ -183,7 +183,7 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \), satisfy \( \A^k = \I \) for some \( k 
 :::
 
 ::: {.solution}
-*Diagonalizable.* The polynomial \( q = x^k - 1 \) annihilates \( \A \). By @cor-complex-polynomial-splits, \( q = (x - \zeta_1)\cdots(x - \zeta_k) \) for some \( \zeta_j \in \nC \). The \( \zeta_j \) are distinct: if \( c \) were a multiple root, then \( q(c) = 0 \) and \( q'(c) = kc^{k-1} = 0 \) by @thm-repeated-root-derivative (a). But \( q(c) = 0 \) means \( c^k = 1 \), so \( c \ne 0 \); and \( k \ne 0 \) in \( \nC \); so \( kc^{k-1} \ne 0 \), a contradiction. By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \Rightarrow \) (a)), \( \A \) is diagonalizable. Its eigenvalues are roots of \( m_{\A} \), which divides \( q \), so each eigenvalue \( \lambda \) satisfies \( \lambda^k = 1 \). (Explicitly, the \( \zeta_j \) are \( e^{2\pi ij/k} \), \( j = 0, \dots, k - 1 \).)
+*Diagonalizable.* The polynomial \( q = x^k - 1 \) annihilates \( \A \). By @cor-complex-polynomial-splits, \( q = (x - \zeta_1)\cdots(x - \zeta_k) \) for some \( \zeta_j \in \nC \). The \( \zeta_j \) are distinct: if \( c \) were a multiple root, then \( q(c) = 0 \) and \( q'(c) = kc^{k-1} = 0 \) by @thm-repeated-root-derivative (a). But \( q(c) = 0 \) means \( c^k = 1 \), so \( c \ne 0 \); and \( k \ne 0 \) in \( \nC \); so \( kc^{k-1} \ne 0 \), a contradiction. By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \imp \) (a)), \( \A \) is diagonalizable. Its eigenvalues are roots of \( m_{\A} \), which divides \( q \), so each eigenvalue \( \lambda \) satisfies \( \lambda^k = 1 \). (Explicitly, the \( \zeta_j \) are \( e^{2\pi ij/k} \), \( j = 0, \dots, k - 1 \).)
 
 *Over \( \nR \) it fails.* The rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) has \( \R^4 = \I \) but is not diagonalizable over \( \nR \), since \( m_{\R} = x^2 + 1 \) does not split. The step that breaks is the splitting of \( x^4 - 1 = (x - 1)(x + 1)(x^2 + 1) \).
 
@@ -201,7 +201,7 @@ Let \( V \) be finite-dimensional, \( T \in \cL(V) \) diagonalizable, and \( U \
 :::
 
 ::: {.proof}
-If \( U = \{\0\} \), the empty basis gives the empty (diagonal) matrix, and both statements are trivial. Let \( U \ne \{\0\} \). By @thm-diagonalizable-iff-minimal-distinct-linear ((a) \( \Rightarrow \) (b)), \( m_T = (x - \lambda_1)\cdots(x - \lambda_k) \) with distinct \( \lambda_i \), the eigenvalues of \( T \). Since \( U \) is \( T \)-invariant, \( (T|_U)^{j}\u = T^{j}\u \) for every \( j \ge 0 \) and \( \u \in U \), so \( m_T(T|_U) = m_T(T)|_U = 0 \) and \( m_T \) is a product of distinct linear factors annihilating \( T|_U \). By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \Rightarrow \) (a)), \( T|_U \) is diagonalizable.
+If \( U = \{\0\} \), the empty basis gives the empty (diagonal) matrix, and both statements are trivial. Let \( U \ne \{\0\} \). By @thm-diagonalizable-iff-minimal-distinct-linear ((a) \( \imp \) (b)), \( m_T = (x - \lambda_1)\cdots(x - \lambda_k) \) with distinct \( \lambda_i \), the eigenvalues of \( T \). Since \( U \) is \( T \)-invariant, \( (T|_U)^{j}\u = T^{j}\u \) for every \( j \ge 0 \) and \( \u \in U \), so \( m_T(T|_U) = m_T(T)|_U = 0 \) and \( m_T \) is a product of distinct linear factors annihilating \( T|_U \). By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \imp \) (a)), \( T|_U \) is diagonalizable.
 
 For the decomposition, @thm-diagonalization (c) applied to \( T|_U \) gives \( U = \bigoplus_\mu E_\mu(T|_U) \), over the eigenvalues \( \mu \) of \( T|_U \). An eigenvector of \( T|_U \) is an eigenvector of \( T \) lying in \( U \), so \( E_\mu(T|_U) = U \cap E_\mu(T) \), and every such \( \mu \) is in \( \spec(T) \). For \( \lambda \in \spec(T) \) that is not an eigenvalue of \( T|_U \), \( U \cap E_\lambda(T) = \{\0\} \), and adding zero summands does not change a direct sum.
 :::
@@ -343,7 +343,7 @@ Let \( F \) have characteristic not \( 2 \), and let \( \A \in M_n(F) \), \( n \
 ::::
 
 ::: {.solution}
-(a) \( x^3 - x = x(x - 1)(x + 1) \) annihilates \( \A \). The roots \( 0, 1, -1 \) are distinct: \( 1 \ne 0 \), \( -1 \ne 0 \), and \( 1 \ne -1 \) because \( 2 \ne 0 \). By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \Rightarrow \) (a)), \( \A \) is diagonalizable, and its eigenvalues are roots of \( m_{\A} \mid x^3 - x \), so they lie in \( \{0, 1, -1\} \).
+(a) \( x^3 - x = x(x - 1)(x + 1) \) annihilates \( \A \). The roots \( 0, 1, -1 \) are distinct: \( 1 \ne 0 \), \( -1 \ne 0 \), and \( 1 \ne -1 \) because \( 2 \ne 0 \). By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \imp \) (a)), \( \A \) is diagonalizable, and its eigenvalues are roots of \( m_{\A} \mid x^3 - x \), so they lie in \( \{0, 1, -1\} \).
 
 (b) Write \( \A = \P\D \P^{-1} \) with \( \D \) diagonal, entries in \( \{0, 1, -1\} \). Then \( \rank \A = \rank \D \) (@prp-similarity-invariants (a)), which is the number \( r \) of non-zero diagonal entries. Also \( \A^2 = \P\D^2\P^{-1} \) (@thm-powers-diagonalizable), and \( \D^2 \) is diagonal with \( r \) entries \( 1 \) and the rest \( 0 \). By @thm-trace-similarity-invariant, \( \tr \A^2 = \tr \D^2 = r \).
 :::
@@ -370,7 +370,7 @@ Let \( p \) be a prime and \( \A \in M_n(\nF_p) \), \( n \ge 1 \), with \( \A^p 
 
 (b) By (a), each of the \( p \) distinct elements of \( \nF_p \) is a root of \( f = x^p - x \). By @thm-roots-with-multiplicity, the multiplicities of these roots, each at least \( 1 \), add up to at most \( \deg f = p \). So each multiplicity is \( 1 \), the sum equals \( p \), and \( f \) splits; as \( f \) is monic, \( f = \prod_{a \in \nF_p}(x - a) \).
 
-(c) By (b), \( x^p - x \) is a product of distinct monic linear factors, and it annihilates \( \A \). By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \Rightarrow \) (a)), \( \A \) is diagonalizable, with eigenvalues in \( \nF_p \).
+(c) By (b), \( x^p - x \) is a product of distinct monic linear factors, and it annihilates \( \A \). By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \imp \) (a)), \( \A \) is diagonalizable, with eigenvalues in \( \nF_p \).
 
 (d) As in @exm-finite-order-diagonalizable, \( \J^p = \begin{pmatrix} 1 & p \\ 0 & 1 \end{pmatrix} = \I \) in \( \nF_p \), while \( m_{\J} = (x - 1)^2 \), so \( \J \) is not diagonalizable. There is no contradiction: \( \J \) satisfies \( \J^p = \I \), not \( \J^p = \J \) (for \( p \ge 2 \), \( \J^p = \I \ne \J \)). The polynomial \( x^p - 1 \) has the multiple root \( 1 \), because its derivative \( px^{p-1} \) is \( 0 \) in \( \nF_p \) (@thm-repeated-root-derivative (a)).
 :::

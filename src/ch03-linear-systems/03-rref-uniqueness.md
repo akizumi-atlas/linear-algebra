@@ -31,7 +31,7 @@ Rewriting \( \A\x \) as a combination of columns turns the lemma into the statem
 ::: {#lem-row-ops-preserve-column-relations}
 [Row operations preserve column relations]
 
-Let \( \A, \B \in M_{m \times n}(F) \) have columns \( \a_1, \dots, \a_n \) and \( \b_1, \dots, \b_n \), and suppose that \( \A\x = \0 \Leftrightarrow \B\x = \0 \) for every \( \x \in F^n \). This holds, for instance, if \( \A \) and \( \B \) are row equivalent (@lem-row-equivalent-same-null-space). Then:
+Let \( \A, \B \in M_{m \times n}(F) \) have columns \( \a_1, \dots, \a_n \) and \( \b_1, \dots, \b_n \), and suppose that \( \A\x = \0 \eqv \B\x = \0 \) for every \( \x \in F^n \). This holds, for instance, if \( \A \) and \( \B \) are row equivalent (@lem-row-equivalent-same-null-space). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. for all \( x_1, \dots, x_n \in F \): \( x_1\a_1 + \dots + x_n\a_n = \0 \) if and only if \( x_1\b_1 + \dots + x_n\b_n = \0 \);
@@ -41,7 +41,7 @@ Let \( \A, \B \in M_{m \times n}(F) \) have columns \( \a_1, \dots, \a_n \) and 
 :::
 
 ::: {.proof}
-(a) By @thm-matrix-times-vector-columns, \( x_1\a_1 + \dots + x_n\a_n = \A\x \) and \( x_1\b_1 + \dots + x_n\b_n = \B\x \), where \( \x = (x_1, \dots, x_n) \). The hypothesis says \( \A\x = \0 \Leftrightarrow \B\x = \0 \).
+(a) By @thm-matrix-times-vector-columns, \( x_1\a_1 + \dots + x_n\a_n = \A\x \) and \( x_1\b_1 + \dots + x_n\b_n = \B\x \), where \( \x = (x_1, \dots, x_n) \). The hypothesis says \( \A\x = \0 \eqv \B\x = \0 \).
 
 (b) The equation \( \a_l = d_1\a_1 + \dots + d_{l-1}\a_{l-1} \) holds if and only if \( d_1\a_1 + \dots + d_{l-1}\a_{l-1} + (-1)\a_l + 0\a_{l+1} + \dots + 0\a_n = \0 \). By (a), with these coefficients, this holds if and only if the same combination of the \( \b_j \) is \( \0 \), that is, \( \b_l = d_1\b_1 + \dots + d_{l-1}\b_{l-1} \).
 
@@ -88,7 +88,7 @@ We can now prove that the reduced form depends only on the homogeneous solutions
 ::: {#thm-rref-unique}
 [Uniqueness of the reduced row echelon form]
 
-Let \( \R, \R' \in M_{m \times n}(F) \) be in reduced row echelon form, and suppose that \( \R\x = \0 \Leftrightarrow \R'\x = \0 \) for every \( \x \in F^n \). Then \( \R = \R' \).
+Let \( \R, \R' \in M_{m \times n}(F) \) be in reduced row echelon form, and suppose that \( \R\x = \0 \eqv \R'\x = \0 \) for every \( \x \in F^n \). Then \( \R = \R' \).
 
 Consequently, every matrix \( \A \in M_{m \times n}(F) \) is row equivalent to **exactly one** matrix in reduced row echelon form, called **the RREF of \( \A \)**.
 :::
@@ -116,7 +116,7 @@ where the middle equality uses @lem-rref-columns (a) for \( \R' \), and the last
 
 Hence \( \u_l = \u'_l \) for every \( l \), and \( \R = \R' \).
 
-For the consequence, let \( \A \in M_{m \times n}(F) \). By @thm-rref-exists, \( \A \) is row equivalent to at least one matrix in RREF. Suppose \( \A \) is row equivalent to \( \R \) and to \( \R' \), both in RREF. Row equivalence is an equivalence relation (@thm-row-ops-preserve-solutions (b)), so \( \R \) is row equivalent to \( \R' \). By @lem-row-equivalent-same-null-space, \( \R\x = \0 \Leftrightarrow \R'\x = \0 \) for every \( \x \), and by the first part \( \R = \R' \). This proves the theorem.
+For the consequence, let \( \A \in M_{m \times n}(F) \). By @thm-rref-exists, \( \A \) is row equivalent to at least one matrix in RREF. Suppose \( \A \) is row equivalent to \( \R \) and to \( \R' \), both in RREF. Row equivalence is an equivalence relation (@thm-row-ops-preserve-solutions (b)), so \( \R \) is row equivalent to \( \R' \). By @lem-row-equivalent-same-null-space, \( \R\x = \0 \eqv \R'\x = \0 \) for every \( \x \), and by the first part \( \R = \R' \). This proves the theorem.
 :::
 
 Notice what the proof did **not** do: it never compared the two sequences of operations. A direct comparison of two runs of the algorithm would have to track every choice, and quickly becomes unmanageable. The proof instead found a description of the RREF, "pivots where a new column appears, and coefficients of the old columns elsewhere", that refers only to the null space, which the operations cannot change.
@@ -240,7 +240,7 @@ Use @cor-pivot-columns-well-defined (a) column by column. \( \a_1 = (1, 2) \neq 
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( \R, \R' \in M_{m \times n}(F) \) are in RREF and \( \R\x = \0 \Leftrightarrow \R'\x = \0 \) for all \( \x \in F^n \), then \( \R = \R' \). Hence every matrix is row equivalent to exactly one matrix in RREF.
+1. If \( \R, \R' \in M_{m \times n}(F) \) are in RREF and \( \R\x = \0 \eqv \R'\x = \0 \) for all \( \x \in F^n \), then \( \R = \R' \). Hence every matrix is row equivalent to exactly one matrix in RREF.
 2. False. \( \begin{pmatrix} 1 & 2 \\ 1 & 2 \end{pmatrix} \) and \( \begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix} \) are row equivalent, but their columns span \( \Span((1, 1)) \) and \( \Span((1, 0)) \), which are different lines in \( \nR^2 \).
 3. True, by @lem-row-ops-preserve-column-relations (b) with \( l = 3 \), \( d_1 = 1 \), \( d_2 = -1 \).
 4. True. By @cor-pivot-columns-well-defined (b), every row echelon form of an \( m \times n \) matrix \( \A \) has exactly as many non-zero rows as \( \A \) has pivot columns, so the number of zero rows is \( m \) minus that number.
@@ -291,9 +291,9 @@ Prove that two matrices \( \A, \B \in M_{m \times n}(F) \) are row equivalent if
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) Suppose \( \A \) and \( \B \) are row equivalent, and let \( \R \) be the RREF of \( \B \). Then \( \A \) is row equivalent to \( \B \), and \( \B \) to \( \R \), so \( \A \) is row equivalent to \( \R \) by transitivity (@thm-row-ops-preserve-solutions (b)). By the uniqueness in @thm-rref-unique, \( \R \) is the RREF of \( \A \).
+\( (\imp) \) Suppose \( \A \) and \( \B \) are row equivalent, and let \( \R \) be the RREF of \( \B \). Then \( \A \) is row equivalent to \( \B \), and \( \B \) to \( \R \), so \( \A \) is row equivalent to \( \R \) by transitivity (@thm-row-ops-preserve-solutions (b)). By the uniqueness in @thm-rref-unique, \( \R \) is the RREF of \( \A \).
 
-\( (\Leftarrow) \) Suppose both have the RREF \( \R \). Then \( \A \) is row equivalent to \( \R \), and by symmetry \( \R \) is row equivalent to \( \B \) (@thm-row-ops-preserve-solutions (b)). By transitivity \( \A \) is row equivalent to \( \B \).
+\( (\impby) \) Suppose both have the RREF \( \R \). Then \( \A \) is row equivalent to \( \R \), and by symmetry \( \R \) is row equivalent to \( \B \) (@thm-row-ops-preserve-solutions (b)). By transitivity \( \A \) is row equivalent to \( \B \).
 :::
 
 ::: {#exr-rref-uniqueness-b3}

@@ -370,11 +370,11 @@ Let \( V \neq \{\0\} \) be a finite-dimensional inner product space over \( F = 
 
 (c) Write \( Q = P_i + P_j \).
 
-\( (\Rightarrow) \) Suppose \( Q \) is the orthogonal projection onto some subspace \( W \). Then \( Q^2 = Q \) (@def-orthogonal-projection), and expanding,
+\( (\imp) \) Suppose \( Q \) is the orthogonal projection onto some subspace \( W \). Then \( Q^2 = Q \) (@def-orthogonal-projection), and expanding,
 \[
 P_i + P_j = Q^2 = P_i^2 + P_iP_j + P_jP_i + P_j^2 = P_i + P_j + 2P_iP_j ,
 \]
 using \( P_i^2 = P_i \), \( P_j^2 = P_j \) and \( P_jP_i = P_iP_j \). Hence \( 2P_iP_j = 0 \), so \( P_iP_j = 0 \). Now let \( \v \in U_j \); then \( P_i\v = P_i(P_j\v) = \0 \), so \( \v \in \ker P_i = U_i^{\perp} \). Therefore \( U_j \subseteq U_i^{\perp} \), which says \( U_i \perp U_j \).
 
-\( (\Leftarrow) \) Suppose \( U_i \perp U_j \), so \( U_j \subseteq U_i^{\perp} = \ker P_i \) and \( U_i \subseteq \ker P_j \). For \( \v \in U_i \) we get \( Q\v = \v + \0 = \v \), and symmetrically \( Q\v = \v \) for \( \v \in U_j \), so \( Q \) is the identity on \( U_i \oplus U_j \). For \( \v \in (U_i \oplus U_j)^{\perp} = U_i^{\perp} \cap U_j^{\perp} \) we get \( Q\v = \0 + \0 = \0 \). Since \( V = (U_i \oplus U_j) \oplus (U_i \oplus U_j)^{\perp} \) by @thm-orthogonal-decomposition (a), \( Q \) agrees with \( P_{U_i \oplus U_j} \) on both summands, hence everywhere. So \( P_i + P_j = P_{U_i \oplus U_j} \).
+\( (\impby) \) Suppose \( U_i \perp U_j \), so \( U_j \subseteq U_i^{\perp} = \ker P_i \) and \( U_i \subseteq \ker P_j \). For \( \v \in U_i \) we get \( Q\v = \v + \0 = \v \), and symmetrically \( Q\v = \v \) for \( \v \in U_j \), so \( Q \) is the identity on \( U_i \oplus U_j \). For \( \v \in (U_i \oplus U_j)^{\perp} = U_i^{\perp} \cap U_j^{\perp} \) we get \( Q\v = \0 + \0 = \0 \). Since \( V = (U_i \oplus U_j) \oplus (U_i \oplus U_j)^{\perp} \) by @thm-orthogonal-decomposition (a), \( Q \) agrees with \( P_{U_i \oplus U_j} \) on both summands, hence everywhere. So \( P_i + P_j = P_{U_i \oplus U_j} \).
 :::

@@ -333,13 +333,13 @@ Let \( I \) be an interval with more than one point, let \( f \in C^1(I) \) and 
 :::
 
 ::: {.idea}
-For (ii) \( \Rightarrow \) (i): walk from \( \B \) to \( \A \) along the segment \( \B_s = \B + s(\A - \B) \), and watch the number \( \varphi(s) = \inner{f(\B_s)\x}{\x} \) for a fixed \( \x \). Its derivative is, in the eigenbasis of \( \B_s \), the quadratic form of a Hadamard product of two positive semidefinite matrices: the Loewner matrix, positive by hypothesis, and the direction \( \A - \B \), positive because \( \A \succeq \B \). The Schur product theorem says that such a product is positive semidefinite, so \( \varphi' \ge 0 \), and the mean value theorem does the rest.
+For (ii) \( \imp \) (i): walk from \( \B \) to \( \A \) along the segment \( \B_s = \B + s(\A - \B) \), and watch the number \( \varphi(s) = \inner{f(\B_s)\x}{\x} \) for a fixed \( \x \). Its derivative is, in the eigenbasis of \( \B_s \), the quadratic form of a Hadamard product of two positive semidefinite matrices: the Loewner matrix, positive by hypothesis, and the direction \( \A - \B \), positive because \( \A \succeq \B \). The Schur product theorem says that such a product is positive semidefinite, so \( \varphi' \ge 0 \), and the mean value theorem does the rest.
 
-For (i) \( \Rightarrow \) (ii): the derivative formula turns order-preservation into \( L_f \circ \H \succeq 0 \) for every \( \H \succeq 0 \). Choose the one \( \H \) that leaves \( L_f \) alone, namely the all-ones matrix \( \J = \1\1\tp \), which is positive semidefinite and is the identity for \( \circ \).
+For (i) \( \imp \) (ii): the derivative formula turns order-preservation into \( L_f \circ \H \succeq 0 \) for every \( \H \succeq 0 \). Choose the one \( \H \) that leaves \( L_f \) alone, namely the all-ones matrix \( \J = \1\1\tp \), which is positive semidefinite and is the identity for \( \circ \).
 :::
 
 ::: {.proof}
-**(ii) \( \Rightarrow \) (i).** Let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( I \) and \( \A \succeq \B \). Put \( \H = \A - \B \succeq 0 \) and \( \B_s = \B + s\H \) for \( s \in [0,1] \). For such \( s \), both \( \A - \B_s = (1-s)\H \) and \( \B_s - \B = s\H \) are \( \succeq 0 \), so \( \A \succeq \B_s \succeq \B \) and @cor-loewner-eigenvalue-monotone gives
+**(ii) \( \imp \) (i).** Let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( I \) and \( \A \succeq \B \). Put \( \H = \A - \B \succeq 0 \) and \( \B_s = \B + s\H \) for \( s \in [0,1] \). For such \( s \), both \( \A - \B_s = (1-s)\H \) and \( \B_s - \B = s\H \) are \( \succeq 0 \), so \( \A \succeq \B_s \succeq \B \) and @cor-loewner-eigenvalue-monotone gives
 \[
 \lambda_i(\B) \ \le\ \lambda_i(\B_s) \ \le\ \lambda_i(\A) \qquad (i = 1, \dots, n) .
 \]
@@ -365,7 +365,7 @@ where \( \y = \U^{*}\x \).
 \]
 As \( \x \) was arbitrary, \( f(\A) \succeq f(\B) \) by @def-loewner-order.
 
-**(i) \( \Rightarrow \) (ii).** Suppose first that \( t_1, \dots, t_n \) all lie in the interior of \( I \), an open interval \( (c, d) \). Put
+**(i) \( \imp \) (ii).** Suppose first that \( t_1, \dots, t_n \) all lie in the interior of \( I \), an open interval \( (c, d) \). Put
 \[
 \A = \diag(t_1, \dots, t_n) , \qquad \H = \J = \1\1\tp ,
 \]
@@ -455,7 +455,7 @@ What it does not give is the classification. The conditions "\( L_f(t_1,\dots,t_
 
 (b) It is the \( 3 \times 3 \) matrix whose \( (i,j) \) entry is \( f[t_i,t_j] \), with diagonal \( f'(t_1), f'(t_2), f'(t_3) \). It is real and symmetric, because \( f \) is real-valued and \( f[s,t] = f[t,s] \); a real symmetric matrix is Hermitian.
 
-(c) For \( f \in C^1(I) \) and \( n \ge 1 \): \( f \) is monotone of order \( n \) on \( I \) if and only if \( L_f(t_1,\dots,t_n) \succeq 0 \) for all \( t_1, \dots, t_n \in I \). The Schur product theorem (@thm-schur-product) is used in the direction (ii) \( \Rightarrow \) (i), to show that the derivative along the segment is positive semidefinite.
+(c) For \( f \in C^1(I) \) and \( n \ge 1 \): \( f \) is monotone of order \( n \) on \( I \) if and only if \( L_f(t_1,\dots,t_n) \succeq 0 \) for all \( t_1, \dots, t_n \in I \). The Schur product theorem (@thm-schur-product) is used in the direction (ii) \( \imp \) (i), to show that the derivative along the segment is positive semidefinite.
 
 (d) Incorrect. Positivity of all \( 2 \times 2 \) Loewner matrices gives monotonicity of order \( 2 \) only (@cor-monotone-order-two); operator monotonicity demands every order. The warning after @exm-loewner-matrix-sqrt makes the point, and @def-operator-monotone (a) quantifies over all \( n \).
 

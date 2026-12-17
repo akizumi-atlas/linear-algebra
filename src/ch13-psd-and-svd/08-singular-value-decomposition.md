@@ -89,7 +89,7 @@ the eigenvalues being non-negative by @thm-psd-characterizations. Set \( \sigma_
 the first equality by @def-adjoint and the last because \( \V \) is unitary, so its columns are orthonormal (@thm-isometry-characterizations (f)). In particular \( \norm{\A\v_i}^2 = \lambda_i = \sigma_i^2 \), so
 
 \[
-\A\v_i = \0 \iff \sigma_i = 0 .
+\A\v_i = \0 \eqv \sigma_i = 0 .
 \]{#eq-svd-kernel-test}
 
 **Step 3: normalize, and count.** Let \( r \) be the number of indices with \( \sigma_i > 0 \); since the \( \sigma_i \) decrease, these are \( i = 1, \dots, r \). For \( i \le r \) put

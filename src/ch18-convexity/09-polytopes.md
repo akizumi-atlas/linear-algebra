@@ -82,13 +82,13 @@ Both directions are about the directions \( \u \) with \( \a_i\tp\u = 0 \) for e
 ::: {.proof}
 Write \( I = I(\x) \) and let \( \A_I \) be the matrix of active rows (empty if \( I = \emptyset \)).
 
-\( (\Leftarrow) \) Suppose \( \A_I \) has rank \( n \), and let \( \x = \frac12(\y + \z) \) with \( \y, \z \in P \). For \( i \in I \),
+\( (\impby) \) Suppose \( \A_I \) has rank \( n \), and let \( \x = \frac12(\y + \z) \) with \( \y, \z \in P \). For \( i \in I \),
 \[
 b_i = \a_i\tp\x = \tfrac12\a_i\tp\y + \tfrac12\a_i\tp\z ,
 \]
 with \( \a_i\tp\y \le b_i \) and \( \a_i\tp\z \le b_i \); if either were strict, the average would be less than \( b_i \). So \( \a_i\tp\y = b_i = \a_i\tp\x \), that is, \( \A_I(\y - \x) = \0 \). Since \( \A_I \) has \( n \) columns and rank \( n \), its null space is \( \{\0\} \) by @thm-rank-nullity-matrix, so \( \y = \x \), and then \( \z = 2\x - \y = \x \). By @lem-extreme-midpoint, \( \x \) is a vertex.
 
-\( (\Rightarrow) \) Suppose \( \A_I \) has rank less than \( n \) (this includes \( I = \emptyset \)). By @thm-rank-nullity-matrix its null space is non-zero; choose \( \u \ne \0 \) with \( \a_i\tp\u = 0 \) for every \( i \in I \). For \( i \notin I \), the slack \( b_i - \a_i\tp\x \) is positive. Let \( \varepsilon > 0 \) be smaller than \( (b_i - \a_i\tp\x)/\lvert\a_i\tp\u\rvert \) for every \( i \notin I \) with \( \a_i\tp\u \ne 0 \); there are finitely many such \( i \), so such an \( \varepsilon \) exists, and if there are none, take \( \varepsilon = 1 \). Then for \( i \in I \), \( \a_i\tp(\x \pm \varepsilon\u) = b_i \), and for \( i \notin I \),
+\( (\imp) \) Suppose \( \A_I \) has rank less than \( n \) (this includes \( I = \emptyset \)). By @thm-rank-nullity-matrix its null space is non-zero; choose \( \u \ne \0 \) with \( \a_i\tp\u = 0 \) for every \( i \in I \). For \( i \notin I \), the slack \( b_i - \a_i\tp\x \) is positive. Let \( \varepsilon > 0 \) be smaller than \( (b_i - \a_i\tp\x)/\lvert\a_i\tp\u\rvert \) for every \( i \notin I \) with \( \a_i\tp\u \ne 0 \); there are finitely many such \( i \), so such an \( \varepsilon \) exists, and if there are none, take \( \varepsilon = 1 \). Then for \( i \in I \), \( \a_i\tp(\x \pm \varepsilon\u) = b_i \), and for \( i \notin I \),
 \[
 \a_i\tp(\x \pm \varepsilon\u) \le \a_i\tp\x + \varepsilon\lvert\a_i\tp\u\rvert \le b_i .
 \]
@@ -181,7 +181,7 @@ U_i(\x) = \frac{b_i - \a_i\tp\x}{c_i} , \qquad L_j(\x) = \frac{b_j - \a_j\tp\x}{
 \]
 Dividing row \( i \) by \( c_i > 0 \) shows that it says \( s \le U_i(\x) \), and dividing row \( j \) by \( c_j < 0 \), which reverses the inequality, shows that it says \( s \ge L_j(\x) \). Multiplying \( L_j(\x) \le U_i(\x) \) by the positive number \( -c_ic_j \) and rearranging gives exactly the new row for the pair \( (i, j) \):
 \[
-L_j(\x) \le U_i(\x) \iff (c_i\a_j - c_j\a_i)\tp\x \le c_ib_j - c_jb_i .
+L_j(\x) \le U_i(\x) \eqv (c_i\a_j - c_j\a_i)\tp\x \le c_ib_j - c_jb_i .
 \]
 
 \( (\subseteq) \) If \( (\x, s) \in P \), then \( L_j(\x) \le s \le U_i(\x) \) for every pair, and the rows in \( I_0 \) hold since they do not involve \( s \). So \( \x \in Q \).
@@ -269,11 +269,11 @@ A polyhedral cone is a polyhedron, and it is a convex cone: it contains \( \0 \)
 ::: {.idea}
 Four implications, two tools.
 
-① *Bounded polyhedron \( \Rightarrow \) polytope.* This is Section 8 plus the vertex theorem: a bounded polyhedron is compact, so it is the hull of its vertices by Minkowski's theorem, and it has finitely many vertices.
+① *Bounded polyhedron \( \imp \) polytope.* This is Section 8 plus the vertex theorem: a bounded polyhedron is compact, so it is the hull of its vertices by Minkowski's theorem, and it has finitely many vertices.
 
-② *Polyhedral cone \( \Rightarrow \) finitely generated.* Cut the cone with the cube \( [-1, 1]^n \). The result is a bounded polyhedron, hence by ① the hull of finitely many points, and scaling those points generates the cone.
+② *Polyhedral cone \( \imp \) finitely generated.* Cut the cone with the cube \( [-1, 1]^n \). The result is a bounded polyhedron, hence by ① the hull of finitely many points, and scaling those points generates the cone.
 
-③ *Polytope \( \Rightarrow \) polyhedron*, and ④ *finitely generated \( \Rightarrow \) polyhedral.* Write the set as the projection of a polyhedron in a bigger space, with the weights as extra coordinates, and eliminate the weights one at a time by Fourier–Motzkin. For a cone all right-hand sides are \( 0 \) and stay \( 0 \).
+③ *Polytope \( \imp \) polyhedron*, and ④ *finitely generated \( \imp \) polyhedral.* Write the set as the projection of a polyhedron in a bigger space, with the weights as extra coordinates, and eliminate the weights one at a time by Fourier–Motzkin. For a cone all right-hand sides are \( 0 \) and stay \( 0 \).
 :::
 
 ::: {.proof}

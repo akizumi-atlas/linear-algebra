@@ -288,9 +288,9 @@ Expanding and using \( \y\tp\A\x = \x\tp\A\tp\y \),
 \]{#eq-complementary-slackness}
 The first term on the right is \( \sum_i y_i(\b - \A\x)_i \), a sum of products of non-negative numbers, and so is the second. Condition (i) says that every product in the first sum is zero, and (ii) says the same for the second. So (i) and (ii) together hold exactly when the right side of @eq-complementary-slackness is \( 0 \), because a sum of non-negative numbers is zero only when every term is.
 
-\( (\Leftarrow) \) If (i) and (ii) hold, then \( \c\tp\x = \b\tp\y \), and both points are optimal by @cor-duality-certificate (a).
+\( (\impby) \) If (i) and (ii) hold, then \( \c\tp\x = \b\tp\y \), and both points are optimal by @cor-duality-certificate (a).
 
-\( (\Rightarrow) \) If both are optimal, then both programs are feasible, and by @thm-strong-duality (a) their optimal values are equal. So \( \c\tp\x = \b\tp\y \), the right side of @eq-complementary-slackness is \( 0 \), and (i) and (ii) hold.
+\( (\imp) \) If both are optimal, then both programs are feasible, and by @thm-strong-duality (a) their optimal values are equal. So \( \c\tp\x = \b\tp\y \), the right side of @eq-complementary-slackness is \( 0 \), and (i) and (ii) hold.
 :::
 
 In words: a constraint with a positive price must be tight, and a product that is actually made must exactly pay for its resources. For the workshop problem, \( \x^{\star} = \bigl(\tfrac{12}{5}, \tfrac{11}{5}\bigr) \) has both entries positive, so (ii) requires both dual constraints to be tight:

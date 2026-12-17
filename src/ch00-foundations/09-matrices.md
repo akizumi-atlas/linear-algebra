@@ -649,9 +649,9 @@ Write \( \Delta = ad - bc \) and \( \tilde \A = \begin{pmatrix} d & -b \\ -c & a
   \end{aligned}
 \]
 
-(\( \Leftarrow \)) Suppose \( \Delta \neq 0 \), so \( \Delta^{-1} \) exists in \( F \). By @thm-matrix-multiplication-properties (scalars), \( \A(\Delta^{-1}\tilde \A) = \Delta^{-1}(\A\tilde \A) = \Delta^{-1}\Delta \I_2 = \I_2 \), and likewise \( (\Delta^{-1}\tilde \A)\A = \I_2 \). Hence \( \A \) is invertible with \( \A^{-1} = \Delta^{-1}\tilde \A \), which is the stated formula.
+(\( \impby \)) Suppose \( \Delta \neq 0 \), so \( \Delta^{-1} \) exists in \( F \). By @thm-matrix-multiplication-properties (scalars), \( \A(\Delta^{-1}\tilde \A) = \Delta^{-1}(\A\tilde \A) = \Delta^{-1}\Delta \I_2 = \I_2 \), and likewise \( (\Delta^{-1}\tilde \A)\A = \I_2 \). Hence \( \A \) is invertible with \( \A^{-1} = \Delta^{-1}\tilde \A \), which is the stated formula.
 
-(\( \Rightarrow \)) We prove the contrapositive. Suppose \( \Delta = 0 \). We first find \( \x \in F^2 \) with \( \x \neq \0 \) and \( \A\x = \0 \).
+(\( \imp \)) We prove the contrapositive. Suppose \( \Delta = 0 \). We first find \( \x \in F^2 \) with \( \x \neq \0 \) and \( \A\x = \0 \).
 
 *Case 1.* \( \A = 0 \). Take \( \x = \e_1 \).
 

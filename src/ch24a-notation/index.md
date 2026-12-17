@@ -249,7 +249,7 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 | \( \conv S \), \( \operatorname{aff} S \) | convex hull; affine hull, a coset of a subspace | @def-convex-hull, @def-affine-hull |
 | \( [\x, \y] \) | the segment from \( \x \) to \( \y \) | @def-convex-set |
 | \( \Delta_n \) | standard simplex: \( n \) non-negative weights adding to \( 1 \) | @def-standard-simplex |
-| \( \interior{S} \), \( \closure{S} \) | interior and closure in a finite-dimensional real space | @def-interior-point, @def-closed-set |
+| \( \interior{S} \), \( \clos{S} \) | interior and closure in a finite-dimensional real space | @def-interior-point, @def-closed-set |
 | \( P_C(\x) \), \( d(\x, C) \) | nearest point of a closed convex set, and the distance to it | @thm-nearest-point |
 | \( p_K \), \( h_K \), \( K^{\circ} \) | gauge, support function and polar set of a convex set | @def-gauge, @def-support-function, @def-polar-set |
 | \( K^{*} \) | dual cone, inside \( V \) itself | @def-dual-cone |

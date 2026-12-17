@@ -67,7 +67,7 @@ Moreover \( k \) and the multiset \( \{n_1, \dots, n_k\} \) depend only on \( A 
 :::
 
 :::: {.proof}
-**Step 1: split the regular representation.** Regard \( A \) as an \( A \)-space by left multiplication. Its invariant subspaces are the left ideals, and by hypothesis every one of them has an invariant complement. By @thm-semisimple-iff-sum-of-simples, (a) \( \Rightarrow \) (c), \( A \) is a **direct** sum of finitely many irreducible invariant subspaces:
+**Step 1: split the regular representation.** Regard \( A \) as an \( A \)-space by left multiplication. Its invariant subspaces are the left ideals, and by hypothesis every one of them has an invariant complement. By @thm-semisimple-iff-sum-of-simples, (a) \( \imp \) (c), \( A \) is a **direct** sum of finitely many irreducible invariant subspaces:
 \[
 A = L_1 \oplus \dots \oplus L_m , \qquad L_j \text{ a minimal left ideal.}
 \]
@@ -339,9 +339,9 @@ Let \( F \) be algebraically closed and let \( A \ne \{0\} \) be a finite-dimens
 :::
 
 ::: {.solution}
-(a) \( (\Leftarrow) \) If \( k = 1 \) then \( A \cong M_n(F) \), which is simple by @thm-matrix-algebra-is-simple, and simplicity is preserved by an algebra isomorphism.
+(a) \( (\impby) \) If \( k = 1 \) then \( A \cong M_n(F) \), which is simple by @thm-matrix-algebra-is-simple, and simplicity is preserved by an algebra isomorphism.
 
-\( (\Rightarrow) \) Suppose \( k \ge 2 \) and write \( A \cong M_{n_1}(F) \times \dots \times M_{n_k}(F) \). The set \( I \) of elements whose slots \( 2, \dots, k \) are \( 0 \) is closed under addition and under multiplication by any element on either side, because multiplication is slot by slot; so \( I \) is a two-sided ideal. It is non-zero, since \( e_1 \in I \), and it is not all of \( A \), since \( e_2 \notin I \). So \( A \) is not simple. Contrapositively, simple forces \( k = 1 \).
+\( (\imp) \) Suppose \( k \ge 2 \) and write \( A \cong M_{n_1}(F) \times \dots \times M_{n_k}(F) \). The set \( I \) of elements whose slots \( 2, \dots, k \) are \( 0 \) is closed under addition and under multiplication by any element on either side, because multiplication is slot by slot; so \( I \) is a two-sided ideal. It is non-zero, since \( e_1 \in I \), and it is not all of \( A \), since \( e_2 \notin I \). So \( A \) is not simple. Contrapositively, simple forces \( k = 1 \).
 
 (b) By (a), \( A \cong M_n(F) \), so \( \dim A = n^2 \) by @cor-dimension-count with \( k = 1 \).
 :::

@@ -439,9 +439,9 @@ Let \( \A \in M_n(\nC) \).
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) If \( \rho(\A) = 0 \) then every eigenvalue is \( 0 \), so \( p_{\A}(x) = x^{n} \) because \( p_{\A} \) is monic of degree \( n \) and splits over \( \nC \) with all roots \( 0 \) (@thm-fundamental-theorem-of-algebra). By the Cayley–Hamilton theorem (@thm-cayley-hamilton), \( \A^{n} = p_{\A}(\A) = 0 \), so \( \A \) is nilpotent (@def-nilpotent).
+(a) \( (\imp) \) If \( \rho(\A) = 0 \) then every eigenvalue is \( 0 \), so \( p_{\A}(x) = x^{n} \) because \( p_{\A} \) is monic of degree \( n \) and splits over \( \nC \) with all roots \( 0 \) (@thm-fundamental-theorem-of-algebra). By the Cayley–Hamilton theorem (@thm-cayley-hamilton), \( \A^{n} = p_{\A}(\A) = 0 \), so \( \A \) is nilpotent (@def-nilpotent).
 
-\( (\Leftarrow) \) If \( \A^{d} = 0 \) and \( \A\x = \lambda\x \) with \( \x \ne \0 \), then \( \0 = \A^{d}\x = \lambda^{d}\x \), so \( \lambda^{d} = 0 \) and \( \lambda = 0 \). Hence \( \spec(\A) = \{0\} \) and \( \rho(\A) = 0 \).
+\( (\impby) \) If \( \A^{d} = 0 \) and \( \A\x = \lambda\x \) with \( \x \ne \0 \), then \( \0 = \A^{d}\x = \lambda^{d}\x \), so \( \lambda^{d} = 0 \) and \( \lambda = 0 \). Hence \( \spec(\A) = \{0\} \) and \( \rho(\A) = 0 \).
 
 (b) By @thm-gelfand the limit is \( \rho(\A) = 0 \). Directly for \( \A = \J_n(0) \): \( \A^{k} = 0 \) for \( k \ge n \), so \( \norm{\A^{k}}^{1/k} = 0 \) for all \( k \ge n \), and the sequence is eventually constant at \( 0 \).
 

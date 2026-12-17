@@ -223,9 +223,9 @@ Let \( U \) and \( W \) be subspaces of \( V \). Then \( \nP(U) \subseteq \nP(W)
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Immediate from the definition.
+\( (\impby) \) Immediate from the definition.
 
-\( (\Rightarrow) \) Suppose \( \nP(U) \subseteq \nP(W) \) and let \( \x \in U \). If \( \x = \0 \) then \( \x \in W \). Otherwise \( [\x] \in \nP(U) \subseteq \nP(W) \), so \( [\x] = [\w] \) for some \( \w \in W \setminus \{\0\} \), that is \( \x = \lambda\w \) with \( \lambda \ne 0 \); hence \( \x \in W \), \( W \) being a subspace. So \( U \subseteq W \).
+\( (\imp) \) Suppose \( \nP(U) \subseteq \nP(W) \) and let \( \x \in U \). If \( \x = \0 \) then \( \x \in W \). Otherwise \( [\x] \in \nP(U) \subseteq \nP(W) \), so \( [\x] = [\w] \) for some \( \w \in W \setminus \{\0\} \), that is \( \x = \lambda\w \) with \( \lambda \ne 0 \); hence \( \x \in W \), \( W \) being a subspace. So \( U \subseteq W \).
 
 For the last claim, apply the equivalence in both directions and use that \( \subseteq \) is antisymmetric. This proves the lemma.
 :::

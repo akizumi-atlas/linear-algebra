@@ -273,13 +273,13 @@ For \( k > n \) the wedge is always \( \0 \).
 :::
 
 ::: {.idea}
-\( (\Rightarrow) \) is the contrapositive of "alternating maps kill dependent lists". \( (\Leftarrow) \) is the reason @thm-exterior-power-basis was worth proving: an independent list extends to a basis of \( V \), and that theorem then says its wedge **is** one of the basis vectors of \( \Lambda^k V \), hence non-zero.
+\( (\imp) \) is the contrapositive of "alternating maps kill dependent lists". \( (\impby) \) is the reason @thm-exterior-power-basis was worth proving: an independent list extends to a basis of \( V \), and that theorem then says its wedge **is** one of the basis vectors of \( \Lambda^k V \), hence non-zero.
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) We prove the contrapositive. If \( (\u_1, \dots, \u_k) \) is dependent, then \( \u_1\wedge\dots\wedge\u_k = \0 \) by @lem-alternating-map-properties (c), applied to the alternating map \( \wedge \).
+\( (\imp) \) We prove the contrapositive. If \( (\u_1, \dots, \u_k) \) is dependent, then \( \u_1\wedge\dots\wedge\u_k = \0 \) by @lem-alternating-map-properties (c), applied to the alternating map \( \wedge \).
 
-\( (\Leftarrow) \) Suppose the list is independent. By the Basis Extension Theorem (@thm-basis-extension) it extends to a basis \( \sB = (\u_1, \dots, \u_k, \u_{k+1}, \dots, \u_n) \) of \( V \), which is possible because \( k \le n \). Apply @thm-exterior-power-basis to \( \sB \): the wedges indexed by increasing \( k \)-tuples form a basis of \( \Lambda^k V \), and \( \u_1\wedge\dots\wedge\u_k \) is the one indexed by \( (1, 2, \dots, k) \). A member of a basis is non-zero, so \( \u_1\wedge\dots\wedge\u_k \ne \0 \).
+\( (\impby) \) Suppose the list is independent. By the Basis Extension Theorem (@thm-basis-extension) it extends to a basis \( \sB = (\u_1, \dots, \u_k, \u_{k+1}, \dots, \u_n) \) of \( V \), which is possible because \( k \le n \). Apply @thm-exterior-power-basis to \( \sB \): the wedges indexed by increasing \( k \)-tuples form a basis of \( \Lambda^k V \), and \( \u_1\wedge\dots\wedge\u_k \) is the one indexed by \( (1, 2, \dots, k) \). A member of a basis is non-zero, so \( \u_1\wedge\dots\wedge\u_k \ne \0 \).
 
 For \( k > n \), \( \Lambda^k V = \{\0\} \) by @thm-exterior-power-basis, so every wedge vanishes; consistently, any \( k > n \) vectors in \( V \) are dependent. This proves the theorem.
 :::

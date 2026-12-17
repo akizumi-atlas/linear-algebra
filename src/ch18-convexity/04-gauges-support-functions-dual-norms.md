@@ -556,7 +556,7 @@ Let \( K \subseteq \nR^n \) be closed and convex, with \( \0 \) an interior poin
 ::: {.solution}
 (a) The polar \( K^{\circ} \) contains \( \0 \), so \( h_{K^{\circ}}(\x) \ge \inner{\x}{\0} = 0 \). Let \( t > 0 \). By @thm-bipolar, \( K = K^{\circ\circ} \), so
 \[
-\x \in tK \iff \x/t \in K^{\circ\circ} \iff \inner{\x}{\y} \le t \text{ for every } \y \in K^{\circ} \iff h_{K^{\circ}}(\x) \le t .
+\x \in tK \eqv \x/t \in K^{\circ\circ} \eqv \inner{\x}{\y} \le t \text{ for every } \y \in K^{\circ} \eqv h_{K^{\circ}}(\x) \le t .
 \]
 So the admissible \( t \) in @def-gauge are the \( t > 0 \) with \( t \ge h_{K^{\circ}}(\x) \), and their infimum is \( h_{K^{\circ}}(\x) \) (if \( h_{K^{\circ}}(\x) = 0 \), the admissible \( t \) are all \( t > 0 \), with infimum \( 0 \)). In particular \( h_{K^{\circ}}(\x) \) is finite.
 

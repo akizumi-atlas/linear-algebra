@@ -141,7 +141,7 @@ with \( \u \ne \0 \). Clause (IP3) fails. This one example is the whole reason f
 
 **Remove a node.** On \( \nR[x]_{\le 2} \), put \( \inner{p}{q} = p(0)q(0) + p(1)q(1) \): the node example with one node too few. Bilinearity and symmetry hold. But \( p = x^2 - x \) is a non-zero polynomial of degree \( 2 \) with \( p(0) = p(1) = 0 \), so \( \inner{p}{p} = 0 \). The clause that fails is (IP3), and it fails because two nodes cannot pin down a quadratic.
 
-**Why this definition.** Each clause earns its place. Without (IP3) there can be non-zero vectors \( \v \) with \( \inner{\v}{\v} = 0 \), and the proof of @thm-inner-product-basic-properties (d) breaks down, because pairing a vector with itself no longer detects zero. (The form \( x_1y_1 - x_2y_2 \) below shows that the conclusion of (d) may survive anyway; what is lost is the argument for it, and with it every later proof that runs through \( \inner{\v}{\v} = 0 \Rightarrow \v = \0 \).) Without (IP2) the diagonal values need not be real, and "\( \inner{\v}{\v} > 0 \)" is meaningless. Linearity in the first slot rather than the second is a convention, but once chosen it must be kept: with (IP2) in place, linearity in one slot forces conjugate-linearity in the other, so a map cannot be linear in both unless \( F = \nR \).
+**Why this definition.** Each clause earns its place. Without (IP3) there can be non-zero vectors \( \v \) with \( \inner{\v}{\v} = 0 \), and the proof of @thm-inner-product-basic-properties (d) breaks down, because pairing a vector with itself no longer detects zero. (The form \( x_1y_1 - x_2y_2 \) below shows that the conclusion of (d) may survive anyway; what is lost is the argument for it, and with it every later proof that runs through \( \inner{\v}{\v} = 0 \imp \v = \0 \).) Without (IP2) the diagonal values need not be real, and "\( \inner{\v}{\v} > 0 \)" is meaningless. Linearity in the first slot rather than the second is a convention, but once chosen it must be kept: with (IP2) in place, linearity in one slot forces conjugate-linearity in the other, so a map cannot be linear in both unless \( F = \nR \).
 
 ::: {.warning}
 **The conjugate goes in the second slot here, and books differ.** With our convention, \( \inner{a\u}{\v} = a\inner{\u}{\v} \) and \( \inner{\u}{a\v} = \conj{a}\inner{\u}{\v} \). Many books, especially in physics, put the conjugate in the first slot, so that their \( \inner{\u}{\v} \) is our \( \inner{\v}{\u} \). Every formula involving a lone conjugate then flips. When you read a formula elsewhere, check the convention first; when you write one, say which you use.
@@ -582,9 +582,9 @@ Let \( V \) be an inner product space.
 ::::
 
 ::: {.solution}
-(a) \( (\Leftarrow) \) If \( \v = \0 \) both sides are \( \norm{\u} \). If \( \u = t\v \) with \( t \ge 0 \), then \( \norm{\u + \v} = (t + 1)\norm{\v} = t\norm{\v} + \norm{\v} = \norm{\u} + \norm{\v} \) by @thm-norm-properties (b).
+(a) \( (\impby) \) If \( \v = \0 \) both sides are \( \norm{\u} \). If \( \u = t\v \) with \( t \ge 0 \), then \( \norm{\u + \v} = (t + 1)\norm{\v} = t\norm{\v} + \norm{\v} = \norm{\u} + \norm{\v} \) by @thm-norm-properties (b).
 
-\( (\Rightarrow) \) Suppose \( \norm{\u + \v} = \norm{\u} + \norm{\v} \). Squaring and using @thm-norm-properties (c),
+\( (\imp) \) Suppose \( \norm{\u + \v} = \norm{\u} + \norm{\v} \). Squaring and using @thm-norm-properties (c),
 \[
 2\operatorname{Re}\inner{\u}{\v} = 2\norm{\u}\norm{\v} .
 \]

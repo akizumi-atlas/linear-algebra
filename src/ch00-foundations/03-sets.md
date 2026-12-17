@@ -66,15 +66,15 @@ What if no element of \( S \) satisfies the predicate? We still want a set, and 
 ::: {#def-empty-set}
 [Empty set]
 
-The **empty set** \( \varnothing \) is the set with **no** elements: \( x \notin \varnothing \) for every object \( x \).
+The **empty set** \( \emptyset \) is the set with **no** elements: \( x \notin \emptyset \) for every object \( x \).
 :::
 
-For example, \( \{ x \in \nR : x^2 = -1 \} = \varnothing \), since \( x^2 \ge 0 \) for every real \( x \) (@exm-quantifiers). Also \( \{ n \in \nZ : 0 < n < 1 \} = \varnothing \). We will see shortly that there is only **one** empty set, so these two descriptions give the same set.
+For example, \( \{ x \in \nR : x^2 = -1 \} = \emptyset \), since \( x^2 \ge 0 \) for every real \( x \) (@exm-quantifiers). Also \( \{ n \in \nZ : 0 < n < 1 \} = \emptyset \). We will see shortly that there is only **one** empty set, so these two descriptions give the same set.
 
-Statements about all elements of \( \varnothing \) are vacuously true: "every element of \( \varnothing \) is a prime number" has no element that could fail, just as in the degenerate case discussed after @exm-quantifiers.
+Statements about all elements of \( \emptyset \) are vacuously true: "every element of \( \emptyset \) is a prime number" has no element that could fail, just as in the degenerate case discussed after @exm-quantifiers.
 
 ::: {.warning}
-**\( \varnothing \), \( \{\varnothing\} \) and \( \{0\} \) are three different sets.** The set \( \varnothing \) has no elements. The set \( \{\varnothing\} \) has exactly one element, namely the empty set. The set \( \{0\} \) has exactly one element, namely the number \( 0 \). A box containing an empty box is not an empty box. In Chapter 1 this matters: \( \{0\} \) will be a subspace, and \( \varnothing \) never is.
+**\( \emptyset \), \( \{\emptyset\} \) and \( \{0\} \) are three different sets.** The set \( \emptyset \) has no elements. The set \( \{\emptyset\} \) has exactly one element, namely the empty set. The set \( \{0\} \) has exactly one element, namely the number \( 0 \). A box containing an empty box is not an empty box. In Chapter 1 this matters: \( \{0\} \) will be a subspace, and \( \emptyset \) never is.
 :::
 
 ## Subsets
@@ -88,7 +88,7 @@ Most sets in this book live inside a bigger set: the even integers inside \( \nZ
 
 Let \( A \) and \( B \) be sets. We say \( A \) is a **subset** of \( B \), and write \( A \subseteq B \), if
 \[
-\forall x : \bigl( x \in A \Rightarrow x \in B \bigr).
+\forall x : \bigl( x \in A \imp x \in B \bigr).
 \]
 If \( A \subseteq B \) and \( A \ne B \), then \( A \) is a **proper** subset of \( B \), written \( A \subsetneq B \).
 :::
@@ -97,7 +97,7 @@ In words: \( A \subseteq B \) says that **every** element of \( A \) is an eleme
 
 By @def-negation-of-quantifiers and @thm-de-morgan-logic, the negation reads
 \[
-A \not\subseteq B \iff \exists x : x \in A \text{ and } x \notin B.
+A \not\subseteq B \eqv \exists x : x \in A \text{ and } x \notin B.
 \]
 So to show \( A \) is **not** a subset of \( B \), exhibit one element of \( A \) outside \( B \).
 
@@ -109,7 +109,7 @@ Decide whether each inclusion holds.
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \nN \subseteq \nZ \subseteq \nQ \subseteq \nR \).
 2. \( \{1, 2\} \subseteq \{1, 2, 3\} \) and \( \{1, 4\} \subseteq \{1, 2, 3\} \).
-3. \( A \subseteq A \) and \( \varnothing \subseteq A \), for any set \( A \).
+3. \( A \subseteq A \) and \( \emptyset \subseteq A \), for any set \( A \).
 4. \( \{ x \in \nR : x^2 = 1 \} \subseteq \nZ \).
 :::
 :::
@@ -119,7 +119,7 @@ Decide whether each inclusion holds.
 
 (b) The first holds: each of \( 1, 2 \) is an element of \( \{1, 2, 3\} \). The second fails, although it differs from the first in only one element: \( 1 \) passes, but \( 4 \in \{1, 4\} \) and \( 4 \notin \{1, 2, 3\} \), so \( 4 \) is a witness for \( \{1, 4\} \not\subseteq \{1, 2, 3\} \).
 
-(c) Both hold. For \( A \subseteq A \): let \( x \in A \); then \( x \in A \). For \( \varnothing \subseteq A \): the implication \( x \in \varnothing \Rightarrow x \in A \) has a false hypothesis for every \( x \) by @def-empty-set, so it is vacuously true (@def-implication-converse-contrapositive). The empty set is a subset of every set, including itself.
+(c) Both hold. For \( A \subseteq A \): let \( x \in A \); then \( x \in A \). For \( \emptyset \subseteq A \): the implication \( x \in \emptyset \imp x \in A \) has a false hypothesis for every \( x \) by @def-empty-set, so it is vacuously true (@def-implication-converse-contrapositive). The empty set is a subset of every set, including itself.
 
 (d) Holds. Let \( x \in \nR \) with \( x^2 = 1 \). Then \( (x - 1)(x + 1) = 0 \), so \( x = 1 \) or \( x = -1 \), and both are integers.
 :::
@@ -145,7 +145,7 @@ We said a set is determined by its elements. Here is the precise version.
 
 Two sets \( A \) and \( B \) are **equal**, written \( A = B \), if they have exactly the same elements:
 \[
-\forall x : \bigl( x \in A \Leftrightarrow x \in B \bigr).
+\forall x : \bigl( x \in A \eqv x \in B \bigr).
 \]
 :::
 
@@ -160,7 +160,7 @@ Let \( A \) and \( B \) be sets. Then \( A = B \) if and only if \( A \subseteq 
 :::
 
 ::: {.proof}
-By @def-set-equality, \( A = B \) means that for every \( x \), both \( x \in A \Rightarrow x \in B \) and \( x \in B \Rightarrow x \in A \) hold, since a biconditional is the conjunction of an implication and its converse. A statement of the form "for every \( x \), \( P(x) \) and \( Q(x) \)" holds exactly when "for every \( x \), \( P(x) \)" and "for every \( x \), \( Q(x) \)" both hold, by @def-quantifiers. Hence \( A = B \) holds exactly when \( \forall x \, (x \in A \Rightarrow x \in B) \) and \( \forall x \, (x \in B \Rightarrow x \in A) \) both hold. By @def-subset, these are \( A \subseteq B \) and \( B \subseteq A \). This proves the theorem.
+By @def-set-equality, \( A = B \) means that for every \( x \), both \( x \in A \imp x \in B \) and \( x \in B \imp x \in A \) hold, since a biconditional is the conjunction of an implication and its converse. A statement of the form "for every \( x \), \( P(x) \) and \( Q(x) \)" holds exactly when "for every \( x \), \( P(x) \)" and "for every \( x \), \( Q(x) \)" both hold, by @def-quantifiers. Hence \( A = B \) holds exactly when \( \forall x \, (x \in A \imp x \in B) \) and \( \forall x \, (x \in B \imp x \in A) \) both hold. By @def-subset, these are \( A \subseteq B \) and \( B \subseteq A \). This proves the theorem.
 :::
 
 This is the move **"prove set equality by double inclusion"**. The proof is written in two labeled halves, \( (\subseteq) \) and \( (\supseteq) \), each starting "Let \( x \in \dots \)". Here is a first consequence.
@@ -207,7 +207,7 @@ The **intersection** of sets \( A \) and \( B \) is
 \[
 A \cap B = \{ x : x \in A \text{ and } x \in B \}.
 \]
-We call \( A \) and \( B \) **disjoint** if \( A \cap B = \varnothing \).
+We call \( A \) and \( B \) **disjoint** if \( A \cap B = \emptyset \).
 :::
 
 ::: {#def-set-difference}
@@ -333,14 +333,14 @@ and, if \( I \) is **non-empty**, its **intersection** is
 
 In words: \( x \) lies in the union when it lies in **at least one** \( A_i \), and in the intersection when it lies in **every** \( A_i \). When \( I = \{1, 2\} \), these are \( A_1 \cup A_2 \) and \( A_1 \cap A_2 \). When \( I = \{1, 2, 3, \dots\} \), we also write \( \bigcup_{n=1}^{\infty} A_n \) and \( \bigcap_{n=1}^{\infty} A_n \).
 
-**Why \( I \) must be non-empty for the intersection.** If \( I = \varnothing \), the condition "\( \forall i \in I : x \in A_i \)" is vacuously true for **every** object \( x \), so the "intersection" would contain everything, which is not a set we want. (When all sets live inside a fixed \( U \), one sometimes defines the empty intersection to be \( U \).) The empty union causes no such trouble: "\( \exists i \in \varnothing \)" is always false, so \( \bigcup_{i \in \varnothing} A_i = \varnothing \).
+**Why \( I \) must be non-empty for the intersection.** If \( I = \emptyset \), the condition "\( \forall i \in I : x \in A_i \)" is vacuously true for **every** object \( x \), so the "intersection" would contain everything, which is not a set we want. (When all sets live inside a fixed \( U \), one sometimes defines the empty intersection to be \( U \).) The empty union causes no such trouble: "\( \exists i \in \emptyset \)" is always false, so \( \bigcup_{i \in \emptyset} A_i = \emptyset \).
 
 ::: {#exm-indexed-families}
 [Indexed unions and intersections of intervals]
 
 For each integer \( n \ge 1 \), let \( A_n = [1/n, 1] \) and \( B_n = (0, 1/n) \). Show that
 \[
-\bigcup_{n=1}^{\infty} A_n = (0, 1] \qquad \text{and} \qquad \bigcap_{n=1}^{\infty} B_n = \varnothing.
+\bigcup_{n=1}^{\infty} A_n = (0, 1] \qquad \text{and} \qquad \bigcap_{n=1}^{\infty} B_n = \emptyset.
 \]
 You may use the fact that for every real \( x > 0 \) there is an integer \( n \ge 1 \) with \( 1/n < x \).
 :::
@@ -348,7 +348,7 @@ You may use the fact that for every real \( x > 0 \) there is an integer \( n \g
 ::: {.solution}
 *The union.* \( (\subseteq) \) Let \( x \in \bigcup_{n} A_n \). By @def-indexed-family, \( x \in A_n \) for some \( n \ge 1 \), so \( 0 < 1/n \le x \le 1 \). Hence \( x \in (0, 1] \). \( (\supseteq) \) Let \( x \in (0, 1] \). Since \( x > 0 \), there is an integer \( n \ge 1 \) with \( 1/n < x \). Then \( 1/n \le x \le 1 \), so \( x \in A_n \), and hence \( x \) lies in the union. By @thm-double-inclusion, the union is \( (0, 1] \).
 
-*The intersection.* Suppose, for a contradiction, that some \( x \) lies in \( \bigcap_n B_n \). Then \( x \in B_1 = (0, 1) \), so \( x > 0 \). Choose an integer \( n \ge 1 \) with \( 1/n < x \). Then \( x \notin (0, 1/n) = B_n \), contradicting \( x \in B_n \) for every \( n \). Hence the intersection has no elements, so it equals \( \varnothing \).
+*The intersection.* Suppose, for a contradiction, that some \( x \) lies in \( \bigcap_n B_n \). Then \( x \in B_1 = (0, 1) \), so \( x > 0 \). Choose an integer \( n \ge 1 \) with \( 1/n < x \). Then \( x \notin (0, 1/n) = B_n \), contradicting \( x \in B_n \) for every \( n \). Hence the intersection has no elements, so it equals \( \emptyset \).
 
 Each \( B_n \) is non-empty (it contains \( 1/(2n) \)), and each is contained in the one before. Yet their intersection is empty. Infinite intersections can shrink to nothing even when no single step does.
 :::
@@ -361,7 +361,7 @@ A set forgets order: \( \{1, 2\} = \{2, 1\} \). But a point in the plane is not 
 
 An **ordered pair** \( (a, b) \) has a first entry \( a \) and a second entry \( b \), and two ordered pairs are equal exactly when their entries agree in order:
 \[
-(a, b) = (a', b') \iff a = a' \text{ and } b = b'.
+(a, b) = (a', b') \eqv a = a' \text{ and } b = b'.
 \]
 
 ::: {#def-cartesian-product}
@@ -374,7 +374,7 @@ A \times B = \{ (a, b) : a \in A,\ b \in B \}.
 More generally, for sets \( A_1, \dots, A_n \), the product \( A_1 \times \cdots \times A_n \) is the set of all ordered lists \( (a_1, \dots, a_n) \) with \( a_i \in A_i \) for each \( i \).
 :::
 
-For example, \( \{1, 2\} \times \{x, y\} = \{ (1, x), (1, y), (2, x), (2, y) \} \). The order of the factors matters: \( (1, x) \in \{1, 2\} \times \{x, y\} \), but \( (1, x) \notin \{x, y\} \times \{1, 2\} \), whose pairs have a letter first. A degenerate case: \( A \times \varnothing = \varnothing \) for every set \( A \), since no pair can have a second entry from \( \varnothing \).
+For example, \( \{1, 2\} \times \{x, y\} = \{ (1, x), (1, y), (2, x), (2, y) \} \). The order of the factors matters: \( (1, x) \in \{1, 2\} \times \{x, y\} \), but \( (1, x) \notin \{x, y\} \times \{1, 2\} \), whose pairs have a letter first. A degenerate case: \( A \times \emptyset = \emptyset \) for every set \( A \), since no pair can have a second entry from \( \emptyset \).
 
 ::: {#def-n-tuple}
 [\( n \)-tuples]
@@ -404,7 +404,7 @@ In Chapter 1, \( \nR^n \) and more generally \( F^n \) become the first examples
 
 ## Power sets
 
-Sets can themselves be elements of sets, as the warning about \( \{\varnothing\} \) showed. One such set collects every subset of a given set.
+Sets can themselves be elements of sets, as the warning about \( \{\emptyset\} \) showed. One such set collects every subset of a given set.
 
 ::: {#def-power-set}
 [Power set]
@@ -417,9 +417,9 @@ The **power set** of a set \( S \) is the set of all subsets of \( S \):
 
 So \( X \in \powerset{S} \) means exactly \( X \subseteq S \). For example,
 \[
-\powerset{\{1, 2\}} = \{ \varnothing, \{1\}, \{2\}, \{1, 2\} \},
+\powerset{\{1, 2\}} = \{ \emptyset, \{1\}, \{2\}, \{1, 2\} \},
 \]
-which has \( 4 \) elements. The degenerate case is instructive: \( \powerset{\varnothing} = \{\varnothing\} \) has **one** element, because the empty set has exactly one subset, itself. For a set with \( n \) elements the power set has \( 2^n \) elements; the last exercise proves this by induction.
+which has \( 4 \) elements. The degenerate case is instructive: \( \powerset{\emptyset} = \{\emptyset\} \) has **one** element, because the empty set has exactly one subset, itself. For a set with \( n \) elements the power set has \( 2^n \) elements; the last exercise proves this by induction.
 
 ## Exercises
 
@@ -432,9 +432,9 @@ Decide whether each statement is true or false. Give a one-line reason.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( 0 \in \nN \).
-2. \( \varnothing \in \varnothing \).
-3. \( \varnothing \subseteq \varnothing \).
-4. \( \{0\} = \varnothing \).
+2. \( \emptyset \in \emptyset \).
+3. \( \emptyset \subseteq \emptyset \).
+4. \( \{0\} = \emptyset \).
 5. \( \{1, 2\} = \{2, 1, 1\} \) and \( (1, 2) = (2, 1) \).
 6. \( \{1\} \in \powerset{\{1, 2\}} \) and \( \{1\} \subseteq \powerset{\{1, 2\}} \).
 :::
@@ -443,11 +443,11 @@ Decide whether each statement is true or false. Give a one-line reason.
 ::: {.solution}
 (a) True. By @def-common-number-sets, \( \nN \) includes \( 0 \) in this book.
 
-(b) False. By @def-empty-set, nothing is an element of \( \varnothing \), not even \( \varnothing \).
+(b) False. By @def-empty-set, nothing is an element of \( \emptyset \), not even \( \emptyset \).
 
 (c) True. The empty set is a subset of every set, vacuously, as in @exm-subsets.
 
-(d) False. \( 0 \in \{0\} \) but \( 0 \notin \varnothing \), so the two sets do not have the same elements (@def-set-equality).
+(d) False. \( 0 \in \{0\} \) but \( 0 \notin \emptyset \), so the two sets do not have the same elements (@def-set-equality).
 
 (e) The first is true: both sets have exactly the elements \( 1 \) and \( 2 \). The second is false: ordered pairs are equal only when their first entries agree, and \( 1 \ne 2 \).
 
@@ -517,9 +517,9 @@ Let \( A \) and \( B \) be sets. Prove that \( A \cup B = A \cap B \) if and onl
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) Suppose \( A = B \). Then \( A \cup B = A \cup A \) and \( A \cap B = A \cap A \). By @def-union and @def-intersection, "\( x \in A \) or \( x \in A \)" and "\( x \in A \) and \( x \in A \)" are both equivalent to \( x \in A \), so \( A \cup A = A = A \cap A \). Hence \( A \cup B = A \cap B \).
+\( (\impby) \) Suppose \( A = B \). Then \( A \cup B = A \cup A \) and \( A \cap B = A \cap A \). By @def-union and @def-intersection, "\( x \in A \) or \( x \in A \)" and "\( x \in A \) and \( x \in A \)" are both equivalent to \( x \in A \), so \( A \cup A = A = A \cap A \). Hence \( A \cup B = A \cap B \).
 
-\( (\Rightarrow) \) Suppose \( A \cup B = A \cap B \). We show \( A = B \) using @thm-double-inclusion.
+\( (\imp) \) Suppose \( A \cup B = A \cap B \). We show \( A = B \) using @thm-double-inclusion.
 
 \( (\subseteq) \) Let \( x \in A \). Then \( x \in A \cup B \) by @def-union. Since \( A \cup B = A \cap B \), we get \( x \in A \cap B \), and in particular \( x \in B \).
 
@@ -534,7 +534,7 @@ Hence \( A = B \). This proves the equivalence.
 For a finite set \( S \), write \( \lvert S \rvert \) for its number of elements. The aim is to prove that \( \lvert \powerset{S} \rvert = 2^{\lvert S \rvert} \) for every finite set \( S \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Check the claim when \( S = \varnothing \).
+1. Check the claim when \( S = \emptyset \).
 2. Let \( S \) have \( n + 1 \) elements, fix \( s \in S \), and let \( S' = S \setminus \{s\} \). Show that every subset \( X \) of \( S \) belongs to exactly one of the two collections: the subsets of \( S \) with \( s \notin X \), and the subsets of \( S \) with \( s \in X \).
 3. Show that the subsets of \( S \) with \( s \notin X \) are exactly the subsets of \( S' \), and that \( X \mapsto X \setminus \{s\} \) and \( T \mapsto T \cup \{s\} \) pair off the subsets of \( S \) containing \( s \) with the subsets of \( S' \), each undoing the other.
 4. Hence prove the claim by induction on \( n = \lvert S \rvert \).
@@ -544,7 +544,7 @@ For a finite set \( S \), write \( \lvert S \rvert \) for its number of elements
 :::
 
 ::: {.solution}
-(a) The only subset of \( \varnothing \) is \( \varnothing \) itself, since any \( X \subseteq \varnothing \) has no elements and so equals \( \varnothing \) by @thm-double-inclusion. So \( \powerset{\varnothing} = \{\varnothing\} \) has \( 1 = 2^0 \) element.
+(a) The only subset of \( \emptyset \) is \( \emptyset \) itself, since any \( X \subseteq \emptyset \) has no elements and so equals \( \emptyset \) by @thm-double-inclusion. So \( \powerset{\emptyset} = \{\emptyset\} \) has \( 1 = 2^0 \) element.
 
 (b) Let \( X \subseteq S \). The statement \( s \in X \) is either true or false, and not both. So \( X \) lies in exactly one of the two collections.
 
@@ -552,5 +552,5 @@ For a finite set \( S \), write \( \lvert S \rvert \) for its number of elements
 
 *Second collection.* If \( X \subseteq S \) with \( s \in X \), then \( X \setminus \{s\} \subseteq S' \). If \( T \subseteq S' \), then \( T \cup \{s\} \subseteq S \) contains \( s \). Now we check that the two operations undo each other. For \( X \) containing \( s \): an element lies in \( (X \setminus \{s\}) \cup \{s\} \) exactly when it is in \( X \) and not \( s \), or it is \( s \); since \( s \in X \), this is exactly when it is in \( X \). So \( (X \setminus \{s\}) \cup \{s\} = X \). For \( T \subseteq S' \): an element lies in \( (T \cup \{s\}) \setminus \{s\} \) exactly when it is in \( T \) or equal to \( s \), and not equal to \( s \); since \( s \notin T \), this is exactly when it is in \( T \). So \( (T \cup \{s\}) \setminus \{s\} = T \). Hence the two operations pair the subsets of \( S \) containing \( s \) one-to-one with the subsets of \( S' \), and the two collections have the same number of elements.
 
-(d) Let \( P(n) \) be the statement "every set with \( n \) elements has exactly \( 2^n \) subsets". We use @thm-induction with \( n_0 = 0 \). The base case \( P(0) \) is (a), since the only set with no elements is \( \varnothing \). Let \( n \ge 0 \), suppose \( P(n) \), and let \( S \) have \( n + 1 \) elements. Fix \( s \in S \), which exists since \( n + 1 \ge 1 \), and let \( S' = S \setminus \{s\} \), a set with \( n \) elements. By (b), the number of subsets of \( S \) is the size of the first collection plus the size of the second. By (c) and the induction hypothesis, each of these sizes equals \( \lvert \powerset{S'} \rvert = 2^n \). Hence \( S \) has \( 2^n + 2^n = 2^{n+1} \) subsets, which is \( P(n + 1) \). By @thm-induction, \( P(n) \) holds for every \( n \in \nN \), as claimed.
+(d) Let \( P(n) \) be the statement "every set with \( n \) elements has exactly \( 2^n \) subsets". We use @thm-induction with \( n_0 = 0 \). The base case \( P(0) \) is (a), since the only set with no elements is \( \emptyset \). Let \( n \ge 0 \), suppose \( P(n) \), and let \( S \) have \( n + 1 \) elements. Fix \( s \in S \), which exists since \( n + 1 \ge 1 \), and let \( S' = S \setminus \{s\} \), a set with \( n \) elements. By (b), the number of subsets of \( S \) is the size of the first collection plus the size of the second. By (c) and the induction hypothesis, each of these sizes equals \( \lvert \powerset{S'} \rvert = 2^n \). Hence \( S \) has \( 2^n + 2^n = 2^{n+1} \) subsets, which is \( P(n + 1) \). By @thm-induction, \( P(n) \) holds for every \( n \in \nN \), as claimed.
 :::

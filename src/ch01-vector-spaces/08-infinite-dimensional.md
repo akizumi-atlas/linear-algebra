@@ -93,9 +93,9 @@ Let \( X \) be a set and \( P \) the power set of \( X \) (@def-power-set), orde
 ::: {.solution}
 Every set satisfies \( A \subseteq A \), which is (P1). If \( A \subseteq B \) and \( B \subseteq A \), then \( A = B \) by @thm-double-inclusion, which is (P2). Inclusion is transitive, which is (P3).
 
-For \( X = \{1, 2\} \), the set \( C = \{ \varnothing, \{1\}, \{1, 2\} \} \) is a chain, while \( \{1\} \) and \( \{2\} \) are incomparable, so \( \{ \{1\}, \{2\} \} \) is not a chain. The set \( \{1, 2\} \) is an upper bound of every subset of \( P \), and it is the only maximal element.
+For \( X = \{1, 2\} \), the set \( C = \{ \emptyset, \{1\}, \{1, 2\} \} \) is a chain, while \( \{1\} \) and \( \{2\} \) are incomparable, so \( \{ \{1\}, \{2\} \} \) is not a chain. The set \( \{1, 2\} \) is an upper bound of every subset of \( P \), and it is the only maximal element.
 
-Now let \( Q = \{ \varnothing, \{1\}, \{2\} \} \), still ordered by \( \subseteq \). Both \( \{1\} \) and \( \{2\} \) are maximal: nothing in \( Q \) strictly contains either. Neither is above the other. The subset \( \{ \{1\}, \{2\} \} \) has no upper bound in \( Q \).
+Now let \( Q = \{ \emptyset, \{1\}, \{2\} \} \), still ordered by \( \subseteq \). Both \( \{1\} \) and \( \{2\} \) are maximal: nothing in \( Q \) strictly contains either. Neither is above the other. The subset \( \{ \{1\}, \{2\} \} \) has no upper bound in \( Q \).
 :::
 
 ::: {#thm-zorn}
@@ -112,7 +112,7 @@ We do not prove Zorn's Lemma, and no proof is possible from the other everyday r
 
 ## Every vector space has a basis
 
-We prove the more general extension statement first, since the existence of a basis is the case \( S = \varnothing \).
+We prove the more general extension statement first, since the existence of a basis is the case \( S = \emptyset \).
 
 ::: {#thm-basis-extension-general}
 [Basis Extension, General Form]
@@ -157,7 +157,7 @@ Every vector space \( V \) over a field \( F \) has a basis.
 :::
 
 ::: {.proof}
-The empty set is linearly independent. By @thm-basis-extension-general with \( S = \varnothing \), \( V \) has a basis. For \( V = \{\0\} \) that basis is \( \varnothing \), since \( \Span(\varnothing) = \{\0\} \).
+The empty set is linearly independent. By @thm-basis-extension-general with \( S = \emptyset \), \( V \) has a basis. For \( V = \{\0\} \) that basis is \( \emptyset \), since \( \Span(\emptyset) = \{\0\} \).
 :::
 
 So \( F^{\nN} \) has a basis, and so do \( \nR^{\nR} \) and the continuous functions on \( [0, 1] \). The theorem does not tell us what these bases are.
@@ -171,7 +171,7 @@ The real numbers form a vector space over \( \nQ \): add reals as usual, and mul
 ::: {#def-countable}
 [Countable Set]
 
-A set \( A \) is **countable** if \( A = \varnothing \) or there is a **surjective** function \( \nN \to A \). Otherwise \( A \) is **uncountable**.
+A set \( A \) is **countable** if \( A = \emptyset \) or there is a **surjective** function \( \nN \to A \). Otherwise \( A \) is **uncountable**.
 :::
 
 A surjection \( \sigma \colon \nN \to A \) lists \( A \) as \( \sigma(0), \sigma(1), \sigma(2), \dots \), and every element of \( A \) appears somewhere. Repeats are allowed, so every finite non-empty set is countable. The next lemma collects what we need.
@@ -188,7 +188,7 @@ A surjection \( \sigma \colon \nN \to A \) lists \( A \) as \( \sigma(0), \sigma
 ::::
 
 ::: {.proof}
-(a) If \( A = \varnothing \), then \( A' = f(A) = \varnothing \). Otherwise take a surjection \( \sigma \colon \nN \to A \). Then \( f \circ \sigma \colon \nN \to A' \) is surjective by @thm-composition-preserves (a composite of surjections is surjective).
+(a) If \( A = \emptyset \), then \( A' = f(A) = \emptyset \). Otherwise take a surjection \( \sigma \colon \nN \to A \). Then \( f \circ \sigma \colon \nN \to A' \) is surjective by @thm-composition-preserves (a composite of surjections is surjective).
 
 (b) For \( n \in \nN \), let \( 2^{a} \) be the largest power of \( 2 \) dividing \( n + 1 \); it exists because \( 2^a \le n + 1 \) bounds \( a \). Then \( (n + 1)/2^a \) is odd, so it equals \( 2b + 1 \) for a unique \( b \in \nN \). Put \( g(n) = (a, b) \). Given \( (a, b) \in \nN \times \nN \), let \( n = 2^a(2b + 1) - 1 \). The largest power of \( 2 \) dividing \( 2^a(2b+1) \) is \( 2^a \), because \( 2^{a+1} \mid 2^a(2b + 1) \) would force \( 2 \mid 2b + 1 \). Hence \( g(n) = (a, b) \), and \( g \) is surjective.
 
@@ -272,7 +272,7 @@ In an infinite-dimensional space, "\( \dim V = \infty \)" hides real differences
 
 (d) False. The empty set and \( \{x\} \subseteq F[x] \) are finite independent subsets of the infinite-dimensional space \( F[x] \).
 
-(e) False. In \( Q = \{ \varnothing, \{1\}, \{2\} \} \) ordered by \( \subseteq \), the element \( \{1\} \) is maximal, but \( \{2\} \not\subseteq \{1\} \) (@exm-partial-orders).
+(e) False. In \( Q = \{ \emptyset, \{1\}, \{2\} \} \) ordered by \( \subseteq \), the element \( \{1\} \) is maximal, but \( \{2\} \not\subseteq \{1\} \) (@exm-partial-orders).
 :::
 
 ### B. Practice
@@ -363,7 +363,7 @@ By @thm-every-space-has-basis, \( U \) has a basis \( B_U \). It is independent 
 ::::
 
 ::: {.solution}
-(a) Let \( A = \bigcup_{n} A_n \). If \( A = \varnothing \) there is nothing to prove; otherwise fix \( a^* \in A \). For each \( n \) with \( A_n \ne \varnothing \), choose a surjection \( \sigma_n \colon \nN \to A_n \) (this is where choice is used). Define \( h \colon \nN \times \nN \to A \) by \( h(n, m) = \sigma_n(m) \) if \( A_n \ne \varnothing \), and \( h(n, m) = a^* \) otherwise. Every \( a \in A \) lies in some non-empty \( A_n \) and equals \( \sigma_n(m) \) for some \( m \), so \( h \) is surjective. By @lem-countable-sets (b) and (a), \( A \) is countable.
+(a) Let \( A = \bigcup_{n} A_n \). If \( A = \emptyset \) there is nothing to prove; otherwise fix \( a^* \in A \). For each \( n \) with \( A_n \ne \emptyset \), choose a surjection \( \sigma_n \colon \nN \to A_n \) (this is where choice is used). Define \( h \colon \nN \times \nN \to A \) by \( h(n, m) = \sigma_n(m) \) if \( A_n \ne \emptyset \), and \( h(n, m) = a^* \) otherwise. Every \( a \in A \) lies in some non-empty \( A_n \) and equals \( \sigma_n(m) \) for some \( m \), so \( h \) is surjective. By @lem-countable-sets (b) and (a), \( A \) is countable.
 
 (b) If the basis is empty, \( V = \{\0\} \) is countable. Otherwise list the basis as \( \sigma(0), \sigma(1), \dots \) for a surjection \( \sigma \colon \nN \to B \). Every \( \v \in V \) is a combination of finitely many basis vectors, all among \( \sigma(0), \dots, \sigma(n) \) for some \( n \). Hence \( V = \bigcup_n V_n \) with \( V_n = \Span(\sigma(0), \dots, \sigma(n)) \). The map \( \nQ^{n+1} \to V_n \), \( (q_0, \dots, q_n) \mapsto \sum_i q_i\sigma(i) \), is surjective, so each \( V_n \) is countable by @lem-countable-sets (d) and (a). By (a), \( V \) is countable.
 

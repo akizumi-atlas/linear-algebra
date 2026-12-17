@@ -418,9 +418,9 @@ Let \( F = \nR \) or \( F = \nC \), and let \( \d, \vlambda \in \nR^n \). There 
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) By @thm-schur-majorization, \( \d = \d(\A) \prec \vlambda(\A) = \vlambda^{\downarrow} \). Since majorization sees only rearrangements, \( \d \prec \vlambda \).
+\( (\imp) \) By @thm-schur-majorization, \( \d = \d(\A) \prec \vlambda(\A) = \vlambda^{\downarrow} \). Since majorization sees only rearrangements, \( \d \prec \vlambda \).
 
-\( (\Leftarrow) \) @thm-horn gives a real symmetric \( \A \in M_n(\nR) \subseteq M_n(F) \) with \( \d(\A) = \d \) and \( \vlambda(\A) = \vlambda^{\downarrow} \), and a real symmetric matrix is Hermitian.
+\( (\impby) \) @thm-horn gives a real symmetric \( \A \in M_n(\nR) \subseteq M_n(F) \) with \( \d(\A) = \d \) and \( \vlambda(\A) = \vlambda^{\downarrow} \), and a real symmetric matrix is Hermitian.
 :::
 
 ::: {#exm-horn-construction}

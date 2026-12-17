@@ -31,9 +31,9 @@ If \( \x \) sits at parameter \( t \le \frac12 \) on a segment \( [\z, \y] \), s
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Take \( t = \frac12 \) in @def-extreme-point.
+\( (\imp) \) Take \( t = \frac12 \) in @def-extreme-point.
 
-\( (\Leftarrow) \) Let \( \x = t\y + (1 - t)\z \) with \( \y, \z \in C \) and \( 0 < t < 1 \). Swapping the names of \( \y \) and \( \z \) if necessary, we may assume \( t \le \frac12 \). Put \( \y' = 2t\y + (1 - 2t)\z \). Since \( 0 < 2t \le 1 \), \( \y' \) lies on the segment from \( \z \) to \( \y \), so \( \y' \in C \) by convexity. Moreover
+\( (\impby) \) Let \( \x = t\y + (1 - t)\z \) with \( \y, \z \in C \) and \( 0 < t < 1 \). Swapping the names of \( \y \) and \( \z \) if necessary, we may assume \( t \le \frac12 \). Put \( \y' = 2t\y + (1 - 2t)\z \). Since \( 0 < 2t \le 1 \), \( \y' \) lies on the segment from \( \z \) to \( \y \), so \( \y' \in C \) by convexity. Moreover
 \[
 \tfrac12(\y' + \z) = t\y + (1 - t)\z = \x ,
 \]
@@ -560,9 +560,9 @@ Let \( C \subseteq V \) be convex and \( \x \in C \).
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) Let \( \y, \z \in C \setminus \{\x\} \) and \( 0 \le t \le 1 \). The point \( \w = t\y + (1 - t)\z \) lies in \( C \) by convexity. If \( t = 0 \) or \( t = 1 \), \( \w \) is \( \z \) or \( \y \), which is not \( \x \). If \( 0 < t < 1 \) and \( \w = \x \), extremality would give \( \y = \x \), which is false. So \( \w \ne \x \), and \( \w \in C \setminus \{\x\} \).
+(a) \( (\imp) \) Let \( \y, \z \in C \setminus \{\x\} \) and \( 0 \le t \le 1 \). The point \( \w = t\y + (1 - t)\z \) lies in \( C \) by convexity. If \( t = 0 \) or \( t = 1 \), \( \w \) is \( \z \) or \( \y \), which is not \( \x \). If \( 0 < t < 1 \) and \( \w = \x \), extremality would give \( \y = \x \), which is false. So \( \w \ne \x \), and \( \w \in C \setminus \{\x\} \).
 
-\( (\Leftarrow) \) Suppose \( \x = t\y + (1 - t)\z \) with \( \y, \z \in C \), \( 0 < t < 1 \), and not both equal to \( \x \). If exactly one of them, say \( \z \), equals \( \x \), then \( \x = t\y + (1 - t)\x \), so \( t(\y - \x) = \0 \) and \( \y = \x \), a contradiction. So neither equals \( \x \), both lie in \( C \setminus \{\x\} \), and their combination \( \x \) does not: \( C \setminus \{\x\} \) is not convex.
+\( (\impby) \) Suppose \( \x = t\y + (1 - t)\z \) with \( \y, \z \in C \), \( 0 < t < 1 \), and not both equal to \( \x \). If exactly one of them, say \( \z \), equals \( \x \), then \( \x = t\y + (1 - t)\x \), so \( t(\y - \x) = \0 \) and \( \y = \x \), a contradiction. So neither equals \( \x \), both lie in \( C \setminus \{\x\} \), and their combination \( \x \) does not: \( C \setminus \{\x\} \) is not convex.
 
 (b) If \( \x \) is extreme, \( C \setminus \{\x\} \) is convex by (a), so it is its own hull (@def-convex-hull), which does not contain \( \x \). If \( \x \) is not extreme, (a) gives \( \y, \z \in C \setminus \{\x\} \) and \( t \in [0, 1] \) with \( t\y + (1 - t)\z \notin C \setminus \{\x\} \); this point lies in \( C \), so it is \( \x \), and \( \x \in \conv(C \setminus \{\x\}) \).
 :::

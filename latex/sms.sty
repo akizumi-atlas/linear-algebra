@@ -1,0 +1,111 @@
+% 由 tools/sms.py build 產生，勿手改。來源：registry/*.yaml
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sms}[2026/12/16 v0.1 standard-math-symbols]
+\RequirePackage{amsmath}
+\RequirePackage{mathtools}
+\@ifpackageloaded{unicode-math}{}{\RequirePackage{amssymb}}
+
+% 同名時登錄表優先（PRINCIPLES.md N5）：載入 sms 之前已經有的定義（書的模板、其他套件）會被換掉，
+% 每個被換掉的名稱記在 log 裡（Package sms Info）。登錄表標了 override 的（例如 \O 原本是 Ø）不記。
+\newcommand{\sms@take}[1]{\ifdefined#1\PackageInfo{sms}{Replacing the earlier definition of \string#1}\let#1\relax\fi}
+
+% --- 自造字形：glyphs/complement
+% 補集符號（候選 A：正圓弧），2026-12-16 選定。
+% 單一筆畫、圓頭；粗細和 Computer Modern 的 ∪ ∩ ⊤ 一致（0.04em），
+% 上標與次上標加粗，模仿 cmsy7、cmsy5 的光學尺寸。
+\RequirePackage{tikz}
+\newcommand{\sms@complglyph}[1]{\kern0.07em\tikz[baseline=0pt,x=1em,y=1em,line width=#1em,line cap=round]{\useasboundingbox (0,0) rectangle (0.62,0.66);\draw (0.33,0.33) ++(48:0.31) arc[start angle=48,end angle=312,radius=0.31];}\kern0.07em}
+\newcommand{\complsym}{\mathord{\mathchoice{\text{\sms@complglyph{0.040}}}{\text{\sms@complglyph{0.040}}}{\text{\sms@complglyph{0.052}}}{\text{\sms@complglyph{0.062}}}}}
+
+% --- 自造字形：glyphs/upright-partial
+% 直立的 ∂（2026-12-16 決定）。只有 OpenType 數學字型有直立版本，所以要 unicode-math；
+% 沒有載入時退回 Computer Modern 的斜體 ∂，第一次用到時發出警告（沒用到就不警告）。
+\newcommand{\sms@partialwarn}{%
+  \PackageWarning{sms}{Upright \protect\partial\space needs unicode-math; falling back to the slanted glyph}%
+  \global\let\sms@partialwarn\relax}
+\newcommand{\uppartial}{\sms@partialwarn\partial}
+\AtBeginDocument{\@ifpackageloaded{unicode-math}{\renewcommand{\uppartial}{\symup{\partial}}}{}}
+
+% --- logic
+\sms@take\limp\NewDocumentCommand{\limp}{}{\mathrel{\to}}  % sym:logic.imp
+\sms@take\liff\NewDocumentCommand{\liff}{}{\mathrel{\leftrightarrow}}  % sym:logic.iff
+\sms@take\imp\NewDocumentCommand{\imp}{}{\Longrightarrow}  % sym:logic.meta-imp
+\sms@take\impby\NewDocumentCommand{\impby}{}{\Longleftarrow}  % sym:logic.meta-impby
+\sms@take\eqv\NewDocumentCommand{\eqv}{}{\Longleftrightarrow}  % sym:logic.meta-iff
+\sms@take\existsunique\NewDocumentCommand{\existsunique}{}{\exists!\,}  % sym:logic.exists-unique
+\sms@take\ltrue\NewDocumentCommand{\ltrue}{}{\top}  % sym:logic.true
+\sms@take\lfalse\NewDocumentCommand{\lfalse}{}{\bot}  % sym:logic.false
+\sms@take\lequiv\NewDocumentCommand{\lequiv}{}{\mathrel{\equiv}}  % sym:logic.equiv
+\sms@take\interderiv\NewDocumentCommand{\interderiv}{}{\mathrel{\dashv\vdash}}  % sym:logic.interderivable
+\sms@take\defeq\NewDocumentCommand{\defeq}{}{\coloneqq}  % sym:logic.def-eq
+\sms@take\defiff\NewDocumentCommand{\defiff}{}{\mathrel{:\Longleftrightarrow}}  % sym:logic.def-iff
+\sms@take\subst\NewDocumentCommand{\subst}{mmm}{#1[#3/#2]}  % sym:logic.subst
+% --- sets
+\sms@take\setlist\NewDocumentCommand{\setlist}{m}{\{#1\}}  % sym:set.roster
+\sms@take\setb\NewDocumentCommand{\setb}{mm}{\{\, #1 : #2 \,\}}  % sym:set.builder
+\sms@take\compl\NewDocumentCommand{\compl}{m}{#1^{\complsym}}  % sym:set.complement
+\sms@take\symdiff\NewDocumentCommand{\symdiff}{}{\mathbin{\triangle}}  % sym:set.symdiff
+\sms@take\powerset\NewDocumentCommand{\powerset}{m}{\mathcal{P}(#1)}  % sym:set.powerset
+\sms@take\pair\NewDocumentCommand{\pair}{mm}{(#1, #2)}  % sym:set.pair
+\sms@take\family\NewDocumentCommand{\family}{mm}{(#1)_{#2}}  % sym:set.family
+\sms@take\card\NewDocumentCommand{\card}{m}{\lvert #1 \rvert}  % sym:set.card
+\sms@take\rel\NewDocumentCommand{\rel}{m}{\mathrel{#1}}  % sym:rel.apply
+\sms@take\eqcl\NewDocumentCommand{\eqcl}{m}{[#1]}  % sym:rel.class
+\sms@take\quot\NewDocumentCommand{\quot}{mm}{#1/{#2}}  % sym:rel.quotient
+% --- functions
+\sms@take\fun\NewDocumentCommand{\fun}{mmm}{#1\colon #2 \to #3}  % sym:fun.arrow
+\sms@take\id\NewDocumentCommand{\id}{}{\mathrm{id}}  % sym:fun.id
+\sms@take\imageset\NewDocumentCommand{\imageset}{mm}{#1(#2)}  % sym:fun.image
+\sms@take\preimageset\NewDocumentCommand{\preimageset}{mm}{#1^{-1}(#2)}  % sym:fun.preimage
+\sms@take\inv\NewDocumentCommand{\inv}{m}{#1^{-1}}  % sym:fun.inverse
+\sms@take\restr\NewDocumentCommand{\restr}{mm}{#1|_{#2}}  % sym:fun.restrict
+\sms@take\dom\NewDocumentCommand{\dom}{m}{\operatorname{dom} #1}  % sym:fun.domain
+\sms@take\funset\NewDocumentCommand{\funset}{mm}{#2^{#1}}  % sym:fun.funset
+\sms@take\iter\NewDocumentCommand{\iter}{mm}{#1^{\circ #2}}  % sym:fun.iterate
+\sms@take\ind\NewDocumentCommand{\ind}{}{\mathbf{1}}  % sym:fun.indicator
+\sms@take\inj\NewDocumentCommand{\inj}{}{\hookrightarrow}  % sym:fun.injection
+\sms@take\surj\NewDocumentCommand{\surj}{}{\twoheadrightarrow}  % sym:fun.surjection
+% --- numbers
+\sms@take\nN\NewDocumentCommand{\nN}{}{\mathbb{N}}  % sym:num.N
+\sms@take\nZ\NewDocumentCommand{\nZ}{}{\mathbb{Z}}  % sym:num.Z
+\sms@take\nQ\NewDocumentCommand{\nQ}{}{\mathbb{Q}}  % sym:num.Q
+\sms@take\nR\NewDocumentCommand{\nR}{}{\mathbb{R}}  % sym:num.R
+\sms@take\nC\NewDocumentCommand{\nC}{}{\mathbb{C}}  % sym:num.C
+\sms@take\nF\NewDocumentCommand{\nF}{}{\mathbb{F}}  % sym:num.F
+\sms@take\interval\NewDocumentCommand{\interval}{mmmm}{#1#2, #3#4}  % sym:num.interval
+\sms@take\intrange\NewDocumentCommand{\intrange}{mm}{\{#1, \dots, #2\}}  % sym:num.range
+\sms@take\abs\NewDocumentCommand{\abs}{m}{\lvert #1 \rvert}  % sym:num.abs
+\sms@take\divides\NewDocumentCommand{\divides}{}{\mid}  % sym:num.divides
+\sms@take\congmod\NewDocumentCommand{\congmod}{mmm}{#1 \equiv #2 \pmod{#3}}  % sym:num.congruent
+\sms@take\Zmod\NewDocumentCommand{\Zmod}{m}{\mathbb{Z}/#1\mathbb{Z}}  % sym:num.Zmod
+\sms@take\floor\NewDocumentCommand{\floor}{m}{\lfloor #1 \rfloor}  % sym:num.floor
+\sms@take\ceil\NewDocumentCommand{\ceil}{m}{\lceil #1 \rceil}  % sym:num.ceil
+\sms@take\conj\NewDocumentCommand{\conj}{m}{\overline{#1}}  % sym:num.conj
+\sms@take\realpart\NewDocumentCommand{\realpart}{m}{\operatorname{Re} #1}  % sym:num.re
+\sms@take\imagpart\NewDocumentCommand{\imagpart}{m}{\operatorname{Im} #1}  % sym:num.im
+\sms@take\iu\NewDocumentCommand{\iu}{}{i}  % sym:num.i
+\sms@take\eu\NewDocumentCommand{\eu}{}{e}  % sym:num.e
+% --- calculus
+\sms@take\dd\NewDocumentCommand{\dd}{}{\mathop{}\!\mathrm{d}}  % sym:calc.d
+\sms@take\pd\NewDocumentCommand{\pd}{}{\uppartial}  % sym:calc.partial
+\sms@take\td\NewDocumentCommand{\td}{mm}{\frac{\dd #1}{\dd #2}}  % sym:calc.deriv
+\sms@take\pderiv\NewDocumentCommand{\pderiv}{mm}{\frac{\pd #1}{\pd #2}}  % sym:calc.pderiv
+% --- linalg
+\sms@take\cvec\NewDocumentCommand{\cvec}{m}{\mathbf{#1}}  % sym:la.cvec
+\sms@take\elem\NewDocumentCommand{\elem}{m}{#1}  % sym:la.elem
+\DeclareDocumentCommand{\O}{}{\mathbf{O}}  % sym:la.zero-matrix
+\sms@take\tp\NewDocumentCommand{\tp}{}{^{\top}}  % sym:la.transpose
+\sms@take\adjoint\NewDocumentCommand{\adjoint}{m}{#1^{*}}  % sym:la.adjoint
+\sms@take\dual\NewDocumentCommand{\dual}{m}{#1^{*}}  % sym:la.dual-space
+\sms@take\dualmapof\NewDocumentCommand{\dualmapof}{m}{#1'}  % sym:la.dual-map
+\sms@take\inner\NewDocumentCommand{\inner}{mm}{\langle #1, #2 \rangle}  % sym:la.inner
+\sms@take\norm\NewDocumentCommand{\norm}{m}{\lVert #1 \rVert}  % sym:la.norm
+\sms@take\Lin\NewDocumentCommand{\Lin}{mm}{\mathcal{L}(#1, #2)}  % sym:la.linmaps
+\sms@take\Span\NewDocumentCommand{\Span}{}{\operatorname{span}}  % sym:la.span
+\sms@take\im\NewDocumentCommand{\im}{}{\operatorname{im}}  % sym:la.image
+% --- analysis
+\sms@take\evalat\NewDocumentCommand{\evalat}{mmm}{\left. #1 \right|_{#2}^{#3}}  % sym:analysis.evaluated-at
+% --- topology
+\sms@take\clos\NewDocumentCommand{\clos}{m}{\overline{#1}}  % sym:top.closure
+\sms@take\interior\NewDocumentCommand{\interior}{m}{\operatorname{int}(#1)}  % sym:top.interior
+\endinput

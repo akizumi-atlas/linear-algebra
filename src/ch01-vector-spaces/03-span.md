@@ -70,14 +70,14 @@ Let \( V \) be a vector space over \( F \).
 \Span(S) = \{ a_1\s_1 + \dots + a_k\s_k : k \ge 0,\ \s_1, \dots, \s_k \in S,\ a_1, \dots, a_k \in F \}.
 \]
 
-In particular \( \Span() = \Span(\varnothing) = \{ \0 \} \). When the field matters we write \( \Span_F \).
+In particular \( \Span() = \Span(\emptyset) = \{ \0 \} \). When the field matters we write \( \Span_F \).
 :::
 
-In words: for a list, the span collects every choice of coefficients. For a set, we may first pick any finite number of vectors from \( S \) (the same vector more than once is allowed), and then any coefficients. The value \( k = 0 \) is allowed, and it contributes the empty sum \( \0 \). So \( \0 \in \Span(S) \) for **every** \( S \), including \( S = \varnothing \).
+In words: for a list, the span collects every choice of coefficients. For a set, we may first pick any finite number of vectors from \( S \) (the same vector more than once is allowed), and then any coefficients. The value \( k = 0 \) is allowed, and it contributes the empty sum \( \0 \). So \( \0 \in \Span(S) \) for **every** \( S \), including \( S = \emptyset \).
 
 **One thing to check.** A list \( (\v_1, \dots, \v_k) \) now has two spans: the span of the list, and the span of the set \( \{ \v_1, \dots, \v_k \} \) of its entries. They agree. A combination of the list is a combination of a finite list from the set, so the first is contained in the second. Conversely, take a combination \( b_1\w_1 + \dots + b_m\w_m \) where each \( \w_r \) is one of the \( \v_i \); for each \( r \), choose one index \( i(r) \) with \( \w_r = \v_{i(r)} \). Group the terms with the same index together, using (VS1), (VS2) and \( b\v + b'\v = (b + b')\v \) (VS6). The result is \( a_1\v_1 + \dots + a_k\v_k \), where \( a_i \) is the sum of the \( b_r \) with \( i(r) = i \) (and \( a_i = 0 \) if there are none, by @thm-zero-scalar-mult). So the second is contained in the first. In particular the span of a list does not change if we reorder the list or repeat an entry.
 
-**Why \( \Span(\varnothing) = \{ \0 \} \)?** The definition forces it through the empty sum, but it is also the only sensible choice. We will prove that the span of \( S \) is the smallest subspace containing \( S \). The smallest subspace containing nothing in particular is \( \{ \0 \} \), since every subspace contains \( \0 \). Any other convention would make that theorem false for \( S = \varnothing \), and the empty list will turn out to be a basis of the zero space.
+**Why \( \Span(\emptyset) = \{ \0 \} \)?** The definition forces it through the empty sum, but it is also the only sensible choice. We will prove that the span of \( S \) is the smallest subspace containing \( S \). The smallest subspace containing nothing in particular is \( \{ \0 \} \), since every subspace contains \( \0 \). Any other convention would make that theorem false for \( S = \emptyset \), and the empty list will turn out to be a basis of the zero space.
 
 ::: {#exm-spans}
 [Computing Spans]
@@ -342,7 +342,7 @@ No. Suppose \( a(x^2 + x) + b(x + 1) = x^2 + 1 \). The left side is \( ax^2 + (a
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define the span of a subset \( S \) of a vector space \( V \). What is \( \Span(\varnothing) \), and why?
+1. Define the span of a subset \( S \) of a vector space \( V \). What is \( \Span(\emptyset) \), and why?
 2. Determine whether the following statement is true: "for a subset \( S \subseteq V \), \( \Span(S) = S \) if and only if \( S \) is a subspace of \( V \)." Justify your answer.
 3. Determine whether the following statement is true: "if \( \Span(S) = \Span(T) \), then \( S = T \)." Justify your answer.
 4. Is the zero vector in the span of every list? Is it in the span of the empty list?
@@ -352,7 +352,7 @@ No. Suppose \( a(x^2 + x) + b(x + 1) = x^2 + 1 \). The left side is \( ax^2 + (a
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \Span(S) \) is the set of all linear combinations \( a_1\s_1 + \dots + a_k\s_k \) with \( k \ge 0 \), \( \s_i \in S \) and \( a_i \in F \). \( \Span(\varnothing) = \{ \0 \} \): the only combination with no vectors is the empty sum \( \0 \). This is also the smallest subspace containing \( \varnothing \), as @thm-span-subspace requires.
+1. \( \Span(S) \) is the set of all linear combinations \( a_1\s_1 + \dots + a_k\s_k \) with \( k \ge 0 \), \( \s_i \in S \) and \( a_i \in F \). \( \Span(\emptyset) = \{ \0 \} \): the only combination with no vectors is the empty sum \( \0 \). This is also the smallest subspace containing \( \emptyset \), as @thm-span-subspace requires.
 2. True. If \( \Span(S) = S \), then \( S \) is a subspace by @thm-span-subspace (1). Conversely, if \( S \) is a subspace, then \( \Span(S) \subseteq S \) by @thm-span-subspace (3) with \( U = S \), and \( S \subseteq \Span(S) \) by (2).
 3. False. In \( \nR^2 \), take \( S = \{ (1, 0), (0, 1) \} \) and \( T = \{ (1, 1), (1, -1) \} \). Both span \( \nR^2 \) (@exm-spanning-set), but \( S \neq T \).
 4. Yes to both: take all coefficients \( 0 \), or, for the empty list, the empty sum. See @exm-linear-combinations (d).
@@ -437,7 +437,7 @@ Let \( S, T \) be subsets of a vector space \( V \).
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
 1. Since \( S \cap T \subseteq S \), monotonicity (@prp-span-basic-properties (2)) gives \( \Span(S \cap T) \subseteq \Span(S) \). By symmetry, \( \Span(S \cap T) \subseteq \Span(T) \). Hence \( \Span(S \cap T) \subseteq \Span(S) \cap \Span(T) \).
-2. Take \( S = \{ (1, 0), (0, 1) \} \) and \( T = \{ (1, 1) \} \). Then \( S \cap T = \varnothing \), so \( \Span(S \cap T) = \{ \0 \} \). But \( \Span(S) = \nR^2 \) (@exm-spanning-set), so \( \Span(S) \cap \Span(T) = \Span(T) \), the line \( y = x \), which contains \( (1, 1) \neq \0 \). The inclusion is strict.
+2. Take \( S = \{ (1, 0), (0, 1) \} \) and \( T = \{ (1, 1) \} \). Then \( S \cap T = \emptyset \), so \( \Span(S \cap T) = \{ \0 \} \). But \( \Span(S) = \nR^2 \) (@exm-spanning-set), so \( \Span(S) \cap \Span(T) = \Span(T) \), the line \( y = x \), which contains \( (1, 1) \neq \0 \). The inclusion is strict.
 3. Write \( W = \{ \s + \t : \s \in \Span(S),\ \t \in \Span(T) \} \).
 
    \( (\subseteq) \) Let \( \v \in \Span(S \cup T) \), say \( \v = a_1\u_1 + \dots + a_k\u_k \) with each \( \u_i \in S \cup T \). Let \( \s \) be the sum of the terms \( a_i\u_i \) with \( \u_i \in S \), and \( \t \) the sum of the remaining terms, whose vectors lie in \( T \). Since addition is commutative and associative, \( \v = \s + \t \). Now \( \s \in \Span(S) \) and \( \t \in \Span(T) \); if a group is empty, its sum is \( \0 \), which lies in every span. Hence \( \v \in W \).

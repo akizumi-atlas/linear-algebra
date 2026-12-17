@@ -306,7 +306,7 @@ Let \( \cC_n \subseteq M_n(\nC) \) be the set of circulants of size \( n \). The
 
 (b) If \( \C = p(\S) \) and \( \C' = q(\S) \), then \( \C\C' = (pq)(\S) \) (@thm-polynomial-of-matrix-properties), which is a circulant by @thm-circulant-is-polynomial-in-shift (a). Commutativity is part (c) of that theorem.
 
-(c) \( (\Rightarrow) \) is @thm-circulant-diagonalization. \( (\Leftarrow) \) Suppose \( \F^{*}\A\F = \D = \diag(d_0, \dots, d_{n-1}) \). The \( n \) numbers \( 1, \omega, \dots, \omega^{n-1} \) are distinct, so by Lagrange interpolation (@thm-lagrange-interpolation) there is \( q \in \nC[x] \) with \( q(\omega^{j}) = d_j \) for every \( j \). By @thm-circulant-diagonalization applied to the circulant \( q(\S) \), which has symbol the remainder of \( q \) on division by \( x^n - 1 \),
+(c) \( (\imp) \) is @thm-circulant-diagonalization. \( (\impby) \) Suppose \( \F^{*}\A\F = \D = \diag(d_0, \dots, d_{n-1}) \). The \( n \) numbers \( 1, \omega, \dots, \omega^{n-1} \) are distinct, so by Lagrange interpolation (@thm-lagrange-interpolation) there is \( q \in \nC[x] \) with \( q(\omega^{j}) = d_j \) for every \( j \). By @thm-circulant-diagonalization applied to the circulant \( q(\S) \), which has symbol the remainder of \( q \) on division by \( x^n - 1 \),
 \[
 \F^{*}q(\S)\F = \diag\bigl(q(1), \dots, q(\omega^{n-1})\bigr) = \D .
 \]

@@ -101,13 +101,13 @@ A point \( (\x, s) \) lies in the epigraph exactly when \( s \ge f(\x) \). So th
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Let \( (\x, s), (\y, u) \in \operatorname{epi} f \) and \( 0 \le t \le 1 \). The point \( t\x + (1-t)\y \) lies in \( C \), since \( C \) is convex, and
+\( (\imp) \) Let \( (\x, s), (\y, u) \in \operatorname{epi} f \) and \( 0 \le t \le 1 \). The point \( t\x + (1-t)\y \) lies in \( C \), since \( C \) is convex, and
 \[
 f\bigl(t\x + (1-t)\y\bigr) \le tf(\x) + (1-t)f(\y) \le ts + (1-t)u ,
 \]
 the second step because \( f(\x) \le s \), \( f(\y) \le u \) and \( t, 1-t \ge 0 \). So \( t(\x, s) + (1-t)(\y, u) \in \operatorname{epi} f \).
 
-\( (\Leftarrow) \) Let \( \x, \y \in C \) and \( 0 \le t \le 1 \). The points \( (\x, f(\x)) \) and \( (\y, f(\y)) \) lie in \( \operatorname{epi} f \), so by convexity so does \( \bigl(t\x + (1-t)\y,\ tf(\x) + (1-t)f(\y)\bigr) \). By the definition of the epigraph this says \( f(t\x + (1-t)\y) \le tf(\x) + (1-t)f(\y) \). This proves the proposition.
+\( (\impby) \) Let \( \x, \y \in C \) and \( 0 \le t \le 1 \). The points \( (\x, f(\x)) \) and \( (\y, f(\y)) \) lie in \( \operatorname{epi} f \), so by convexity so does \( \bigl(t\x + (1-t)\y,\ tf(\x) + (1-t)f(\y)\bigr) \). By the definition of the epigraph this says \( f(t\x + (1-t)\y) \le tf(\x) + (1-t)f(\y) \). This proves the proposition.
 :::
 
 The same one-line argument shows that every **sublevel set** \( \{\x \in C : f(\x) \le c\} \) of a convex \( f \) is convex: if \( f(\x) \le c \) and \( f(\y) \le c \), then \( f(t\x + (1-t)\y) \le tc + (1-t)c = c \).
@@ -284,7 +284,7 @@ Taylor's theorem at \( \z \), applied at \( \z + s\v \) and at \( \z - s\v \) an
 \[
 \frac{f(\z + s\v) + f(\z - s\v) - 2f(\z)}{s^2} \ \longrightarrow\ \v\tp\H_f(\z)\v .
 \]
-For \( (\Rightarrow) \), convexity makes the left side \( \ge 0 \), so the limit is too. For the other direction, restrict \( f \) to a segment and subtract the chord. If the difference were positive somewhere, it would have an interior maximum, and at a maximum every second difference is \( \le 0 \). That contradicts a **strictly** positive limit. So the argument handles \( \H_f \succ 0 \) first, and reaches \( \H_f \succeq 0 \) by adding \( \varepsilon\norm{\x}^2 \) and letting \( \varepsilon \to 0 \).
+For \( (\imp) \), convexity makes the left side \( \ge 0 \), so the limit is too. For the other direction, restrict \( f \) to a segment and subtract the chord. If the difference were positive somewhere, it would have an interior maximum, and at a maximum every second difference is \( \le 0 \). That contradicts a **strictly** positive limit. So the argument handles \( \H_f \succ 0 \) first, and reaches \( \H_f \succeq 0 \) by adding \( \varepsilon\norm{\x}^2 \) and letting \( \varepsilon \to 0 \).
 :::
 
 ::: {.proof}
@@ -307,7 +307,7 @@ Adding the two and subtracting \( 2f(\z) \),
 \]
 and the bracket tends to \( 0 \) because \( \norm{\pm s\v} \to 0 \). The same expansion shows that \( f \) is continuous: \( f(\z + \h) - f(\z) = \nabla f(\z)\cdot\h + \tfrac12\h\tp\H(\z)\h + \norm{\h}^2\cdot r(\h)/\norm{\h}^2 \), and each term tends to \( 0 \) as \( \h \to \0 \).
 
-**Step 2: (a), \( (\Rightarrow) \).** Let \( f \) be convex, \( \a \in U \) and \( \v \in \nR^n \). For small \( s \ne 0 \), \( \a = \tfrac12(\a + s\v) + \tfrac12(\a - s\v) \), so \( f(\a) \le \tfrac12 f(\a + s\v) + \tfrac12 f(\a - s\v) \), that is, \( \Delta(\a, \v, s) \ge 0 \). Dividing by \( s^2 > 0 \) and letting \( s \to 0 \), Step 1 gives \( \v\tp\H(\a)\v \ge 0 \), since a non-strict inequality survives a limit. The matrix \( \H(\a) \) is symmetric by Chapter 14 §06's (A1), so \( \H(\a) \succeq 0 \) by @def-positive-semidefinite.
+**Step 2: (a), \( (\imp) \).** Let \( f \) be convex, \( \a \in U \) and \( \v \in \nR^n \). For small \( s \ne 0 \), \( \a = \tfrac12(\a + s\v) + \tfrac12(\a - s\v) \), so \( f(\a) \le \tfrac12 f(\a + s\v) + \tfrac12 f(\a - s\v) \), that is, \( \Delta(\a, \v, s) \ge 0 \). Dividing by \( s^2 > 0 \) and letting \( s \to 0 \), Step 1 gives \( \v\tp\H(\a)\v \ge 0 \), since a non-strict inequality survives a limit. The matrix \( \H(\a) \) is symmetric by Chapter 14 §06's (A1), so \( \H(\a) \succeq 0 \) by @def-positive-semidefinite.
 
 **Step 3: a maximum principle.** Let \( \x \ne \y \) in \( U \), put \( \v = \y - \x \), and let \( \phi \colon U \to \nR \) be continuous with the following property: for every point \( \z = \x + t\v \) with \( 0 < t < 1 \), the limit \( L(\z) = \lim_{s\to0}\bigl(\phi(\z + s\v) + \phi(\z - s\v) - 2\phi(\z)\bigr)/s^2 \) exists and is **strictly positive**. We claim
 \[
@@ -319,7 +319,7 @@ Suppose \( h(t_1) \ge 0 \) for some \( t_1 \in (0, 1) \). The interval \( [0, 1]
 
 **Step 4: (b).** Let \( \H(\z) \succ 0 \) for every \( \z \in U \). By Step 1, \( \phi = f \) has \( L(\z) = \v\tp\H(\z)\v > 0 \) whenever \( \v \ne \0 \), and it is continuous. So Step 3 gives \( f((1-t)\x + t\y) < (1-t)f(\x) + tf(\y) \) for all \( \x \ne \y \) in \( U \) and \( 0 < t < 1 \). Renaming \( t \) as \( 1 - t \), this is strict convexity.
 
-**Step 5: (a), \( (\Leftarrow) \).** Let \( \H(\z) \succeq 0 \) for every \( \z \in U \). Let \( \x \ne \y \) in \( U \), \( \v = \y - \x \), \( 0 < t < 1 \), and \( \varepsilon > 0 \). Put \( \phi(\z) = f(\z) + \varepsilon\norm{\z}^2 \), which is continuous. Expanding the norms,
+**Step 5: (a), \( (\impby) \).** Let \( \H(\z) \succeq 0 \) for every \( \z \in U \). Let \( \x \ne \y \) in \( U \), \( \v = \y - \x \), \( 0 < t < 1 \), and \( \varepsilon > 0 \). Put \( \phi(\z) = f(\z) + \varepsilon\norm{\z}^2 \), which is continuous. Expanding the norms,
 \[
 \norm{\z + s\v}^2 + \norm{\z - s\v}^2 - 2\norm{\z}^2 = 2s^2\norm{\v}^2 ,
 \]
@@ -496,11 +496,11 @@ Let \( g \colon V \to \nR \) be **positively homogeneous**: \( g(t\x) = tg(\x) \
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) Let \( g \) be convex. By homogeneity with \( t = 2 \) and then convexity with \( t = \tfrac12 \),
+(a) \( (\imp) \) Let \( g \) be convex. By homogeneity with \( t = 2 \) and then convexity with \( t = \tfrac12 \),
 \[
 g(\x + \y) = 2g\bigl(\tfrac12\x + \tfrac12\y\bigr) \le 2\bigl(\tfrac12g(\x) + \tfrac12g(\y)\bigr) = g(\x) + g(\y) .
 \]
-\( (\Leftarrow) \) Let \( g \) be subadditive, and let \( 0 \le t \le 1 \). By subadditivity and then homogeneity with the non-negative numbers \( t \) and \( 1 - t \),
+\( (\impby) \) Let \( g \) be subadditive, and let \( 0 \le t \le 1 \). By subadditivity and then homogeneity with the non-negative numbers \( t \) and \( 1 - t \),
 \[
 g\bigl(t\x + (1-t)\y\bigr) \le g(t\x) + g\bigl((1-t)\y\bigr) = tg(\x) + (1-t)g(\y) .
 \]

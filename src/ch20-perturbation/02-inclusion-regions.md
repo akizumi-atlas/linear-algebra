@@ -453,9 +453,9 @@ Let \( \A \in M_n(\nC) \).
 ::::
 
 ::: {.solution}
-(a) \( (\Leftarrow) \) If \( \A \) is Hermitian, \( \x^{*}\A\x = \inner{\A\x}{\x} \) is real by @prp-self-adjoint-immediate (a). \( (\Rightarrow) \) Write \( \A = \H + i\K \) as in @lem-hermitian-parts. If \( W(\A) \subseteq \nR \), then \( \x^{*}\K\x = \operatorname{Im}(\x^{*}\A\x) = 0 \) for every unit \( \x \). By @prp-rayleigh-basic, \( \lambda_1(\K) \) and \( \lambda_n(\K) \) are values of \( \x^{*}\K\x \) on unit vectors, so both are \( 0 \), and every eigenvalue of \( \K \) is \( 0 \). By @cor-spectral-complex-matrix, \( \K = \U\,0\,\U^{*} = 0 \). Hence \( \A = \H \) is Hermitian.
+(a) \( (\impby) \) If \( \A \) is Hermitian, \( \x^{*}\A\x = \inner{\A\x}{\x} \) is real by @prp-self-adjoint-immediate (a). \( (\imp) \) Write \( \A = \H + i\K \) as in @lem-hermitian-parts. If \( W(\A) \subseteq \nR \), then \( \x^{*}\K\x = \operatorname{Im}(\x^{*}\A\x) = 0 \) for every unit \( \x \). By @prp-rayleigh-basic, \( \lambda_1(\K) \) and \( \lambda_n(\K) \) are values of \( \x^{*}\K\x \) on unit vectors, so both are \( 0 \), and every eigenvalue of \( \K \) is \( 0 \). By @cor-spectral-complex-matrix, \( \K = \U\,0\,\U^{*} = 0 \). Hence \( \A = \H \) is Hermitian.
 
-(b) \( (\Leftarrow) \) is the example \( W(c\I) = \{c\} \). \( (\Rightarrow) \) By @prp-numerical-range-basic (b), \( W(\A - c\I) = W(\A) - c = \{0\} \subseteq \nR \), so \( \A - c\I \) is Hermitian by (a). By @prp-rayleigh-basic its extreme eigenvalues are values of the form on unit vectors, hence both \( 0 \), and as in (a) the Hermitian matrix \( \A - c\I \) with all eigenvalues \( 0 \) is \( 0 \).
+(b) \( (\impby) \) is the example \( W(c\I) = \{c\} \). \( (\imp) \) By @prp-numerical-range-basic (b), \( W(\A - c\I) = W(\A) - c = \{0\} \subseteq \nR \), so \( \A - c\I \) is Hermitian by (a). By @prp-rayleigh-basic its extreme eigenvalues are values of the form on unit vectors, hence both \( 0 \), and as in (a) the Hermitian matrix \( \A - c\I \) with all eigenvalues \( 0 \) is \( 0 \).
 :::
 
 :::: {#exr-inclusion-regions-c3}

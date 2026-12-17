@@ -146,7 +146,7 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n
 
 (b) By (a), \( G_\lambda(T) = \ker N^n \) is the kernel of a polynomial in \( T \), so \( T \) maps it into itself (@thm-kernel-image-of-polynomial-invariant (b)). And \( E_\lambda(T) = \ker N \subseteq \ker N^n \).
 
-(c) \( (\Leftarrow) \) If \( \lambda \) is an eigenvalue, then \( E_\lambda(T) \ne \{\0\} \) (@thm-eigenvalue-characterizations), and \( E_\lambda(T) \subseteq G_\lambda(T) \) by (b). \( (\Rightarrow) \) If \( \v \in G_\lambda(T) \) is non-zero, take \( k \ge 1 \) least with \( N^k\v = \0 \), which exists by the definition of \( G_\lambda(T) \) and @thm-well-ordering. Then \( \w = N^{k-1}\v \ne \0 \) by minimality of \( k \) (for \( k = 1 \) this reads \( \w = \v \ne \0 \)), while \( N\w = N^k\v = \0 \). So \( \w \in \ker N \) is non-zero and \( \lambda \) is an eigenvalue.
+(c) \( (\impby) \) If \( \lambda \) is an eigenvalue, then \( E_\lambda(T) \ne \{\0\} \) (@thm-eigenvalue-characterizations), and \( E_\lambda(T) \subseteq G_\lambda(T) \) by (b). \( (\imp) \) If \( \v \in G_\lambda(T) \) is non-zero, take \( k \ge 1 \) least with \( N^k\v = \0 \), which exists by the definition of \( G_\lambda(T) \) and @thm-well-ordering. Then \( \w = N^{k-1}\v \ne \0 \) by minimality of \( k \) (for \( k = 1 \) this reads \( \w = \v \ne \0 \)), while \( N\w = N^k\v = \0 \). So \( \w \in \ker N \) is non-zero and \( \lambda \) is an eigenvalue.
 
 (d) This is the computation just made: \( \w = N^{k-1}\v \) is non-zero and lies in \( \ker N = E_\lambda(T) \).
 :::
