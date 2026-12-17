@@ -104,9 +104,43 @@
 \sms@take\Lin\NewDocumentCommand{\Lin}{mm}{\mathcal{L}(#1, #2)}  % sym:la.linmaps
 \sms@take\Span\NewDocumentCommand{\Span}{}{\operatorname{span}}  % sym:la.span
 \sms@take\im\NewDocumentCommand{\im}{}{\operatorname{im}}  % sym:la.image
+\sms@take\rank\NewDocumentCommand{\rank}{}{\operatorname{rank}}  % sym:la.rank
+\sms@take\nullity\NewDocumentCommand{\nullity}{}{\operatorname{nullity}}  % sym:la.nullity
+\sms@take\tr\NewDocumentCommand{\tr}{}{\operatorname{tr}}  % sym:la.trace
+\sms@take\diag\NewDocumentCommand{\diag}{}{\operatorname{diag}}  % sym:la.diag
+\sms@take\adj\NewDocumentCommand{\adj}{}{\operatorname{adj}}  % sym:la.adjugate
+\sms@take\col\NewDocumentCommand{\col}{}{\operatorname{col}}  % sym:la.colspace
+\sms@take\row\NewDocumentCommand{\row}{}{\operatorname{row}}  % sym:la.rowspace
+\sms@take\nul\NewDocumentCommand{\nul}{}{\operatorname{nul}}  % sym:la.nullspace
+\sms@take\spec\NewDocumentCommand{\spec}{}{\operatorname{spec}}  % sym:la.spectrum
+\sms@take\sgn\NewDocumentCommand{\sgn}{}{\operatorname{sgn}}  % sym:la.sign
+\sms@take\codim\NewDocumentCommand{\codim}{}{\operatorname{codim}}  % sym:la.codim
+\sms@take\ev\NewDocumentCommand{\ev}{}{\operatorname{ev}}  % sym:la.eval
+\sms@take\vecop\NewDocumentCommand{\vecop}{}{\operatorname{vec}}  % sym:la.vec
+\sms@take\fl\NewDocumentCommand{\fl}{}{\operatorname{fl}}  % sym:la.float
+\sms@take\conv\NewDocumentCommand{\conv}{}{\operatorname{conv}}  % sym:la.convex-hull
+\sms@take\vol\NewDocumentCommand{\vol}{}{\operatorname{vol}}  % sym:la.volume
+\sms@take\GL\NewDocumentCommand{\GL}{}{\operatorname{GL}}  % sym:la.group-gl
+\sms@take\SL\NewDocumentCommand{\SL}{}{\operatorname{SL}}  % sym:la.group-sl
+\sms@take\Orth\NewDocumentCommand{\Orth}{}{\operatorname{O}}  % sym:la.group-o
+\sms@take\SO\NewDocumentCommand{\SO}{}{\operatorname{SO}}  % sym:la.group-so
+\sms@take\Unit\NewDocumentCommand{\Unit}{}{\operatorname{U}}  % sym:la.group-u
+\sms@take\Sp\NewDocumentCommand{\Sp}{}{\operatorname{Sp}}  % sym:la.group-sp
+\sms@take\Hom\NewDocumentCommand{\Hom}{}{\operatorname{Hom}}  % sym:la.hom
+\sms@take\End\NewDocumentCommand{\End}{}{\operatorname{End}}  % sym:la.end
+\sms@take\Sym\NewDocumentCommand{\Sym}{}{\operatorname{Sym}}  % sym:la.sym-power
+\sms@take\uinorm\NewDocumentCommand{\uinorm}{m}{\left\lvert\!\left\lvert\!\left\lvert #1 \right\rvert\!\right\rvert\!\right\rvert}  % sym:la.uinorm
+\sms@take\coord\NewDocumentCommand{\coord}{mm}{[#1]_{#2}}  % sym:la.coord
+\sms@take\mtx\NewDocumentCommand{\mtx}{mmm}{[#1]_{#2}^{#3}}  % sym:la.matrix-rep
 % --- analysis
-\sms@take\evalat\NewDocumentCommand{\evalat}{mmm}{\left. #1 \right|_{#2}^{#3}}  % sym:analysis.evaluated-at
+\sms@take\evalat\NewDocumentCommand{\evalat}{mmm}{\left[ #1 \right]_{#2}^{#3}}  % sym:analysis.evaluated-at
+\sms@take\esssup\NewDocumentCommand{\esssup}{}{\operatorname*{ess\,sup}}  % sym:analysis.esssup
+\sms@take\osc\NewDocumentCommand{\osc}{}{\operatorname{osc}}  % sym:analysis.osc
 % --- topology
 \sms@take\clos\NewDocumentCommand{\clos}{m}{\overline{#1}}  % sym:top.closure
 \sms@take\interior\NewDocumentCommand{\interior}{m}{\operatorname{int}(#1)}  % sym:top.interior
+\sms@take\bdry\NewDocumentCommand{\bdry}{m}{\operatorname{bd}(#1)}  % sym:top.boundary
+\sms@take\dist\NewDocumentCommand{\dist}{}{\operatorname{dist}}  % sym:top.dist
+\sms@take\diam\NewDocumentCommand{\diam}{}{\operatorname{diam}}  % sym:top.diam
+\sms@take\supp\NewDocumentCommand{\supp}{}{\operatorname{supp}}  % sym:top.supp
 \endinput
