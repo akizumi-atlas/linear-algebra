@@ -41,7 +41,8 @@
 \sms@take\defiff\NewDocumentCommand{\defiff}{}{\mathrel{:\Longleftrightarrow}}  % sym:logic.def-iff
 \sms@take\subst\NewDocumentCommand{\subst}{mmm}{#1[#3/#2]}  % sym:logic.subst
 % --- sets
-\sms@take\setlist\NewDocumentCommand{\setlist}{m}{\{#1\}}  % sym:set.roster
+\NewDocumentCommand{\sms@math@setlist}{m}{\{#1\}}  % sym:set.roster
+\AtBeginDocument{\ifdefined\setlist\let\sms@text@setlist\setlist\else\def\sms@text@setlist{\PackageError{sms}{\string\setlist\space outside math needs enumitem}{}}\fi\DeclareRobustCommand{\setlist}{\ifmmode\expandafter\sms@math@setlist\else\expandafter\sms@text@setlist\fi}}
 \sms@take\setb\NewDocumentCommand{\setb}{mm}{\{\, #1 : #2 \,\}}  % sym:set.builder
 \sms@take\compl\NewDocumentCommand{\compl}{m}{#1^{\complsym}}  % sym:set.complement
 \sms@take\symdiff\NewDocumentCommand{\symdiff}{}{\mathbin{\triangle}}  % sym:set.symdiff
