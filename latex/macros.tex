@@ -2,7 +2,7 @@
 % STANDARD-MATH-SYMBOLS
 % ======================================================================================
 % The series' notation registry (standard-math-symbols). latex/sms.sty and
-% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols 7f55533,
+% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols f9eebe1,
 % 2026-12-17); refresh both together, never edit them here. The PDF loads sms.sty; the
 % website reads sms-mathjax.json because this file loads sms (build/macros.py).
 % Every name sms defines belongs to the registry: do not define it again below, or the PDF
@@ -12,6 +12,10 @@
 % \Span, \im, \id, \dd, \td, \pd, \norm, \abs, \powerset, \card, \interior, \tp, \inner,
 % \conj; and, in conflict with the registry or duplicates, \closure (now \clos), \defeq
 % (now \coloneqq), \diff, \ip, \pdd, \tdd, \hc, \spn, \img.
+% Since f9eebe1 sms also owns the operators (\tr \rank \nullity \col \row \nul \adj \diag
+% \sgn \spec \codim \vol \conv \ev \vecop \fl), the groups and spaces (\GL \SL \Orth \SO \Unit
+% \Sp \Hom \End \Sym), \coord, \mtx and \uinorm, removed here; \ker (LaTeX's own), \limi,
+% \limz, \boundary (now \bdry), \charp, \Mat and \Alt were retired unused.
 \usepackage{sms}
 
 \def \sA {\mathcal{A}}
@@ -194,21 +198,6 @@
 \def\distWishart{\operatorname{Wishart}}
 \def\distInvWishart{\operatorname{InvWishart}}
 
-% Linear algebra
-\def\tr{\operatorname{tr}}
-\def\rank{\operatorname{rank}}
-\def\nullity{\operatorname{nullity}}
-\def\col{\operatorname{col}}
-\def\row{\operatorname{row}}
-\def\nul{\operatorname{nul}}
-\def\ker{\operatorname{ker}}
-\def\adj{\operatorname{adj}}
-\def\diag{\operatorname{diag}}
-
-% ======================================================================================
-% NUMBER SETS
-% ======================================================================================
-
 % ======================================================================================
 % VECTOR NOTATION
 % ======================================================================================
@@ -286,30 +275,6 @@
 \providecommand{\expect}[1]{\langle #1 \rangle}
 
 % ======================================================================================
-% ANALYSIS AND CALCULUS
-% ======================================================================================
-
-% Limits
-\providecommand{\limi}[1]{\lim_{#1 \to \infty}}
-\providecommand{\limz}[1]{\lim_{#1 \to 0}}
-
-% ======================================================================================
-% LINEAR ALGEBRA
-% ======================================================================================
-
-% Matrix operations
-\providecommand{\tr}{\text{tr}}              % Trace
-\providecommand{\rank}{\text{rank}}          % Rank
-\providecommand{\nullity}{\text{nullity}}    % Nullity
-\providecommand{\col}{\text{col}}            % Column space
-\providecommand{\row}{\text{row}}            % Row space
-\providecommand{\nul}{\text{nul}}            % Null space
-
-% Vector operations
-\providecommand{\uinorm}[1]{\left|\!\left|\!\left| #1 \right|\!\right|\!\right|}
-\providecommand{\fl}{\operatorname{fl}}
-
-% ======================================================================================
 % PROBABILITY AND STATISTICS
 % ======================================================================================
 
@@ -322,19 +287,6 @@
 % Distributions
 \providecommand{\Normal}[2]{\mathcal{N}\left( #1, #2 \right)}
 \providecommand{\Uniform}[2]{\text{Uniform}\left( #1, #2 \right)}
-
-% ======================================================================================
-% SET THEORY
-% ======================================================================================
-
-% Set operations
-
-% ======================================================================================
-% TOPOLOGY
-% ======================================================================================
-
-% Topology notation
-\providecommand{\boundary}[1]{\partial #1}
 
 % ======================================================================================
 % CONVENIENCE SHORTCUTS
@@ -351,32 +303,3 @@
 
 % Roman (upright) text in math mode
 \providecommand{\rom}[1]{\mathrm{#1}}
-
-% ======================================================================================
-% COMMON MATHEMATICAL CONSTANTS
-% ======================================================================================
-
-% ======================================================================================
-% BOOK-WIDE LINEAR ALGEBRA NOTATION (see authoring/NOTATION.md)
-% ======================================================================================
-\def\sgn{\operatorname{sgn}}
-\def\spec{\operatorname{spec}}
-\def\Hom{\operatorname{Hom}}
-\def\End{\operatorname{End}}
-\def\GL{\operatorname{GL}}
-\def\SL{\operatorname{SL}}
-\def\Orth{\operatorname{O}}
-\def\SO{\operatorname{SO}}
-\def\Unit{\operatorname{U}}
-\def\Sp{\operatorname{Sp}}
-\def\codim{\operatorname{codim}}
-\def\Sym{\operatorname{Sym}}
-\def\Alt{\operatorname{Alt}}
-\def\vol{\operatorname{vol}}
-\def\conv{\operatorname{conv}}
-\def\Mat{\operatorname{M}}
-\def\charp{p}
-\providecommand{\coord}[2]{[#1]_{#2}}
-\providecommand{\mtx}[3]{[#1]_{#2}^{#3}}
-\def\ev{\operatorname{ev}}
-\def\vecop{\operatorname{vec}}
