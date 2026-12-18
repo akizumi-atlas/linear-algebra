@@ -2,7 +2,7 @@
 % STANDARD-MATH-SYMBOLS
 % ======================================================================================
 % The series' notation registry (standard-math-symbols). latex/sms.sty and
-% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols 85c45b5,
+% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols 9bd0920,
 % 2026-12-18); refresh both together, never edit them here. The PDF loads sms.sty; the
 % website reads sms-mathjax.json because this file loads sms (build/macros.py).
 % Every name sms defines belongs to the registry: do not define it again below, or the PDF
@@ -18,6 +18,10 @@
 % \limz, \boundary (now \bdry), \charp, \Mat and \Alt were retired unused.
 % Since 85c45b5 the space of linear maps is \Lin{V, W}, with \Lin{V} for the operators on
 % V (was \cL(V, W), \cL(V)); \cL stays the script letter, as in \cL_G(V, W) (Ch 23).
+% Vectors are typed by what they are (math-atlas 02): \cvec{x} for a coordinate vector in
+% F^n (bold, Greek too: \cvec{\lambda}), \elem{v} for an element of an abstract space
+% (plain). The single-letter bold macros \a ... \z and \0 below are being retired chapter by
+% chapter; matrices \A ... \Z stay bold.
 \usepackage{sms}
 
 % Number sets. \mathbb (amssymb/msbm10), not bbm's \mathbb: bbm ships no Type 1 face in

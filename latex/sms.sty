@@ -26,6 +26,34 @@
 \newcommand{\uppartial}{\sms@partialwarn\partial}
 \AtBeginDocument{\@ifpackageloaded{unicode-math}{\renewcommand{\uppartial}{\symup{\partial}}}{}}
 
+% --- 手寫定義：defs/cvec
+% \cvec 的 LaTeX 實作。拉丁字母與數字用 \mathbf（直立粗體）；希臘字母 \mathbf 管不到，
+% 所以：載入 unicode-math 時用 \symbfup；否則若有 upgreek，就在參數裡把 \lambda 等換成
+% \uplambda 等，再用 \bm（沒有就用 \boldsymbol）加粗。沒有 upgreek 時希臘字母是斜的粗體。
+% MathJax 的 \mathbf 和 Typst 的 upright(bold(..)) 本來就會把希臘字母排成直立粗體。
+\def\sms@cvec@greek{}
+\def\sms@cvec#1{\mathbf{#1}}
+\AtBeginDocument{%
+  \ifdefined\symbfup
+    \gdef\sms@cvec#1{\symbfup{#1}}%
+  \else
+    \ifdefined\upalpha
+      \gdef\sms@cvec@greek{%
+        \let\alpha\upalpha \let\beta\upbeta \let\gamma\upgamma \let\delta\updelta
+        \let\epsilon\upepsilon \let\varepsilon\upvarepsilon \let\zeta\upzeta \let\eta\upeta
+        \let\theta\uptheta \let\vartheta\upvartheta \let\iota\upiota \let\kappa\upkappa
+        \let\lambda\uplambda \let\mu\upmu \let\nu\upnu \let\xi\upxi \let\pi\uppi
+        \let\varpi\upvarpi \let\rho\uprho \let\varrho\upvarrho \let\sigma\upsigma
+        \let\varsigma\upvarsigma \let\tau\uptau \let\upsilon\upupsilon \let\phi\upphi
+        \let\varphi\upvarphi \let\chi\upchi \let\psi\uppsi \let\omega\upomega}%
+    \fi
+    \ifdefined\bm
+      \gdef\sms@cvec#1{{\sms@cvec@greek\bm{\mathbf{#1}}}}%
+    \else
+      \gdef\sms@cvec#1{{\sms@cvec@greek\boldsymbol{\mathbf{#1}}}}%
+    \fi
+  \fi}
+
 % --- logic
 \sms@take\limp\NewDocumentCommand{\limp}{}{\mathrel{\to}}  % sym:logic.imp
 \sms@take\liff\NewDocumentCommand{\liff}{}{\mathrel{\leftrightarrow}}  % sym:logic.iff
@@ -92,7 +120,7 @@
 \sms@take\td\NewDocumentCommand{\td}{mm}{\frac{\dd #1}{\dd #2}}  % sym:calc.deriv
 \sms@take\pderiv\NewDocumentCommand{\pderiv}{mm}{\frac{\pd #1}{\pd #2}}  % sym:calc.pderiv
 % --- linalg
-\sms@take\cvec\NewDocumentCommand{\cvec}{m}{\mathbf{#1}}  % sym:la.cvec
+\sms@take\cvec\NewDocumentCommand{\cvec}{m}{\sms@cvec{#1}}  % sym:la.cvec
 \sms@take\elem\NewDocumentCommand{\elem}{m}{#1}  % sym:la.elem
 \DeclareDocumentCommand{\O}{}{\mathbf{O}}  % sym:la.zero-matrix
 \sms@take\tp\NewDocumentCommand{\tp}{}{^{\top}}  % sym:la.transpose
