@@ -88,7 +88,7 @@ This is a dimension formula, so we start from the smallest subspace, \( U \), ta
 :::
 
 ::: {.proof}
-Since \( U \) is a subspace of the finite-dimensional space \( V \), it has a basis \( (\u_1, \dots, \u_m) \) (@thm-subspace-dimension, @cor-basis-existence), and by the Basis Extension Theorem (@thm-basis-extension) it extends to a basis \( \sB = (\u_1, \dots, \u_m, \v_{m+1}, \dots, \v_n) \) of \( V \), where \( n = \dim V \). Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \sB \) (@thm-dual-basis).
+Since \( U \) is a subspace of the finite-dimensional space \( V \), it has a basis \( (\u_1, \dots, \u_m) \) (@thm-subspace-dimension, @cor-basis-existence), and by the Basis Extension Theorem (@thm-basis-extension) it extends to a basis \( \cB = (\u_1, \dots, \u_m, \v_{m+1}, \dots, \v_n) \) of \( V \), where \( n = \dim V \). Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \cB \) (@thm-dual-basis).
 
 *The \( \varphi_j \) with \( j > m \) lie in \( U^{0} \).* Let \( j > m \) and \( \u \in U \), say \( \u = a_1\u_1 + \dots + a_m\u_m \). By @thm-linear-combination, \( \varphi_j(\u) = \sum_{i=1}^{m} a_i\varphi_j(\u_i) = 0 \), since \( \varphi_j(\u_i) = \delta_{ji} = 0 \) for \( i \le m < j \).
 

@@ -97,7 +97,7 @@ There is no complex number in sight, so we put one there. Fix an orthonormal bas
 :::
 
 ::: {.proof}
-Let \( n = \dim V \ge 1 \). By @thm-gram-schmidt, \( V \) has an orthonormal basis \( \sB \); put \( \A = \mtx{T}{\sB}{\sB} \in M_n(\nR) \). By @thm-matrix-of-adjoint and @def-self-adjoint, \( \A^{*} = \A \), and since \( \A \) is real this says \( \A\tp = \A \).
+Let \( n = \dim V \ge 1 \). By @thm-gram-schmidt, \( V \) has an orthonormal basis \( \cB \); put \( \A = \mtx{T}{\cB}{\cB} \in M_n(\nR) \). By @thm-matrix-of-adjoint and @def-self-adjoint, \( \A^{*} = \A \), and since \( \A \) is real this says \( \A\tp = \A \).
 
 Now read \( \A \) as an element of \( M_n(\nC) \), acting on \( \nC^n \) with the standard inner product; this is the extension of the real map \( T_{\A} \) to the complexification \( (\nR^n)_{\nC} = \nC^n \), which acts on \( \x + i\y \) by \( \A\x + i\A\y \) (Chapter 9, Section 2). Because \( \A \) is real and symmetric, \( \A^{*} = \conj{\A}\tp = \A\tp = \A \), so \( T_{\A} \) is self-adjoint as an operator on \( \nC^n \) (@thm-matrix-of-adjoint again, the standard basis of \( \nC^n \) being orthonormal).
 
@@ -315,7 +315,7 @@ Determine which of the following operators are self-adjoint. Justify your answer
 3. \( T_{\C} \) on \( \nR^3 \), \( \C = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 1 & 3 \\ 0 & 3 & 1 \end{pmatrix} \), standard inner product.
 4. \( S^{*}S \), for an arbitrary \( S \in \Lin{V, W} \) between finite-dimensional inner product spaces.
 5. \( P_U - P_{U^{\perp}} \), for a subspace \( U \) of a finite-dimensional \( V \).
-6. \( T(x_1, x_2) = (x_2, x_1) \) on \( \nR^2 \) with the standard inner product, whose matrix in the basis \( \sC = ((1, 0), (1, 2)) \) is \( \begin{pmatrix} -\tfrac12 & \tfrac32 \\ \tfrac12 & \tfrac12 \end{pmatrix} \), which is not symmetric.
+6. \( T(x_1, x_2) = (x_2, x_1) \) on \( \nR^2 \) with the standard inner product, whose matrix in the basis \( \cC = ((1, 0), (1, 2)) \) is \( \begin{pmatrix} -\tfrac12 & \tfrac32 \\ \tfrac12 & \tfrac12 \end{pmatrix} \), which is not symmetric.
 :::
 ::::
 
@@ -330,7 +330,7 @@ Determine which of the following operators are self-adjoint. Justify your answer
 
 (e) Self-adjoint. Each of \( P_U \) and \( P_{U^{\perp}} \) is self-adjoint (@exm-self-adjoint-tests (d)), and by @thm-adjoint-properties (a) and (b) the difference of self-adjoint operators is self-adjoint: \( (P_U - P_{U^{\perp}})^{*} = P_U^{*} - P_{U^{\perp}}^{*} = P_U - P_{U^{\perp}} \).
 
-(f) Self-adjoint, in spite of the non-symmetric matrix. The basis \( \sC \) is **not** orthonormal — \( \inner{(1,0)}{(1,2)} = 1 \ne 0 \) — so @thm-matrix-of-adjoint does not apply to it, and the shape of \( \mtx{T}{\sC}{\sC} \) says nothing either way. Test the definition instead: for \( \x, \y \in \nR^2 \),
+(f) Self-adjoint, in spite of the non-symmetric matrix. The basis \( \cC \) is **not** orthonormal — \( \inner{(1,0)}{(1,2)} = 1 \ne 0 \) — so @thm-matrix-of-adjoint does not apply to it, and the shape of \( \mtx{T}{\cC}{\cC} \) says nothing either way. Test the definition instead: for \( \x, \y \in \nR^2 \),
 \[
 \inner{T\x}{\y} = x_2y_1 + x_1y_2 = \inner{\x}{T\y} ,
 \]

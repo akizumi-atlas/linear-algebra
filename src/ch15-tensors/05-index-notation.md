@@ -4,7 +4,7 @@ Outside mathematics, a tensor is usually not a vector in \( T^{p}_{q}(V) \) at a
 
 ## Components, upstairs and downstairs
 
-Fix a finite-dimensional \( V \) over \( F \) with \( n = \dim V \ge 1 \), an ordered basis \( \sB = (\v_1, \dots, \v_n) \), and its dual basis \( \sB^{*} = (\varphi^1, \dots, \varphi^n) \), characterized by \( \varphi^i(\v_j) = \delta^i_j \) (@def-dual-basis). By @thm-tensor-basis, the \( n^{p+q} \) tensors
+Fix a finite-dimensional \( V \) over \( F \) with \( n = \dim V \ge 1 \), an ordered basis \( \cB = (\v_1, \dots, \v_n) \), and its dual basis \( \cB^{*} = (\varphi^1, \dots, \varphi^n) \), characterized by \( \varphi^i(\v_j) = \delta^i_j \) (@def-dual-basis). By @thm-tensor-basis, the \( n^{p+q} \) tensors
 \[
 \v_{i_1} \otimes \dots \otimes \v_{i_p} \otimes \varphi^{j_1} \otimes \dots \otimes \varphi^{j_q}
 \]
@@ -13,7 +13,7 @@ form a basis of \( T^{p}_{q}(V) \), so every tensor has unique coordinates in it
 ::: {#def-tensor-components}
 [Components of a tensor]
 
-Let \( t \in T^{p}_{q}(V) \). The **components of \( t \) in the basis \( \sB \)** are the unique scalars \( T^{i_1 \dots i_p}_{j_1 \dots j_q} \in F \), for \( 1 \le i_1, \dots, i_p, j_1, \dots, j_q \le n \), with
+Let \( t \in T^{p}_{q}(V) \). The **components of \( t \) in the basis \( \cB \)** are the unique scalars \( T^{i_1 \dots i_p}_{j_1 \dots j_q} \in F \), for \( 1 \le i_1, \dots, i_p, j_1, \dots, j_q \le n \), with
 \[
 t = \sum T^{i_1 \dots i_p}_{j_1 \dots j_q}\;
 \v_{i_1} \otimes \dots \otimes \v_{i_p} \otimes \varphi^{j_1} \otimes \dots \otimes \varphi^{j_q},
@@ -32,8 +32,8 @@ and the evaluation of a functional on a vector is \( \xi(\v) = \xi_i v^i \). The
 
 **Examples.**
 
-1. **Type \( (1,1) \): an operator.** If \( t \in T^1_1(V) \) corresponds to \( S \in \Lin{V} \) under @thm-tensor-hom-iso, then \( T^i_j \) is the \( (i, j) \) entry of \( \mtx{S}{\sB}{\sB} \): the tensor \( \v_i \otimes \varphi^j \) is the operator \( \u \mapsto \varphi^j(\u)\v_i \), whose matrix is \( \E_{ij} \). Upper index = row, lower index = column.
-2. **Type \( (0,2) \): a bilinear form.** If \( t \in T^0_2(V) \) corresponds to the bilinear form \( \beta \) (@prp-dual-of-tensor and @exr-contraction-and-trace-b3), then \( T_{ij} = \beta(\v_i, \v_j) \), which is the Gram matrix \( \mtx{\beta}{\sB}{\sB} \) of @def-form-matrix. Both indices downstairs.
+1. **Type \( (1,1) \): an operator.** If \( t \in T^1_1(V) \) corresponds to \( S \in \Lin{V} \) under @thm-tensor-hom-iso, then \( T^i_j \) is the \( (i, j) \) entry of \( \mtx{S}{\cB}{\cB} \): the tensor \( \v_i \otimes \varphi^j \) is the operator \( \u \mapsto \varphi^j(\u)\v_i \), whose matrix is \( \E_{ij} \). Upper index = row, lower index = column.
+2. **Type \( (0,2) \): a bilinear form.** If \( t \in T^0_2(V) \) corresponds to the bilinear form \( \beta \) (@prp-dual-of-tensor and @exr-contraction-and-trace-b3), then \( T_{ij} = \beta(\v_i, \v_j) \), which is the Gram matrix \( \mtx{\beta}{\cB}{\cB} \) of @def-form-matrix. Both indices downstairs.
 3. **Contraction.** In components, @def-contraction-slots is "set an upper index equal to a lower one and sum". For \( t \in T^1_1(V) \),
 \[
 C^1_1(t) = T^i_i \quad \Big(= \sum_{i=1}^{n} T^i_i\Big),
@@ -46,11 +46,11 @@ The names are historically backwards, and it is worth saying so once. A *contrav
 
 ## How the components change
 
-Let \( \sB = (\v_1, \dots, \v_n) \) and \( \sB' = (\v'_1, \dots, \v'_n) \) be two ordered bases, and let
+Let \( \cB = (\v_1, \dots, \v_n) \) and \( \cB' = (\v'_1, \dots, \v'_n) \) be two ordered bases, and let
 \[
-\P = \mtx{\id}{\sB'}{\sB} = (p^i_j)
+\P = \mtx{\id}{\cB'}{\cB} = (p^i_j)
 \]
-be the change-of-coordinates matrix from \( \sB' \) to \( \sB \) (@def-change-of-coordinates-matrix), whose \( j \)-th column is \( \coord{\v'_j}{\sB} \). That is,
+be the change-of-coordinates matrix from \( \cB' \) to \( \cB \) (@def-change-of-coordinates-matrix), whose \( j \)-th column is \( \coord{\v'_j}{\cB} \). That is,
 \[
 \v'_j = \sum_{i=1}^{n} p^i_j\,\v_i ,
 \]
@@ -61,11 +61,11 @@ The dual bases move by the inverse matrix. This is the one computation the whole
 ::: {#lem-dual-basis-transforms}
 [Dual Bases Move by the Inverse Matrix]
 
-With the notation above, \( \displaystyle (\varphi')^{k} = \sum_{l=1}^{n} q^{k}_{l}\,\varphi^{l} \) for each \( k \), where \( (\varphi')^{1}, \dots, (\varphi')^{n} \) is the dual basis of \( \sB' \) supplied by @thm-dual-basis.
+With the notation above, \( \displaystyle (\varphi')^{k} = \sum_{l=1}^{n} q^{k}_{l}\,\varphi^{l} \) for each \( k \), where \( (\varphi')^{1}, \dots, (\varphi')^{n} \) is the dual basis of \( \cB' \) supplied by @thm-dual-basis.
 :::
 
 ::: {.proof}
-Both sides are linear maps on \( V \), so by the uniqueness clause of @thm-linear-transform-basis it is enough to check that they agree at each vector of the basis \( \sB' \). By @def-dual-basis the left side gives \( (\varphi')^{k}(\v'_j) = \delta^k_j \). The right side gives
+Both sides are linear maps on \( V \), so by the uniqueness clause of @thm-linear-transform-basis it is enough to check that they agree at each vector of the basis \( \cB' \). By @def-dual-basis the left side gives \( (\varphi')^{k}(\v'_j) = \delta^k_j \). The right side gives
 \[
 \sum_{l} q^k_l\,\varphi^l\Big(\sum_i p^i_j\v_i\Big)
 = \sum_{l}\sum_{i} q^k_l\,p^i_j\,\delta^l_i
@@ -79,7 +79,7 @@ So the dual basis vectors carry the entries of \( \P^{-1} \), while the basis ve
 ::: {#thm-tensor-transformation-law}
 [Transformation Law for Components]
 
-Let \( t \in T^{p}_{q}(V) \) have components \( T^{i_1 \dots i_p}_{j_1 \dots j_q} \) in \( \sB \) and \( (T')^{k_1 \dots k_p}_{l_1 \dots l_q} \) in \( \sB' \), and let \( \P = (p^i_j) \) and \( \Q = \P^{-1} = (q^i_j) \) be as above. Then, with the summation convention,
+Let \( t \in T^{p}_{q}(V) \) have components \( T^{i_1 \dots i_p}_{j_1 \dots j_q} \) in \( \cB \) and \( (T')^{k_1 \dots k_p}_{l_1 \dots l_q} \) in \( \cB' \), and let \( \P = (p^i_j) \) and \( \Q = \P^{-1} = (q^i_j) \) be as above. Then, with the summation convention,
 \[
 \begin{aligned}
 (T')^{k_1 \dots k_p}_{l_1 \dots l_q}
@@ -136,18 +136,18 @@ The classical definition turns the theorem into a definition: a tensor *is* a ru
 ::: {#def-classical-tensor}
 [Classical tensor]
 
-Let \( V \) be a vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( p, q \ge 0 \). A **classical tensor of type \( (p, q) \)** on \( V \) is a rule \( \sB \mapsto A_{\sB} \) assigning to **every** ordered basis \( \sB \) of \( V \) an array
+Let \( V \) be a vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( p, q \ge 0 \). A **classical tensor of type \( (p, q) \)** on \( V \) is a rule \( \cB \mapsto A_{\cB} \) assigning to **every** ordered basis \( \cB \) of \( V \) an array
 \[
-A_{\sB} = \big(A^{i_1 \dots i_p}_{j_1 \dots j_q}\big)
+A_{\cB} = \big(A^{i_1 \dots i_p}_{j_1 \dots j_q}\big)
 \]
-of \( n^{p+q} \) scalars, such that for **any two** ordered bases \( \sB, \sB' \), with \( \P = \mtx{\id}{\sB'}{\sB} \) and \( \Q = \P^{-1} \),
+of \( n^{p+q} \) scalars, such that for **any two** ordered bases \( \cB, \cB' \), with \( \P = \mtx{\id}{\cB'}{\cB} \) and \( \Q = \P^{-1} \),
 \[
 \begin{aligned}
-(A_{\sB'})^{k_1 \dots k_p}_{l_1 \dots l_q}
+(A_{\cB'})^{k_1 \dots k_p}_{l_1 \dots l_q}
 &= q^{k_1}_{i_1} \cdots q^{k_p}_{i_p} \\
 &\qquad \times\;
 p^{j_1}_{l_1} \cdots p^{j_q}_{l_q}\;
-(A_{\sB})^{i_1 \dots i_p}_{j_1 \dots j_q} .
+(A_{\cB})^{i_1 \dots i_p}_{j_1 \dots j_q} .
 \end{aligned}
 \]
 :::
@@ -157,26 +157,26 @@ p^{j_1}_{l_1} \cdots p^{j_q}_{l_q}\;
 
 Let \( V \) be finite-dimensional over \( F \) with \( \dim V = n \ge 1 \), and let \( p, q \ge 0 \). The map sending \( t \in T^{p}_{q}(V) \) to the rule
 \[
-\sB \longmapsto \big(\text{components of } t \text{ in } \sB\big)
+\cB \longmapsto \big(\text{components of } t \text{ in } \cB\big)
 \]
 is a bijection from \( T^{p}_{q}(V) \) onto the set of classical tensors of type \( (p, q) \) on \( V \). It is linear for the entrywise operations on arrays.
 :::
 
 ::: {.idea}
-Well defined is @thm-tensor-transformation-law. Injective because a tensor is determined by its coordinates in one basis. Surjective is the only step with content, and it is short: fix one basis \( \sB_0 \), build the tensor whose components there are the given array, and then observe that its components in any other basis obey the same law as the rule's array does, starting from the same array — so the two agree.
+Well defined is @thm-tensor-transformation-law. Injective because a tensor is determined by its coordinates in one basis. Surjective is the only step with content, and it is short: fix one basis \( \cB_0 \), build the tensor whose components there are the given array, and then observe that its components in any other basis obey the same law as the rule's array does, starting from the same array — so the two agree.
 :::
 
 ::: {.proof}
 **Well defined.** If \( t \in T^p_q(V) \), its components in the various bases satisfy the required identity, by @thm-tensor-transformation-law. So the rule attached to \( t \) is a classical tensor.
 
-**Injective.** Fix a basis \( \sB_0 \). If two tensors give the same rule, they have the same components in \( \sB_0 \), hence are equal, since coordinates in the basis of @thm-tensor-basis are unique (@thm-unique-representation).
+**Injective.** Fix a basis \( \cB_0 \). If two tensors give the same rule, they have the same components in \( \cB_0 \), hence are equal, since coordinates in the basis of @thm-tensor-basis are unique (@thm-unique-representation).
 
-**Surjective.** Let \( \sB \mapsto A_{\sB} \) be a classical tensor. Fix an ordered basis \( \sB_0 = (\v_1, \dots, \v_n) \) with dual basis \( (\varphi^1, \dots, \varphi^n) \), and define
+**Surjective.** Let \( \cB \mapsto A_{\cB} \) be a classical tensor. Fix an ordered basis \( \cB_0 = (\v_1, \dots, \v_n) \) with dual basis \( (\varphi^1, \dots, \varphi^n) \), and define
 \[
-t \coloneqq (A_{\sB_0})^{i_1 \dots i_p}_{j_1 \dots j_q}\;
+t \coloneqq (A_{\cB_0})^{i_1 \dots i_p}_{j_1 \dots j_q}\;
 \v_{i_1} \otimes \dots \otimes \varphi^{j_q} \;\in\; T^p_q(V),
 \]
-so that the components of \( t \) in \( \sB_0 \) are exactly \( A_{\sB_0} \). Let \( \sB' \) be any other ordered basis and put \( \P = \mtx{\id}{\sB'}{\sB_0} \). By @thm-tensor-transformation-law the components of \( t \) in \( \sB' \) are obtained from \( A_{\sB_0} \) by the law with this \( \P \); by @def-classical-tensor, \( A_{\sB'} \) is obtained from \( A_{\sB_0} \) by the law with the same \( \P \). Both are the value of the same expression, so they are equal. Hence the rule attached to \( t \) is the given one.
+so that the components of \( t \) in \( \cB_0 \) are exactly \( A_{\cB_0} \). Let \( \cB' \) be any other ordered basis and put \( \P = \mtx{\id}{\cB'}{\cB_0} \). By @thm-tensor-transformation-law the components of \( t \) in \( \cB' \) are obtained from \( A_{\cB_0} \) by the law with this \( \P \); by @def-classical-tensor, \( A_{\cB'} \) is obtained from \( A_{\cB_0} \) by the law with the same \( \P \). Both are the value of the same expression, so they are equal. Hence the rule attached to \( t \) is the given one.
 
 **Linearity.** The components of \( t + ct' \) in each basis are \( A + cA' \), because coordinate maps are linear (@cor-coordinate-isomorphism).
 :::
@@ -192,16 +192,16 @@ so that the components of \( t \) in \( \sB_0 \) are exactly \( A_{\sB_0} \). Le
 ::: {.warning}
 **A matrix is not automatically a tensor.** Consider the rule that assigns to **every** ordered basis of \( V \) the same array, written as a matrix,
 \[
-\A_{\sB} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix},
+\A_{\cB} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix},
 \qquad \dim V = 2,
 \]
-read as a type \( (1,1) \) array. Take \( \sB = (\v_1, \v_2) \) and \( \sB' = (\v_1, \v_1 + \v_2) \), so that
+read as a type \( (1,1) \) array. Take \( \cB = (\v_1, \v_2) \) and \( \cB' = (\v_1, \v_1 + \v_2) \), so that
 \[
 \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},
 \qquad
 \P^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}.
 \]
-The law demands \( \A_{\sB'} = \P^{-1}\A_{\sB}\P \), which is \( \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} \), not \( \A_{\sB} \). So this rule is **not** a classical tensor of type \( (1,1) \): it is a matrix, and nothing more. The operator it describes in \( \sB \) — projection onto \( \Span(\v_1) \) along \( \Span(\v_2) \) — is a perfectly good tensor, but then its array in \( \sB' \) is the second matrix, not the first. "Write down the same numbers in every basis" is a rule, and almost never a tensor.
+The law demands \( \A_{\cB'} = \P^{-1}\A_{\cB}\P \), which is \( \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} \), not \( \A_{\cB} \). So this rule is **not** a classical tensor of type \( (1,1) \): it is a matrix, and nothing more. The operator it describes in \( \cB \) — projection onto \( \Span(\v_1) \) along \( \Span(\v_2) \) — is a perfectly good tensor, but then its array in \( \cB' \) is the second matrix, not the first. "Write down the same numbers in every basis" is a rule, and almost never a tensor.
 :::
 
 Two refinements of the same point are worth having.
@@ -237,7 +237,7 @@ Over \( \nF_2 \) it still fails: with \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \en
 ::::
 
 ::: {.solution}
-(a) They are the unique coordinates of \( t \) in the basis of @thm-tensor-basis built from \( \sB \) and \( \sB^{*} \) (@def-tensor-components). An index belonging to a \( V \)-slot goes upstairs; one belonging to a \( V^{*} \)-slot goes downstairs.
+(a) They are the unique coordinates of \( t \) in the basis of @thm-tensor-basis built from \( \cB \) and \( \cB^{*} \) (@def-tensor-components). An index belonging to a \( V \)-slot goes upstairs; one belonging to a \( V^{*} \)-slot goes downstairs.
 
 (b) An index occurring once upstairs and once downstairs in a product is summed from \( 1 \) to \( n \), with the summation sign suppressed. So \( \xi(\v) = \xi_i v^i \).
 
@@ -253,18 +253,18 @@ Over \( \nF_2 \) it still fails: with \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \en
 :::: {#exr-index-notation-b1}
 [B1: Transforming components]
 
-Let \( V \) be a \( 2 \)-dimensional space over \( \nQ \) with basis \( \sB = (\v_1, \v_2) \), and let \( \sB' = (\v_1 + \v_2,\; \v_1 + 2\v_2) \).
+Let \( V \) be a \( 2 \)-dimensional space over \( \nQ \) with basis \( \cB = (\v_1, \v_2) \), and let \( \cB' = (\v_1 + \v_2,\; \v_1 + 2\v_2) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Write down \( \P = \mtx{\id}{\sB'}{\sB} \) and \( \Q = \P^{-1} \).
-2. Let \( t \in T^1_1(V) \) have components \( T^1_1 = 1 \), \( T^1_2 = 2 \), \( T^2_1 = 3 \), \( T^2_2 = 4 \) in \( \sB \). Find its components in \( \sB' \).
-3. Let \( s \in T^0_2(V) \) have the same array \( S_{ij} \) of components in \( \sB \). Find its components in \( \sB' \), and compare with (b).
+1. Write down \( \P = \mtx{\id}{\cB'}{\cB} \) and \( \Q = \P^{-1} \).
+2. Let \( t \in T^1_1(V) \) have components \( T^1_1 = 1 \), \( T^1_2 = 2 \), \( T^2_1 = 3 \), \( T^2_2 = 4 \) in \( \cB \). Find its components in \( \cB' \).
+3. Let \( s \in T^0_2(V) \) have the same array \( S_{ij} \) of components in \( \cB \). Find its components in \( \cB' \), and compare with (b).
 4. Compute \( C^1_1(t) \) in both bases and check that the two answers agree.
 :::
 ::::
 
 ::: {.solution}
-(a) The columns of \( \P \) are the \( \sB \)-coordinates of the vectors of \( \sB' \), so
+(a) The columns of \( \P \) are the \( \cB \)-coordinates of the vectors of \( \cB' \), so
 \[
 \P = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix},
 \qquad
@@ -287,30 +287,30 @@ using @thm-two-by-two-inverse with \( \det \P = 1 \).
 \]
 The same array in the same two bases produces completely different answers, because the two objects are of different types.
 
-(d) In \( \sB \): \( T^1_1 + T^2_2 = 1 + 4 = 5 \). In \( \sB' \): \( -1 + 6 = 5 \). They agree, as they must, since @def-contraction-slots is defined without reference to a basis. (By contrast, the "trace" of the type \( (0,2) \) arrays is \( 1 + 4 = 5 \) against \( 10 + 27 = 37 \): there is no contraction of two lower indices, and summing \( S_{ii} \) is not a basis-free operation.)
+(d) In \( \cB \): \( T^1_1 + T^2_2 = 1 + 4 = 5 \). In \( \cB' \): \( -1 + 6 = 5 \). They agree, as they must, since @def-contraction-slots is defined without reference to a basis. (By contrast, the "trace" of the type \( (0,2) \) arrays is \( 1 + 4 = 5 \) against \( 10 + 27 = 37 \): there is no contraction of two lower indices, and summing \( S_{ii} \) is not a basis-free operation.)
 :::
 
 :::: {#exr-index-notation-b2}
 [B2: Tensor or not?]
 
-Let \( \dim V = 2 \). For each rule below, determine whether it is a classical tensor of the stated type. Justify your answer, using \( \sB = (\v_1, \v_2) \) and \( \sB' = (\v_2, \v_1) \) or \( \sB' = (\v_1, \v_1 + \v_2) \) where a counterexample is needed.
+Let \( \dim V = 2 \). For each rule below, determine whether it is a classical tensor of the stated type. Justify your answer, using \( \cB = (\v_1, \v_2) \) and \( \cB' = (\v_2, \v_1) \) or \( \cB' = (\v_1, \v_1 + \v_2) \) where a counterexample is needed.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Type \( (1,1) \): \( A_{\sB} = \I_2 \) for every \( \sB \).
-2. Type \( (1,1) \): \( A_{\sB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) for every \( \sB \).
-3. Type \( (0,2) \): \( A_{\sB} = \0 \) for every \( \sB \).
-4. Type \( (1,1) \): \( A_{\sB} = (\tr \M_{\sB})\I_2 \), where \( \M_{\sB} \) is the matrix in \( \sB \) of one fixed operator \( M \in \Lin{V} \).
+1. Type \( (1,1) \): \( A_{\cB} = \I_2 \) for every \( \cB \).
+2. Type \( (1,1) \): \( A_{\cB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) for every \( \cB \).
+3. Type \( (0,2) \): \( A_{\cB} = \0 \) for every \( \cB \).
+4. Type \( (1,1) \): \( A_{\cB} = (\tr \M_{\cB})\I_2 \), where \( \M_{\cB} \) is the matrix in \( \cB \) of one fixed operator \( M \in \Lin{V} \).
 :::
 ::::
 
 ::: {.solution}
 (a) Yes. The law demands \( \P^{-1}\I_2\P = \I_2 \), which holds for every invertible \( \P \). The tensor is \( \id_V \).
 
-(b) No. With \( \sB' = (\v_2, \v_1) \) we get \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \P^{-1} \), and \( \P^{-1}A\P = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \ne A \). (This is the standard non-diagonalizable matrix of Chapter 9; here it is failing a different test.)
+(b) No. With \( \cB' = (\v_2, \v_1) \) we get \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \P^{-1} \), and \( \P^{-1}A\P = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \ne A \). (This is the standard non-diagonalizable matrix of Chapter 9; here it is failing a different test.)
 
 (c) Yes. The law reads \( \0 = \P\tp\0\P \), which holds. The tensor is the zero tensor, and the zero array is the one array that is a tensor of every type.
 
-(d) Yes. By @thm-trace-similarity-invariant the scalar \( c = \tr \M_{\sB} \) is the same for every \( \sB \), so the rule is the constant rule \( c\,\I_2 \), and \( \P^{-1}(c\I_2)\P = c\I_2 \). The tensor is \( c\,\id_V \). The point of contrast with (b) is that \( c \) was itself built basis-freely.
+(d) Yes. By @thm-trace-similarity-invariant the scalar \( c = \tr \M_{\cB} \) is the same for every \( \cB \), so the rule is the constant rule \( c\,\I_2 \), and \( \P^{-1}(c\I_2)\P = c\I_2 \). The tensor is \( c\,\id_V \). The point of contrast with (b) is that \( c \) was itself built basis-freely.
 :::
 
 ### C. Going deeper
@@ -318,7 +318,7 @@ Let \( \dim V = 2 \). For each rule below, determine whether it is a classical t
 :::: {#exr-index-notation-c1}
 [C1: Contraction in indices]
 
-Let \( \dim V = n \) and let \( t \in T^{1}_{1}(V) \) have components \( T^i_j \) in \( \sB \) and \( (T')^k_l \) in \( \sB' \).
+Let \( \dim V = n \) and let \( t \in T^{1}_{1}(V) \) have components \( T^i_j \) in \( \cB \) and \( (T')^k_l \) in \( \cB' \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove directly from @thm-tensor-transformation-law that \( (T')^{k}_{k} = T^{i}_{i} \), without using @thm-trace-is-contraction.
@@ -344,7 +344,7 @@ where the inner sum is the \( (j, i) \) entry of \( \P\Q = \I_n \).
 \]
 which is the transformation law for a single upper index. So \( (U^j) \) is a classical tensor of type \( (1,0) \), and by @thm-classical-equals-modern it is a vector; it is \( C^1_1(t) \), the contraction of the first upper slot against the lower one (@def-contraction-slots).
 
-(c) Take \( n = 2 \) and \( s = \v_1 \otimes \v_1 \), so \( S^{11} = 1 \) and the other components vanish; then \( \sum_i S^{ii} = 1 \). Let \( \sB' = (\v_1 + \v_2,\ \v_2) \), so that \( \P = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \) and \( \v_1 = \v'_1 - \v'_2 \). Expanding,
+(c) Take \( n = 2 \) and \( s = \v_1 \otimes \v_1 \), so \( S^{11} = 1 \) and the other components vanish; then \( \sum_i S^{ii} = 1 \). Let \( \cB' = (\v_1 + \v_2,\ \v_2) \), so that \( \P = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \) and \( \v_1 = \v'_1 - \v'_2 \). Expanding,
 \[
 s = (\v'_1 - \v'_2) \otimes (\v'_1 - \v'_2),
 \]
@@ -354,7 +354,7 @@ so \( (S')^{11} = (S')^{22} = 1 \) and \( (S')^{12} = (S')^{21} = -1 \). Hence \
 :::: {#exr-index-notation-c2}
 [C2: Raising an index needs a form]
 
-Let \( V \) be finite-dimensional over \( F \) and let \( \beta \) be a non-degenerate bilinear form on \( V \), with components \( g_{ij} = \beta(\v_i, \v_j) \) in \( \sB \).
+Let \( V \) be finite-dimensional over \( F \) and let \( \beta \) be a non-degenerate bilinear form on \( V \), with components \( g_{ij} = \beta(\v_i, \v_j) \) in \( \cB \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that the matrix \( \G = (g_{ij}) \) is invertible, and let \( (g^{ij}) \) denote the entries of \( \G^{-1} \).
@@ -364,7 +364,7 @@ Let \( V \) be finite-dimensional over \( F \) and let \( \beta \) be a non-dege
 ::::
 
 ::: {.solution}
-(a) By @prp-nondegenerate-iff-invertible, \( \beta \) is non-degenerate exactly when \( \G = \mtx{\beta}{\sB}{\sB} \) is invertible.
+(a) By @prp-nondegenerate-iff-invertible, \( \beta \) is non-degenerate exactly when \( \G = \mtx{\beta}{\cB}{\cB} \) is invertible.
 
 (b) By @thm-change-of-basis-form, \( \G' = \P\tp\G\P \), so \( (\G')^{-1} = \P^{-1}\G^{-1}(\P\tp)^{-1} = \Q\G^{-1}\Q\tp \), that is \( (g')^{kl} = q^{k}_{i}q^{l}_{j}g^{ij} \): the inverse array carries two upper indices. Also \( (T')_{l} = p^{r}_{l}T_{r} \) by @thm-tensor-transformation-law. Hence
 \[

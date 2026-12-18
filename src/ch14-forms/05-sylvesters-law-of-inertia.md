@@ -21,7 +21,7 @@ One of the three counts is already known to be an invariant, by a result of Sect
 :::
 
 ::: {.solution}
-The count \( n_0 \). A diagonal matrix has rank equal to its number of non-zero entries, so \( n_+ + n_- = \rank\mtx{\beta}{\sB}{\sB} \), and congruence preserves rank (@thm-congruence-preserves-rank). Hence \( n_+ + n_- \) is the same for every orthogonal basis, and so is \( n_0 = n - (n_+ + n_-) \). What is **not** yet known is how that total splits into positives and negatives — which is exactly the work left for the theorem below.
+The count \( n_0 \). A diagonal matrix has rank equal to its number of non-zero entries, so \( n_+ + n_- = \rank\mtx{\beta}{\cB}{\cB} \), and congruence preserves rank (@thm-congruence-preserves-rank). Hence \( n_+ + n_- \) is the same for every orthogonal basis, and so is \( n_0 = n - (n_+ + n_-) \). What is **not** yet known is how that total splits into positives and negatives — which is exactly the work left for the theorem below.
 :::
 
 ## The law of inertia
@@ -29,7 +29,7 @@ The count \( n_0 \). A diagonal matrix has rank equal to its number of non-zero 
 ::: {#thm-sylvester-inertia}
 [Sylvester's Law of Inertia]
 
-Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) with \( \dim V = n \), and let \( \sB \) and \( \sB' \) be two orthogonal bases for \( \beta \). Let \( (n_+, n_-, n_0) \) be the numbers of positive, negative and zero diagonal entries of \( \mtx{\beta}{\sB}{\sB} \), and \( (n_+', n_-', n_0') \) the corresponding numbers for \( \mtx{\beta}{\sB'}{\sB'} \). Then
+Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) with \( \dim V = n \), and let \( \cB \) and \( \cB' \) be two orthogonal bases for \( \beta \). Let \( (n_+, n_-, n_0) \) be the numbers of positive, negative and zero diagonal entries of \( \mtx{\beta}{\cB}{\cB} \), and \( (n_+', n_-', n_0') \) the corresponding numbers for \( \mtx{\beta}{\cB'}{\cB'} \). Then
 \[
 n_+ = n_+', \qquad n_- = n_-', \qquad n_0 = n_0' .
 \]
@@ -40,12 +40,12 @@ Rank has already delivered \( n_+ + n_- = n_+' + n_-' \), so it is enough to pro
 :::
 
 ::: {.proof}
-Write \( \sB = (\v_1, \dots, \v_n) \) and \( \sB' = (\v_1', \dots, \v_n') \), and order each so that the positive entries come first, then the negative ones, then the zeros; reordering a basis does not change the three counts. Put \( d_i = q(\v_i) \) and \( d_j' = q(\v_j') \), so that
+Write \( \cB = (\v_1, \dots, \v_n) \) and \( \cB' = (\v_1', \dots, \v_n') \), and order each so that the positive entries come first, then the negative ones, then the zeros; reordering a basis does not change the three counts. Put \( d_i = q(\v_i) \) and \( d_j' = q(\v_j') \), so that
 \[
 d_1, \dots, d_{n_+} > 0, \qquad d_{n_+'+1}', \dots, d_n' \le 0 .
 \]
 
-As in the Quick check, \( n_+ + n_- = \rank\mtx{\beta}{\sB}{\sB} = \rank\mtx{\beta}{\sB'}{\sB'} = n_+' + n_-' \) by @thm-congruence-preserves-rank, and \( n_0 = n - (n_+ + n_-) \). So it suffices to prove \( n_+ = n_+' \); the other two equalities then follow.
+As in the Quick check, \( n_+ + n_- = \rank\mtx{\beta}{\cB}{\cB} = \rank\mtx{\beta}{\cB'}{\cB'} = n_+' + n_-' \) by @thm-congruence-preserves-rank, and \( n_0 = n - (n_+ + n_-) \). So it suffices to prove \( n_+ = n_+' \); the other two equalities then follow.
 
 Suppose not. Swapping the names of the two bases if necessary, we may assume \( n_+ > n_+' \). Put
 \[
@@ -54,11 +54,11 @@ U' = \Span(\v_{n_+'+1}', \dots, \v_n') ,
 \]
 so that \( \dim U = n_+ \) and \( \dim U' = n - n_+' \).
 
-*Claim: \( U \cap U' = \{\0\} \).* Let \( \v \in U \cap U' \) with \( \v \ne \0 \). Writing \( \v = \sum_{i \le n_+} c_i\v_i \) and using @eq-diagonal-quadratic-form for the basis \( \sB \), whose later coordinates of \( \v \) are zero,
+*Claim: \( U \cap U' = \{\0\} \).* Let \( \v \in U \cap U' \) with \( \v \ne \0 \). Writing \( \v = \sum_{i \le n_+} c_i\v_i \) and using @eq-diagonal-quadratic-form for the basis \( \cB \), whose later coordinates of \( \v \) are zero,
 \[
 q(\v) = \sum_{i=1}^{n_+} d_i c_i^2 > 0 ,
 \]
-because every \( d_i \) with \( i \le n_+ \) is positive, every \( c_i^2 \ge 0 \), and at least one \( c_i \ne 0 \) since \( \v \ne \0 \). Writing instead \( \v = \sum_{j > n_+'} b_j\v_j' \) and using @eq-diagonal-quadratic-form for \( \sB' \),
+because every \( d_i \) with \( i \le n_+ \) is positive, every \( c_i^2 \ge 0 \), and at least one \( c_i \ne 0 \) since \( \v \ne \0 \). Writing instead \( \v = \sum_{j > n_+'} b_j\v_j' \) and using @eq-diagonal-quadratic-form for \( \cB' \),
 \[
 q(\v) = \sum_{j = n_+'+1}^{n} d_j' b_j^2 \le 0 ,
 \]
@@ -208,7 +208,7 @@ Over \( \nR \), then, a symmetric matrix carries exactly two pieces of congruenc
 ::: {.solution}
 (a) Diagonalize the associated form in an orthogonal basis. The inertia is the triple \( (n_+, n_-, n_0) \) of numbers of positive, negative and zero diagonal entries, and the signature is the pair \( (n_+, n_-) \).
 
-(b) If \( \beta \) is a symmetric bilinear form on a finite-dimensional real vector space and \( \sB, \sB' \) are two orthogonal bases for \( \beta \), then the two matrices \( \mtx{\beta}{\sB}{\sB} \) and \( \mtx{\beta}{\sB'}{\sB'} \) have the same numbers of positive, negative and zero diagonal entries.
+(b) If \( \beta \) is a symmetric bilinear form on a finite-dimensional real vector space and \( \cB, \cB' \) are two orthogonal bases for \( \beta \), then the two matrices \( \mtx{\beta}{\cB}{\cB} \) and \( \mtx{\beta}{\cB'}{\cB'} \) have the same numbers of positive, negative and zero diagonal entries.
 
 (c) The count \( n_0 \), equivalently the sum \( n_+ + n_- \), because that sum is the rank and congruence preserves rank (@thm-congruence-preserves-rank).
 

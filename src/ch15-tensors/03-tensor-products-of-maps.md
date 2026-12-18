@@ -161,7 +161,7 @@ Now we compute. A matrix needs **ordered** bases, and \( V \otimes W \) has a ba
 ::: {#def-tensor-basis-ordering}
 [The product basis, ordered]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be an ordered basis of \( V \) and \( \sC = (\w_1, \dots, \w_q) \) an ordered basis of \( W \). Write \( \sB \otimes \sC \) for the basis \( (\v_i \otimes \w_k) \) of \( V \otimes W \) given by @thm-tensor-basis, **ordered** so that \( \v_i \otimes \w_k \) occupies position
+Let \( \cB = (\v_1, \dots, \v_n) \) be an ordered basis of \( V \) and \( \cC = (\w_1, \dots, \w_q) \) an ordered basis of \( W \). Write \( \cB \otimes \cC \) for the basis \( (\v_i \otimes \w_k) \) of \( V \otimes W \) given by @thm-tensor-basis, **ordered** so that \( \v_i \otimes \w_k \) occupies position
 \[
 (i - 1)q + k \qquad (1 \le i \le n,\ 1 \le k \le q),
 \]
@@ -179,14 +179,14 @@ Division with remainder writes every position \( 1, \dots, nq \) as \( (i-1)q + 
 Let \( V, V', W, W' \) be finite-dimensional vector spaces over \( F \) with ordered bases
 \[
 \begin{aligned}
-\sB &= (\v_1, \dots, \v_n) \text{ of } V, &\quad \sB' &= (\v'_1, \dots, \v'_m) \text{ of } V', \\
-\sC &= (\w_1, \dots, \w_q) \text{ of } W, &\quad \sC' &= (\w'_1, \dots, \w'_p) \text{ of } W' .
+\cB &= (\v_1, \dots, \v_n) \text{ of } V, &\quad \cB' &= (\v'_1, \dots, \v'_m) \text{ of } V', \\
+\cC &= (\w_1, \dots, \w_q) \text{ of } W, &\quad \cC' &= (\w'_1, \dots, \w'_p) \text{ of } W' .
 \end{aligned}
 \]
 Let \( S \in \Lin{V, V'} \) and \( T \in \Lin{W, W'} \). Then, with the orderings of @def-tensor-basis-ordering on both sides,
 \[
-\mtx{S \otimes T}{\sB \otimes \sC}{\sB' \otimes \sC'}
-= \mtx{S}{\sB}{\sB'} \otimes \mtx{T}{\sC}{\sC'} ,
+\mtx{S \otimes T}{\cB \otimes \cC}{\cB' \otimes \cC'}
+= \mtx{S}{\cB}{\cB'} \otimes \mtx{T}{\cC}{\cC'} ,
 \]
 the Kronecker product of @def-kronecker-product.
 :::
@@ -196,7 +196,7 @@ A matrix is read off column by column, and column \( (j, l) \) of the left side 
 :::
 
 ::: {.proof}
-Write \( \A = (a_{ij}) = \mtx{S}{\sB}{\sB'} \in M_{m \times n}(F) \) and \( \B = (b_{kl}) = \mtx{T}{\sC}{\sC'} \in M_{p \times q}(F) \), so that by @def-matrix-of-linear-map
+Write \( \A = (a_{ij}) = \mtx{S}{\cB}{\cB'} \in M_{m \times n}(F) \) and \( \B = (b_{kl}) = \mtx{T}{\cC}{\cC'} \in M_{p \times q}(F) \), so that by @def-matrix-of-linear-map
 \[
 S\v_j = \sum_{i=1}^{m} a_{ij}\v'_i, \qquad
 T\w_l = \sum_{k=1}^{p} b_{kl}\w'_k .
@@ -210,14 +210,14 @@ Fix \( j \) and \( l \). Using @def-tensor-of-maps and then bilinearity of \( \o
 &= \sum_{i=1}^{m}\sum_{k=1}^{p} a_{ij}b_{kl}\,(\v'_i \otimes \w'_k) .
 \end{aligned}
 \]
-By @def-tensor-basis-ordering, \( \v_j \otimes \w_l \) is the basis vector in position \( (j-1)q + l \) of \( \sB \otimes \sC \), and \( \v'_i \otimes \w'_k \) is the basis vector in position \( (i-1)p + k \) of \( \sB' \otimes \sC' \). So the displayed expansion says that the entry of \( \mtx{S \otimes T}{\sB \otimes \sC}{\sB' \otimes \sC'} \) in row \( (i-1)p + k \) and column \( (j-1)q + l \) is \( a_{ij}b_{kl} \).
+By @def-tensor-basis-ordering, \( \v_j \otimes \w_l \) is the basis vector in position \( (j-1)q + l \) of \( \cB \otimes \cC \), and \( \v'_i \otimes \w'_k \) is the basis vector in position \( (i-1)p + k \) of \( \cB' \otimes \cC' \). So the displayed expansion says that the entry of \( \mtx{S \otimes T}{\cB \otimes \cC}{\cB' \otimes \cC'} \) in row \( (i-1)p + k \) and column \( (j-1)q + l \) is \( a_{ij}b_{kl} \).
 
 By the entry formula \( (\ast) \) accompanying @def-kronecker-product, that is exactly the entry of \( \A \otimes \B \) in the same position. Every row index of an \( mp \times nq \) matrix is \( (i-1)p + k \) for exactly one pair \( (i, k) \), and every column index is \( (j-1)q + l \) for exactly one pair \( (j, l) \), so the two matrices agree in every position. This proves the theorem.
 :::
 
 **The ordering is the whole content, so it is worth being exact about it.** Suppose we had ordered the product basis the other way, putting \( \v_i \otimes \w_k \) in position \( (k-1)n + i \), so that the *second* index changes slowly. Running the proof again, the entry in row \( (k-1)m + i \) and column \( (l-1)n + j \) is still \( a_{ij}b_{kl} \), which by \( (\ast) \) is the entry of \( \B \otimes \A \) in that position. So the other ordering gives
 \[
-\mtx{T}{\sC}{\sC'} \otimes \mtx{S}{\sB}{\sB'} ,
+\mtx{T}{\cC}{\cC'} \otimes \mtx{S}{\cB}{\cB'} ,
 \]
 the Kronecker product with the factors **swapped** — not the transpose, and not the same matrix. For square factors the two answers are related exactly as @prp-kronecker-swap-similar says, by conjugating with the permutation matrix that relabels dictionary order into its reverse — which is precisely the change-of-coordinates matrix between the two orderings of the product basis. In the rectangular setting of @thm-kronecker-is-tensor the relation is not a conjugation at all: the row and column relabelings are different permutations, so \( \B \otimes \A = \P_\sigma\tp(\A \otimes \B)\P_\tau \) with two matrices, as Chapter 8 notes just after that proposition's proof.
 
@@ -225,7 +225,7 @@ the Kronecker product with the factors **swapped** — not the transpose, and no
 **Do not reverse the two factors of the basis ordering.** The theorem needs the index of the **first** tensor factor to be the slow one, matching Chapter 8's dictionary order in \( (\ast) \). With the fast and slow indices exchanged the matrix of \( S \otimes T \) is \( [T] \otimes [S] \). For \( \A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) these two differ in the \( (1,2) \) entry, which is \( a_{11}b_{12} = 1 \) in the first and \( b_{11}a_{12} = 0 \) in the second (the non-example after @def-kronecker-product).
 :::
 
-**Chapter 8's two promises, paid.** At @def-kronecker-product, Chapter 8 wrote that the symbol \( \otimes \) "anticipates the tensor product of Chapter 15, of which this is the matrix version". @thm-kronecker-is-tensor is that statement, made precise and proved: the Kronecker product of two matrices is the matrix of the tensor product of the two maps they represent, taken in the product bases. At the end of the same section, Chapter 8 wrote that the Kronecker product is "the coordinate shadow of a basis-free construction: the tensor product of linear maps, in Chapter 15, whose matrix in suitable bases is exactly \( \A \otimes \B \)", and promised that "the dictionary order in \( (\ast) \) will reappear there as an ordering of a basis \( \v_i \otimes \w_k \)". The suitable bases are \( \sB \otimes \sC \) and \( \sB' \otimes \sC' \); the dictionary order has reappeared, as @def-tensor-basis-ordering; and the shadow is cast by \( S \otimes T \). The second promise gets a sharper payment at the end of this section, where the vec identity turns out to be this same theorem applied to a space of matrices.
+**Chapter 8's two promises, paid.** At @def-kronecker-product, Chapter 8 wrote that the symbol \( \otimes \) "anticipates the tensor product of Chapter 15, of which this is the matrix version". @thm-kronecker-is-tensor is that statement, made precise and proved: the Kronecker product of two matrices is the matrix of the tensor product of the two maps they represent, taken in the product bases. At the end of the same section, Chapter 8 wrote that the Kronecker product is "the coordinate shadow of a basis-free construction: the tensor product of linear maps, in Chapter 15, whose matrix in suitable bases is exactly \( \A \otimes \B \)", and promised that "the dictionary order in \( (\ast) \) will reappear there as an ordering of a basis \( \v_i \otimes \w_k \)". The suitable bases are \( \cB \otimes \cC \) and \( \cB' \otimes \cC' \); the dictionary order has reappeared, as @def-tensor-basis-ordering; and the shadow is cast by \( S \otimes T \). The second promise gets a sharper payment at the end of this section, where the vec identity turns out to be this same theorem applied to a space of matrices.
 
 ::: {#exm-tensor-of-maps-matrix}
 [Computing with a tensor product of maps]
@@ -312,13 +312,13 @@ By @thm-image-spanned-by-basis-images, \( \im(S \otimes T) \) is spanned by the 
 \[
 S \otimes T = (S \otimes \id_W)(\id_V \otimes T),
 \]
-so \( \det(S \otimes T) = \det(S \otimes \id_W)\det(\id_V \otimes T) \) by @thm-det-operator-properties. Fix bases \( \sB \) of \( V \) and \( \sC \) of \( W \) and use the ordering of @def-tensor-basis-ordering. For each \( i \), the subspace \( \v_i \otimes W \coloneqq \Span(\v_i \otimes \w_1, \dots, \v_i \otimes \w_m) \) is carried into itself by \( \id_V \otimes T \), which acts on it as \( T \) does on \( W \); and \( V \otimes W \) is the direct sum of these \( n \) subspaces, because their bases together form the basis \( \sB \otimes \sC \). Consecutive blocks of the ordering are exactly these subspaces, so
+so \( \det(S \otimes T) = \det(S \otimes \id_W)\det(\id_V \otimes T) \) by @thm-det-operator-properties. Fix bases \( \cB \) of \( V \) and \( \cC \) of \( W \) and use the ordering of @def-tensor-basis-ordering. For each \( i \), the subspace \( \v_i \otimes W \coloneqq \Span(\v_i \otimes \w_1, \dots, \v_i \otimes \w_m) \) is carried into itself by \( \id_V \otimes T \), which acts on it as \( T \) does on \( W \); and \( V \otimes W \) is the direct sum of these \( n \) subspaces, because their bases together form the basis \( \cB \otimes \cC \). Consecutive blocks of the ordering are exactly these subspaces, so
 \[
-\mtx{\id_V \otimes T}{\sB \otimes \sC}{\sB \otimes \sC} = \underbrace{\mtx{T}{\sC}{\sC} \oplus \dots \oplus \mtx{T}{\sC}{\sC}}_{n \text{ blocks}},
+\mtx{\id_V \otimes T}{\cB \otimes \cC}{\cB \otimes \cC} = \underbrace{\mtx{T}{\cC}{\cC} \oplus \dots \oplus \mtx{T}{\cC}{\cC}}_{n \text{ blocks}},
 \]
 whose determinant is \( (\det T)^{n} \) by @thm-block-diagonal-arithmetic (d) and induction on the number of blocks. The same argument for \( S \otimes \id_W \), using instead the \( m \) subspaces \( V \otimes \w_k \), gives \( \det(S \otimes \id_W) = (\det S)^{m} \). (This time the relevant basis vectors are not consecutive in the ordering of @def-tensor-basis-ordering, so reorder the basis to make them so; matrices of one operator in two bases are similar, by @thm-change-of-basis-maps, hence have the same determinant, by @cor-det-similarity-invariant.) Multiplying the two gives the formula.
 
-**Trace.** By @thm-kronecker-is-tensor the matrix of \( S \otimes T \) in \( \sB \otimes \sC \) is \( \mtx{S}{\sB}{\sB} \otimes \mtx{T}{\sC}{\sC} \), so by @def-trace-operator and @thm-kronecker-rank-trace-det (b), \( \tr(S \otimes T) = \tr S \cdot \tr T \).
+**Trace.** By @thm-kronecker-is-tensor the matrix of \( S \otimes T \) in \( \cB \otimes \cC \) is \( \mtx{S}{\cB}{\cB} \otimes \mtx{T}{\cC}{\cC} \), so by @def-trace-operator and @thm-kronecker-rank-trace-det (b), \( \tr(S \otimes T) = \tr S \cdot \tr T \).
 :::
 
 These are parts (a), (c) and (b) of @thm-kronecker-rank-trace-det, transported to operators. Two remarks on what has changed. First, the exponents in the determinant formula are no longer something to memorize: \( \det S \) appears to the power \( \dim W \) because \( S \otimes \id_W \) runs \( S \) once on each of the \( \dim W \) copies of \( V \) inside \( V \otimes W \). Second, the proof of the trace formula above is still a computation in a basis. There is a genuinely basis-free reason, and §04 gives it. The determinant, too, has a basis-free explanation, which has to wait for the top exterior power in §09.
@@ -371,7 +371,7 @@ Existence is the universal property again. For bijectivity, count: both sides ha
 \]
 and two maps agreeing at every \( \v \) are equal. By @def-tensor-product there is a unique linear \( \Theta \) with \( \Theta(\varphi \otimes \w) = \varphi \cdot \w \).
 
-**Bijectivity.** Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) with dual basis \( \sB^{*} = (\varphi_1, \dots, \varphi_n) \) (@def-dual-basis), and \( \sC = (\w_1, \dots, \w_m) \) a basis of \( W \). By @thm-tensor-basis the products \( \varphi_j \otimes \w_i \) form a basis of \( V^{*} \otimes W \), of size \( nm \). Now \( \Theta(\varphi_j \otimes \w_i) \) sends \( \v_k \) to \( \varphi_j(\v_k)\w_i = \delta_{jk}\w_i \), so it sends \( \v_j \) to \( \w_i \) and every other basis vector to \( \0 \). By @def-matrix-of-linear-map its matrix is the matrix unit \( \E_{ij} \). The matrix units form a basis of \( M_{m \times n}(F) \) (@exm-standard-bases) and \( T \mapsto \mtx{T}{\sB}{\sC} \) is an isomorphism (@thm-linear-maps-isomorphic-to-matrices), so the \( nm \) maps \( \Theta(\varphi_j \otimes \w_i) \) form a basis of \( \Lin{V, W} \).
+**Bijectivity.** Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \) with dual basis \( \cB^{*} = (\varphi_1, \dots, \varphi_n) \) (@def-dual-basis), and \( \cC = (\w_1, \dots, \w_m) \) a basis of \( W \). By @thm-tensor-basis the products \( \varphi_j \otimes \w_i \) form a basis of \( V^{*} \otimes W \), of size \( nm \). Now \( \Theta(\varphi_j \otimes \w_i) \) sends \( \v_k \) to \( \varphi_j(\v_k)\w_i = \delta_{jk}\w_i \), so it sends \( \v_j \) to \( \w_i \) and every other basis vector to \( \0 \). By @def-matrix-of-linear-map its matrix is the matrix unit \( \E_{ij} \). The matrix units form a basis of \( M_{m \times n}(F) \) (@exm-standard-bases) and \( T \mapsto \mtx{T}{\cB}{\cC} \) is an isomorphism (@thm-linear-maps-isomorphic-to-matrices), so the \( nm \) maps \( \Theta(\varphi_j \otimes \w_i) \) form a basis of \( \Lin{V, W} \).
 
 Hence \( \im \Theta \) contains a basis of \( \Lin{V, W} \), so \( \Theta \) is surjective (@thm-image-spanned-by-basis-images). Since \( \dim(V^{*} \otimes W) = nm = \dim \Lin{V, W} \), @thm-rank-nullity gives \( \nullity \Theta = 0 \), so \( \Theta \) is injective (@thm-injective-iff-trivial-kernel). Therefore \( \Theta \) is an isomorphism.
 
@@ -434,7 +434,7 @@ So the transpose in the vec identity, which Chapter 8 had to warn readers not to
 
 ::: {.enumerate options="label=(\alph*)"}
 1. State the defining property of \( S \otimes T \), and say why writing "\( (S \otimes T)(\v \otimes \w) = S\v \otimes T\w \), extended linearly" is not by itself a definition.
-2. Let \( \dim V = 3 \), \( \dim W = 4 \), \( \dim V' = 2 \), \( \dim W' = 5 \). What are the sizes of \( \mtx{S}{\sB}{\sB'} \), \( \mtx{T}{\sC}{\sC'} \) and \( \mtx{S \otimes T}{\sB \otimes \sC}{\sB' \otimes \sC'} \)?
+2. Let \( \dim V = 3 \), \( \dim W = 4 \), \( \dim V' = 2 \), \( \dim W' = 5 \). What are the sizes of \( \mtx{S}{\cB}{\cB'} \), \( \mtx{T}{\cC}{\cC'} \) and \( \mtx{S \otimes T}{\cB \otimes \cC}{\cB' \otimes \cC'} \)?
 3. In the ordering of @def-tensor-basis-ordering with \( \dim V = 3 \) and \( \dim W = 4 \), which basis vector of \( V \otimes W \) sits in position \( 7 \)?
 4. True or false: every operator on \( V \otimes W \) is of the form \( S \otimes T \). Justify your answer.
 5. State @thm-tensor-hom-iso, including its hypothesis, and say what \( \Theta(\varphi \otimes \w) \) does to a vector \( \v \).
@@ -465,7 +465,7 @@ Let \( S \colon \nQ^2 \to \nQ^2 \) and \( T \colon \nQ^2 \to \nQ^3 \) have matri
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Write down \( \mtx{S \otimes T}{\sB \otimes \sC}{\sB' \otimes \sC'} \) for the standard bases, ordered as in @def-tensor-basis-ordering.
+1. Write down \( \mtx{S \otimes T}{\cB \otimes \cC}{\cB' \otimes \cC'} \) for the standard bases, ordered as in @def-tensor-basis-ordering.
 2. Compute \( (S \otimes T)(\e_1 \otimes \e_2 - \e_2 \otimes \e_1) \) directly from @def-tensor-of-maps.
 3. Check (b) against (a) by multiplying the matrix by the coordinate column of the input.
 :::
@@ -588,7 +588,7 @@ Let \( V, W \) be finite-dimensional over \( F \) and let \( \Theta \) be the is
 ::: {.solution}
 (a) \( (\impby) \) \( \Theta(\varphi \otimes \w) \) sends every \( \v \) into \( \Span(\w) \), so its image has dimension at most \( 1 \). \( (\imp) \) Suppose \( R \coloneqq \Theta(\xi) \) has rank at most \( 1 \). If \( R = 0 \), then \( \xi = 0 = 0 \otimes \0 \) since \( \Theta \) is injective. Otherwise \( \im R = \Span(\w) \) for some \( \w \ne \0 \), so for each \( \v \) there is a unique scalar \( \varphi(\v) \) with \( R\v = \varphi(\v)\w \); uniqueness and linearity of \( R \) make \( \varphi \) linear, so \( \varphi \in V^{*} \). Then \( R = \Theta(\varphi \otimes \w) \), and \( \xi = \varphi \otimes \w \) because \( \Theta \) is injective.
 
-(b) By (a) and bijectivity of \( \Theta \), the non-simple tensors in \( V^{*} \otimes W \) correspond exactly to the maps of rank at least \( 2 \). Taking \( W = V \) with basis \( \sB = (\v_1, \dots, \v_n) \) and dual basis \( (\varphi_1, \dots, \varphi_n) \), the matrix of \( \id_V \) is \( \I_n = \sum_i \E_{ii} \), so \( \id_V = \Theta\big(\sum_{i=1}^{n} \varphi_i \otimes \v_i\big) \). For \( n \ge 2 \) this has rank \( n \ge 2 \), hence is not simple. For \( n = 2 \) it is the witness \( \varphi_1 \otimes \v_1 + \varphi_2 \otimes \v_2 \), which is @exm-non-simple-tensor read through \( \Theta \).
+(b) By (a) and bijectivity of \( \Theta \), the non-simple tensors in \( V^{*} \otimes W \) correspond exactly to the maps of rank at least \( 2 \). Taking \( W = V \) with basis \( \cB = (\v_1, \dots, \v_n) \) and dual basis \( (\varphi_1, \dots, \varphi_n) \), the matrix of \( \id_V \) is \( \I_n = \sum_i \E_{ii} \), so \( \id_V = \Theta\big(\sum_{i=1}^{n} \varphi_i \otimes \v_i\big) \). For \( n \ge 2 \) this has rank \( n \ge 2 \), hence is not simple. For \( n = 2 \) it is the witness \( \varphi_1 \otimes \v_1 + \varphi_2 \otimes \v_2 \), which is @exm-non-simple-tensor read through \( \Theta \).
 
 (c) Take \( \xi = \varphi_1 \otimes \w_1 + \varphi_2 \otimes \w_2 \) for bases \( (\v_1, \v_2) \) of \( V \) and \( (\w_1, \w_2) \) of \( W \). Then \( \Theta(\xi) \) sends \( \v_1 \mapsto \w_1 \) and \( \v_2 \mapsto \w_2 \), so it has rank \( 2 \), and by (a) \( \xi \) is not simple.
 :::
@@ -596,7 +596,7 @@ Let \( V, W \) be finite-dimensional over \( F \) and let \( \Theta \) be the is
 :::: {#exr-tensor-products-of-maps-c3}
 [C3: Reproving the swap]
 
-Let \( V \) and \( W \) be finite-dimensional over \( F \) with ordered bases \( \sB \) and \( \sC \).
+Let \( V \) and \( W \) be finite-dimensional over \( F \) with ordered bases \( \cB \) and \( \cC \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that there is a unique isomorphism \( \tau \colon V \otimes W \to W \otimes V \) with \( \tau(\v \otimes \w) = \w \otimes \v \).
@@ -612,5 +612,5 @@ Let \( V \) and \( W \) be finite-dimensional over \( F \) with ordered bases \(
 
 (b) Both sides are linear maps out of \( V \otimes W \), so by @lem-determined-by-simple-tensors compare at \( \v \otimes \w \): the left gives \( \tau(S\v \otimes T\w) = T\w \otimes S\v \), and the right gives \( (T \otimes S)(\w \otimes \v) = T\w \otimes S\v \).
 
-(c) Let \( S, T \) be the operators on \( F^n, F^m \) with matrices \( \A, \B \). Both \( \sB \otimes \sC \) and \( \tau^{-1}(\sC \otimes \sB) \) are orderings of the same basis of \( F^n \otimes F^m \), differing by the permutation \( \sigma \) that sends position \( (k-1)n + i \) to position \( (i-1)m + k \) — the direction matters, since \( \sigma \) is not an involution unless \( n = m \) — and let \( \P \) be its matrix, which is exactly the \( \P_\sigma \) built in the proof of @prp-kronecker-swap-similar.
+(c) Let \( S, T \) be the operators on \( F^n, F^m \) with matrices \( \A, \B \). Both \( \cB \otimes \cC \) and \( \tau^{-1}(\cC \otimes \cB) \) are orderings of the same basis of \( F^n \otimes F^m \), differing by the permutation \( \sigma \) that sends position \( (k-1)n + i \) to position \( (i-1)m + k \) — the direction matters, since \( \sigma \) is not an involution unless \( n = m \) — and let \( \P \) be its matrix, which is exactly the \( \P_\sigma \) built in the proof of @prp-kronecker-swap-similar.
 :::

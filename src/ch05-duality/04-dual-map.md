@@ -120,33 +120,33 @@ Part (a) says that \( T \mapsto T' \) is itself a linear map \( \Lin{V, W} \to \
 
 ## The matrix of the dual map
 
-Now we fix bases and compute. Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) with dual basis \( \sB^{*} = (\varphi_1, \dots, \varphi_n) \) (@def-dual-basis), and \( \sC = (\w_1, \dots, \w_m) \) a basis of \( W \) with dual basis \( \sC^{*} = (\psi_1, \dots, \psi_m) \). The map \( T \) has the \( m \times n \) matrix \( \mtx{T}{\sB}{\sC} \) (@def-matrix-of-linear-map). The dual map \( T' \colon W^{*} \to V^{*} \) has input basis \( \sC^{*} \) and output basis \( \sB^{*} \), so its matrix is \( \mtx{T'}{\sC^{*}}{\sB^{*}} \), of size \( n \times m \). The size already suggests the answer, and @exm-dual-map-examples (a) suggests it for matrix maps.
+Now we fix bases and compute. Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \) with dual basis \( \cB^{*} = (\varphi_1, \dots, \varphi_n) \) (@def-dual-basis), and \( \cC = (\w_1, \dots, \w_m) \) a basis of \( W \) with dual basis \( \cC^{*} = (\psi_1, \dots, \psi_m) \). The map \( T \) has the \( m \times n \) matrix \( \mtx{T}{\cB}{\cC} \) (@def-matrix-of-linear-map). The dual map \( T' \colon W^{*} \to V^{*} \) has input basis \( \cC^{*} \) and output basis \( \cB^{*} \), so its matrix is \( \mtx{T'}{\cC^{*}}{\cB^{*}} \), of size \( n \times m \). The size already suggests the answer, and @exm-dual-map-examples (a) suggests it for matrix maps.
 
 ::: {#thm-matrix-of-dual-map}
 [The Matrix of the Dual Map Is the Transpose]
 
-Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), with ordered bases \( \sB \) of \( V \) and \( \sC \) of \( W \), and let \( \sB^{*} \) and \( \sC^{*} \) be their dual bases. For every \( T \in \Lin{V, W} \),
+Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), with ordered bases \( \cB \) of \( V \) and \( \cC \) of \( W \), and let \( \cB^{*} \) and \( \cC^{*} \) be their dual bases. For every \( T \in \Lin{V, W} \),
 \[
-\mtx{T'}{\sC^{*}}{\sB^{*}} = \left(\mtx{T}{\sB}{\sC}\right)\tp .
+\mtx{T'}{\cC^{*}}{\cB^{*}} = \left(\mtx{T}{\cB}{\cC}\right)\tp .
 \]
 :::
 
 ::: {.idea}
-Both matrices are tables of the same numbers \( \psi_i(T\v_j) \). In \( \mtx{T}{\sB}{\sC} \), the \( (i, j) \) entry is the \( \w_i \)-coordinate of \( T\v_j \), and a dual basis vector **reads off** a coordinate: that coordinate is \( \psi_i(T\v_j) \). In \( \mtx{T'}{\sC^{*}}{\sB^{*}} \), column \( i \) holds the \( \sB^{*} \)-coordinates of \( T'\psi_i \), and the \( \varphi_j \)-coordinate of a functional is its value at \( \v_j \): that is \( (T'\psi_i)(\v_j) = \psi_i(T\v_j) \). The same number sits at \( (i, j) \) in one matrix and at \( (j, i) \) in the other.
+Both matrices are tables of the same numbers \( \psi_i(T\v_j) \). In \( \mtx{T}{\cB}{\cC} \), the \( (i, j) \) entry is the \( \w_i \)-coordinate of \( T\v_j \), and a dual basis vector **reads off** a coordinate: that coordinate is \( \psi_i(T\v_j) \). In \( \mtx{T'}{\cC^{*}}{\cB^{*}} \), column \( i \) holds the \( \cB^{*} \)-coordinates of \( T'\psi_i \), and the \( \varphi_j \)-coordinate of a functional is its value at \( \v_j \): that is \( (T'\psi_i)(\v_j) = \psi_i(T\v_j) \). The same number sits at \( (i, j) \) in one matrix and at \( (j, i) \) in the other.
 :::
 
 ::: {.proof}
-Write \( \sB = (\v_1, \dots, \v_n) \), \( \sB^{*} = (\varphi_1, \dots, \varphi_n) \), \( \sC = (\w_1, \dots, \w_m) \), \( \sC^{*} = (\psi_1, \dots, \psi_m) \), and \( \A = (a_{kj}) = \mtx{T}{\sB}{\sC} \). By @def-matrix-of-linear-map, \( a_{ij} \) is the \( i \)-th entry of \( \coord{T\v_j}{\sC} \), and by @thm-dual-basis (a) that entry is read off by \( \psi_i \):
+Write \( \cB = (\v_1, \dots, \v_n) \), \( \cB^{*} = (\varphi_1, \dots, \varphi_n) \), \( \cC = (\w_1, \dots, \w_m) \), \( \cC^{*} = (\psi_1, \dots, \psi_m) \), and \( \A = (a_{kj}) = \mtx{T}{\cB}{\cC} \). By @def-matrix-of-linear-map, \( a_{ij} \) is the \( i \)-th entry of \( \coord{T\v_j}{\cC} \), and by @thm-dual-basis (a) that entry is read off by \( \psi_i \):
 \[
 \psi_i(T\v_j) = a_{ij} . \tag{$\ast$}
 \]
-Next, by @thm-dual-basis (c), every \( \varphi \in V^{*} \) satisfies \( \varphi = \sum_{j=1}^{n} \varphi(\v_j)\varphi_j \). Since \( \sB^{*} \) is a basis, coordinates in it are unique (@thm-unique-representation), so \( \coord{\varphi}{\sB^{*}} = (\varphi(\v_1), \dots, \varphi(\v_n)) \).
+Next, by @thm-dual-basis (c), every \( \varphi \in V^{*} \) satisfies \( \varphi = \sum_{j=1}^{n} \varphi(\v_j)\varphi_j \). Since \( \cB^{*} \) is a basis, coordinates in it are unique (@thm-unique-representation), so \( \coord{\varphi}{\cB^{*}} = (\varphi(\v_1), \dots, \varphi(\v_n)) \).
 
-By @def-matrix-of-linear-map, column \( i \) of \( \mtx{T'}{\sC^{*}}{\sB^{*}} \) is \( \coord{T'\psi_i}{\sB^{*}} \). By the previous paragraph and \( (\ast) \), its \( j \)-th entry is
+By @def-matrix-of-linear-map, column \( i \) of \( \mtx{T'}{\cC^{*}}{\cB^{*}} \) is \( \coord{T'\psi_i}{\cB^{*}} \). By the previous paragraph and \( (\ast) \), its \( j \)-th entry is
 \[
 (T'\psi_i)(\v_j) = \psi_i(T\v_j) = a_{ij} .
 \]
-So the \( (j, i) \) entry of \( \mtx{T'}{\sC^{*}}{\sB^{*}} \) is \( a_{ij} \), which is the \( (j, i) \) entry of \( \A\tp \) (@def-transpose). Both matrices are \( n \times m \), so \( \mtx{T'}{\sC^{*}}{\sB^{*}} = \A\tp \). This proves the theorem.
+So the \( (j, i) \) entry of \( \mtx{T'}{\cC^{*}}{\cB^{*}} \) is \( a_{ij} \), which is the \( (j, i) \) entry of \( \A\tp \) (@def-transpose). Both matrices are \( n \times m \), so \( \mtx{T'}{\cC^{*}}{\cB^{*}} = \A\tp \). This proves the theorem.
 :::
 
 This is the meaning of the transpose. In Chapter 0, @def-transpose was a rule for rearranging entries. Now we see it as the matrix shadow of pulling functionals back: **transposing a matrix is dualizing the map**, provided we use dual bases on both sides. Every property of the transpose becomes a property of dual maps, and conversely; for instance, @thm-dual-map-properties (b) and this theorem together give \( (\A\B)\tp = \B\tp \A\tp \) a second time (Exercise B3 below).
@@ -154,11 +154,11 @@ This is the meaning of the transpose. In Chapter 0, @def-transpose was a rule fo
 ::: {#exm-matrix-of-dual-map}
 [A \( 2 \times 3 \) Example]
 
-Let \( T \colon \nR[x]_{\le 2} \to \nR^2 \), \( T(p) = (p(1), p'(1)) \). Use the basis \( \sB = (1, x, x^2) \), whose dual basis \( \sB^{*} = (\varphi_0, \varphi_1, \varphi_2) \) consists of \( \varphi_0(p) = p(0) \), \( \varphi_1(p) = p'(0) \), \( \varphi_2(p) = p''(0)/2 \) (@exm-dual-basis-polynomials), and the standard basis \( \sC = (\e_1, \e_2) \) of \( \nR^2 \), with dual basis \( \sC^{*} = (\eta_1, \eta_2) \), \( \eta_1(u, v) = u \), \( \eta_2(u, v) = v \).
+Let \( T \colon \nR[x]_{\le 2} \to \nR^2 \), \( T(p) = (p(1), p'(1)) \). Use the basis \( \cB = (1, x, x^2) \), whose dual basis \( \cB^{*} = (\varphi_0, \varphi_1, \varphi_2) \) consists of \( \varphi_0(p) = p(0) \), \( \varphi_1(p) = p'(0) \), \( \varphi_2(p) = p''(0)/2 \) (@exm-dual-basis-polynomials), and the standard basis \( \cC = (\e_1, \e_2) \) of \( \nR^2 \), with dual basis \( \cC^{*} = (\eta_1, \eta_2) \), \( \eta_1(u, v) = u \), \( \eta_2(u, v) = v \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Find \( \A = \mtx{T}{\sB}{\sC} \).
-2. Compute \( T'\eta_1 \) and \( T'\eta_2 \) directly as combinations of \( \varphi_0, \varphi_1, \varphi_2 \), write down \( \mtx{T'}{\sC^{*}}{\sB^{*}} \), and compare with \( \A\tp \).
+1. Find \( \A = \mtx{T}{\cB}{\cC} \).
+2. Compute \( T'\eta_1 \) and \( T'\eta_2 \) directly as combinations of \( \varphi_0, \varphi_1, \varphi_2 \), write down \( \mtx{T'}{\cC^{*}}{\cB^{*}} \), and compare with \( \A\tp \).
 3. Use the matrix to compute \( T'\psi \) for \( \psi = -2\eta_1 + \eta_2 \), and check the answer directly.
 :::
 :::
@@ -166,7 +166,7 @@ Let \( T \colon \nR[x]_{\le 2} \to \nR^2 \), \( T(p) = (p(1), p'(1)) \). Use the
 ::: {.solution}
 (a) \( T(1) = (1, 0) \), \( T(x) = (1, 1) \), \( T(x^2) = (1, 2) \). These are the columns:
 \[
-\A = \mtx{T}{\sB}{\sC} = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{pmatrix}.
+\A = \mtx{T}{\cB}{\cC} = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{pmatrix}.
 \]
 (b) Let \( p = a + bx + cx^2 \), so \( \varphi_0(p) = a \), \( \varphi_1(p) = b \), \( \varphi_2(p) = c \). Then
 \[
@@ -175,21 +175,21 @@ Let \( T \colon \nR[x]_{\le 2} \to \nR^2 \), \( T(p) = (p(1), p'(1)) \). Use the
 (T'\eta_2)(p) &= \eta_2(Tp) = p'(1) = b + 2c .
 \end{aligned}
 \]
-So \( T'\eta_1 = \varphi_0 + \varphi_1 + \varphi_2 \) and \( T'\eta_2 = \varphi_1 + 2\varphi_2 \). Their coordinate vectors in \( \sB^{*} \) are the columns of
+So \( T'\eta_1 = \varphi_0 + \varphi_1 + \varphi_2 \) and \( T'\eta_2 = \varphi_1 + 2\varphi_2 \). Their coordinate vectors in \( \cB^{*} \) are the columns of
 \[
-\mtx{T'}{\sC^{*}}{\sB^{*}} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix} = \A\tp,
+\mtx{T'}{\cC^{*}}{\cB^{*}} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix} = \A\tp,
 \]
 as @thm-matrix-of-dual-map predicts. Read in words, the first column is Taylor's formula \( p(1) = p(0) + p'(0) + \tfrac12 p''(0) \) for quadratics, and the second is \( p'(1) = p'(0) + p''(0) \).
 
-(c) \( \coord{\psi}{\sC^{*}} = (-2, 1) \). By @thm-matrix-of-map-coordinates,
+(c) \( \coord{\psi}{\cC^{*}} = (-2, 1) \). By @thm-matrix-of-map-coordinates,
 \[
-\coord{T'\psi}{\sB^{*}} = \A\tp\begin{pmatrix} -2 \\ 1 \end{pmatrix} = \begin{pmatrix} -2 \\ -1 \\ 0 \end{pmatrix},
+\coord{T'\psi}{\cB^{*}} = \A\tp\begin{pmatrix} -2 \\ 1 \end{pmatrix} = \begin{pmatrix} -2 \\ -1 \\ 0 \end{pmatrix},
 \]
 so \( T'\psi = -2\varphi_0 - \varphi_1 \). Directly: \( (T'\psi)(p) = -2p(1) + p'(1) = -2(a + b + c) + (b + 2c) = -2a - b \), which is \( (-2\varphi_0 - \varphi_1)(p) \).
 :::
 
 ::: {.warning}
-**Dual bases on both sides.** The transpose rule needs the **dual** bases \( \sC^{*} \) and \( \sB^{*} \). With other bases of \( W^{*} \) and \( V^{*} \) the matrix of \( T' \) is usually not \( \A\tp \). In @exm-matrix-of-dual-map, keep \( \sB^{*} \) but use the basis \( (\eta_1 + \eta_2, \eta_2) \) of \( (\nR^2)^{*} \): then \( T'(\eta_1 + \eta_2) = \varphi_0 + 2\varphi_1 + 3\varphi_2 \), so the first column is \( (1, 2, 3) \), not the first column \( (1, 1, 1) \) of \( \A\tp \).
+**Dual bases on both sides.** The transpose rule needs the **dual** bases \( \cC^{*} \) and \( \cB^{*} \). With other bases of \( W^{*} \) and \( V^{*} \) the matrix of \( T' \) is usually not \( \A\tp \). In @exm-matrix-of-dual-map, keep \( \cB^{*} \) but use the basis \( (\eta_1 + \eta_2, \eta_2) \) of \( (\nR^2)^{*} \): then \( T'(\eta_1 + \eta_2) = \varphi_0 + 2\varphi_1 + 3\varphi_2 \), so the first column is \( (1, 2, 3) \), not the first column \( (1, 1, 1) \) of \( \A\tp \).
 :::
 
 ## Kernel and image of the dual map
@@ -274,7 +274,7 @@ Counting dimensions in the proof of @thm-kernel-image-dual-map already gave \( \
 ::: {.proof}
 (a) This is the first display in the proof of @thm-kernel-image-dual-map (b).
 
-(b) Let \( \sE_n \), \( \sE_m \) be the standard bases. By @exm-matrix-of-matrix-map (a), \( \mtx{T_{\A}}{\sE_n}{\sE_m} = \A \), so by @thm-matrix-of-dual-map, \( \mtx{T_{\A}'}{\sE_m^{*}}{\sE_n^{*}} = \A\tp \). By @thm-rank-map-equals-rank-matrix (a), applied to \( T_{\A} \) and to \( T_{\A}' \), and by (a),
+(b) Let \( \cE_n \), \( \cE_m \) be the standard bases. By @exm-matrix-of-matrix-map (a), \( \mtx{T_{\A}}{\cE_n}{\cE_m} = \A \), so by @thm-matrix-of-dual-map, \( \mtx{T_{\A}'}{\cE_m^{*}}{\cE_n^{*}} = \A\tp \). By @thm-rank-map-equals-rank-matrix (a), applied to \( T_{\A} \) and to \( T_{\A}' \), and by (a),
 \[
 \rank \A = \rank T_{\A} = \rank T_{\A}' = \rank \A\tp .
 \]
@@ -353,7 +353,7 @@ Let \( \v \in V \). Both \( T''(\ev_{\v}) \) and \( \ev_{T\v} \) are functionals
 Hence \( T''(\ev_{\v}) = \ev_{T\v} \) for every \( \v \), which is \( T''\ev_V = \ev_W T \). If \( V \) is finite-dimensional, \( \ev_V \) is an isomorphism (@thm-double-dual-isomorphism); composing on the right with \( \ev_V^{-1} \) gives \( T'' = \ev_W T\ev_V^{-1} \).
 :::
 
-So, once \( V \) is identified with \( V^{**} \) and \( W \) with \( W^{**} \) through evaluation, the double dual map \( T'' \) **is** \( T \). The matrices agree: by @thm-double-dual-isomorphism, \( \ev \) carries \( \sB \) and \( \sC \) to the dual bases \( \sB^{**} \) and \( \sC^{**} \) of \( \sB^{*} \) and \( \sC^{*} \), and two applications of @thm-matrix-of-dual-map give \( \mtx{T''}{\sB^{**}}{\sC^{**}} = \bigl((\mtx{T}{\sB}{\sC})\tp\bigr)\tp = \mtx{T}{\sB}{\sC} \) (@thm-transpose-properties). The rule \( (\A\tp)\tp = \A \) is the matrix form of naturality.
+So, once \( V \) is identified with \( V^{**} \) and \( W \) with \( W^{**} \) through evaluation, the double dual map \( T'' \) **is** \( T \). The matrices agree: by @thm-double-dual-isomorphism, \( \ev \) carries \( \cB \) and \( \cC \) to the dual bases \( \cB^{**} \) and \( \cC^{**} \) of \( \cB^{*} \) and \( \cC^{*} \), and two applications of @thm-matrix-of-dual-map give \( \mtx{T''}{\cB^{**}}{\cC^{**}} = \bigl((\mtx{T}{\cB}{\cC})\tp\bigr)\tp = \mtx{T}{\cB}{\cC} \) (@thm-transpose-properties). The rule \( (\A\tp)\tp = \A \) is the matrix form of naturality.
 
 ::: {.remark}
 No such statement holds for \( V \cong V^{*} \). Suppose that for every finite-dimensional real space \( V \) we had an isomorphism \( \theta_V \colon V \to V^{*} \), compatible with isomorphisms in the only way the directions allow: \( \theta_V = T'\,\theta_W\,T \) for every isomorphism \( T \colon V \to W \). Take \( V = W = \nR \) and \( T = 2\id \). Then \( T' = 2\id \) by @thm-dual-map-properties (a) and (c), so \( \theta_{\nR} = 2 \cdot 2 \cdot \theta_{\nR} = 4\theta_{\nR} \), which forces \( \theta_{\nR} = 0 \), not an isomorphism. The dual space is isomorphic to \( V \), but not naturally.
@@ -368,7 +368,7 @@ No such statement holds for \( V \cong V^{*} \). Suppose that for every finite-d
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Define the dual map \( T' \) of \( T \in \Lin{V, W} \), including its domain and codomain.
-2. State the relation between \( \mtx{T'}{\sC^{*}}{\sB^{*}} \) and \( \mtx{T}{\sB}{\sC} \), with its hypotheses.
+2. State the relation between \( \mtx{T'}{\cC^{*}}{\cB^{*}} \) and \( \mtx{T}{\cB}{\cC} \), with its hypotheses.
 3. True or false: \( (ST)' = S'T' \) whenever \( ST \) is defined. Justify your answer.
 4. True or false: \( \ker T' = (\ker T)^{0} \) for every linear map between finite-dimensional spaces. Justify your answer.
 5. True or false: for \( T \in \Lin{\nR^4, \nR^3} \), the dual map \( T' \) is never surjective. Justify your answer.
@@ -379,7 +379,7 @@ No such statement holds for \( V \cong V^{*} \). Suppose that for every finite-d
 ::: {.solution}
 (a) For \( T \colon V \to W \), \( T' \colon W^{*} \to V^{*} \), \( T'(\psi) = \psi T \) (@def-dual-map).
 
-(b) If \( V, W \) are finite-dimensional with bases \( \sB, \sC \) and dual bases \( \sB^{*}, \sC^{*} \), then \( \mtx{T'}{\sC^{*}}{\sB^{*}} = (\mtx{T}{\sB}{\sC})\tp \) (@thm-matrix-of-dual-map).
+(b) If \( V, W \) are finite-dimensional with bases \( \cB, \cC \) and dual bases \( \cB^{*}, \cC^{*} \), then \( \mtx{T'}{\cC^{*}}{\cB^{*}} = (\mtx{T}{\cB}{\cC})\tp \) (@thm-matrix-of-dual-map).
 
 (c) False. The correct rule is \( (ST)' = T'S' \) (@thm-dual-map-properties (b)); for \( T \colon U \to V \), \( S \colon V \to W \) with \( U \neq W \), the composite \( S'T' \) is not even defined.
 
@@ -395,7 +395,7 @@ No such statement holds for \( V \cong V^{*} \). Suppose that for every finite-d
 ::: {#exr-dual-map-b1}
 [B1: Differentiation in dual bases]
 
-Let \( D \colon \nR[x]_{\le 2} \to \nR[x]_{\le 2} \), \( D(p) = p' \), and let \( \sB = (1, x, x^2) \) with dual basis \( \sB^{*} = (\varphi_0, \varphi_1, \varphi_2) \), \( \varphi_k(p) = \) the coefficient of \( x^k \) in \( p \). Compute \( D'\varphi_0 \), \( D'\varphi_1 \), \( D'\varphi_2 \) directly, write down \( \mtx{D'}{\sB^{*}}{\sB^{*}} \), and check that it is \( (\mtx{D}{\sB}{\sB})\tp \). Hence describe \( \ker D' \) and \( \im D' \), and verify @thm-kernel-image-dual-map.
+Let \( D \colon \nR[x]_{\le 2} \to \nR[x]_{\le 2} \), \( D(p) = p' \), and let \( \cB = (1, x, x^2) \) with dual basis \( \cB^{*} = (\varphi_0, \varphi_1, \varphi_2) \), \( \varphi_k(p) = \) the coefficient of \( x^k \) in \( p \). Compute \( D'\varphi_0 \), \( D'\varphi_1 \), \( D'\varphi_2 \) directly, write down \( \mtx{D'}{\cB^{*}}{\cB^{*}} \), and check that it is \( (\mtx{D}{\cB}{\cB})\tp \). Hence describe \( \ker D' \) and \( \im D' \), and verify @thm-kernel-image-dual-map.
 :::
 
 ::: {.solution}
@@ -403,9 +403,9 @@ Let \( p = a + bx + cx^2 \), so \( Dp = b + 2cx \). Then \( (D'\varphi_0)(p) = \
 \[
 D'\varphi_0 = \varphi_1, \qquad D'\varphi_1 = 2\varphi_2, \qquad D'\varphi_2 = 0 .
 \]
-The coordinate vectors \( (0, 1, 0) \), \( (0, 0, 2) \), \( (0, 0, 0) \) are the columns of \( \mtx{D'}{\sB^{*}}{\sB^{*}} \). On the other side, \( D(1) = 0 \), \( D(x) = 1 \), \( D(x^2) = 2x \), so
+The coordinate vectors \( (0, 1, 0) \), \( (0, 0, 2) \), \( (0, 0, 0) \) are the columns of \( \mtx{D'}{\cB^{*}}{\cB^{*}} \). On the other side, \( D(1) = 0 \), \( D(x) = 1 \), \( D(x^2) = 2x \), so
 \[
-\mtx{D}{\sB}{\sB} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}, \qquad \mtx{D'}{\sB^{*}}{\sB^{*}} = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 2 & 0 \end{pmatrix} = (\mtx{D}{\sB}{\sB})\tp,
+\mtx{D}{\cB}{\cB} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}, \qquad \mtx{D'}{\cB^{*}}{\cB^{*}} = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 2 & 0 \end{pmatrix} = (\mtx{D}{\cB}{\cB})\tp,
 \]
 as @thm-matrix-of-dual-map predicts.
 
@@ -435,9 +435,9 @@ Let \( \A \in M_{m \times n}(F) \) and \( \B \in M_{n \times p}(F) \). Using \( 
 :::
 
 ::: {.solution}
-Let \( \sE_p, \sE_n, \sE_m \) be the standard bases, with dual bases \( \sE_p^{*}, \sE_n^{*}, \sE_m^{*} \). By @exm-matrix-of-matrix-map (a), \( \mtx{T_{\A}}{\sE_n}{\sE_m} = \A \), \( \mtx{T_{\B}}{\sE_p}{\sE_n} = \B \), and \( \mtx{T_{\A\B}}{\sE_p}{\sE_m} = \A\B \). Since \( T_{\A\B} = T_{\A}T_{\B} \), @thm-dual-map-properties (b) gives \( T_{\A\B}' = T_{\B}'T_{\A}' \). Taking matrices, with @thm-matrix-of-composition in the middle and @thm-matrix-of-dual-map on the outside,
+Let \( \cE_p, \cE_n, \cE_m \) be the standard bases, with dual bases \( \cE_p^{*}, \cE_n^{*}, \cE_m^{*} \). By @exm-matrix-of-matrix-map (a), \( \mtx{T_{\A}}{\cE_n}{\cE_m} = \A \), \( \mtx{T_{\B}}{\cE_p}{\cE_n} = \B \), and \( \mtx{T_{\A\B}}{\cE_p}{\cE_m} = \A\B \). Since \( T_{\A\B} = T_{\A}T_{\B} \), @thm-dual-map-properties (b) gives \( T_{\A\B}' = T_{\B}'T_{\A}' \). Taking matrices, with @thm-matrix-of-composition in the middle and @thm-matrix-of-dual-map on the outside,
 \[
-(\A\B)\tp = \mtx{T_{\A\B}'}{\sE_m^{*}}{\sE_p^{*}} = \mtx{T_{\B}'T_{\A}'}{\sE_m^{*}}{\sE_p^{*}} = \mtx{T_{\B}'}{\sE_n^{*}}{\sE_p^{*}}\,\mtx{T_{\A}'}{\sE_m^{*}}{\sE_n^{*}} = \B\tp \A\tp .
+(\A\B)\tp = \mtx{T_{\A\B}'}{\cE_m^{*}}{\cE_p^{*}} = \mtx{T_{\B}'T_{\A}'}{\cE_m^{*}}{\cE_p^{*}} = \mtx{T_{\B}'}{\cE_n^{*}}{\cE_p^{*}}\,\mtx{T_{\A}'}{\cE_m^{*}}{\cE_n^{*}} = \B\tp \A\tp .
 \]
 The reversal of order is now explained: it is the reversal of arrows under duality.
 :::

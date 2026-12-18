@@ -83,16 +83,16 @@ In particular \( \Phi \) is an isomorphism of vector spaces when \( F = \nR \), 
 Each \( \Phi(\w) \) lies in \( V^{*} \) because the inner product is linear in the first slot. Surjectivity is the existence half of @thm-riesz-representation and injectivity is the uniqueness half (if \( \Phi(\w) = \Phi(\w') \), then \( \w = \w' \)). For the two rules, evaluate at an arbitrary \( \v \): additivity in the second slot gives \( \inner{\v}{\w + \w'} = \inner{\v}{\w} + \inner{\v}{\w'} \), and conjugate-homogeneity in the second slot gives \( \inner{\v}{c\w} = \conj{c}\inner{\v}{\w} \). Over \( \nR \) we have \( \conj{c} = c \), so \( \Phi \) is linear, and a linear bijection is an isomorphism (@thm-bijective-iff-invertible).
 :::
 
-This is the payoff Chapter 5 promised. There, \( V \cong V^{*} \) was proved by choosing a basis \( \sB \) and sending \( \v_i \mapsto \varphi_i \), and the warning was that the isomorphism changes when \( \sB \) does: a vector does not come with "its" functional. Here \( \Phi \) is written down with no basis at all. It is not free of choices — it depends on \( \inner{\cdot}{\cdot} \) — but the choice has been made once, in advance, and it is a choice of *geometry* rather than of coordinates. **The inner product is exactly the extra data that turns \( V \cong V^{*} \) from a counting fact into a formula.**
+This is the payoff Chapter 5 promised. There, \( V \cong V^{*} \) was proved by choosing a basis \( \cB \) and sending \( \v_i \mapsto \varphi_i \), and the warning was that the isomorphism changes when \( \cB \) does: a vector does not come with "its" functional. Here \( \Phi \) is written down with no basis at all. It is not free of choices — it depends on \( \inner{\cdot}{\cdot} \) — but the choice has been made once, in advance, and it is a choice of *geometry* rather than of coordinates. **The inner product is exactly the extra data that turns \( V \cong V^{*} \) from a counting fact into a formula.**
 
-The two descriptions fit together neatly. Let \( \sB = (\v_1, \dots, \v_n) \) be an **orthonormal** basis of \( V \), with dual basis \( (\varphi_1, \dots, \varphi_n) \) (@thm-dual-basis). Then \( \Phi(\v_i) \) is the functional \( \v \mapsto \inner{\v}{\v_i} \), which sends \( \v_j \) to \( \delta_{ij} \); that is,
+The two descriptions fit together neatly. Let \( \cB = (\v_1, \dots, \v_n) \) be an **orthonormal** basis of \( V \), with dual basis \( (\varphi_1, \dots, \varphi_n) \) (@thm-dual-basis). Then \( \Phi(\v_i) \) is the functional \( \v \mapsto \inner{\v}{\v_i} \), which sends \( \v_j \) to \( \delta_{ij} \); that is,
 \[
 \Phi(\v_i) = \varphi_i \qquad (i = 1, \dots, n),
 \]
-over either field. Over \( \nR \), where \( \Phi \) is linear, this says that \( \Phi \) **is** Chapter 5's basis-dependent isomorphism \( \v_i \mapsto \varphi_i \), for the inner product that declares \( \sB \) orthonormal. Choosing a basis and choosing an inner product are two ways of supplying the same missing data.
+over either field. Over \( \nR \), where \( \Phi \) is linear, this says that \( \Phi \) **is** Chapter 5's basis-dependent isomorphism \( \v_i \mapsto \varphi_i \), for the inner product that declares \( \cB \) orthonormal. Choosing a basis and choosing an inner product are two ways of supplying the same missing data.
 
 ::: {.check}
-Let \( \sB = (\v_1, \dots, \v_n) \) be an orthonormal basis of a **complex** inner product space and let \( (\varphi_1, \dots, \varphi_n) \) be its dual basis. What is the Riesz vector of \( i\varphi_1 \)?
+Let \( \cB = (\v_1, \dots, \v_n) \) be an orthonormal basis of a **complex** inner product space and let \( (\varphi_1, \dots, \varphi_n) \) be its dual basis. What is the Riesz vector of \( i\varphi_1 \)?
 :::
 
 ::: {.solution}

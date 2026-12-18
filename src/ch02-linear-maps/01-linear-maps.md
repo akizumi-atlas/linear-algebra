@@ -84,7 +84,7 @@ Drag the tips of the two arrows to change \( \A \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( T \colon F^3 \to F^2 \), \( T(a_1, a_2, a_3) = (2a_1 + a_3,\ a_2 - a_1) \), is linear.
-2. Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Show that the **coordinate map** \( V \to F^n \), \( \v \mapsto \coord{\v}{\sB} \), is linear.
+2. Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Show that the **coordinate map** \( V \to F^n \), \( \v \mapsto \coord{\v}{\cB} \), is linear.
 :::
 :::
 
@@ -95,7 +95,7 @@ Drag the tips of the two arrows to change \( \A \).
 \]
 So \( T = T_\A \) for this \( 2 \times 3 \) matrix \( \A \), and \( T \) is linear by @exm-matrix-transformation. The same argument shows that every map \( F^n \to F^m \) whose output entries are combinations of the input entries, with constant coefficients and no constant terms, is linear.
 
-(b) By @thm-coordinates-linear, \( \coord{\u + \v}{\sB} = \coord{\u}{\sB} + \coord{\v}{\sB} \) and \( \coord{c\v}{\sB} = c\coord{\v}{\sB} \). These are (LT1) and (LT2).
+(b) By @thm-coordinates-linear, \( \coord{\u + \v}{\cB} = \coord{\u}{\cB} + \coord{\v}{\cB} \) and \( \coord{c\v}{\cB} = c\coord{\v}{\cB} \). These are (LT1) and (LT2).
 :::
 
 **Geometry.**
@@ -400,7 +400,7 @@ Which of these maps \( \nR^2 \to \nR^2 \) are linear? (i) \( (x, y) \mapsto (y, 
 
 ## A linear map is determined by a basis
 
-A function on an infinite set normally needs infinitely many values to describe it. A linear map needs far fewer. If \( \sB = (\v_1, \dots, \v_n) \) is a basis of \( V \), every \( \v \in V \) is a combination \( a_1\v_1 + \dots + a_n\v_n \), and @thm-linear-combination forces
+A function on an infinite set normally needs infinitely many values to describe it. A linear map needs far fewer. If \( \cB = (\v_1, \dots, \v_n) \) is a basis of \( V \), every \( \v \in V \) is a combination \( a_1\v_1 + \dots + a_n\v_n \), and @thm-linear-combination forces
 \[
 T(\v) = a_1T(\v_1) + \dots + a_nT(\v_n).
 \]
@@ -409,7 +409,7 @@ So the \( n \) vectors \( T(\v_1), \dots, T(\v_n) \) already fix every value of 
 ::: {#thm-linear-transform-basis}
 [Linear Maps Are Determined by a Basis]
 
-Let \( V \) and \( W \) be vector spaces over \( F \), let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and let \( \w_1, \dots, \w_n \in W \) be **any** vectors. Then there **exists exactly one** linear map \( T \colon V \to W \) such that
+Let \( V \) and \( W \) be vector spaces over \( F \), let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and let \( \w_1, \dots, \w_n \in W \) be **any** vectors. Then there **exists exactly one** linear map \( T \colon V \to W \) such that
 \[
 T(\v_i) = \w_i \qquad \text{for } i = 1, \dots, n .
 \]
@@ -421,17 +421,17 @@ It is given by \( T(a_1\v_1 + \dots + a_n\v_n) = a_1\w_1 + \dots + a_n\w_n \) fo
 :::
 
 ::: {.proof}
-*Existence.* Let \( \v \in V \). By @thm-unique-representation, there are **unique** scalars \( a_1, \dots, a_n \in F \) with \( \v = a_1\v_1 + \dots + a_n\v_n \); they are the entries of \( \coord{\v}{\sB} \) (@def-coordinates). Define
+*Existence.* Let \( \v \in V \). By @thm-unique-representation, there are **unique** scalars \( a_1, \dots, a_n \in F \) with \( \v = a_1\v_1 + \dots + a_n\v_n \); they are the entries of \( \coord{\v}{\cB} \) (@def-coordinates). Define
 \[
 T(\v) \coloneqq a_1\w_1 + \dots + a_n\w_n .
 \]
 Since the scalars are unique, this assigns exactly one vector of \( W \) to each \( \v \in V \), so \( T \colon V \to W \) is a well-defined function.
 
-Let \( \u, \v \in V \) and \( c \in F \), with \( \coord{\u}{\sB} = (b_1, \dots, b_n) \) and \( \coord{\v}{\sB} = (a_1, \dots, a_n) \). By @thm-coordinates-linear, \( \coord{c\u + \v}{\sB} = c\coord{\u}{\sB} + \coord{\v}{\sB} = (cb_1 + a_1, \dots, cb_n + a_n) \). Hence, by the definition of \( T \) and the vector space axioms in \( W \),
+Let \( \u, \v \in V \) and \( c \in F \), with \( \coord{\u}{\cB} = (b_1, \dots, b_n) \) and \( \coord{\v}{\cB} = (a_1, \dots, a_n) \). By @thm-coordinates-linear, \( \coord{c\u + \v}{\cB} = c\coord{\u}{\cB} + \coord{\v}{\cB} = (cb_1 + a_1, \dots, cb_n + a_n) \). Hence, by the definition of \( T \) and the vector space axioms in \( W \),
 \[
 T(c\u + \v) = \sum_{i=1}^n (cb_i + a_i)\w_i = c\sum_{i=1}^n b_i\w_i + \sum_{i=1}^n a_i\w_i = cT(\u) + T(\v).
 \]
-By @thm-equivalent-condition, \( T \) is linear. Moreover, \( \v_i = 0\v_1 + \dots + 1\v_i + \dots + 0\v_n \), so \( \coord{\v_i}{\sB} = \e_i \) and \( T(\v_i) = \w_i \).
+By @thm-equivalent-condition, \( T \) is linear. Moreover, \( \v_i = 0\v_1 + \dots + 1\v_i + \dots + 0\v_n \), so \( \coord{\v_i}{\cB} = \e_i \) and \( T(\v_i) = \w_i \).
 
 *Uniqueness.* Let \( S \colon V \to W \) be any linear map with \( S(\v_i) = \w_i \) for all \( i \). For \( \v = a_1\v_1 + \dots + a_n\v_n \in V \), @thm-linear-combination gives
 \[

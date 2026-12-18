@@ -71,7 +71,7 @@ The count is the one Section 01 predicted. A \( k \)-linear map on an \( n \)-di
 ::: {#thm-tensor-power-basis}
 [Basis of a Tensor Power]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and let \( k \ge 1 \). Then the list of simple tensors
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and let \( k \ge 1 \). Then the list of simple tensors
 \[
 \v_{i_1} \otimes \v_{i_2} \otimes \dots \otimes \v_{i_k},
 \qquad (i_1, \dots, i_k) \in \{1, \dots, n\}^k ,
@@ -84,7 +84,7 @@ Spanning is multilinear expansion: write each argument in the basis and expand o
 :::
 
 ::: {.proof}
-*Spanning.* By @thm-tensor-power-exists, \( V^{\otimes k} \) is spanned by its simple tensors, so it suffices to expand one of them in the basis \( \sB \). Write \( \u_t = \sum_{i=1}^{n} c_{ti}\v_i \) for \( t = 1, \dots, k \). Expanding \( \u_1 \otimes \dots \otimes \u_k \) in slot \( 1 \), then in slot \( 2 \), and so on, using \( k \)-linearity of \( \mu_k \) once per slot, gives
+*Spanning.* By @thm-tensor-power-exists, \( V^{\otimes k} \) is spanned by its simple tensors, so it suffices to expand one of them in the basis \( \cB \). Write \( \u_t = \sum_{i=1}^{n} c_{ti}\v_i \) for \( t = 1, \dots, k \). Expanding \( \u_1 \otimes \dots \otimes \u_k \) in slot \( 1 \), then in slot \( 2 \), and so on, using \( k \)-linearity of \( \mu_k \) once per slot, gives
 \[
 \u_1 \otimes \dots \otimes \u_k
 = \sum_{i_1, \dots, i_k} c_{1i_1}\cdots c_{ki_k}\;
@@ -92,7 +92,7 @@ Spanning is multilinear expansion: write each argument in the basis and expand o
 \]
 a linear combination of the listed tensors.
 
-*Independence.* Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \sB \) (@thm-dual-basis), so \( \varphi_i(\v_j) = \delta_{ij} \). Fix a tuple \( J = (j_1, \dots, j_k) \) and define
+*Independence.* Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \cB \) (@thm-dual-basis), so \( \varphi_i(\v_j) = \delta_{ij} \). Fix a tuple \( J = (j_1, \dots, j_k) \) and define
 \[
 f_J(\u_1, \dots, \u_k) = \varphi_{j_1}(\u_1)\,\varphi_{j_2}(\u_2)\cdots\varphi_{j_k}(\u_k) .
 \]

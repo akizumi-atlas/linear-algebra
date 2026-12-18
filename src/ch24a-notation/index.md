@@ -16,7 +16,7 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 
 **Maps and composition.** Linear maps are \( T, S \colon V \to W \), never \( f \). Composition is written \( ST \), and it means: first \( T \), then \( S \). For functions in general the book writes \( g \circ f \).
 
-**Coordinates.** \( \coord{\v}{\sB} \) is the coordinate vector of \( \v \) in the ordered basis \( \sB \) (@def-coordinates), and \( \mtx{T}{\sB}{\sC} \) is the matrix of \( T \) with input basis \( \sB \) and output basis \( \sC \) (@def-matrix-of-linear-map). The subscript is the basis read into the first slot and the superscript the basis read into the second: for a map that is the input basis below and the output basis above, and for a bilinear form \( \mtx{\beta}{\sB}{\sB} \) it is the basis used on the first argument below and the one used on the second above. Both slots are always written out, even when they hold the same basis. A basis is an **ordered** list, written in parentheses.
+**Coordinates.** \( \coord{\v}{\cB} \) is the coordinate vector of \( \v \) in the ordered basis \( \cB \) (@def-coordinates), and \( \mtx{T}{\cB}{\cC} \) is the matrix of \( T \) with input basis \( \cB \) and output basis \( \cC \) (@def-matrix-of-linear-map). The subscript is the basis read into the first slot and the superscript the basis read into the second: for a map that is the input basis below and the output basis above, and for a bilinear form \( \mtx{\beta}{\cB}{\cB} \) it is the basis used on the first argument below and the one used on the second above. Both slots are always written out, even when they hold the same basis. A basis is an **ordered** list, written in parentheses.
 
 **Transpose and adjoint.** \( \A\tp \) is the transpose (@def-transpose) and \( \A^{*} \) the conjugate transpose (@def-conjugate-transpose), which is also the symbol for the adjoint of an operator (@def-adjoint). The prime \( T' \) is the dual map (@def-dual-map), and never a derivative of a map.
 
@@ -65,14 +65,14 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 | \( M_{m \times n}(F) \), \( M_n(F) \) | matrices over \( F \) | @def-matrix |
 | \( \Span(S) \) | span; the span of the empty set is \( \{\0\} \) | @def-span |
 | \( \dim V \), \( \dim_F V \) | dimension, over \( F \) when the field matters | @def-dimension |
-| \( \sB = (\v_1, \dots, \v_n) \) | an **ordered** basis; \( \sE \) is the standard basis | @def-basis, @exm-standard-bases |
-| \( \coord{\v}{\sB} \) | coordinate vector of \( \v \) in \( \sB \) | @def-coordinates |
+| \( \cB = (\v_1, \dots, \v_n) \) | an **ordered** basis; \( \cE \) is the standard basis | @def-basis, @exm-standard-bases |
+| \( \coord{\v}{\cB} \) | coordinate vector of \( \v \) in \( \cB \) | @def-coordinates |
 | \( U + W \), \( U \oplus W \) | sum of subspaces; internal direct sum | @def-sum-of-subspaces, @def-direct-sum |
 | \( V \times W \) | product of vector spaces (the external direct sum) | @def-product-of-spaces |
 | \( \v + U \), \( V/U \) | coset; quotient space | @def-coset, @def-quotient-space |
 | \( \codim U \) | codimension, \( \dim V/U \) | @def-codimension |
 | \( V^{*} \), \( \varphi \) | dual space; a linear functional, always a Greek letter | @def-dual-space, @def-linear-functional |
-| \( \varphi_1, \dots, \varphi_n \) | the dual basis of \( \sB \) | @def-dual-basis |
+| \( \varphi_1, \dots, \varphi_n \) | the dual basis of \( \cB \) | @def-dual-basis |
 | \( U^{0} \) | annihilator of \( U \) inside \( V^{*} \) | @def-annihilator |
 | \( V^{**} \), \( \ev_{\v} \) | double dual; evaluation at \( \v \) | @def-evaluation-map |
 | \( V_{\nC} \) | complexification of a real space | @def-complexification |
@@ -130,8 +130,8 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 | \( \Lin{V, W} \), \( \Lin{V} \) | all linear maps \( V \to W \); the operators on \( V \) | @def-space-of-linear-maps |
 | \( \End(V) \) | the same space \( \Lin{V} \), named as an **algebra** under composition | @def-subalgebra |
 | \( p(T) \), \( \id_V \) | a polynomial in an operator; the identity operator | @def-polynomial-of-operator, @def-linear-transformation |
-| \( \mtx{T}{\sB}{\sC} \) | matrix of \( T \) from the input basis \( \sB \) to the output basis \( \sC \) | @def-matrix-of-linear-map |
-| \( \mtx{\id}{\sB}{\sC} \) | change-of-coordinates matrix from \( \sB \) to \( \sC \) | @def-change-of-coordinates-matrix |
+| \( \mtx{T}{\cB}{\cC} \) | matrix of \( T \) from the input basis \( \cB \) to the output basis \( \cC \) | @def-matrix-of-linear-map |
+| \( \mtx{\id}{\cB}{\cC} \) | change-of-coordinates matrix from \( \cB \) to \( \cC \) | @def-change-of-coordinates-matrix |
 | \( V \cong W \) | isomorphic vector spaces | @def-isomorphism, @def-isomorphic |
 | \( T' \) | dual map \( W^{*} \to V^{*} \); the star is kept for adjoints | @def-dual-map |
 | \( \tr T \), \( \det T \) | trace and determinant of an operator | @def-trace-operator, @def-det-operator |
@@ -172,9 +172,9 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 | Symbol | Meaning | Defined at |
 |:-----------|:------------------------------|:-------------|
 | \( \beta \colon V \times V \to F \), \( q(\v) = \beta(\v,\v) \) | bilinear form; the quadratic form it carries | @def-bilinear-form, @def-quadratic-form |
-| \( \mtx{\beta}{\sB}{\sB} \) | Gram matrix of a form, \( \beta(\v_i, \v_j) \), indices uncrossed; \( \sB \) is written twice because each slot of the form is given a basis | @def-form-matrix |
+| \( \mtx{\beta}{\cB}{\cB} \) | Gram matrix of a form, \( \beta(\v_i, \v_j) \), indices uncrossed; \( \cB \) is written twice because each slot of the form is given a basis | @def-form-matrix |
 | \( \operatorname{rad}(\beta) \) | radical of a form; \( \beta \) is non-degenerate exactly when it is \( \{\0\} \) | @def-radical, @def-nondegenerate |
-| discriminant | the square class of \( \det\mtx{\beta}{\sB}{\sB} \) in \( F^{\times} \), the same for every basis | @def-discriminant |
+| discriminant | the square class of \( \det\mtx{\beta}{\cB}{\cB} \) in \( F^{\times} \), the same for every basis | @def-discriminant |
 | \( (n_+, n_-, n_0) \) | inertia of a real symmetric form; the signature is the pair \( (n_+, n_-) \) | @def-signature |
 | \( \operatorname{In}(\A) \) | inertia triple of a Hermitian matrix, by sign of eigenvalue | @def-inertia-triple |
 | \( \H_f(\a) \) | Hessian matrix of a twice-differentiable function at a point | @def-hessian |
@@ -185,7 +185,7 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 | \( \operatorname{Isom}(\beta) \) | isometry group of a form, \( \{\P : \P\tp\A\P = \A\} \) | @def-isometry-group-of-form |
 | \( \Orth(p,q) \), \( \I_{p,q} \), \( \Sp(2m,F) \), \( \vOmega_{2m} \) | the indefinite orthogonal and symplectic groups and their standard matrices | @def-classical-groups |
 | \( V \otimes W \), \( \v \otimes \w \) | tensor product and a simple tensor | @def-tensor-product, @def-tensor-notation |
-| \( S \otimes T \), \( \sB \otimes \sC \) | tensor product of maps; the product basis, first factor slow | @def-tensor-of-maps, @def-tensor-basis-ordering |
+| \( S \otimes T \), \( \cB \otimes \cC \) | tensor product of maps; the product basis, first factor slow | @def-tensor-of-maps, @def-tensor-basis-ordering |
 | \( \Theta \) | the isomorphism \( V^{*} \otimes W \to \Lin{V,W} \) | @thm-tensor-hom-iso |
 | \( C \), \( C^a_b \) | contraction \( V^{*} \otimes V \to F \); contraction of one upper against one lower slot | @def-contraction, @def-contraction-slots |
 | \( T^{p}_{q}(V) \), \( T^{i_1 \dots i_p}_{j_1 \dots j_q} \) | mixed tensors of type \( (p,q) \) and their components | @def-tensor-type, @def-tensor-components |
@@ -376,8 +376,8 @@ Twenty-four chapters do not have twenty-four alphabets. Several letters carry mo
 | \( \delta \) | Kronecker delta \( \delta_{ij} \) (@def-identity-matrix); a point mass \( \delta_g \) in a group algebra (@def-group-algebra); a basis element \( \delta_s \) of a free vector space (@def-free-vector-space); one rounding error (@def-floating-point-model) | the Kronecker delta always carries two **numerical** subscripts |
 | \( \perp \) | orthogonal complement \( U^{\perp} \) (@def-orthogonal-complement); the complement \( U^{\perp_\beta} \) for a bilinear form (@def-radical); orthogonal direct sum \( U \perp W \) of a form (@def-hyperbolic-plane); a polarity \( S^{\perp} \) in projective space (@thm-duality-correspondence) | the unadorned \( U^{\perp} \) is always the inner-product one |
 | \( \cong \), \( \sim \), \( \simeq \), \( \approx \) | isomorphic spaces (@def-isomorphic) or, between spaces carrying forms, isometric (@def-form-isometry); similar matrices (@def-similar-matrices); congruent matrices (@def-congruent); equivalent over \( F[x] \) (@def-polynomial-matrix-equivalence), or "approximately equal" in prose | what stands on either side; the four relation symbols are never interchanged |
-| brackets | \( \coord{\v}{\sB} \) a coordinate vector (@def-coordinates); \( \mtx{T}{\sB}{\sC} \) a matrix of a map (@def-matrix-of-linear-map); \( [\A,\B] \) a commutator (@def-commutator); \( [\x,\y] \) a segment (@def-convex-set); \( [\x] \) a projective point (@def-homogeneous-coordinates) and \( [T] \) a projectivity (@def-projective-transformation); \( F[x] \) and \( F[G] \) rings and algebras (@def-polynomial-ring, @def-group-algebra) | the number of arguments and whether they are bold: a segment takes two bold vectors, a commutator two bold matrices |
-| the superscript of \( \mtx{\,\cdot\,}{\sB}{\sC} \) | for a linear map it is the **output** basis, \( \mtx{T}{\sB}{\sC} \) (@def-matrix-of-linear-map); for a bilinear form it is the basis read into the **second slot**, \( \mtx{\beta}{\sB}{\sB} \) (@def-form-matrix) | what sits inside the brackets. The two readings are the same rule — the basis on the second slot — since a map's second slot is its output; a form on \( V \times V \) always gives both slots the same basis, so its two labels agree, and neither is ever left off |
+| brackets | \( \coord{\v}{\cB} \) a coordinate vector (@def-coordinates); \( \mtx{T}{\cB}{\cC} \) a matrix of a map (@def-matrix-of-linear-map); \( [\A,\B] \) a commutator (@def-commutator); \( [\x,\y] \) a segment (@def-convex-set); \( [\x] \) a projective point (@def-homogeneous-coordinates) and \( [T] \) a projectivity (@def-projective-transformation); \( F[x] \) and \( F[G] \) rings and algebras (@def-polynomial-ring, @def-group-algebra) | the number of arguments and whether they are bold: a segment takes two bold vectors, a commutator two bold matrices |
+| the superscript of \( \mtx{\,\cdot\,}{\cB}{\cC} \) | for a linear map it is the **output** basis, \( \mtx{T}{\cB}{\cC} \) (@def-matrix-of-linear-map); for a bilinear form it is the basis read into the **second slot**, \( \mtx{\beta}{\cB}{\cB} \) (@def-form-matrix) | what sits inside the brackets. The two readings are the same rule — the basis on the second slot — since a map's second slot is its output; a form on \( V \times V \) always gives both slots the same basis, so its two labels agree, and neither is ever left off |
 | \( T \) | a linear map throughout; the transpose \( \A\tp \); Chebyshev polynomials \( T_n \) (@def-chebyshev-polynomials); the tensor algebra \( \operatorname{T}(V) \) (@def-tensor-algebra) and mixed tensors \( T^p_q(V) \) (@def-tensor-type); a \( T \)-transform (@def-t-transform) | the tensor algebra is upright and takes a space; the Chebyshev polynomial and the \( T \)-transform carry subscripts |
 | \( P \), \( p \) | orthogonal projection \( P_U \) (@def-orthogonal-projection); Legendre polynomials \( P_n \) (@def-orthogonal-polynomial-sequence); a point of an affine space (@def-affine-space); the nearest-point map \( P_C \) (@thm-nearest-point); a face \( P_J \) (@prp-face-is-polyhedron); the even-odd permutation \( \P_n \) (@def-butterfly-and-twiddle); characteristic polynomial \( p_T \) (@def-characteristic-polynomial); a gauge \( p_K \) (@def-gauge) | a subspace subscript means a projection, an integer subscript a polynomial; bold means a matrix |
 | \( Z \) | the cyclic subspace \( Z(\v;T) \) (@def-cyclic-subspace); the center \( Z(A) \) of an algebra (@def-commutant); the zero set \( Z(q) \) of a quadratic form (@def-projective-quadric); a Z-matrix (@def-z-matrix) | the argument decides: a vector and an operator, an algebra, or a form |

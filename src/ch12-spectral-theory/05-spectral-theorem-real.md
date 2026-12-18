@@ -24,7 +24,7 @@ Let \( V \) be a finite-dimensional inner product space over \( \nR \) and let \
 :::
 
 ::: {.proof}
-\( (\impby) \) Let \( \sB \) be an orthonormal basis of eigenvectors, so \( \D \coloneqq \mtx{T}{\sB}{\sB} \) is diagonal with real entries. Since \( \sB \) is orthonormal, \( \mtx{T^{*}}{\sB}{\sB} = \D^{*} = \D\tp = \D \) by @thm-matrix-of-adjoint, the last equality because a diagonal matrix equals its transpose. Two operators with the same matrix in one basis are equal (@thm-linear-maps-isomorphic-to-matrices), so \( T^{*} = T \).
+\( (\impby) \) Let \( \cB \) be an orthonormal basis of eigenvectors, so \( \D \coloneqq \mtx{T}{\cB}{\cB} \) is diagonal with real entries. Since \( \cB \) is orthonormal, \( \mtx{T^{*}}{\cB}{\cB} = \D^{*} = \D\tp = \D \) by @thm-matrix-of-adjoint, the last equality because a diagonal matrix equals its transpose. Two operators with the same matrix in one basis are equal (@thm-linear-maps-isomorphic-to-matrices), so \( T^{*} = T \).
 
 \( (\imp) \) Induct on \( n = \dim V \). If \( n = 0 \) the empty list is an orthonormal basis and there is nothing to prove. Let \( n \ge 1 \) and suppose the statement holds for every real inner product space of dimension \( n - 1 \).
 

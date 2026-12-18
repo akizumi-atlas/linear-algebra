@@ -346,7 +346,7 @@ where \( \S \) is the cyclic shift. Then:
 1. \( \Psi \) is an isomorphism of algebras onto \( \cC_n \), and \( \Psi\bigl(\sum_m c_m\delta_{[m]}\bigr) \) is the circulant \( \C \) with first row \( \c \);
 2. \( \Psi(a) \) is the matrix of the map "multiply by \( a \)" on \( \nC[\nZ/n\nZ] \), in the ordered basis
    \[
-   \sB = \bigl(\delta_{[0]},\ \delta_{[-1]},\ \delta_{[-2]},\ \dots,\ \delta_{[-(n-1)]}\bigr) ;
+   \cB = \bigl(\delta_{[0]},\ \delta_{[-1]},\ \delta_{[-2]},\ \dots,\ \delta_{[-(n-1)]}\bigr) ;
    \]
 3. \( \F^{*}\Psi(a)\F \) is the diagonal matrix whose \( j \)-th entry is \( \Phi(a)(\chi_j) \); that is, \( \Phi \) is \( \Psi \) followed by conjugating with \( \F \) and reading off the diagonal.
 :::
@@ -363,11 +363,11 @@ Part (a) is almost a tautology once the right map is chosen: \( \Psi \) sends th
 \]
 the last equality because \( \S^n = \I \). Finally \( \Psi(\delta_{[0]}) = \I \), so \( \Psi \) is an isomorphism of algebras onto \( \cC_n \).
 
-(b) Write \( \sB = (u_0,\dots,u_{n-1}) \) with \( u_k = \delta_{[-k]} \); this is a reordering of the basis of point masses, hence a basis. For \( a = \sum_m c_m\delta_{[m]} \),
+(b) Write \( \cB = (u_0,\dots,u_{n-1}) \) with \( u_k = \delta_{[-k]} \); this is a reordering of the basis of point masses, hence a basis. For \( a = \sum_m c_m\delta_{[m]} \),
 \[
 a\,u_k = \sum_m c_m\,\delta_{[m-k]} = \sum_m c_m\,u_{k-m} = \sum_j c_{k-j}\,u_j ,
 \]
-substituting \( j = k-m \) and reading all subscripts modulo \( n \). So the \( (j,k) \)-entry of the matrix of multiplication by \( a \) in \( \sB \) is \( c_{k-j} \), which is \( (\C)_{jk} \) by @def-circulant. Hence that matrix is \( \C = \Psi(a) \).
+substituting \( j = k-m \) and reading all subscripts modulo \( n \). So the \( (j,k) \)-entry of the matrix of multiplication by \( a \) in \( \cB \) is \( c_{k-j} \), which is \( (\C)_{jk} \) by @def-circulant. Hence that matrix is \( \C = \Psi(a) \).
 
 (c) By (a) and @thm-circulant-diagonalization, \( \F^{*}\Psi(a)\F = \diag(p_{\c}(1),\dots,p_{\c}(\omega^{n-1})) \), and \( p_{\c}(\omega^j) = \Phi(a)(\chi_j) \) was computed at the end of the proof of @thm-group-algebra-splits.
 :::

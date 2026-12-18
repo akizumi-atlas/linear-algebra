@@ -43,7 +43,7 @@ Let \( V \) be a vector space over \( F \), \( T \in \Lin{V} \) and \( \v \in V 
 **Examples.** Throughout, \( V \) is finite-dimensional over \( F \).
 
 - **An eigenvector generates a line.** If \( T\v = \lambda\v \) with \( \v \ne \0 \), then \( T^j\v = \lambda^j\v \), so \( Z(\v; T) = \Span(\v) \), of dimension \( 1 \). The smallest invariant subspace containing an eigenvector is its own line (@prp-one-dimensional-invariant).
-- **The top of a Jordan chain generates the block.** Let \( T \) have matrix \( \J_k(\lambda) \) in the basis \( \sB = (\b_1, \dots, \b_k) \). Then \( \b_k \) is the top of the chain (@def-jordan-chain), and \( \b_{k-1} = (T - \lambda\,\id_V)\b_k = T\b_k - \lambda\b_k \in \Span(\b_k, T\b_k) \); continuing downwards, every \( \b_j \) lies in \( \Span(\b_k, T\b_k, \dots, T^{k-j}\b_k) \). So \( Z(\b_k; T) = V \): a single Jordan block is one cyclic subspace.
+- **The top of a Jordan chain generates the block.** Let \( T \) have matrix \( \J_k(\lambda) \) in the basis \( \cB = (\b_1, \dots, \b_k) \). Then \( \b_k \) is the top of the chain (@def-jordan-chain), and \( \b_{k-1} = (T - \lambda\,\id_V)\b_k = T\b_k - \lambda\b_k \in \Span(\b_k, T\b_k) \); continuing downwards, every \( \b_j \) lies in \( \Span(\b_k, T\b_k, \dots, T^{k-j}\b_k) \). So \( Z(\b_k; T) = V \): a single Jordan block is one cyclic subspace.
 - **Differentiation.** Let \( D \in \Lin{\nR[x]_{\le 3}} \) be differentiation. Then \( Z(x^3; D) = \Span(x^3, 3x^2, 6x, 6) = \nR[x]_{\le 3} \), everything; while \( Z(x^2; D) = \Span(x^2, 2x, 2) = \nR[x]_{\le 2} \), a proper subspace.
 - **A companion matrix.** Let \( \A \in M_n(F) \) have \( 1 \) in each position just below the diagonal, so that \( \A\e_j = \e_{j+1} \) for \( j \le n-1 \) (@exr-characteristic-polynomial-c1). Then \( \A^j\e_1 = \e_{j+1} \) for \( j \le n - 1 \), so \( Z(\e_1; \A) \) contains every standard basis vector and equals \( F^n \).
 - **The degenerate case.** \( Z(\0; T) = \{\0\} \), the smallest invariant subspace of all.
@@ -333,9 +333,9 @@ Now \( (1,0,3) = -2\e_1 + 3(1,0,1) \), so \( (\A^2 - 3\A + 2\I)\e_1 = \0 \) and 
 \[
 m_{\A,\e_1} = (x-1)(x-2) = x^2 - 3x + 2 ,
 \]
-and by @thm-cyclic-subspace-basis, \( Z(\e_1; \A) = \Span\big(\e_1, (1,0,1)\big) = \Span(\e_1, \e_3) \), of dimension \( 2 \), with basis \( \sB_1 = \big(\e_1, \A\e_1\big) \) and
+and by @thm-cyclic-subspace-basis, \( Z(\e_1; \A) = \Span\big(\e_1, (1,0,1)\big) = \Span(\e_1, \e_3) \), of dimension \( 2 \), with basis \( \cB_1 = \big(\e_1, \A\e_1\big) \) and
 \[
-\mtx{T_{\A}|_{Z(\e_1;\A)}}{\sB_1}{\sB_1} = \C\big(x^2 - 3x + 2\big) = \begin{pmatrix} 0 & -2 \\ 1 & 3 \end{pmatrix} .
+\mtx{T_{\A}|_{Z(\e_1;\A)}}{\cB_1}{\cB_1} = \C\big(x^2 - 3x + 2\big) = \begin{pmatrix} 0 & -2 \\ 1 & 3 \end{pmatrix} .
 \]
 In particular \( \e_1 \) is **not** cyclic for \( \A \): its cyclic subspace is a plane, not \( \nQ^3 \).
 
@@ -512,11 +512,11 @@ Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \) and let \( T \in \
 ::::
 
 ::: {.solution}
-(a) By @thm-cyclic-iff-min-equals-char there is a cyclic vector \( \v \), and \( \sB = (\v, T\v, \dots, T^{n-1}\v) \) is a basis of \( V \). Since \( \sB \) spans \( V \), there is \( q \in F[x] \) with \( S\v = q(T)\v \) (@prp-cyclic-subspace-smallest (a)). For each \( j \ge 0 \), using \( ST = TS \) and hence \( ST^j = T^jS \) (induction on \( j \)), and that polynomials in \( T \) commute with \( T \) (@thm-evaluation-homomorphism (c)),
+(a) By @thm-cyclic-iff-min-equals-char there is a cyclic vector \( \v \), and \( \cB = (\v, T\v, \dots, T^{n-1}\v) \) is a basis of \( V \). Since \( \cB \) spans \( V \), there is \( q \in F[x] \) with \( S\v = q(T)\v \) (@prp-cyclic-subspace-smallest (a)). For each \( j \ge 0 \), using \( ST = TS \) and hence \( ST^j = T^jS \) (induction on \( j \)), and that polynomials in \( T \) commute with \( T \) (@thm-evaluation-homomorphism (c)),
 \[
 S\big(T^j\v\big) = T^j\big(S\v\big) = T^j q(T)\v = q(T)\big(T^j\v\big) .
 \]
-So \( S \) and \( q(T) \) agree on the basis \( \sB \), hence \( S = q(T) \) (@thm-linear-transform-basis).
+So \( S \) and \( q(T) \) agree on the basis \( \cB \), hence \( S = q(T) \) (@thm-linear-transform-basis).
 
 (b) The set is a subspace: it contains \( 0 \), and if \( S_1T = TS_1 \) and \( S_2T = TS_2 \), then \( (S_1 + cS_2)T = T(S_1 + cS_2) \). By (a) it equals \( \{q(T) : q \in F[x]\} = \Span(\id_V, T, \dots, T^{n-1}) \), where we used @thm-polynomial-division to reduce \( q \) modulo \( m_T \), whose degree is \( n \). That spanning list is independent: a vanishing combination would give a non-zero polynomial of degree less than \( n = \deg m_T \) annihilating \( T \), contradicting @thm-minimal-polynomial-divides. So the dimension is \( n \).
 

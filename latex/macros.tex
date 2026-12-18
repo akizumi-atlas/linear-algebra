@@ -20,33 +20,6 @@
 % V (was \cL(V, W), \cL(V)); \cL stays the script letter, as in \cL_G(V, W) (Ch 23).
 \usepackage{sms}
 
-\def \sA {\mathcal{A}}
-\def \sB {\mathcal{B}}
-\def \sC {\mathcal{C}}
-\def \sD {\mathcal{D}}
-\def \sE {\mathcal{E}}
-\def \sF {\mathcal{F}}
-\def \sG {\mathcal{G}}
-\def \sH {\mathcal{H}}
-\def \sI {\mathcal{I}}
-\def \sJ {\mathcal{J}}
-\def \sK {\mathcal{K}}
-\def \sL {\mathcal{L}}
-\def \sM {\mathcal{M}}
-\def \sN {\mathcal{N}}
-\def \sO {\mathcal{O}}
-\def \sP {\mathcal{P}}
-\def \sQ {\mathcal{Q}}
-\def \sR {\mathcal{R}}
-\def \sS {\mathcal{S}}
-\def \sT {\mathcal{T}}
-\def \sU {\mathcal{U}}
-\def \sV {\mathcal{V}}
-\def \sW {\mathcal{W}}
-\def \sX {\mathcal{X}}
-\def \sY {\mathcal{Y}}
-\def \sZ {\mathcal{Z}}
-
 % Number sets. \mathbb (amssymb/msbm10), not bbm's \mathbb: bbm ships no Type 1 face in
 % common TeX installations, so pdflatex falls back to a bitmap font. That put Type 3 glyphs
 % in every PDF (blurry, unsearchable, uncopyable) and turned blackboard letters inside TikZ
@@ -235,7 +208,8 @@
 % CALLIGRAPHIC NOTATION
 % ======================================================================================
 
-% Calligraphic letters for sets, spaces, etc.
+% Calligraphic letters for sets, spaces, etc. The one calligraphic layer: \cA ... \cZ.
+% The duplicate \sA ... \sZ (same \mathcal letters) was folded into it on 2026-12-18.
 \def\cA{\mathcal{A}}
 \def\cB{\mathcal{B}}
 \def\cC{\mathcal{C}}

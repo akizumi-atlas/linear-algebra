@@ -113,9 +113,9 @@ h_1(\C)\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \frac{x + 2y + 4z}{5}\begin{p
 \]
 which lies in \( V_1 \), is \( \0 \) on \( V_2 \), and fixes \( (1, 0, 1) \).
 
-*The adapted basis.* \( \C(1, 0, 1) = (2, 0, 2) \). On \( V_2 \), \( \C(-2, 1, 0) = (0, -2, 1) = -2(-2, 1, 0) + (-4, 0, 1) \) and \( \C(-4, 0, 1) = (2, -5, 2) = -5(-2, 1, 0) + 2(-4, 0, 1) \). So in the basis \( \sB = \big((1, 0, 1), (-2, 1, 0), (-4, 0, 1)\big) \),
+*The adapted basis.* \( \C(1, 0, 1) = (2, 0, 2) \). On \( V_2 \), \( \C(-2, 1, 0) = (0, -2, 1) = -2(-2, 1, 0) + (-4, 0, 1) \) and \( \C(-4, 0, 1) = (2, -5, 2) = -5(-2, 1, 0) + 2(-4, 0, 1) \). So in the basis \( \cB = \big((1, 0, 1), (-2, 1, 0), (-4, 0, 1)\big) \),
 \[
-\mtx{T_{\C}}{\sB}{\sB} = (2) \oplus \begin{pmatrix} -2 & -5 \\ 1 & 2 \end{pmatrix}.
+\mtx{T_{\C}}{\cB}{\cB} = (2) \oplus \begin{pmatrix} -2 & -5 \\ 1 & 2 \end{pmatrix}.
 \]
 The second block has trace \( 0 \) and determinant \( -4 + 5 = 1 \), so its characteristic polynomial is \( x^2 + 1 \); it is not a scalar matrix, so its minimal polynomial is also \( x^2 + 1 \), as (c) says. Over \( \nR \), no further splitting of \( V_2 \) is possible, since \( \C \) has no eigenvector in \( V_2 \). Over \( \nC \), the factor \( x^2 + 1 = (x - i)(x + i) \) splits, and so does the plane.
 :::
@@ -155,7 +155,7 @@ In that case \( \lambda_1, \dots, \lambda_k \) are the distinct eigenvalues of \
 :::
 
 ::: {.proof}
-(a) \( \imp \) (b). Let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \), let \( \sB \) be a basis of eigenvectors (@thm-diagonalization (b)), and put \( q = (x - \lambda_1)\cdots(x - \lambda_k) \). For \( \v \in \sB \) with eigenvalue \( \lambda_j \), induction on \( i \) gives \( T^{i}\v = \lambda_j^{i}\v \), hence \( q(T)\v = q(\lambda_j)\v = \0 \), as \( x - \lambda_j \) is a factor of \( q \). So \( q(T) \) and the zero operator agree on a basis, and \( q(T) = 0 \) by the uniqueness in @thm-linear-transform-basis. Hence \( m_T \mid q \), and by @lem-monic-divisors \( m_T \) is a product of some of the factors \( x - \lambda_i \). Each \( \lambda_i \) is a root of \( m_T \) by @thm-minimal-polynomial-roots, so no factor is missing, and \( m_T = q \).
+(a) \( \imp \) (b). Let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \), let \( \cB \) be a basis of eigenvectors (@thm-diagonalization (b)), and put \( q = (x - \lambda_1)\cdots(x - \lambda_k) \). For \( \v \in \cB \) with eigenvalue \( \lambda_j \), induction on \( i \) gives \( T^{i}\v = \lambda_j^{i}\v \), hence \( q(T)\v = q(\lambda_j)\v = \0 \), as \( x - \lambda_j \) is a factor of \( q \). So \( q(T) \) and the zero operator agree on a basis, and \( q(T) = 0 \) by the uniqueness in @thm-linear-transform-basis. Hence \( m_T \mid q \), and by @lem-monic-divisors \( m_T \) is a product of some of the factors \( x - \lambda_i \). Each \( \lambda_i \) is a root of \( m_T \) by @thm-minimal-polynomial-roots, so no factor is missing, and \( m_T = q \).
 
 (b) \( \imp \) (c). Take \( q = m_T \).
 

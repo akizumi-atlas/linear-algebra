@@ -160,22 +160,22 @@ To compare two bases of an arbitrary real space, we compare them with each other
 ::: {#def-orientation}
 [Orientation]
 
-Let \( V \) be a vector space **over \( \nR \)** with \( \dim V = n \ge 1 \), and let \( \sB \) and \( \sC \) be **ordered** bases of \( V \). We say \( \sB \) and \( \sC \) have the **same orientation** if
+Let \( V \) be a vector space **over \( \nR \)** with \( \dim V = n \ge 1 \), and let \( \cB \) and \( \cC \) be **ordered** bases of \( V \). We say \( \cB \) and \( \cC \) have the **same orientation** if
 \[
-\det \mtx{\id}{\sB}{\sC} > 0,
+\det \mtx{\id}{\cB}{\cC} > 0,
 \]
-and **opposite orientations** if \( \det\mtx{\id}{\sB}{\sC} < 0 \).
+and **opposite orientations** if \( \det\mtx{\id}{\cB}{\cC} < 0 \).
 :::
 
-In words: write each vector of \( \sB \) in coordinates with respect to \( \sC \), put the coordinate columns side by side (@def-change-of-coordinates-matrix), and look at the **sign** of the determinant. Exactly one of the two cases occurs, because \( \mtx{\id}{\sB}{\sC} \) is invertible (@thm-change-of-coordinates (c)), so its determinant is non-zero (@thm-det-nonzero-iff-invertible), and a non-zero real number is either positive or negative. The bases must be **ordered**: reordering a basis can change the answer.
+In words: write each vector of \( \cB \) in coordinates with respect to \( \cC \), put the coordinate columns side by side (@def-change-of-coordinates-matrix), and look at the **sign** of the determinant. Exactly one of the two cases occurs, because \( \mtx{\id}{\cB}{\cC} \) is invertible (@thm-change-of-coordinates (c)), so its determinant is non-zero (@thm-det-nonzero-iff-invertible), and a non-zero real number is either positive or negative. The bases must be **ordered**: reordering a basis can change the answer.
 
-For \( V = \nR^n \) there is a shortcut. If \( \B \) and \( \C \) are the matrices whose columns are the vectors of \( \sB \) and \( \sC \), then \( \mtx{\id}{\sB}{\sE} = \B \) and \( \mtx{\id}{\sC}{\sE} = \C \) for the standard basis \( \sE \). By @thm-change-of-coordinates (b) and (c), \( \mtx{\id}{\sB}{\sC} = \C^{-1}\B \). Since \( \det \C\,\det \C^{-1} = \det \I = 1 \) (@thm-det-multiplicative), \( \det\mtx{\id}{\sB}{\sC} = \det \B / \det \C \). So **\( \sB \) and \( \sC \) have the same orientation if and only if \( \det \B \) and \( \det \C \) have the same sign.**
+For \( V = \nR^n \) there is a shortcut. If \( \B \) and \( \C \) are the matrices whose columns are the vectors of \( \cB \) and \( \cC \), then \( \mtx{\id}{\cB}{\cE} = \B \) and \( \mtx{\id}{\cC}{\cE} = \C \) for the standard basis \( \cE \). By @thm-change-of-coordinates (b) and (c), \( \mtx{\id}{\cB}{\cC} = \C^{-1}\B \). Since \( \det \C\,\det \C^{-1} = \det \I = 1 \) (@thm-det-multiplicative), \( \det\mtx{\id}{\cB}{\cC} = \det \B / \det \C \). So **\( \cB \) and \( \cC \) have the same orientation if and only if \( \det \B \) and \( \det \C \) have the same sign.**
 
 **Examples.**
 
 - In \( \nR^2 \), \( (\e_1, \e_2) \) and \( (\e_2, \e_1) \) have opposite orientations: \( \det \I_2 = 1 \) and \( \det\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = -1 \).
 - In \( \nR^3 \), \( (\e_1, \e_2, \e_3) \) and \( (\e_2, \e_3, \e_1) \) have the **same** orientation. The second matrix is the permutation matrix of a \( 3 \)-cycle, whose sign is \( (-1)^{3-1} = 1 \). A cyclic shift of three vectors is two swaps.
-- In \( V = \nR[x]_{\le 1} \), the bases \( \sB = (1, x) \) and \( \sC = (x, 1 + x) \) have \( 1 = -x + (1 + x) \) and \( x = x + 0 \cdot (1 + x) \), so \( \mtx{\id}{\sB}{\sC} = \begin{pmatrix} -1 & 1 \\ 1 & 0 \end{pmatrix} \), with determinant \( -1 \). They have opposite orientations. Orientation makes sense in any real space, with no picture at all.
+- In \( V = \nR[x]_{\le 1} \), the bases \( \cB = (1, x) \) and \( \cC = (x, 1 + x) \) have \( 1 = -x + (1 + x) \) and \( x = x + 0 \cdot (1 + x) \), so \( \mtx{\id}{\cB}{\cC} = \begin{pmatrix} -1 & 1 \\ 1 & 0 \end{pmatrix} \), with determinant \( -1 \). They have opposite orientations. Orientation makes sense in any real space, with no picture at all.
 - **Degenerate case, \( n = 1 \).** Bases of \( \nR \) are single non-zero numbers \( (a) \), and \( \mtx{\id}{(a)}{(b)} = (a/b) \). So \( (a) \) and \( (b) \) have the same orientation exactly when \( a \) and \( b \) have the same sign. The two orientations of a line are its two directions.
 
 **Non-example by minimal change.** In \( \nR^2 \), \( (-\e_1, -\e_2) \) has the same orientation as \( (\e_1, \e_2) \): \( \det(-\I_2) = 1 \), and indeed it is the rotation of \( (\e_1, \e_2) \) by a half-turn. Change only **one** sign, to \( (\e_1, -\e_2) \): the determinant becomes \( -1 \), and the orientation flips. What changed is the sign of the determinant, which is the whole content of the definition. In \( \nR^3 \), by contrast, \( -\I_3 \) has determinant \( -1 \): negating all three vectors reverses orientation.
@@ -191,31 +191,31 @@ Let \( V \) be a vector space over \( \nR \) with \( \dim V = n \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. "Having the same orientation" is an equivalence relation on the set of ordered bases of \( V \).
-2. It has **exactly two** equivalence classes. If \( \sB = (\v_1, \dots, \v_n) \), then \( \sB^- = (-\v_1, \v_2, \dots, \v_n) \) lies in the class not containing \( \sB \).
+2. It has **exactly two** equivalence classes. If \( \cB = (\v_1, \dots, \v_n) \), then \( \cB^- = (-\v_1, \v_2, \dots, \v_n) \) lies in the class not containing \( \cB \).
 :::
 :::
 
 ::: {.idea}
-The three axioms are three facts about change-of-coordinates matrices: \( \mtx{\id}{\sB}{\sB} = \I \); the matrix back is the inverse; and matrices compose along a chain \( \sB \to \sC \to \sD \). Determinants turn these into \( 1 > 0 \), \( 1/\text{positive} > 0 \) and \( \text{positive} \cdot \text{positive} > 0 \). For "exactly two", flipping one vector gives a second class, and "negative times negative is positive" shows there is no third.
+The three axioms are three facts about change-of-coordinates matrices: \( \mtx{\id}{\cB}{\cB} = \I \); the matrix back is the inverse; and matrices compose along a chain \( \cB \to \cC \to \cD \). Determinants turn these into \( 1 > 0 \), \( 1/\text{positive} > 0 \) and \( \text{positive} \cdot \text{positive} > 0 \). For "exactly two", flipping one vector gives a second class, and "negative times negative is positive" shows there is no third.
 :::
 
 ::: {.proof}
-Write \( d(\sB, \sC) = \det\mtx{\id}{\sB}{\sC} \). By @thm-change-of-coordinates (b) and @thm-det-multiplicative, for bases \( \sB, \sC, \sD \),
+Write \( d(\cB, \cC) = \det\mtx{\id}{\cB}{\cC} \). By @thm-change-of-coordinates (b) and @thm-det-multiplicative, for bases \( \cB, \cC, \cD \),
 \[
-d(\sB, \sD) = d(\sC, \sD)\, d(\sB, \sC). \tag{$\ast$}
+d(\cB, \cD) = d(\cC, \cD)\, d(\cB, \cC). \tag{$\ast$}
 \]
 
-(a) *Reflexive:* \( \mtx{\id}{\sB}{\sB} = \I_n \), so \( d(\sB, \sB) = 1 > 0 \). *Symmetric:* by \( (\ast) \) with \( \sD = \sB \), \( d(\sC, \sB)\,d(\sB, \sC) = d(\sB, \sB) = 1 \), so \( d(\sC, \sB) = 1/d(\sB, \sC) \), which is positive when \( d(\sB, \sC) \) is. *Transitive:* if \( d(\sB, \sC) > 0 \) and \( d(\sC, \sD) > 0 \), then \( d(\sB, \sD) > 0 \) by \( (\ast) \), since a product of positive reals is positive. By @def-equivalence-relation, this is an equivalence relation.
+(a) *Reflexive:* \( \mtx{\id}{\cB}{\cB} = \I_n \), so \( d(\cB, \cB) = 1 > 0 \). *Symmetric:* by \( (\ast) \) with \( \cD = \cB \), \( d(\cC, \cB)\,d(\cB, \cC) = d(\cB, \cB) = 1 \), so \( d(\cC, \cB) = 1/d(\cB, \cC) \), which is positive when \( d(\cB, \cC) \) is. *Transitive:* if \( d(\cB, \cC) > 0 \) and \( d(\cC, \cD) > 0 \), then \( d(\cB, \cD) > 0 \) by \( (\ast) \), since a product of positive reals is positive. By @def-equivalence-relation, this is an equivalence relation.
 
-(b) *At least two classes.* \( \sB^- \) is a basis, and \( \mtx{\id}{\sB^-}{\sB} = \diag(-1, 1, \dots, 1) \), because \( -\v_1 = (-1)\v_1 \) and \( \v_j = 1 \cdot \v_j \). Its determinant is \( -1 \) by @thm-det-triangular. So \( d(\sB^-, \sB) < 0 \), and \( \sB^- \) and \( \sB \) lie in different classes.
+(b) *At least two classes.* \( \cB^- \) is a basis, and \( \mtx{\id}{\cB^-}{\cB} = \diag(-1, 1, \dots, 1) \), because \( -\v_1 = (-1)\v_1 \) and \( \v_j = 1 \cdot \v_j \). Its determinant is \( -1 \) by @thm-det-triangular. So \( d(\cB^-, \cB) < 0 \), and \( \cB^- \) and \( \cB \) lie in different classes.
 
-*At most two classes.* Let \( \sC \) and \( \sD \) be bases, neither of which has the same orientation as \( \sB \). Then \( d(\sC, \sB) < 0 \) and \( d(\sD, \sB) < 0 \), and by symmetry \( d(\sB, \sD) < 0 \) as well. By \( (\ast) \), \( d(\sC, \sD) = d(\sB, \sD)\,d(\sC, \sB) \) is a product of two negative reals, hence positive. So all bases outside the class of \( \sB \) lie in one class, and there are exactly two classes.
+*At most two classes.* Let \( \cC \) and \( \cD \) be bases, neither of which has the same orientation as \( \cB \). Then \( d(\cC, \cB) < 0 \) and \( d(\cD, \cB) < 0 \), and by symmetry \( d(\cB, \cD) < 0 \) as well. By \( (\ast) \), \( d(\cC, \cD) = d(\cB, \cD)\,d(\cC, \cB) \) is a product of two negative reals, hence positive. So all bases outside the class of \( \cB \) lie in one class, and there are exactly two classes.
 :::
 
 Choosing one of the two classes is called **orienting** \( V \); its bases are then called **positively oriented**, and the others **negatively oriented**. On \( \nR^n \) the standard choice is the class of \( (\e_1, \dots, \e_n) \). By the shortcut above, \( (\a_1, \dots, \a_n) \) is positively oriented if and only if \( \det\begin{pmatrix} \a_1 & \cdots & \a_n \end{pmatrix} > 0 \). So the determinant of a real square matrix carries two independent pieces of information: its absolute value is a volume, and its sign is an orientation.
 
 ::: {.warning}
-**Orientation needs \( \nR \).** The proof used two facts about the reals: every non-zero number is positive or negative, and products and inverses of positive numbers are positive. Over \( \nC \) there is no such splitting. Suppose we tried "\( \sB \) and \( \sC \) have the same orientation if \( d(\sB, \sC) \) has positive real part". In \( \nC^1 \), with \( z = e^{i\pi/3} \), the bases \( (\e_1) \), \( (z\e_1) \), \( (z^2\e_1) \) give \( d((\e_1), (z\e_1)) = z^{-1} \) and \( d((z\e_1), (z^2\e_1)) = z^{-1} \), both with real part \( \frac12 > 0 \), but \( d((\e_1), (z^2\e_1)) = z^{-2} \) has real part \( -\frac12 \): transitivity fails. Over \( \nF_2 \), \( -1 = 1 \), so the second basis \( \sB^- \) of the proof is \( \sB \) itself. The theorem holds verbatim over any field with a compatible order, such as \( \nQ \), but not over \( \nC \) or a finite field.
+**Orientation needs \( \nR \).** The proof used two facts about the reals: every non-zero number is positive or negative, and products and inverses of positive numbers are positive. Over \( \nC \) there is no such splitting. Suppose we tried "\( \cB \) and \( \cC \) have the same orientation if \( d(\cB, \cC) \) has positive real part". In \( \nC^1 \), with \( z = e^{i\pi/3} \), the bases \( (\e_1) \), \( (z\e_1) \), \( (z^2\e_1) \) give \( d((\e_1), (z\e_1)) = z^{-1} \) and \( d((z\e_1), (z^2\e_1)) = z^{-1} \), both with real part \( \frac12 > 0 \), but \( d((\e_1), (z^2\e_1)) = z^{-2} \) has real part \( -\frac12 \): transitivity fails. Over \( \nF_2 \), \( -1 = 1 \), so the second basis \( \cB^- \) of the proof is \( \cB \) itself. The theorem holds verbatim over any field with a compatible order, such as \( \nQ \), but not over \( \nC \) or a finite field.
 :::
 
 ::: {.check}
@@ -260,15 +260,15 @@ An invertible operator carries each basis to a basis. Does it keep the orientati
 ::: {#prp-orientation-preserving}
 [Determinant Sign and Orientation]
 
-Let \( V \) be a vector space over \( \nR \) with \( \dim V = n \ge 1 \), let \( T \in \Lin{V} \) be invertible, and let \( \sB = (\v_1, \dots, \v_n) \) be any basis of \( V \). Then \( T\sB = (T\v_1, \dots, T\v_n) \) is a basis of \( V \), and
+Let \( V \) be a vector space over \( \nR \) with \( \dim V = n \ge 1 \), let \( T \in \Lin{V} \) be invertible, and let \( \cB = (\v_1, \dots, \v_n) \) be any basis of \( V \). Then \( T\cB = (T\v_1, \dots, T\v_n) \) is a basis of \( V \), and
 \[
-\mtx{\id}{T\sB}{\sB} = \mtx{T}{\sB}{\sB}.
+\mtx{\id}{T\cB}{\cB} = \mtx{T}{\cB}{\cB}.
 \]
-Hence \( \sB \) and \( T\sB \) have the same orientation if and only if \( \det T > 0 \), and this does not depend on \( \sB \).
+Hence \( \cB \) and \( T\cB \) have the same orientation if and only if \( \det T > 0 \), and this does not depend on \( \cB \).
 :::
 
 ::: {.proof}
-Since \( T \) is invertible, it is an isomorphism, so \( T\sB \) is a basis by @thm-isomorphism-preserves-bases. By @def-change-of-coordinates-matrix, column \( j \) of \( \mtx{\id}{T\sB}{\sB} \) is \( \coord{T\v_j}{\sB} \), which is column \( j \) of \( \mtx{T}{\sB}{\sB} \) by @def-matrix-of-linear-map. Hence the two matrices are equal, and by @def-det-operator, \( \det\mtx{\id}{T\sB}{\sB} = \det T \). By @def-orientation and the symmetry in @thm-two-orientations (a), \( \sB \) and \( T\sB \) have the same orientation exactly when \( \det T > 0 \).
+Since \( T \) is invertible, it is an isomorphism, so \( T\cB \) is a basis by @thm-isomorphism-preserves-bases. By @def-change-of-coordinates-matrix, column \( j \) of \( \mtx{\id}{T\cB}{\cB} \) is \( \coord{T\v_j}{\cB} \), which is column \( j \) of \( \mtx{T}{\cB}{\cB} \) by @def-matrix-of-linear-map. Hence the two matrices are equal, and by @def-det-operator, \( \det\mtx{\id}{T\cB}{\cB} = \det T \). By @def-orientation and the symmetry in @thm-two-orientations (a), \( \cB \) and \( T\cB \) have the same orientation exactly when \( \det T > 0 \).
 :::
 
 An invertible operator with \( \det T > 0 \) is **orientation-preserving**, and one with \( \det T < 0 \) is **orientation-reversing**. Rotations of the plane preserve orientation and reflections reverse it (@exr-orientation-and-volume-c2). In \( \nR^3 \), the map \( \x \mapsto -\x \) reverses orientation, since \( \det(-\I_3) = -1 \): a right hand, pushed through the origin, becomes a left hand.
@@ -299,7 +299,7 @@ An invertible operator with \( \det T > 0 \) is **orientation-preserving**, and 
 
 (d) True. By @thm-det-volume-scaling, \( \vol(T\a_1, \dots, T\a_n) = \lvert -2 \rvert \vol(\a_1, \dots, \a_n) \). The sign only affects orientation.
 
-(e) \( \sB \) and \( \sC \) have the same orientation if \( \det\mtx{\id}{\sB}{\sC} > 0 \) (@def-orientation).
+(e) \( \cB \) and \( \cC \) have the same orientation if \( \det\mtx{\id}{\cB}{\cC} > 0 \) (@def-orientation).
 
 (f) False. \( \det(-\I_n) = (-1)^n \), so by @prp-orientation-preserving the map reverses orientation for odd \( n \) and preserves it for even \( n \). In \( \nR^2 \) it is the rotation by a half-turn.
 :::
@@ -323,7 +323,7 @@ so the volume is \( 3 \). The standard matrix of \( T \) is \( \begin{pmatrix} 1
 :::: {#exr-orientation-and-volume-b2}
 [B2: Comparing orientations]
 
-In \( \nR^3 \), let \( \sB = ((1, 1, 0), (0, 1, 1), (1, 0, 1)) \), \( \sC = ((0, 1, 0), (1, 0, 0), (1, 1, 1)) \) and \( \sD = ((1, 0, 1), (1, 1, 0), (0, 1, 1)) \). Determine which pairs have the same orientation, and which are positively oriented. Justify your answer.
+In \( \nR^3 \), let \( \cB = ((1, 1, 0), (0, 1, 1), (1, 0, 1)) \), \( \cC = ((0, 1, 0), (1, 0, 0), (1, 1, 1)) \) and \( \cD = ((1, 0, 1), (1, 1, 0), (0, 1, 1)) \). Determine which pairs have the same orientation, and which are positively oriented. Justify your answer.
 ::::
 
 ::: {.solution}
@@ -332,7 +332,7 @@ By the shortcut after @def-orientation, compare signs of the determinants of the
 \det\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix} = 1\cdot(1 - 0) - 0 + 1\cdot(1 - 0) = 2, \qquad
 \det\begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} = -1,
 \]
-the second by expanding along the last row: \( 1 \cdot \det\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = -1 \). The list \( \sD \) is \( \sB \) shifted cyclically, \( (\b_3, \b_1, \b_2) \); moving the last column to the front takes two column swaps, so by @thm-alternating-properties its determinant is \( (-1)^2 \cdot 2 = 2 \). Hence \( \sB \) and \( \sD \) are positively oriented and have the same orientation; \( \sC \) is negatively oriented, opposite to both.
+the second by expanding along the last row: \( 1 \cdot \det\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = -1 \). The list \( \cD \) is \( \cB \) shifted cyclically, \( (\b_3, \b_1, \b_2) \); moving the last column to the front takes two column swaps, so by @thm-alternating-properties its determinant is \( (-1)^2 \cdot 2 = 2 \). Hence \( \cB \) and \( \cD \) are positively oriented and have the same orientation; \( \cC \) is negatively oriented, opposite to both.
 :::
 
 :::: {#exr-orientation-and-volume-b3}

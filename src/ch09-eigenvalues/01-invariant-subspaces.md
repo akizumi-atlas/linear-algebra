@@ -1,12 +1,12 @@
 # Invariant Subspaces
 
-Chapter 4 raised a question it could not answer: given an operator \( T \) on a finite-dimensional space, how simple can its matrix \( \mtx{T}{\sB}{\sB} \) be made by choosing the basis \( \sB \) well? Chapter 8 found the first piece of an answer. A zero block in the lower-left corner of \( \mtx{T}{\sB}{\sB} \) appears exactly when the first few basis vectors span a subspace that \( T \) maps into itself. This section gives that property a name, collects the standard examples, and shows that it can fail badly: some operators map almost no subspace into itself. It ends by recording how such subspaces cut an operator, and its characteristic polynomial, into smaller pieces. The next section looks at the smallest non-zero case, a line, and finds eigenvectors there.
+Chapter 4 raised a question it could not answer: given an operator \( T \) on a finite-dimensional space, how simple can its matrix \( \mtx{T}{\cB}{\cB} \) be made by choosing the basis \( \cB \) well? Chapter 8 found the first piece of an answer. A zero block in the lower-left corner of \( \mtx{T}{\cB}{\cB} \) appears exactly when the first few basis vectors span a subspace that \( T \) maps into itself. This section gives that property a name, collects the standard examples, and shows that it can fail badly: some operators map almost no subspace into itself. It ends by recording how such subspaces cut an operator, and its characteristic polynomial, into smaller pieces. The next section looks at the smallest non-zero case, a line, and finds eigenvectors there.
 
 ## Subspaces an operator maps into itself
 
 After a vector space we studied its subspaces, and after linear maps their kernels and images. For an operator \( T \in \Lin{V} \), the domain and the codomain are the same space, so a new question makes sense: which subspaces of \( V \) are compatible with \( T \)?
 
-Here is the result that makes the question worth asking. Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Take a basis \( (\u_1, \dots, \u_k) \) of \( U \) and extend it to a basis \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \). By @thm-invariant-subspace-block-triangular, the lower-left \( l \times k \) block of \( \mtx{T}{\sB}{\sB} \) is zero **if and only if** \( T\u \in U \) for every \( \u \in U \). For example, the cyclic shift \( T(x, y, z) = (y, z, x) \) on \( \nR^3 \) keeps the plane \( x + y + z = 0 \) in place, and in @exm-cyclic-shift-block-triangular this produced a matrix with a zero corner. The property "\( T \) maps \( U \) into \( U \)" is what we need to control, so it gets a name.
+Here is the result that makes the question worth asking. Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Take a basis \( (\u_1, \dots, \u_k) \) of \( U \) and extend it to a basis \( \cB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \). By @thm-invariant-subspace-block-triangular, the lower-left \( l \times k \) block of \( \mtx{T}{\cB}{\cB} \) is zero **if and only if** \( T\u \in U \) for every \( \u \in U \). For example, the cyclic shift \( T(x, y, z) = (y, z, x) \) on \( \nR^3 \) keeps the plane \( x + y + z = 0 \) in place, and in @exm-cyclic-shift-block-triangular this produced a matrix with a zero corner. The property "\( T \) maps \( U \) into \( U \)" is what we need to control, so it gets a name.
 
 *A subspace is invariant under \( T \) when \( T \) never moves a vector of the subspace out of it.*
 
@@ -131,13 +131,13 @@ With these names, the matrix theorem of Chapter 8 reads as follows. We add the c
 ::: {#thm-invariant-subspace-matrix}
 [Invariant Subspaces and Block Triangular Matrices]
 
-Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Let \( \sB_U = (\u_1, \dots, \u_k) \) be a basis of \( U \), extended to a basis \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \), and put \( \bar\sB = (\w_1 + U, \dots, \w_l + U) \).
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Let \( \cB_U = (\u_1, \dots, \u_k) \) be a basis of \( U \), extended to a basis \( \cB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \), and put \( \bar\cB = (\w_1 + U, \dots, \w_l + U) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( U \) is \( T \)-invariant if and only if \( \mtx{T}{\sB}{\sB} \) has zero lower-left \( l \times k \) block.
+1. \( U \) is \( T \)-invariant if and only if \( \mtx{T}{\cB}{\cB} \) has zero lower-left \( l \times k \) block.
 2. In that case
 \[
-\mtx{T}{\sB}{\sB} = \begin{pmatrix} \mtx{T|_U}{\sB_U}{\sB_U} & \B \\ 0 & \mtx{\bar T}{\bar\sB}{\bar\sB} \end{pmatrix}
+\mtx{T}{\cB}{\cB} = \begin{pmatrix} \mtx{T|_U}{\cB_U}{\cB_U} & \B \\ 0 & \mtx{\bar T}{\bar\cB}{\bar\cB} \end{pmatrix}
 \]
 for some \( \B \in M_{k \times l}(F) \), and
 \[
@@ -147,20 +147,20 @@ for some \( \B \in M_{k \times l}(F) \), and
 :::
 
 ::: {.proof}
-Part (a), and the block form in (b), are @thm-invariant-subspace-block-triangular in the language of @def-invariant-subspace and @def-restriction-operator; \( \bar\sB \) is a basis of \( V/U \) by @thm-dimension-quotient.
+Part (a), and the block form in (b), are @thm-invariant-subspace-block-triangular in the language of @def-invariant-subspace and @def-restriction-operator; \( \bar\cB \) is a basis of \( V/U \) by @thm-dimension-quotient.
 
-Write \( \A = \mtx{T|_U}{\sB_U}{\sB_U} \in M_k(F) \) and \( \D = \mtx{\bar T}{\bar\sB}{\bar\sB} \in M_l(F) \). By @def-det-operator and @thm-det-block-triangular, \( \det T = \det\mtx{T}{\sB}{\sB} = \det \A \det \D = \det(T|_U)\det\bar T \). For the characteristic polynomials,
+Write \( \A = \mtx{T|_U}{\cB_U}{\cB_U} \in M_k(F) \) and \( \D = \mtx{\bar T}{\bar\cB}{\bar\cB} \in M_l(F) \). By @def-det-operator and @thm-det-block-triangular, \( \det T = \det\mtx{T}{\cB}{\cB} = \det \A \det \D = \det(T|_U)\det\bar T \). For the characteristic polynomials,
 \[
-x\I_{k+l} - \mtx{T}{\sB}{\sB} = \begin{pmatrix} x\I_k - \A & -\B \\ 0 & x\I_l - \D \end{pmatrix}
+x\I_{k+l} - \mtx{T}{\cB}{\cB} = \begin{pmatrix} x\I_k - \A & -\B \\ 0 & x\I_l - \D \end{pmatrix}
 \]
-is block upper triangular with square diagonal blocks, as a matrix over \( F[x] \). The block triangular determinant holds over the commutative ring \( F[x] \) (the remark after @thm-det-block-triangular), so \( \det(x\I - \mtx{T}{\sB}{\sB}) = \det(x\I_k - \A)\det(x\I_l - \D) \). By @def-charpoly-operator, this says \( p_T = p_{T|_U}\,p_{\bar T} \).
+is block upper triangular with square diagonal blocks, as a matrix over \( F[x] \). The block triangular determinant holds over the commutative ring \( F[x] \) (the remark after @thm-det-block-triangular), so \( \det(x\I - \mtx{T}{\cB}{\cB}) = \det(x\I_k - \A)\det(x\I_l - \D) \). By @def-charpoly-operator, this says \( p_T = p_{T|_U}\,p_{\bar T} \).
 :::
 
-The theorem is the reason invariant subspaces matter. It splits the study of \( T \) into the study of two operators on smaller spaces, and every quantity that sees only the diagonal blocks splits with it. For differentiation on \( \nR[x]_{\le 2} \), with \( U = \nR[x]_{\le 1} \) and \( \sB = (1, x, x^2) \),
+The theorem is the reason invariant subspaces matter. It splits the study of \( T \) into the study of two operators on smaller spaces, and every quantity that sees only the diagonal blocks splits with it. For differentiation on \( \nR[x]_{\le 2} \), with \( U = \nR[x]_{\le 1} \) and \( \cB = (1, x, x^2) \),
 \[
-\mtx{D}{\sB}{\sB} = \left(\begin{array}{cc|c} 0 & 1 & 0 \\ 0 & 0 & 2 \\ \hline 0 & 0 & 0 \end{array}\right),
+\mtx{D}{\cB}{\cB} = \left(\begin{array}{cc|c} 0 & 1 & 0 \\ 0 & 0 & 2 \\ \hline 0 & 0 & 0 \end{array}\right),
 \]
-with upper-left block \( \mtx{D|_U}{\sB_U}{\sB_U} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), lower-right block \( \mtx{\bar D}{\bar\sB}{\bar\sB} = (0) \), and \( p_D = x^3 = x^2 \cdot x \). Section 7 of this chapter will run this splitting repeatedly, by induction on the dimension.
+with upper-left block \( \mtx{D|_U}{\cB_U}{\cB_U} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), lower-right block \( \mtx{\bar D}{\bar\cB}{\bar\cB} = (0) \), and \( p_D = x^3 = x^2 \cdot x \). Section 7 of this chapter will run this splitting repeatedly, by induction on the dimension.
 
 ## Sums, intersections and direct sums
 
@@ -181,39 +181,39 @@ When \( V \) is a **direct** sum of invariant subspaces, all the off-diagonal bl
 ::: {#thm-direct-sum-invariant-block-diagonal}
 [Invariant Direct Sums and Block Diagonal Matrices]
 
-Let \( V \) be finite-dimensional with \( V = U_1 \oplus \dots \oplus U_k \), where each \( U_i \ne \{\0\} \) has a basis \( \sB_i \) of length \( n_i \). Let \( \sB \) be the list \( \sB_1, \dots, \sB_k \) written one after another, and \( T \in \Lin{V} \). Then \( \sB \) is a basis of \( V \), and the following are equivalent:
+Let \( V \) be finite-dimensional with \( V = U_1 \oplus \dots \oplus U_k \), where each \( U_i \ne \{\0\} \) has a basis \( \cB_i \) of length \( n_i \). Let \( \cB \) be the list \( \cB_1, \dots, \cB_k \) written one after another, and \( T \in \Lin{V} \). Then \( \cB \) is a basis of \( V \), and the following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. each \( U_i \) is \( T \)-invariant;
-2. \( \mtx{T}{\sB}{\sB} \) is block diagonal with respect to the partition \( n_1, \dots, n_k \).
+2. \( \mtx{T}{\cB}{\cB} \) is block diagonal with respect to the partition \( n_1, \dots, n_k \).
 :::
 
 In that case
 \[
-\mtx{T}{\sB}{\sB} = \mtx{T|_{U_1}}{\sB_1}{\sB_1} \oplus \dots \oplus \mtx{T|_{U_k}}{\sB_k}{\sB_k}, \qquad p_T = p_{T|_{U_1}} \cdots\, p_{T|_{U_k}} .
+\mtx{T}{\cB}{\cB} = \mtx{T|_{U_1}}{\cB_1}{\cB_1} \oplus \dots \oplus \mtx{T|_{U_k}}{\cB_k}{\cB_k}, \qquad p_T = p_{T|_{U_1}} \cdots\, p_{T|_{U_k}} .
 \]
 :::
 
 ::: {.idea}
-Read the matrix one block of columns at a time. The columns of block \( j \) are the coordinates of \( T\b \) for the vectors \( \b \) of \( \sB_j \). Such a \( T\b \) lies in \( U_j \) exactly when all its coordinates outside block \( j \) vanish, because a vector of \( U_j \) is already a combination of \( \sB_j \), and coordinates are unique.
+Read the matrix one block of columns at a time. The columns of block \( j \) are the coordinates of \( T\b \) for the vectors \( \b \) of \( \cB_j \). Such a \( T\b \) lies in \( U_j \) exactly when all its coordinates outside block \( j \) vanish, because a vector of \( U_j \) is already a combination of \( \cB_j \), and coordinates are unique.
 :::
 
 ::: {.proof}
-By @thm-direct-sum-k-criteria ((a) \( \imp \) (d)), \( \sB \) is a basis of \( V \). Fix \( j \) and a vector \( \b \) of \( \sB_j \); the column of \( \mtx{T}{\sB}{\sB} \) belonging to \( \b \) is \( \coord{T\b}{\sB} \) (@def-matrix-of-linear-map). We claim: \( T\b \in U_j \) if and only if the entries of this column outside the rows of block \( j \) are all \( 0 \). If \( T\b \in U_j = \Span(\sB_j) \), then \( T\b \) is a combination of \( \sB_j \) alone, which is a representation in the basis \( \sB \) with zero coefficients outside block \( j \); by @thm-unique-representation, it is **the** coordinate vector. Conversely, if those entries vanish, then \( T\b \) is a combination of \( \sB_j \), so it lies in \( U_j \).
+By @thm-direct-sum-k-criteria ((a) \( \imp \) (d)), \( \cB \) is a basis of \( V \). Fix \( j \) and a vector \( \b \) of \( \cB_j \); the column of \( \mtx{T}{\cB}{\cB} \) belonging to \( \b \) is \( \coord{T\b}{\cB} \) (@def-matrix-of-linear-map). We claim: \( T\b \in U_j \) if and only if the entries of this column outside the rows of block \( j \) are all \( 0 \). If \( T\b \in U_j = \Span(\cB_j) \), then \( T\b \) is a combination of \( \cB_j \) alone, which is a representation in the basis \( \cB \) with zero coefficients outside block \( j \); by @thm-unique-representation, it is **the** coordinate vector. Conversely, if those entries vanish, then \( T\b \) is a combination of \( \cB_j \), so it lies in \( U_j \).
 
-(a) \( \imp \) (b). If \( U_j \) is invariant, then \( T\b \in U_j \) for each \( \b \) in \( \sB_j \), so by the claim every block \( (i, j) \) with \( i \ne j \) is zero. As \( j \) was arbitrary, \( \mtx{T}{\sB}{\sB} \) is block diagonal. Moreover the entries of column \( \b \) in the rows of block \( j \) are the coordinates of \( T\b = T|_{U_j}\b \) in \( \sB_j \), so the \( (j, j) \) block is \( \mtx{T|_{U_j}}{\sB_j}{\sB_j} \).
+(a) \( \imp \) (b). If \( U_j \) is invariant, then \( T\b \in U_j \) for each \( \b \) in \( \cB_j \), so by the claim every block \( (i, j) \) with \( i \ne j \) is zero. As \( j \) was arbitrary, \( \mtx{T}{\cB}{\cB} \) is block diagonal. Moreover the entries of column \( \b \) in the rows of block \( j \) are the coordinates of \( T\b = T|_{U_j}\b \) in \( \cB_j \), so the \( (j, j) \) block is \( \mtx{T|_{U_j}}{\cB_j}{\cB_j} \).
 
-(b) \( \imp \) (a). If the blocks \( (i, j) \) with \( i \ne j \) vanish, the claim gives \( T\b \in U_j \) for every \( \b \) in \( \sB_j \), and \( U_j \) is invariant by @lem-invariance-on-spanning-list.
+(b) \( \imp \) (a). If the blocks \( (i, j) \) with \( i \ne j \) vanish, the claim gives \( T\b \in U_j \) for every \( \b \) in \( \cB_j \), and \( U_j \) is invariant by @lem-invariance-on-spanning-list.
 
-Finally, \( x\I - \mtx{T}{\sB}{\sB} \) is block diagonal with diagonal blocks \( x\I_{n_j} - \mtx{T|_{U_j}}{\sB_j}{\sB_j} \). Its determinant over \( F[x] \) is the product of the determinants of these blocks (the remark after @thm-det-block-triangular, applied by induction on the number of blocks), which is \( p_T = \prod_j p_{T|_{U_j}} \) by @def-charpoly-operator.
+Finally, \( x\I - \mtx{T}{\cB}{\cB} \) is block diagonal with diagonal blocks \( x\I_{n_j} - \mtx{T|_{U_j}}{\cB_j}{\cB_j} \). Its determinant over \( F[x] \) is the product of the determinants of these blocks (the remark after @thm-det-block-triangular, applied by induction on the number of blocks), which is \( p_T = \prod_j p_{T|_{U_j}} \) by @def-charpoly-operator.
 :::
 
-So an operator that preserves each piece of a direct sum decomposition is, in a suitable basis, a list of independent smaller operators. The best possible case is a decomposition into invariant **lines**: then every block is \( 1 \times 1 \), and \( \mtx{T}{\sB}{\sB} \) is diagonal. By @prp-one-dimensional-invariant, that happens exactly when \( V \) has a basis of vectors \( \v \) with \( T\v = \lambda\v \). This observation is the starting point of the next section.
+So an operator that preserves each piece of a direct sum decomposition is, in a suitable basis, a list of independent smaller operators. The best possible case is a decomposition into invariant **lines**: then every block is \( 1 \times 1 \), and \( \mtx{T}{\cB}{\cB} \) is diagonal. By @prp-one-dimensional-invariant, that happens exactly when \( V \) has a basis of vectors \( \v \) with \( T\v = \lambda\v \). This observation is the starting point of the next section.
 
 A tempting shortcut is to assume that once one invariant subspace is found, a complement of it can be chosen invariant too, and the matrix becomes block diagonal. This fails.
 
 ::: {.warning}
-**The complement of an invariant subspace need not be invariant.** Let \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) act on \( F^2 \). The line \( U = \Span(\e_1) \) is invariant, since \( \N\e_1 = \0 \). Every complement of \( U \) is a line \( W = \Span((a, 1)) \) for some \( a \in F \) (a line not equal to \( U \) contains a vector with second entry \( 1 \)). But \( \N(a, 1) = (1, 0) \), which is not a multiple of \( (a, 1) \). So **no** complement of \( U \) is \( \N \)-invariant, and no basis \( \sB \) makes \( \mtx{T_{\N}}{\sB}{\sB} \) block diagonal with two \( 1 \times 1 \) blocks.
+**The complement of an invariant subspace need not be invariant.** Let \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) act on \( F^2 \). The line \( U = \Span(\e_1) \) is invariant, since \( \N\e_1 = \0 \). Every complement of \( U \) is a line \( W = \Span((a, 1)) \) for some \( a \in F \) (a line not equal to \( U \) contains a vector with second entry \( 1 \)). But \( \N(a, 1) = (1, 0) \), which is not a multiple of \( (a, 1) \). So **no** complement of \( U \) is \( \N \)-invariant, and no basis \( \cB \) makes \( \mtx{T_{\N}}{\cB}{\cB} \) block diagonal with two \( 1 \times 1 \) blocks.
 :::
 
 ::: {.check}
@@ -237,7 +237,7 @@ The question has a trap: "invariant subspace" requires a subspace, and a union o
 3. True or false: if \( U \) is \( T \)-invariant, then \( T\u = \u \) for every \( \u \in U \). Justify your answer.
 4. True or false: if \( U \) is invariant under \( S \) and under \( T \), then \( U \) is invariant under \( S + T \) and under \( ST \). Justify your answer.
 5. For \( \v \ne \0 \), what condition on \( T\v \) makes \( \Span(\v) \) invariant?
-6. In a basis whose first \( k \) vectors form a basis of a \( T \)-invariant subspace \( U \), which block of \( \mtx{T}{\sB}{\sB} \) is zero, and what are the two diagonal blocks?
+6. In a basis whose first \( k \) vectors form a basis of a \( T \)-invariant subspace \( U \), which block of \( \mtx{T}{\cB}{\cB} \) is zero, and what are the two diagonal blocks?
 :::
 ::::
 
@@ -252,7 +252,7 @@ The question has a trap: "invariant subspace" requires a subspace, and a union o
 
 (e) \( T\v = \lambda\v \) for some scalar \( \lambda \) (@prp-one-dimensional-invariant).
 
-(f) The lower-left block is zero. The upper-left block is \( \mtx{T|_U}{\sB_U}{\sB_U} \) and the lower-right block is the matrix of the induced operator \( \bar T \) on \( V/U \) (@thm-invariant-subspace-matrix).
+(f) The lower-left block is zero. The upper-left block is \( \mtx{T|_U}{\cB_U}{\cB_U} \) and the lower-right block is the matrix of the induced operator \( \bar T \) on \( V/U \) (@thm-invariant-subspace-matrix).
 :::
 
 ### B. Practice

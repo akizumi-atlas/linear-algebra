@@ -268,7 +268,7 @@ where the right-hand inner product is that of \( V \) and the left-hand one is t
 :::
 
 ::: {.proof}
-By @thm-gram-schmidt, \( V \) has an orthonormal basis \( \sE = (\e_1, \dots, \e_n) \). Let \( T \colon V \to F^n \) be the coordinate map \( T\v = \coord{\v}{\sE} \), an isomorphism by @cor-coordinate-isomorphism. By @thm-orthonormal-coordinates (a), the \( i \)-th entry of \( T\v \) is \( \inner{\v}{\e_i} \). Hence the standard inner product of \( T\u \) and \( T\v \) in \( F^n \) is \( \sum_i \inner{\u}{\e_i}\conj{\inner{\v}{\e_i}} \), which equals \( \inner{\u}{\v} \) by @thm-orthonormal-coordinates (b).
+By @thm-gram-schmidt, \( V \) has an orthonormal basis \( \cE = (\e_1, \dots, \e_n) \). Let \( T \colon V \to F^n \) be the coordinate map \( T\v = \coord{\v}{\cE} \), an isomorphism by @cor-coordinate-isomorphism. By @thm-orthonormal-coordinates (a), the \( i \)-th entry of \( T\v \) is \( \inner{\v}{\e_i} \). Hence the standard inner product of \( T\u \) and \( T\v \) in \( F^n \) is \( \sum_i \inner{\u}{\e_i}\conj{\inner{\v}{\e_i}} \), which equals \( \inner{\u}{\v} \) by @thm-orthonormal-coordinates (b).
 :::
 
 So dimension is a complete invariant of finite-dimensional inner product spaces over a fixed field: there is nothing to classify. This should be compared with @thm-isomorphic-iff-same-dimension, which said the same for vector spaces; adding an inner product adds no new invariant. What becomes interesting is the interaction of the inner product with a given operator, and that is the subject of Chapter 12. Isometries in general are the subject of Section 7 of this chapter.

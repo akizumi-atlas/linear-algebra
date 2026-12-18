@@ -116,7 +116,7 @@ A linear map may be prescribed arbitrarily on a basis and is determined by those
 ::: {#thm-multilinear-determined-by-basis}
 [Multilinear Maps from Values on Basis Tuples]
 
-Let \( V_1, \dots, V_k \) be finite-dimensional, with ordered bases \( \sB_i = (\v^{(i)}_1, \dots, \v^{(i)}_{n_i}) \) for \( i = 1, \dots, k \), and let \( W \) be any vector space over \( F \). For every family of vectors
+Let \( V_1, \dots, V_k \) be finite-dimensional, with ordered bases \( \cB_i = (\v^{(i)}_1, \dots, \v^{(i)}_{n_i}) \) for \( i = 1, \dots, k \), and let \( W \) be any vector space over \( F \). For every family of vectors
 \[
 \w_{i_1 i_2 \dots i_k} \in W, \qquad 1 \le i_1 \le n_1, \ \dots, \ 1 \le i_k \le n_k,
 \]
@@ -134,7 +134,7 @@ Uniqueness is the expansion identity: write each argument in its basis, expand o
 \]
 and the same computation applies to \( \beta' \). Hence \( \beta = \beta' \).
 
-*Existence.* For each \( i \), let \( (\varphi^{(i)}_1, \dots, \varphi^{(i)}_{n_i}) \) be the basis of \( V_i^{*} \) dual to \( \sB_i \), so that \( \varphi^{(i)}_{a}(\v^{(i)}_{b}) = \delta_{ab} \) and \( \varphi^{(i)}_{j}(\x) \) is the \( j \)-th coordinate of \( \x \) (@thm-dual-basis). Define
+*Existence.* For each \( i \), let \( (\varphi^{(i)}_1, \dots, \varphi^{(i)}_{n_i}) \) be the basis of \( V_i^{*} \) dual to \( \cB_i \), so that \( \varphi^{(i)}_{a}(\v^{(i)}_{b}) = \delta_{ab} \) and \( \varphi^{(i)}_{j}(\x) \) is the \( j \)-th coordinate of \( \x \) (@thm-dual-basis). Define
 \[
 \beta(\x_1, \dots, \x_k) \coloneqq \sum_{i_1, \dots, i_k} \varphi^{(1)}_{i_1}(\x_1)\cdots\varphi^{(k)}_{i_k}(\x_k)\, \w_{i_1 \dots i_k},
 \]
@@ -178,7 +178,7 @@ Let \( V_1, \dots, V_k \) and \( W \) be finite-dimensional, with \( \dim V_i = 
 \dim \cM(V_1, \dots, V_k; W) = (\dim W)\prod_{i=1}^{k} \dim V_i = m\,n_1n_2\cdots n_k .
 \]{#eq-multilinear-dimension}
 
-Explicitly, fix bases \( \sB_i \) of \( V_i \) with dual bases \( (\varphi^{(i)}_j) \), and a basis \( (\w_1, \dots, \w_m) \) of \( W \). For a tuple \( I = (i_1, \dots, i_k) \) and an index \( r \), let
+Explicitly, fix bases \( \cB_i \) of \( V_i \) with dual bases \( (\varphi^{(i)}_j) \), and a basis \( (\w_1, \dots, \w_m) \) of \( W \). For a tuple \( I = (i_1, \dots, i_k) \) and an index \( r \), let
 \[
 E^{r}_{I}(\x_1, \dots, \x_k) \coloneqq \varphi^{(1)}_{i_1}(\x_1)\cdots\varphi^{(k)}_{i_k}(\x_k)\,\w_r .
 \]

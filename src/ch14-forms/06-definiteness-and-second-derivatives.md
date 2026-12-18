@@ -2,7 +2,7 @@
 
 Chapter 13 studied positive definite matrices at length, and the previous section showed that the signature is what congruence remembers. Putting the two together costs almost nothing and buys two things: a vocabulary that covers the forms Chapter 13 had no name for, the indefinite and the semidefinite ones, and the classical application that made quadratic forms worth studying in the first place. Nothing from Chapter 13 is reproved here. The field is \( \nR \) throughout, since none of the five words below means anything without an order.
 
-Throughout, \( V \) is a finite-dimensional real vector space, \( \beta \) is a **symmetric** bilinear form on \( V \) (@def-symmetric-form), \( q(\v) = \beta(\v,\v) \) is its quadratic form (@def-quadratic-form), and \( \A = \mtx{\beta}{\sB}{\sB} \) is its matrix in a basis \( \sB \) (@def-form-matrix), a real symmetric matrix.
+Throughout, \( V \) is a finite-dimensional real vector space, \( \beta \) is a **symmetric** bilinear form on \( V \) (@def-symmetric-form), \( q(\v) = \beta(\v,\v) \) is its quadratic form (@def-quadratic-form), and \( \A = \mtx{\beta}{\cB}{\cB} \) is its matrix in a basis \( \cB \) (@def-form-matrix), a real symmetric matrix.
 
 ## Five words for the sign of a form
 
@@ -51,7 +51,7 @@ Fix an orthogonal basis. Then \( q \) is \( \sum_i d_i c_i^2 \) with no cross te
 :::
 
 ::: {.proof}
-By @thm-symmetric-form-diagonalizable there is an orthogonal basis \( \sB = (\v_1, \dots, \v_n) \) for \( \beta \); put \( d_i = q(\v_i) \). By @thm-sylvester-inertia the numbers of positive, negative and zero \( d_i \) are \( n_+ \), \( n_- \) and \( n_0 \), whichever orthogonal basis is used. For \( \v = \sum_i c_i\v_i \), @eq-diagonal-quadratic-form gives
+By @thm-symmetric-form-diagonalizable there is an orthogonal basis \( \cB = (\v_1, \dots, \v_n) \) for \( \beta \); put \( d_i = q(\v_i) \). By @thm-sylvester-inertia the numbers of positive, negative and zero \( d_i \) are \( n_+ \), \( n_- \) and \( n_0 \), whichever orthogonal basis is used. For \( \v = \sum_i c_i\v_i \), @eq-diagonal-quadratic-form gives
 \[
 q(\v) = \sum_{i=1}^{n} d_i c_i^2 .
 \]
@@ -70,7 +70,7 @@ So the five words sort the \( \tfrac12(n+1)(n+2) \) congruence classes of @cor-r
 ::: {#prp-definiteness-tests-for-forms}
 [Chapter 13's Tests, in the Language of Forms]
 
-Let \( \beta \) be a symmetric bilinear form on an \( n \)-dimensional real vector space, \( \A = \mtx{\beta}{\sB}{\sB} \) its matrix in any basis, and \( \A_k \) the top-left \( k \times k \) corner of \( \A \). Then:
+Let \( \beta \) be a symmetric bilinear form on an \( n \)-dimensional real vector space, \( \A = \mtx{\beta}{\cB}{\cB} \) its matrix in any basis, and \( \A_k \) the top-left \( k \times k \) corner of \( \A \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \beta \) is positive definite \( \eqv \) every eigenvalue of \( \A \) is positive \( \eqv \) \( \det \A_k > 0 \) for \( k = 1, \dots, n \);
@@ -79,7 +79,7 @@ Let \( \beta \) be a symmetric bilinear form on an \( n \)-dimensional real vect
 :::
 
 ::: {.proof}
-(a) By @def-form-matrix and @thm-form-matrix-determines, \( q(\v) = \x\tp\A\x \) where \( \x = \coord{\v}{\sB} \), and \( \v \ne \0 \) exactly when \( \x \ne \0 \). So \( \beta \) is positive definite exactly when \( \A \succ 0 \), and the two stated tests are @thm-pd-characterizations (b) and (d), the second being Sylvester's criterion.
+(a) By @def-form-matrix and @thm-form-matrix-determines, \( q(\v) = \x\tp\A\x \) where \( \x = \coord{\v}{\cB} \), and \( \v \ne \0 \) exactly when \( \x \ne \0 \). So \( \beta \) is positive definite exactly when \( \A \succ 0 \), and the two stated tests are @thm-pd-characterizations (b) and (d), the second being Sylvester's criterion.
 
 (b) Apply (a) to \( -\beta \), whose matrix is \( -\A \). The eigenvalues of \( -\A \) are the negatives of those of \( \A \), and \( (-\A)_k = -\A_k \) has \( \det(-\A_k) = (-1)^k\det\A_k \), since scaling each of the \( k \) rows by \( -1 \) multiplies the determinant by \( -1 \) once per row (@thm-det-row-operations (b)). This proves the proposition.
 :::
@@ -305,7 +305,7 @@ Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of d
 :::
 
 ::: {.solution}
-Fix an orthogonal basis \( \sB = (\v_1, \dots, \v_n) \) for \( \beta \), ordered so that \( d_i = q(\v_i) > 0 \) for \( i \le n_+ \), then negative, then zero.
+Fix an orthogonal basis \( \cB = (\v_1, \dots, \v_n) \) for \( \beta \), ordered so that \( d_i = q(\v_i) > 0 \) for \( i \le n_+ \), then negative, then zero.
 
 (a) Put \( U = \Span(\v_1, \dots, \v_{n_+}) \). For a non-zero \( \v = \sum_{i \le n_+} c_i\v_i \), @eq-diagonal-quadratic-form gives \( q(\v) = \sum_{i\le n_+} d_ic_i^2 > 0 \), since every \( d_i > 0 \) and some \( c_i \ne 0 \). So \( U \) is positive of dimension \( n_+ \).
 

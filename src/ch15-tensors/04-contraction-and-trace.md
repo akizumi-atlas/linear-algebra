@@ -26,7 +26,7 @@ C \colon V^{*} \otimes V \to F, \qquad C(\varphi \otimes \v) = \varphi(\v)
 
 **Examples.**
 
-1. **In coordinates.** Let \( \dim V = n \), let \( \sB = (\v_1, \dots, \v_n) \) be a basis and \( \sB^{*} = (\varphi^1, \dots, \varphi^n) \) its dual basis (@def-dual-basis), so \( \varphi^j(\v_i) = \delta^j_i \). A general \( \xi \in V^{*} \otimes V \) is \( \xi = \sum_{i,j} a_{ij}\,\varphi^j \otimes \v_i \) by @thm-tensor-basis, and
+1. **In coordinates.** Let \( \dim V = n \), let \( \cB = (\v_1, \dots, \v_n) \) be a basis and \( \cB^{*} = (\varphi^1, \dots, \varphi^n) \) its dual basis (@def-dual-basis), so \( \varphi^j(\v_i) = \delta^j_i \). A general \( \xi \in V^{*} \otimes V \) is \( \xi = \sum_{i,j} a_{ij}\,\varphi^j \otimes \v_i \) by @thm-tensor-basis, and
 \[
 C(\xi) = \sum_{i,j} a_{ij}\,\varphi^j(\v_i) = \sum_{i=1}^{n} a_{ii} .
 \]
@@ -67,11 +67,11 @@ Both sides are linear in \( \xi \), so by @lem-determined-by-simple-tensors it i
 ::: {.proof}
 Both \( \xi \mapsto \tr(\Theta(\xi)) \) and \( \xi \mapsto C(\xi) \) are linear, being composites of linear maps (@thm-trace-operator-properties for the first). By @lem-determined-by-simple-tensors it suffices to prove \( \tr(\Theta(\varphi \otimes \v)) = \varphi(\v) \) for all \( \varphi \in V^{*} \), \( \v \in V \).
 
-Write \( R \coloneqq \Theta(\varphi \otimes \v) \), so \( R\u = \varphi(\u)\v \) for every \( \u \). If \( \v = \0 \), then \( R = 0 \) and \( \varphi(\v) = 0 \), so both sides vanish. Otherwise \( (\v) \) is a linearly independent list, so by @thm-basis-extension-general it extends to a basis \( \sB = (\u_1, \dots, \u_n) \) of \( V \) with \( \u_1 = \v \). For each \( j \),
+Write \( R \coloneqq \Theta(\varphi \otimes \v) \), so \( R\u = \varphi(\u)\v \) for every \( \u \). If \( \v = \0 \), then \( R = 0 \) and \( \varphi(\v) = 0 \), so both sides vanish. Otherwise \( (\v) \) is a linearly independent list, so by @thm-basis-extension-general it extends to a basis \( \cB = (\u_1, \dots, \u_n) \) of \( V \) with \( \u_1 = \v \). For each \( j \),
 \[
 R\u_j = \varphi(\u_j)\,\v = \varphi(\u_j)\,\u_1 ,
 \]
-so column \( j \) of \( \mtx{R}{\sB}{\sB} \) has \( \varphi(\u_j) \) in row \( 1 \) and zeros below it (@def-matrix-of-linear-map). Hence the only non-zero diagonal entry is the one in position \( (1,1) \), equal to \( \varphi(\u_1) = \varphi(\v) \). By @def-trace-operator, \( \tr R = \varphi(\v) \), as required.
+so column \( j \) of \( \mtx{R}{\cB}{\cB} \) has \( \varphi(\u_j) \) in row \( 1 \) and zeros below it (@def-matrix-of-linear-map). Hence the only non-zero diagonal entry is the one in position \( (1,1) \), equal to \( \varphi(\u_1) = \varphi(\v) \). By @def-trace-operator, \( \tr R = \varphi(\v) \), as required.
 :::
 
 **What has changed.** Chapter 2's definition named a basis and then had to prove that the answer survived a change of basis, using @thm-trace-similarity-invariant. Here nothing was named. The map \( C \) was manufactured by the universal property out of the evaluation pairing, which exists before any basis does, and \( \Theta \) was manufactured the same way. So basis-independence is not a theorem about \( C \circ \Theta^{-1} \); there is no basis in the construction to be independent of. Chapter 4's theorem is still true, and it is what makes the two descriptions agree — but it is now an observation about a *computation* of the trace, not part of its definition. The single basis used in the proof above was a convenience for reading off one number, not a choice the answer could depend on.
@@ -81,7 +81,7 @@ Two consequences come free. First, the trace of a rank-one map.
 ::: {#cor-trace-of-rank-one}
 [Trace of a Rank-One Map]
 
-Let \( V \) be finite-dimensional, \( \varphi \in V^{*} \) and \( \v \in V \), and let \( R \in \Lin{V} \) be \( R\u = \varphi(\u)\v \). Then \( \tr R = \varphi(\v) \). In particular, with a basis \( \sB \) and its dual basis, \( \id_V = \Theta\big(\sum_i \varphi^i \otimes \v_i\big) \) and \( \tr \id_V = \sum_i \varphi^i(\v_i) = n \cdot 1 \).
+Let \( V \) be finite-dimensional, \( \varphi \in V^{*} \) and \( \v \in V \), and let \( R \in \Lin{V} \) be \( R\u = \varphi(\u)\v \). Then \( \tr R = \varphi(\v) \). In particular, with a basis \( \cB \) and its dual basis, \( \id_V = \Theta\big(\sum_i \varphi^i \otimes \v_i\big) \) and \( \tr \id_V = \sum_i \varphi^i(\v_i) = n \cdot 1 \).
 :::
 
 ::: {.proof}
@@ -105,7 +105,7 @@ and it is an isomorphism.
 ::: {.proof}
 For fixed \( \varphi, \psi \), the map \( (\v, \w) \mapsto \varphi(\v)\psi(\w) \) is bilinear, so @def-tensor-product produces a unique functional \( \varphi \cdot \psi \in (V \otimes W)^{*} \) with the stated values. The assignment \( (\varphi, \psi) \mapsto \varphi \cdot \psi \) is itself bilinear, since two functionals agreeing on all simple tensors are equal (@lem-determined-by-simple-tensors), so @def-tensor-product gives the unique linear \( \kappa \).
 
-Let \( \sB = (\v_1, \dots, \v_n) \) and \( \sC = (\w_1, \dots, \w_m) \) be bases with dual bases \( (\varphi^i) \) and \( (\psi^j) \). Then \( \kappa(\varphi^i \otimes \psi^j)(\v_k \otimes \w_l) = \delta^i_k\delta^j_l \), so \( \kappa \) carries the basis \( (\varphi^i \otimes \psi^j) \) of \( V^{*} \otimes W^{*} \) (@thm-tensor-basis) to the dual basis of \( \sB \otimes \sC \) (@thm-dual-basis (a), which characterizes it by these values). A linear map carrying a basis to a basis is an isomorphism, by @thm-image-spanned-by-basis-images and @thm-rank-nullity.
+Let \( \cB = (\v_1, \dots, \v_n) \) and \( \cC = (\w_1, \dots, \w_m) \) be bases with dual bases \( (\varphi^i) \) and \( (\psi^j) \). Then \( \kappa(\varphi^i \otimes \psi^j)(\v_k \otimes \w_l) = \delta^i_k\delta^j_l \), so \( \kappa \) carries the basis \( (\varphi^i \otimes \psi^j) \) of \( V^{*} \otimes W^{*} \) (@thm-tensor-basis) to the dual basis of \( \cB \otimes \cC \) (@thm-dual-basis (a), which characterizes it by these values). A linear map carrying a basis to a basis is an isomorphism, by @thm-image-spanned-by-basis-images and @thm-rank-nullity.
 :::
 
 ::: {#cor-trace-of-tensor-product}
@@ -237,13 +237,13 @@ Index notation, in the next section, makes contraction visibly what it looks lik
 :::: {#exr-contraction-and-trace-b1}
 [B1: Contracting a mixed tensor]
 
-Let \( \dim V = 3 \) with basis \( \sB = (\v_1, \v_2, \v_3) \) and dual basis \( (\varphi^1, \varphi^2, \varphi^3) \). Let
+Let \( \dim V = 3 \) with basis \( \cB = (\v_1, \v_2, \v_3) \) and dual basis \( (\varphi^1, \varphi^2, \varphi^3) \). Let
 \[
 t = 2\,\v_1 \otimes \varphi^1 - \v_1 \otimes \varphi^2 + 3\,\v_2 \otimes \varphi^2 + \v_3 \otimes \varphi^1 - 4\,\v_3 \otimes \varphi^3 .
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Write the matrix of the operator \( S \) corresponding to \( t \), in the basis \( \sB \).
+1. Write the matrix of the operator \( S \) corresponding to \( t \), in the basis \( \cB \).
 2. Compute \( C^1_1(t) \) from @def-contraction-slots, and check it against \( \tr S \).
 3. Compute \( \tr(S \otimes S) \) without writing down a \( 9 \times 9 \) matrix.
 :::
@@ -252,7 +252,7 @@ t = 2\,\v_1 \otimes \varphi^1 - \v_1 \otimes \varphi^2 + 3\,\v_2 \otimes \varphi
 ::: {.solution}
 (a) The tensor \( \v_i \otimes \varphi^j \) corresponds to the operator \( \u \mapsto \varphi^j(\u)\v_i \), whose matrix is the matrix unit \( \E_{ij} \) (@thm-tensor-hom-iso). Adding up,
 \[
-\mtx{S}{\sB}{\sB} = \begin{pmatrix} 2 & -1 & 0 \\ 0 & 3 & 0 \\ 1 & 0 & -4 \end{pmatrix}.
+\mtx{S}{\cB}{\cB} = \begin{pmatrix} 2 & -1 & 0 \\ 0 & 3 & 0 \\ 1 & 0 & -4 \end{pmatrix}.
 \]
 
 (b) Here
@@ -351,7 +351,7 @@ Exchanging \( (\varphi, \v) \) with \( (\psi, \w) \) turns this into \( \psi(\v)
 Let \( V \) be finite-dimensional over \( F \), \( n = \dim V \ge 1 \), and let \( \iota \in V^{*} \otimes V \) be the tensor with \( \Theta(\iota) = \id_V \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \iota = \sum_{i=1}^{n} \varphi^i \otimes \v_i \) for **every** basis \( \sB \) of \( V \) with dual basis \( \sB^{*} \). (This tensor is basis-free, though each expression for it is not.)
+1. Prove that \( \iota = \sum_{i=1}^{n} \varphi^i \otimes \v_i \) for **every** basis \( \cB \) of \( V \) with dual basis \( \cB^{*} \). (This tensor is basis-free, though each expression for it is not.)
 2. Prove that \( C(\iota) = n \cdot 1 \) in \( F \).
 3. Over \( \nF_2 \) with \( n = 2 \), find a tensor \( \xi \ne \iota \) in \( V^{*} \otimes V \) with \( C(\xi) = C(\iota) \), and relate this to Chapter 4's observation that the trace does not determine the rank of a projection over \( \nF_2 \).
 :::
