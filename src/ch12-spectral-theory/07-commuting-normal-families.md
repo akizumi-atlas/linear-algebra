@@ -2,7 +2,7 @@
 
 Chapter 9 asked when several operators can be diagonalized in one basis and answered: exactly when they commute, provided each of them is diagonalizable on its own. With an inner product in hand the question sharpens in the same way the spectral theorem sharpened diagonalization. Can one **orthonormal** basis diagonalize all of them at once? For normal operators over \( \nC \) the answer is yes, and the proof is the chapter's signature move applied family-wide: cut the space into the eigenspaces of one member and recurse.
 
-Throughout, \( V \) is a finite-dimensional inner product space over \( F = \nR \) or \( \nC \), and a family \( \cF \subseteq \cL(V) \) is called **commuting** if \( ST = TS \) for all \( S, T \in \cF \), as in Chapter 9.
+Throughout, \( V \) is a finite-dimensional inner product space over \( F = \nR \) or \( \nC \), and a family \( \cF \subseteq \Lin{V} \) is called **commuting** if \( ST = TS \) for all \( S, T \in \cF \), as in Chapter 9.
 
 ## What Chapter 9 already gives, and what is missing
 
@@ -23,7 +23,7 @@ One more ingredient is needed before the recursion can run: after cutting \( V \
 ::: {#thm-simultaneous-unitary-diagonalization}
 [One Orthonormal Eigenbasis for a Commuting Family]
 
-Let \( V \neq \{\0\} \) be a finite-dimensional **complex** inner product space and let \( \cF \subseteq \cL(V) \) be a non-empty commuting family of **normal** operators. Then \( V \) has an orthonormal basis \( \sB \) each of whose vectors is an eigenvector of every \( T \in \cF \); equivalently, \( \mtx{T}{\sB}{\sB} \) is diagonal for every \( T \in \cF \).
+Let \( V \neq \{\0\} \) be a finite-dimensional **complex** inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family of **normal** operators. Then \( V \) has an orthonormal basis \( \sB \) each of whose vectors is an eigenvector of every \( T \in \cF \); equivalently, \( \mtx{T}{\sB}{\sB} \) is diagonal for every \( T \in \cF \).
 
 Conversely, if some orthonormal basis \( \sB \) makes every \( \mtx{T}{\sB}{\sB} \) diagonal, then \( \cF \) is commuting and every member of \( \cF \) is normal.
 :::
@@ -35,7 +35,7 @@ Induction on \( \dim V \), with the two cases that every such induction has. If 
 ::: {.proof}
 Induction on \( n = \dim V \ge 1 \).
 
-If \( n = 1 \), any unit vector \( \v \) of \( V \) is a basis, and \( T\v \in V = \Span(\v) \) makes \( \v \) an eigenvector of every \( T \in \cL(V) \).
+If \( n = 1 \), any unit vector \( \v \) of \( V \) is a basis, and \( T\v \in V = \Span(\v) \) makes \( \v \) an eigenvector of every \( T \in \Lin{V} \).
 
 Let \( n \ge 2 \) and assume the theorem for all complex inner product spaces of dimension less than \( n \).
 
@@ -85,7 +85,7 @@ Apply @thm-simultaneous-unitary-diagonalization to the family \( \{T_{\A_1}, \do
 ::: {#cor-simultaneous-orthogonal-real}
 [Commuting Symmetric Matrices]
 
-Let \( V \) be a finite-dimensional **real** inner product space and let \( \cF \subseteq \cL(V) \) be a non-empty commuting family of self-adjoint operators. Then \( V \) has an orthonormal basis of common eigenvectors. Equivalently, if \( \A_1, \dots, \A_r \in M_n(\nR) \) are symmetric and pairwise commuting, there is \( \Q \in \Orth(n) \) with every \( \Q\tp\A_i\Q \) diagonal.
+Let \( V \) be a finite-dimensional **real** inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family of self-adjoint operators. Then \( V \) has an orthonormal basis of common eigenvectors. Equivalently, if \( \A_1, \dots, \A_r \in M_n(\nR) \) are symmetric and pairwise commuting, there is \( \Q \in \Orth(n) \) with every \( \Q\tp\A_i\Q \) diagonal.
 :::
 
 ::: {.proof}
@@ -154,7 +154,7 @@ Normality is not preserved by addition or multiplication. It is preserved by bot
 ::: {#thm-commuting-normal-sum-normal}
 [Sums and Products of Commuting Normal Operators]
 
-Let \( V \) be a finite-dimensional complex inner product space and let \( S, T \in \cL(V) \) be normal with \( ST = TS \). Then \( S + T \) and \( ST \) are normal.
+Let \( V \) be a finite-dimensional complex inner product space and let \( S, T \in \Lin{V} \) be normal with \( ST = TS \). Then \( S + T \) and \( ST \) are normal.
 :::
 
 ::: {.proof}
@@ -186,7 +186,7 @@ If we ask only for triangular matrices, normality may be dropped entirely. Chapt
 ::: {#thm-simultaneous-unitary-triangularization}
 [Simultaneous Unitary Triangularization]
 
-Let \( V \neq \{\0\} \) be a finite-dimensional complex inner product space and let \( \cF \subseteq \cL(V) \) be a non-empty commuting family. Then there is an orthonormal basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular for **every** \( T \in \cF \). In particular, if \( \A_1, \dots, \A_r \in M_n(\nC) \) commute pairwise, there is \( \U \in \Unit(n) \) with every \( \U^{*}\A_i\U \) upper triangular.
+Let \( V \neq \{\0\} \) be a finite-dimensional complex inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family. Then there is an orthonormal basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular for **every** \( T \in \cF \). In particular, if \( \A_1, \dots, \A_r \in M_n(\nC) \) commute pairwise, there is \( \U \in \Unit(n) \) with every \( \U^{*}\A_i\U \) upper triangular.
 :::
 
 ::: {.idea}
@@ -225,7 +225,7 @@ The order matters: the common eigenvector of the adjoints goes last, and the tri
 :::
 
 ::: {.solution}
-(a) Let \( V \neq \{\0\} \) be a finite-dimensional **complex** inner product space and \( \cF \subseteq \cL(V) \) a **non-empty** family of **normal** operators that **commute pairwise**. Then \( V \) has an orthonormal basis of common eigenvectors.
+(a) Let \( V \neq \{\0\} \) be a finite-dimensional **complex** inner product space and \( \cF \subseteq \Lin{V} \) a **non-empty** family of **normal** operators that **commute pairwise**. Then \( V \) has an orthonormal basis of common eigenvectors.
 
 (b) @thm-commuting-preserves-eigenspaces: if \( ST = TS \), then \( E_\lambda(T) \) is \( S \)-invariant. The only hypothesis is that the two operators commute.
 
@@ -320,7 +320,7 @@ Let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) and \( \B = \begin{p
 ::: {#exr-commuting-normal-families-c1}
 [C1: A special case of a theorem of Fuglede]
 
-Let \( V \) be a finite-dimensional complex inner product space and let \( S, T \in \cL(V) \) be **both normal**, with \( ST = TS \).
+Let \( V \) be a finite-dimensional complex inner product space and let \( S, T \in \Lin{V} \) be **both normal**, with \( ST = TS \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( ST^{*} = T^{*}S \) and \( S^{*}T = TS^{*} \).
@@ -352,7 +352,7 @@ which differ. Here it is \( T \), not \( S \), that fails to be normal, and that
 ::: {#exr-commuting-normal-families-c2}
 [C2: A commuting family of orthogonal projections]
 
-Let \( V \neq \{\0\} \) be a finite-dimensional inner product space over \( F = \nR \) or \( \nC \), and let \( P_1, \dots, P_r \in \cL(V) \) be the orthogonal projections onto subspaces \( U_1, \dots, U_r \), pairwise commuting.
+Let \( V \neq \{\0\} \) be a finite-dimensional inner product space over \( F = \nR \) or \( \nC \), and let \( P_1, \dots, P_r \in \Lin{V} \) be the orthogonal projections onto subspaces \( U_1, \dots, U_r \), pairwise commuting.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that there is an orthonormal basis \( \sB \) of \( V \) such that every vector of \( \sB \) lies in \( U_i \) or in \( U_i^{\perp} \), for every \( i \).

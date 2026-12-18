@@ -13,7 +13,7 @@ Take the plane with its usual inner product and ask which linear maps move the p
 ::: {#def-isometry}
 [Isometry]
 
-Let \( V \) and \( W \) be inner product spaces over \( F \). A linear map \( T \in \cL(V, W) \) is an **isometry** if
+Let \( V \) and \( W \) be inner product spaces over \( F \). A linear map \( T \in \Lin{V, W} \) is an **isometry** if
 \[
 \norm{T\v} = \norm{\v} \qquad \text{for every } \v \in V .
 \]
@@ -26,7 +26,7 @@ Two consequences are immediate. An isometry is injective, since \( T\v = \0 \) f
 ::: {#prp-isometry-eigenvalues-modulus-one}
 [Eigenvalues of an Isometry Have Modulus 1]
 
-Let \( T \in \cL(V) \) be an isometry of an inner product space over \( F \), and let \( \lambda \in F \) be an eigenvalue of \( T \). Then \( \lvert\lambda\rvert = 1 \). In particular, if \( F = \nR \) then \( \lambda = 1 \) or \( \lambda = -1 \).
+Let \( T \in \Lin{V} \) be an isometry of an inner product space over \( F \), and let \( \lambda \in F \) be an eigenvalue of \( T \). Then \( \lvert\lambda\rvert = 1 \). In particular, if \( F = \nR \) then \( \lambda = 1 \) or \( \lambda = -1 \).
 :::
 
 ::: {.proof}
@@ -97,7 +97,7 @@ Now the main theorem. It says that length, angle, the adjoint and orthonormal ba
 ::: {#thm-isometry-characterizations}
 [Characterizations of Isometries]
 
-Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), and let \( T \in \cL(V, W) \). The following are equivalent.
+Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), and let \( T \in \Lin{V, W} \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is an isometry: \( \norm{T\v} = \norm{\v} \) for every \( \v \in V \).
@@ -181,7 +181,7 @@ Conditions (g1) and (g2) describe the case that matters most, an isometry of a s
 ::: {#def-unitary-orthogonal}
 [Unitary and Orthogonal]
 
-Let \( V \) be a finite-dimensional inner product space over \( F \). An operator \( T \in \cL(V) \) is **unitary** if
+Let \( V \) be a finite-dimensional inner product space over \( F \). An operator \( T \in \Lin{V} \) is **unitary** if
 \[
 T^{*}T = TT^{*} = \id_V ,
 \]
@@ -278,7 +278,7 @@ For the right-hand factor, @thm-trace-properties (3) lets the \( \V \) travel ar
 Both norms are non-negative reals, so equality of the squares gives equality of the norms. For the last statement, \( \U^{*} \) is unitary too, since \( (\U^{*})^{*}\U^{*} = \U\U^{*} = \I \); apply the first equality to the left factor \( \U^{*} \) and the second to the right factor \( \U \).
 :::
 
-The consequence to keep in mind is this. If \( T \in \cL(V) \) is an operator on a finite-dimensional complex inner product space and we compute \( \norm{\mtx{T}{\sB}{\sB}}_F \) in an **orthonormal** basis \( \sB \), the answer does not depend on which orthonormal basis we chose, because two such matrices differ by a unitary similarity (@thm-change-of-basis-maps). So the Frobenius norm is a property of \( T \), not of our coordinates — exactly like the trace and the determinant, and unlike, say, the largest entry.
+The consequence to keep in mind is this. If \( T \in \Lin{V} \) is an operator on a finite-dimensional complex inner product space and we compute \( \norm{\mtx{T}{\sB}{\sB}}_F \) in an **orthonormal** basis \( \sB \), the answer does not depend on which orthonormal basis we chose, because two such matrices differ by a unitary similarity (@thm-change-of-basis-maps). So the Frobenius norm is a property of \( T \), not of our coordinates — exactly like the trace and the determinant, and unlike, say, the largest entry.
 
 ## Rotations and reflections of the plane
 
@@ -507,7 +507,7 @@ So the rigid motions of \( \nR^n \) are exactly the maps "rotate or reflect, the
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define an isometry \( T \in \cL(V, W) \), and state two conditions equivalent to it.
+1. Define an isometry \( T \in \Lin{V, W} \), and state two conditions equivalent to it.
 2. What must be checked about a square matrix \( \A \) to decide whether it is unitary? State the check in terms of its columns.
 3. True or false: every isometry is invertible. Justify your answer.
 4. True or false: if \( \det \A = 1 \) for \( \A \in \Orth(n) \), then \( \A \) fixes a non-zero vector. Justify your answer.
@@ -624,8 +624,8 @@ Let \( \sigma \in S_n \) and let \( \P_{\sigma} \in M_n(\nR) \) be its permutati
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( c \colon \nC \to \nC \) be \( c(z) = \conj{z} \), where \( \nC \) carries \( \inner{z}{w} = z\conj{w} \). Show that \( \norm{c(z)} = \norm{z} \) for every \( z \), that \( c \) is not linear over \( \nC \), and that \( c \) does not preserve the inner product. Which step of @thm-isometry-characterizations fails?
-2. Let \( V \) be a **complex** inner product space and let \( T \in \cL(V) \) satisfy \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \). Prove that \( T = 0 \).
-3. Show that (b) fails over \( \nR \) by exhibiting a non-zero \( T \in \cL(\nR^2) \) with \( \inner{T\v}{\v} = 0 \) for all \( \v \).
+2. Let \( V \) be a **complex** inner product space and let \( T \in \Lin{V} \) satisfy \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \). Prove that \( T = 0 \).
+3. Show that (b) fails over \( \nR \) by exhibiting a non-zero \( T \in \Lin{\nR^2} \) with \( \inner{T\v}{\v} = 0 \) for all \( \v \).
 :::
 
 *Hint for (b): apply the hypothesis to \( \v = \u + \w \) and to \( \v = \u + i\w \).*

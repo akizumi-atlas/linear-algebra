@@ -4,7 +4,7 @@ In a finite-dimensional space, the dual basis gives an isomorphism \( V \cong V^
 
 ## Measuring the measurements
 
-We have studied a space \( V \) and its space of measurements \( V^{*} = \cL(V, F) \) (@def-dual-space). The next object is the space of measurements **of** \( V^{*} \).
+We have studied a space \( V \) and its space of measurements \( V^{*} = \Lin{V, F} \) (@def-dual-space). The next object is the space of measurements **of** \( V^{*} \).
 
 Look at the expression \( \varphi(\v) \), with \( \varphi \in V^{*} \) and \( \v \in V \). It has two inputs. If we fix \( \varphi \) and let \( \v \) vary, we get the functional \( \varphi \) itself. If we fix \( \v \) and let \( \varphi \) vary, we get a rule that takes a functional and returns a number. For example, take \( \v = (3, -1) \in \nR^2 \). A functional on \( \nR^2 \) is \( \varphi(x, y) = ax + by \) for unique \( a, b \) (@thm-functionals-on-fn), and the rule returns \( \varphi(3, -1) = 3a - b \). So the fixed vector \( (3, -1) \) measures each measurement. This rule appears every time we test a vector against functionals, so it deserves a name.
 
@@ -32,7 +32,7 @@ In words, clause by clause:
 - \( \ev_{\v} \) is **defined on \( V^{*} \)**, not on \( V \). The vector \( \v \) is fixed once and for all; the variable is \( \varphi \).
 - The evaluation map sends each vector \( \v \) to the function \( \ev_{\v} \). A bold subscript \( \ev_{\v} \) is a single element of \( V^{**} \); an italic capital \( \ev_V \) is the whole map.
 
-**Well-definedness.** The definition claims that \( \ev_{\v} \in V^{**} \), so we must check that \( \ev_{\v} \) is linear. The operations on \( V^{*} = \cL(V, F) \) are pointwise (@def-space-of-linear-maps). So for \( \varphi, \psi \in V^{*} \) and \( a, b \in F \),
+**Well-definedness.** The definition claims that \( \ev_{\v} \in V^{**} \), so we must check that \( \ev_{\v} \) is linear. The operations on \( V^{*} = \Lin{V, F} \) are pointwise (@def-space-of-linear-maps). So for \( \varphi, \psi \in V^{*} \) and \( a, b \in F \),
 \[
 \ev_{\v}(a\varphi + b\psi) = (a\varphi + b\psi)(\v) = a\varphi(\v) + b\psi(\v) = a\ev_{\v}(\varphi) + b\ev_{\v}(\psi).
 \]

@@ -250,7 +250,7 @@ By @thm-similar-iff-same-operator, all matrices of one operator in the various b
 ::: {#def-det-operator}
 [Determinant of an operator]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( T \in \cL(V) \). The **determinant** of \( T \) is
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( T \in \Lin{V} \). The **determinant** of \( T \) is
 \[
 \det T \coloneqq \det \mtx{T}{\sB}{\sB},
 \]
@@ -270,7 +270,7 @@ The determinant of a map \( T \colon V \to W \) between **different** spaces is 
 ::: {#thm-det-operator-properties}
 [Properties of the Determinant of an Operator]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) and \( S, T \in \cL(V) \). Then
+Let \( V \) be a finite-dimensional vector space over \( F \) and \( S, T \in \Lin{V} \). Then
 \[
 \det(ST) = \det S \det T, \qquad \det \id_V = 1,
 \]

@@ -15,7 +15,7 @@ Both are triangular with diagonal \( 2, 2 \), so both have characteristic polyno
 ::: {#def-algebraic-multiplicity}
 [Algebraic Multiplicity]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), let \( T \in \cL(V) \) and \( \lambda \in F \). The **algebraic multiplicity** of \( \lambda \) for \( T \) is
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), let \( T \in \Lin{V} \) and \( \lambda \in F \). The **algebraic multiplicity** of \( \lambda \) for \( T \) is
 \[
 a_T(\lambda) \coloneqq \operatorname{mult}_\lambda(p_T),
 \]
@@ -25,7 +25,7 @@ the multiplicity of \( \lambda \) as a root of the characteristic polynomial (@d
 ::: {#def-geometric-multiplicity}
 [Geometric Multiplicity]
 
-Let \( V \) be a finite-dimensional vector space over \( F \), \( T \in \cL(V) \) and \( \lambda \in F \). The **geometric multiplicity** of \( \lambda \) for \( T \) is
+Let \( V \) be a finite-dimensional vector space over \( F \), \( T \in \Lin{V} \) and \( \lambda \in F \). The **geometric multiplicity** of \( \lambda \) for \( T \) is
 \[
 g_T(\lambda) \coloneqq \dim E_\lambda(T) = \dim\ker(T - \lambda\,\id_V).
 \]
@@ -72,7 +72,7 @@ In every example so far, \( g(\lambda) \le a(\lambda) \). That is always the cas
 ::: {#thm-geometric-le-algebraic}
 [Geometric Multiplicity Is at Most Algebraic Multiplicity]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), let \( T \in \cL(V) \), and let \( \lambda \in F \) be an eigenvalue of \( T \). Then
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), let \( T \in \Lin{V} \), and let \( \lambda \in F \) be an eigenvalue of \( T \). Then
 \[
 1 \le g_T(\lambda) \le a_T(\lambda).
 \]
@@ -131,7 +131,7 @@ and two of its coefficients are familiar: by @thm-charpoly-coefficients, the coe
 ::: {#thm-trace-det-eigenvalues}
 [Trace and Determinant from Eigenvalues]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \). Suppose \( p_T \) splits over \( F \), and let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \). Then
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \). Suppose \( p_T \) splits over \( F \), and let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \). Then
 \[
 a(\lambda_1) + \dots + a(\lambda_k) = n, \qquad \tr T = \sum_{i=1}^{k} a(\lambda_i)\,\lambda_i, \qquad \det T = \prod_{i=1}^{k} \lambda_i^{\,a(\lambda_i)} .
 \]

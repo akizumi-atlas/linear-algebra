@@ -23,7 +23,7 @@ Here is Step 2. Compare it with @thm-nilpotent-structure, which is the special c
 ::: {#thm-primary-cyclic-decomposition}
 [Cyclic Decomposition for a Single Prime Power]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), let \( T \in \cL(V) \), and suppose
+Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and suppose
 \[
 m_T = p^{e}, \qquad p \in F[x] \text{ monic irreducible of degree } d, \quad e \ge 1 .
 \]
@@ -111,7 +111,7 @@ Now Steps 1 and 3 of the plan. Merging pieces across different primes is where @
 ::: {#thm-cyclic-decomposition}
 [Cyclic Decomposition Theorem]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \) and let \( T \in \cL(V) \). Then there are an integer \( r \ge 1 \), vectors \( \v_1, \dots, \v_r \in V \) and monic **non-constant** polynomials \( d_1, \dots, d_r \in F[x] \) such that
+Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \) and let \( T \in \Lin{V} \). Then there are an integer \( r \ge 1 \), vectors \( \v_1, \dots, \v_r \in V \) and monic **non-constant** polynomials \( d_1, \dots, d_r \in F[x] \) such that
 \[
 V = Z(\v_1; T) \oplus \dots \oplus Z(\v_r; T), \qquad m_{T,\v_j} = d_j ,
 \]
@@ -176,7 +176,7 @@ The polynomials in the chain, and the prime powers they are built from, are the 
 ::: {#prp-elementary-divisors-from-kernels}
 [Counting the Exponents]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \), let \( T \in \cL(V) \), and suppose
+Let \( V \ne \{\0\} \) be finite-dimensional over \( F \), let \( T \in \Lin{V} \), and suppose
 \[
 V = Z(\u_1; T) \oplus \dots \oplus Z(\u_N; T), \qquad m_{T,\u_i} = g_i ,
 \]
@@ -227,7 +227,7 @@ where for \( c = 1 \) the cyclic subspace is \( \{\0\} \) of dimension \( 0 \), 
 ::: {#cor-invariant-factors-unique}
 [Uniqueness of the Chain and of the Prime Powers]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \) and \( T \in \cL(V) \).
+Let \( V \ne \{\0\} \) be finite-dimensional over \( F \) and \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Any two decompositions as in @thm-cyclic-decomposition give the **same** ordered list \( d_1 \mid \dots \mid d_r \).
@@ -273,7 +273,7 @@ Hence, for each \( p \), the exponents \( f_i \) with \( q_i = p \) and the posi
 ::: {#def-invariant-factors}
 [Invariant Factors, Elementary Divisors]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \) and \( T \in \cL(V) \). The **invariant factors** of \( T \) are the monic non-constant polynomials
+Let \( V \ne \{\0\} \) be finite-dimensional over \( F \) and \( T \in \Lin{V} \). The **invariant factors** of \( T \) are the monic non-constant polynomials
 \[
 d_1 \mid d_2 \mid \dots \mid d_r
 \]
@@ -305,7 +305,7 @@ Everything is now assembled. Writing the matrix down is @thm-cyclic-subspace-bas
 ::: {#thm-rational-canonical-form}
 [Rational Canonical Form]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over **any** field \( F \), and let \( T \in \cL(V) \) have invariant factors \( d_1 \mid d_2 \mid \dots \mid d_r \). Then there is a basis \( \sB \) of \( V \) with
+Let \( V \ne \{\0\} \) be a finite-dimensional vector space over **any** field \( F \), and let \( T \in \Lin{V} \) have invariant factors \( d_1 \mid d_2 \mid \dots \mid d_r \). Then there is a basis \( \sB \) of \( V \) with
 \[
 \mtx{T}{\sB}{\sB} = \C(d_1) \oplus \C(d_2) \oplus \dots \oplus \C(d_r) ,
 \]
@@ -356,7 +356,7 @@ Cutting the pieces as finely as possible gives a second form, usually with more 
 ::: {#thm-elementary-divisor-form}
 [Elementary Divisor Form]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \), let \( T \in \cL(V) \), and let \( q_1, \dots, q_N \) be the elementary divisors of \( T \). Then there is a basis \( \sB \) of \( V \) with
+Let \( V \ne \{\0\} \) be finite-dimensional over \( F \), let \( T \in \Lin{V} \), and let \( q_1, \dots, q_N \) be the elementary divisors of \( T \). Then there is a basis \( \sB \) of \( V \) with
 \[
 \mtx{T}{\sB}{\sB} = \C(q_1) \oplus \C(q_2) \oplus \dots \oplus \C(q_N) ,
 \]
@@ -564,7 +564,7 @@ which is the annihilator relation \( \A^4 + 2\A^2 + \I = 0 \) applied to \( \v \
 ::::
 
 ::: {.solution}
-(a) For \( V \ne \{\0\} \) finite-dimensional and \( T \in \cL(V) \), there are \( \v_1, \dots, \v_r \) with \( V = Z(\v_1;T) \oplus \dots \oplus Z(\v_r;T) \) and \( m_{T,\v_j} = d_j \), where \( d_1 \mid d_2 \mid \dots \mid d_r \) are monic and non-constant, \( d_r = m_T \) and \( d_1\cdots d_r = p_T \) (@thm-cyclic-decomposition).
+(a) For \( V \ne \{\0\} \) finite-dimensional and \( T \in \Lin{V} \), there are \( \v_1, \dots, \v_r \) with \( V = Z(\v_1;T) \oplus \dots \oplus Z(\v_r;T) \) and \( m_{T,\v_j} = d_j \), where \( d_1 \mid d_2 \mid \dots \mid d_r \) are monic and non-constant, \( d_r = m_T \) and \( d_1\cdots d_r = p_T \) (@thm-cyclic-decomposition).
 
 (b) The invariant factors are the polynomials \( d_1 \mid \dots \mid d_r \) of that theorem; the elementary divisors are the prime powers occurring in their factorizations, listed with repetition (@def-invariant-factors). Both are determined by \( T \) (@cor-invariant-factors-unique).
 

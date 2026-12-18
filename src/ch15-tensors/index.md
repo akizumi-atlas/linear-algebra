@@ -14,7 +14,7 @@ The field is a general \( F \) throughout. Where a statement genuinely needs \( 
 
 - **Multilinear maps.** Chapter 7's multilinear forms, extended from \( V^k \to F \) to \( V_1 \times \cdots \times V_k \to W \); the space they form, its dimension \( \dim W \cdot \prod_i \dim V_i \), and the problem that they are not linear maps.
 - **The tensor product.** The universal property, uniqueness up to unique isomorphism, the construction as a free space modulo the bilinearity relations, the basis \( (\v_i \otimes \w_j) \), and three warnings about what a tensor is not.
-- **Tensor products of maps.** \( S \otimes T \) built from the universal property; its matrix is exactly the Kronecker product of Chapter 8, which settles two debts; and the identification \( V^{*} \otimes W \cong \cL(V, W) \) that everything later uses.
+- **Tensor products of maps.** \( S \otimes T \) built from the universal property; its matrix is exactly the Kronecker product of Chapter 8, which settles two debts; and the identification \( V^{*} \otimes W \cong \Lin{V, W} \) that everything later uses.
 - **Contraction.** Evaluation \( V^{*} \otimes V \to F \), extended to mixed tensors, and the discovery that under the previous identification it is the trace — the basis-free definition of trace the book has wanted since Chapter 4.
 - **Index notation.** Components, upper and lower indices, the summation convention, the transformation law derived rather than asserted, and the older definition of a tensor proved equivalent to ours.
 - **The tensor algebra.** \( T(V) = \bigoplus_k V^{\otimes k} \): graded, associative, non-commutative, infinite-dimensional, and free. Its universal property is what the next three sections quotient.

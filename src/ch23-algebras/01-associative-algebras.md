@@ -12,10 +12,10 @@ Three standing conventions, stated once and used everywhere in this chapter.
 - **Finite-dimensional.** Unless a statement says otherwise, \( \dim_F A < \infty \). The one standing exception is \( F[x] \), which we keep as a source of counterexamples and always name as infinite-dimensional when we use it that way.
 - **Not commutative, not invertible.** Nothing requires \( xy = yx \), and nothing requires a non-zero element to have an inverse. An algebra has an addition and a multiplication with all the usual laws except commutativity and division; it is not a group.
 
-The examples are the ones Chapter 14 listed, and it is worth seeing why each satisfies the axioms. In \( M_n(F) \), matrix multiplication is bilinear and associative with identity \( \I_n \) (@thm-matrix-multiplication-properties), so \( M_n(F) \) is an \( F \)-algebra of dimension \( n^2 \). In \( \cL(V) \) for a vector space \( V \) over \( F \), composition is bilinear, associative and has the identity \( \id_V \) (@thm-composition-linear), so \( \cL(V) \) is an \( F \)-algebra; when \( \dim V = n \) it has dimension \( n^2 \) (@thm-linear-maps-isomorphic-to-matrices). The polynomial ring \( F[x] \) is an algebra of infinite dimension. The quaternions \( \nH \) form a real algebra of dimension \( 4 \) (@def-quaternions). The field \( F \) itself is an algebra of dimension \( 1 \), the degenerate case, and it matters: it is the smallest algebra that is not the zero space, and every non-zero algebra contains a copy of it.
+The examples are the ones Chapter 14 listed, and it is worth seeing why each satisfies the axioms. In \( M_n(F) \), matrix multiplication is bilinear and associative with identity \( \I_n \) (@thm-matrix-multiplication-properties), so \( M_n(F) \) is an \( F \)-algebra of dimension \( n^2 \). In \( \Lin{V} \) for a vector space \( V \) over \( F \), composition is bilinear, associative and has the identity \( \id_V \) (@thm-composition-linear), so \( \Lin{V} \) is an \( F \)-algebra; when \( \dim V = n \) it has dimension \( n^2 \) (@thm-linear-maps-isomorphic-to-matrices). The polynomial ring \( F[x] \) is an algebra of infinite dimension. The quaternions \( \nH \) form a real algebra of dimension \( 4 \) (@def-quaternions). The field \( F \) itself is an algebra of dimension \( 1 \), the degenerate case, and it matters: it is the smallest algebra that is not the zero space, and every non-zero algebra contains a copy of it.
 
 ::: {.remark}
-Many books write \( \End(V) \), for the **endomorphisms** of \( V \), where this book writes \( \cL(V) \), and \( \Hom(V, W) \) where this book writes \( \cL(V, W) \). The names mean the same objects. This book writes \( \cL \) by default, and later sections of this chapter write \( \End(V) \) when the algebra structure is the point.
+Many books write \( \End(V) \), for the **endomorphisms** of \( V \), where this book writes \( \Lin{V} \), and \( \Hom(V, W) \) where this book writes \( \Lin{V, W} \). The names mean the same objects. This book writes \( \cL \) by default, and later sections of this chapter write \( \End(V) \) when the algebra structure is the point.
 :::
 
 ## Subalgebras
@@ -108,7 +108,7 @@ An **algebra isomorphism** is a bijective algebra homomorphism. Algebras \( A \)
 
 The inverse of an algebra isomorphism \( \varphi \) is again one: it is linear (@thm-inverse-is-linear), it satisfies \( \varphi^{-1}(uv) = \varphi^{-1}(u)\varphi^{-1}(v) \) — apply the injective map \( \varphi \) to both sides — and \( \varphi^{-1}(1_B) = 1_A \). So \( \cong \) is symmetric, and it is reflexive and transitive for the same reasons as in @thm-isomorphic-equivalence-relation.
 
-Two homomorphisms to keep in mind. First, taking matrices: for a finite-dimensional \( V \) with ordered basis \( \sB \), the map \( T \mapsto \mtx{T}{\sB}{\sB} \) is an algebra isomorphism \( \cL(V) \to M_n(F) \), being a linear bijection (@thm-linear-maps-isomorphic-to-matrices) that turns composition into matrix multiplication (@thm-matrix-of-composition) and sends \( \id_V \) to \( \I_n \). Second, a non-example: transposition \( \A \mapsto \A\tp \) on \( M_n(F) \) is a linear bijection fixing \( \I_n \), but \( (\A\B)\tp = \B\tp\A\tp \), so it reverses products. For \( n \ge 2 \) it is not a homomorphism, since \( (\E_{12}\E_{21})\tp = \E_{11} \) while \( \E_{12}\tp\E_{21}\tp = \E_{21}\E_{12} = \E_{22} \).
+Two homomorphisms to keep in mind. First, taking matrices: for a finite-dimensional \( V \) with ordered basis \( \sB \), the map \( T \mapsto \mtx{T}{\sB}{\sB} \) is an algebra isomorphism \( \Lin{V} \to M_n(F) \), being a linear bijection (@thm-linear-maps-isomorphic-to-matrices) that turns composition into matrix multiplication (@thm-matrix-of-composition) and sends \( \id_V \) to \( \I_n \). Second, a non-example: transposition \( \A \mapsto \A\tp \) on \( M_n(F) \) is a linear bijection fixing \( \I_n \), but \( (\A\B)\tp = \B\tp\A\tp \), so it reverses products. For \( n \ge 2 \) it is not a homomorphism, since \( (\E_{12}\E_{21})\tp = \E_{11} \) while \( \E_{12}\tp\E_{21}\tp = \E_{21}\E_{12} = \E_{22} \).
 
 Now the construction we need constantly: the smallest subalgebra containing a given set of operators.
 
@@ -137,11 +137,11 @@ For a single operator the products are just the powers, and the minimal polynomi
 ::: {#prp-polynomial-algebra-dimension}
 [The Algebra Generated by One Operator]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \) and let \( T \in \cL(V) \) have minimal polynomial \( m_T \), of degree \( d \). Then
+Let \( V \ne \{\0\} \) be finite-dimensional over \( F \) and let \( T \in \Lin{V} \) have minimal polynomial \( m_T \), of degree \( d \). Then
 \[
 F[T] \coloneqq \{p(T) : p \in F[x]\}
 \]
-is a **commutative** subalgebra of \( \cL(V) \), it equals \( F\langle\{T\}\rangle \), and \( (\id_V, T, T^2, \dots, T^{d-1}) \) is a basis of it. In particular \( \dim F[T] = \deg m_T \).
+is a **commutative** subalgebra of \( \Lin{V} \), it equals \( F\langle\{T\}\rangle \), and \( (\id_V, T, T^2, \dots, T^{d-1}) \) is a basis of it. In particular \( \dim F[T] = \deg m_T \).
 :::
 
 ::: {.idea}
@@ -235,7 +235,7 @@ Matrices look like a special case of an algebra. They are not: every finite-dime
 
 Let \( A \) be an algebra over \( F \). For \( a \in A \) define \( L_a \colon A \to A \) by \( L_a(x) = ax \). Then
 \[
-L \colon A \to \cL(A), \qquad a \mapsto L_a ,
+L \colon A \to \Lin{A}, \qquad a \mapsto L_a ,
 \]
 is an **injective** algebra homomorphism. If \( \dim_F A = n < \infty \), then \( A \) is isomorphic to a subalgebra of \( M_n(F) \).
 :::
@@ -255,7 +255,7 @@ so \( L_{ab} = L_aL_b \). It is unital: \( L_{1_A}(x) = 1_Ax = x \), so \( L_{1_
 
 \( L \) is injective: if \( L_a = 0 \) then, evaluating at \( 1_A \), \( a = a1_A = L_a(1_A) = 0 \). So \( \ker L = \{0\} \) and \( L \) is injective (@thm-injective-iff-trivial-kernel).
 
-Suppose now \( \dim_F A = n < \infty \). Then \( \im L \) is a subalgebra of \( \cL(A) \): it is a subspace, it is closed under products since \( L_aL_b = L_{ab} \), and it contains \( \id_A = L_{1_A} \). The map \( L \colon A \to \im L \) is a bijective algebra homomorphism, hence an algebra isomorphism. Fixing an ordered basis of \( A \) and taking matrices is an algebra isomorphism \( \cL(A) \to M_n(F) \), as recorded after @def-algebra-isomorphism, and it carries \( \im L \) to a subalgebra of \( M_n(F) \) isomorphic to \( A \). This proves the theorem.
+Suppose now \( \dim_F A = n < \infty \). Then \( \im L \) is a subalgebra of \( \Lin{A} \): it is a subspace, it is closed under products since \( L_aL_b = L_{ab} \), and it contains \( \id_A = L_{1_A} \). The map \( L \colon A \to \im L \) is a bijective algebra homomorphism, hence an algebra isomorphism. Fixing an ordered basis of \( A \) and taking matrices is an algebra isomorphism \( \Lin{A} \to M_n(F) \), as recorded after @def-algebra-isomorphism, and it carries \( \im L \) to a subalgebra of \( M_n(F) \) isomorphic to \( A \). This proves the theorem.
 :::
 
 The theorem is the reason the rest of the chapter may think in matrices without loss. It is also a genuine computation: to see an abstract algebra concretely, write down the matrices of left multiplication in a basis.
@@ -368,7 +368,7 @@ Let \( F \) be **any** field and \( n \ge 1 \). Then \( Z(M_n(F)) = F\I_n \). Eq
 \]
 Now fix \( j \) and choose any \( i \ne j \), which is possible because \( n \ge 2 \). Reading \( \E_{ij}\X = \X\E_{ij} \) at \( (p, q) = (i, q) \) with \( q \ne j \) gives \( x_{jq} = x_{ii}\delta_{qj} = 0 \), so every off-diagonal entry in row \( j \) of \( \X \) vanishes; and reading it at \( (p, q) = (i, j) \) gives \( x_{jj} = x_{ii} \). Letting \( j \) run over all indices makes \( \X \) diagonal, and applying the second conclusion to every pair \( i \ne j \) makes all its diagonal entries equal. So \( \X = x_{11}\I_n \).
 
-The statement for operators follows by choosing a basis and applying the algebra isomorphism \( \cL(V) \to M_n(F) \) recorded after @def-algebra-isomorphism, which carries \( \id_V \) to \( \I_n \), and under which an element of the center corresponds to an element of the center. This proves the proposition.
+The statement for operators follows by choosing a basis and applying the algebra isomorphism \( \Lin{V} \to M_n(F) \) recorded after @def-algebra-isomorphism, which carries \( \id_V \) to \( \I_n \), and under which an element of the center corresponds to an element of the center. This proves the proposition.
 :::
 
 ::: {.check}
@@ -423,7 +423,7 @@ Determine which of the following are subalgebras of the stated algebra. Justify 
 1. \( \{\A \in M_2(F) : a_{21} = 0\} \) inside \( M_2(F) \).
 2. \( \{\A \in M_2(F) : a_{12} = a_{21}\} \) inside \( M_2(F) \).
 3. \( \{p \in F[x] : p(0) = p(1)\} \) inside \( F[x] \).
-4. \( \{c\,\id_V + N : c \in F,\ N^2 = 0\} \) inside \( \cL(V) \), for \( \dim V = 3 \).
+4. \( \{c\,\id_V + N : c \in F,\ N^2 = 0\} \) inside \( \Lin{V} \), for \( \dim V = 3 \).
 :::
 :::
 

@@ -21,7 +21,7 @@ That statement is about matrices and the standard inner product. The next theore
 ::: {#thm-adjoint-exists}
 [Existence and Uniqueness of the Adjoint]
 
-Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), and let \( T \in \cL(V, W) \). Then there is exactly one map \( T^{*} \colon W \to V \) such that
+Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), and let \( T \in \Lin{V, W} \). Then there is exactly one map \( T^{*} \colon W \to V \) such that
 \[
 \inner{T\v}{\w}_W = \inner{\v}{T^{*}\w}_V \qquad \text{for all } \v \in V,\ \w \in W,
 \]
@@ -62,7 +62,7 @@ The theorem produced an object attached to \( T \) and to the two inner products
 ::: {#def-adjoint}
 [Adjoint]
 
-Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \) and let \( T \in \cL(V, W) \). The **adjoint** of \( T \) is the unique linear map \( T^{*} \in \cL(W, V) \) satisfying
+Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \) and let \( T \in \Lin{V, W} \). The **adjoint** of \( T \) is the unique linear map \( T^{*} \in \Lin{W, V} \) satisfying
 \[
 \inner{T\v}{\w} = \inner{\v}{T^{*}\w} \qquad \text{for all } \v \in V \text{ and all } \w \in W .
 \]
@@ -138,7 +138,7 @@ Here is a non-example by minimal change, and it explains the conjugate. On \( \n
 :::
 
 ::: {.check}
-Let \( T \in \cL(V, W) \) with \( T \neq 0 \). Can \( T^{*} = 0 \)?
+Let \( T \in \Lin{V, W} \) with \( T \neq 0 \). Can \( T^{*} = 0 \)?
 :::
 
 ::: {.solution}
@@ -173,11 +173,11 @@ Starring behaves like transposing: it is additive, conjugate-homogeneous, order-
 Let \( U, V, W \) be finite-dimensional inner product spaces over \( F \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For \( S, T \in \cL(V, W) \), \( (S + T)^{*} = S^{*} + T^{*} \).
-2. For \( T \in \cL(V, W) \) and \( c \in F \), \( (cT)^{*} = \conj{c}\,T^{*} \).
-3. For \( T \in \cL(U, V) \) and \( S \in \cL(V, W) \), \( (ST)^{*} = T^{*}S^{*} \).
-4. \( T^{**} = T \) for every \( T \in \cL(V, W) \), and \( (\id_V)^{*} = \id_V \).
-5. If \( T \in \cL(V, W) \) is invertible, then \( T^{*} \) is invertible and \( (T^{*})^{-1} = (T^{-1})^{*} \).
+1. For \( S, T \in \Lin{V, W} \), \( (S + T)^{*} = S^{*} + T^{*} \).
+2. For \( T \in \Lin{V, W} \) and \( c \in F \), \( (cT)^{*} = \conj{c}\,T^{*} \).
+3. For \( T \in \Lin{U, V} \) and \( S \in \Lin{V, W} \), \( (ST)^{*} = T^{*}S^{*} \).
+4. \( T^{**} = T \) for every \( T \in \Lin{V, W} \), and \( (\id_V)^{*} = \id_V \).
+5. If \( T \in \Lin{V, W} \) is invertible, then \( T^{*} \) is invertible and \( (T^{*})^{-1} = (T^{-1})^{*} \).
 :::
 :::
 
@@ -197,13 +197,13 @@ Throughout, \( \v \) and \( \w \) denote arbitrary vectors of the relevant space
 \inner{(ST)\u}{\w} = \inner{S(T\u)}{\w} = \inner{T\u}{S^{*}\w} = \inner{\u}{T^{*}(S^{*}\w)} = \inner{\u}{(T^{*}S^{*})\w} .
 \]
 
-(d) The map \( T^{*} \in \cL(W, V) \) has its own adjoint \( T^{**} \in \cL(V, W) \), determined by \( \inner{T^{*}\w}{\v} = \inner{\w}{T^{**}\v} \). Conjugating the defining identity of \( T^{*} \) and using the conjugate symmetry of the inner product (@def-inner-product),
+(d) The map \( T^{*} \in \Lin{W, V} \) has its own adjoint \( T^{**} \in \Lin{V, W} \), determined by \( \inner{T^{*}\w}{\v} = \inner{\w}{T^{**}\v} \). Conjugating the defining identity of \( T^{*} \) and using the conjugate symmetry of the inner product (@def-inner-product),
 \[
 \inner{T^{*}\w}{\v} = \conj{\inner{\v}{T^{*}\w}} = \conj{\inner{T\v}{\w}} = \inner{\w}{T\v} .
 \]
 So \( T \) satisfies the identity that defines \( T^{**} \), and \( T^{**} = T \). That \( (\id_V)^{*} = \id_V \) is @exm-adjoint-matrix-maps (c).
 
-(e) Suppose \( T \) is invertible, with \( T^{-1} \in \cL(W, V) \). Applying (c) and (d) to \( T^{-1}T = \id_V \) and to \( TT^{-1} = \id_W \),
+(e) Suppose \( T \) is invertible, with \( T^{-1} \in \Lin{W, V} \). Applying (c) and (d) to \( T^{-1}T = \id_V \) and to \( TT^{-1} = \id_W \),
 \[
 T^{*}(T^{-1})^{*} = (T^{-1}T)^{*} = (\id_V)^{*} = \id_V, \qquad (T^{-1})^{*}T^{*} = (TT^{-1})^{*} = \id_W .
 \]
@@ -219,7 +219,7 @@ Now fix bases and compute. The conclusion is the one the opening computation sug
 ::: {#thm-matrix-of-adjoint}
 [The Matrix of the Adjoint Is the Conjugate Transpose]
 
-Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), let \( \sB = (\v_1, \dots, \v_n) \) be an **orthonormal** basis of \( V \) and \( \sC = (\w_1, \dots, \w_m) \) an **orthonormal** basis of \( W \), and let \( T \in \cL(V, W) \). Then
+Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), let \( \sB = (\v_1, \dots, \v_n) \) be an **orthonormal** basis of \( V \) and \( \sC = (\w_1, \dots, \w_m) \) an **orthonormal** basis of \( W \), and let \( T \in \Lin{V, W} \). Then
 \[
 \mtx{T^{*}}{\sC}{\sB} = \left(\mtx{T}{\sB}{\sC}\right)^{*} .
 \]
@@ -309,7 +309,7 @@ and likewise \( \Phi_W \) for \( W \). The following square commutes: the two ba
 ::: {#thm-adjoint-vs-dual .optional}
 [The Adjoint Is the Dual Map Read Through Riesz]
 
-Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and \( T \in \cL(V, W) \). Then
+Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and \( T \in \Lin{V, W} \). Then
 \[
 \Phi_V \circ T^{*} = T' \circ \Phi_W .
 \]
@@ -336,7 +336,7 @@ Chapter 3 attached four subspaces to a matrix: \( \col(\A) \) and \( \nul(\A) \)
 ::: {#thm-four-subspaces-orthogonal}
 [The Four Fundamental Subspaces]
 
-Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and let \( T \in \cL(V, W) \). Then
+Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and let \( T \in \Lin{V, W} \). Then
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \ker T^{*} = (\im T)^{\perp} \);
@@ -360,7 +360,7 @@ Only (a) needs an argument, and it is one chain of equivalences: \( T^{*}\w = \0
 \]
 The second equivalence is non-degeneracy: forwards it is immediate, and backwards we take \( \v = T^{*}\w \) and get \( \norm{T^{*}\w}^2 = 0 \). The third is @def-adjoint. The fourth is @def-orthogonal-complement together with conjugate symmetry, since \( \inner{T\v}{\w} = 0 \) if and only if \( \inner{\w}{T\v} = 0 \), and the vectors \( T\v \) are exactly the elements of \( \im T \). Every step is reversible, so both inclusions come at once.
 
-(b) Apply (a) to \( T^{*} \in \cL(W, V) \) in place of \( T \). Since \( T^{**} = T \) by @thm-adjoint-properties (d), this reads \( \ker T = (\im T^{*})^{\perp} \). Taking orthogonal complements and using \( (U^{\perp})^{\perp} = U \) for a subspace \( U \) of a finite-dimensional space (@thm-orthogonal-decomposition (b)),
+(b) Apply (a) to \( T^{*} \in \Lin{W, V} \) in place of \( T \). Since \( T^{**} = T \) by @thm-adjoint-properties (d), this reads \( \ker T = (\im T^{*})^{\perp} \). Taking orthogonal complements and using \( (U^{\perp})^{\perp} = U \) for a subspace \( U \) of a finite-dimensional space (@thm-orthogonal-decomposition (b)),
 \[
 (\ker T)^{\perp} = \bigl((\im T^{*})^{\perp}\bigr)^{\perp} = \im T^{*} .
 \]
@@ -399,7 +399,7 @@ Row three is the sum of rows one and two, and rows one and two are independent, 
 ::: {#cor-rank-adjoint}
 [Rank of the Adjoint]
 
-Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and \( T \in \cL(V, W) \). Then
+Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and \( T \in \Lin{V, W} \). Then
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \rank T^{*} = \rank T \);
@@ -424,7 +424,7 @@ so \( T\v = \0 \). Hence the kernels agree. Both \( T^{*}T \) and \( T \) are de
 Part (a) is a fourth proof that row rank equals column rank, after the three of Chapters 3, 4 and 5: for a real matrix it says \( \rank \A\tp = \rank \A \). Part (b) is the engine of the normal equations: it is why \( \A^{*}\A \) is invertible exactly when \( \A \) has independent columns, which is the hypothesis in @cor-least-squares-unique.
 
 ::: {.check}
-Let \( T \in \cL(V, W) \) with \( \dim V = 4 \), \( \dim W = 7 \) and \( \rank T = 3 \). What are \( \dim \ker T^{*} \) and \( \dim \im T^{*} \)?
+Let \( T \in \Lin{V, W} \) with \( \dim V = 4 \), \( \dim W = 7 \) and \( \rank T = 3 \). What are \( \dim \ker T^{*} \) and \( \dim \im T^{*} \)?
 :::
 
 ::: {.solution}
@@ -433,14 +433,14 @@ Let \( T \in \cL(V, W) \) with \( \dim V = 4 \), \( \dim W = 7 \) and \( \rank T
 
 ## Self-adjoint and normal operators
 
-For an operator \( T \in \cL(V) \), the adjoint lives in the same space \( \cL(V) \), so we may compare \( T \) with \( T^{*} \). Two comparisons matter, and everything in the next chapter rests on them.
+For an operator \( T \in \Lin{V} \), the adjoint lives in the same space \( \Lin{V} \), so we may compare \( T \) with \( T^{*} \). Two comparisons matter, and everything in the next chapter rests on them.
 
 *A self-adjoint operator is one that costs nothing to move across the inner product.*
 
 ::: {#def-self-adjoint}
 [Self-adjoint Operator]
 
-An operator \( T \in \cL(V) \) on a finite-dimensional inner product space is **self-adjoint** if \( T^{*} = T \), that is, if
+An operator \( T \in \Lin{V} \) on a finite-dimensional inner product space is **self-adjoint** if \( T^{*} = T \), that is, if
 \[
 \inner{T\u}{\v} = \inner{\u}{T\v} \qquad \text{for all } \u, \v \in V .
 \]
@@ -460,7 +460,7 @@ Two more self-adjoint operators come for free: the combination \( D + D^{*} \) o
 ::: {#def-normal-operator}
 [Normal Operator]
 
-An operator \( T \in \cL(V) \) on a finite-dimensional inner product space is **normal** if it commutes with its adjoint:
+An operator \( T \in \Lin{V} \) on a finite-dimensional inner product space is **normal** if it commutes with its adjoint:
 \[
 T^{*}T = TT^{*} .
 \]
@@ -485,7 +485,7 @@ The facts available now, before any eigenvalue theory, are the ones that follow 
 ::: {#prp-self-adjoint-immediate}
 [First Properties of Self-adjoint Operators]
 
-Let \( T \in \cL(V) \) be self-adjoint on a finite-dimensional inner product space \( V \) over \( F \).
+Let \( T \in \Lin{V} \) be self-adjoint on a finite-dimensional inner product space \( V \) over \( F \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \inner{T\v}{\v} \in \nR \) for every \( \v \in V \), even when \( F = \nC \).
@@ -520,7 +520,7 @@ Part (a) is the first hint of the spectral theorem. If \( T\v = \lambda\v \) wit
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. State the defining property of the adjoint \( T^{*} \) of \( T \in \cL(V, W) \), including the domain and codomain of \( T^{*} \) and all quantifiers.
+1. State the defining property of the adjoint \( T^{*} \) of \( T \in \Lin{V, W} \), including the domain and codomain of \( T^{*} \) and all quantifiers.
 2. Which hypothesis of @thm-adjoint-exists is used to produce \( T^{*} \), and which theorem supplies it?
 3. True or false: \( (cT)^{*} = cT^{*} \) for every scalar \( c \). Justify your answer.
 4. State the hypothesis needed for \( \mtx{T^{*}}{\sC}{\sB} = \bigl(\mtx{T}{\sB}{\sC}\bigr)^{*} \), and say what goes wrong without it.
@@ -660,12 +660,12 @@ by @thm-matrix-of-adjoint. Hence \( J^{*}(c_0 + c_1x + c_2x^2) = c_1 + \tfrac12 
 ::: {#exr-adjoints-c2}
 [C2: Skew-adjoint operators]
 
-Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( T \in \cL(V) \) satisfy \( T^{*} = -T \) (such a \( T \) is called **skew-adjoint**).
+Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( T \in \Lin{V} \) satisfy \( T^{*} = -T \) (such a \( T \) is called **skew-adjoint**).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \inner{T\v}{\v} \) is purely imaginary for every \( \v \in V \) when \( F = \nC \), and that \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \) when \( F = \nR \).
 2. Prove that every skew-adjoint \( T \) is normal.
-3. Suppose \( F = \nC \). Prove that \( T \) is skew-adjoint if and only if \( iT \) is self-adjoint, and deduce that every \( S \in \cL(V) \) can be written \( S = A + iB \) with \( A, B \) self-adjoint.
+3. Suppose \( F = \nC \). Prove that \( T \) is skew-adjoint if and only if \( iT \) is self-adjoint, and deduce that every \( S \in \Lin{V} \) can be written \( S = A + iB \) with \( A, B \) self-adjoint.
 :::
 :::
 
@@ -688,7 +688,7 @@ Then \( A + iB = \tfrac12(S + S^{*}) + \tfrac12(S - S^{*}) = S \). Both are self
 ::: {#exr-adjoints-c3}
 [C3: The adjoint in an arbitrary basis]
 
-Let \( V \) be a finite-dimensional inner product space, let \( \sB = (\b_1, \dots, \b_n) \) be **any** ordered basis of \( V \), let \( \G \) be its Gram matrix, \( g_{ij} = \inner{\b_j}{\b_i} \), and let \( T \in \cL(V) \).
+Let \( V \) be a finite-dimensional inner product space, let \( \sB = (\b_1, \dots, \b_n) \) be **any** ordered basis of \( V \), let \( \G \) be its Gram matrix, \( g_{ij} = \inner{\b_j}{\b_i} \), and let \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \inner{\u}{\v} = \coord{\v}{\sB}^{*}\,\G\,\coord{\u}{\sB} \) for all \( \u, \v \in V \).

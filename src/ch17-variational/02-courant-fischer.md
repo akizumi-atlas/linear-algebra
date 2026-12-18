@@ -267,7 +267,7 @@ This settles an account opened in Chapter 13 §05. Discussing @thm-loewner-basic
 ::: {#cor-courant-fischer-operator}
 [Courant–Fischer for a Self-Adjoint Operator]
 
-Let \( V \) be a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \), with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \) be self-adjoint, with eigenvalues \( \lambda_1(T) \ge \dots \ge \lambda_n(T) \) repeated according to multiplicity. Then for every \( k \) with \( 1 \le k \le n \),
+Let \( V \) be a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \), with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \) be self-adjoint, with eigenvalues \( \lambda_1(T) \ge \dots \ge \lambda_n(T) \) repeated according to multiplicity. Then for every \( k \) with \( 1 \le k \le n \),
 \[
 \begin{aligned}
 \lambda_k(T) &= \min_{\dim U = n-k+1}\ \max_{\0 \ne \v \in U} \frac{\inner{T\v}{\v}}{\inner{\v}{\v}} \\[2pt]

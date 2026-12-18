@@ -6,7 +6,7 @@ Throughout, \( V \) is a finite-dimensional inner product space over \( F = \nR 
 
 ## Which projections are orthogonal?
 
-Two recollections, because the section is about the gap between them. From Chapter 2: an operator \( P \in \cL(V) \) with \( P^2 = P \) is a **projection**, also called an **idempotent** (@def-projection-operator); it satisfies \( V = \im P \oplus \ker P \), it is the identity on \( \im P \) and zero on \( \ker P \), and each splitting \( V = U \oplus W \) has exactly one projection with image \( U \) and kernel \( W \) (@thm-projection-direct-sum). No inner product appears there, and the field was arbitrary.
+Two recollections, because the section is about the gap between them. From Chapter 2: an operator \( P \in \Lin{V} \) with \( P^2 = P \) is a **projection**, also called an **idempotent** (@def-projection-operator); it satisfies \( V = \im P \oplus \ker P \), it is the identity on \( \im P \) and zero on \( \ker P \), and each splitting \( V = U \oplus W \) has exactly one projection with image \( U \) and kernel \( W \) (@thm-projection-direct-sum). No inner product appears there, and the field was arbitrary.
 
 From Chapter 11: the splitting \( V = U \oplus U^{\perp} \) of @thm-orthogonal-decomposition is one of the many available, and \( P_U \) is the projection belonging to it (@def-orthogonal-projection). Chapter 4 warned that a subspace is the image of infinitely many projections, one per complement. Which one does the inner product pick out, and how is it recognized without being told the kernel?
 
@@ -15,7 +15,7 @@ From Chapter 11: the splitting \( V = U \oplus U^{\perp} \) of @thm-orthogonal-d
 ::: {#thm-idempotent-orthogonal-iff-selfadjoint}
 [Orthogonal Projections Among the Idempotents]
 
-Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( P \in \cL(V) \) satisfy \( P^2 = P \). The following are equivalent.
+Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( P \in \Lin{V} \) satisfy \( P^2 = P \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( P \) is the orthogonal projection onto its image: \( P = P_U \) with \( U = \im P \).
@@ -107,7 +107,7 @@ Chapter 2 already knows the shape of a projection up to a change of basis: with 
 ::: {#thm-idempotent-canonical-form}
 [Canonical Form of an Idempotent in an Orthonormal Basis]
 
-Let \( V \) be an \( n \)-dimensional inner product space over \( F \) and let \( P \in \cL(V) \) be a projection of rank \( r \). Let \( (\f_1, \dots, \f_r) \) be any orthonormal basis of \( \im P \) and \( (\f_{r+1}, \dots, \f_n) \) any orthonormal basis of \( (\im P)^{\perp} \). Then \( \sB = (\f_1, \dots, \f_n) \) is an orthonormal basis of \( V \), and
+Let \( V \) be an \( n \)-dimensional inner product space over \( F \) and let \( P \in \Lin{V} \) be a projection of rank \( r \). Let \( (\f_1, \dots, \f_r) \) be any orthonormal basis of \( \im P \) and \( (\f_{r+1}, \dots, \f_n) \) any orthonormal basis of \( (\im P)^{\perp} \). Then \( \sB = (\f_1, \dots, \f_n) \) is an orthonormal basis of \( V \), and
 \[
 \mtx{P}{\sB}{\sB} = \begin{pmatrix} \I_r & \X \\ 0 & 0 \end{pmatrix}
 \]
@@ -217,7 +217,7 @@ What comes next takes the quadratic form \( \x \mapsto \inner{\A\x}{\x} \), whic
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define what it means for \( P \in \cL(V) \) to be a projection, and what it means for it to be the orthogonal projection onto a subspace \( U \). Which of the two definitions needs an inner product?
+1. Define what it means for \( P \in \Lin{V} \) to be a projection, and what it means for it to be the orthogonal projection onto a subspace \( U \). Which of the two definitions needs an inner product?
 2. State three conditions on a projection \( P \), each equivalent to "\( P \) is an orthogonal projection".
 3. Determine whether the following is correct, and justify your answer: if \( \norm{P\v} \le \norm{\v} \) for some non-zero \( \v \), then the projection \( P \) is orthogonal.
 4. Determine whether the following is correct, and justify your answer: every projection of rank \( r \) on an \( n \)-dimensional inner product space has matrix \( \I_r \oplus 0 \) in some orthonormal basis.
@@ -290,7 +290,7 @@ Hence
 ::: {#exr-projections-revisited-b3}
 [B3: The complementary projection]
 
-Let \( P \in \cL(V) \) be a projection on a finite-dimensional inner product space, with \( U = \im P \).
+Let \( P \in \Lin{V} \) be a projection on a finite-dimensional inner product space, with \( U = \im P \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( P \) is an orthogonal projection if and only if \( \id_V - P \) is.

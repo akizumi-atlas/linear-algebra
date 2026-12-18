@@ -13,7 +13,7 @@ What separates the two cases is visible in the minimal polynomial. For \( \R \) 
 ::: {#def-semisimple-operator}
 [Semisimple Operator]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( T \in \cL(V) \). We say \( T \) is **semisimple** if
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( T \in \Lin{V} \). We say \( T \) is **semisimple** if
 \[
 m_T = p_1p_2\cdots p_k
 \]
@@ -99,10 +99,10 @@ Here is the goal. **When \( p_T \) splits, \( T \) is the sum of a diagonalizabl
 ::: {#thm-jordan-chevalley}
 [Jordan–Chevalley Decomposition]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \) with \( p_T \) split over \( F \). Then:
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \) with \( p_T \) split over \( F \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. **(Existence)** There are \( S, N \in \cL(V) \) with
+1. **(Existence)** There are \( S, N \in \Lin{V} \) with
    \[
    T = S + N, \qquad S \text{ diagonalizable}, \qquad N \text{ nilpotent}, \qquad SN = NS ;
    \]
@@ -126,7 +126,7 @@ m_T = (x - \lambda_1)^{s_1}\cdots(x - \lambda_k)^{s_k}, \qquad G_i = G_{\lambda_
 \]
 as in @thm-generalized-eigenspace-decomposition, so that \( V = G_1 \oplus \dots \oplus G_k \) with \( G_i = \ker(T - \lambda_i\,\id_V)^{s_i} \). The factors \( (x - \lambda_i)^{s_i} \) are exactly the primary factors of \( m_T \), since \( x - \lambda_i \) is irreducible, so \( G_i \) is the \( i \)-th primary component of @thm-primary-decomposition. By part (d) of that theorem there are \( h_1, \dots, h_k \in F[x] \) such that
 \[
-\pi_i \coloneqq h_i(T) \in \cL(V)
+\pi_i \coloneqq h_i(T) \in \Lin{V}
 \]
 is the projection onto \( G_i \) along \( \bigoplus_{j \ne i}G_j \). Put
 \[
@@ -279,7 +279,7 @@ Checks: \( \N^2 = 0 \); \( \S - 2\I \) has rank \( 1 \), so \( g_{\S}(2) = 2 = a
 :::: {#exr-jordan-chevalley-b2}
 [B2: When is the nilpotent part zero?]
 
-Let \( V \) be finite-dimensional with \( \dim V \ge 1 \) and let \( T \in \cL(V) \) with \( p_T \) split, with Jordan–Chevalley decomposition \( T = S + N \). Prove that \( N = 0 \) if and only if \( T \) is diagonalizable, and that \( S = 0 \) if and only if \( T \) is nilpotent.
+Let \( V \) be finite-dimensional with \( \dim V \ge 1 \) and let \( T \in \Lin{V} \) with \( p_T \) split, with Jordan–Chevalley decomposition \( T = S + N \). Prove that \( N = 0 \) if and only if \( T \) is diagonalizable, and that \( S = 0 \) if and only if \( T \) is nilpotent.
 ::::
 
 ::: {.solution}
@@ -314,7 +314,7 @@ By the uniqueness in @thm-jordan-chevalley, \( \S \) and \( \N \) are the semisi
 :::: {#exr-jordan-chevalley-c1}
 [C1: The multiplicative version]
 
-Call \( U \in \cL(V) \) **unipotent** if \( U - \id_V \) is nilpotent. Let \( T \in \cL(V) \) be **invertible** with \( p_T \) split, and let \( T = S + N \) be its Jordan–Chevalley decomposition.
+Call \( U \in \Lin{V} \) **unipotent** if \( U - \id_V \) is nilpotent. Let \( T \in \Lin{V} \) be **invertible** with \( p_T \) split, and let \( T = S + N \) be its Jordan–Chevalley decomposition.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( S \) is invertible.
@@ -339,10 +339,10 @@ Call \( U \in \cL(V) \) **unipotent** if \( U - \id_V \) is nilpotent. Let \( T 
 :::: {#exr-jordan-chevalley-c2}
 [C2: The parts inherit every symmetry]
 
-Let \( V \) be finite-dimensional with \( \dim V \ge 1 \), let \( T \in \cL(V) \) with \( p_T \) split, and let \( T = S + N \) be its Jordan–Chevalley decomposition.
+Let \( V \) be finite-dimensional with \( \dim V \ge 1 \), let \( T \in \Lin{V} \) with \( p_T \) split, and let \( T = S + N \) be its Jordan–Chevalley decomposition.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that if \( X \in \cL(V) \) satisfies \( XT = TX \), then \( XS = SX \) and \( XN = NX \).
+1. Prove that if \( X \in \Lin{V} \) satisfies \( XT = TX \), then \( XS = SX \) and \( XN = NX \).
 2. Deduce that every \( T \)-invariant subspace is \( S \)-invariant and \( N \)-invariant, and that \( S \) and \( N \) map each \( G_\lambda(T) \) into itself.
 3. Give an example of a diagonalizable \( S \) and a nilpotent \( N \) with \( SN \ne NS \) for which \( S + N \) is **not** the operator whose semisimple part is \( S \). (So the commuting hypothesis cannot be dropped from the uniqueness statement.)
 :::

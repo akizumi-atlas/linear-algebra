@@ -2,7 +2,7 @@
 
 Twice already the book has computed a commutant: Chapter 10 §04 found the matrices commuting with a basic Weyr matrix, and Chapter 12 §10 found the matrices commuting with a block diagonal matrix whose blocks have separated spectra. Both times the question was *given one operator, who commutes with it?* This section turns the question round. Given a whole algebra of operators, how much of the algebra can be read off from its commutant, and when is the algebra as large as it could possibly be? Two theorems answer this. Burnside's theorem says that over an algebraically closed field an algebra with no invariant subspace to hide in must be everything; the double commutant theorem says that a semisimple algebra is exactly the set of operators commuting with everything that commutes with it.
 
-Throughout, \( V \) is a finite-dimensional vector space over a field \( F \), and \( \End(V) \) is the space \( \cL(V) \) of operators regarded as an algebra under composition. A **subalgebra** \( A \subseteq \End(V) \) contains \( \id_V \) by (SA3) of @def-subalgebra; this is not decoration, and the warning after @thm-double-commutant shows what goes wrong without it.
+Throughout, \( V \) is a finite-dimensional vector space over a field \( F \), and \( \End(V) \) is the space \( \Lin{V} \) of operators regarded as an algebra under composition. A **subalgebra** \( A \subseteq \End(V) \) contains \( \id_V \) by (SA3) of @def-subalgebra; this is not decoration, and the warning after @thm-double-commutant shows what goes wrong without it.
 
 ## Commutants, and when an operator is a scalar
 
@@ -236,9 +236,9 @@ The two earlier computations of the book now read as computations of \( A' \) fo
 ::: {#cor-weyr-commutant-revisited}
 [The Commutant of a Single Operator]
 
-Let \( V \) be a finite-dimensional vector space over \( F \), let \( T \in \cL(V) \), and let \( A = F[T] \subseteq \End(V) \) be the algebra of all polynomials in \( T \). Then
+Let \( V \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and let \( A = F[T] \subseteq \End(V) \) be the algebra of all polynomials in \( T \). Then
 \[
-A' = \{ S \in \cL(V) : ST = TS \}.
+A' = \{ S \in \Lin{V} : ST = TS \}.
 \]
 Consequently the following two earlier results are computations of \( A' \).
 

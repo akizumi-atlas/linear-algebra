@@ -34,7 +34,7 @@ An **algebra over \( F \)**, or an **\( F \)-algebra**, is a vector space \( A \
 A **homomorphism of \( F \)-algebras** is an \( F \)-linear map \( \varphi \colon A \to B \) with \( \varphi(xy) = \varphi(x)\varphi(y) \) for all \( x, y \) and \( \varphi(1_A) = 1_B \). An **isomorphism** is a bijective homomorphism.
 :::
 
-Every algebra here is associative and unital, and we stop saying so. The examples are old friends: \( F \) itself; \( M_n(F) \); \( F[x] \); \( \cL(V) \) under composition; and \( \nC \) over \( \nR \), of dimension \( 2 \). A non-example by minimal change: \( \nR^3 \) with the cross product is bilinear but fails (A2) and (A3), since \( (\e_1 \times \e_1) \times \e_2 = \0 \) while \( \e_1 \times (\e_1 \times \e_2) = -\e_2 \), and no vector acts as an identity.
+Every algebra here is associative and unital, and we stop saying so. The examples are old friends: \( F \) itself; \( M_n(F) \); \( F[x] \); \( \Lin{V} \) under composition; and \( \nC \) over \( \nR \), of dimension \( 2 \). A non-example by minimal change: \( \nR^3 \) with the cross product is bilinear but fails (A2) and (A3), since \( (\e_1 \times \e_1) \times \e_2 = \0 \) while \( \e_1 \times (\e_1 \times \e_2) = -\e_2 \), and no vector acts as an identity.
 
 One consequence of (A1) is used constantly below: a bilinear map is determined by its values on a basis, so two products agree, and a linear map is multiplicative, as soon as this is checked on basis elements.
 

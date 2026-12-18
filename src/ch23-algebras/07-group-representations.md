@@ -8,7 +8,7 @@ Throughout, \( G \) is a **finite** group, written multiplicatively, with its id
 
 The book's groups so far have been groups *of* matrices or *of* permutations: \( \GL_n(F) \) (@exm-groups), the symmetric group \( S_n \), the classical groups of Chapter 14. Such a group arrives with its linear algebra attached. An abstract group does not. If all we know about \( G \) is its multiplication table, the only way to bring linear algebra to bear is to manufacture operators out of it.
 
-The manufacture has one requirement. Group multiplication must become composition of operators, since composition is the only product on \( \cL(V) \), and every group element must become an **invertible** operator, since every group element can be undone. That is exactly the definition of a homomorphism into the group \( \GL(V) \) of invertible operators on \( V \), a group under composition by the same argument that makes \( \GL_n(F) \) one (@exm-groups).
+The manufacture has one requirement. Group multiplication must become composition of operators, since composition is the only product on \( \Lin{V} \), and every group element must become an **invertible** operator, since every group element can be undone. That is exactly the definition of a homomorphism into the group \( \GL(V) \) of invertible operators on \( V \), a group under composition by the same argument that makes \( \GL_n(F) \) one (@exm-groups).
 
 *A representation is a way of realizing the elements of a group as invertible operators, so that multiplying in the group means composing the operators.*
 
@@ -170,9 +170,9 @@ Pick **any** projection \( P \) of \( V \) onto \( U \); its kernel is a complem
 :::
 
 ::: {.proof}
-Write \( n = \lvert G\rvert \). By hypothesis and @lem-group-order-invertible, \( n \cdot 1_F \ne 0 \), so the scalar \( \tfrac{1}{n} \coloneqq (n\cdot 1_F)^{-1} \) exists in \( F \). By @thm-complement-exists there is a subspace \( W_0 \) with \( V = U \oplus W_0 \); let \( P \in \cL(V) \) be the projection onto \( U \) along \( W_0 \) (@thm-projection-direct-sum (b)), so \( \im P = U \) and \( P\u = \u \) for all \( \u \in U \). Define
+Write \( n = \lvert G\rvert \). By hypothesis and @lem-group-order-invertible, \( n \cdot 1_F \ne 0 \), so the scalar \( \tfrac{1}{n} \coloneqq (n\cdot 1_F)^{-1} \) exists in \( F \). By @thm-complement-exists there is a subspace \( W_0 \) with \( V = U \oplus W_0 \); let \( P \in \Lin{V} \) be the projection onto \( U \) along \( W_0 \) (@thm-projection-direct-sum (b)), so \( \im P = U \) and \( P\u = \u \) for all \( \u \in U \). Define
 \[
-  P_0 \coloneqq \frac{1}{n}\sum_{g \in G} \rho(g)\, P\, \rho(g)^{-1} \ \in \cL(V).
+  P_0 \coloneqq \frac{1}{n}\sum_{g \in G} \rho(g)\, P\, \rho(g)^{-1} \ \in \Lin{V}.
 \]
 
 **Step 1: \( \im P_0 \subseteq U \).** Let \( \v \in V \) and \( g \in G \). Then \( P\rho(g)^{-1}\v \in \im P = U \), and \( U \) is \( G \)-invariant, so \( \rho(g)P\rho(g)^{-1}\v \in U \). A subspace is closed under sums and scalar multiples, so \( P_0\v \in U \).
@@ -429,7 +429,7 @@ Let \( G = \nZ/2\nZ \) and \( V = F^2 \), with \( \rho([1]) = \begin{pmatrix} 0 
 ::: {#exr-group-representations-c3}
 [C3: The contragredient representation]
 
-Let \( G \) be a finite group and \( \rho \) a representation of \( G \) on \( V \) over \( F \). For \( g \in G \) define \( \tau(g) \coloneqq \bigl(\rho(g)^{-1}\bigr)' \in \cL(V^{*}) \), where \( T' \) denotes the dual map (@def-dual-map).
+Let \( G \) be a finite group and \( \rho \) a representation of \( G \) on \( V \) over \( F \). For \( g \in G \) define \( \tau(g) \coloneqq \bigl(\rho(g)^{-1}\bigr)' \in \Lin{V^{*}} \), where \( T' \) denotes the dual map (@def-dual-map).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \tau \) is a representation of \( G \) on \( V^{*} \), the **contragredient** of \( \rho \).

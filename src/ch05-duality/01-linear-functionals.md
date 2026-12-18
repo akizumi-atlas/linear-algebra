@@ -29,7 +29,7 @@ Let \( V \) be a vector space over \( F \), and regard \( F \) as a vector space
 
 Let \( V \) be a vector space over \( F \). The **dual space** of \( V \) is the set of **all** linear functionals on \( V \),
 \[
-V^{*} \coloneqq \cL(V, F),
+V^{*} \coloneqq \Lin{V, F},
 \]
 with the pointwise operations \( (\varphi + \psi)(\v) \coloneqq \varphi(\v) + \psi(\v) \) and \( (c\varphi)(\v) \coloneqq c\,\varphi(\v) \) for \( \varphi, \psi \in V^{*} \), \( c \in F \) and \( \v \in V \).
 :::
@@ -350,7 +350,7 @@ More is true, and we state it without proof. For every infinite-dimensional \( V
 ::::
 
 ::: {.solution}
-(a) See @def-linear-functional and @def-dual-space: a linear functional is a linear map \( V \to F \), and \( V^{*} = \cL(V, F) \) with pointwise addition and scaling.
+(a) See @def-linear-functional and @def-dual-space: a linear functional is a linear map \( V \to F \), and \( V^{*} = \Lin{V, F} \) with pointwise addition and scaling.
 
 (b) False. For \( p = 1 \) and \( c = 2 \), the polynomial \( cp = 2 \) is sent to \( 2^2 = 4 \), while \( c \) times the image of \( p \) is \( 2 \cdot 1^2 = 2 \). So the scaling condition fails.
 

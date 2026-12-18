@@ -112,7 +112,7 @@ An algebra whose only two-sided ideals are \( \{0\} \) and itself is called **si
 ::: {#thm-matrix-algebra-is-simple}
 [The Matrix Algebra Has No Proper Two-Sided Ideals]
 
-Let \( F \) be **any** field and \( n \ge 1 \). The only two-sided ideals of \( M_n(F) \) are \( \{0\} \) and \( M_n(F) \). Consequently, for a finite-dimensional vector space \( V \ne \{\0\} \) over \( F \), the only two-sided ideals of \( \cL(V) \) are \( \{0\} \) and \( \cL(V) \).
+Let \( F \) be **any** field and \( n \ge 1 \). The only two-sided ideals of \( M_n(F) \) are \( \{0\} \) and \( M_n(F) \). Consequently, for a finite-dimensional vector space \( V \ne \{\0\} \) over \( F \), the only two-sided ideals of \( \Lin{V} \) are \( \{0\} \) and \( \Lin{V} \).
 :::
 
 ::: {.idea}
@@ -128,7 +128,7 @@ Let \( i \) and \( l \) be arbitrary. Since \( \cI \) absorbs multiplication on 
 \]
 Hence \( \cI \) contains every matrix unit. The matrix units span \( M_n(F) \) (@exm-standard-bases) and \( \cI \) is a subspace, so \( \cI = M_n(F) \).
 
-For \( \cL(V) \), fix an ordered basis of \( V \) and use the algebra isomorphism \( \cL(V) \to M_n(F) \) recorded after @def-algebra-isomorphism. An algebra isomorphism carries two-sided ideals to two-sided ideals, since it is a linear bijection and \( \varphi(ax) = \varphi(a)\varphi(x) \) in both directions. This proves the theorem.
+For \( \Lin{V} \), fix an ordered basis of \( V \) and use the algebra isomorphism \( \Lin{V} \to M_n(F) \) recorded after @def-algebra-isomorphism. An algebra isomorphism carries two-sided ideals to two-sided ideals, since it is a linear bijection and \( \varphi(ax) = \varphi(a)\varphi(x) \) in both directions. This proves the theorem.
 :::
 
 Nothing in the proof used anything about \( F \) beyond the existence of \( x_{jk}^{-1} \), which is the field axiom. The theorem holds over \( \nQ \), over \( \nC \), and over \( \nF_2 \) alike, and it is the reason matrix algebras will turn out to be the building blocks in this chapter's structure theorem: they cannot be broken.

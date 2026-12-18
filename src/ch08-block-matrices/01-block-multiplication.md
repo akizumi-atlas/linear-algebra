@@ -256,14 +256,14 @@ No. The theorem needs the diagonal blocks square, which means equal row and colu
 
 ## Matrices of operators in adapted bases
 
-Now the shapes pay off. For an operator \( T \in \cL(V) \) and a subspace \( U \subseteq V \), we say that **\( T \) maps \( U \) into \( U \)** if \( T\u \in U \) for every \( \u \in U \). Then the **restriction** \( T|_U \colon U \to U \), \( \u \mapsto T\u \), is an operator on \( U \), linear because its values are those of \( T \). Such subspaces are the subject of Chapter 9; here we only ask what they do to the matrix of \( T \).
+Now the shapes pay off. For an operator \( T \in \Lin{V} \) and a subspace \( U \subseteq V \), we say that **\( T \) maps \( U \) into \( U \)** if \( T\u \in U \) for every \( \u \in U \). Then the **restriction** \( T|_U \colon U \to U \), \( \u \mapsto T\u \), is an operator on \( U \), linear because its values are those of \( T \). Such subspaces are the subject of Chapter 9; here we only ask what they do to the matrix of \( T \).
 
 When \( V = U \oplus W \) and a basis of \( U \) is followed by a basis of \( W \), the combined list is a basis of \( V \) (@thm-direct-sum-k-criteria), which we call **adapted** to the decomposition. If \( T \) maps both pieces into themselves, the matrix splits.
 
 ::: {#thm-direct-sum-block-diagonal}
 [Direct Sums Give Block Diagonal Matrices]
 
-Let \( V = U \oplus W \) be finite-dimensional with \( U \ne \{\0\} \ne W \), let \( \sB_U = (\u_1, \dots, \u_k) \) and \( \sB_W = (\w_1, \dots, \w_l) \) be bases of \( U \) and \( W \), and let \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \). For \( T \in \cL(V) \), the following are equivalent:
+Let \( V = U \oplus W \) be finite-dimensional with \( U \ne \{\0\} \ne W \), let \( \sB_U = (\u_1, \dots, \u_k) \) and \( \sB_W = (\w_1, \dots, \w_l) \) be bases of \( U \) and \( W \), and let \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \). For \( T \in \Lin{V} \), the following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) maps \( U \) into \( U \) and \( W \) into \( W \);
@@ -292,7 +292,7 @@ If \( T \) maps only one subspace \( U \) into itself, we can still take a basis
 ::: {#thm-invariant-subspace-block-triangular}
 [Subspaces Mapped into Themselves Give Block Triangular Matrices]
 
-Let \( V \) be finite-dimensional, \( T \in \cL(V) \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Let \( \sB_U = (\u_1, \dots, \u_k) \) be a basis of \( U \), extended to a basis \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \).
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Let \( \sB_U = (\u_1, \dots, \u_k) \) be a basis of \( U \), extended to a basis \( \sB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) maps \( U \) into \( U \) if and only if the lower-left \( l \times k \) block of \( \mtx{T}{\sB}{\sB} \) is zero.
@@ -471,7 +471,7 @@ Let \( n \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. For \( \X \in M_n(F) \), let \( \N_{\X} = \begin{pmatrix} 0 & \X \\ 0 & 0 \end{pmatrix} \in M_{2n}(F) \). Show that \( \N_{\X}^2 = 0 \) and that \( \rank \N_{\X} = \rank \X \).
-2. Let \( V \) have dimension \( 2n \), and let \( T \in \cL(V) \) satisfy \( T^2 = 0 \) and \( \rank T = n \). Show that \( \im T = \ker T \). Choose \( \w_1, \dots, \w_n \) with \( (T\w_1, \dots, T\w_n) \) a basis of \( \im T \), and put \( \u_i = T\w_i \). Prove that \( \sB = (\u_1, \dots, \u_n, \w_1, \dots, \w_n) \) is a basis of \( V \) and that \( \mtx{T}{\sB}{\sB} = \N_{\I_n} \).
+2. Let \( V \) have dimension \( 2n \), and let \( T \in \Lin{V} \) satisfy \( T^2 = 0 \) and \( \rank T = n \). Show that \( \im T = \ker T \). Choose \( \w_1, \dots, \w_n \) with \( (T\w_1, \dots, T\w_n) \) a basis of \( \im T \), and put \( \u_i = T\w_i \). Prove that \( \sB = (\u_1, \dots, \u_n, \w_1, \dots, \w_n) \) is a basis of \( V \) and that \( \mtx{T}{\sB}{\sB} = \N_{\I_n} \).
 3. Deduce that for every invertible \( \X \in M_n(F) \), the matrix \( \N_{\X} \) is similar to \( \N_{\I_n} \).
 :::
 

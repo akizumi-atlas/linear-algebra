@@ -13,7 +13,7 @@ An operator preserves a form when applying it to both arguments changes nothing.
 ::: {#def-isometry-group-of-form}
 [Isometry Group of a Form]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) and \( \beta \) a **non-degenerate** bilinear form on \( V \) (@def-nondegenerate). An operator \( T \in \cL(V) \) is an **isometry of \( \beta \)** if
+Let \( V \) be a finite-dimensional vector space over \( F \) and \( \beta \) a **non-degenerate** bilinear form on \( V \) (@def-nondegenerate). An operator \( T \in \Lin{V} \) is an **isometry of \( \beta \)** if
 \[
 \beta(T\u, T\v) = \beta(\u, \v) \qquad \text{for all } \u, \v \in V ,
 \]
@@ -381,7 +381,7 @@ G = \left\{ \begin{pmatrix} \pm 1 & 0 \\ c & d \end{pmatrix} : c, d \in \nR \rig
 Let \( F \) be any field and let \( \beta \) be a non-degenerate alternating form on a two-dimensional vector space \( V \) over \( F \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \operatorname{Isom}(\beta) = \{\, T \in \cL(V) : \det T = 1 \,\} \).
+1. Prove that \( \operatorname{Isom}(\beta) = \{\, T \in \Lin{V} : \det T = 1 \,\} \).
 2. Deduce that for \( F = \nF_2 \) the group \( \Sp(2, \nF_2) \) has exactly \( 6 \) elements, and that \( \Sp(2,\nF_2) = \GL_2(\nF_2) \).
 3. Is \( \Sp(2,\nF_3) = \GL_2(\nF_3) \)? Justify your answer by a count.
 :::

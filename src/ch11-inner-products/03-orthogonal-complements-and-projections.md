@@ -114,7 +114,7 @@ Once \( V = U \oplus U^{\perp} \), Chapter 2 hands us an operator: the projectio
 ::: {#def-orthogonal-projection}
 [Orthogonal projection]
 
-Let \( U \) be a finite-dimensional subspace of an inner product space \( V \). By @thm-orthogonal-decomposition (a), every \( \v \in V \) has a unique splitting \( \v = \u + \w \) with \( \u \in U \) and \( \w \in U^{\perp} \). The **orthogonal projection onto \( U \)** is the operator \( P_U \in \cL(V) \) defined by
+Let \( U \) be a finite-dimensional subspace of an inner product space \( V \). By @thm-orthogonal-decomposition (a), every \( \v \in V \) has a unique splitting \( \v = \u + \w \) with \( \u \in U \) and \( \w \in U^{\perp} \). The **orthogonal projection onto \( U \)** is the operator \( P_U \in \Lin{V} \) defined by
 \[
 P_U\v = \u .
 \]
@@ -468,7 +468,7 @@ So the polynomial \( 1 \notin U \) has elements of \( U \) arbitrarily close to 
 :::: {#exr-orthogonal-complements-and-projections-c3}
 [C3: Which projections are orthogonal]
 
-Let \( V \) be a finite-dimensional inner product space and let \( P \in \cL(V) \) satisfy \( P^2 = P \). Prove that the following are equivalent:
+Let \( V \) be a finite-dimensional inner product space and let \( P \in \Lin{V} \) satisfy \( P^2 = P \). Prove that the following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( P = P_U \) for some subspace \( U \);

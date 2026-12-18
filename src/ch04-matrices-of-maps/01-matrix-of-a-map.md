@@ -25,7 +25,7 @@ Look at the columns of this matrix: \( (0, 0, 0) \), \( (1, 0, 0) \), \( (0, 2, 
 ::: {#def-matrix-of-linear-map}
 [Matrix of a Linear Map]
 
-Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), with **ordered** bases \( \sB = (\v_1, \dots, \v_n) \) of \( V \) and \( \sC = (\w_1, \dots, \w_m) \) of \( W \), and let \( T \in \cL(V, W) \). The **matrix of \( T \) with respect to \( \sB \) and \( \sC \)** is the \( m \times n \) matrix
+Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), with **ordered** bases \( \sB = (\v_1, \dots, \v_n) \) of \( V \) and \( \sC = (\w_1, \dots, \w_m) \) of \( W \), and let \( T \in \Lin{V, W} \). The **matrix of \( T \) with respect to \( \sB \) and \( \sC \)** is the \( m \times n \) matrix
 \[
 \mtx{T}{\sB}{\sC} \coloneqq \begin{pmatrix} \coord{T\v_1}{\sC} & \coord{T\v_2}{\sC} & \cdots & \coord{T\v_n}{\sC} \end{pmatrix} \in M_{m \times n}(F),
 \]
@@ -132,7 +132,7 @@ Here is the promise behind the definition: once coordinates are taken on both si
 ::: {#thm-matrix-of-map-coordinates}
 [Coordinates of an Image]
 
-Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with ordered bases \( \sB = (\v_1, \dots, \v_n) \) and \( \sC = (\w_1, \dots, \w_m) \), and let \( T \in \cL(V, W) \). Then for every \( \v \in V \),
+Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with ordered bases \( \sB = (\v_1, \dots, \v_n) \) and \( \sC = (\w_1, \dots, \w_m) \), and let \( T \in \Lin{V, W} \). Then for every \( \v \in V \),
 \[
 \coord{T\v}{\sC} = \mtx{T}{\sB}{\sC}\,\coord{\v}{\sB} .
 \]
@@ -207,7 +207,7 @@ then substituting gives \( \z = \begin{pmatrix} 4 & 9 \\ 5 & -1 \end{pmatrix}\x 
 ::: {#thm-matrix-of-composition}
 [Matrix of a Composition]
 
-Let \( U, V, W \) be finite-dimensional vector spaces over \( F \) with ordered bases \( \sB \), \( \sC \), \( \sD \) respectively. Let \( T \in \cL(U, V) \) and \( S \in \cL(V, W) \). Then
+Let \( U, V, W \) be finite-dimensional vector spaces over \( F \) with ordered bases \( \sB \), \( \sC \), \( \sD \) respectively. Let \( T \in \Lin{U, V} \) and \( S \in \Lin{V, W} \). Then
 \[
 \mtx{ST}{\sB}{\sD} = \mtx{S}{\sC}{\sD}\,\mtx{T}{\sB}{\sC} .
 \]
@@ -277,7 +277,7 @@ For operators, the theorem applies with \( \sB = \sC = \sD \), and gives powers 
 ::: {#cor-matrix-of-polynomial-of-operator}
 [Matrices of Powers and Polynomials]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of a finite-dimensional space \( V \), let \( T, S \in \cL(V) \), \( c \in F \) and \( p \in F[x] \). Then \( \mtx{ST}{\sB}{\sB} = \mtx{S}{\sB}{\sB}\mtx{T}{\sB}{\sB} \), \( \mtx{S + T}{\sB}{\sB} = \mtx{S}{\sB}{\sB} + \mtx{T}{\sB}{\sB} \), \( \mtx{cT}{\sB}{\sB} = c\mtx{T}{\sB}{\sB} \), \( \mtx{T^k}{\sB}{\sB} = (\mtx{T}{\sB}{\sB})^k \) for \( k \in \nN \), and
+Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of a finite-dimensional space \( V \), let \( T, S \in \Lin{V} \), \( c \in F \) and \( p \in F[x] \). Then \( \mtx{ST}{\sB}{\sB} = \mtx{S}{\sB}{\sB}\mtx{T}{\sB}{\sB} \), \( \mtx{S + T}{\sB}{\sB} = \mtx{S}{\sB}{\sB} + \mtx{T}{\sB}{\sB} \), \( \mtx{cT}{\sB}{\sB} = c\mtx{T}{\sB}{\sB} \), \( \mtx{T^k}{\sB}{\sB} = (\mtx{T}{\sB}{\sB})^k \) for \( k \in \nN \), and
 \[
 \mtx{p(T)}{\sB}{\sB} = p\bigl(\mtx{T}{\sB}{\sB}\bigr).
 \]
@@ -294,13 +294,13 @@ For example, with \( \mtx{D}{\sE_3}{\sE_3} \) from @exm-matrix-of-differentiatio
 The sums in @cor-matrix-of-polynomial-of-operator work between different spaces too, and together with the construction of maps from values on a basis they show that, after choosing bases, there is no difference at all between linear maps and matrices.
 
 ::: {#thm-linear-maps-isomorphic-to-matrices}
-[\( \cL(V, W) \cong M_{m \times n}(F) \)]
+[\( \Lin{V, W} \cong M_{m \times n}(F) \)]
 
 Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with ordered bases \( \sB = (\v_1, \dots, \v_n) \) and \( \sC = (\w_1, \dots, \w_m) \). Then the map
 \[
-\Phi \colon \cL(V, W) \to M_{m \times n}(F), \qquad T \mapsto \mtx{T}{\sB}{\sC},
+\Phi \colon \Lin{V, W} \to M_{m \times n}(F), \qquad T \mapsto \mtx{T}{\sB}{\sC},
 \]
-is an isomorphism. In particular, \( \dim \cL(V, W) = mn = (\dim V)(\dim W) \).
+is an isomorphism. In particular, \( \dim \Lin{V, W} = mn = (\dim V)(\dim W) \).
 :::
 
 ::: {.idea}
@@ -308,16 +308,16 @@ Three things to check. *Linear:* columns of \( \mtx{S + T}{\sB}{\sC} \) are coor
 :::
 
 ::: {.proof}
-*Linear.* Let \( S, T \in \cL(V, W) \) and \( c \in F \). By @def-space-of-linear-maps and @thm-coordinates-linear, the \( j \)-th column of \( \mtx{S + T}{\sB}{\sC} \) is \( \coord{S\v_j + T\v_j}{\sC} = \coord{S\v_j}{\sC} + \coord{T\v_j}{\sC} \), and that of \( \mtx{cT}{\sB}{\sC} \) is \( \coord{cT\v_j}{\sC} = c\coord{T\v_j}{\sC} \). Hence \( \Phi(S + T) = \Phi(S) + \Phi(T) \) and \( \Phi(cT) = c\,\Phi(T) \).
+*Linear.* Let \( S, T \in \Lin{V, W} \) and \( c \in F \). By @def-space-of-linear-maps and @thm-coordinates-linear, the \( j \)-th column of \( \mtx{S + T}{\sB}{\sC} \) is \( \coord{S\v_j + T\v_j}{\sC} = \coord{S\v_j}{\sC} + \coord{T\v_j}{\sC} \), and that of \( \mtx{cT}{\sB}{\sC} \) is \( \coord{cT\v_j}{\sC} = c\coord{T\v_j}{\sC} \). Hence \( \Phi(S + T) = \Phi(S) + \Phi(T) \) and \( \Phi(cT) = c\,\Phi(T) \).
 
 *Injective.* Suppose \( \Phi(T) = 0 \). Then \( \coord{T\v_j}{\sC} = \0 \), so \( T\v_j = \0 \) for every \( j \). The zero map also sends every \( \v_j \) to \( \0 \), so \( T = 0 \) by the uniqueness part of @thm-linear-transform-basis. Hence \( \ker \Phi = \{0\} \), and \( \Phi \) is injective by @thm-injective-iff-trivial-kernel.
 
-*Surjective.* Let \( \A = (a_{ij}) \in M_{m \times n}(F) \). By the existence part of @thm-linear-transform-basis there is \( T \in \cL(V, W) \) with \( T\v_j = a_{1j}\w_1 + \dots + a_{mj}\w_m \) for each \( j \). By @def-matrix-of-linear-map, \( \mtx{T}{\sB}{\sC} = \A \).
+*Surjective.* Let \( \A = (a_{ij}) \in M_{m \times n}(F) \). By the existence part of @thm-linear-transform-basis there is \( T \in \Lin{V, W} \) with \( T\v_j = a_{1j}\w_1 + \dots + a_{mj}\w_m \) for each \( j \). By @def-matrix-of-linear-map, \( \mtx{T}{\sB}{\sC} = \A \).
 
-So \( \Phi \) is a bijective linear map, an isomorphism by @thm-inverse-is-linear. For the dimension, we cannot quote @thm-isomorphic-iff-same-dimension directly, since we do not yet know that \( \cL(V, W) \) is finite-dimensional. Instead, \( M_{m \times n}(F) \) has a basis of \( mn \) matrix units (@exm-dimensions), and the inverse isomorphism \( \Phi^{-1} \) carries it to a basis of \( \cL(V, W) \) of length \( mn \) (@thm-isomorphism-preserves-bases, applied to \( \Phi^{-1} \), which is an isomorphism by @thm-isomorphic-equivalence-relation). Hence \( \dim \cL(V, W) = mn \). This proves the theorem.
+So \( \Phi \) is a bijective linear map, an isomorphism by @thm-inverse-is-linear. For the dimension, we cannot quote @thm-isomorphic-iff-same-dimension directly, since we do not yet know that \( \Lin{V, W} \) is finite-dimensional. Instead, \( M_{m \times n}(F) \) has a basis of \( mn \) matrix units (@exm-dimensions), and the inverse isomorphism \( \Phi^{-1} \) carries it to a basis of \( \Lin{V, W} \) of length \( mn \) (@thm-isomorphism-preserves-bases, applied to \( \Phi^{-1} \), which is an isomorphism by @thm-isomorphic-equivalence-relation). Hence \( \dim \Lin{V, W} = mn \). This proves the theorem.
 :::
 
-With @thm-matrix-of-composition, the isomorphism \( \Phi \) also turns composition into multiplication. So, for \( V = W \) and \( \sB = \sC \), the algebra \( \cL(V) \) of the previous sections and the algebra \( M_n(F) \) of Chapter 0 are the same algebra, written in two languages. The dictionary depends on the basis, as every isomorphism to \( F^n \) does.
+With @thm-matrix-of-composition, the isomorphism \( \Phi \) also turns composition into multiplication. So, for \( V = W \) and \( \sB = \sC \), the algebra \( \Lin{V} \) of the previous sections and the algebra \( M_n(F) \) of Chapter 0 are the same algebra, written in two languages. The dictionary depends on the basis, as every isomorphism to \( F^n \) does.
 
 ## Reading rank and invertibility from a matrix
 
@@ -326,7 +326,7 @@ Chapter 3 developed tools for the rank and the invertibility of matrices. The sq
 ::: {#thm-rank-map-equals-rank-matrix}
 [Rank and Invertibility from the Matrix]
 
-Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with ordered bases \( \sB \) and \( \sC \), let \( T \in \cL(V, W) \), and let \( \A = \mtx{T}{\sB}{\sC} \).
+Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with ordered bases \( \sB \) and \( \sC \), let \( T \in \Lin{V, W} \), and let \( \A = \mtx{T}{\sB}{\sC} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. The coordinate map \( \v \mapsto \coord{\v}{\sB} \) restricts to an isomorphism \( \ker T \to \nul(\A) \), and the coordinate map \( \w \mapsto \coord{\w}{\sC} \) restricts to an isomorphism \( \im T \to \col(\A) \). Hence
@@ -338,7 +338,7 @@ Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with or
 :::
 
 ::: {.idea}
-For (a), the commutative square says a vector is killed by \( T \) exactly when its coordinate column is killed by \( \A \), and the outputs of \( T \), in coordinates, are exactly the outputs of \( \A \). Isomorphic subspaces have the same dimension. For (b), \( T^{-1}T = \id_V \) translates, by the composition theorem, into a matrix equation with \( \I_n \) on the right; conversely an inverse matrix is the matrix of **some** map, by the isomorphism \( \cL(W, V) \cong M_n(F) \), and that map is the inverse of \( T \).
+For (a), the commutative square says a vector is killed by \( T \) exactly when its coordinate column is killed by \( \A \), and the outputs of \( T \), in coordinates, are exactly the outputs of \( \A \). Isomorphic subspaces have the same dimension. For (b), \( T^{-1}T = \id_V \) translates, by the composition theorem, into a matrix equation with \( \I_n \) on the right; conversely an inverse matrix is the matrix of **some** map, by the isomorphism \( \Lin{W, V} \cong M_n(F) \), and that map is the inverse of \( T \).
 :::
 
 ::: {.proof}
@@ -356,10 +356,10 @@ The subspaces involved are finite-dimensional (@thm-subspace-dimension), so @thm
 \]
 So \( \A \) is invertible with \( \A^{-1} = \mtx{T^{-1}}{\sC}{\sB} \) (@def-invertible-matrix).
 
-\( (\impby) \) Suppose \( \A \) is invertible. By @thm-linear-maps-isomorphic-to-matrices (for \( \cL(W, V) \) with bases \( \sC \) and \( \sB \)), there is \( S \in \cL(W, V) \) with \( \mtx{S}{\sC}{\sB} = \A^{-1} \). Then by @thm-matrix-of-composition, \( \mtx{ST}{\sB}{\sB} = \A^{-1}\A = \I_n = \mtx{\id_V}{\sB}{\sB} \). Since \( T' \mapsto \mtx{T'}{\sB}{\sB} \) is injective on \( \cL(V) \) (@thm-linear-maps-isomorphic-to-matrices), \( ST = \id_V \). By @thm-one-sided-inverse-maps, \( T \) is invertible with \( T^{-1} = S \). This proves the theorem.
+\( (\impby) \) Suppose \( \A \) is invertible. By @thm-linear-maps-isomorphic-to-matrices (for \( \Lin{W, V} \) with bases \( \sC \) and \( \sB \)), there is \( S \in \Lin{W, V} \) with \( \mtx{S}{\sC}{\sB} = \A^{-1} \). Then by @thm-matrix-of-composition, \( \mtx{ST}{\sB}{\sB} = \A^{-1}\A = \I_n = \mtx{\id_V}{\sB}{\sB} \). Since \( T' \mapsto \mtx{T'}{\sB}{\sB} \) is injective on \( \Lin{V} \) (@thm-linear-maps-isomorphic-to-matrices), \( ST = \id_V \). By @thm-one-sided-inverse-maps, \( T \) is invertible with \( T^{-1} = S \). This proves the theorem.
 :::
 
-So we may add one more item to the Invertible Operator Theorem (@thm-invertible-operator-tfae): for \( T \in \cL(V) \) and **any** basis \( \sB \) of \( V \), \( T \) is invertible if and only if \( \mtx{T}{\sB}{\sB} \) is invertible. Every item of the Invertible Matrix Theorem (@thm-invertible-tfae) now becomes a test for operators.
+So we may add one more item to the Invertible Operator Theorem (@thm-invertible-operator-tfae): for \( T \in \Lin{V} \) and **any** basis \( \sB \) of \( V \), \( T \) is invertible if and only if \( \mtx{T}{\sB}{\sB} \) is invertible. Every item of the Invertible Matrix Theorem (@thm-invertible-tfae) now becomes a test for operators.
 
 The first thing the square buys is a way to compute a kernel and an image for a map given by a matrix: the two subspaces are the null space and the column space, and elimination finds them.
 
@@ -411,11 +411,11 @@ We now have both halves of the working method: a basis turns spaces into \( F^n 
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define \( \mtx{T}{\sB}{\sC} \) for \( T \in \cL(V, W) \) and ordered bases \( \sB \) of \( V \), \( \sC \) of \( W \).
+1. Define \( \mtx{T}{\sB}{\sC} \) for \( T \in \Lin{V, W} \) and ordered bases \( \sB \) of \( V \), \( \sC \) of \( W \).
 2. State the formula relating \( \coord{T\v}{\sC} \) and \( \coord{\v}{\sB} \), and the formula for the matrix of a composition.
 3. True or false: the \( j \)-th **row** of \( \mtx{T}{\sB}{\sC} \) is \( \coord{T\v_j}{\sC} \). Justify your answer.
 4. True or false: \( \mtx{\id_V}{\sB}{\sC} = \I_n \) for any two bases \( \sB \), \( \sC \) of an \( n \)-dimensional space \( V \). Justify your answer.
-5. What is \( \dim \cL(\nR^3, \nR[x]_{\le 2}) \)?
+5. What is \( \dim \Lin{\nR^3, \nR[x]_{\le 2}} \)?
 :::
 :::
 
@@ -500,7 +500,7 @@ Let \( \sE_1 = (1, x) \), \( \sE_2 = (1, x, x^2) \) and \( \sE' \) the standard 
 ::: {#exr-matrix-of-a-map-c1}
 [C1: Upper triangular matrices and invariant subspaces]
 
-Let \( V \) be finite-dimensional and \( T \in \cL(V) \). A subspace \( U \) of \( V \) is **\( T \)-invariant** if \( T\u \in U \) for every \( \u \in U \). Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and for \( 1 \le k \le n \) let \( U_k = \Span(\v_1, \dots, \v_k) \). Prove that \( \mtx{T}{\sB}{\sB} \) is upper triangular if and only if every \( U_k \) is \( T \)-invariant.
+Let \( V \) be finite-dimensional and \( T \in \Lin{V} \). A subspace \( U \) of \( V \) is **\( T \)-invariant** if \( T\u \in U \) for every \( \u \in U \). Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and for \( 1 \le k \le n \) let \( U_k = \Span(\v_1, \dots, \v_k) \). Prove that \( \mtx{T}{\sB}{\sB} \) is upper triangular if and only if every \( U_k \) is \( T \)-invariant.
 :::
 
 ::: {.solution}
@@ -522,7 +522,7 @@ Let \( f_1(x) = e^x \), \( f_2(x) = xe^x \), \( f_3(x) = x^2e^x \), and let \( V
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \sB = (f_1, f_2, f_3) \) is a basis of \( V \).
-2. Show that differentiation maps \( V \) into \( V \), and find \( \mtx{D}{\sB}{\sB} \) for \( D \in \cL(V) \), \( D(f) = f' \).
+2. Show that differentiation maps \( V \) into \( V \), and find \( \mtx{D}{\sB}{\sB} \) for \( D \in \Lin{V} \), \( D(f) = f' \).
 3. Hence show that \( D \) is invertible on \( V \), and use \( (\mtx{D}{\sB}{\sB})^{-1} \) to find a function \( g \in V \) with \( g' = x^2e^x \).
 :::
 

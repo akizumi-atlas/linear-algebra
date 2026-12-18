@@ -1,6 +1,6 @@
 # Tensor Products of Maps
 
-Section 02 built the space \( V \otimes W \). A construction on spaces is worth little until it acts on maps as well: the philosophy of the whole book has been objects first, then the maps between them. So given \( S \colon V \to V' \) and \( T \colon W \to W' \), we want a single map \( V \otimes W \to V' \otimes W' \) built from the two. This section builds it, computes its matrix, and discovers that the matrix is the Kronecker product of Chapter 8 — which pays both of the debts that Chapter 8 §04 left open. It ends with the identification \( V^{*} \otimes W \cong \cL(V, W) \), which every later section of the chapter uses.
+Section 02 built the space \( V \otimes W \). A construction on spaces is worth little until it acts on maps as well: the philosophy of the whole book has been objects first, then the maps between them. So given \( S \colon V \to V' \) and \( T \colon W \to W' \), we want a single map \( V \otimes W \to V' \otimes W' \) built from the two. This section builds it, computes its matrix, and discovers that the matrix is the Kronecker product of Chapter 8 — which pays both of the debts that Chapter 8 §04 left open. It ends with the identification \( V^{*} \otimes W \cong \Lin{V, W} \), which every later section of the chapter uses.
 
 ## A map on each factor gives a map on the product
 
@@ -17,7 +17,7 @@ That is the discipline of this chapter, and applied here it costs three lines.
 ::: {#thm-tensor-of-maps-well-defined}
 [Tensor Product of Two Linear Maps]
 
-Let \( V, V', W, W' \) be vector spaces over \( F \), and let \( S \in \cL(V, V') \) and \( T \in \cL(W, W') \). Then there is **exactly one** linear map
+Let \( V, V', W, W' \) be vector spaces over \( F \), and let \( S \in \Lin{V, V'} \) and \( T \in \Lin{W, W'} \). Then there is **exactly one** linear map
 \[
 f \colon V \otimes W \to V' \otimes W'
 \]
@@ -39,7 +39,7 @@ Uniqueness is what licenses a name.
 ::: {#def-tensor-of-maps}
 [Tensor product of linear maps]
 
-Let \( S \in \cL(V, V') \) and \( T \in \cL(W, W') \). The **tensor product** of \( S \) and \( T \) is the unique linear map
+Let \( S \in \Lin{V, V'} \) and \( T \in \Lin{W, W'} \). The **tensor product** of \( S \) and \( T \) is the unique linear map
 \[
 S \otimes T \colon V \otimes W \to V' \otimes W'
 \]
@@ -78,7 +78,7 @@ No finite-dimensionality is needed, and no basis is chosen. With it, the algebra
 :::: {#prp-tensor-of-maps-algebra}
 [Algebra of Tensor Products of Maps]
 
-Let \( S, S_1, S_2 \in \cL(V, V') \), \( T, T_1, T_2 \in \cL(W, W') \) and \( c \in F \). Let also \( R \in \cL(V', V'') \) and \( U \in \cL(W', W'') \). Then:
+Let \( S, S_1, S_2 \in \Lin{V, V'} \), \( T, T_1, T_2 \in \Lin{W, W'} \) and \( c \in F \). Let also \( R \in \Lin{V', V''} \) and \( U \in \Lin{W', W''} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( (S_1 + S_2) \otimes T = S_1 \otimes T + S_2 \otimes T \) and \( S \otimes (T_1 + T_2) = S \otimes T_1 + S \otimes T_2 \);
@@ -183,7 +183,7 @@ Let \( V, V', W, W' \) be finite-dimensional vector spaces over \( F \) with ord
 \sC &= (\w_1, \dots, \w_q) \text{ of } W, &\quad \sC' &= (\w'_1, \dots, \w'_p) \text{ of } W' .
 \end{aligned}
 \]
-Let \( S \in \cL(V, V') \) and \( T \in \cL(W, W') \). Then, with the orderings of @def-tensor-basis-ordering on both sides,
+Let \( S \in \Lin{V, V'} \) and \( T \in \Lin{W, W'} \). Then, with the orderings of @def-tensor-basis-ordering on both sides,
 \[
 \mtx{S \otimes T}{\sB \otimes \sC}{\sB' \otimes \sC'}
 = \mtx{S}{\sB}{\sB'} \otimes \mtx{T}{\sC}{\sC'} ,
@@ -287,7 +287,7 @@ Next, the numerical invariants.
 ::: {#cor-tensor-map-invariants}
 [Rank, Determinant and Trace of a Tensor Product of Maps]
 
-Let \( V, V', W, W' \) be finite-dimensional over \( F \), \( S \in \cL(V, V') \), \( T \in \cL(W, W') \). Then
+Let \( V, V', W, W' \) be finite-dimensional over \( F \), \( S \in \Lin{V, V'} \), \( T \in \Lin{W, W'} \). Then
 \[
 \rank(S \otimes T) = \rank S \cdot \rank T .
 \]
@@ -324,11 +324,11 @@ whose determinant is \( (\det T)^{n} \) by @thm-block-diagonal-arithmetic (d) an
 These are parts (a), (c) and (b) of @thm-kronecker-rank-trace-det, transported to operators. Two remarks on what has changed. First, the exponents in the determinant formula are no longer something to memorize: \( \det S \) appears to the power \( \dim W \) because \( S \otimes \id_W \) runs \( S \) once on each of the \( \dim W \) copies of \( V \) inside \( V \otimes W \). Second, the proof of the trace formula above is still a computation in a basis. There is a genuinely basis-free reason, and §04 gives it. The determinant, too, has a basis-free explanation, which has to wait for the top exterior power in §09.
 
 ::: {.warning}
-**Most operators on \( V \otimes W \) are not of the form \( S \otimes T \).** The operators that are of this form are heavily constrained: by @cor-tensor-map-invariants their rank is a product \( rs \) with \( r \le \dim V \) and \( s \le \dim W \). Take \( V = W = F^2 \), so \( \dim(V \otimes W) = 4 \), and let \( P \) be any operator on \( V \otimes W \) of rank \( 3 \), for instance the projection onto the span of the first three basis vectors of @def-tensor-basis-ordering. Then \( 3 = rs \) with \( r, s \in \{0, 1, 2\} \) is impossible, so \( P \ne S \otimes T \) for every \( S \) and \( T \). The maps \( S \otimes T \) do **span** \( \cL(V \otimes W) \), which is a different and weaker statement; this is the same distinction as between simple tensors and general tensors in §02.
+**Most operators on \( V \otimes W \) are not of the form \( S \otimes T \).** The operators that are of this form are heavily constrained: by @cor-tensor-map-invariants their rank is a product \( rs \) with \( r \le \dim V \) and \( s \le \dim W \). Take \( V = W = F^2 \), so \( \dim(V \otimes W) = 4 \), and let \( P \) be any operator on \( V \otimes W \) of rank \( 3 \), for instance the projection onto the span of the first three basis vectors of @def-tensor-basis-ordering. Then \( 3 = rs \) with \( r, s \in \{0, 1, 2\} \) is impossible, so \( P \ne S \otimes T \) for every \( S \) and \( T \). The maps \( S \otimes T \) do **span** \( \Lin{V \otimes W} \), which is a different and weaker statement; this is the same distinction as between simple tensors and general tensors in §02.
 :::
 
 ::: {.check}
-Let \( S \in \cL(V) \) and \( T \in \cL(W) \) with \( \dim V = 3 \) and \( \dim W = 2 \), and suppose \( \det S = 2 \) and \( \det T = -1 \). What are \( \det(S \otimes T) \) and \( \det(T \otimes S) \), where the second is an operator on \( W \otimes V \)?
+Let \( S \in \Lin{V} \) and \( T \in \Lin{W} \) with \( \dim V = 3 \) and \( \dim W = 2 \), and suppose \( \det S = 2 \) and \( \det T = -1 \). What are \( \det(S \otimes T) \) and \( \det(T \otimes S) \), where the second is an operator on \( W \otimes V \)?
 :::
 
 ::: {.solution}
@@ -344,11 +344,11 @@ We come to the identification that the rest of the chapter runs on. A functional
 
 Let \( V \) and \( W \) be **finite-dimensional** vector spaces over \( F \). There is a unique linear map
 \[
-\Theta \colon V^{*} \otimes W \to \cL(V, W),
+\Theta \colon V^{*} \otimes W \to \Lin{V, W},
 \qquad
 \Theta(\varphi \otimes \w)(\v) = \varphi(\v)\,\w ,
 \]
-and it is an isomorphism. Moreover, for \( R \in \cL(V_0, V) \) and \( U \in \cL(W, W_0) \) with \( V_0, W_0 \) finite-dimensional,
+and it is an isomorphism. Moreover, for \( R \in \Lin{V_0, V} \) and \( U \in \Lin{W, W_0} \) with \( V_0, W_0 \) finite-dimensional,
 \[
 \Theta\big((R' \otimes U)(\xi)\big) = U\,\Theta(\xi)\,R
 \qquad (\xi \in V^{*} \otimes W),
@@ -361,7 +361,7 @@ Existence is the universal property again. For bijectivity, count: both sides ha
 :::
 
 ::: {.proof}
-**Existence and uniqueness.** For fixed \( \varphi \) and \( \w \), the assignment \( \v \mapsto \varphi(\v)\w \) is linear, so it is an element \( \varphi \cdot \w \) of \( \cL(V, W) \). The map \( (\varphi, \w) \mapsto \varphi \cdot \w \) is bilinear: for every \( \v \),
+**Existence and uniqueness.** For fixed \( \varphi \) and \( \w \), the assignment \( \v \mapsto \varphi(\v)\w \) is linear, so it is an element \( \varphi \cdot \w \) of \( \Lin{V, W} \). The map \( (\varphi, \w) \mapsto \varphi \cdot \w \) is bilinear: for every \( \v \),
 \[
 \begin{aligned}
 (\varphi + \psi)(\v)\w &= \varphi(\v)\w + \psi(\v)\w, \\
@@ -371,9 +371,9 @@ Existence is the universal property again. For bijectivity, count: both sides ha
 \]
 and two maps agreeing at every \( \v \) are equal. By @def-tensor-product there is a unique linear \( \Theta \) with \( \Theta(\varphi \otimes \w) = \varphi \cdot \w \).
 
-**Bijectivity.** Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) with dual basis \( \sB^{*} = (\varphi_1, \dots, \varphi_n) \) (@def-dual-basis), and \( \sC = (\w_1, \dots, \w_m) \) a basis of \( W \). By @thm-tensor-basis the products \( \varphi_j \otimes \w_i \) form a basis of \( V^{*} \otimes W \), of size \( nm \). Now \( \Theta(\varphi_j \otimes \w_i) \) sends \( \v_k \) to \( \varphi_j(\v_k)\w_i = \delta_{jk}\w_i \), so it sends \( \v_j \) to \( \w_i \) and every other basis vector to \( \0 \). By @def-matrix-of-linear-map its matrix is the matrix unit \( \E_{ij} \). The matrix units form a basis of \( M_{m \times n}(F) \) (@exm-standard-bases) and \( T \mapsto \mtx{T}{\sB}{\sC} \) is an isomorphism (@thm-linear-maps-isomorphic-to-matrices), so the \( nm \) maps \( \Theta(\varphi_j \otimes \w_i) \) form a basis of \( \cL(V, W) \).
+**Bijectivity.** Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) with dual basis \( \sB^{*} = (\varphi_1, \dots, \varphi_n) \) (@def-dual-basis), and \( \sC = (\w_1, \dots, \w_m) \) a basis of \( W \). By @thm-tensor-basis the products \( \varphi_j \otimes \w_i \) form a basis of \( V^{*} \otimes W \), of size \( nm \). Now \( \Theta(\varphi_j \otimes \w_i) \) sends \( \v_k \) to \( \varphi_j(\v_k)\w_i = \delta_{jk}\w_i \), so it sends \( \v_j \) to \( \w_i \) and every other basis vector to \( \0 \). By @def-matrix-of-linear-map its matrix is the matrix unit \( \E_{ij} \). The matrix units form a basis of \( M_{m \times n}(F) \) (@exm-standard-bases) and \( T \mapsto \mtx{T}{\sB}{\sC} \) is an isomorphism (@thm-linear-maps-isomorphic-to-matrices), so the \( nm \) maps \( \Theta(\varphi_j \otimes \w_i) \) form a basis of \( \Lin{V, W} \).
 
-Hence \( \im \Theta \) contains a basis of \( \cL(V, W) \), so \( \Theta \) is surjective (@thm-image-spanned-by-basis-images). Since \( \dim(V^{*} \otimes W) = nm = \dim \cL(V, W) \), @thm-rank-nullity gives \( \nullity \Theta = 0 \), so \( \Theta \) is injective (@thm-injective-iff-trivial-kernel). Therefore \( \Theta \) is an isomorphism.
+Hence \( \im \Theta \) contains a basis of \( \Lin{V, W} \), so \( \Theta \) is surjective (@thm-image-spanned-by-basis-images). Since \( \dim(V^{*} \otimes W) = nm = \dim \Lin{V, W} \), @thm-rank-nullity gives \( \nullity \Theta = 0 \), so \( \Theta \) is injective (@thm-injective-iff-trivial-kernel). Therefore \( \Theta \) is an isomorphism.
 
 **Naturality.** Both \( \xi \mapsto \Theta((R' \otimes U)\xi) \) and \( \xi \mapsto U\,\Theta(\xi)\,R \) are linear in \( \xi \), so by @lem-determined-by-simple-tensors it suffices to check them at \( \xi = \varphi \otimes \w \). On the left, \( (R' \otimes U)(\varphi \otimes \w) = R'\varphi \otimes U\w \), and for \( \v \in V_0 \),
 \[
@@ -399,11 +399,11 @@ Let \( \A \in M_{k \times m}(F) \) and \( \B \in M_{n \times l}(F) \), and let
 \[
 \Psi \colon M_{m \times n}(F) \to M_{k \times l}(F), \qquad \X \mapsto \A\X\B ,
 \]
-which is linear. Identify \( M_{m \times n}(F) \) with \( \cL(F^n, F^m) \) and \( M_{k \times l}(F) \) with \( \cL(F^l, F^k) \). Explain why @thm-vec-identity, \( \vecop(\A\X\B) = (\B\tp \otimes \A)\vecop\X \), is @thm-kronecker-is-tensor applied to \( \Psi \).
+which is linear. Identify \( M_{m \times n}(F) \) with \( \Lin{F^n, F^m} \) and \( M_{k \times l}(F) \) with \( \Lin{F^l, F^k} \). Explain why @thm-vec-identity, \( \vecop(\A\X\B) = (\B\tp \otimes \A)\vecop\X \), is @thm-kronecker-is-tensor applied to \( \Psi \).
 :::
 
 ::: {.solution}
-Let \( R \colon F^l \to F^n \) and \( U \colon F^m \to F^k \) be the maps with matrices \( \B \) and \( \A \) in the standard bases. Under the identification, \( \Psi \) becomes the map \( \cL(F^n, F^m) \to \cL(F^l, F^k) \) sending \( T \) to \( UTR \), so by the naturality clause of @thm-tensor-hom-iso it corresponds, through \( \Theta \), to
+Let \( R \colon F^l \to F^n \) and \( U \colon F^m \to F^k \) be the maps with matrices \( \B \) and \( \A \) in the standard bases. Under the identification, \( \Psi \) becomes the map \( \Lin{F^n, F^m} \to \Lin{F^l, F^k} \) sending \( T \) to \( UTR \), so by the naturality clause of @thm-tensor-hom-iso it corresponds, through \( \Theta \), to
 \[
 R' \otimes U \colon (F^n)^{*} \otimes F^m \to (F^l)^{*} \otimes F^k .
 \]
@@ -450,7 +450,7 @@ So the transpose in the vec identity, which Chapter 8 had to warn readers not to
 
 (d) False. By @cor-tensor-map-invariants, \( \rank(S \otimes T) = \rank S \cdot \rank T \). With \( \dim V = \dim W = 2 \), an operator of rank \( 3 \) on the \( 4 \)-dimensional space \( V \otimes W \) cannot have its rank factored as a product of two integers each at most \( 2 \).
 
-(e) For \( V, W \) **finite-dimensional**, there is a unique linear \( \Theta \colon V^{*} \otimes W \to \cL(V, W) \) with \( \Theta(\varphi \otimes \w)(\v) = \varphi(\v)\w \), and it is an isomorphism. So \( \Theta(\varphi \otimes \w) \) measures \( \v \) with \( \varphi \) and scales \( \w \) by the result.
+(e) For \( V, W \) **finite-dimensional**, there is a unique linear \( \Theta \colon V^{*} \otimes W \to \Lin{V, W} \) with \( \Theta(\varphi \otimes \w)(\v) = \varphi(\v)\w \), and it is an isomorphism. So \( \Theta(\varphi \otimes \w) \) measures \( \v \) with \( \varphi \) and scales \( \w \) by the result.
 :::
 
 ### B. Practice
@@ -501,7 +501,7 @@ where the \( \e_1 \otimes \f_3 \) terms cancel: \( +1 \) from the first product 
 :::: {#exr-tensor-products-of-maps-b2}
 [B2: Invariants without multiplying matrices]
 
-Let \( S \in \cL(V) \) and \( T \in \cL(W) \) over \( \nR \), with \( \dim V = 4 \), \( \dim W = 3 \), \( \rank S = 2 \), \( \rank T = 3 \), \( \tr S = 5 \), \( \tr T = -2 \), \( \det T = 6 \).
+Let \( S \in \Lin{V} \) and \( T \in \Lin{W} \) over \( \nR \), with \( \dim V = 4 \), \( \dim W = 3 \), \( \rank S = 2 \), \( \rank T = 3 \), \( \tr S = 5 \), \( \tr T = -2 \), \( \det T = 6 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find \( \rank(S \otimes T) \) and \( \nullity(S \otimes T) \).
@@ -524,7 +524,7 @@ Let \( S \in \cL(V) \) and \( T \in \cL(W) \) over \( \nR \), with \( \dim V = 4
 :::: {#exr-tensor-products-of-maps-b3}
 [B3: Which statements hold?]
 
-Let \( V, W \) be finite-dimensional over \( F \). Determine which of the following hold for **all** \( S, S_1, S_2 \in \cL(V) \) and \( T \in \cL(W) \). Justify your answer.
+Let \( V, W \) be finite-dimensional over \( F \). Determine which of the following hold for **all** \( S, S_1, S_2 \in \Lin{V} \) and \( T \in \Lin{W} \). Justify your answer.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( (S_1S_2) \otimes T = (S_1 \otimes T)(S_2 \otimes T) \).
@@ -552,7 +552,7 @@ Let \( V, W \) be finite-dimensional over \( F \). Determine which of the follow
 :::: {#exr-tensor-products-of-maps-c1}
 [C1: When a tensor product of maps vanishes]
 
-Let \( V, V', W, W' \) be finite-dimensional over \( F \), \( S \in \cL(V, V') \) and \( T \in \cL(W, W') \).
+Let \( V, V', W, W' \) be finite-dimensional over \( F \), \( S \in \Lin{V, V'} \) and \( T \in \Lin{W, W'} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( S \otimes T = 0 \) if and only if \( S = 0 \) or \( T = 0 \).
@@ -600,7 +600,7 @@ Let \( V \) and \( W \) be finite-dimensional over \( F \) with ordered bases \(
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that there is a unique isomorphism \( \tau \colon V \otimes W \to W \otimes V \) with \( \tau(\v \otimes \w) = \w \otimes \v \).
-2. Prove that \( \tau(S \otimes T) = (T \otimes S)\tau \) for all \( S \in \cL(V) \), \( T \in \cL(W) \).
+2. Prove that \( \tau(S \otimes T) = (T \otimes S)\tau \) for all \( S \in \Lin{V} \), \( T \in \Lin{W} \).
 3. Deduce @prp-kronecker-swap-similar: for \( \A \in M_n(F) \) and \( \B \in M_m(F) \) there is a permutation matrix \( \P \) with \( \B \otimes \A = \P^{-1}(\A \otimes \B)\P \), and identify \( \P \).
 :::
 

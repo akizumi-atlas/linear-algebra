@@ -331,7 +331,7 @@ Let \( \lambda \in F \) and let \( w_1 \ge w_2 \ge \dots \ge w_s \ge 1 \) be a p
 \[
 \W_{jj} = \lambda \I_{w_j}, \qquad \W_{j,j+1} = \begin{pmatrix} \I_{w_{j+1}} \\ 0 \end{pmatrix} \in M_{w_j \times w_{j+1}}(F), \qquad \W_{jl} = 0 \ \text{ otherwise} .
 \]
-A **Weyr matrix** is a direct sum of basic Weyr matrices. A **Weyr form** of \( T \in \cL(V) \) is a Weyr matrix \( \W \) with \( \mtx{T}{\sB}{\sB} = \W \) for some basis \( \sB \) of \( V \); for \( \A \in M_n(F) \), a Weyr form of \( \A \) is a Weyr matrix similar to \( \A \).
+A **Weyr matrix** is a direct sum of basic Weyr matrices. A **Weyr form** of \( T \in \Lin{V} \) is a Weyr matrix \( \W \) with \( \mtx{T}{\sB}{\sB} = \W \) for some basis \( \sB \) of \( V \); for \( \A \in M_n(F) \), a Weyr form of \( \A \) is a Weyr matrix similar to \( \A \).
 :::
 
 In words: the diagonal blocks are scalar, of the sizes given by the partition, and the only other non-zero blocks sit **immediately to the right** of the diagonal ones, each being an identity matrix stacked on top of a zero block — so \( \W_{j,j+1} \) has full column rank \( w_{j+1} \), which is possible exactly because \( w_j \ge w_{j+1} \). The matrix is upper triangular, with \( \lambda \) repeated \( m \) times on the diagonal.
@@ -357,7 +357,7 @@ The existence and uniqueness of the form are now a repackaging of Section 3.
 ::: {#thm-weyr-form}
 [Weyr Form]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \).
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. **(Existence)** \( T \) has a Weyr form if and only if \( p_T \) splits over \( F \). One can be arranged with one basic Weyr block per eigenvalue.

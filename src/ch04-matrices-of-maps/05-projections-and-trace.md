@@ -1,6 +1,6 @@
 # Projections and the Trace of an Operator
 
-Chapter 1 ended its discussion of complements with a promise: a splitting \( V = U \oplus W \) should give a projection of \( V \) onto \( U \) along \( W \), and different complements should give different projections. This section keeps that promise. Projections are the operators that are simplest in a well-chosen basis, and computing their matrices there leads to a second topic: the trace of an operator, a number attached to \( T \in \cL(V) \) that no choice of basis can change. We end with involutions, which split a space into two pieces in the same way.
+Chapter 1 ended its discussion of complements with a promise: a splitting \( V = U \oplus W \) should give a projection of \( V \) onto \( U \) along \( W \), and different complements should give different projections. This section keeps that promise. Projections are the operators that are simplest in a well-chosen basis, and computing their matrices there leads to a second topic: the trace of an operator, a number attached to \( T \in \Lin{V} \) that no choice of basis can change. We end with involutions, which split a space into two pieces in the same way.
 
 ## Projections
 
@@ -13,7 +13,7 @@ What property does such a map have that singles it out? Apply it twice. The outp
 ::: {#def-projection-operator}
 [Projection]
 
-Let \( V \) be a vector space over \( F \). An operator \( P \in \cL(V) \) is a **projection** if
+Let \( V \) be a vector space over \( F \). An operator \( P \in \Lin{V} \) is a **projection** if
 \[
 P^2 = P,
 \]
@@ -39,12 +39,12 @@ Here is the promised correspondence. It says that projections and direct sum dec
 Let \( V \) be a vector space.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( P \in \cL(V) \) is a projection, then
+1. If \( P \in \Lin{V} \) is a projection, then
    \[
    V = \im P \oplus \ker P,
    \]
    \( P \) is the identity on \( \im P \), and \( P \) is zero on \( \ker P \).
-2. Conversely, suppose \( V = U \oplus W \). Then there is **exactly one** operator \( P \in \cL(V) \) with \( P\u = \u \) for all \( \u \in U \) and \( P\w = \0 \) for all \( \w \in W \), namely \( P(\u + \w) = \u \). It is a projection, with \( \im P = U \) and \( \ker P = W \). It is called the **projection onto \( U \) along \( W \)**.
+2. Conversely, suppose \( V = U \oplus W \). Then there is **exactly one** operator \( P \in \Lin{V} \) with \( P\u = \u \) for all \( \u \in U \) and \( P\w = \0 \) for all \( \w \in W \), namely \( P(\u + \w) = \u \). It is a projection, with \( \im P = U \) and \( \ker P = W \). It is called the **projection onto \( U \) along \( W \)**.
 :::
 :::
 
@@ -59,7 +59,7 @@ For (a), every vector splits as "what \( P \) keeps" plus "what \( P \) removes"
 
 *Properties.* Every value \( P\v \) lies in \( U \), and every \( \u \in U \) is \( P\u \); so \( \im P = U \). Then \( P(P\v) = P\v \) because \( P \) fixes \( U \); so \( P^2 = P \). Finally \( P(\u + \w) = \u \) is \( \0 \) exactly when \( \u = \0 \), that is, when \( \v = \w \in W \); so \( \ker P = W \).
 
-*Uniqueness.* If \( P' \in \cL(V) \) is identity on \( U \) and zero on \( W \), then \( P'(\u + \w) = P'\u + P'\w = \u \) by linearity, so \( P' = P \).
+*Uniqueness.* If \( P' \in \Lin{V} \) is identity on \( U \) and zero on \( W \), then \( P'(\u + \w) = P'\u + P'\w = \u \) by linearity, so \( P' = P \).
 :::
 
 So a projection **is** a direct sum decomposition \( V = U \oplus W \), recorded as an operator: \( U \) is its image and \( W \) its kernel. Given \( P \), the decomposition is \( \im P \oplus \ker P \); given the decomposition, \( P \) is the projection onto \( U \) along \( W \). The two constructions undo each other, by the "exactly one" in (b).
@@ -92,7 +92,7 @@ In finite dimension, the direct sum \( V = \im P \oplus \ker P \) hands us a bas
 ::: {#cor-projection-matrix}
 [The matrix of a projection]
 
-Let \( V \) be finite-dimensional and \( P \in \cL(V) \) a projection with \( \rank P = r \). Let \( (\u_1, \dots, \u_r) \) be a basis of \( \im P \) and \( (\w_1, \dots, \w_s) \) a basis of \( \ker P \). Then \( \sB = (\u_1, \dots, \u_r, \w_1, \dots, \w_s) \) is a basis of \( V \), and
+Let \( V \) be finite-dimensional and \( P \in \Lin{V} \) a projection with \( \rank P = r \). Let \( (\u_1, \dots, \u_r) \) be a basis of \( \im P \) and \( (\w_1, \dots, \w_s) \) a basis of \( \ker P \). Then \( \sB = (\u_1, \dots, \u_r, \w_1, \dots, \w_s) \) is a basis of \( V \), and
 \[
 \mtx{P}{\sB}{\sB} = \begin{pmatrix} \I_r & 0 \\ 0 & 0 \end{pmatrix} = \diag(1, \dots, 1, 0, \dots, 0),
 \]
@@ -138,7 +138,7 @@ For a projection of rank \( r \), the diagonal matrix of @cor-projection-matrix 
 ::: {#def-trace-operator}
 [Trace of an operator]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( T \in \cL(V) \). The **trace** of \( T \) is
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \), and let \( T \in \Lin{V} \). The **trace** of \( T \) is
 \[
 \tr T \coloneqq \tr \mtx{T}{\sB}{\sB},
 \]
@@ -157,7 +157,7 @@ In words: to find \( \tr T \), choose a basis, write down the matrix of \( T \) 
 - **The reflection.** \( R(x, y) = (y, x) \) has trace \( 0 \), whether computed from \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) or from \( \diag(1, -1) \) (@exm-reflection-diagonal-basis).
 
 ::: {.warning}
-**The trace needs the same basis on both sides.** For an operator \( T \in \cL(V) \), the matrix \( \mtx{T}{\sB}{\sC} \) with \( \sB \ne \sC \) is square, but its trace depends on the bases. For \( \id \) on \( \nR^2 \), with \( \sE \) the standard basis and \( \sC = ((2, 0), (0, 1)) \), we get \( \mtx{\id}{\sE}{\sC} = \diag(\tfrac12, 1) \), of trace \( \tfrac32 \), while \( \tr \id = 2 \). Different bases on input and output give equivalent matrices, not similar ones, and equivalence does not preserve the trace. For the same reason there is no trace of a map \( V \to W \) between different spaces.
+**The trace needs the same basis on both sides.** For an operator \( T \in \Lin{V} \), the matrix \( \mtx{T}{\sB}{\sC} \) with \( \sB \ne \sC \) is square, but its trace depends on the bases. For \( \id \) on \( \nR^2 \), with \( \sE \) the standard basis and \( \sC = ((2, 0), (0, 1)) \), we get \( \mtx{\id}{\sE}{\sC} = \diag(\tfrac12, 1) \), of trace \( \tfrac32 \), while \( \tr \id = 2 \). Different bases on input and output give equivalent matrices, not similar ones, and equivalence does not preserve the trace. For the same reason there is no trace of a map \( V \to W \) between different spaces.
 :::
 
 The rules for the trace of a matrix carry over at once.
@@ -165,7 +165,7 @@ The rules for the trace of a matrix carry over at once.
 ::: {#thm-trace-operator-properties}
 [Properties of the Trace of an Operator]
 
-Let \( V \) be finite-dimensional with \( n = \dim V \), let \( S, T \in \cL(V) \) and \( c \in F \). Then
+Let \( V \) be finite-dimensional with \( n = \dim V \), let \( S, T \in \Lin{V} \) and \( c \in F \). Then
 \[
 \begin{aligned}
 \tr(S + T) &= \tr S + \tr T, \\
@@ -187,7 +187,7 @@ Now the trace of a projection. Over \( \nR \) it is simply the rank, but the pre
 ::: {#thm-rank-equals-trace-projection}
 [Trace of a Projection]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) and \( P \in \cL(V) \) a projection. Then
+Let \( V \) be a finite-dimensional vector space over \( F \) and \( P \in \Lin{V} \) a projection. Then
 \[
 \tr P = (\rank P) \cdot 1 \quad \text{in } F .
 \]
@@ -213,7 +213,7 @@ These are subspaces, since \( E_{+} = \ker(T - \id_V) \) and \( E_{-} = \ker(T +
 ::: {#thm-involution-decomposition}
 [Involutions Split the Space]
 
-Let \( F \) be a field of characteristic not \( 2 \), \( V \) a vector space over \( F \), and \( T \in \cL(V) \) with \( T^2 = \id_V \). Then
+Let \( F \) be a field of characteristic not \( 2 \), \( V \) a vector space over \( F \), and \( T \in \Lin{V} \) with \( T^2 = \id_V \). Then
 \[
 V = E_{+} \oplus E_{-},
 \]
@@ -248,7 +248,7 @@ For the transpose, \( E_{+} \) is the symmetric and \( E_{-} \) the skew-symmetr
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define a projection \( P \in \cL(V) \), and state the correspondence between projections and direct sum decompositions.
+1. Define a projection \( P \in \Lin{V} \), and state the correspondence between projections and direct sum decompositions.
 2. True or false: a projection is determined by its image. Justify your answer.
 3. True or false: an operator \( T \) on \( \nR^2 \) with \( \im T \) the \( x \)-axis and \( \ker T \) the \( y \)-axis is a projection. Justify your answer.
 4. Explain why \( \tr T \) does not depend on the basis used to compute it.
@@ -304,7 +304,7 @@ Check: \( \A(1, 1, 1) = \0 \), and for the vectors \( (1, 0, 1), (0, 1, 1) \in U
 ::: {#exr-projections-and-trace-b2}
 [B2: The complementary projection]
 
-Let \( P \in \cL(V) \) be a projection.
+Let \( P \in \Lin{V} \) be a projection.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \id_V - P \) is a projection.
@@ -343,7 +343,7 @@ Let \( P \in \cL(V) \) be a projection.
 ::: {#exr-projections-and-trace-c1}
 [C1: When is a sum of projections a projection?]
 
-Let \( F \) have characteristic not \( 2 \), and let \( P, Q \in \cL(V) \) be projections.
+Let \( F \) have characteristic not \( 2 \), and let \( P, Q \in \Lin{V} \) be projections.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( P + Q \) is a projection if and only if \( PQ = QP = 0 \).

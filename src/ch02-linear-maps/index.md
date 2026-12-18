@@ -13,7 +13,7 @@ Nothing in this chapter needs Chapter 3. Linear systems, row reduction and the r
 - **Linear maps.** The definition, a gallery of examples and non-examples drawn from geometry, matrices, calculus and algebra, and the fact that makes linear maps manageable: a linear map is determined by, and may be freely prescribed on, a basis.
 - **Kernel and image.** The two subspaces attached to every linear map, how to compute an image from a spanning list, and the kernel test that makes injectivity cheap to check.
 - **The Rank–Nullity Theorem.** \( \nullity T + \rank T = \dim V \), proved by taking a basis of the kernel and extending it, and the corollaries that let a count replace a check.
-- **The algebra of linear maps.** Adding, scaling and composing maps; \( \cL(V, W) \) as a vector space and \( \cL(V) \) as an algebra; polynomials in an operator, and the relations they satisfy.
+- **The algebra of linear maps.** Adding, scaling and composing maps; \( \Lin{V, W} \) as a vector space and \( \Lin{V} \) as an algebra; polynomials in an operator, and the relations they satisfy.
 - **Invertible maps and isomorphisms.** When two spaces are "the same", why dimension alone decides it in finite dimension, and the Invertible Operator Theorem, which collects nine ways to recognize an invertible operator.
 
 ## Named moves

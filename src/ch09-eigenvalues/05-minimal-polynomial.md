@@ -4,7 +4,7 @@ Section 4 decided diagonalizability by counting eigenvectors, one eigenspace at 
 
 ## The polynomial that divides all the others
 
-Chapter 6 turned every polynomial identity satisfied by an operator into a statement about one ideal. For \( T \in \cL(V) \), the set
+Chapter 6 turned every polynomial identity satisfied by an operator into a statement about one ideal. For \( T \in \Lin{V} \), the set
 \[
 I_T = \{ p \in F[x] : p(T) = 0 \}
 \]
@@ -17,7 +17,7 @@ Look at what this says for one operator. A projection \( P \) with \( P \ne 0, \
 ::: {#def-minimal-polynomial}
 [Minimal Polynomial]
 
-Let \( V \) be a **finite-dimensional** vector space over \( F \) and \( T \in \cL(V) \). The **minimal polynomial** of \( T \) is **the** unique **monic** polynomial \( m_T \in F[x] \) with
+Let \( V \) be a **finite-dimensional** vector space over \( F \) and \( T \in \Lin{V} \). The **minimal polynomial** of \( T \) is **the** unique **monic** polynomial \( m_T \in F[x] \) with
 \[
 I_T = \{ p \in F[x] : p(T) = 0 \} = \langle m_T \rangle .
 \]
@@ -35,7 +35,7 @@ The name records the second description: \( m_T \) is the annihilating polynomia
 ::: {#thm-minimal-polynomial-divides}
 [Annihilating Polynomials Are Multiples of the Minimal Polynomial]
 
-Let \( V \) be finite-dimensional and \( T \in \cL(V) \). For every \( p \in F[x] \),
+Let \( V \) be finite-dimensional and \( T \in \Lin{V} \). For every \( p \in F[x] \),
 \[
 p(T) = 0 \eqv m_T \mid p .
 \]
@@ -104,7 +104,7 @@ The minimal polynomial is defined by an ideal, and eigenvalues by vectors. They 
 ::: {#thm-minimal-polynomial-roots}
 [Roots of the Minimal Polynomial]
 
-Let \( V \) be finite-dimensional, \( T \in \cL(V) \) and \( \lambda \in F \). Then \( m_T(\lambda) = 0 \) if and only if \( \lambda \) is an eigenvalue of \( T \). Consequently, if \( \dim V \ge 1 \), then \( m_T \) and \( p_T \) have the same roots in \( F \).
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \) and \( \lambda \in F \). Then \( m_T(\lambda) = 0 \) if and only if \( \lambda \) is an eigenvalue of \( T \). Consequently, if \( \dim V \ge 1 \), then \( m_T \) and \( p_T \) have the same roots in \( F \).
 :::
 
 ::: {.idea}
@@ -147,7 +147,7 @@ There are two practical methods. The first needs nothing but elimination. The se
 ::: {#prp-minimal-polynomial-first-dependence}
 [The First Dependence Among the Powers]
 
-Let \( V \) be finite-dimensional and \( T \in \cL(V) \). Let \( d \ge 0 \) be the **least** integer such that the list \( (\id_V, T, \dots, T^d) \) in \( \cL(V) \) is linearly dependent. Then there are unique \( c_0, \dots, c_{d-1} \in F \) with
+Let \( V \) be finite-dimensional and \( T \in \Lin{V} \). Let \( d \ge 0 \) be the **least** integer such that the list \( (\id_V, T, \dots, T^d) \) in \( \Lin{V} \) is linearly dependent. Then there are unique \( c_0, \dots, c_{d-1} \in F \) with
 \[
 T^d = c_0\,\id_V + c_1T + \dots + c_{d-1}T^{d-1},
 \]
@@ -155,7 +155,7 @@ and \( m_T = x^d - c_{d-1}x^{d-1} - \dots - c_1x - c_0 \). In particular \( \deg
 :::
 
 ::: {.proof}
-Such a \( d \) exists: with \( n = \dim V \), the space \( \cL(V) \) has dimension \( n^2 \) (@thm-linear-maps-isomorphic-to-matrices), so the list \( (\id_V, T, \dots, T^{n^2}) \), of length \( n^2 + 1 \), is linearly dependent (@thm-size-bounds (a)). By minimality of \( d \), the list \( (\id_V, \dots, T^{d-1}) \) is independent (for \( d = 0 \) it is empty). By @lem-append-independent, since appending \( T^d \) makes it dependent, \( T^d \in \Span(\id_V, \dots, T^{d-1}) \). The coefficients are unique by @thm-independence-unique-combination.
+Such a \( d \) exists: with \( n = \dim V \), the space \( \Lin{V} \) has dimension \( n^2 \) (@thm-linear-maps-isomorphic-to-matrices), so the list \( (\id_V, T, \dots, T^{n^2}) \), of length \( n^2 + 1 \), is linearly dependent (@thm-size-bounds (a)). By minimality of \( d \), the list \( (\id_V, \dots, T^{d-1}) \) is independent (for \( d = 0 \) it is empty). By @lem-append-independent, since appending \( T^d \) makes it dependent, \( T^d \in \Span(\id_V, \dots, T^{d-1}) \). The coefficients are unique by @thm-independence-unique-combination.
 
 Let \( q = x^d - c_{d-1}x^{d-1} - \dots - c_0 \). It is monic, and \( q(T) = 0 \) by the displayed relation. Let \( p \ne 0 \) with \( \deg p < d \). Then \( p(T) = \sum_{k < d} a_kT^k \) with the \( a_k \) not all zero, and this is not \( 0 \) because \( (\id_V, \dots, T^{d-1}) \) is independent. So no non-zero polynomial of degree less than \( d \) annihilates \( T \), and \( q \) is the monic annihilating polynomial of least degree. By @def-minimal-polynomial, \( q = m_T \).
 :::
@@ -225,7 +225,7 @@ The minimal polynomial belongs to the operator, not to a basis. That is what mak
 ::: {#thm-minimal-polynomial-similarity}
 [Similar Matrices Have the Same Minimal Polynomial]
 
-Let \( V \) be finite-dimensional with a basis \( \sB \), and let \( T \in \cL(V) \). Then \( m_T = m_{\mtx{T}{\sB}{\sB}} \). If \( \A, \B \in M_n(F) \) are similar, then \( m_{\A} = m_{\B} \).
+Let \( V \) be finite-dimensional with a basis \( \sB \), and let \( T \in \Lin{V} \). Then \( m_T = m_{\mtx{T}{\sB}{\sB}} \). If \( \A, \B \in M_n(F) \) are similar, then \( m_{\A} = m_{\B} \).
 :::
 
 ::: {.proof}
@@ -331,7 +331,7 @@ Hence \( m_{\A_3} \ne m_{\A_4} \), and by @thm-minimal-polynomial-similarity \( 
 :::: {#exr-minimal-polynomial-b2}
 [B2: Operators with \( T^2 = T \)]
 
-Let \( V \ne \{\0\} \) be finite-dimensional and \( T \in \cL(V) \) with \( T^2 = T \).
+Let \( V \ne \{\0\} \) be finite-dimensional and \( T \in \Lin{V} \) with \( T^2 = T \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( m_T \in \{ x,\ x - 1,\ x(x - 1) \} \).
@@ -380,7 +380,7 @@ For \( k \le n - 1 \), polynomials in \( \C \) commute (@thm-evaluation-homomorp
 :::: {#exr-minimal-polynomial-c1}
 [C1: Cyclic vectors]
 
-Let \( \dim V = n \ge 1 \) and \( T \in \cL(V) \). A vector \( \v \) is a **cyclic vector** for \( T \) if \( (\v, T\v, \dots, T^{n-1}\v) \) is a basis of \( V \).
+Let \( \dim V = n \ge 1 \) and \( T \in \Lin{V} \). A vector \( \v \) is a **cyclic vector** for \( T \) if \( (\v, T\v, \dots, T^{n-1}\v) \) is a basis of \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if \( T \) has a cyclic vector, then \( \deg m_T \ge n \).
@@ -402,7 +402,7 @@ Let \( \dim V = n \ge 1 \) and \( T \in \cL(V) \). A vector \( \v \) is a **cycl
 :::: {#exr-minimal-polynomial-c2}
 [C2: Minimal polynomials of the pieces]
 
-Let \( V \) be finite-dimensional, \( T \in \cL(V) \), and \( U \) a \( T \)-invariant subspace, with restriction \( T|_U \) and induced operator \( \bar T \) on \( V/U \) (@def-restriction-operator).
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a \( T \)-invariant subspace, with restriction \( T|_U \) and induced operator \( \bar T \) on \( V/U \) (@def-restriction-operator).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( p(T|_U) = p(T)|_U \) and \( p(\bar T)(\v + U) = p(T)\v + U \) for every \( p \in F[x] \).
@@ -417,7 +417,7 @@ Let \( V \) be finite-dimensional, \( T \in \cL(V) \), and \( U \) a \( T \)-inv
 ::: {.solution}
 (a) First, \( (T|_U)^k = T^k|_U \) by induction on \( k \): for \( \u \in U \), \( (T|_U)^{k+1}\u = T|_U\big((T|_U)^k\u\big) = T(T^k\u) = T^{k+1}\u \). Taking linear combinations, \( p(T|_U)\u = p(T)\u \). For the quotient, \( \bar T^k(\v + U) = T^k\v + U \) by the same induction, using @def-restriction-operator (b) at each step, and \( p(\bar T)(\v + U) = \sum_k c_k(T^k\v + U) = p(T)\v + U \) by the coset operations (@thm-quotient-space-operations-well-defined).
 
-(b) By (a), \( m_T(T|_U) = m_T(T)|_U = 0 \) and \( m_T(\bar T)(\v + U) = \0 + U \) for all \( \v \). By @thm-minimal-polynomial-divides, applied to \( T|_U \in \cL(U) \) and to \( \bar T \in \cL(V/U) \), both finite-dimensional, \( m_{T|_U} \mid m_T \) and \( m_{\bar T} \mid m_T \).
+(b) By (a), \( m_T(T|_U) = m_T(T)|_U = 0 \) and \( m_T(\bar T)(\v + U) = \0 + U \) for all \( \v \). By @thm-minimal-polynomial-divides, applied to \( T|_U \in \Lin{U} \) and to \( \bar T \in \Lin{V/U} \), both finite-dimensional, \( m_{T|_U} \mid m_T \) and \( m_{\bar T} \mid m_T \).
 
 (c) Let \( \v \in V \). By (a), \( m_{\bar T}(T)\v + U = m_{\bar T}(\bar T)(\v + U) = \0 + U \), so \( \u \coloneqq m_{\bar T}(T)\v \in U \). By (a) again, \( m_{T|_U}(T)\u = m_{T|_U}(T|_U)\u = \0 \). Hence \( (m_{T|_U}\,m_{\bar T})(T)\v = m_{T|_U}(T)\,m_{\bar T}(T)\v = \0 \) (@thm-evaluation-homomorphism (b)). As \( \v \) was arbitrary, \( m_{T|_U}m_{\bar T} \) annihilates \( T \), and \( m_T \mid m_{T|_U}m_{\bar T} \) by @thm-minimal-polynomial-divides.
 

@@ -139,7 +139,7 @@ and both outer matrices are invertible by @thm-change-of-coordinates (c). Hence 
 So the equivalence classes of \( M_{m \times n}(F) \) are exactly the sets of matrices of rank \( r \), for \( r = 0, 1, \dots, \min(m, n) \): there are \( \min(m, n) + 1 \) of them, whatever the field. Every linear map between finite-dimensional spaces looks like "keep \( r \) coordinates and delete the rest" once the bases on both sides are chosen well. **The right pair of bases makes any single map trivial.**
 
 ::: {.remark}
-Contrast this with operators. For \( T \in \cL(V) \) we must use **one** basis for input and output, and the relation becomes similarity. There the rank is far from the whole story: \( \I_2 \) and \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) have the same rank but are not similar. Classifying operators up to a change of one basis is a much harder problem, answered in Chapter 10 by the Jordan and rational canonical forms.
+Contrast this with operators. For \( T \in \Lin{V} \) we must use **one** basis for input and output, and the relation becomes similarity. There the rank is far from the whole story: \( \I_2 \) and \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) have the same rank but are not similar. Classifying operators up to a change of one basis is a much harder problem, answered in Chapter 10 by the Jordan and rational canonical forms.
 :::
 
 The proof is also an algorithm. To find \( \Q \) and \( \P \) for a concrete matrix, compute a basis of \( \nul(\A) \), extend it, and take images.

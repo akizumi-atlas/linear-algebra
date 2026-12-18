@@ -35,7 +35,7 @@ That is the vector to produce first, and it is exactly the one whose orthogonal 
 ::: {#lem-adjoint-eigenline-complement}
 [Eigenvectors of the Adjoint Cut Out Invariant Subspaces]
 
-Let \( V \) be a finite-dimensional inner product space over \( F \), let \( T \in \cL(V) \), and let \( W \subseteq V \) be a \( T^{*} \)-invariant subspace. Then \( W^{\perp} \) is \( T \)-invariant.
+Let \( V \) be a finite-dimensional inner product space over \( F \), let \( T \in \Lin{V} \), and let \( W \subseteq V \) be a \( T^{*} \)-invariant subspace. Then \( W^{\perp} \) is \( T \)-invariant.
 :::
 
 ::: {.proof}
@@ -53,7 +53,7 @@ The special case we need is \( W = \Span(\v) \) with \( T^{*}\v = \mu\v \): one 
 ::: {#thm-schur-triangularization}
 [Schur's Unitary Triangularization]
 
-Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \).
+Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. There is an **orthonormal** basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular.
@@ -74,7 +74,7 @@ Let \( n \ge 2 \) and assume the statement for all inner product spaces of dimen
 
 **\( \conj{\lambda_n} \) is an eigenvalue of \( T^{*} \).** Since \( \lambda_n \) is an eigenvalue of \( T \), the operator \( T - \lambda_n\,\id_V \) is not invertible (@thm-eigenvalue-characterizations). By @thm-adjoint-properties (a), (b) and (d), its adjoint is \( T^{*} - \conj{\lambda_n}\,\id_V \), and the adjoint of that is \( T - \lambda_n\,\id_V \) again. If \( T^{*} - \conj{\lambda_n}\,\id_V \) were invertible, then @thm-adjoint-properties (e) would make its adjoint \( T - \lambda_n\,\id_V \) invertible too. So \( T^{*} - \conj{\lambda_n}\,\id_V \) is not invertible, and \( \conj{\lambda_n} \in \spec(T^{*}) \).
 
-Choose an eigenvector of \( T^{*} \) for \( \conj{\lambda_n} \); it is non-zero, so dividing by its norm gives a unit vector \( \e \) with \( T^{*}\e = \conj{\lambda_n}\e \). Put \( U = (\Span(\e))^{\perp} \). By @thm-orthogonal-decomposition (c), \( \dim U = n - 1 \ge 1 \), and \( U \) is \( T \)-invariant by @lem-adjoint-eigenline-complement. Write \( S = T|_U \in \cL(U) \), where \( U \) carries the inner product of \( V \).
+Choose an eigenvector of \( T^{*} \) for \( \conj{\lambda_n} \); it is non-zero, so dividing by its norm gives a unit vector \( \e \) with \( T^{*}\e = \conj{\lambda_n}\e \). Put \( U = (\Span(\e))^{\perp} \). By @thm-orthogonal-decomposition (c), \( \dim U = n - 1 \ge 1 \), and \( U \) is \( T \)-invariant by @lem-adjoint-eigenline-complement. Write \( S = T|_U \in \Lin{U} \), where \( U \) carries the inner product of \( V \).
 
 **The bottom-right entry is \( \lambda_n \).** Using @def-adjoint and conjugate-linearity in the second slot,
 \[
@@ -309,7 +309,7 @@ with diagonal \( (2, 1) \) and a different corner entry. So a Schur form is **no
 ::::
 
 ::: {.solution}
-(a) Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \dim V \ge 1 \) and let \( T \in \cL(V) \). Then \( V \) has an orthonormal basis \( \sB \) with \( \mtx{T}{\sB}{\sB} \) upper triangular, and the diagonal may be made to read the eigenvalues of \( T \), with algebraic multiplicity, in any prescribed order.
+(a) Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \dim V \ge 1 \) and let \( T \in \Lin{V} \). Then \( V \) has an orthonormal basis \( \sB \) with \( \mtx{T}{\sB}{\sB} \) upper triangular, and the diagonal may be made to read the eigenvalues of \( T \), with algebraic multiplicity, in any prescribed order.
 
 (b) Because the induction needs \( (\Span(\v))^{\perp} \) to be **\( T \)-invariant**, and @lem-adjoint-eigenline-complement gives that exactly when \( \Span(\v) \) is \( T^{*} \)-invariant, that is, when \( \v \) is an eigenvector of \( T^{*} \).
 

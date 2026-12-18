@@ -64,14 +64,14 @@ An algebra is already a set of operators, by Section 1's embedding theorem (@thm
 
 Let \( A \) be an \( F \)-algebra. A **representation** of \( A \) on a finite-dimensional vector space \( V \) over \( F \) is an algebra homomorphism
 \[
-\rho \colon A \to \cL(V) ,
+\rho \colon A \to \Lin{V} ,
 \]
 so that \( \rho \) is linear, \( \rho(ab) = \rho(a)\rho(b) \), and \( \rho(1_A) = \id_V \). We then call \( V \) an **\( A \)-space** and abbreviate \( \rho(a)(\v) \) to \( a\v \). A subspace \( U \subseteq V \) is **\( A \)-invariant** if \( a\u \in U \) for every \( a \in A \) and every \( \u \in U \).
 :::
 
 In words: the multiplication of \( A \) is carried to composition of operators, and — the clause that is easy to overlook — **the identity of \( A \) must act as the identity of \( V \)**. Two standing examples:
 
-- **The tautological representation.** If \( A \subseteq \cL(V) \) is a subalgebra containing \( \id_V \) (@def-subalgebra), the inclusion is a representation. This is the case we usually mean when we say "an algebra of operators on \( V \)".
+- **The tautological representation.** If \( A \subseteq \Lin{V} \) is a subalgebra containing \( \id_V \) (@def-subalgebra), the inclusion is a representation. This is the case we usually mean when we say "an algebra of operators on \( V \)".
 - **The regular representation.** \( A \) acts on itself by left multiplication: \( \rho(a)(b) = ab \). Associativity gives \( \rho(ab) = \rho(a)\rho(b) \), bilinearity gives linearity, and \( \rho(1_A) = \id_A \). Here the \( A \)-invariant subspaces are precisely the **left ideals** of Section 2.
 
 **Non-example by minimal change.** Take \( A = F \), \( V = F^2 \), and \( \rho(c) = \0 \) for every \( c \). This is linear and multiplicative, but \( \rho(1) = \0 \ne \id_V \), so it is not a representation. The clause that fails is unitality, and it is not a technicality: it is what makes \( \v = 1\v \) lie in \( A\v \), a step used twice below.
@@ -144,7 +144,7 @@ An invariant subspace \( U \) of \( W \) is also one of \( V \), so it has an in
 :::
 
 ::: {.proof}
-Since \( W \) is \( A \)-invariant, \( \rho(a)|_W \in \cL(W) \) for every \( a \in A \), and \( a \mapsto \rho(a)|_W \) is linear, multiplicative and sends \( 1_A \) to \( \id_W \); so it is a representation.
+Since \( W \) is \( A \)-invariant, \( \rho(a)|_W \in \Lin{W} \) for every \( a \in A \), and \( a \mapsto \rho(a)|_W \) is linear, multiplicative and sends \( 1_A \) to \( \id_W \); so it is a representation.
 
 Let \( U \subseteq W \) be \( A \)-invariant. Then \( U \) is an \( A \)-invariant subspace of \( V \), so there is an \( A \)-invariant \( U' \) with \( V = U \oplus U' \). Put \( W' = U' \cap W \), which is \( A \)-invariant because \( U' \) and \( W \) are.
 
@@ -337,16 +337,16 @@ Since \( \operatorname{rad} A = \cN \ne \{0\} \), @prp-semisimple-has-zero-radic
 
 Chapter 10 §08 already used the word semisimple, for an operator: \( T \) is semisimple when \( m_T \) is a product of **distinct** monic irreducible polynomials (@def-semisimple-operator). That definition was about a polynomial. This section's is about invariant subspaces. They agree, and proving so is the best check that the new definition is the right one.
 
-Fix a finite-dimensional \( V \ne \{\0\} \) over \( F \) and \( T \in \cL(V) \), and let
+Fix a finite-dimensional \( V \ne \{\0\} \) over \( F \) and \( T \in \Lin{V} \), and let
 \[
-F[T] \coloneqq \{\, p(T) : p \in F[x] \,\} \subseteq \cL(V) ,
+F[T] \coloneqq \{\, p(T) : p \in F[x] \,\} \subseteq \Lin{V} ,
 \]
-which is a commutative subalgebra of \( \cL(V) \) containing \( \id_V \) (@prp-polynomial-algebra-dimension). A subspace \( U \) is \( F[T] \)-invariant if and only if it is \( T \)-invariant: one direction is the case \( p = x \), and the other holds because \( TU \subseteq U \) gives \( T^kU \subseteq U \) for every \( k \), hence \( p(T)U \subseteq U \) for every \( p \).
+which is a commutative subalgebra of \( \Lin{V} \) containing \( \id_V \) (@prp-polynomial-algebra-dimension). A subspace \( U \) is \( F[T] \)-invariant if and only if it is \( T \)-invariant: one direction is the case \( p = x \), and the other holds because \( TU \subseteq U \) gives \( T^kU \subseteq U \) for every \( k \), hence \( p(T)U \subseteq U \) for every \( p \).
 
 :::: {#thm-semisimple-operator-iff-semisimple-action}
 [The Two Meanings of Semisimple Agree]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \) and let \( T \in \cL(V) \). The following are equivalent:
+Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \) and let \( T \in \Lin{V} \). The following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is semisimple in the sense of @def-semisimple-operator, that is, \( m_T \) is a product of distinct monic irreducible polynomials;

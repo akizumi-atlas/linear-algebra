@@ -176,7 +176,7 @@ This is exactly the case singled out in the remark in §5: the proof of @cor-det
 ::: {#def-charpoly-operator}
 [Characteristic Polynomial of an Operator]
 
-Let \( V \) be a vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \). The **characteristic polynomial** of \( T \) is
+Let \( V \) be a vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \). The **characteristic polynomial** of \( T \) is
 \[
 p_T(x) \coloneqq p_{\mtx{T}{\sB}{\sB}}(x) = \det\big(x\I_n - \mtx{T}{\sB}{\sB}\big),
 \]

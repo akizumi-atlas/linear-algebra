@@ -1,30 +1,30 @@
 # Polynomials of an Operator
 
-Chapter 2 taught us to substitute an operator into a polynomial: for \( T \in \cL(V) \) and \( p \in F[x] \), the operator \( p(T) \) replaces each \( x^k \) by \( T^k \) (@def-polynomial-of-operator). That section used the idea for a few examples. With the arithmetic of this chapter in hand, the idea becomes a method. Divisibility, ideals and Bézout's identity in \( F[x] \) turn into statements about \( T \): every operator on a finite-dimensional space satisfies a polynomial equation, the polynomials it satisfies form an ideal, and a factorization of such a polynomial into coprime pieces splits the space. The last statement, the kernel splitting lemma, is the engine that Chapter 9 will run to take operators apart.
+Chapter 2 taught us to substitute an operator into a polynomial: for \( T \in \Lin{V} \) and \( p \in F[x] \), the operator \( p(T) \) replaces each \( x^k \) by \( T^k \) (@def-polynomial-of-operator). That section used the idea for a few examples. With the arithmetic of this chapter in hand, the idea becomes a method. Divisibility, ideals and Bézout's identity in \( F[x] \) turn into statements about \( T \): every operator on a finite-dimensional space satisfies a polynomial equation, the polynomials it satisfies form an ideal, and a factorization of such a polynomial into coprime pieces splits the space. The last statement, the kernel splitting lemma, is the engine that Chapter 9 will run to take operators apart.
 
 ## Evaluating at an operator
 
-Fix \( T \in \cL(V) \), where \( V \) is any vector space over \( F \). @thm-polynomial-of-operator-properties already says that substituting \( T \) respects sums and products of polynomials, and that any two polynomials in \( T \) commute. The new point of view is to treat "substitute \( T \)" as a single map from \( F[x] \) to \( \cL(V) \), and to ask what it preserves. Both sides are vector spaces, and both have a multiplication. The map respects all of the structure.
+Fix \( T \in \Lin{V} \), where \( V \) is any vector space over \( F \). @thm-polynomial-of-operator-properties already says that substituting \( T \) respects sums and products of polynomials, and that any two polynomials in \( T \) commute. The new point of view is to treat "substitute \( T \)" as a single map from \( F[x] \) to \( \Lin{V} \), and to ask what it preserves. Both sides are vector spaces, and both have a multiplication. The map respects all of the structure.
 
 ::: {#thm-evaluation-homomorphism}
 [Evaluation at an Operator]
 
-Let \( V \) be a vector space over \( F \) and \( T \in \cL(V) \). Then the map
+Let \( V \) be a vector space over \( F \) and \( T \in \Lin{V} \). Then the map
 \[
-F[x] \to \cL(V), \qquad p \mapsto p(T),
+F[x] \to \Lin{V}, \qquad p \mapsto p(T),
 \]
 has the following properties.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. It is **linear**: \( (cp + q)(T) = c\,p(T) + q(T) \) for all \( p, q \in F[x] \) and \( c \in F \).
 2. It is **multiplicative** and sends \( 1 \) to \( \id_V \): \( (pq)(T) = p(T)\,q(T) \) and \( 1(T) = \id_V \).
-3. Its image \( \{ p(T) : p \in F[x] \} \) is a subspace of \( \cL(V) \), closed under composition, in which any two operators commute.
-4. If \( S \in \cL(V) \) commutes with \( T \), then \( S \) commutes with \( p(T) \) for every \( p \in F[x] \).
+3. Its image \( \{ p(T) : p \in F[x] \} \) is a subspace of \( \Lin{V} \), closed under composition, in which any two operators commute.
+4. If \( S \in \Lin{V} \) commutes with \( T \), then \( S \) commutes with \( p(T) \) for every \( p \in F[x] \).
 :::
 :::
 
 ::: {.proof}
-(a) Let \( p = \sum_k a_kx^k \) and \( q = \sum_k b_kx^k \). The coefficient of \( x^k \) in \( cp + q \) is \( ca_k + b_k \), so by @def-polynomial-of-operator and the vector space laws in \( \cL(V) \) (@thm-linear-maps-vector-space),
+(a) Let \( p = \sum_k a_kx^k \) and \( q = \sum_k b_kx^k \). The coefficient of \( x^k \) in \( cp + q \) is \( ca_k + b_k \), so by @def-polynomial-of-operator and the vector space laws in \( \Lin{V} \) (@thm-linear-maps-vector-space),
 \[
 (cp + q)(T) = \sum_k (ca_k + b_k)T^k = c\sum_k a_kT^k + \sum_k b_kT^k = c\,p(T) + q(T).
 \]
@@ -76,21 +76,21 @@ In Chapter 2 we saw operators satisfying polynomial equations: a projection sati
 ::: {#def-annihilating-polynomial}
 [Annihilating Polynomial]
 
-Let \( T \in \cL(V) \). A polynomial \( p \in F[x] \) **annihilates** \( T \) if \( p(T) = 0 \), the zero operator on \( V \).
+Let \( T \in \Lin{V} \). A polynomial \( p \in F[x] \) **annihilates** \( T \) if \( p(T) = 0 \), the zero operator on \( V \).
 :::
 
 For example, \( x^2 - x \) annihilates every projection, \( x^2 + 1 \) annihilates the rotation \( R \), and the zero polynomial annihilates every operator. On the zero space \( V = \{\0\} \), even the constant \( 1 \) annihilates \( T \), because \( 1(T) = \id_V \) is the zero map there. On \( V \ne \{\0\} \), a non-zero constant \( c \) never annihilates, since \( c\,\id_V \ne 0 \). (The word "annihilate" is also used for the annihilator \( U^0 \) of Chapter 5; the two uses share the idea "sends to zero" and nothing more.)
 
-In finite dimension a counting argument settles existence. The space \( \cL(V) \) is finite-dimensional, so the powers of \( T \) cannot all be independent.
+In finite dimension a counting argument settles existence. The space \( \Lin{V} \) is finite-dimensional, so the powers of \( T \) cannot all be independent.
 
 ::: {#thm-annihilating-polynomial-exists}
 [Every Operator Satisfies a Polynomial]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \), and let \( T \in \cL(V) \). Then there is a **non-zero** \( p \in F[x] \) with \( \deg p \le n^2 \) and \( p(T) = 0 \). The same holds for every \( \A \in M_n(F) \).
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \), and let \( T \in \Lin{V} \). Then there is a **non-zero** \( p \in F[x] \) with \( \deg p \le n^2 \) and \( p(T) = 0 \). The same holds for every \( \A \in M_n(F) \).
 :::
 
 ::: {.proof}
-If \( n = 0 \), the constant \( 1 \) works, as noted above. Let \( n \ge 1 \). By @thm-linear-maps-isomorphic-to-matrices, \( \dim \cL(V) = n \cdot n = n^2 \). The list \( (\id_V, T, T^2, \dots, T^{n^2}) \) in \( \cL(V) \) has length \( n^2 + 1 > n^2 \), so it is linearly dependent by @thm-size-bounds (a). Hence there are \( a_0, \dots, a_{n^2} \in F \), **not all zero**, with \( a_0\id_V + a_1T + \dots + a_{n^2}T^{n^2} = 0 \). The polynomial \( p = a_0 + a_1x + \dots + a_{n^2}x^{n^2} \) is non-zero, has degree at most \( n^2 \), and satisfies \( p(T) = 0 \) by @def-polynomial-of-operator. For \( \A \in M_n(F) \), apply the same argument in \( M_n(F) \), which has dimension \( n^2 \) (@exm-dimensions).
+If \( n = 0 \), the constant \( 1 \) works, as noted above. Let \( n \ge 1 \). By @thm-linear-maps-isomorphic-to-matrices, \( \dim \Lin{V} = n \cdot n = n^2 \). The list \( (\id_V, T, T^2, \dots, T^{n^2}) \) in \( \Lin{V} \) has length \( n^2 + 1 > n^2 \), so it is linearly dependent by @thm-size-bounds (a). Hence there are \( a_0, \dots, a_{n^2} \in F \), **not all zero**, with \( a_0\id_V + a_1T + \dots + a_{n^2}T^{n^2} = 0 \). The polynomial \( p = a_0 + a_1x + \dots + a_{n^2}x^{n^2} \) is non-zero, has degree at most \( n^2 \), and satisfies \( p(T) = 0 \) by @def-polynomial-of-operator. For \( \A \in M_n(F) \), apply the same argument in \( M_n(F) \), which has dimension \( n^2 \) (@exm-dimensions).
 :::
 
 The bound \( n^2 \) is crude. In Chapter 9, the Cayley–Hamilton Theorem will produce an annihilating polynomial of degree exactly \( n \). The finite dimension is essential: on \( F[x] \), let \( S \) be multiplication by \( x \), \( S(f) = xf \). Then \( S^k(1) = x^k \), so \( p(S)(1) = p \) for every \( p \in F[x] \), and \( p(S) \ne 0 \) whenever \( p \ne 0 \).
@@ -124,7 +124,7 @@ Annihilating polynomials are far from unique: if \( p \) annihilates \( T \), so
 ::: {#thm-annihilator-ideal}
 [The Annihilating Polynomials Form an Ideal]
 
-Let \( V \) be a vector space over \( F \) and \( T \in \cL(V) \), and let
+Let \( V \) be a vector space over \( F \) and \( T \in \Lin{V} \), and let
 \[
 I_T \coloneqq \{ p \in F[x] : p(T) = 0 \}.
 \]
@@ -173,8 +173,8 @@ The subspaces we can build from \( T \) and a polynomial \( p \) are \( \ker p(T
 [\( T \) Preserves Kernels and Images of Polynomials in \( T \)]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( R, S \in \cL(V) \) with \( SR = RS \). Then \( S\v \in \ker R \) for every \( \v \in \ker R \), and \( S\w \in \im R \) for every \( \w \in \im R \).
-2. In particular, for \( T \in \cL(V) \) and \( p, q \in F[x] \), the operator \( q(T) \) maps \( \ker p(T) \) into \( \ker p(T) \) and \( \im p(T) \) into \( \im p(T) \). Taking \( q = x \): \( T \) maps \( \ker p(T) \) and \( \im p(T) \) into themselves.
+1. Let \( R, S \in \Lin{V} \) with \( SR = RS \). Then \( S\v \in \ker R \) for every \( \v \in \ker R \), and \( S\w \in \im R \) for every \( \w \in \im R \).
+2. In particular, for \( T \in \Lin{V} \) and \( p, q \in F[x] \), the operator \( q(T) \) maps \( \ker p(T) \) into \( \ker p(T) \) and \( \im p(T) \) into \( \im p(T) \). Taking \( q = x \): \( T \) maps \( \ker p(T) \) and \( \im p(T) \) into themselves.
 :::
 :::
 
@@ -195,7 +195,7 @@ Chapter 2 contains two theorems with the same shape. A projection satisfies \( P
 ::: {#thm-kernel-splitting}
 [Kernel Splitting Lemma]
 
-Let \( V \) be a vector space over \( F \), let \( T \in \cL(V) \), and let \( p, q \in F[x] \) be **coprime**. Choose \( a, b \in F[x] \) with \( ap + bq = 1 \) (@cor-bezout-polynomials), and put
+Let \( V \) be a vector space over \( F \), let \( T \in \Lin{V} \), and let \( p, q \in F[x] \) be **coprime**. Choose \( a, b \in F[x] \) with \( ap + bq = 1 \) (@cor-bezout-polynomials), and put
 \[
 W = \ker (pq)(T), \qquad E_1 = b(T)\,q(T), \qquad E_2 = a(T)\,p(T).
 \]
@@ -247,7 +247,7 @@ Bézout's coefficients \( a, b \) are not unique, but the projections on \( W \)
 ::: {#exm-splitting-projection}
 [Recovering Projections and Direct Sums]
 
-Let \( P \in \cL(V) \) be a projection. Apply @thm-kernel-splitting with \( p = x \) and \( q = x - 1 \), and compare with @thm-projection-direct-sum (a).
+Let \( P \in \Lin{V} \) be a projection. Apply @thm-kernel-splitting with \( p = x \) and \( q = x - 1 \), and compare with @thm-projection-direct-sum (a).
 :::
 
 ::: {.solution}
@@ -265,7 +265,7 @@ To compare, note that \( \ker(P - \id_V) = \im P \). \( (\subseteq) \) If \( P\v
 ::: {#exm-splitting-involution}
 [Recovering the Involution Decomposition]
 
-Let \( F \) have characteristic not \( 2 \), and let \( T \in \cL(V) \) with \( T^2 = \id_V \). Apply @thm-kernel-splitting with \( p = x - 1 \) and \( q = x + 1 \), and compare with @thm-involution-decomposition. What goes wrong in characteristic \( 2 \)?
+Let \( F \) have characteristic not \( 2 \), and let \( T \in \Lin{V} \) with \( T^2 = \id_V \). Apply @thm-kernel-splitting with \( p = x - 1 \) and \( q = x + 1 \), and compare with @thm-involution-decomposition. What goes wrong in characteristic \( 2 \)?
 :::
 
 ::: {.solution}
@@ -317,7 +317,7 @@ Note that \( \ker \A = \Span(\e_1) \) is strictly smaller than \( \ker \A^2 \). 
 :::
 
 ::: {.check}
-Let \( T \in \cL(V) \) satisfy \( T^2 = 3T \), over a field with \( 3 \ne 0 \). Split \( V \) with the lemma, and write the projection onto \( \ker T \) as a polynomial in \( T \).
+Let \( T \in \Lin{V} \) satisfy \( T^2 = 3T \), over a field with \( 3 \ne 0 \). Split \( V \) with the lemma, and write the projection onto \( \ker T \) as a polynomial in \( T \).
 :::
 
 ::: {.solution}
@@ -339,7 +339,7 @@ In Chapter 9 the lemma is used with an annihilating polynomial factored into pow
 3. Why does every operator on a finite-dimensional space have a non-zero annihilating polynomial? Is the same true on \( F[x] \)?
 4. True or false: if \( p \) annihilates \( T \) and \( p \mid q \), then \( q \) annihilates \( T \). Justify your answer.
 5. State the kernel splitting lemma for \( (pq)(T) = 0 \), and say where coprimality is used in its proof.
-6. True or false: for every subspace \( U \) of \( V \) and every \( T \in \cL(V) \), \( T \) maps \( U \) into \( U \). Justify your answer.
+6. True or false: for every subspace \( U \) of \( V \) and every \( T \in \Lin{V} \), \( T \) maps \( U \) into \( U \). Justify your answer.
 :::
 ::::
 
@@ -348,7 +348,7 @@ In Chapter 9 the lemma is used with an annihilating polynomial factored into pow
 
 (b) False. For the projection \( P(x, y) = (x, 0) \), \( P(P - \id) = 0 \) while \( P \ne 0 \) and \( P - \id \ne 0 \).
 
-(c) \( \cL(V) \) has dimension \( n^2 \), so the \( n^2 + 1 \) operators \( \id_V, T, \dots, T^{n^2} \) are linearly dependent, and a dependence is a non-zero annihilating polynomial (@thm-annihilating-polynomial-exists). On \( F[x] \), multiplication by \( x \) has no non-zero annihilating polynomial, since \( p(S)(1) = p \).
+(c) \( \Lin{V} \) has dimension \( n^2 \), so the \( n^2 + 1 \) operators \( \id_V, T, \dots, T^{n^2} \) are linearly dependent, and a dependence is a non-zero annihilating polynomial (@thm-annihilating-polynomial-exists). On \( F[x] \), multiplication by \( x \) has no non-zero annihilating polynomial, since \( p(S)(1) = p \).
 
 (d) True. If \( q = hp \), then \( q(T) = h(T)\,p(T) = 0 \). This is the ideal property (@thm-annihilator-ideal).
 
@@ -410,7 +410,7 @@ satisfies \( p(\C) = 0 \). By (a) no non-zero polynomial of degree at most \( 2 
 :::: {#exr-polynomials-of-operators-b3}
 [B3: Operators with \( T^3 = T \)]
 
-Let \( F \) have characteristic not \( 2 \), and let \( T \in \cL(V) \) with \( T^3 = T \).
+Let \( F \) have characteristic not \( 2 \), and let \( T \in \Lin{V} \) with \( T^3 = T \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Use @thm-kernel-splitting with \( p = x \) and \( q = x^2 - 1 \) to show \( V = \ker T \oplus \ker(T^2 - \id_V) \), with projection \( \id_V - T^2 \) onto \( \ker T \).
@@ -432,7 +432,7 @@ Let \( F \) have characteristic not \( 2 \), and let \( T \in \cL(V) \) with \( 
 :::: {#exr-polynomials-of-operators-c1}
 [C1: Inverses are polynomials]
 
-Let \( V \) be a vector space over \( F \) and \( T \in \cL(V) \).
+Let \( V \) be a vector space over \( F \) and \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Suppose \( p(T) = 0 \) for some \( p \in F[x] \) with \( p(0) \ne 0 \). Prove that \( T \) is invertible and that \( T^{-1} = g(T) \) for some \( g \in F[x] \).
@@ -454,7 +454,7 @@ Let \( V \) be a vector space over \( F \) and \( T \in \cL(V) \).
 :::: {#exr-polynomials-of-operators-c2}
 [C2: Splitting with \( k \) coprime factors]
 
-Let \( T \in \cL(V) \), and let \( p_1, \dots, p_k \in F[x] \) be non-zero and pairwise coprime, with \( k \ge 2 \). Put \( p = p_1 \cdots p_k \) and \( W = \ker p(T) \).
+Let \( T \in \Lin{V} \), and let \( p_1, \dots, p_k \in F[x] \) be non-zero and pairwise coprime, with \( k \ge 2 \). Put \( p = p_1 \cdots p_k \) and \( W = \ker p(T) \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Use @thm-crt-polynomials to find \( e_1, \dots, e_k \in F[x] \) with \( e_i \equiv 1 \pmod{p_i} \) and \( e_i \equiv 0 \pmod{p_j} \) for \( j \ne i \). Show that \( p \mid e_1 + \dots + e_k - 1 \) and that \( p \mid p_ie_i \) for each \( i \).
@@ -479,7 +479,7 @@ p_i(T)\bigl(e_i(T)\w\bigr) &= h_i(T)\,p(T)\w = \0 .
 
 (c) Each \( \ker p_i(T) \subseteq W \), since \( p(T) = \bigl(\prod_{j \ne i} p_j\bigr)(T)\,p_i(T) \). With (b), \( W = \ker p_1(T) + \dots + \ker p_k(T) \). Let \( \u_j \in \ker p_j(T) \). For \( j \ne i \), \( p_j \mid e_i \), say \( e_i = g\,p_j \), so \( e_i(T)\u_j = g(T)\,p_j(T)\u_j = \0 \). And \( e_i = 1 + g'p_i \), so \( e_i(T)\u_i = \u_i + g'(T)\,p_i(T)\u_i = \u_i \). This proves the second statement. Now suppose \( \u_1 + \dots + \u_k = \0 \) with \( \u_j \in \ker p_j(T) \). Applying \( e_i(T) \) gives \( \u_i = \0 \), for each \( i \). By @thm-direct-sum-k-criteria ((b) \( \imp \) (a)), the sum is direct.
 
-(d) If \( p(T) = 0 \), then \( W = V \). By (c), \( V \) is the direct sum, and \( e_i(T) \in \cL(V) \) is the identity on the \( i \)-th summand and zero on the others. For \( \v = \u_1 + \dots + \u_k \), \( e_i(T)\v = \u_i \), which is the projection onto \( \ker p_i(T) \) along the sum of the other summands. For \( k = 2 \) this is @thm-kernel-splitting (c).
+(d) If \( p(T) = 0 \), then \( W = V \). By (c), \( V \) is the direct sum, and \( e_i(T) \in \Lin{V} \) is the identity on the \( i \)-th summand and zero on the others. For \( \v = \u_1 + \dots + \u_k \), \( e_i(T)\v = \u_i \), which is the projection onto \( \ker p_i(T) \) along the sum of the other summands. For \( k = 2 \) this is @thm-kernel-splitting (c).
 :::
 
 :::: {#exr-polynomials-of-operators-c3}

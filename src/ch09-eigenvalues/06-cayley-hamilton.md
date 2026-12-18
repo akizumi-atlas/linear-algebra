@@ -4,7 +4,7 @@ An operator on an \( n \)-dimensional space now carries two monic polynomials. T
 
 ## The statement, and a proof that is not one
 
-Chapter 6 proved that every operator on an \( n \)-dimensional space is killed by some non-zero polynomial of degree at most \( n^2 \) (@thm-annihilating-polynomial-exists). The bound came from counting: \( \cL(V) \) has dimension \( n^2 \). Counting cannot do better, yet in every example so far a polynomial of degree at most \( n \) sufficed. The characteristic polynomial always has degree \( n \), and it is the natural candidate.
+Chapter 6 proved that every operator on an \( n \)-dimensional space is killed by some non-zero polynomial of degree at most \( n^2 \) (@thm-annihilating-polynomial-exists). The bound came from counting: \( \Lin{V} \) has dimension \( n^2 \). Counting cannot do better, yet in every example so far a polynomial of degree at most \( n \) sufficed. The characteristic polynomial always has degree \( n \), and it is the natural candidate.
 
 ::: {#thm-cayley-hamilton}
 [Cayley–Hamilton Theorem]
@@ -13,7 +13,7 @@ Let \( n \ge 1 \) and \( \A \in M_n(F) \). Then
 \[
 p_{\A}(\A) = 0 .
 \]
-Likewise, if \( V \) is a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \) and \( T \in \cL(V) \), then \( p_T(T) = 0 \).
+Likewise, if \( V \) is a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \) and \( T \in \Lin{V} \), then \( p_T(T) = 0 \).
 :::
 
 Here \( p_{\A}(\A) \) means what it always means (@def-polynomial-of-matrix): if \( p_{\A} = x^n + c_{n-1}x^{n-1} + \dots + c_1x + c_0 \), then
@@ -92,7 +92,7 @@ The first consequence is the promised comparison of the two polynomials.
 ::: {#cor-minimal-divides-characteristic}
 [The Minimal Polynomial Divides the Characteristic Polynomial]
 
-Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \).
+Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( m_T \mid p_T \); in particular \( 1 \le \deg m_T \le n \).

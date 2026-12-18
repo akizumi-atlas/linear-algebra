@@ -217,19 +217,19 @@ Thus \( P \) is a projection (@def-projection-operator) of rank \( \dim V^G \), 
 ::: {#lem-trace-of-sandwich}
 [The trace of a two-sided multiplication]
 
-Let \( V \) and \( W \) be finite-dimensional vector spaces over a field \( F \), let \( A \in \cL(V) \) and \( B \in \cL(W) \), and let
+Let \( V \) and \( W \) be finite-dimensional vector spaces over a field \( F \), let \( A \in \Lin{V} \) and \( B \in \Lin{W} \), and let
 \[
-  \Phi \colon \cL(V, W) \to \cL(V, W), \qquad \Phi(f) = B \circ f \circ A .
+  \Phi \colon \Lin{V, W} \to \Lin{V, W}, \qquad \Phi(f) = B \circ f \circ A .
 \]
 Then \( \Phi \) is linear and \( \tr\Phi = (\tr A)(\tr B) \).
 :::
 
 ::: {.idea}
-Write everything in coordinates. In the basis of \( \cL(V, W) \) given by the matrix units \( \E_{ij} \), the map \( \X \mapsto \B\X\A \) sends \( \E_{ij} \) to a matrix whose \( (i, j) \)-entry is \( b_{ii}a_{jj} \); adding those diagonal coefficients factorizes as a product of two sums.
+Write everything in coordinates. In the basis of \( \Lin{V, W} \) given by the matrix units \( \E_{ij} \), the map \( \X \mapsto \B\X\A \) sends \( \E_{ij} \) to a matrix whose \( (i, j) \)-entry is \( b_{ii}a_{jj} \); adding those diagonal coefficients factorizes as a product of two sums.
 :::
 
 ::: {.proof}
-Linearity of \( \Phi \) is immediate from bilinearity of composition. Fix bases of \( V \) and \( W \) and identify \( \cL(V, W) \) with \( M_{m\times n}(F) \), where \( n = \dim V \) and \( m = \dim W \) (@thm-linear-maps-isomorphic-to-matrices); let \( \A = (a_{jl}) \in M_n(F) \) and \( \B = (b_{ki}) \in M_m(F) \) be the matrices of \( A \) and \( B \). Under the identification \( \Phi \) becomes \( \X \mapsto \B\X\A \).
+Linearity of \( \Phi \) is immediate from bilinearity of composition. Fix bases of \( V \) and \( W \) and identify \( \Lin{V, W} \) with \( M_{m\times n}(F) \), where \( n = \dim V \) and \( m = \dim W \) (@thm-linear-maps-isomorphic-to-matrices); let \( \A = (a_{jl}) \in M_n(F) \) and \( \B = (b_{ki}) \in M_m(F) \) be the matrices of \( A \) and \( B \). Under the identification \( \Phi \) becomes \( \X \mapsto \B\X\A \).
 
 Let \( \E_{ij} \in M_{m \times n}(F) \) be the matrix unit with a \( 1 \) in position \( (i, j) \) and zeros elsewhere — the rectangular version of the matrix units of @lem-matrix-units; these \( mn \) matrices form a basis. By @def-matrix-multiplication,
 \[
@@ -243,7 +243,7 @@ In the basis \( (\E_{ij}) \), the coefficient of \( \E_{ij} \) in \( \Phi(\E_{ij
 and \( \tr\A = \tr A \), \( \tr\B = \tr B \) by @def-trace-operator. This proves the lemma.
 :::
 
-Now put the two together. Given representations \( \rho \) on \( V \) and \( \sigma \) on \( W \), make \( G \) act on the space \( \cL(V, W) \) of linear maps by
+Now put the two together. Given representations \( \rho \) on \( V \) and \( \sigma \) on \( W \), make \( G \) act on the space \( \Lin{V, W} \) of linear maps by
 \[
   \pi(g)f \coloneqq \sigma(g)\circ f\circ\rho(g)^{-1} .
 \]
@@ -251,9 +251,9 @@ Now put the two together. Given representations \( \rho \) on \( V \) and \( \si
 ::: {#prp-hom-representation}
 [The representation on the space of linear maps]
 
-Let \( \rho, \sigma \) be representations of a finite group \( G \) on complex spaces \( V, W \). Then \( \pi \) above is a representation of \( G \) on \( \cL(V, W) \), its character is \( \chi_\pi(g) = \chi_\sigma(g)\conj{\chi_\rho(g)} \), and its fixed space is the space
+Let \( \rho, \sigma \) be representations of a finite group \( G \) on complex spaces \( V, W \). Then \( \pi \) above is a representation of \( G \) on \( \Lin{V, W} \), its character is \( \chi_\pi(g) = \chi_\sigma(g)\conj{\chi_\rho(g)} \), and its fixed space is the space
 \[
-  \cL_G(V, W) \coloneqq \{ f \in \cL(V, W) : f\rho(g) = \sigma(g)f \text{ for all } g \in G \}
+  \cL_G(V, W) \coloneqq \{ f \in \Lin{V, W} : f\rho(g) = \sigma(g)f \text{ for all } g \in G \}
 \]
 of maps intertwining \( \rho \) and \( \sigma \) (@def-equivalent-representations); for \( W = V \) and \( \sigma = \rho \) this is the commutant \( \End_{\nC[G]}(V) \) of @def-intertwining-map. Consequently
 \[
@@ -305,7 +305,7 @@ By @eq-intertwiner-count, \( \inner{\chi_\sigma}{\chi_\rho} = \dim\cL_G(V, W) \)
 
 *Case 1: \( \rho \not\cong \sigma \).* By @thm-representations-are-modules-over-the-group-algebra, \( V \) and \( W \) are irreducible \( \nC[G] \)-spaces; and since the condition \( f\rho(g) = \sigma(g)f \) for all \( g \in G \) extends by linearity to all of \( \nC[G] \), the members of \( \cL_G(V, W) \) are exactly the \( \nC[G] \)-maps \( V \to W \) (@def-intertwining-map). Let \( f \in \cL_G(V, W) \) be non-zero. By @thm-schurs-lemma (a) it is an isomorphism, making \( \rho \) and \( \sigma \) equivalent (@def-equivalent-representations) — a contradiction. Hence \( \cL_G(V, W) = \{0\} \) and the inner product is \( 0 \).
 
-*Case 2: \( \rho \cong \sigma \).* Fix an isomorphism \( S_0 \in \cL_G(V, W) \), so \( S_0\rho(g) = \sigma(g)S_0 \) for all \( g \). Applying \( S_0^{-1} \) on both sides gives \( \rho(g)S_0^{-1} = S_0^{-1}\sigma(g) \), so \( S_0^{-1} \) intertwines \( \sigma \) with \( \rho \). Let \( f \in \cL_G(V, W) \) and set \( u \coloneqq S_0^{-1}f \in \cL(V) \). Then for every \( g \),
+*Case 2: \( \rho \cong \sigma \).* Fix an isomorphism \( S_0 \in \cL_G(V, W) \), so \( S_0\rho(g) = \sigma(g)S_0 \) for all \( g \). Applying \( S_0^{-1} \) on both sides gives \( \rho(g)S_0^{-1} = S_0^{-1}\sigma(g) \), so \( S_0^{-1} \) intertwines \( \sigma \) with \( \rho \). Let \( f \in \cL_G(V, W) \) and set \( u \coloneqq S_0^{-1}f \in \Lin{V} \). Then for every \( g \),
 \[
   u\rho(g) = S_0^{-1}f\rho(g) = S_0^{-1}\sigma(g)f = \rho(g)S_0^{-1}f = \rho(g)u ,
 \]
@@ -380,7 +380,7 @@ Orthonormal lists are independent (@thm-orthogonal-independent) and \( \dim\oper
 
 Let \( f \in U^{\perp} \), the orthogonal complement of \( U \) in \( \operatorname{Cl}(G) \) (@def-orthogonal-complement), so \( f \) is a class function with \( \inner{f}{\chi_i} = 0 \), hence also \( \inner{\chi_i}{f} = \conj{\inner{f}{\chi_i}} = 0 \), for every \( i \). For **any** representation \( \rho \) of \( G \) on \( V \), define
 \[
-  T_f^{\rho} \coloneqq \sum_{g \in G}\conj{f(g)}\,\rho(g) \in \cL(V).
+  T_f^{\rho} \coloneqq \sum_{g \in G}\conj{f(g)}\,\rho(g) \in \Lin{V}.
 \]
 
 ::: {.claim}
@@ -587,7 +587,7 @@ Read as a matrix, the table is \( (i^{jm})_{m, j} \), which up to the factor \( 
 ::: {#exr-characters-b1}
 [B1: A character computed and decomposed]
 
-Let \( \P_\tau \) be the permutation matrix of \( \tau \in S_3 \), so that \( \P_\tau\e_i = \e_{\tau(i)} \) (@def-permutation-matrix), and let \( \pi \) be the representation of \( S_3 \) on \( \cL(\nC^3) \) given by \( \pi(\tau)(f) = \P_\tau\, f\, \P_\tau^{-1} \).
+Let \( \P_\tau \) be the permutation matrix of \( \tau \in S_3 \), so that \( \P_\tau\e_i = \e_{\tau(i)} \) (@def-permutation-matrix), and let \( \pi \) be the representation of \( S_3 \) on \( \Lin{\nC^3} \) given by \( \pi(\tau)(f) = \P_\tau\, f\, \P_\tau^{-1} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Compute the character of \( \pi \) on the three conjugacy classes.
@@ -606,7 +606,7 @@ Let \( \P_\tau \) be the permutation matrix of \( \tau \in S_3 \), so that \( \P
   \inner{\chi_\pi}{\chi_{\mathrm{std}}} &= \tfrac16(9\cdot2 + 0 + 0) = 3 .
 \end{aligned}
 \]
-So \( \chi_\pi = 2\chi_{\mathrm{triv}} + \chi_{\mathrm{sgn}} + 3\chi_{\mathrm{std}} \), and the degrees check: \( 2 + 1 + 6 = 9 = \dim\cL(\nC^3) \). As a check on the arithmetic, \( \inner{\chi_\pi}{\chi_\pi} = \tfrac16(81 + 3 + 0) = 14 = 2^2+1^2+3^2 \), as @cor-irreducibility-criterion requires. In particular \( \dim\cL_G(\nC^3, \nC^3) = 2 \): the \( G \)-equivariant operators on \( \nC^3 \) form a plane, spanned by the identity and the all-ones matrix.
+So \( \chi_\pi = 2\chi_{\mathrm{triv}} + \chi_{\mathrm{sgn}} + 3\chi_{\mathrm{std}} \), and the degrees check: \( 2 + 1 + 6 = 9 = \dim\Lin{\nC^3} \). As a check on the arithmetic, \( \inner{\chi_\pi}{\chi_\pi} = \tfrac16(81 + 3 + 0) = 14 = 2^2+1^2+3^2 \), as @cor-irreducibility-criterion requires. In particular \( \dim\cL_G(\nC^3, \nC^3) = 2 \): the \( G \)-equivariant operators on \( \nC^3 \) form a plane, spanned by the identity and the all-ones matrix.
 :::
 
 ::: {#exr-characters-b2}

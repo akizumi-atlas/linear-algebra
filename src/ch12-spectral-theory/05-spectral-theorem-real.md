@@ -11,7 +11,7 @@ The proof is the signature move of the chapter, run as an induction. Section 2 d
 ::: {#thm-spectral-real}
 [Real Spectral Theorem]
 
-Let \( V \) be a finite-dimensional inner product space over \( \nR \) and let \( T \in \cL(V) \). The following are equivalent.
+Let \( V \) be a finite-dimensional inner product space over \( \nR \) and let \( T \in \Lin{V} \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is self-adjoint.
@@ -68,7 +68,7 @@ Over \( \nC \) the class with an orthonormal eigenbasis was the normal operators
 ::: {#exm-rotation-normal-no-real-eigenvector}
 [A normal real operator with no eigenvector]
 
-Let \( T \in \cL(\nR^2) \) be the quarter turn, with matrix
+Let \( T \in \Lin{\nR^2} \) be the quarter turn, with matrix
 \[
 \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
 \]
@@ -100,7 +100,7 @@ The rotation is not a defect to be apologized for; it is a building block. Chapt
 ::: {#thm-real-normal-form}
 [Real Normal Form of a Normal Operator]
 
-Let \( V \) be a finite-dimensional inner product space over \( \nR \) and let \( T \in \cL(V) \) be normal. Then \( V \) has an orthonormal basis in which the matrix of \( T \) is block diagonal,
+Let \( V \) be a finite-dimensional inner product space over \( \nR \) and let \( T \in \Lin{V} \) be normal. Then \( V \) has an orthonormal basis in which the matrix of \( T \) is block diagonal,
 \[ (c_1) \oplus \dots \oplus (c_p) \oplus \vLambda(\lambda_1) \oplus \dots \oplus \vLambda(\lambda_q),
 \]
 with \( c_1, \dots, c_p \in \nR \) and, for each \( j \), \( \lambda_j = a_j + b_ji \) with \( b_j > 0 \) and
@@ -325,7 +325,7 @@ Chapter 14 will diagonalize quadratic forms again, but by **congruence**: replac
 :::
 
 ::: {.solution}
-(a) For a finite-dimensional real inner product space \( V \) and \( T \in \cL(V) \): \( T \) is self-adjoint if and only if \( V \) has an orthonormal basis of eigenvectors (@thm-spectral-real). Matrix form: \( \A \in M_n(\nR) \) is symmetric if and only if \( \A = \Q\D\Q\tp \) with \( \Q \) orthogonal and \( \D \) real diagonal (@cor-spectral-real-matrix).
+(a) For a finite-dimensional real inner product space \( V \) and \( T \in \Lin{V} \): \( T \) is self-adjoint if and only if \( V \) has an orthonormal basis of eigenvectors (@thm-spectral-real). Matrix form: \( \A \in M_n(\nR) \) is symmetric if and only if \( \A = \Q\D\Q\tp \) with \( \Q \) orthogonal and \( \D \) real diagonal (@cor-spectral-real-matrix).
 
 (b) @thm-self-adjoint-has-eigenvalue supplies one eigenvector to peel off, and @thm-self-adjoint-invariant-complement supplies the smaller object to induct on, namely the self-adjoint restriction to the orthogonal complement.
 

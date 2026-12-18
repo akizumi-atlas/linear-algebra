@@ -25,7 +25,7 @@ This is the whole idea. Instead of asking for vectors killed by \( T - \lambda\,
 ::: {#def-generalized-eigenvector}
 [Generalized Eigenvector]
 
-Let \( V \) be a vector space over \( F \), let \( T \in \cL(V) \) and \( \lambda \in F \). A **generalized eigenvector** of \( T \) for \( \lambda \) is a vector \( \v \in V \) with \( \v \ne \0 \) such that
+Let \( V \) be a vector space over \( F \), let \( T \in \Lin{V} \) and \( \lambda \in F \). A **generalized eigenvector** of \( T \) for \( \lambda \) is a vector \( \v \in V \) with \( \v \ne \0 \) such that
 \[
 (T - \lambda\,\id_V)^k\,\v = \0 \qquad \text{for some integer } k \ge 1 .
 \]
@@ -38,7 +38,7 @@ Collecting all of them, together with \( \0 \), gives the space we are after.
 ::: {#def-generalized-eigenspace}
 [Generalized Eigenspace]
 
-Let \( V \) be a vector space over \( F \), let \( T \in \cL(V) \) and \( \lambda \in F \). The **generalized eigenspace** of \( T \) for \( \lambda \) is
+Let \( V \) be a vector space over \( F \), let \( T \in \Lin{V} \) and \( \lambda \in F \). The **generalized eigenspace** of \( T \) for \( \lambda \) is
 \[
 \begin{aligned}
 G_\lambda(T) &\coloneqq \{\, \v \in V : (T - \lambda\,\id_V)^k\,\v = \0 \text{ for some integer } k \ge 1 \,\} \\
@@ -60,7 +60,7 @@ Now use the subspace test (@thm-subspace-test). We have \( \0 \in \ker N \subset
 
 - **The standing counterexample.** For \( \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \), we computed \( \ker(\J - 2\I) = \Span(\e_1) \) and \( \ker(\J - 2\I)^2 = F^2 \). So \( G_2(\J) = F^2 \), while \( E_2(\J) \) is only a line. The generalized eigenspace is strictly bigger than the eigenspace, and it is all of \( F^2 \).
 - **A diagonalizable operator gains nothing.** Let \( \A = \diag(2, 5) \) over \( \nQ \). Then \( (\A - 2\I)^k = \diag(0, 3^k) \), whose kernel is \( \Span(\e_1) \) for every \( k \ge 1 \). So \( G_2(\A) = E_2(\A) = \Span(\e_1) \), and likewise \( G_5(\A) = E_5(\A) = \Span(\e_2) \). Enlarging an eigenspace of a diagonalizable operator does nothing, a fact we prove in general below.
-- **Differentiation.** Let \( D \in \cL(F[x]_{\le n}) \) be differentiation. Then \( D^{n+1} = 0 \) (@exm-differentiation-nilpotent), so **every** polynomial is killed by a power of \( D \), that is, of \( D - 0\,\id \), and \( G_0(D) = F[x]_{\le n} \). By contrast \( E_0(D) = \ker D \) is the line of constants when \( F = \nR \). Here the generalized eigenspace for the single eigenvalue \( 0 \) is the whole space, of dimension \( n + 1 \).
+- **Differentiation.** Let \( D \in \Lin{F[x]_{\le n}} \) be differentiation. Then \( D^{n+1} = 0 \) (@exm-differentiation-nilpotent), so **every** polynomial is killed by a power of \( D \), that is, of \( D - 0\,\id \), and \( G_0(D) = F[x]_{\le n} \). By contrast \( E_0(D) = \ker D \) is the line of constants when \( F = \nR \). Here the generalized eigenspace for the single eigenvalue \( 0 \) is the whole space, of dimension \( n + 1 \).
 - **A scalar not among the eigenvalues.** For the same \( \A = \diag(2, 5) \) and \( \lambda = 7 \), the matrix \( (\A - 7\I)^k = \diag((-5)^k, (-2)^k) \) is invertible, so its kernel is \( \{\0\} \) for every \( k \). Hence \( G_7(\A) = \{\0\} \). The definition makes sense for every \( \lambda \in F \), and gives the zero space unless \( \lambda \) is an eigenvalue.
 - **A degenerate case.** On a space of dimension \( 1 \), every operator is \( \lambda\,\id \) for one scalar \( \lambda \), and \( G_\lambda = V \), \( G_\mu = \{\0\} \) for \( \mu \ne \lambda \). Small as it is, this is the model for a \( 1 \times 1 \) Jordan block.
 - **No eigenvalues at all.** The rotation \( R \) of \( \nR^2 \) by a right angle has no real eigenvalue (@exm-rotation-invariant-subspaces), and indeed \( G_\lambda(R) = \{\0\} \) for every \( \lambda \in \nR \): if \( (R - \lambda \I)^k\v = \0 \) with \( \v \ne \0 \), then \( R - \lambda \I \) would not be injective, so \( \lambda \) would be an eigenvalue. Over \( \nC \), where \( p_R = x^2 + 1 = (x - i)(x + i) \) splits, \( G_i(R) \) and \( G_{-i}(R) \) are the two eigenlines.
@@ -84,7 +84,7 @@ The definition of \( G_\lambda(T) \) is an infinite union, which is awkward: to 
 ::: {#thm-kernel-chain-stabilizes}
 [The Kernel Chain Stabilizes]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \), let \( N \in \cL(V) \), and write \( K_k = \ker N^k \) for \( k \ge 0 \), so that \( K_0 = \{\0\} \). Then:
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \), let \( N \in \Lin{V} \), and write \( K_k = \ker N^k \) for \( k \ge 0 \), so that \( K_0 = \{\0\} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( K_0 \subseteq K_1 \subseteq K_2 \subseteq \dots \), and every \( K_k \) is \( N \)-invariant;
@@ -131,7 +131,7 @@ The index \( s \) will come up often enough to name. We call the least \( s \ge 
 ::: {#cor-generalized-eigenspace-is-kernel}
 [The Generalized Eigenspace Is One Kernel]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \), let \( T \in \cL(V) \) and \( \lambda \in F \), and put \( N = T - \lambda\,\id_V \) with stabilization index \( s \). Then:
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \), let \( T \in \Lin{V} \) and \( \lambda \in F \), and put \( N = T - \lambda\,\id_V \) with stabilization index \( s \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( G_\lambda(T) = \ker N^{s} = \ker N^{n} \);
@@ -162,7 +162,7 @@ We can now state the payoff. Chapter 9's primary decomposition (@thm-primary-dec
 ::: {#thm-generalized-eigenspace-decomposition}
 [Generalized Eigenspace Decomposition]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), let \( T \in \cL(V) \), and suppose \( p_T \) **splits** over \( F \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) and
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), let \( T \in \Lin{V} \), and suppose \( p_T \) **splits** over \( F \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) and
 \[
 p_T = (x - \lambda_1)^{a_1} \cdots (x - \lambda_k)^{a_k}, \qquad m_T = (x - \lambda_1)^{s_1} \cdots (x - \lambda_k)^{s_k},
 \]
@@ -309,7 +309,7 @@ For each operator, find all generalized eigenspaces, and compare each with the c
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A_1 = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix} \in M_2(\nQ) \).
 2. \( \A_2 = \begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & -1 \\ -1 & -1 & 1 \end{pmatrix} \in M_3(\nR) \), which has \( m_{\A_2} = (x - 1)^2(x - 2) \) (@exr-primary-decomposition-b2).
-3. \( D \in \cL(\nR[x]_{\le 3}) \), differentiation.
+3. \( D \in \Lin{\nR[x]_{\le 3}} \), differentiation.
 4. The rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), first over \( \nR \) and then over \( \nC \).
 :::
 ::::
@@ -327,7 +327,7 @@ For each operator, find all generalized eigenspaces, and compare each with the c
 :::: {#exr-generalized-eigenspaces-b2}
 [B2: The image chain stabilizes too]
 
-Let \( V \) be finite-dimensional with \( \dim V = n \), and let \( N \in \cL(V) \).
+Let \( V \) be finite-dimensional with \( \dim V = n \), and let \( N \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \im N \supseteq \im N^2 \supseteq \im N^3 \supseteq \dots \), and that each \( \im N^k \) is \( N \)-invariant.
@@ -378,7 +378,7 @@ Similarly \( \A - 2\I = \begin{pmatrix} -1 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 \\ 0 & 
 :::: {#exr-generalized-eigenspaces-c1}
 [C1: The Fitting decomposition]
 
-Let \( V \) be finite-dimensional with \( \dim V = n \), and let \( N \in \cL(V) \) be **any** operator. Put \( U = \ker N^n \) and \( W = \im N^n \).
+Let \( V \) be finite-dimensional with \( \dim V = n \), and let \( N \in \Lin{V} \) be **any** operator. Put \( U = \ker N^n \) and \( W = \im N^n \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( U \cap W = \{\0\} \), and deduce \( V = U \oplus W \).
@@ -403,7 +403,7 @@ Let \( V \) be finite-dimensional with \( \dim V = n \), and let \( N \in \cL(V)
 :::: {#exr-generalized-eigenspaces-c2}
 [C2: Commuting operators preserve generalized eigenspaces]
 
-Let \( V \) be finite-dimensional, and let \( S, T \in \cL(V) \) with \( ST = TS \).
+Let \( V \) be finite-dimensional, and let \( S, T \in \Lin{V} \) with \( ST = TS \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( S\big(G_\lambda(T)\big) \subseteq G_\lambda(T) \) for every \( \lambda \in F \).

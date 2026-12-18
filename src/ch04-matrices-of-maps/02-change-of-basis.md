@@ -141,7 +141,7 @@ Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), let \(
 \[
 \mtx{T}{\sB'}{\sC'} = \mtx{\id}{\sC}{\sC'}\,\mtx{T}{\sB}{\sC}\,\mtx{\id}{\sB'}{\sB}.
 \]
-In particular, for an operator \( T \in \cL(V) \) and bases \( \sB, \sB' \) of \( V \), with \( \P = \mtx{\id}{\sB'}{\sB} \),
+In particular, for an operator \( T \in \Lin{V} \) and bases \( \sB, \sB' \) of \( V \), with \( \P = \mtx{\id}{\sB'}{\sB} \),
 \[
 \mtx{T}{\sB'}{\sB'} = \P^{-1}\,\mtx{T}{\sB}{\sB}\,\P .
 \]
@@ -237,8 +237,8 @@ The definition was designed to capture one idea, and the next theorem says it ca
 Let \( \A, \B \in M_n(F) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( V \) is a vector space of dimension \( n \), \( T \in \cL(V) \), and \( \sB, \sC \) are bases of \( V \), then \( \mtx{T}{\sB}{\sB} \sim \mtx{T}{\sC}{\sC} \).
-2. Conversely, suppose \( \A \sim \B \). Let \( V \) be any vector space of dimension \( n \) with a basis \( \sB \), and let \( T \in \cL(V) \) be an operator with \( \mtx{T}{\sB}{\sB} = \A \). Then there is a basis \( \sC \) of \( V \) with \( \mtx{T}{\sC}{\sC} = \B \).
+1. If \( V \) is a vector space of dimension \( n \), \( T \in \Lin{V} \), and \( \sB, \sC \) are bases of \( V \), then \( \mtx{T}{\sB}{\sB} \sim \mtx{T}{\sC}{\sC} \).
+2. Conversely, suppose \( \A \sim \B \). Let \( V \) be any vector space of dimension \( n \) with a basis \( \sB \), and let \( T \in \Lin{V} \) be an operator with \( \mtx{T}{\sB}{\sB} = \A \). Then there is a basis \( \sC \) of \( V \) with \( \mtx{T}{\sC}{\sC} = \B \).
 3. Such an operator \( T \) in (b) always exists. In particular, \( \A \sim \B \) if and only if \( \A \) and \( \B \) are the matrices of the operator \( \x \mapsto \A\x \) on \( F^n \) in the standard basis and in some basis of \( F^n \), respectively.
 :::
 :::
@@ -348,7 +348,7 @@ The basis in this example consisted of vectors that \( T \) sends to multiples o
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Define the change-of-coordinates matrix \( \mtx{\id}{\sB}{\sC} \), and say what its columns are.
-2. State the change-of-basis formula for an operator \( T \in \cL(V) \) and bases \( \sB, \sB' \), saying exactly which matrix \( \P \) is.
+2. State the change-of-basis formula for an operator \( T \in \Lin{V} \) and bases \( \sB, \sB' \), saying exactly which matrix \( \P \) is.
 3. True or false: \( \mtx{\id}{\sB}{\sC} = \mtx{\id}{\sC}{\sB} \) for all bases \( \sB, \sC \) of \( V \). Justify your answer.
 4. True or false: if \( \A \sim \B \), then \( \tr \A = \tr \B \) and \( \rank \A = \rank \B \). Justify your answer.
 5. True or false: if \( \tr \A = \tr \B \) and \( \rank \A = \rank \B \), then \( \A \sim \B \). Justify your answer.

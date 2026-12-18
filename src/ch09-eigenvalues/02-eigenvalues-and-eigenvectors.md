@@ -6,7 +6,7 @@ The previous section ended with an observation: an operator has a diagonal matri
 
 Chapter 4 asked how simple \( \mtx{T}{\sB}{\sB} \) can be made by choosing \( \sB \). The simplest square matrices are the diagonal ones, so start with the wish and unwind it.
 
-Let \( V \) be finite-dimensional with basis \( \sB = (\v_1, \dots, \v_n) \), and \( T \in \cL(V) \). By @def-matrix-of-linear-map, column \( j \) of \( \mtx{T}{\sB}{\sB} \) holds the coordinates of \( T\v_j \). The matrix is \( \diag(\lambda_1, \dots, \lambda_n) \) exactly when column \( j \) is \( \lambda_j\e_j \) for each \( j \), that is,
+Let \( V \) be finite-dimensional with basis \( \sB = (\v_1, \dots, \v_n) \), and \( T \in \Lin{V} \). By @def-matrix-of-linear-map, column \( j \) of \( \mtx{T}{\sB}{\sB} \) holds the coordinates of \( T\v_j \). The matrix is \( \diag(\lambda_1, \dots, \lambda_n) \) exactly when column \( j \) is \( \lambda_j\e_j \) for each \( j \), that is,
 \[
 T\v_j = \lambda_j\v_j \qquad (j = 1, \dots, n).
 \]
@@ -19,7 +19,7 @@ Where should we look for vectors with \( T\v = \lambda\v \)? Rewrite \( \lambda\
 ::: {#def-eigenvalue}
 [Eigenvalue and Eigenvector]
 
-Let \( V \) be a vector space over \( F \) and \( T \in \cL(V) \). A scalar \( \lambda \in F \) is an **eigenvalue** of \( T \) if there **exists** a **non-zero** vector \( \v \in V \) with
+Let \( V \) be a vector space over \( F \) and \( T \in \Lin{V} \). A scalar \( \lambda \in F \) is an **eigenvalue** of \( T \) if there **exists** a **non-zero** vector \( \v \in V \) with
 \[
 T\v = \lambda\v .
 \]
@@ -37,7 +37,7 @@ The eigenvectors for one eigenvalue, together with \( \0 \), are exactly the ker
 ::: {#def-eigenspace}
 [Eigenspace]
 
-Let \( T \in \cL(V) \) and \( \lambda \in F \). The **eigenspace** of \( T \) for \( \lambda \) is
+Let \( T \in \Lin{V} \) and \( \lambda \in F \). The **eigenspace** of \( T \) for \( \lambda \) is
 \[
 E_\lambda(T) \coloneqq \ker(T - \lambda\,\id_V) = \{ \v \in V : T\v = \lambda\v \}.
 \]
@@ -50,7 +50,7 @@ For \( \A \in M_n(F) \) we write \( E_\lambda(\A) = E_\lambda(T_{\A}) = \nul(\A 
 
 - **Diagonal matrices.** Let \( \A = \diag(d_1, \dots, d_n) \). Then \( \A\e_j = d_j\e_j \) and \( \e_j \ne \0 \), so each \( d_j \) is an eigenvalue with eigenvector \( \e_j \). The standard basis is a basis of eigenvectors, which is the observation we started from, read backwards.
 - **Degenerate cases.** On \( V \ne \{\0\} \), the identity has the eigenvalue \( 1 \) with \( E_1(\id_V) = V \): **every** non-zero vector is an eigenvector. The zero operator has the eigenvalue \( 0 \) with \( E_0 = V \). On \( V = \{\0\} \), no operator has any eigenvalue, because there is no non-zero vector to be a witness. That last case matters: it is why the existence theorem later in this section must assume \( V \ne \{\0\} \).
-- **Projections.** Let \( P \in \cL(V) \) be a projection, \( P^2 = P \) (@def-projection-operator). If \( P\v = \lambda\v \) with \( \v \ne \0 \), then \( \lambda\v = P\v = P^2\v = P(\lambda\v) = \lambda^2\v \), so \( (\lambda^2 - \lambda)\v = \0 \) and \( \lambda(\lambda - 1) = 0 \) by @thm-zero-product. So the only possible eigenvalues are \( 0 \) and \( 1 \). By definition \( E_0(P) = \ker P \). Also \( E_1(P) = \im P \): a vector with \( P\v = \v \) is in the image, and conversely \( P \) is the identity on \( \im P \) by @thm-projection-direct-sum (a). So a vector is fixed by \( P \) exactly when it is in the image, and killed exactly when it is in the kernel.
+- **Projections.** Let \( P \in \Lin{V} \) be a projection, \( P^2 = P \) (@def-projection-operator). If \( P\v = \lambda\v \) with \( \v \ne \0 \), then \( \lambda\v = P\v = P^2\v = P(\lambda\v) = \lambda^2\v \), so \( (\lambda^2 - \lambda)\v = \0 \) and \( \lambda(\lambda - 1) = 0 \) by @thm-zero-product. So the only possible eigenvalues are \( 0 \) and \( 1 \). By definition \( E_0(P) = \ker P \). Also \( E_1(P) = \im P \): a vector with \( P\v = \v \) is in the image, and conversely \( P \) is the identity on \( \im P \) by @thm-projection-direct-sum (a). So a vector is fixed by \( P \) exactly when it is in the image, and killed exactly when it is in the kernel.
 - **Differentiation of polynomials.** Let \( D \) act on \( V = \nR[x]_{\le n} \) with \( n \ge 1 \). Suppose \( Dp = \lambda p \) with \( p \ne 0 \). If \( \lambda \ne 0 \), then \( \deg(\lambda p) = \deg p \), while \( Dp \) is either \( 0 \) or of degree \( \deg p - 1 \); neither equals \( \deg p \) for \( p \ne 0 \). So \( \lambda = 0 \), and \( E_0(D) = \ker D \) is the space of constant polynomials. Differentiation on \( \nR[x]_{\le n} \) has exactly one eigenvalue, and its eigenvectors span only a line.
 
 **Non-example by minimal change.** For \( \A = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} \), the vector \( \e_1 \) is an eigenvector: \( \A\e_1 = 2\e_1 \). Move to the neighboring basis vector \( \e_2 \). It is still non-zero, and \( \A\e_2 = (1, 3) \) is still a vector of \( \nR^2 \). What fails is the equation \( \A\v = \lambda\v \): no \( \lambda \) makes \( (1, 3) = (0, \lambda) \). So \( \e_2 \) is not an eigenvector, and the line \( \Span(\e_2) \) is not invariant, as we saw in the previous section.
@@ -76,7 +76,7 @@ The definition asks for a non-zero vector in \( \ker(T - \lambda\,\id_V) \), a q
 ::: {#thm-eigenvalue-characterizations}
 [Characterizations of Eigenvalues]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), let \( T \in \cL(V) \) and \( \lambda \in F \). The following are equivalent:
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), let \( T \in \Lin{V} \) and \( \lambda \in F \). The following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \lambda \) is an eigenvalue of \( T \);
@@ -163,7 +163,7 @@ The set of all eigenvalues is used so often that it gets a symbol.
 ::: {#def-spectrum}
 [Spectrum]
 
-Let \( T \in \cL(V) \). The **spectrum** of \( T \) is the set \( \spec(T) \subseteq F \) of all eigenvalues of \( T \). For \( \A \in M_n(F) \), \( \spec(\A) \coloneqq \spec(T_{\A}) \).
+Let \( T \in \Lin{V} \). The **spectrum** of \( T \) is the set \( \spec(T) \subseteq F \) of all eigenvalues of \( T \). For \( \A \in M_n(F) \), \( \spec(\A) \coloneqq \spec(T_{\A}) \).
 :::
 
 For instance \( \spec\begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix} = \{4, -1\} \), \( \spec(\id_V) = \{1\} \) for \( V \ne \{\0\} \), and the spectrum of a projection is contained in \( \{0, 1\} \). By @thm-eigenvalue-characterizations, if \( \dim V = n \ge 1 \), then \( \spec(T) \) is the set of roots of \( p_T \) in \( F \), and it has at most \( n \) elements. It may be empty: the characteristic polynomial of the rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) is \( x^2 + 1 \), which has no real root, so \( \spec(\R) = \emptyset \) over \( \nR \). This matches @exm-rotation-invariant-subspaces: no invariant lines, no eigenvectors.
@@ -184,7 +184,7 @@ In @exm-eigenvalues-2x2 the eigenvectors \( (2, 3) \) and \( (1, -1) \) for the 
 ::: {#thm-distinct-eigenvalues-independent}
 [Distinct Eigenvalues Give Independent Eigenvectors]
 
-Let \( T \in \cL(V) \), let \( \lambda_1, \dots, \lambda_k \in F \) be **distinct** eigenvalues of \( T \), and for each \( i \) let \( \v_i \) be an eigenvector of \( T \) for \( \lambda_i \). Then \( (\v_1, \dots, \v_k) \) is linearly independent.
+Let \( T \in \Lin{V} \), let \( \lambda_1, \dots, \lambda_k \in F \) be **distinct** eigenvalues of \( T \), and for each \( i \) let \( \v_i \) be an eigenvector of \( T \) for \( \lambda_i \). Then \( (\v_1, \dots, \v_k) \) is linearly independent.
 :::
 
 ::: {.idea}
@@ -208,7 +208,7 @@ The theorem works in any vector space, finite-dimensional or not. For instance, 
 ::: {#cor-eigenspaces-direct-sum}
 [Eigenspaces Form a Direct Sum]
 
-Let \( T \in \cL(V) \) and let \( \lambda_1, \dots, \lambda_k \in F \) be distinct. Then the sum \( E_{\lambda_1}(T) + \dots + E_{\lambda_k}(T) \) is direct. If \( V \) is finite-dimensional, then
+Let \( T \in \Lin{V} \) and let \( \lambda_1, \dots, \lambda_k \in F \) be distinct. Then the sum \( E_{\lambda_1}(T) + \dots + E_{\lambda_k}(T) \) is direct. If \( V \) is finite-dimensional, then
 \[
 \dim E_{\lambda_1}(T) + \dots + \dim E_{\lambda_k}(T) \le \dim V,
 \]
@@ -230,7 +230,7 @@ We have seen operators without eigenvalues: the rotation of \( \nR^2 \), and the
 ::: {#thm-complex-operator-has-eigenvalue}
 [Complex Operators Have Eigenvalues]
 
-Let \( V \) be a finite-dimensional vector space over \( \nC \) with \( V \ne \{\0\} \), and let \( T \in \cL(V) \). Then \( T \) has an eigenvalue. The same holds for every \( \A \in M_n(\nC) \) with \( n \ge 1 \).
+Let \( V \) be a finite-dimensional vector space over \( \nC \) with \( V \ne \{\0\} \), and let \( T \in \Lin{V} \). Then \( T \) has an eigenvalue. The same holds for every \( \A \in M_n(\nC) \) with \( n \ge 1 \).
 :::
 
 ::: {.proof}
@@ -343,7 +343,7 @@ Eigenvalues are easy to compute for one matrix, and it is tempting to assume the
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define eigenvalue, eigenvector and eigenspace of an operator \( T \in \cL(V) \).
+1. Define eigenvalue, eigenvector and eigenspace of an operator \( T \in \Lin{V} \).
 2. True or false: \( \0 \) is an eigenvector of every operator. Justify your answer.
 3. True or false: if \( 0 \) is an eigenvalue of \( \A \in M_n(F) \), then \( \A \) is not invertible. Justify your answer.
 4. State four conditions equivalent to "\( \lambda \) is an eigenvalue of \( T \)" for an operator on a finite-dimensional space \( V \ne \{\0\} \).
@@ -429,12 +429,12 @@ Let \( F \) be a field of characteristic not \( 2 \), and let \( \tau \colon M_2
 :::: {#exr-eigenvalues-and-eigenvectors-b3}
 [B3: Eigenvalues of powers and inverses]
 
-Let \( T \in \cL(V) \) and let \( \v \) be an eigenvector of \( T \) for \( \lambda \).
+Let \( T \in \Lin{V} \) and let \( \v \) be an eigenvector of \( T \) for \( \lambda \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \v \) is an eigenvector of \( T^2 \) for \( \lambda^2 \), and more generally of \( p(T) \) for \( p(\lambda) \), for every \( p \in F[x] \).
 2. Suppose \( T \) is invertible. Prove that \( \lambda \ne 0 \) and that \( \v \) is an eigenvector of \( T^{-1} \) for \( \lambda^{-1} \).
-3. Show that the converse of the first statement in (a) fails: give \( T \in \cL(\nR^2) \) such that \( -1 \) is an eigenvalue of \( T^2 \) but \( T \) has no eigenvalue.
+3. Show that the converse of the first statement in (a) fails: give \( T \in \Lin{\nR^2} \) such that \( -1 \) is an eigenvalue of \( T^2 \) but \( T \) has no eigenvalue.
 :::
 ::::
 
@@ -451,7 +451,7 @@ Let \( T \in \cL(V) \) and let \( \v \) be an eigenvector of \( T \) for \( \lam
 :::: {#exr-eigenvalues-and-eigenvectors-c1}
 [C1: Every vector an eigenvector]
 
-Let \( V \) be a vector space over \( F \) and \( T \in \cL(V) \). Suppose every non-zero vector of \( V \) is an eigenvector of \( T \). Prove that \( T = c\,\id_V \) for some \( c \in F \).
+Let \( V \) be a vector space over \( F \) and \( T \in \Lin{V} \). Suppose every non-zero vector of \( V \) is an eigenvector of \( T \). Prove that \( T = c\,\id_V \) for some \( c \in F \).
 
 *Hint: compare the eigenvalues of \( \v \), \( \w \) and \( \v + \w \).*
 ::::
@@ -473,7 +473,7 @@ Fix \( \v_0 \ne \0 \) and put \( c = \lambda_{\v_0} \). Then \( T\v = c\v \) for
 :::: {#exr-eigenvalues-and-eigenvectors-c2}
 [C2: Nilpotent operators]
 
-An operator \( T \in \cL(V) \) is **nilpotent** if \( T^k = 0 \) for some integer \( k \ge 1 \).
+An operator \( T \in \Lin{V} \) is **nilpotent** if \( T^k = 0 \) for some integer \( k \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( V \ne \{\0\} \) and \( T \) nilpotent. Prove that \( \spec(T) = \{0\} \). (No finite dimension is needed.)
@@ -503,7 +503,7 @@ An operator \( T \in \cL(V) \) is **nilpotent** if \( T^k = 0 \) for some intege
 ::: {.solution}
 (a) By @thm-charpoly-coefficients, \( p_{\A} \in \nR[x] \) is monic of degree \( n \), which is odd. By @cor-odd-degree-real-root, \( p_{\A}(\lambda) = 0 \) for some \( \lambda \in \nR \), and \( \lambda \) is an eigenvalue of \( \A \) by @thm-eigenvalue-characterizations.
 
-(b) Let \( \dim V = 3 \) over \( \nR \) and \( T \in \cL(V) \). Choose a basis \( \sB \). By (a), the real matrix \( \mtx{T}{\sB}{\sB} \) has a real eigenvalue \( \lambda \), which is a root of \( p_{\mtx{T}{\sB}{\sB}} = p_T \) (@thm-eigenvalue-characterizations, @def-charpoly-operator). So \( \lambda \) is an eigenvalue of \( T \), again by @thm-eigenvalue-characterizations, and \( T \) has an eigenvector \( \v \) for it. By @prp-one-dimensional-invariant, \( \Span(\v) \) is invariant.
+(b) Let \( \dim V = 3 \) over \( \nR \) and \( T \in \Lin{V} \). Choose a basis \( \sB \). By (a), the real matrix \( \mtx{T}{\sB}{\sB} \) has a real eigenvalue \( \lambda \), which is a root of \( p_{\mtx{T}{\sB}{\sB}} = p_T \) (@thm-eigenvalue-characterizations, @def-charpoly-operator). So \( \lambda \) is an eigenvalue of \( T \), again by @thm-eigenvalue-characterizations, and \( T \) has an eigenvector \( \v \) for it. By @prp-one-dimensional-invariant, \( \Span(\v) \) is invariant.
 
 (c) Let \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) and \( \A = \R \oplus \R \in M_4(\nR) \). Then \( x\I_4 - \A = (x\I_2 - \R) \oplus (x\I_2 - \R) \) is block diagonal, so by the block triangular determinant over \( \nR[x] \) (the remark after @thm-det-block-triangular), \( p_{\A} = p_{\R}^2 = (x^2 + 1)^2 \). For real \( \lambda \), \( (\lambda^2 + 1)^2 \ge 1 > 0 \), so \( p_{\A} \) has no real root, and \( \A \) has no real eigenvalue. The argument of (a) needs odd degree.
 :::

@@ -51,13 +51,13 @@ We can now say what the trace is.
 
 Let \( V \) be a finite-dimensional vector space over \( F \), and let
 \[
-\Theta \colon V^{*} \otimes V \to \cL(V)
+\Theta \colon V^{*} \otimes V \to \Lin{V}
 \]
 be the isomorphism of @thm-tensor-hom-iso. Then
 \[
 \tr\big(\Theta(\xi)\big) = C(\xi) \qquad \text{for every } \xi \in V^{*} \otimes V ,
 \]
-that is, \( \tr = C \circ \Theta^{-1} \) as maps \( \cL(V) \to F \).
+that is, \( \tr = C \circ \Theta^{-1} \) as maps \( \Lin{V} \to F \).
 :::
 
 ::: {.idea}
@@ -81,7 +81,7 @@ Two consequences come free. First, the trace of a rank-one map.
 ::: {#cor-trace-of-rank-one}
 [Trace of a Rank-One Map]
 
-Let \( V \) be finite-dimensional, \( \varphi \in V^{*} \) and \( \v \in V \), and let \( R \in \cL(V) \) be \( R\u = \varphi(\u)\v \). Then \( \tr R = \varphi(\v) \). In particular, with a basis \( \sB \) and its dual basis, \( \id_V = \Theta\big(\sum_i \varphi^i \otimes \v_i\big) \) and \( \tr \id_V = \sum_i \varphi^i(\v_i) = n \cdot 1 \).
+Let \( V \) be finite-dimensional, \( \varphi \in V^{*} \) and \( \v \in V \), and let \( R \in \Lin{V} \) be \( R\u = \varphi(\u)\v \). Then \( \tr R = \varphi(\v) \). In particular, with a basis \( \sB \) and its dual basis, \( \id_V = \Theta\big(\sum_i \varphi^i \otimes \v_i\big) \) and \( \tr \id_V = \sum_i \varphi^i(\v_i) = n \cdot 1 \).
 :::
 
 ::: {.proof}
@@ -111,11 +111,11 @@ Let \( \sB = (\v_1, \dots, \v_n) \) and \( \sC = (\w_1, \dots, \w_m) \) be bases
 ::: {#cor-trace-of-tensor-product}
 [Why the Trace Multiplies]
 
-Let \( V, W \) be finite-dimensional over \( F \), \( S \in \cL(V) \) and \( T \in \cL(W) \). Then \( \tr(S \otimes T) = \tr S \cdot \tr T \).
+Let \( V, W \) be finite-dimensional over \( F \), \( S \in \Lin{V} \) and \( T \in \Lin{W} \). Then \( \tr(S \otimes T) = \tr S \cdot \tr T \).
 :::
 
 ::: {.proof}
-Both \( (S, T) \mapsto \tr(S \otimes T) \) and \( (S, T) \mapsto \tr S \cdot \tr T \) are bilinear on \( \cL(V) \times \cL(W) \), by @prp-tensor-of-maps-algebra (a), (b) and @thm-trace-operator-properties. The maps of rank at most one span \( \cL(V) \), since \( \Theta \) is onto and simple tensors span \( V^{*} \otimes V \) (@prp-simple-tensors-span); likewise for \( \cL(W) \). So it suffices to check the identity when \( S = \Theta(\varphi \otimes \v) \) and \( T = \Theta(\psi \otimes \w) \).
+Both \( (S, T) \mapsto \tr(S \otimes T) \) and \( (S, T) \mapsto \tr S \cdot \tr T \) are bilinear on \( \Lin{V} \times \Lin{W} \), by @prp-tensor-of-maps-algebra (a), (b) and @thm-trace-operator-properties. The maps of rank at most one span \( \Lin{V} \), since \( \Theta \) is onto and simple tensors span \( V^{*} \otimes V \) (@prp-simple-tensors-span); likewise for \( \Lin{W} \). So it suffices to check the identity when \( S = \Theta(\varphi \otimes \v) \) and \( T = \Theta(\psi \otimes \w) \).
 
 For such \( S \) and \( T \) and any \( \a \otimes \b \in V \otimes W \),
 \[
@@ -153,7 +153,7 @@ If \( \dim V = n \), then \( \dim T^p_q(V) = n^{p+q} \) by @thm-tensor-basis and
 
 - \( T^0_0(V) = F \): scalars.
 - \( T^1_0(V) = V \) and \( T^0_1(V) = V^{*} \): vectors and functionals.
-- \( T^1_1(V) = V \otimes V^{*} \cong \cL(V) \): operators, by @thm-tensor-hom-iso together with the swap of @exr-tensor-products-of-maps-c3, which sends \( \v \otimes \varphi \) to \( \varphi \otimes \v \).
+- \( T^1_1(V) = V \otimes V^{*} \cong \Lin{V} \): operators, by @thm-tensor-hom-iso together with the swap of @exr-tensor-products-of-maps-c3, which sends \( \v \otimes \varphi \) to \( \varphi \otimes \v \).
 - \( T^0_2(V) \cong (V \otimes V)^{*} \) by @prp-dual-of-tensor, and a functional on \( V \otimes V \) is a bilinear form on \( V \) by @def-tensor-product. So a type \( (0, 2) \) tensor is exactly a bilinear form — the whole subject matter of Chapter 14.
 
 ::: {.warning}
@@ -298,7 +298,7 @@ Let \( V, W \) be finite-dimensional over \( F \). Determine which of the follow
 1. \( C(\xi) = 0 \) implies \( \xi = 0 \).
 2. \( \tr(\Theta(\varphi \otimes \v)) = \varphi(\v) \) for all \( \varphi \in V^{*} \), \( \v \in V \).
 3. Every element of \( T^0_2(V) \) is a bilinear form on \( V \), and conversely.
-4. \( \tr(S \otimes T) = \tr(T \otimes S) \) for \( S \in \cL(V) \), \( T \in \cL(W) \).
+4. \( \tr(S \otimes T) = \tr(T \otimes S) \) for \( S \in \Lin{V} \), \( T \in \Lin{W} \).
 5. \( C \colon V^{*} \otimes V \to F \) is surjective whenever \( V \ne \{\0\} \).
 :::
 ::::
@@ -320,12 +320,12 @@ Let \( V, W \) be finite-dimensional over \( F \). Determine which of the follow
 :::: {#exr-contraction-and-trace-c1}
 [C1: Composition, in tensor language]
 
-Let \( V \) be finite-dimensional over \( F \) and \( \Theta \colon V^{*} \otimes V \to \cL(V) \) the isomorphism of @thm-tensor-hom-iso.
+Let \( V \) be finite-dimensional over \( F \) and \( \Theta \colon V^{*} \otimes V \to \Lin{V} \) the isomorphism of @thm-tensor-hom-iso.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \Theta(\varphi \otimes \v)\,\Theta(\psi \otimes \w) = \varphi(\w)\,\Theta(\psi \otimes \v) \) for all \( \varphi, \psi \in V^{*} \) and \( \v, \w \in V \). Recall that \( ST \) means first \( T \), then \( S \).
 2. Hence compute \( \tr\big(\Theta(\varphi \otimes \v)\,\Theta(\psi \otimes \w)\big) \), and observe that the answer is unchanged when \( (\varphi, \v) \) and \( (\psi, \w) \) are exchanged.
-3. Deduce that \( \tr(ST) = \tr(TS) \) for all \( S, T \in \cL(V) \).
+3. Deduce that \( \tr(ST) = \tr(TS) \) for all \( S, T \in \Lin{V} \).
 :::
 ::::
 
@@ -342,7 +342,7 @@ using linearity of \( \Theta(\varphi \otimes \v) \). The right side gives \( \va
 \]
 Exchanging \( (\varphi, \v) \) with \( (\psi, \w) \) turns this into \( \psi(\v)\,\varphi(\w) \), which is the same product of scalars.
 
-(c) The maps \( (S, T) \mapsto \tr(ST) \) and \( (S, T) \mapsto \tr(TS) \) are bilinear on \( \cL(V) \times \cL(V) \), and the rank-one maps \( \Theta(\varphi \otimes \v) \) span \( \cL(V) \) (as \( \Theta \) is onto and simple tensors span, by @prp-simple-tensors-span). By (b) the two maps agree on such pairs, hence everywhere.
+(c) The maps \( (S, T) \mapsto \tr(ST) \) and \( (S, T) \mapsto \tr(TS) \) are bilinear on \( \Lin{V} \times \Lin{V} \), and the rank-one maps \( \Theta(\varphi \otimes \v) \) span \( \Lin{V} \) (as \( \Theta \) is onto and simple tensors span, by @prp-simple-tensors-span). By (b) the two maps agree on such pairs, hence everywhere.
 :::
 
 :::: {#exr-contraction-and-trace-c2}

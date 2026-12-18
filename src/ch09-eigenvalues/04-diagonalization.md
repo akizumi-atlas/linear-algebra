@@ -11,12 +11,12 @@ Chapter 2 introduced similarity to compare the matrices of one operator in diffe
 ::: {#def-diagonalizable}
 [Diagonalizable]
 
-Let \( V \) be a finite-dimensional vector space over \( F \). An operator \( T \in \cL(V) \) is **diagonalizable** if there **exists** a basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is a diagonal matrix.
+Let \( V \) be a finite-dimensional vector space over \( F \). An operator \( T \in \Lin{V} \) is **diagonalizable** if there **exists** a basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is a diagonal matrix.
 
 A matrix \( \A \in M_n(F) \) is **diagonalizable over \( F \)** if it is similar to a diagonal matrix: there **exist** an **invertible** \( \P \in M_n(F) \) and a diagonal \( \D \in M_n(F) \) with \( \P^{-1}\A \P = \D \), equivalently \( \A = \P \D \P^{-1} \).
 :::
 
-In words: for an operator, we are free to choose **any** basis, and we ask whether **one** of them makes the matrix diagonal; most bases will not. For a matrix, the change-of-basis matrix \( \P \) and the diagonal entries of \( \D \) must both have entries **in \( F \)**. The two notions match: \( \A \) is diagonalizable over \( F \) if and only if \( T_{\A} \in \cL(F^n) \) is diagonalizable, by @thm-similar-iff-same-operator (c), because the matrices of \( T_{\A} \) in the bases of \( F^n \) are exactly the matrices similar to \( \A \). Likewise, \( T \) is diagonalizable if and only if \( \mtx{T}{\sC}{\sC} \) is diagonalizable for one, equivalently every, basis \( \sC \) of \( V \), by @thm-similar-iff-same-operator (a) and (b).
+In words: for an operator, we are free to choose **any** basis, and we ask whether **one** of them makes the matrix diagonal; most bases will not. For a matrix, the change-of-basis matrix \( \P \) and the diagonal entries of \( \D \) must both have entries **in \( F \)**. The two notions match: \( \A \) is diagonalizable over \( F \) if and only if \( T_{\A} \in \Lin{F^n} \) is diagonalizable, by @thm-similar-iff-same-operator (c), because the matrices of \( T_{\A} \) in the bases of \( F^n \) are exactly the matrices similar to \( \A \). Likewise, \( T \) is diagonalizable if and only if \( \mtx{T}{\sC}{\sC} \) is diagonalizable for one, equivalently every, basis \( \sC \) of \( V \), by @thm-similar-iff-same-operator (a) and (b).
 
 **Examples.**
 
@@ -40,7 +40,7 @@ How do we decide whether a basis of eigenvectors exists without searching for on
 ::: {#thm-diagonalization}
 [Diagonalization Theorem]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), let \( T \in \cL(V) \), and let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \) (possibly \( k = 0 \)). The following are equivalent:
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), let \( T \in \Lin{V} \), and let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \) (possibly \( k = 0 \)). The following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is diagonalizable;
@@ -94,7 +94,7 @@ The easiest case of (e) needs no rank computation at all.
 ::: {#cor-distinct-eigenvalues-diagonalizable}
 [Distinct Eigenvalues Imply Diagonalizable]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \cL(V) \) have \( n \) distinct eigenvalues. Then \( T \) is diagonalizable. The same holds for \( \A \in M_n(F) \) with \( n \) distinct eigenvalues in \( F \).
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \) have \( n \) distinct eigenvalues. Then \( T \) is diagonalizable. The same holds for \( \A \in M_n(F) \) with \( n \) distinct eigenvalues in \( F \).
 :::
 
 ::: {.proof}
@@ -297,7 +297,7 @@ Notice what did not change: the eigenvalues and their algebraic multiplicities a
 ::: {.solution}
 (a) There are an invertible \( \P \in M_n(F) \) and a diagonal \( \D \in M_n(F) \) with \( \P^{-1}\A \P = \D \) (@def-diagonalizable).
 
-(b) See @thm-diagonalization: for \( T \in \cL(V) \), \( \dim V = n \ge 1 \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \), the following are equivalent: \( T \) is diagonalizable; \( V \) has a basis of eigenvectors; \( V = \bigoplus_i E_{\lambda_i}(T) \); \( \sum_i \dim E_{\lambda_i}(T) = n \); \( p_T \) splits and \( g(\lambda_i) = a(\lambda_i) \) for all \( i \).
+(b) See @thm-diagonalization: for \( T \in \Lin{V} \), \( \dim V = n \ge 1 \), with distinct eigenvalues \( \lambda_1, \dots, \lambda_k \), the following are equivalent: \( T \) is diagonalizable; \( V \) has a basis of eigenvectors; \( V = \bigoplus_i E_{\lambda_i}(T) \); \( \sum_i \dim E_{\lambda_i}(T) = n \); \( p_T \) splits and \( g(\lambda_i) = a(\lambda_i) \) for all \( i \).
 
 (c) False. \( \I_n \) is diagonal, with the single eigenvalue \( 1 \).
 

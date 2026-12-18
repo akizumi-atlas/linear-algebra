@@ -15,7 +15,7 @@ A reader who only sees one side cannot tell which space the computation happened
 ::: {#def-invertible-linear-map}
 [Invertible Linear Map]
 
-Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \in \cL(V, W) \). Then \( T \) is **invertible** if there **exists a linear** map \( S \in \cL(W, V) \) such that
+Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \in \Lin{V, W} \). Then \( T \) is **invertible** if there **exists a linear** map \( S \in \Lin{W, V} \) such that
 \[
 ST = \id_V \qquad \textbf{and} \qquad TS = \id_W .
 \]
@@ -30,7 +30,7 @@ Is the word "linear" in the definition doing any work? One could imagine a linea
 ::: {#thm-inverse-is-linear}
 [The Inverse of a Linear Bijection Is Linear]
 
-Let \( T \in \cL(V, W) \) be bijective. Then its inverse function \( T^{-1} \colon W \to V \) is linear. Consequently, a linear map \( T \) is invertible if and only if it is bijective.
+Let \( T \in \Lin{V, W} \) be bijective. Then its inverse function \( T^{-1} \colon W \to V \) is linear. Consequently, a linear map \( T \) is invertible if and only if it is bijective.
 :::
 
 ::: {.idea}
@@ -52,7 +52,7 @@ So in practice we check invertibility by checking **bijectivity**, and never nee
 ::: {#def-isomorphism}
 [Isomorphism]
 
-Let \( V \) and \( W \) be vector spaces over **the same field** \( F \). An **isomorphism** from \( V \) to \( W \) is an invertible linear map \( T \in \cL(V, W) \); equivalently, by @thm-inverse-is-linear, a **bijective** linear map.
+Let \( V \) and \( W \) be vector spaces over **the same field** \( F \). An **isomorphism** from \( V \) to \( W \) is an invertible linear map \( T \in \Lin{V, W} \); equivalently, by @thm-inverse-is-linear, a **bijective** linear map.
 :::
 
 ::: {#def-isomorphic}
@@ -152,7 +152,7 @@ V \cong W \quad \eqv \quad \dim V = \dim W .
 ::: {.proof}
 \( (\imp) \) Suppose \( T \colon V \to W \) is an isomorphism, and let \( (\v_1, \dots, \v_n) \) be a basis of \( V \), with \( n = \dim V \) (@cor-basis-existence). By @thm-isomorphism-preserves-bases, \( (T\v_1, \dots, T\v_n) \) is a basis of \( W \), so \( \dim W = n = \dim V \).
 
-\( (\impby) \) Suppose \( \dim V = \dim W = n \), and choose bases \( (\v_1, \dots, \v_n) \) of \( V \) and \( (\w_1, \dots, \w_n) \) of \( W \) (@cor-basis-existence). By @thm-linear-transform-basis there are linear maps \( T \in \cL(V, W) \) with \( T\v_i = \w_i \) and \( S \in \cL(W, V) \) with \( S\w_i = \v_i \), for \( i = 1, \dots, n \). Then \( ST \in \cL(V) \) is linear (@thm-composition-linear) and \( ST\v_i = S\w_i = \v_i = \id_V\v_i \) for every \( i \). Two linear maps that agree on a basis are equal, by the uniqueness part of @thm-linear-transform-basis, so \( ST = \id_V \). Swapping the roles of \( V \) and \( W \) gives \( TS = \id_W \). Hence \( T \) is invertible, and \( V \cong W \). This proves the theorem.
+\( (\impby) \) Suppose \( \dim V = \dim W = n \), and choose bases \( (\v_1, \dots, \v_n) \) of \( V \) and \( (\w_1, \dots, \w_n) \) of \( W \) (@cor-basis-existence). By @thm-linear-transform-basis there are linear maps \( T \in \Lin{V, W} \) with \( T\v_i = \w_i \) and \( S \in \Lin{W, V} \) with \( S\w_i = \v_i \), for \( i = 1, \dots, n \). Then \( ST \in \Lin{V} \) is linear (@thm-composition-linear) and \( ST\v_i = S\w_i = \v_i = \id_V\v_i \) for every \( i \). Two linear maps that agree on a basis are equal, by the uniqueness part of @thm-linear-transform-basis, so \( ST = \id_V \). Swapping the roles of \( V \) and \( W \) gives \( TS = \id_W \). Hence \( T \) is invertible, and \( V \cong W \). This proves the theorem.
 :::
 
 The theorem needs both spaces to be over the **same** field; this is part of @def-isomorphic. \( \nC \) over \( \nC \) has dimension \( 1 \) and \( \nR \) over \( \nR \) has dimension \( 1 \), but the question "is \( \nC \cong \nR \)?" makes no sense, since a linear map must respect one common set of scalars.
@@ -217,7 +217,7 @@ To know that \( T \) is invertible with inverse \( S \), the definition asks for
 ::: {#thm-one-sided-inverse-maps}
 [One-Sided Inverses of Linear Maps]
 
-Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with \( \dim V = \dim W \). Let \( T \in \cL(V, W) \) and \( S \in \cL(W, V) \). If \( ST = \id_V \), then \( TS = \id_W \). In that case \( T \) and \( S \) are both isomorphisms, \( S = T^{-1} \) and \( T = S^{-1} \).
+Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with \( \dim V = \dim W \). Let \( T \in \Lin{V, W} \) and \( S \in \Lin{W, V} \). If \( ST = \id_V \), then \( TS = \id_W \). In that case \( T \) and \( S \) are both isomorphisms, \( S = T^{-1} \) and \( T = S^{-1} \).
 :::
 
 ::: {.idea}
@@ -225,7 +225,7 @@ Without any dimension hypothesis, \( ST = \id_V \) already gives half of what we
 :::
 
 ::: {.proof}
-Suppose \( ST = \id_V \), and let \( \v \in \ker T \). Then \( \v = \id_V\v = S(T\v) = S\0 = \0 \), since \( S \) is linear. So \( \ker T = \{\0\} \), and \( T \) is injective by @thm-injective-iff-trivial-kernel. Since \( V \) and \( W \) are finite-dimensional with \( \dim V = \dim W \), @cor-rank-nullity-consequences shows that \( T \) is also surjective. Hence \( T \) is bijective, and by @thm-inverse-is-linear it has a linear inverse \( T^{-1} \in \cL(W, V) \). By @thm-composition-linear (b) and (c),
+Suppose \( ST = \id_V \), and let \( \v \in \ker T \). Then \( \v = \id_V\v = S(T\v) = S\0 = \0 \), since \( S \) is linear. So \( \ker T = \{\0\} \), and \( T \) is injective by @thm-injective-iff-trivial-kernel. Since \( V \) and \( W \) are finite-dimensional with \( \dim V = \dim W \), @cor-rank-nullity-consequences shows that \( T \) is also surjective. Hence \( T \) is bijective, and by @thm-inverse-is-linear it has a linear inverse \( T^{-1} \in \Lin{W, V} \). By @thm-composition-linear (b) and (c),
 \[
 S = S\,\id_W = S(TT^{-1}) = (ST)T^{-1} = \id_V T^{-1} = T^{-1} .
 \]
@@ -245,7 +245,7 @@ For an operator on a finite-dimensional space, invertibility can now be detected
 ::: {#thm-invertible-operator-tfae}
 [Invertible Operator Theorem]
 
-Let \( V \) be a **finite-dimensional** vector space over \( F \), and let \( T \in \cL(V) \). The following are equivalent.
+Let \( V \) be a **finite-dimensional** vector space over \( F \), and let \( T \in \Lin{V} \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is invertible.
@@ -253,8 +253,8 @@ Let \( V \) be a **finite-dimensional** vector space over \( F \), and let \( T 
 3. \( \ker T = \{\0\} \), that is, \( \nullity T = 0 \).
 4. \( T \) is surjective.
 5. \( \rank T = \dim V \).
-6. There is \( S \in \cL(V) \) with \( ST = \id_V \).
-7. There is \( S \in \cL(V) \) with \( TS = \id_V \).
+6. There is \( S \in \Lin{V} \) with \( ST = \id_V \).
+7. There is \( S \in \Lin{V} \) with \( TS = \id_V \).
 8. \( T \) maps **some** basis of \( V \) to a basis of \( V \).
 9. \( T \) maps **every** basis of \( V \) to a basis of \( V \).
 :::
@@ -300,8 +300,8 @@ As with the matrix theorem, the list is a menu. To prove that an operator **is**
 [Invertibility Without Solving Equations]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( T \in \cL(\nR[x]_{\le 2}) \), \( T(p) = p + xp' \). Show that \( T \) is invertible and find \( T^{-1} \).
-2. Let \( V \) be **any** vector space and \( T \in \cL(V) \) with \( T^2 = T + \id_V \). Show that \( T \) is invertible, with \( T^{-1} = T - \id_V \).
+1. Let \( T \in \Lin{\nR[x]_{\le 2}} \), \( T(p) = p + xp' \). Show that \( T \) is invertible and find \( T^{-1} \).
+2. Let \( V \) be **any** vector space and \( T \in \Lin{V} \) with \( T^2 = T + \id_V \). Show that \( T \) is invertible, with \( T^{-1} = T - \id_V \).
 :::
 :::
 
@@ -324,7 +324,7 @@ So \( T - \id_V \) is a two-sided inverse, and \( T \) is invertible by @def-inv
 :::
 
 ::: {.check}
-Is \( T \in \cL(M_2(\nR)) \), \( T(\A) = \A + \A\tp \), invertible? Use the cheapest item of @thm-invertible-operator-tfae.
+Is \( T \in \Lin{M_2(\nR)} \), \( T(\A) = \A + \A\tp \), invertible? Use the cheapest item of @thm-invertible-operator-tfae.
 :::
 
 ::: {.solution}
@@ -341,17 +341,17 @@ Isomorphisms let us move a whole space into \( F^n \). Chapter 4 moves **maps** 
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define what it means for \( T \in \cL(V, W) \) to be an isomorphism, and what \( V \cong W \) means.
+1. Define what it means for \( T \in \Lin{V, W} \) to be an isomorphism, and what \( V \cong W \) means.
 2. True or false: \( \nR[x]_{\le 3} \cong M_2(\nR) \). Justify your answer.
-3. True or false: if \( \dim V = \dim W = 5 \) and \( T \in \cL(V, W) \) is injective, then \( T \) is an isomorphism. Justify your answer.
-4. True or false: for every vector space \( V \) and all \( S, T \in \cL(V) \), \( ST = \id_V \) implies \( TS = \id_V \). Justify your answer.
+3. True or false: if \( \dim V = \dim W = 5 \) and \( T \in \Lin{V, W} \) is injective, then \( T \) is an isomorphism. Justify your answer.
+4. True or false: for every vector space \( V \) and all \( S, T \in \Lin{V} \), \( ST = \id_V \) implies \( TS = \id_V \). Justify your answer.
 5. True or false: if \( V \cong W \), then every linear map \( V \to W \) is an isomorphism. Justify your answer.
 6. Which theorem would you use to show that a given operator on a finite-dimensional space is invertible by computing only its kernel?
 :::
 :::
 
 ::: {.solution}
-(a) \( T \) is an isomorphism if it is invertible, that is, there is \( S \in \cL(W, V) \) with \( ST = \id_V \) and \( TS = \id_W \); equivalently, \( T \) is a bijective linear map (@thm-inverse-is-linear). \( V \cong W \) means that some isomorphism \( V \to W \) exists.
+(a) \( T \) is an isomorphism if it is invertible, that is, there is \( S \in \Lin{W, V} \) with \( ST = \id_V \) and \( TS = \id_W \); equivalently, \( T \) is a bijective linear map (@thm-inverse-is-linear). \( V \cong W \) means that some isomorphism \( V \to W \) exists.
 
 (b) True. Both have dimension \( 4 \), so they are isomorphic by @thm-isomorphic-iff-same-dimension.
 
@@ -385,7 +385,7 @@ T\begin{pmatrix} a & b \\ b & c \end{pmatrix} \coloneqq a + bx + cx^2, \qquad S(
 ::: {#exr-isomorphisms-b2}
 [B2: Inverting \( \id + D \)]
 
-Let \( n \ge 0 \), and let \( T \in \cL(\nR[x]_{\le n}) \), \( T(p) = p + p' \).
+Let \( n \ge 0 \), and let \( T \in \Lin{\nR[x]_{\le n}} \), \( T(p) = p + p' \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( T \) is an isomorphism by computing its kernel.
@@ -442,15 +442,15 @@ By @thm-isomorphic-iff-same-dimension, in each case we compare dimensions over \
 [C1: Invertible products]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( V \) be finite-dimensional and \( S, T \in \cL(V) \). Prove that if \( ST \) is invertible, then \( S \) and \( T \) are both invertible. Deduce that \( TS \) is then invertible too.
-2. Show that (a) fails for \( V = F^{\nN} \): give \( S, T \in \cL(F^{\nN}) \) with \( ST \) invertible but neither \( S \) nor \( T \) invertible, and \( TS \) not invertible.
+1. Let \( V \) be finite-dimensional and \( S, T \in \Lin{V} \). Prove that if \( ST \) is invertible, then \( S \) and \( T \) are both invertible. Deduce that \( TS \) is then invertible too.
+2. Show that (a) fails for \( V = F^{\nN} \): give \( S, T \in \Lin{F^{\nN}} \) with \( ST \) invertible but neither \( S \) nor \( T \) invertible, and \( TS \) not invertible.
 :::
 
 *Hint: for (a), regroup \( (ST)(ST)^{-1} \) and \( (ST)^{-1}(ST) \).*
 :::
 
 ::: {.solution}
-(a) The inverse \( (ST)^{-1} \) lies in \( \cL(V) \) (@thm-inverse-is-linear), and \( (ST)(ST)^{-1} = \id_V = (ST)^{-1}(ST) \). By associativity (@thm-composition-linear (b)), \( S\bigl(T(ST)^{-1}\bigr) = \id_V \) and \( \bigl((ST)^{-1}S\bigr)T = \id_V \). By @thm-invertible-operator-tfae, (g) \( \imp \) (a) applied to \( S \) with right inverse \( T(ST)^{-1} \) shows that \( S \) is invertible, and (f) \( \imp \) (a) applied to \( T \) with left inverse \( (ST)^{-1}S \) shows that \( T \) is invertible. Then \( TS \) is a composition of isomorphisms, hence an isomorphism by @thm-isomorphic-equivalence-relation.
+(a) The inverse \( (ST)^{-1} \) lies in \( \Lin{V} \) (@thm-inverse-is-linear), and \( (ST)(ST)^{-1} = \id_V = (ST)^{-1}(ST) \). By associativity (@thm-composition-linear (b)), \( S\bigl(T(ST)^{-1}\bigr) = \id_V \) and \( \bigl((ST)^{-1}S\bigr)T = \id_V \). By @thm-invertible-operator-tfae, (g) \( \imp \) (a) applied to \( S \) with right inverse \( T(ST)^{-1} \) shows that \( S \) is invertible, and (f) \( \imp \) (a) applied to \( T \) with left inverse \( (ST)^{-1}S \) shows that \( T \) is invertible. Then \( TS \) is a composition of isomorphisms, hence an isomorphism by @thm-isomorphic-equivalence-relation.
 
 (b) Let \( S = L \) and \( T = R \) be the left and right shifts of @exm-differentiation-integration-one-sided. Then \( ST = LR = \id \), which is invertible. But \( L \) is not injective and \( R \) is not surjective, so neither is invertible, and \( TS = RL \) sends \( (1, 0, 0, \dots) \) to \( \0 \), so it is not injective and not invertible. The proof of (a) breaks at the appeal to @thm-invertible-operator-tfae, which needs finite dimension.
 :::
