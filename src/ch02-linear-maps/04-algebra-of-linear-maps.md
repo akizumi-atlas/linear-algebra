@@ -17,11 +17,11 @@ Each is built from two simpler maps, the identity \( \id \) and differentiation 
 
 Let \( V \) and \( W \) be vector spaces over **the same field** \( F \). We write \( \Lin{V, W} \) for the set of **all** linear maps \( V \to W \), and \( \Lin{V} \coloneqq \Lin{V, V} \) for the set of linear operators on \( V \) (@def-linear-transformation). For \( S, T \in \Lin{V, W} \) and \( c \in F \), the **sum** \( S + T \) and the **scalar multiple** \( cT \) are the functions \( V \to W \) defined by
 \[
-(S + T)(\v) \coloneqq S\v + T\v, \qquad (cT)(\v) \coloneqq c\,(T\v) \qquad \text{for every } \v \in V .
+(S + T)(\elem{v}) \coloneqq S\elem{v} + T\elem{v}, \qquad (cT)(\elem{v}) \coloneqq c\,(T\elem{v}) \qquad \text{for every } \elem{v} \in V .
 \]
 :::
 
-As in @def-linear-transformation, we write \( T\v \) for \( T(\v) \) when no brackets are needed. In words: to evaluate \( S + T \) at \( \v \), evaluate both maps at \( \v \) and add the results **in \( W \)**; to evaluate \( cT \), evaluate \( T \) and scale the result in \( W \). The operations of \( V \) play no role in the definition. That is why \( S \) and \( T \) must have the **same codomain**: the sum \( S\v + T\v \) has to be computed in one space. Both maps must also be defined on the same \( V \).
+As in @def-linear-transformation, we write \( T\elem{v} \) for \( T(\elem{v}) \) when no brackets are needed. In words: to evaluate \( S + T \) at \( \elem{v} \), evaluate both maps at \( \elem{v} \) and add the results **in \( W \)**; to evaluate \( cT \), evaluate \( T \) and scale the result in \( W \). The operations of \( V \) play no role in the definition. That is why \( S \) and \( T \) must have the **same codomain**: the sum \( S\elem{v} + T\elem{v} \) has to be computed in one space. Both maps must also be defined on the same \( V \).
 
 We have used these operations before without naming them: the operations on \( F^X \) in @exm-vector-spaces (d) are defined by the same pointwise recipe, with values added in \( F \) instead of \( W \).
 
@@ -30,7 +30,7 @@ It turns out that the recipe never leaves the world of linear maps, and that \( 
 ::: {#thm-linear-maps-vector-space}
 [\( \Lin{V, W} \) Is a Vector Space]
 
-Let \( V \) and \( W \) be vector spaces over \( F \). If \( S, T \in \Lin{V, W} \) and \( c \in F \), then \( S + T \) and \( cT \) are linear. With the operations of @def-space-of-linear-maps, \( \Lin{V, W} \) is a vector space over \( F \). Its zero vector is the zero map \( \v \mapsto \0_W \), and the negative of \( T \) is \( (-1)T \colon \v \mapsto -T\v \).
+Let \( V \) and \( W \) be vector spaces over \( F \). If \( S, T \in \Lin{V, W} \) and \( c \in F \), then \( S + T \) and \( cT \) are linear. With the operations of @def-space-of-linear-maps, \( \Lin{V, W} \) is a vector space over \( F \). Its zero vector is the zero map \( \elem{v} \mapsto \elem{0}_W \), and the negative of \( T \) is \( (-1)T \colon \elem{v} \mapsto -T\elem{v} \).
 :::
 
 ::: {.idea}
@@ -38,22 +38,22 @@ There are two layers. The set \( W^V \) of **all** functions \( V \to W \), with
 :::
 
 ::: {.proof}
-Let \( W^V \) be the set of all functions \( V \to W \), with the operations of @def-space-of-linear-maps applied to arbitrary functions. The verification in @exm-vector-spaces (d) goes through word for word with \( W \) in place of \( F \): two functions \( V \to W \) are equal when they agree at every \( \v \in V \) (@def-function), and at each \( \v \) every axiom for \( W^V \) becomes the same axiom in \( W \), with zero function \( \v \mapsto \0_W \) and negative \( \v \mapsto -f(\v) \). Hence \( W^V \) is a vector space over \( F \), and \( \Lin{V, W} \subseteq W^V \). We apply @thm-subspace-test.
+Let \( W^V \) be the set of all functions \( V \to W \), with the operations of @def-space-of-linear-maps applied to arbitrary functions. The verification in @exm-vector-spaces (d) goes through word for word with \( W \) in place of \( F \): two functions \( V \to W \) are equal when they agree at every \( \elem{v} \in V \) (@def-function), and at each \( \elem{v} \) every axiom for \( W^V \) becomes the same axiom in \( W \), with zero function \( \elem{v} \mapsto \elem{0}_W \) and negative \( \elem{v} \mapsto -f(\elem{v}) \). Hence \( W^V \) is a vector space over \( F \), and \( \Lin{V, W} \subseteq W^V \). We apply @thm-subspace-test.
 
-(1) The zero map is linear: \( \0_W = \0_W + \0_W \) and \( \0_W = c\,\0_W \) by @thm-scalar-zero-vector. So \( \0 \in \Lin{V, W} \).
+(1) The zero map is linear: \( \elem{0}_W = \elem{0}_W + \elem{0}_W \) and \( \elem{0}_W = c\,\elem{0}_W \) by @thm-scalar-zero-vector. So \( \elem{0} \in \Lin{V, W} \).
 
-(2) Let \( S, T \in \Lin{V, W} \), \( \u, \v \in V \) and \( a \in F \). By the definition of \( S + T \), the linearity of \( S \) and \( T \), and the axioms of \( W \),
+(2) Let \( S, T \in \Lin{V, W} \), \( \elem{u}, \elem{v} \in V \) and \( a \in F \). By the definition of \( S + T \), the linearity of \( S \) and \( T \), and the axioms of \( W \),
 \[
-(S + T)(\u + \v) = S\u + S\v + T\u + T\v = (S + T)\u + (S + T)\v,
+(S + T)(\elem{u} + \elem{v}) = S\elem{u} + S\elem{v} + T\elem{u} + T\elem{v} = (S + T)\elem{u} + (S + T)\elem{v},
 \]
 \[
-(S + T)(a\v) = aS\v + aT\v = a\,(S\v + T\v) = a\,(S + T)\v .
+(S + T)(a\elem{v}) = aS\elem{v} + aT\elem{v} = a\,(S\elem{v} + T\elem{v}) = a\,(S + T)\elem{v} .
 \]
 So \( S + T \in \Lin{V, W} \).
 
-(3) Let \( c \in F \) and \( T \in \Lin{V, W} \). Then \( (cT)(\u + \v) = c\,(T\u + T\v) = (cT)\u + (cT)\v \), and \( (cT)(a\v) = c\,(aT\v) = (ca)T\v = (ac)T\v = a\,(cT)\v \), using the axioms of \( W \) and commutativity of multiplication in \( F \). So \( cT \in \Lin{V, W} \).
+(3) Let \( c \in F \) and \( T \in \Lin{V, W} \). Then \( (cT)(\elem{u} + \elem{v}) = c\,(T\elem{u} + T\elem{v}) = (cT)\elem{u} + (cT)\elem{v} \), and \( (cT)(a\elem{v}) = c\,(aT\elem{v}) = (ca)T\elem{v} = (ac)T\elem{v} = a\,(cT)\elem{v} \), using the axioms of \( W \) and commutativity of multiplication in \( F \). So \( cT \in \Lin{V, W} \).
 
-By @thm-subspace-test, \( \Lin{V, W} \) is a subspace of \( W^V \), hence a vector space over \( F \) with the same zero and negatives. The negative of \( T \) in \( W^V \) is \( \v \mapsto -T\v = (-1)T\v \), by @thm-negation-scalar. This proves the theorem.
+By @thm-subspace-test, \( \Lin{V, W} \) is a subspace of \( W^V \), hence a vector space over \( F \) with the same zero and negatives. The negative of \( T \) in \( W^V \) is \( \elem{v} \mapsto -T\elem{v} = (-1)T\elem{v} \), by @thm-negation-scalar. This proves the theorem.
 :::
 
 The step that used commutativity of \( F \) is worth a second look: \( cT \) is linear because \( c \) can be moved past the scalar \( a \). This is one place where "\( F \) is a field" is used silently.
@@ -61,26 +61,26 @@ The step that used commutativity of \( F \) is worth a second look: \( cT \) is 
 ::: {#exm-sum-of-matrix-maps}
 [Sums of Matrix Maps and Other First Examples]
 
-For \( \A \in M_{m \times n}(F) \), write \( T_\A \colon F^n \to F^m \), \( \x \mapsto \A\x \), for the matrix map of @exm-matrix-transformation.
+For \( \A \in M_{m \times n}(F) \), write \( T_\A \colon F^n \to F^m \), \( \cvec{x} \mapsto \A\cvec{x} \), for the matrix map of @exm-matrix-transformation.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( T_\A + T_\B = T_{\A + \B} \) and \( cT_\A = T_{c\A} \) for \( \A, \B \in M_{m \times n}(F) \) and \( c \in F \).
-2. Describe \( \Lin{V, W} \) when \( V = \{\0\} \), and when \( W = \{\0\} \).
+2. Describe \( \Lin{V, W} \) when \( V = \{\elem{0}\} \), and when \( W = \{\elem{0}\} \).
 3. On \( \nR[x]_{\le 2} \), write \( T(p) = p' - 2p \) in terms of \( \id \) and \( D \), and compute \( T(1 + x^2) \).
 :::
 :::
 
 ::: {.solution}
-(a) Let \( \x \in F^n \). By @def-space-of-linear-maps and distributivity (@thm-matrix-multiplication-properties),
+(a) Let \( \cvec{x} \in F^n \). By @def-space-of-linear-maps and distributivity (@thm-matrix-multiplication-properties),
 \[
 \begin{aligned}
-(T_\A + T_\B)(\x) &= \A\x + \B\x = (\A + \B)\x = T_{\A + \B}(\x), \\
-(cT_\A)(\x) &= c(\A\x) = (c\A)\x = T_{c\A}(\x).
+(T_\A + T_\B)(\cvec{x}) &= \A\cvec{x} + \B\cvec{x} = (\A + \B)\cvec{x} = T_{\A + \B}(\cvec{x}), \\
+(cT_\A)(\cvec{x}) &= c(\A\cvec{x}) = (c\A)\cvec{x} = T_{c\A}(\cvec{x}).
 \end{aligned}
 \]
-The maps agree at every \( \x \), so they are equal. So adding and scaling matrix maps is adding and scaling matrices.
+The maps agree at every \( \cvec{x} \), so they are equal. So adding and scaling matrix maps is adding and scaling matrices.
 
-(b) If \( V = \{\0\} \), a linear map must send \( \0 \) to \( \0_W \), so the zero map is the **only** element: \( \Lin{\{\0\}, W} = \{0\} \). If \( W = \{\0\} \), every function \( V \to \{\0\} \) is the zero map, and it is linear, so again \( \Lin{V, \{\0\}} = \{0\} \). These degenerate cases matter because formulas like "\( \dim \Lin{V, W} = \dim V \cdot \dim W \)", which we prove in Chapter 4, must give \( 0 \) here, and they do.
+(b) If \( V = \{\elem{0}\} \), a linear map must send \( \elem{0} \) to \( \elem{0}_W \), so the zero map is the **only** element: \( \Lin{\{\elem{0}\}, W} = \{0\} \). If \( W = \{\elem{0}\} \), every function \( V \to \{\elem{0}\} \) is the zero map, and it is linear, so again \( \Lin{V, \{\elem{0}\}} = \{0\} \). These degenerate cases matter because formulas like "\( \dim \Lin{V, W} = \dim V \cdot \dim W \)", which we prove in Chapter 4, must give \( 0 \) here, and they do.
 
 (c) \( T = D - 2\id \), which is linear by @thm-linear-maps-vector-space. With \( p = 1 + x^2 \), \( p' = 2x \), so \( T(p) = 2x - 2 - 2x^2 \).
 :::
@@ -92,7 +92,7 @@ Here is a non-example by minimal change. Keep \( D \) on \( \nR[x]_{\le 2} \), b
 Addition makes \( \Lin{V, W} \) a vector space, but the operation that really matters for maps is doing one after another. For functions, Chapter 0 wrote this as \( S \circ T \) (@def-composition). For linear maps we drop the circle.
 
 ::: {.remark}
-**Notation.** For \( T \in \Lin{U, V} \) and \( S \in \Lin{V, W} \), we write \( ST \coloneqq S \circ T \colon U \to W \), so \( (ST)\u = S(T\u) \). **The map written on the right acts first.** For an operator \( T \in \Lin{V} \), \( T^2 = TT \) means "apply \( T \) twice", never "square the output".
+**Notation.** For \( T \in \Lin{U, V} \) and \( S \in \Lin{V, W} \), we write \( ST \coloneqq S \circ T \colon U \to W \), so \( (ST)\elem{u} = S(T\elem{u}) \). **The map written on the right acts first.** For an operator \( T \in \Lin{V} \), \( T^2 = TT \) means "apply \( T \) twice", never "square the output".
 :::
 
 Is \( ST \) linear, and how does composition interact with the sum? It turns out that composition behaves like a multiplication: associative, with identities, and distributive over addition on both sides.
@@ -122,22 +122,22 @@ Parts (b) and (c) hold for all functions, so there is nothing new to do. Part (a
 :::
 
 ::: {.proof}
-(a) Let \( \u, \u' \in U \) and \( a \in F \). Since \( T \) and then \( S \) are linear,
+(a) Let \( \elem{u}, \elem{u}' \in U \) and \( a \in F \). Since \( T \) and then \( S \) are linear,
 \[
-ST(\u + \u') = S(T\u + T\u') = ST\u + ST\u', \qquad ST(a\u) = S(aT\u) = a\,ST\u .
+ST(\elem{u} + \elem{u}') = S(T\elem{u} + T\elem{u}') = ST\elem{u} + ST\elem{u}', \qquad ST(a\elem{u}) = S(aT\elem{u}) = a\,ST\elem{u} .
 \]
 
 (b) and (c) hold for arbitrary functions, by @thm-composition-associative and the observation after @def-identity-function.
 
-(d) Each side is a function \( U \to W \), so we compare values at \( \u \in U \). By @def-space-of-linear-maps,
+(d) Each side is a function \( U \to W \), so we compare values at \( \elem{u} \in U \). By @def-space-of-linear-maps,
 \[
-(S_1 + S_2)T\u = S_1(T\u) + S_2(T\u) = (S_1T + S_2T)\u,
+(S_1 + S_2)T\elem{u} = S_1(T\elem{u}) + S_2(T\elem{u}) = (S_1T + S_2T)\elem{u},
 \]
 with no linearity used. Next, since \( S \) is linear,
 \[
-S(T_1 + T_2)\u = S(T_1\u + T_2\u) = ST_1\u + ST_2\u = (ST_1 + ST_2)\u .
+S(T_1 + T_2)\elem{u} = S(T_1\elem{u} + T_2\elem{u}) = ST_1\elem{u} + ST_2\elem{u} = (ST_1 + ST_2)\elem{u} .
 \]
-Finally \( (cS)(T\u) = c\,(ST\u) \) by definition, and \( S(cT\u) = c\,(ST\u) \) because \( S \) is linear. This proves the theorem.
+Finally \( (cS)(T\elem{u}) = c\,(ST\elem{u}) \) by definition, and \( S(cT\elem{u}) = c\,(ST\elem{u}) \) because \( S \) is linear. This proves the theorem.
 :::
 
 In short, \( \Lin{V} \) carries a vector space structure and a multiplication (composition) that is associative, has the unit \( \id_V \), distributes over addition, and lets scalars move freely through products. A vector space with such a multiplication is called an **algebra** over \( F \); \( M_n(F) \) is the other algebra we know (@thm-matrix-multiplication-properties). The two will turn out to be the same algebra in disguise when we write operators as matrices in Chapter 4.
@@ -153,7 +153,7 @@ In \( PR \) the rotation acts first:
 \[
 PR(x, y) = P(-y, x) = (-y, 0), \qquad RP(x, y) = R(x, 0) = (0, x).
 \]
-At \( (1, 0) \): \( PR(1, 0) = (0, 0) \), while \( RP(1, 0) = (0, 1) \). So \( PR \neq RP \). Geometrically, \( PR \) rotates \( \e_1 \) onto the \( y \)-axis and then squashes it to \( \0 \); \( RP \) leaves \( \e_1 \) alone under the projection and then rotates it to \( \e_2 \). In matrix form, \( P = T_{\A} \) and \( R = T_{\B} \) with \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), and indeed \( \A\B = \begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix} \neq \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \B\A \).
+At \( (1, 0) \): \( PR(1, 0) = (0, 0) \), while \( RP(1, 0) = (0, 1) \). So \( PR \neq RP \). Geometrically, \( PR \) rotates \( \cvec{e}_1 \) onto the \( y \)-axis and then squashes it to \( \cvec{0} \); \( RP \) leaves \( \cvec{e}_1 \) alone under the projection and then rotates it to \( \cvec{e}_2 \). In matrix form, \( P = T_{\A} \) and \( R = T_{\B} \) with \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), and indeed \( \A\B = \begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix} \neq \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \B\A \).
 :::
 
 ::: {.warning}
@@ -238,11 +238,11 @@ Let \( n \ge 0 \) and let \( D \in \Lin{F[x]_{\le n}} \) be (formal) differentia
 :::
 
 ::: {.solution}
-For \( 0 \le k \le n \), \( D(x^k) = kx^{k-1} \) if \( k \ge 1 \) and \( D(1) = 0 \). So \( D \) sends each \( x^k \) to a scalar multiple of \( x^{k-1} \), or to \( 0 \) when \( k = 0 \). Applying this \( k + 1 \) times, \( D^{k+1}(x^k) \) is a scalar multiple of \( D(1) = 0 \), so \( D^{k+1}(x^k) = 0 \). Since \( k \le n \), also \( D^{n+1}(x^k) = D^{n-k}\bigl(D^{k+1}(x^k)\bigr) = D^{n-k}(\0) = \0 \), by @thm-polynomial-of-operator-properties (a).
+For \( 0 \le k \le n \), \( D(x^k) = kx^{k-1} \) if \( k \ge 1 \) and \( D(1) = 0 \). So \( D \) sends each \( x^k \) to a scalar multiple of \( x^{k-1} \), or to \( 0 \) when \( k = 0 \). Applying this \( k + 1 \) times, \( D^{k+1}(x^k) \) is a scalar multiple of \( D(1) = 0 \), so \( D^{k+1}(x^k) = 0 \). Since \( k \le n \), also \( D^{n+1}(x^k) = D^{n-k}\bigl(D^{k+1}(x^k)\bigr) = D^{n-k}(\elem{0}) = \elem{0} \), by @thm-polynomial-of-operator-properties (a).
 
 Now let \( p = a_0 + a_1x + \dots + a_nx^n \). Since \( D^{n+1} \) is linear, @thm-linear-combination gives
 \[
-D^{n+1}(p) = a_0D^{n+1}(1) + a_1D^{n+1}(x) + \dots + a_nD^{n+1}(x^n) = \0 .
+D^{n+1}(p) = a_0D^{n+1}(1) + a_1D^{n+1}(x) + \dots + a_nD^{n+1}(x^n) = \elem{0} .
 \]
 Hence \( D^{n+1} = 0 \).
 
@@ -296,7 +296,7 @@ Polynomial relations such as \( P^2 = P \), \( R^2 = -\id \) and \( D^{n+1} = 0 
 :::
 
 ::: {.solution}
-(a) \( (S + T)(\v) = S\v + T\v \) and \( (cT)(\v) = c\,T\v \) for every \( \v \in V \) (@def-space-of-linear-maps). The sum \( S\v + T\v \) must be computed in a single vector space, so both values must lie in the same \( W \).
+(a) \( (S + T)(\elem{v}) = S\elem{v} + T\elem{v} \) and \( (cT)(\elem{v}) = c\,T\elem{v} \) for every \( \elem{v} \in V \) (@def-space-of-linear-maps). The sum \( S\elem{v} + T\elem{v} \) must be computed in a single vector space, so both values must lie in the same \( W \).
 
 (b) False. In @exm-rotation-projection-dont-commute, \( PR(1, 0) = (0, 0) \) but \( RP(1, 0) = (0, 1) \).
 
@@ -342,7 +342,7 @@ where the first equality is @def-polynomial-of-operator, \( S^{k+1} = S^kS \).
 
 Let \( U \) be a subspace of \( V \), and let
 \[
-\mathcal{A}_U \coloneqq \{ T \in \Lin{V} : T\u \in U \text{ for every } \u \in U \} .
+\mathcal{A}_U \coloneqq \{ T \in \Lin{V} : T\elem{u} \in U \text{ for every } \elem{u} \in U \} .
 \]
 Prove that \( \mathcal{A}_U \) is a subspace of \( \Lin{V} \), that \( \id_V \in \mathcal{A}_U \), and that \( ST \in \mathcal{A}_U \) whenever \( S, T \in \mathcal{A}_U \).
 :::
@@ -350,13 +350,13 @@ Prove that \( \mathcal{A}_U \) is a subspace of \( \Lin{V} \), that \( \id_V \in
 ::: {.solution}
 We use @thm-subspace-test in the vector space \( \Lin{V} \) (@thm-linear-maps-vector-space).
 
-(1) The zero map sends every \( \u \in U \) to \( \0 \), and \( \0 \in U \) because \( U \) is a subspace. So \( 0 \in \mathcal{A}_U \).
+(1) The zero map sends every \( \elem{u} \in U \) to \( \elem{0} \), and \( \elem{0} \in U \) because \( U \) is a subspace. So \( 0 \in \mathcal{A}_U \).
 
-(2) Let \( S, T \in \mathcal{A}_U \) and \( \u \in U \). Then \( S\u \in U \) and \( T\u \in U \), so \( (S + T)\u = S\u + T\u \in U \), since \( U \) is closed under addition. Therefore \( S + T \in \mathcal{A}_U \).
+(2) Let \( S, T \in \mathcal{A}_U \) and \( \elem{u} \in U \). Then \( S\elem{u} \in U \) and \( T\elem{u} \in U \), so \( (S + T)\elem{u} = S\elem{u} + T\elem{u} \in U \), since \( U \) is closed under addition. Therefore \( S + T \in \mathcal{A}_U \).
 
-(3) Let \( c \in F \) and \( T \in \mathcal{A}_U \). For \( \u \in U \), \( (cT)\u = c\,T\u \in U \), since \( U \) is closed under scalar multiplication. Therefore \( cT \in \mathcal{A}_U \).
+(3) Let \( c \in F \) and \( T \in \mathcal{A}_U \). For \( \elem{u} \in U \), \( (cT)\elem{u} = c\,T\elem{u} \in U \), since \( U \) is closed under scalar multiplication. Therefore \( cT \in \mathcal{A}_U \).
 
-Hence \( \mathcal{A}_U \) is a subspace of \( \Lin{V} \). Next, \( \id_V\u = \u \in U \) for every \( \u \in U \), so \( \id_V \in \mathcal{A}_U \). Finally let \( S, T \in \mathcal{A}_U \) and \( \u \in U \). Then \( T\u \in U \), and applying the hypothesis on \( S \) to the vector \( T\u \in U \) gives \( ST\u = S(T\u) \in U \). This shows \( ST \in \mathcal{A}_U \).
+Hence \( \mathcal{A}_U \) is a subspace of \( \Lin{V} \). Next, \( \id_V\elem{u} = \elem{u} \in U \) for every \( \elem{u} \in U \), so \( \id_V \in \mathcal{A}_U \). Finally let \( S, T \in \mathcal{A}_U \) and \( \elem{u} \in U \). Then \( T\elem{u} \in U \), and applying the hypothesis on \( S \) to the vector \( T\elem{u} \in U \) gives \( ST\elem{u} = S(T\elem{u}) \in U \). This shows \( ST \in \mathcal{A}_U \).
 :::
 
 ::: {#exr-algebra-of-linear-maps-b3}
@@ -396,7 +396,7 @@ Let \( F \) be a field, let \( D \in \Lin{F[x]} \) be formal differentiation, \(
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( DS - SD = \id \).
-2. Let \( T \in \Lin{F^n, F^m} \). Prove that \( T = T_\A \), where \( \A \in M_{m \times n}(F) \) is the matrix with columns \( T\e_1, \dots, T\e_n \).
+2. Let \( T \in \Lin{F^n, F^m} \). Prove that \( T = T_\A \), where \( \A \in M_{m \times n}(F) \) is the matrix with columns \( T\cvec{e}_1, \dots, T\cvec{e}_n \).
 3. Now suppose that \( F \) has **characteristic \( 0 \)** (@def-characteristic), and let \( n \ge 1 \). Deduce that there are no operators \( D', S' \in \Lin{F^n} \) with \( D'S' - S'D' = \id \).
 4. Show that the assumption on the characteristic in (c) cannot be dropped.
 :::
@@ -411,17 +411,17 @@ Let \( F \) be a field, let \( D \in \Lin{F[x]} \) be formal differentiation, \(
 \]
 Every \( p \in F[x] \) is a finite combination \( p = \sum_k a_kx^k \), so by @thm-linear-combination, \( (DS - SD)(p) = \sum_k a_k(DS - SD)(x^k) = \sum_k a_kx^k = p \). Hence \( DS - SD = \id \).
 
-(b) Let \( \x = (x_1, \dots, x_n) = x_1\e_1 + \dots + x_n\e_n \in F^n \). By @thm-linear-combination and @thm-matrix-times-vector-columns,
+(b) Let \( \cvec{x} = (x_1, \dots, x_n) = x_1\cvec{e}_1 + \dots + x_n\cvec{e}_n \in F^n \). By @thm-linear-combination and @thm-matrix-times-vector-columns,
 \[
-T\x = x_1T\e_1 + \dots + x_nT\e_n = \A\x = T_\A(\x).
+T\cvec{x} = x_1T\cvec{e}_1 + \dots + x_nT\cvec{e}_n = \A\cvec{x} = T_\A(\cvec{x}).
 \]
-Since \( \x \) was arbitrary, \( T = T_\A \).
+Since \( \cvec{x} \) was arbitrary, \( T = T_\A \).
 
-(c) Suppose, for a contradiction, that \( D', S' \in \Lin{F^n} \) satisfy \( D'S' - S'D' = \id \). By (b), \( D' = T_\A \) and \( S' = T_\B \) for some \( \A, \B \in M_n(F) \), and \( \id = T_{\I_n} \). By associativity of matrix multiplication, \( T_\A T_\B(\x) = \A(\B\x) = (\A\B)\x \), so \( T_\A T_\B = T_{\A\B} \), and similarly \( T_\B T_\A = T_{\B\A} \). With @exm-sum-of-matrix-maps (a),
+(c) Suppose, for a contradiction, that \( D', S' \in \Lin{F^n} \) satisfy \( D'S' - S'D' = \id \). By (b), \( D' = T_\A \) and \( S' = T_\B \) for some \( \A, \B \in M_n(F) \), and \( \id = T_{\I_n} \). By associativity of matrix multiplication, \( T_\A T_\B(\cvec{x}) = \A(\B\cvec{x}) = (\A\B)\cvec{x} \), so \( T_\A T_\B = T_{\A\B} \), and similarly \( T_\B T_\A = T_{\B\A} \). With @exm-sum-of-matrix-maps (a),
 \[
 T_{\A\B - \B\A} = T_\A T_\B - T_\B T_\A = \id = T_{\I_n} .
 \]
-Evaluating at \( \e_j \) gives equal \( j \)-th columns (@thm-matrix-times-vector-columns), so \( \A\B - \B\A = \I_n \). Taking traces and using @thm-trace-properties,
+Evaluating at \( \cvec{e}_j \) gives equal \( j \)-th columns (@thm-matrix-times-vector-columns), so \( \A\B - \B\A = \I_n \). Taking traces and using @thm-trace-properties,
 \[
 n \cdot 1 = \tr \I_n = \tr(\A\B) - \tr(\B\A) = 0 .
 \]
@@ -441,7 +441,7 @@ Let \( S, T \in \Lin{V} \).
 3. Show that (b) fails without \( ST = TS \): give nilpotent \( S, T \in \Lin{\nR^2} \) such that \( S + T \) is not nilpotent.
 :::
 
-*Hint: for (c), try maps that send one standard basis vector to the other and the other to \( \0 \).*
+*Hint: for (c), try maps that send one standard basis vector to the other and the other to \( \cvec{0} \).*
 :::
 
 ::: {.solution}

@@ -18,7 +18,7 @@ Nothing in this chapter needs Chapter 3. Linear systems, row reduction and the r
 
 ## Named moves
 
-- **Injective via the kernel.** To show \( T \) is injective, show that \( T\v = \0 \) forces \( \v = \0 \). One quantifier instead of two.
+- **Injective via the kernel.** To show \( T \) is injective, show that \( T\elem{v} = \elem{0} \) forces \( \elem{v} = \elem{0} \). One quantifier instead of two.
 - **Count instead of check.** When \( \dim V = \dim W \) is finite, injective, surjective and bijective are the same property; check whichever is easier, usually the kernel.
 - **Basis of the kernel, then extend.** Take a basis of the smaller space, extend it to the whole, claim the added vectors do the remaining work, and count. This proves Rank–Nullity, and it proved the dimension formula for sums before it.
 - **One equation is enough.** Between spaces of equal finite dimension, \( ST = \id \) alone makes both maps invertible — the counting move again, in disguise.
