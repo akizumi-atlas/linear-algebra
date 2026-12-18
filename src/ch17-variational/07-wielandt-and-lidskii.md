@@ -25,11 +25,11 @@ and the obstruction is visible in the proof of Weyl's inequality. That proof fin
 \qquad
 \sum_{j}\inner{\B\x_j}{\x_j} \ \le\ \sum_j\lambda_{i_j}(\B) .
 \]
-The first requirement is easy to meet: it will hold whenever each \( \x_j \) lies in the span \( W_j \) of the top \( i_j \) eigenvectors of \( \A \). Those spans are nested, \( W_1 \subset W_2 \subset \dots \subset W_k \), and from \( \B \)'s point of view they are an arbitrary nested chain of subspaces. The second requirement is then a question about \( \B \) alone: **inside any nested chain of subspaces of these dimensions, is there an orthonormal list whose sum for \( \B \) is small?** Wielandt's theorem answers yes, and the chain needs a name.
+The first requirement is easy to meet: it will hold whenever each \( \x_j \) lies in the span \( W_j \) of the top \( i_j \) eigenvectors of \( \A \). Those spans are nested, \( W_1 \subseteq W_2 \subseteq \dots \subseteq W_k \), and from \( \B \)'s point of view they are an arbitrary nested chain of subspaces. The second requirement is then a question about \( \B \) alone: **inside any nested chain of subspaces of these dimensions, is there an orthonormal list whose sum for \( \B \) is small?** Wielandt's theorem answers yes, and the chain needs a name.
 
 ## Flags and adapted lists
 
-Chapter 9 §07 called a chain \( U_1 \subset U_2 \subset \dots \subset U_n = V \) with \( \dim U_k = k \) a **flag**, and a basis whose first \( k \) members span \( U_k \) a basis adapted to it. We need chains that skip dimensions, and lists that meet each member of the chain once.
+Chapter 9 §07 called a chain \( U_1 \subseteq U_2 \subseteq \dots \subseteq U_n = V \) with \( \dim U_k = k \) a **flag**, and a basis whose first \( k \) members span \( U_k \) a basis adapted to it. We need chains that skip dimensions, and lists that meet each member of the chain once.
 
 *A flag of type \( (i_1, \dots, i_k) \) is a nested chain of subspaces with prescribed dimensions; an adapted list takes its \( j \)-th vector from the \( j \)-th subspace and is orthonormal.*
 
@@ -56,12 +56,12 @@ Four cases to keep in mind.
 - **The eigenflag.** Let \( (\u_1, \dots, \u_n) \) be an orthonormal basis of \( F^n \) with \( \A\u_p = \lambda_p(\A)\u_p \), and put \( W_j = \Span(\u_1, \dots, \u_{i_j}) \). This is a flag of type \( (i_1, \dots, i_k) \), and \( (\u_{i_1}, \dots, \u_{i_k}) \) is adapted to it, since \( \u_{i_j} \) is among the vectors spanning \( W_j \).
 - **The degenerate case \( k = n \).** Then \( i_j = j \) is forced, \( W_n = F^n \), and an adapted list is an orthonormal basis of \( F^n \) whose first \( j \) vectors span \( W_j \).
 
-A minimal change breaks adaptedness. For the eigenflag of type \( (1, 3) \) in \( F^3 \), namely \( \Span(\u_1) \subset F^3 \), the list \( (\u_1, \u_3) \) is adapted. Swap the two vectors to get \( (\u_3, \u_1) \). It is still orthonormal and its members still lie in \( W_2 = F^3 \), but the clause \( \x_1 \in W_1 \) fails: \( \u_3 \notin \Span(\u_1) \).
+A minimal change breaks adaptedness. For the eigenflag of type \( (1, 3) \) in \( F^3 \), namely \( \Span(\u_1) \subseteq F^3 \), the list \( (\u_1, \u_3) \) is adapted. Swap the two vectors to get \( (\u_3, \u_1) \). It is still orthonormal and its members still lie in \( W_2 = F^3 \), but the clause \( \x_1 \in W_1 \) fails: \( \u_3 \notin \Span(\u_1) \).
 
 Why this definition? Orthonormality is what makes \( \sum_j \inner{\A\x_j}{\x_j} \) the trace of a compression, which is what @thm-ky-fan controls. The nesting will let us orthonormalize a list by Gram–Schmidt without moving any vector out of its own subspace, since Gram–Schmidt keeps the \( j \)-th vector in the span of the first \( j \).
 
 ::: {.check}
-In \( \nR^3 \), take the flag \( W_1 = \Span(\e_1) \subset W_2 = \Span(\e_1, \e_2, \e_3) \), of type \( (1, 3) \). Which of these lists are adapted to it: (a) \( (\e_1, \e_3) \); (b) \( (\e_3, \e_1) \); (c) \( (\e_1, \e_1 + \e_2) \); (d) \( (-\e_1, \tfrac{1}{\sqrt2}(\e_2 - \e_3)) \)?
+In \( \nR^3 \), take the flag \( W_1 = \Span(\e_1) \subseteq W_2 = \Span(\e_1, \e_2, \e_3) \), of type \( (1, 3) \). Which of these lists are adapted to it: (a) \( (\e_1, \e_3) \); (b) \( (\e_3, \e_1) \); (c) \( (\e_1, \e_1 + \e_2) \); (d) \( (-\e_1, \tfrac{1}{\sqrt2}(\e_2 - \e_3)) \)?
 :::
 
 ::: {.solution}
@@ -211,14 +211,14 @@ Call that minimum \( v(\cW) \). By (a), some adapted list has sum \( \le \sum_j\
 **Where the analysis went.** Parts (a) and (b) are pure algebra: a dimension count, Gram–Schmidt, and Courant–Fischer for a small matrix. The only analytic input is in Step 4, facts (A3) and (A4) of Chapter 16's introduction. This is the first time in the chapter that an item of that list is used rather than merely mentioned, and it is used only so that the word "min" in (c) refers to a value that is attained. Every later *result* in this section uses (a) and (b) alone, so no later result depends on analysis; only the exercises that quote (c), such as A1(b), lean on the attained minimum.
 :::
 
-Two index sets give back what we already have. For \( k = 1 \) a flag is a single subspace \( W \) of dimension \( i_1 \), an adapted list is a unit vector \( \x \in W \), and \( \inner{\A\x}{\x} = R_{\A}(\x) \). So (c) reads \( \lambda_{i_1}(\A) = \max_{\dim W = i_1}\min_{\0\ne\x\in W}R_{\A}(\x) \), the max–min line of @thm-courant-fischer. For the initial segment \( (1, \dots, k) \), an adapted list is an orthonormal basis of the \( k \)-dimensional \( W_k \), and conversely every orthonormal basis \( (\x_1, \dots, \x_k) \) of a \( k \)-dimensional subspace is adapted to the flag \( \Span(\x_1) \subset \Span(\x_1, \x_2) \subset \dots \). The sum \( \sum_j\inner{\A\x_j}{\x_j} \) is the trace of the compression to \( W_k \). That trace does not depend on the orthonormal basis, because §06 showed that a change of orthonormal basis changes the compression by a unitary similarity. So the inner minimum is constant, and (c) says that \( \sum_{j\le k}\lambda_j(\A) \) is the largest trace of a compression to a \( k \)-dimensional subspace, which is @thm-ky-fan. What is new is everything in between: index sets with gaps, such as \( (2, 4) \), and index sets that do not start at \( 1 \).
+Two index sets give back what we already have. For \( k = 1 \) a flag is a single subspace \( W \) of dimension \( i_1 \), an adapted list is a unit vector \( \x \in W \), and \( \inner{\A\x}{\x} = R_{\A}(\x) \). So (c) reads \( \lambda_{i_1}(\A) = \max_{\dim W = i_1}\min_{\0\ne\x\in W}R_{\A}(\x) \), the max–min line of @thm-courant-fischer. For the initial segment \( (1, \dots, k) \), an adapted list is an orthonormal basis of the \( k \)-dimensional \( W_k \), and conversely every orthonormal basis \( (\x_1, \dots, \x_k) \) of a \( k \)-dimensional subspace is adapted to the flag \( \Span(\x_1) \subseteq \Span(\x_1, \x_2) \subseteq \dots \). The sum \( \sum_j\inner{\A\x_j}{\x_j} \) is the trace of the compression to \( W_k \). That trace does not depend on the orthonormal basis, because §06 showed that a change of orthonormal basis changes the compression by a unitary similarity. So the inner minimum is constant, and (c) says that \( \sum_{j\le k}\lambda_j(\A) \) is the largest trace of a compression to a \( k \)-dimensional subspace, which is @thm-ky-fan. What is new is everything in between: index sets with gaps, such as \( (2, 4) \), and index sets that do not start at \( 1 \).
 
 ::: {#exm-wielandt-selection}
 [The selection at work, and why it is needed]
 
 Let \( \A = \diag(4, 2, 1, -1) \in M_4(\nR) \), take the index set \( (2, 4) \), and take the flag
 \[
-W_1 = \Span\bigl((1,1,0,0),\ \e_4\bigr) \ \subset\ W_2 = \nR^4 ,
+W_1 = \Span\bigl((1,1,0,0),\ \e_4\bigr) \ \subseteq\ W_2 = \nR^4 ,
 \]
 of type \( (2, 4) \). Show that the naive attempt, choosing \( \x_j \in W_j \cap L_{i_j} \) for each \( j \) separately, cannot produce an adapted list. Then follow the proof of part (a) to produce one with sum at most \( \lambda_2(\A) + \lambda_4(\A) \).
 :::
@@ -415,10 +415,10 @@ Courant–Fischer turned each eigenvalue into an optimization that two matrices 
 :::: {#exr-wielandt-and-lidskii-b1}
 [B1: Running the selection]
 
-Let \( \A = \diag(4, 1, -1) \in M_3(\nR) \), take the index set \( (1, 3) \), and let \( \cW \) be the flag \( W_1 = \Span\bigl((1,1,1)\bigr) \subset W_2 = \nR^3 \).
+Let \( \A = \diag(4, 1, -1) \in M_3(\nR) \), take the index set \( (1, 3) \), and let \( \cW \) be the flag \( W_1 = \Span\bigl((1,1,1)\bigr) \subseteq W_2 = \nR^3 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Compute \( \lambda_1(\A) + \lambda_3(\A) \), and show directly that every list adapted to the eigenflag \( \Span(\e_1) \subset \nR^3 \) has sum at least this number.
+1. Compute \( \lambda_1(\A) + \lambda_3(\A) \), and show directly that every list adapted to the eigenflag \( \Span(\e_1) \subseteq \nR^3 \) has sum at least this number.
 2. Follow the proof of @thm-wielandt-minimax (a) for \( \cW \): find \( J(W_1) \) and \( J(W_2) \), select \( \x_1, \x_2 \), apply Gram–Schmidt, and compute \( \sum_j\inner{\A\y_j}{\y_j} \).
 3. Compute the compression \( \B \) of \( \A \) to \( \Span(\y_1, \y_2) \) and its eigenvalues, and check \( \lambda_j(\B) \le \lambda_{i_j}(\A) \) for \( j = 1, 2 \).
 4. Find the minimum of \( \sum_j\inner{\A\x_j}{\x_j} \) over all lists adapted to \( \cW \). Is it the value found in (b)?
@@ -426,7 +426,7 @@ Let \( \A = \diag(4, 1, -1) \in M_3(\nR) \), take the index set \( (1, 3) \), an
 ::::
 
 ::: {.solution}
-(a) The eigenvalues are \( 4, 1, -1 \) with eigenvectors \( \e_1, \e_2, \e_3 \), so \( \lambda_1 + \lambda_3 = 3 \), and \( \Span(\e_1) \subset \nR^3 \) is the eigenflag of type \( (1, 3) \). An adapted list has \( \x_1 = \pm\e_1 \), the unit vectors of the line, so \( \inner{\A\x_1}{\x_1} = 4 \). Its \( \x_2 \) is a unit vector orthogonal to \( \e_1 \), so \( \x_2 = (0, b, c) \) with \( b^2 + c^2 = 1 \), and \( \inner{\A\x_2}{\x_2} = b^2 - c^2 \ge -1 \). The sum is at least \( 4 - 1 = 3 \), with equality at \( \x_2 = \pm\e_3 \), as part (b) of the theorem says.
+(a) The eigenvalues are \( 4, 1, -1 \) with eigenvectors \( \e_1, \e_2, \e_3 \), so \( \lambda_1 + \lambda_3 = 3 \), and \( \Span(\e_1) \subseteq \nR^3 \) is the eigenflag of type \( (1, 3) \). An adapted list has \( \x_1 = \pm\e_1 \), the unit vectors of the line, so \( \inner{\A\x_1}{\x_1} = 4 \). Its \( \x_2 \) is a unit vector orthogonal to \( \e_1 \), so \( \x_2 = (0, b, c) \) with \( b^2 + c^2 = 1 \), and \( \inner{\A\x_2}{\x_2} = b^2 - c^2 \ge -1 \). The sum is at least \( 4 - 1 = 3 \), with equality at \( \x_2 = \pm\e_3 \), as part (b) of the theorem says.
 
 (b) Here \( L_p = \Span(\e_p, \dots, \e_3) \). The line \( W_1 \) is spanned by \( \w = (1,1,1) \), whose first entry is non-zero, so \( W_1 \cap L_2 = \{\0\} \) and \( J(W_1) = \{1\} \). For \( W_2 = \nR^3 \), \( J(W_2) = \{1, 2, 3\} \). The greedy rule gives \( q_1 = 1 \) with \( \x_1 = \w \), and \( q_2 = \max\{2, 3\} = 3 \) with \( \x_2 = \e_3 \). The counts of Claim 4 hold: for \( j = 1 \), both \( q \)'s are \( \ge i_1 = 1 \); for \( j = 2 \), \( q_2 = 3 \ge i_2 = 3 \). Gram–Schmidt gives \( \y_1 = \tfrac{1}{\sqrt3}(1,1,1) \) and
 \[

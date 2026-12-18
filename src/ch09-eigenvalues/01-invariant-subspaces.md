@@ -334,7 +334,7 @@ acting on \( F^3 \), so \( \N\e_1 = \0 \), \( \N\e_2 = \e_1 \), \( \N\e_3 = \e_2
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that each \( W_j \) is \( \N \)-invariant.
 2. Let \( U \) be an \( \N \)-invariant subspace, and let \( j \) be the largest index such that some vector of \( U \) has a non-zero \( j \)-th entry (put \( j = 0 \) if \( U = \{\0\} \)). Prove that \( U = W_j \).
-3. Deduce that the \( \N \)-invariant subspaces are exactly \( W_0 \subset W_1 \subset W_2 \subset W_3 \), and that any two of them are comparable under inclusion.
+3. Deduce that the \( \N \)-invariant subspaces are exactly \( W_0 \subseteq W_1 \subseteq W_2 \subseteq W_3 \), and that any two of them are comparable under inclusion.
 :::
 
 *Hint: for (b), apply \( \N \) and \( \N^2 \) to a vector with non-zero \( j \)-th entry.*
@@ -353,7 +353,7 @@ acting on \( F^3 \), so \( \N\e_1 = \0 \), \( \N\e_2 = \e_1 \), \( \N\e_3 = \e_2
 
 In each case \( W_j \subseteq U \subseteq W_j \), so \( U = W_j \).
 
-(c) By (a) each \( W_j \) is invariant, and by (b) every invariant subspace is one of them. Since \( W_0 \subset W_1 \subset W_2 \subset W_3 \), any two are comparable. In particular \( \N \) has exactly one invariant line, \( W_1 \), and exactly one invariant plane, \( W_2 \). Contrast @exr-invariant-subspaces-b1, where \( \diag(1, 2) \) has two invariant lines (in the sense of @prp-one-dimensional-invariant), neither containing the other.
+(c) By (a) each \( W_j \) is invariant, and by (b) every invariant subspace is one of them. Since \( W_0 \subseteq W_1 \subseteq W_2 \subseteq W_3 \), any two are comparable. In particular \( \N \) has exactly one invariant line, \( W_1 \), and exactly one invariant plane, \( W_2 \). Contrast @exr-invariant-subspaces-b1, where \( \diag(1, 2) \) has two invariant lines (in the sense of @prp-one-dimensional-invariant), neither containing the other.
 :::
 
 :::: {#exr-invariant-subspaces-c2}

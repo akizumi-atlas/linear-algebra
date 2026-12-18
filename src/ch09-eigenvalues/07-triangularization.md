@@ -32,7 +32,7 @@ Write \( \mtx{T}{\sB}{\sB} = (a_{ij}) \), so that \( T\v_j = \sum_i a_{ij}\v_i \
 Finally, suppose (a) holds and let \( \u = \sum_{j \le k} b_j\v_j \in U_k \). For \( j < k \), \( (T - d_k\,\id_V)\v_j = T\v_j - d_k\v_j \in U_j \subseteq U_{k-1} \). For \( j = k \), \( (T - d_k\,\id_V)\v_k = \sum_{i \le k} a_{ik}\v_i - a_{kk}\v_k = \sum_{i < k} a_{ik}\v_i \in U_{k-1} \), since \( d_k = a_{kk} \). By linearity, \( (T - d_k\,\id_V)\u \in U_{k-1} \).
 :::
 
-A chain \( U_1 \subset U_2 \subset \dots \subset U_n = V \) of subspaces with \( \dim U_k = k \) is often called a **flag**, after the picture of a point on a line in a plane in space. The theorem says: an upper triangular matrix is the same thing as a flag of invariant subspaces, together with a basis adapted to it. The last statement says what the diagonal entry \( d_k \) measures. Modulo the smaller space \( U_{k-1} \), the operator \( T \) acts on the new basis vector \( \v_k \) as multiplication by \( d_k \).
+A chain \( U_1 \subseteq U_2 \subseteq \dots \subseteq U_n = V \) of subspaces with \( \dim U_k = k \) is often called a **flag**, after the picture of a point on a line in a plane in space. The theorem says: an upper triangular matrix is the same thing as a flag of invariant subspaces, together with a basis adapted to it. The last statement says what the diagonal entry \( d_k \) measures. Modulo the smaller space \( U_{k-1} \), the operator \( T \) acts on the new basis vector \( \v_k \) as multiplication by \( d_k \).
 
 The operators for which such a basis exists deserve a name.
 
@@ -47,10 +47,10 @@ As for diagonalizability, \( \A \) is triangularizable over \( F \) exactly when
 **Examples.**
 
 - **Diagonalizable operators** are triangularizable, since a diagonal matrix is upper triangular. So are all operators on a space of dimension \( 1 \), and the zero and identity operators.
-- **Differentiation.** For \( D \) on \( \nR[x]_{\le n} \) in the basis \( (1, x, \dots, x^n) \), the matrix is upper triangular with zero diagonal: \( D(x^k) = kx^{k-1} \in \Span(1, \dots, x^k) \). The flag is \( \nR[x]_{\le 0} \subset \nR[x]_{\le 1} \subset \dots \subset \nR[x]_{\le n} \), a chain of invariant subspaces we met in Section 1. \( D \) is not diagonalizable (its only eigenvectors are the constants), but it is triangularizable.
-- **Too few eigenvectors.** \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) is already triangular, with flag \( \Span(\e_1) \subset F^2 \).
+- **Differentiation.** For \( D \) on \( \nR[x]_{\le n} \) in the basis \( (1, x, \dots, x^n) \), the matrix is upper triangular with zero diagonal: \( D(x^k) = kx^{k-1} \in \Span(1, \dots, x^k) \). The flag is \( \nR[x]_{\le 0} \subseteq \nR[x]_{\le 1} \subseteq \dots \subseteq \nR[x]_{\le n} \), a chain of invariant subspaces we met in Section 1. \( D \) is not diagonalizable (its only eigenvectors are the constants), but it is triangularizable.
+- **Too few eigenvectors.** \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) is already triangular, with flag \( \Span(\e_1) \subseteq F^2 \).
 
-**Non-example by minimal change.** Reverse the basis for \( D \) on \( \nR[x]_{\le 2} \): take \( (x^2, x, 1) \). The spans are \( \Span(x^2) \subset \Span(x^2, x) \subset \nR[x]_{\le 2} \), still a chain of subspaces of dimensions \( 1, 2, 3 \). What fails is invariance of the first one: \( D(x^2) = 2x \notin \Span(x^2) \). Accordingly, the matrix in this basis is
+**Non-example by minimal change.** Reverse the basis for \( D \) on \( \nR[x]_{\le 2} \): take \( (x^2, x, 1) \). The spans are \( \Span(x^2) \subseteq \Span(x^2, x) \subseteq \nR[x]_{\le 2} \), still a chain of subspaces of dimensions \( 1, 2, 3 \). What fails is invariance of the first one: \( D(x^2) = 2x \notin \Span(x^2) \). Accordingly, the matrix in this basis is
 \[
 \begin{pmatrix} 0 & 0 & 0 \\ 2 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix},
 \]
@@ -213,7 +213,7 @@ with \( p_{\bar \A} = (x - 2)^2 \), as the proof predicts.
 \]
 *Check.* \( \A\v_1 = (2, 2, 0) = 2\v_1 \); \( \A\e_3 = (1, 1, 2) = \v_1 + 2\e_3 \); \( \A\e_2 = (0, 2, -1) = -\e_3 + 2\e_2 \). These are the columns \( (2, 0, 0) \), \( (1, 2, 0) \), \( (0, -1, 2) \) of the triangular matrix, read in the basis \( \sB \). Also \( \det \P = -1 \ne 0 \).
 
-The flag is \( \Span((1, 1, 0)) \subset \{ (a, a, b) : a, b \in \nR \} \subset \nR^3 \). One can check the plane directly: \( \A(a, a, b) = (2a + b,\ 2a + b,\ 2b) \) lies in it again. The diagonal is \( 2, 2, 2 \), as @thm-diagonal-of-triangular-form requires.
+The flag is \( \Span((1, 1, 0)) \subseteq \{ (a, a, b) : a, b \in \nR \} \subseteq \nR^3 \). One can check the plane directly: \( \A(a, a, b) = (2a + b,\ 2a + b,\ 2b) \) lies in it again. The diagonal is \( 2, 2, 2 \), as @thm-diagonal-of-triangular-form requires.
 :::
 
 Different choices in Step 2 give different triangular matrices, with the same diagonal. Chapter 10 shows how to choose the basis so that the entries above the diagonal are as simple as possible (the Jordan form). Chapter 12 shows that over \( \nC \) with an inner product, the basis can even be chosen orthonormal (Schur's theorem).
