@@ -153,7 +153,7 @@ For the shape of the answer, take the Jordan form and let \( m \to \infty \) in 
 :::
 
 ::: {.proof}
-Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) (@thm-jordan-canonical-form), and let \( \sB = (\b_1, \dots, \b_n) \) be the corresponding Jordan basis, the columns of \( \P \). For each \( i \) let \( C_i \subseteq \nC^{n} \) be the span of the \( k_i \) basis vectors belonging to block \( i \), so that \( \nC^{n} = C_1 \oplus \dots \oplus C_d \).
+Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) (@thm-jordan-canonical-form), and let \( \cB = (\b_1, \dots, \b_n) \) be the corresponding Jordan basis, the columns of \( \P \). For each \( i \) let \( C_i \subseteq \nC^{n} \) be the span of the \( k_i \) basis vectors belonging to block \( i \), so that \( \nC^{n} = C_1 \oplus \dots \oplus C_d \).
 
 \( (\impby) \) Suppose every eigenvalue satisfies (i) or (ii). Fix a block. If \( \lvert\lambda_i\rvert < 1 \), then \( \J_{k_i}(\lambda_i)^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero applied to the block \( \J_{k_i}(\lambda_i) \), whose only eigenvalue is \( \lambda_i \). If \( \lambda_i = 1 \), then \( k_i = 1 \) by (ii) and \( \J_1(1)^{m} = (1) \) for every \( m \). By @thm-block-diagonal-arithmetic (b), \( \J^{m} \) is the direct sum of these, so
 \[
@@ -162,11 +162,11 @@ Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \op
 where \( \E \) is the diagonal matrix carrying \( 1 \) in the positions of the blocks with \( \lambda_i = 1 \) and \( 0 \) everywhere else.
 By @lem-powers-transfer-along-similarity (a), \( \A^{m} \to \P \E \P^{-1} \).
 
-It remains to identify \( \P \E \P^{-1} \). The matrix \( \E \) is the matrix in the basis \( \sB \) of the projection onto
+It remains to identify \( \P \E \P^{-1} \). The matrix \( \E \) is the matrix in the basis \( \cB \) of the projection onto
 \[
 U \coloneqq \bigoplus_{\lambda_i = 1}C_i \qquad \text{along} \qquad W \coloneqq \bigoplus_{\lambda_i \ne 1}C_i ,
 \]
-because \( \E \) fixes each basis vector of the first family and kills each of the second (@thm-projection-direct-sum). Since the columns of \( \P \) are the vectors of \( \sB \), \( \P \) is the change-of-coordinates matrix from \( \sB \) to the standard basis, so \( \P \E \P^{-1} \) is the matrix of that projection in the standard basis (@thm-change-of-basis-maps). Now, for any \( \mu \in \spec(\A) \),
+because \( \E \) fixes each basis vector of the first family and kills each of the second (@thm-projection-direct-sum). Since the columns of \( \P \) are the vectors of \( \cB \), \( \P \) is the change-of-coordinates matrix from \( \cB \) to the standard basis, so \( \P \E \P^{-1} \) is the matrix of that projection in the standard basis (@thm-change-of-basis-maps). Now, for any \( \mu \in \spec(\A) \),
 \[
 \bigoplus_{\lambda_i = \mu}C_i = G_\mu(\A) .
 \]
@@ -253,7 +253,7 @@ p_{\A} = \bigl(x - \tfrac34\bigr)\bigl(x - \tfrac12\bigr) - \tfrac18 = x^{2} - \
 \]
 so \( \spec(\A) = \{1, \tfrac14\} \) and the only eigenvalue of modulus \( 1 \) is \( 1 \). By @cor-markov-powers-converge (b), \( \A^{m} \) converges.
 
-For the limit, \( E_1(\A) = \ker(\A - \I) \), and \( \A - \I = \begin{pmatrix} -1/4 & 1/2 \\ 1/4 & -1/2\end{pmatrix} \) gives \( \Span((2,1)) \); the steady state is \( \v = (\tfrac23, \tfrac13) \), the multiple of \( (2,1) \) whose entries sum to \( 1 \). Also \( E_{1/4}(\A) = \ker(\A - \tfrac14 \I) \), and \( \A - \tfrac14\I = \begin{pmatrix} 1/2 & 1/2 \\ 1/4 & 1/4\end{pmatrix} \) gives \( \Span((1,-1)) \). Since the two eigenvalues are distinct, \( G_{1/4}(\A) = E_{1/4}(\A) \) and the limit \( \vPi \) is the projection onto \( \Span((2,1)) \) along \( \Span((1,-1)) \). Computing it in the basis \( \sC = \bigl((2,1), (1,-1)\bigr) \): with \( \Q = \begin{pmatrix} 2 & 1 \\ 1 & -1\end{pmatrix} \), \( \det \Q = -3 \) and \( \Q^{-1} = \tfrac{1}{3}\begin{pmatrix} 1 & 1 \\ 1 & -2\end{pmatrix} \), so
+For the limit, \( E_1(\A) = \ker(\A - \I) \), and \( \A - \I = \begin{pmatrix} -1/4 & 1/2 \\ 1/4 & -1/2\end{pmatrix} \) gives \( \Span((2,1)) \); the steady state is \( \v = (\tfrac23, \tfrac13) \), the multiple of \( (2,1) \) whose entries sum to \( 1 \). Also \( E_{1/4}(\A) = \ker(\A - \tfrac14 \I) \), and \( \A - \tfrac14\I = \begin{pmatrix} 1/2 & 1/2 \\ 1/4 & 1/4\end{pmatrix} \) gives \( \Span((1,-1)) \). Since the two eigenvalues are distinct, \( G_{1/4}(\A) = E_{1/4}(\A) \) and the limit \( \vPi \) is the projection onto \( \Span((2,1)) \) along \( \Span((1,-1)) \). Computing it in the basis \( \cC = \bigl((2,1), (1,-1)\bigr) \): with \( \Q = \begin{pmatrix} 2 & 1 \\ 1 & -1\end{pmatrix} \), \( \det \Q = -3 \) and \( \Q^{-1} = \tfrac{1}{3}\begin{pmatrix} 1 & 1 \\ 1 & -2\end{pmatrix} \), so
 \[
 \vPi = \Q\diag(1, 0)\Q^{-1} = \begin{pmatrix} 2 & 0 \\ 1 & 0 \end{pmatrix}\cdot\tfrac13\begin{pmatrix} 1 & 1 \\ 1 & -2\end{pmatrix} = \tfrac13\begin{pmatrix} 2 & 2 \\ 1 & 1\end{pmatrix} = \begin{pmatrix} 2/3 & 2/3 \\ 1/3 & 1/3\end{pmatrix}.
 \]

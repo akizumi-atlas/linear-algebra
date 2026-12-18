@@ -108,7 +108,7 @@ An **algebra isomorphism** is a bijective algebra homomorphism. Algebras \( A \)
 
 The inverse of an algebra isomorphism \( \varphi \) is again one: it is linear (@thm-inverse-is-linear), it satisfies \( \varphi^{-1}(uv) = \varphi^{-1}(u)\varphi^{-1}(v) \) — apply the injective map \( \varphi \) to both sides — and \( \varphi^{-1}(1_B) = 1_A \). So \( \cong \) is symmetric, and it is reflexive and transitive for the same reasons as in @thm-isomorphic-equivalence-relation.
 
-Two homomorphisms to keep in mind. First, taking matrices: for a finite-dimensional \( V \) with ordered basis \( \sB \), the map \( T \mapsto \mtx{T}{\sB}{\sB} \) is an algebra isomorphism \( \Lin{V} \to M_n(F) \), being a linear bijection (@thm-linear-maps-isomorphic-to-matrices) that turns composition into matrix multiplication (@thm-matrix-of-composition) and sends \( \id_V \) to \( \I_n \). Second, a non-example: transposition \( \A \mapsto \A\tp \) on \( M_n(F) \) is a linear bijection fixing \( \I_n \), but \( (\A\B)\tp = \B\tp\A\tp \), so it reverses products. For \( n \ge 2 \) it is not a homomorphism, since \( (\E_{12}\E_{21})\tp = \E_{11} \) while \( \E_{12}\tp\E_{21}\tp = \E_{21}\E_{12} = \E_{22} \).
+Two homomorphisms to keep in mind. First, taking matrices: for a finite-dimensional \( V \) with ordered basis \( \cB \), the map \( T \mapsto \mtx{T}{\cB}{\cB} \) is an algebra isomorphism \( \Lin{V} \to M_n(F) \), being a linear bijection (@thm-linear-maps-isomorphic-to-matrices) that turns composition into matrix multiplication (@thm-matrix-of-composition) and sends \( \id_V \) to \( \I_n \). Second, a non-example: transposition \( \A \mapsto \A\tp \) on \( M_n(F) \) is a linear bijection fixing \( \I_n \), but \( (\A\B)\tp = \B\tp\A\tp \), so it reverses products. For \( n \ge 2 \) it is not a homomorphism, since \( (\E_{12}\E_{21})\tp = \E_{11} \) while \( \E_{12}\tp\E_{21}\tp = \E_{21}\E_{12} = \E_{22} \).
 
 Now the construction we need constantly: the smallest subalgebra containing a given set of operators.
 
@@ -263,7 +263,7 @@ The theorem is the reason the rest of the chapter may think in matrices without 
 ::: {#exm-cayley-upper-triangular}
 [Left multiplication for the upper triangular algebra]
 
-Let \( A = \cT_2 \), the upper triangular matrices in \( M_2(F) \), with ordered basis \( \sB = (\E_{11}, \E_{12}, \E_{22}) \). Compute the matrix of \( L_{\U} \) for \( \U = \begin{pmatrix} a & b \\ 0 & c\end{pmatrix} \), and read off what the embedding of @thm-cayley-for-algebras does.
+Let \( A = \cT_2 \), the upper triangular matrices in \( M_2(F) \), with ordered basis \( \cB = (\E_{11}, \E_{12}, \E_{22}) \). Compute the matrix of \( L_{\U} \) for \( \U = \begin{pmatrix} a & b \\ 0 & c\end{pmatrix} \), and read off what the embedding of @thm-cayley-for-algebras does.
 :::
 
 ::: {.solution}
@@ -275,7 +275,7 @@ Multiply each basis element on the left by \( \U \):
 \]
 Putting the coordinate vectors in as columns,
 \[
-\mtx{L_{\U}}{\sB}{\sB} =
+\mtx{L_{\U}}{\cB}{\cB} =
 \begin{pmatrix} a & 0 & 0 \\ 0 & a & b \\ 0 & 0 & c \end{pmatrix} .
 \]
 So \( \cT_2 \), an algebra of \( 2 \times 2 \) matrices of dimension \( 3 \), is isomorphic to the algebra of \( 3 \times 3 \) matrices of this shape. The embedding is faithful but wasteful: \( \U \mapsto \U \) already embeds \( \cT_2 \) in \( M_2(F) \). Left multiplication is the embedding that always exists, not the smallest one.
@@ -456,13 +456,13 @@ For \( \nQ[\D] \): the polynomial \( (x-1)(x-2) \) annihilates \( \D \), and no 
 ::: {#exr-associative-algebras-b3}
 [B3: Cayley for the quaternions]
 
-Let \( \nH \) be the quaternions with ordered basis \( \sB = (1, \i, \j, \k) \) over \( \nR \), where \( 1 \) denotes \( \I_2 \). Compute the matrices of \( L_{\i} \) and \( L_{\j} \) in \( \sB \), and verify that they satisfy \( L_{\i}^2 = -\I_4 \) and \( L_{\i}L_{\j} = L_{\k} \).
+Let \( \nH \) be the quaternions with ordered basis \( \cB = (1, \i, \j, \k) \) over \( \nR \), where \( 1 \) denotes \( \I_2 \). Compute the matrices of \( L_{\i} \) and \( L_{\j} \) in \( \cB \), and verify that they satisfy \( L_{\i}^2 = -\I_4 \) and \( L_{\i}L_{\j} = L_{\k} \).
 :::
 
 ::: {.solution}
 By @def-quaternions, \( \i\cdot 1 = \i \), \( \i\i = -1 \), \( \i\j = \k \) and \( \i\k = -\j \). Writing the coordinate vectors of these four images as columns,
 \[
-\mtx{L_{\i}}{\sB}{\sB} =
+\mtx{L_{\i}}{\cB}{\cB} =
 \begin{pmatrix}
 0 & -1 & 0 & 0 \\
 1 & 0 & 0 & 0 \\
@@ -472,7 +472,7 @@ By @def-quaternions, \( \i\cdot 1 = \i \), \( \i\i = -1 \), \( \i\j = \k \) and 
 \]
 Likewise \( \j\cdot 1 = \j \), \( \j\i = -\k \), \( \j\j = -1 \), \( \j\k = \i \), so
 \[
-\mtx{L_{\j}}{\sB}{\sB} =
+\mtx{L_{\j}}{\cB}{\cB} =
 \begin{pmatrix}
 0 & 0 & -1 & 0 \\
 0 & 0 & 0 & 1 \\

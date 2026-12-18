@@ -162,9 +162,9 @@ Taking \( W = F^n \) with its standard basis, the proof builds a specific isomor
 ::: {#cor-coordinate-isomorphism}
 [The Coordinate Isomorphism]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Then the coordinate map
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Then the coordinate map
 \[
-V \to F^n, \qquad \v \mapsto \coord{\v}{\sB}
+V \to F^n, \qquad \v \mapsto \coord{\v}{\cB}
 \]
 is an isomorphism, with inverse \( (a_1, \dots, a_n) \mapsto a_1\v_1 + \dots + a_n\v_n \). In particular, every \( n \)-dimensional vector space over \( F \) is isomorphic to \( F^n \).
 :::
@@ -173,7 +173,7 @@ is an isomorphism, with inverse \( (a_1, \dots, a_n) \mapsto a_1\v_1 + \dots + a
 By @thm-coordinates-linear, the coordinate map is linear, and every column \( (a_1, \dots, a_n) \in F^n \) is the coordinate vector of exactly one vector of \( V \), namely \( a_1\v_1 + \dots + a_n\v_n \). So the coordinate map is bijective, with the stated inverse function, and it is an isomorphism by @thm-inverse-is-linear.
 :::
 
-This is the promise of Chapter 1 kept: the correspondence \( \v \mapsto \coord{\v}{\sB} \) from @thm-coordinates-linear is an isomorphism. Its practical meaning is the slogan behind the rest of this chapter: **any computation with sums and multiples in an \( n \)-dimensional space can be done with columns in \( F^n \)**, at the price of choosing a basis.
+This is the promise of Chapter 1 kept: the correspondence \( \v \mapsto \coord{\v}{\cB} \) from @thm-coordinates-linear is an isomorphism. Its practical meaning is the slogan behind the rest of this chapter: **any computation with sums and multiples in an \( n \)-dimensional space can be done with columns in \( F^n \)**, at the price of choosing a basis.
 
 ::: {#exm-classify-by-dimension}
 [Sorting Spaces by Dimension]

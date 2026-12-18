@@ -103,7 +103,7 @@ So every vector \( \v \) is completely remembered by the list of all its measure
 ::: {#thm-double-dual-isomorphism}
 [The Double Dual Isomorphism]
 
-Let \( V \) be a finite-dimensional vector space over \( F \). Then the evaluation map \( \ev_V \colon V \to V^{**} \) is an isomorphism. Moreover, if \( \sB = (\v_1, \dots, \v_n) \) is a basis of \( V \) with dual basis \( \sB^{*} = (\varphi_1, \dots, \varphi_n) \), then \( (\ev_{\v_1}, \dots, \ev_{\v_n}) \) is the dual basis of \( \sB^{*} \).
+Let \( V \) be a finite-dimensional vector space over \( F \). Then the evaluation map \( \ev_V \colon V \to V^{**} \) is an isomorphism. Moreover, if \( \cB = (\v_1, \dots, \v_n) \) is a basis of \( V \) with dual basis \( \cB^{*} = (\varphi_1, \dots, \varphi_n) \), then \( (\ev_{\v_1}, \dots, \ev_{\v_n}) \) is the dual basis of \( \cB^{*} \).
 :::
 
 ::: {.idea}
@@ -113,7 +113,7 @@ Count instead of check. The dual basis has as many vectors as the basis, so \( \
 ::: {.proof}
 Let \( n = \dim V \). By @cor-dimension-dual-space, \( V^{*} \) is finite-dimensional with \( \dim V^{*} = n \), and applying it again to \( V^{*} \) gives \( \dim V^{**} = n \). By @thm-evaluation-map-linear-injective, \( \ev_V \) is linear and injective. Since \( \dim V = \dim V^{**} \) is finite, @cor-rank-nullity-consequences (e) shows that \( \ev_V \) is bijective, hence an isomorphism (@def-isomorphism).
 
-For the second statement, \( \ev_{\v_i}(\varphi_j) = \varphi_j(\v_i) = \delta_{ji} = \delta_{ij} \) for all \( i, j \), by the definition of the dual basis. By the uniqueness in @thm-dual-basis (a), applied to the basis \( \sB^{*} \) of \( V^{*} \), the dual basis of \( \sB^{*} \) (@def-dual-basis) is the only list \( (\theta_1, \dots, \theta_n) \) in \( V^{**} \) with \( \theta_i(\varphi_j) = \delta_{ij} \). Hence it is \( (\ev_{\v_1}, \dots, \ev_{\v_n}) \), as claimed.
+For the second statement, \( \ev_{\v_i}(\varphi_j) = \varphi_j(\v_i) = \delta_{ji} = \delta_{ij} \) for all \( i, j \), by the definition of the dual basis. By the uniqueness in @thm-dual-basis (a), applied to the basis \( \cB^{*} \) of \( V^{*} \), the dual basis of \( \cB^{*} \) (@def-dual-basis) is the only list \( (\theta_1, \dots, \theta_n) \) in \( V^{**} \) with \( \theta_i(\varphi_j) = \delta_{ij} \). Hence it is \( (\ev_{\v_1}, \dots, \ev_{\v_n}) \), as claimed.
 :::
 
 The theorem says: **every** linear functional on \( V^{*} \) is evaluation at exactly one vector. To find the vector, read off its coordinates from the values on a dual basis. For instance, on \( V = \nR[x]_{\le 2} \) with the coefficient functionals \( \varphi_0, \varphi_1, \varphi_2 \) of @exm-evaluation-map, let \( \theta \in V^{**} \) be the functional with \( \theta(\varphi_0) = 2 \), \( \theta(\varphi_1) = 0 \), \( \theta(\varphi_2) = -1 \). By the second statement, \( \theta = 2\ev_1 - \ev_{x^2} = \ev_{2 - x^2} \), since both sides agree on the basis \( (\varphi_0, \varphi_1, \varphi_2) \) and \( \ev \) is linear. So, for example, \( \theta(\varepsilon_2) = \varepsilon_2(2 - x^2) = -2 \), where \( \varepsilon_2(p) = p(2) \). Part (b) of @exm-evaluation-map was the case \( \theta = \ev_{x^2} \).
@@ -122,22 +122,22 @@ The theorem says: **every** linear functional on \( V^{*} \) is evaluation at ex
 
 Both \( V \cong V^{*} \) and \( V \cong V^{**} \) hold in finite dimension, and both follow from counting dimensions. Yet they are very different isomorphisms. The difference is whether a choice is needed.
 
-**The isomorphism \( V \to V^{*} \) depends on the basis.** For a basis \( \sB = (\v_1, \dots, \v_n) \) of \( V \), let \( \Theta_{\sB} \colon V \to V^{*} \) be the linear map with \( \Theta_{\sB}(\v_i) = \varphi_i \) (@thm-linear-transform-basis). It sends a basis to a basis, so it is an isomorphism, by the argument in the proof of @thm-isomorphic-iff-same-dimension. Now take \( V = \nR \), a space of dimension \( 1 \). With the basis \( (1) \), the dual basis is \( \varphi(t) = t \), and \( \Theta_{(1)}(1) \) is \( t \mapsto t \). With the basis \( (2) \), the dual basis is \( \varphi(t) = t/2 \), since that is the functional sending \( 2 \) to \( 1 \). So \( \Theta_{(2)}(2) = (t \mapsto t/2) \), and by linearity \( \Theta_{(2)}(1) = \tfrac12\Theta_{(2)}(2) \) is \( t \mapsto t/4 \). The same vector \( 1 \) goes to two different functionals. Every basis is as good as any other, so none of these isomorphisms is preferred.
+**The isomorphism \( V \to V^{*} \) depends on the basis.** For a basis \( \cB = (\v_1, \dots, \v_n) \) of \( V \), let \( \Theta_{\cB} \colon V \to V^{*} \) be the linear map with \( \Theta_{\cB}(\v_i) = \varphi_i \) (@thm-linear-transform-basis). It sends a basis to a basis, so it is an isomorphism, by the argument in the proof of @thm-isomorphic-iff-same-dimension. Now take \( V = \nR \), a space of dimension \( 1 \). With the basis \( (1) \), the dual basis is \( \varphi(t) = t \), and \( \Theta_{(1)}(1) \) is \( t \mapsto t \). With the basis \( (2) \), the dual basis is \( \varphi(t) = t/2 \), since that is the functional sending \( 2 \) to \( 1 \). So \( \Theta_{(2)}(2) = (t \mapsto t/2) \), and by linearity \( \Theta_{(2)}(1) = \tfrac12\Theta_{(2)}(2) \) is \( t \mapsto t/4 \). The same vector \( 1 \) goes to two different functionals. Every basis is as good as any other, so none of these isomorphisms is preferred.
 
-**The isomorphism \( V \to V^{**} \) does not.** Build it the same way, choosing bases twice. First \( \Theta_{\sB} \colon V \to V^{*} \) sends \( \v_i \mapsto \varphi_i \). Then, using the basis \( \sB^{*} \) of \( V^{*} \), the map \( \Theta_{\sB^{*}} \colon V^{*} \to V^{**} \) sends each \( \varphi_i \) to the \( i \)-th vector of the dual basis of \( \sB^{*} \). By @thm-double-dual-isomorphism, that vector is \( \ev_{\v_i} \). So the composite \( \Theta_{\sB^{*}}\Theta_{\sB} \) sends \( \v_i \mapsto \ev_{\v_i} \) for every \( i \). The linear map \( \ev_V \) does the same, so by the uniqueness part of @thm-linear-transform-basis,
+**The isomorphism \( V \to V^{**} \) does not.** Build it the same way, choosing bases twice. First \( \Theta_{\cB} \colon V \to V^{*} \) sends \( \v_i \mapsto \varphi_i \). Then, using the basis \( \cB^{*} \) of \( V^{*} \), the map \( \Theta_{\cB^{*}} \colon V^{*} \to V^{**} \) sends each \( \varphi_i \) to the \( i \)-th vector of the dual basis of \( \cB^{*} \). By @thm-double-dual-isomorphism, that vector is \( \ev_{\v_i} \). So the composite \( \Theta_{\cB^{*}}\Theta_{\cB} \) sends \( \v_i \mapsto \ev_{\v_i} \) for every \( i \). The linear map \( \ev_V \) does the same, so by the uniqueness part of @thm-linear-transform-basis,
 \[
-\Theta_{\sB^{*}}\,\Theta_{\sB} = \ev_V \qquad \text{for every basis } \sB \text{ of } V.
+\Theta_{\cB^{*}}\,\Theta_{\cB} = \ev_V \qquad \text{for every basis } \cB \text{ of } V.
 \]
-Each factor depends on \( \sB \), but the composite does not: the two choices cancel. This is the first meaning of **natural**: an isomorphism is natural if it can be defined without choosing anything, and \( \ev_V \) is defined by the formula \( \ev_{\v}(\varphi) = \varphi(\v) \) alone.
+Each factor depends on \( \cB \), but the composite does not: the two choices cancel. This is the first meaning of **natural**: an isomorphism is natural if it can be defined without choosing anything, and \( \ev_V \) is defined by the formula \( \ev_{\v}(\varphi) = \varphi(\v) \) alone.
 
 There is a second, sharper meaning. A choice-free construction should be compatible with every linear map: if \( T \colon V \to W \), then first applying \( T \) and then identifying \( W \) with \( W^{**} \) should agree with first identifying \( V \) with \( V^{**} \) and then applying "the map that \( T \) induces on double duals". To state this we need to know how a linear map acts on functionals. That is the **dual map**, the subject of the next section, where we prove that \( \ev \) is compatible with every linear map, and see that no family of isomorphisms \( V \to V^{*} \) can be.
 
 ::: {.check}
-In \( V = \nR \) with the basis \( \sB = (2) \), compute \( \Theta_{\sB^{*}}\Theta_{\sB}(1) \) as an element of \( V^{**} \), and evaluate it on \( \psi(t) = 5t \). Compare with \( \ev_1(\psi) \).
+In \( V = \nR \) with the basis \( \cB = (2) \), compute \( \Theta_{\cB^{*}}\Theta_{\cB}(1) \) as an element of \( V^{**} \), and evaluate it on \( \psi(t) = 5t \). Compare with \( \ev_1(\psi) \).
 :::
 
 ::: {.solution}
-The dual basis of \( \sB \) is \( \varphi_1(t) = t/2 \), so \( \Theta_{\sB}(1) = \tfrac12\Theta_{\sB}(2) = \tfrac12\varphi_1 \). The dual basis of \( \sB^{*} = (\varphi_1) \) is the \( \theta \in V^{**} \) with \( \theta(\varphi_1) = 1 \), and \( \ev_2(\varphi_1) = \varphi_1(2) = 1 \), so \( \theta = \ev_2 \) and \( \Theta_{\sB^{*}}(\varphi_1) = \ev_2 \). Hence \( \Theta_{\sB^{*}}\Theta_{\sB}(1) = \tfrac12\ev_2 = \ev_1 \), using linearity of \( \ev \). On \( \psi \) it gives \( \ev_1(\psi) = \psi(1) = 5 \). The factor \( \tfrac12 \) from the first step and the factor \( 2 \) hidden in \( \ev_2 \) cancel, exactly as the general computation predicts.
+The dual basis of \( \cB \) is \( \varphi_1(t) = t/2 \), so \( \Theta_{\cB}(1) = \tfrac12\Theta_{\cB}(2) = \tfrac12\varphi_1 \). The dual basis of \( \cB^{*} = (\varphi_1) \) is the \( \theta \in V^{**} \) with \( \theta(\varphi_1) = 1 \), and \( \ev_2(\varphi_1) = \varphi_1(2) = 1 \), so \( \theta = \ev_2 \) and \( \Theta_{\cB^{*}}(\varphi_1) = \ev_2 \). Hence \( \Theta_{\cB^{*}}\Theta_{\cB}(1) = \tfrac12\ev_2 = \ev_1 \), using linearity of \( \ev \). On \( \psi \) it gives \( \ev_1(\psi) = \psi(1) = 5 \). The factor \( \tfrac12 \) from the first step and the factor \( 2 \) hidden in \( \ev_2 \) cancel, exactly as the general computation predicts.
 :::
 
 ::: {.remark}
@@ -186,15 +186,15 @@ Show that \( (\psi_1, \psi_2, \psi_3) \) is a basis of \( V^{*} \), and find the
 :::
 
 ::: {.solution}
-*Write down a matrix.* For \( p = a + bx + cx^2 \), with \( \coord{p}{\sE} = (a, b, c) \) in \( \sE = (1, x, x^2) \),
+*Write down a matrix.* For \( p = a + bx + cx^2 \), with \( \coord{p}{\cE} = (a, b, c) \) in \( \cE = (1, x, x^2) \),
 \[
 \psi_1(p) = a, \qquad \psi_2(p) = a + b + c, \qquad \psi_3(p) = b + 2c .
 \]
-So \( \psi_i(p) = \r_i\coord{p}{\sE} \), where \( \r_i \) is row \( i \) of
+So \( \psi_i(p) = \r_i\coord{p}{\cE} \), where \( \r_i \) is row \( i \) of
 \[
 \A = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 2 \end{pmatrix}.
 \]
-*Translate the condition.* Let \( \P \) be the \( 3 \times 3 \) matrix whose \( j \)-th column is \( \coord{p_j}{\sE} \). By @thm-three-views-of-product, the \( (i, j) \) entry of \( \A\P \) is \( \r_i\coord{p_j}{\sE} = \psi_i(p_j) \). So the condition \( \psi_i(p_j) = \delta_{ij} \) says exactly \( \A\P = \I_3 \).
+*Translate the condition.* Let \( \P \) be the \( 3 \times 3 \) matrix whose \( j \)-th column is \( \coord{p_j}{\cE} \). By @thm-three-views-of-product, the \( (i, j) \) entry of \( \A\P \) is \( \r_i\coord{p_j}{\cE} = \psi_i(p_j) \). So the condition \( \psi_i(p_j) = \delta_{ij} \) says exactly \( \A\P = \I_3 \).
 
 *Solve.* Row reduction (@thm-inverse-by-row-reduction) gives
 \[

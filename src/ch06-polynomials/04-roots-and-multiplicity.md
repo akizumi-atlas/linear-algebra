@@ -318,8 +318,8 @@ by induction on \( j \), and \( \bigl((x - c)^k\bigr)^{(j)} = 0 \) for \( j > k 
 Let \( F \) be a field, \( n \in \nN \) and \( c \in F \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. The list \( \sB_c = \bigl(1, x - c, (x - c)^2, \dots, (x - c)^n\bigr) \) is a basis of \( F[x]_{\le n} \).
-2. Suppose \( F \) has characteristic \( 0 \), or characteristic \( p > n \). For \( k = 0, \dots, n \) define \( \varphi_k \colon F[x]_{\le n} \to F \) by \( \varphi_k(f) = \dfrac{f^{(k)}(c)}{k!} \). Then \( (\varphi_0, \dots, \varphi_n) \) is the dual basis of \( \sB_c \), and every \( f \in F[x]_{\le n} \) satisfies
+1. The list \( \cB_c = \bigl(1, x - c, (x - c)^2, \dots, (x - c)^n\bigr) \) is a basis of \( F[x]_{\le n} \).
+2. Suppose \( F \) has characteristic \( 0 \), or characteristic \( p > n \). For \( k = 0, \dots, n \) define \( \varphi_k \colon F[x]_{\le n} \to F \) by \( \varphi_k(f) = \dfrac{f^{(k)}(c)}{k!} \). Then \( (\varphi_0, \dots, \varphi_n) \) is the dual basis of \( \cB_c \), and every \( f \in F[x]_{\le n} \) satisfies
 \[
 f = \sum_{k=0}^{n} \frac{f^{(k)}(c)}{k!}\,(x - c)^k .
 \]
@@ -331,7 +331,7 @@ f = \sum_{k=0}^{n} \frac{f^{(k)}(c)}{k!}\,(x - c)^k .
 :::
 
 ::: {.proof}
-(a) Let \( b_0 + b_1(x - c) + \dots + b_n(x - c)^n = 0 \), and suppose not all \( b_k \) are zero. Let \( k \) be the largest index with \( b_k \neq 0 \). By @thm-degree-of-product, \( b_k(x - c)^k \) has degree \( k \), and each earlier term has degree less than \( k \), so by @thm-degree-of-sum the sum has degree \( k \ge 0 \). This contradicts the sum being \( 0 \), of degree \( -\infty \). Hence \( \sB_c \) is linearly independent. It has \( n + 1 \) elements and \( \dim F[x]_{\le n} = n + 1 \) by @exm-standard-bases, so \( \sB_c \) is a basis by @thm-right-size-basis (a).
+(a) Let \( b_0 + b_1(x - c) + \dots + b_n(x - c)^n = 0 \), and suppose not all \( b_k \) are zero. Let \( k \) be the largest index with \( b_k \neq 0 \). By @thm-degree-of-product, \( b_k(x - c)^k \) has degree \( k \), and each earlier term has degree less than \( k \), so by @thm-degree-of-sum the sum has degree \( k \ge 0 \). This contradicts the sum being \( 0 \), of degree \( -\infty \). Hence \( \cB_c \) is linearly independent. It has \( n + 1 \) elements and \( \dim F[x]_{\le n} = n + 1 \) by @exm-standard-bases, so \( \cB_c \) is a basis by @thm-right-size-basis (a).
 
 (b) First, \( k! \cdot 1 \neq 0 \) in \( F \) for \( 0 \le k \le n \). By @lem-integer-multiples, \( k! \cdot 1 = (1 \cdot 1)(2 \cdot 1)\cdots(k \cdot 1) \). In characteristic \( 0 \) each factor is non-zero by @def-characteristic; in characteristic \( p > n \), each factor \( j \cdot 1 \) with \( 1 \le j \le k < p \) is non-zero by the minimality of \( p \). A product of non-zero elements is non-zero (@thm-field-basic-properties). So \( \varphi_k \) is defined.
 
@@ -339,7 +339,7 @@ Each \( \varphi_k \) is linear: \( f \mapsto f^{(k)} \) is linear as a composite
 \[
 \varphi_j\bigl((x - c)^k\bigr) = \frac{1}{j!}\bigl((x - c)^k\bigr)^{(j)}(c) = \delta_{jk} \qquad (0 \le j, k \le n) .
 \]
-By the uniqueness in @thm-dual-basis (a), \( (\varphi_0, \dots, \varphi_n) \) is the dual basis of \( \sB_c \). The first formula of @thm-dual-basis (c), \( f = \sum_k \varphi_k(f)(x - c)^k \), is the Taylor expansion. This proves the theorem.
+By the uniqueness in @thm-dual-basis (a), \( (\varphi_0, \dots, \varphi_n) \) is the dual basis of \( \cB_c \). The first formula of @thm-dual-basis (c), \( f = \sum_k \varphi_k(f)(x - c)^k \), is the Taylor expansion. This proves the theorem.
 :::
 
 ::: {#exm-taylor-expansion}
@@ -361,7 +361,7 @@ Check by expanding: \( (x - 1)^3 + 3(x - 1)^2 + (x - 1) + 4 \) equals
 (x^3 - 3x^2 + 3x - 1) + (3x^2 - 6x + 3) + (x - 1) + 4 = x^3 - 2x + 5 .
 \]
 
-The expansion also reads off root information at \( 1 \): the constant term \( f(1) = 4 \neq 0 \), so \( 1 \) is not a root. In general, \( \operatorname{mult}_c(f) \) is the index of the first non-zero coordinate of \( f \) in the basis \( \sB_c \) (over any field, by part (a); in characteristic \( 0 \) these coordinates are the Taylor coefficients), because \( f = (x - c)^m\bigl(b_m + b_{m+1}(x - c) + \cdots\bigr) \) and the bracket is \( b_m \) at \( c \).
+The expansion also reads off root information at \( 1 \): the constant term \( f(1) = 4 \neq 0 \), so \( 1 \) is not a root. In general, \( \operatorname{mult}_c(f) \) is the index of the first non-zero coordinate of \( f \) in the basis \( \cB_c \) (over any field, by part (a); in characteristic \( 0 \) these coordinates are the Taylor coefficients), because \( f = (x - c)^m\bigl(b_m + b_{m+1}(x - c) + \cdots\bigr) \) and the bracket is \( b_m \) at \( c \).
 :::
 
 ::: {.warning}

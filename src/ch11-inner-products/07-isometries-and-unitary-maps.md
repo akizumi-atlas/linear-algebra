@@ -105,7 +105,7 @@ Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \),
 3. \( T^{*}T = \id_V \).
 4. \( T \) sends **every** orthonormal list in \( V \) to an orthonormal list in \( W \).
 5. \( T \) sends **some** orthonormal basis of \( V \) to an orthonormal list in \( W \).
-6. For one (equivalently every) pair of orthonormal bases \( \sB \) of \( V \) and \( \sC \) of \( W \), the matrix \( \A = \mtx{T}{\sB}{\sC} \in M_{m \times n}(F) \), where \( n = \dim V \) and \( m = \dim W \), satisfies \( \A^{*}\A = \I_n \); that is, the \( n \) columns of \( \A \) are orthonormal vectors of \( F^m \).
+6. For one (equivalently every) pair of orthonormal bases \( \cB \) of \( V \) and \( \cC \) of \( W \), the matrix \( \A = \mtx{T}{\cB}{\cC} \in M_{m \times n}(F) \), where \( n = \dim V \) and \( m = \dim W \), satisfies \( \A^{*}\A = \I_n \); that is, the \( n \) columns of \( \A \) are orthonormal vectors of \( F^m \).
 :::
 
 If in addition \( \dim W = \dim V \), then (a)--(f) are further equivalent to each of
@@ -139,13 +139,13 @@ If \( F = \nC \), the same two lines work with @lem-polarization-identities (b),
 
 (d) \( \imp \) (e). \( V \) is finite-dimensional, so it has an orthonormal basis by @thm-gram-schmidt, and (d) applies to it.
 
-(e) \( \imp \) (b). Let \( \sB = (\v_1, \dots, \v_n) \) be an orthonormal basis of \( V \) with \( (T\v_1, \dots, T\v_n) \) orthonormal. Given \( \u, \v \in V \), expand them in \( \sB \) as \( \u = \sum_i a_i\v_i \) and \( \v = \sum_j b_j\v_j \). Expanding both slots and using orthonormality twice,
+(e) \( \imp \) (b). Let \( \cB = (\v_1, \dots, \v_n) \) be an orthonormal basis of \( V \) with \( (T\v_1, \dots, T\v_n) \) orthonormal. Given \( \u, \v \in V \), expand them in \( \cB \) as \( \u = \sum_i a_i\v_i \) and \( \v = \sum_j b_j\v_j \). Expanding both slots and using orthonormality twice,
 \[
 \inner{T\u}{T\v} = \sum_{i, j} a_i\conj{b_j}\inner{T\v_i}{T\v_j} = \sum_{i} a_i\conj{b_i} = \sum_{i, j} a_i\conj{b_j}\inner{\v_i}{\v_j} = \inner{\u}{\v},
 \]
 since in both double sums only the terms with \( i = j \) survive.
 
-(c) \( \eqv \) (f). Fix orthonormal bases \( \sB \) and \( \sC \) and put \( \A = \mtx{T}{\sB}{\sC} \). By @thm-matrix-of-adjoint, \( \mtx{T^{*}}{\sC}{\sB} = \A^{*} \), and by @thm-matrix-of-composition, \( \mtx{T^{*}T}{\sB}{\sB} = \A^{*}\A \). Since a map is determined by its matrix in fixed bases, \( T^{*}T = \id_V \) if and only if \( \A^{*}\A = \I_n \). The \( (i, j) \) entry of \( \A^{*}\A \) is the standard inner product of column \( j \) with column \( i \), so this says the columns are orthonormal. As (c) does not mention the bases, the condition holds for one pair of orthonormal bases if and only if it holds for every pair.
+(c) \( \eqv \) (f). Fix orthonormal bases \( \cB \) and \( \cC \) and put \( \A = \mtx{T}{\cB}{\cC} \). By @thm-matrix-of-adjoint, \( \mtx{T^{*}}{\cC}{\cB} = \A^{*} \), and by @thm-matrix-of-composition, \( \mtx{T^{*}T}{\cB}{\cB} = \A^{*}\A \). Since a map is determined by its matrix in fixed bases, \( T^{*}T = \id_V \) if and only if \( \A^{*}\A = \I_n \). The \( (i, j) \) entry of \( \A^{*}\A \) is the standard inner product of column \( j \) with column \( i \), so this says the columns are orthonormal. As (c) does not mention the bases, the condition holds for one pair of orthonormal bases if and only if it holds for every pair.
 
 Now assume \( \dim W = \dim V \).
 
@@ -278,7 +278,7 @@ For the right-hand factor, @thm-trace-properties (3) lets the \( \V \) travel ar
 Both norms are non-negative reals, so equality of the squares gives equality of the norms. For the last statement, \( \U^{*} \) is unitary too, since \( (\U^{*})^{*}\U^{*} = \U\U^{*} = \I \); apply the first equality to the left factor \( \U^{*} \) and the second to the right factor \( \U \).
 :::
 
-The consequence to keep in mind is this. If \( T \in \Lin{V} \) is an operator on a finite-dimensional complex inner product space and we compute \( \norm{\mtx{T}{\sB}{\sB}}_F \) in an **orthonormal** basis \( \sB \), the answer does not depend on which orthonormal basis we chose, because two such matrices differ by a unitary similarity (@thm-change-of-basis-maps). So the Frobenius norm is a property of \( T \), not of our coordinates — exactly like the trace and the determinant, and unlike, say, the largest entry.
+The consequence to keep in mind is this. If \( T \in \Lin{V} \) is an operator on a finite-dimensional complex inner product space and we compute \( \norm{\mtx{T}{\cB}{\cB}}_F \) in an **orthonormal** basis \( \cB \), the answer does not depend on which orthonormal basis we chose, because two such matrices differ by a unitary similarity (@thm-change-of-basis-maps). So the Frobenius norm is a property of \( T \), not of our coordinates — exactly like the trace and the determinant, and unlike, say, the largest entry.
 
 ## Rotations and reflections of the plane
 
@@ -387,9 +387,9 @@ In dimension \( 3 \) the answer is the one physics assumes: every orientation-pr
 ::: {#thm-so3-rotation}
 [Every Element of SO(3) Is a Rotation]
 
-Let \( \A \in \SO(3) \). Then there is a unit vector \( \u \in \nR^3 \) with \( \A\u = \u \), and an orthonormal basis \( \sB = (\u, \w_1, \w_2) \) of \( \nR^3 \) in which
+Let \( \A \in \SO(3) \). Then there is a unit vector \( \u \in \nR^3 \) with \( \A\u = \u \), and an orthonormal basis \( \cB = (\u, \w_1, \w_2) \) of \( \nR^3 \) in which
 \[
-\mtx{T_{\A}}{\sB}{\sB} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix}
+\mtx{T_{\A}}{\cB}{\cB} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix}
 \]
 for some \( \theta \). That is, \( \A \) fixes the **axis** \( \Span(\u) \) and rotates the plane \( \Span(\u)^{\perp} \) by \( \theta \). Moreover \( \tr \A = 1 + 2\cos\theta \).
 :::
@@ -413,18 +413,18 @@ If \( U \subseteq \nR^3 \) is a subspace with \( T(U) \subseteq U \), then \( T(
 :::
 :::
 
-**Step 3: reduce to the plane.** Put \( U = \Span(\u_0) \), which is \( T \)-invariant. By the claim, \( P \coloneqq U^{\perp} \) is \( T \)-invariant, and \( \dim P = 2 \) by @thm-orthogonal-decomposition (c). Choose an orthonormal basis \( (\w_1, \w_2) \) of \( P \) (@thm-gram-schmidt); then \( \sB_0 = (\u_0, \w_1, \w_2) \) is an orthonormal basis of \( \nR^3 \), and in it
+**Step 3: reduce to the plane.** Put \( U = \Span(\u_0) \), which is \( T \)-invariant. By the claim, \( P \coloneqq U^{\perp} \) is \( T \)-invariant, and \( \dim P = 2 \) by @thm-orthogonal-decomposition (c). Choose an orthonormal basis \( (\w_1, \w_2) \) of \( P \) (@thm-gram-schmidt); then \( \cB_0 = (\u_0, \w_1, \w_2) \) is an orthonormal basis of \( \nR^3 \), and in it
 \[
-\mtx{T}{\sB_0}{\sB_0} = \begin{pmatrix} \lambda & 0 & 0 \\ 0 & c_{11} & c_{12} \\ 0 & c_{21} & c_{22} \end{pmatrix},
+\mtx{T}{\cB_0}{\cB_0} = \begin{pmatrix} \lambda & 0 & 0 \\ 0 & c_{11} & c_{12} \\ 0 & c_{21} & c_{22} \end{pmatrix},
 \qquad \C \coloneqq \begin{pmatrix} c_{11} & c_{12} \\ c_{21} & c_{22} \end{pmatrix} ,
 \]
 the first column because \( T\u_0 = \lambda\u_0 \), and the two zeros in the first row because \( T\w_1, T\w_2 \in P \) have no \( \u_0 \)-component. This matrix is orthogonal, being the matrix of an isometry in orthonormal bases (@thm-isometry-characterizations (f)), so its second and third columns are orthonormal, which says \( \C\tp\C = \I_2 \) and \( \C \in \Orth(2) \); and \( \C \) is the matrix of \( T|_P \) in the basis \( (\w_1, \w_2) \). Expanding the determinant along the first column, and using that similar matrices have equal determinants (@cor-det-similarity-invariant, with @thm-similar-iff-same-operator (a)), \( 1 = \det \A = \lambda\det \C \), so \( \det \C = \lambda \).
 
-*Case \( \lambda = 1 \).* Then \( \det \C = 1 \), so \( \C = \R_{\theta} \) for some \( \theta \) by @thm-orthogonal-2x2 (a), and \( \sB = \sB_0 \) and \( \u = \u_0 \) are as required.
+*Case \( \lambda = 1 \).* Then \( \det \C = 1 \), so \( \C = \R_{\theta} \) for some \( \theta \) by @thm-orthogonal-2x2 (a), and \( \cB = \cB_0 \) and \( \u = \u_0 \) are as required.
 
 *Case \( \lambda = -1 \).* Then \( \det \C = -1 \), so by @thm-orthogonal-2x2 (b) the restriction \( T|_P \) is a reflection of the plane \( P \) and has \( 1 \) as an eigenvalue. Let \( \u \in P \) be a unit eigenvector for \( 1 \), so \( T\u = \u \). Now rerun Steps 2 and 3 with \( \u \) in place of \( \u_0 \). Because \( \u \) was chosen with \( T\u = \u \), the eigenvalue this time is \( 1 \), so the rerun lands in the previous case and cannot return here.
 
-Finally, \( \A \) and \( \mtx{T}{\sB}{\sB} \) are matrices of the same operator, hence similar (@thm-similar-iff-same-operator (a)), and similar matrices have equal traces (@thm-trace-similarity-invariant), so \( \tr \A = 1 + 2\cos\theta \). This proves the theorem.
+Finally, \( \A \) and \( \mtx{T}{\cB}{\cB} \) are matrices of the same operator, hence similar (@thm-similar-iff-same-operator (a)), and similar matrices have equal traces (@thm-trace-similarity-invariant), so \( \tr \A = 1 + 2\cos\theta \). This proves the theorem.
 :::
 
 The angle is determined by \( \A \) up to sign, since reversing the order of \( \w_1, \w_2 \) replaces \( \theta \) by \( -\theta \); the trace formula \( \cos\theta = \tfrac12(\tr \A - 1) \) gives \( \lvert\theta\rvert \) with no computation at all. This settles \( \Orth(3) \) as well: if \( \det \A = -1 \) then \( -\A \in \SO(3) \), so \( \A \) is a rotation composed with the antipodal map.

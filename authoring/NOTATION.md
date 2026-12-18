@@ -35,12 +35,12 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 | `\dim V` | dimension (over F; write `\dim_F V` when the field matters) |
 | `U + W`, `U \oplus W` | sum; direct sum (internal) |
 | `V / U`, `\v + U` | quotient space, coset |
-| `\sB = (\v_1, \dots, \v_n)` | an **ordered** basis, in parentheses. Calligraphic `\sB, \sC, \sE` |
-| `\coord{\v}{\sB}` | coordinate vector, rendered [v]_𝓑 |
+| `\cB = (\v_1, \dots, \v_n)` | an **ordered** basis, in parentheses. Calligraphic `\cB, \cC, \cE` |
+| `\coord{\v}{\cB}` | coordinate vector, rendered [v]_𝓑 |
 
 ## Linear maps and matrices
 
-**Bold is for matrices and vectors, never for maps or spaces.** A matrix is bold (`\A`), a vector is bold lowercase (`\v`), an operator or linear map is plain italic (T, S), and a vector space is plain italic (V, U, W). A Greek letter that names a matrix is bold too, through `\vLambda`, `\vPi`, … , which render bold upright like `\A`. A letter that names a matrix is bold everywhere it appears. The converse matters too: the argument of `\mtx` is the **map**, so it stays plain italic even though the result is a matrix — write `\mtx{T}{\sB}{\sB}`, never `\mtx{\T}{\sB}{\sB}`.
+**Bold is for matrices and vectors, never for maps or spaces.** A matrix is bold (`\A`), a vector is bold lowercase (`\v`), an operator or linear map is plain italic (T, S), and a vector space is plain italic (V, U, W). A Greek letter that names a matrix is bold too, through `\vLambda`, `\vPi`, … , which render bold upright like `\A`. A letter that names a matrix is bold everywhere it appears. The converse matters too: the argument of `\mtx` is the **map**, so it stays plain italic even though the result is a matrix — write `\mtx{T}{\cB}{\cB}`, never `\mtx{\T}{\cB}{\cB}`.
 
 | Type | Meaning |
 |---|---|
@@ -56,8 +56,8 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 | `\A, \B, \C` | matrices, **bold** upright capitals (`\mathbf`), like vectors. Entries stay plain: `a_{ij}`, or `(\A)_{ij}`. The macros `\A … \Z` give the bold letters |
 | `\A\tp` | transpose: `\tp` is `^{\top}`, rendered **A**⊤ |
 | `\A^{*}` | conjugate transpose (and adjoint of an operator) |
-| `\mtx{T}{\sB}{\sC}` | matrix of T from basis 𝓑 (input) to 𝓒 (output), rendered [T]_𝓑^𝓒. The subscript is the basis on the first slot, the superscript the basis on the second; **both are always written**, so an operator in one basis is `\mtx{T}{\sB}{\sB}`, never the same call with the third argument left empty |
-| `\mtx{\id}{\sB}{\sC}` | change-of-coordinates matrix from 𝓑 to 𝓒 |
+| `\mtx{T}{\cB}{\cC}` | matrix of T from basis 𝓑 (input) to 𝓒 (output), rendered [T]_𝓑^𝓒. The subscript is the basis on the first slot, the superscript the basis on the second; **both are always written**, so an operator in one basis is `\mtx{T}{\cB}{\cB}`, never the same call with the third argument left empty |
+| `\mtx{\id}{\cB}{\cC}` | change-of-coordinates matrix from 𝓑 to 𝓒 |
 | `\tr A`, `\det A` | trace, determinant |
 | `\adj A` | adjugate |
 | `M_{ij}`, `C_{ij} = (-1)^{i+j}M_{ij}` | minor (det of A with row i and column j deleted) and cofactor |
@@ -136,7 +136,7 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 | Type | Meaning |
 |---|---|
 | `\beta \colon V \times V \to F` | bilinear form. `q(\v) = \beta(\v, \v)` is a quadratic form |
-| `\mtx{\beta}{\sB}{\sB}` | Gram matrix of a bilinear form: \( (\mtx{\beta}{\sB}{\sB})_{ij} = \beta(\v_i, \v_j) \), indices **uncrossed** (Ch 14 §01). The subscript is the basis fed to the first slot of the form and the superscript the basis fed to the second; Ch 14 uses the same basis on both, and writes it twice rather than leaving the superscript empty. Chapter 11's `\G` (`def-gram-matrix`) crosses them, \( \inner{\v_j}{\v_i} \), to stay Hermitian under a conjugate-linear second slot. The two agree for real symmetric data and are transposes otherwise; Ch 14 §01 says so where it matters |
+| `\mtx{\beta}{\cB}{\cB}` | Gram matrix of a bilinear form: \( (\mtx{\beta}{\cB}{\cB})_{ij} = \beta(\v_i, \v_j) \), indices **uncrossed** (Ch 14 §01). The subscript is the basis fed to the first slot of the form and the superscript the basis fed to the second; Ch 14 uses the same basis on both, and writes it twice rather than leaving the superscript empty. Chapter 11's `\G` (`def-gram-matrix`) crosses them, \( \inner{\v_j}{\v_i} \), to stay Hermitian under a conjugate-linear second slot. The two agree for real symmetric data and are transposes otherwise; Ch 14 §01 says so where it matters |
 | `(n_+, n_-, n_0)` | inertia of a real symmetric form: the counts of positive, negative and zero entries in any diagonalization, the same for all of them by Sylvester's law (Ch 14 §05). The **signature** is the pair \( (n_+, n_-) \); the single integer \( n_+ - n_- \) is also called that elsewhere, and Ch 14 §05 says so. Plain subscripts, no macro |
 | `\operatorname{In}(\A)` | the **inertia triple** \( (n_+(\A), n_-(\A), n_0(\A)) \) of a Hermitian \( \A \): its numbers of positive, negative and zero eigenvalues with multiplicity, added entrywise (Ch 17 §10). For real symmetric \( \A \) it is the triple of the row above, by Ch 14 §05's thm-inertia-from-eigenvalues. Spelled with `\operatorname`, like `\operatorname{rad}`; no macro |
 | `\cH(\A)` | the **Hermitian dilation** of \( \A \in M_{m \times n} \): the \( (m+n) \times (m+n) \) Hermitian matrix with blocks \( \0, \A \) on top and \( \A^{*}, \0 \) below, whose eigenvalues are \( \pm\sigma_i(\A) \) and zeros (Ch 17 §09). Calligraphic, so it never meets the Hessian \( \H_f(\a) \) of Ch 14 §06, which is bold |
@@ -155,7 +155,7 @@ This list is fixed. A chapter that needs a new symbol adds it here, and a new ma
 | `\Lambda V`, `\e_{S}` | the exterior algebra \( \bigoplus_k \Lambda^k V \), and the basis element \( \e_{i_1} \wedge \dots \wedge \e_{i_k} \) for an increasing index set S, written \( \e_{12} \) for \( S = \{1,2\} \) (Ch 15 §§08–10). Distinct from the bold \( \vLambda \) of Ch 10 §04 |
 | `\varepsilon_{\v}` | wedging by a fixed vector, \( \omega \mapsto \v \wedge \omega \) (Ch 15 §09) |
 | `\cI`, `\cI_q` | a two-sided ideal of an algebra, and the one generated by \( \v \otimes \v - q(\v)1 \) whose quotient is the Clifford algebra (Ch 15 §10). Not Ch 6's ideal of F[x], though the idea is the same |
-| `\sB \otimes \sC` | the ordered product basis of \( V \otimes W \): \( \v_i \otimes \w_k \) in dictionary order, first factor slow (Ch 15 §03). That ordering is what makes the matrix of \( S \otimes T \) equal \( [S] \otimes [T] \); the other order gives \( [T] \otimes [S] \) |
+| `\cB \otimes \cC` | the ordered product basis of \( V \otimes W \): \( \v_i \otimes \w_k \) in dictionary order, first factor slow (Ch 15 §03). That ordering is what makes the matrix of \( S \otimes T \) equal \( [S] \otimes [T] \); the other order gives \( [T] \otimes [S] \) |
 | `V^{\otimes p}`, `T^p_q(V)` | tensor powers, with \( V^{\otimes 0} = F \), and mixed tensors \( V^{\otimes p} \otimes (V^{*})^{\otimes q} \) of type (p, q) (Ch 15 §§04, 06) |
 | `C`, `C^a_b` | contraction \( V^{*} \otimes V \to F \), and contraction of the a-th upper against the b-th lower slot (Ch 15 §04). Under \( \Theta \) it is the trace |
 | `\Theta` | the natural isomorphism \( V^{*} \otimes W \to \Lin{V, W} \) (Ch 15 §§02–04). §02's matrix model \( F^m \otimes F^n \cong M_{m \times n} \) is the same map, and §11 uses the letter again for \( V \otimes W \to \Lin{W^{*}, V} \) — the same construction with the factors read the other way round, which §11 says where it does it |

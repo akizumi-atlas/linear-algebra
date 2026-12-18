@@ -28,13 +28,13 @@ Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F = \
 \inner{\v \otimes \w}{\v' \otimes \w'}
 = \inner{\v}{\v'}\,\inner{\w}{\w'}
 \]
-for all \( \v, \v' \in V \) and \( \w, \w' \in W \). Moreover, if \( \sE \) and \( \sF \) are orthonormal bases of \( V \) and \( W \), then \( (\e_i \otimes \f_j) \) is an orthonormal basis of \( V \otimes W \).
+for all \( \v, \v' \in V \) and \( \w, \w' \in W \). Moreover, if \( \cE \) and \( \cF \) are orthonormal bases of \( V \) and \( W \), then \( (\e_i \otimes \f_j) \) is an orthonormal basis of \( V \otimes W \).
 :::
 
 ::: {.proof}
 *Uniqueness.* The simple tensors span \( V \otimes W \) (@prp-simple-tensors-span), and an inner product is additive in the first slot and conjugate-additive in the second, so its values on all pairs of vectors are determined by its values on pairs of simple tensors.
 
-*Existence.* Fix orthonormal bases \( \sE = (\e_1, \dots, \e_m) \) of \( V \) and \( \sF = (\f_1, \dots, \f_n) \) of \( W \), which exist by @thm-gram-schmidt. By @thm-tensor-basis the \( mn \) vectors \( \e_i \otimes \f_j \) form a basis of \( V \otimes W \), so the rule
+*Existence.* Fix orthonormal bases \( \cE = (\e_1, \dots, \e_m) \) of \( V \) and \( \cF = (\f_1, \dots, \f_n) \) of \( W \), which exist by @thm-gram-schmidt. By @thm-tensor-basis the \( mn \) vectors \( \e_i \otimes \f_j \) form a basis of \( V \otimes W \), so the rule
 \[
 \Bigl\langle \sum_{i,j} c_{ij}\,\e_i \otimes \f_j ,\;
 \sum_{i,j} d_{ij}\,\e_i \otimes \f_j \Bigr\rangle
@@ -46,7 +46,7 @@ is well defined; it is the standard inner product of coordinate vectors, hence s
 = \sum_{i,j} a_ib_j\conj{a'_ib'_j}
 = \Bigl(\sum_i a_i\conj{a'_i}\Bigr)\Bigl(\sum_j b_j\conj{b'_j}\Bigr),
 \]
-which is \( \inner{\v}{\v'}\inner{\w}{\w'} \) by @thm-orthonormal-coordinates. Finally, the product formula gives \( \inner{\e_i\otimes\f_j}{\e_k\otimes\f_l} = \delta_{ik}\delta_{jl} \) for **any** orthonormal \( \sE \) and \( \sF \), so the displayed construction did not depend on the pair chosen. This proves the proposition.
+which is \( \inner{\v}{\v'}\inner{\w}{\w'} \) by @thm-orthonormal-coordinates. Finally, the product formula gives \( \inner{\e_i\otimes\f_j}{\e_k\otimes\f_l} = \delta_{ik}\delta_{jl} \) for **any** orthonormal \( \cE \) and \( \cF \), so the displayed construction did not depend on the pair chosen. This proves the proposition.
 :::
 
 ## Entanglement is failure of simplicity
@@ -70,7 +70,7 @@ Clause by clause. **Product state** is a synonym for "simple tensor", the term o
 ::: {#exm-bell-state}
 [The Bell state]
 
-In \( \nC^2 \otimes \nC^2 \), write \( \sE = (\e_1, \e_2) \) for the standard orthonormal basis of the first factor and \( \sF = (\f_1, \f_2) \) for the same basis regarded as sitting in the second factor, the two names being there only to keep the factors apart. Let
+In \( \nC^2 \otimes \nC^2 \), write \( \cE = (\e_1, \e_2) \) for the standard orthonormal basis of the first factor and \( \cF = (\f_1, \f_2) \) for the same basis regarded as sitting in the second factor, the two names being there only to keep the factors apart. Let
 \[
 \z_0 \coloneqq \tfrac{1}{\sqrt2}\bigl(\e_1 \otimes \f_1 + \e_2 \otimes \f_2\bigr).
 \]
@@ -111,12 +111,12 @@ Then \( (a_1b_1)(a_2b_2) = 0 \) while \( (a_1b_2)(a_2b_1) = \tfrac13 \); but bot
 
 The Quick check used a \( 2 \times 2 \) determinant on an array of coefficients, and that is a hint about where to look. Section 03 already said what the array is: by @thm-tensor-hom-iso a tensor **is** a linear map, and a linear map between finite-dimensional spaces is a matrix. Chapter 13 knows exactly one thing about an arbitrary matrix, and it knows it completely.
 
-Write out the identification for the case at hand. Fix bases \( \sE = (\e_1, \dots, \e_m) \) of \( V \) and \( \sF = (\f_1, \dots, \f_n) \) of \( W \), and let \( (\varphi_1, \dots, \varphi_n) \) be the basis of \( W^{*} \) dual to \( \sF \) (@thm-dual-basis). The map
+Write out the identification for the case at hand. Fix bases \( \cE = (\e_1, \dots, \e_m) \) of \( V \) and \( \cF = (\f_1, \dots, \f_n) \) of \( W \), and let \( (\varphi_1, \dots, \varphi_n) \) be the basis of \( W^{*} \) dual to \( \cF \) (@thm-dual-basis). The map
 \[
 V \times W \to \Lin{W^{*}, V},
 \qquad (\v, \w) \mapsto \bigl(\varphi \mapsto \varphi(\w)\,\v\bigr),
 \]
-is bilinear in \( (\v, \w) \), so by @def-tensor-product it induces a linear \( \Theta \colon V \otimes W \to \Lin{W^{*}, V} \). It sends \( \e_i \otimes \f_j \) to the map \( \varphi_k \mapsto \delta_{jk}\e_i \), whose matrix from \( (\varphi_1, \dots, \varphi_n) \) to \( \sE \) is the matrix unit \( \E_{ij} \). The matrix units are a basis of \( M_{m \times n}(\nC) \) and taking the matrix of a map in fixed bases is an isomorphism (@thm-linear-maps-isomorphic-to-matrices), so \( \Theta \) carries a basis to a basis and is itself an isomorphism. It is @thm-tensor-hom-iso with the two factors in the other order and \( W \) identified with \( W^{**} \) (@thm-evaluation-natural), and for coordinate spaces it is §02's matrix model @thm-tensor-fn-matrices; the letter is shared for that reason. What matters below is the consequence: the matrix of \( \Theta(\z) \) is the array of coefficients of \( \z \) in the basis \( (\e_i \otimes \f_j) \).
+is bilinear in \( (\v, \w) \), so by @def-tensor-product it induces a linear \( \Theta \colon V \otimes W \to \Lin{W^{*}, V} \). It sends \( \e_i \otimes \f_j \) to the map \( \varphi_k \mapsto \delta_{jk}\e_i \), whose matrix from \( (\varphi_1, \dots, \varphi_n) \) to \( \cE \) is the matrix unit \( \E_{ij} \). The matrix units are a basis of \( M_{m \times n}(\nC) \) and taking the matrix of a map in fixed bases is an isomorphism (@thm-linear-maps-isomorphic-to-matrices), so \( \Theta \) carries a basis to a basis and is itself an isomorphism. It is @thm-tensor-hom-iso with the two factors in the other order and \( W \) identified with \( W^{**} \) (@thm-evaluation-natural), and for coordinate spaces it is §02's matrix model @thm-tensor-fn-matrices; the letter is shared for that reason. What matters below is the consequence: the matrix of \( \Theta(\z) \) is the array of coefficients of \( \z \) in the basis \( (\e_i \otimes \f_j) \).
 
 ::: {#thm-schmidt-decomposition}
 [Schmidt Decomposition]
@@ -137,7 +137,7 @@ The statement is the singular value decomposition of @thm-svd with the words cha
 :::
 
 ::: {.proof}
-**Step 1: turn \( \z \) into a matrix.** Fix orthonormal bases \( \sE = (\e_1, \dots, \e_m) \) of \( V \) and \( \sF = (\f_1, \dots, \f_n) \) of \( W \) (@thm-gram-schmidt). By @thm-tensor-basis there are unique scalars \( c_{ij} \in \nC \) with \( \z = \sum_{i,j} c_{ij}\,\e_i \otimes \f_j \). Let \( \C \in M_{m \times n}(\nC) \) be the matrix with entries \( c_{ij} \); it is the matrix of the linear map \( \Theta(\z) \) described above, and it is non-zero because \( \z \) is.
+**Step 1: turn \( \z \) into a matrix.** Fix orthonormal bases \( \cE = (\e_1, \dots, \e_m) \) of \( V \) and \( \cF = (\f_1, \dots, \f_n) \) of \( W \) (@thm-gram-schmidt). By @thm-tensor-basis there are unique scalars \( c_{ij} \in \nC \) with \( \z = \sum_{i,j} c_{ij}\,\e_i \otimes \f_j \). Let \( \C \in M_{m \times n}(\nC) \) be the matrix with entries \( c_{ij} \); it is the matrix of the linear map \( \Theta(\z) \) described above, and it is non-zero because \( \z \) is.
 
 **Step 2: decompose the matrix.** Put \( r = \rank\C \ge 1 \). By @thm-compact-svd there are orthonormal lists \( (\u_1, \dots, \u_r) \) in \( \nC^m \) and \( (\v_1, \dots, \v_r) \) in \( \nC^n \), and the non-zero singular values \( \sigma_1 \ge \dots \ge \sigma_r > 0 \) of \( \C \) (@def-singular-values), with
 \[
@@ -161,19 +161,19 @@ Substituting the formula for \( c_{ij} \) into \( \z = \sum_{i,j} c_{ij}\,\e_i\o
 \Bigl(\sum_j \conj{(\v_k)_j}\f_j\Bigr)
 = \sum_{k=1}^{r}\sigma_k\,\x_k\otimes\y_k .
 \]
-Since \( \sE \) is orthonormal, @thm-orthonormal-coordinates gives
+Since \( \cE \) is orthonormal, @thm-orthonormal-coordinates gives
 \[
 \inner{\x_k}{\x_l} = \sum_i (\u_k)_i\conj{(\u_l)_i}
 = \inner{\u_k}{\u_l} = \delta_{kl},
 \]
-and likewise, since \( \sF \) is orthonormal,
+and likewise, since \( \cF \) is orthonormal,
 \[
 \inner{\y_k}{\y_l} = \sum_j \conj{(\v_k)_j}(\v_l)_j
 = \inner{\v_l}{\v_k} = \delta_{kl} .
 \]
 So both lists are orthonormal, and @eq-schmidt holds.
 
-**Step 4: uniqueness.** Suppose \( \z = \sum_{k=1}^{s}\tau_k\,\x'_k\otimes\y'_k \) is **any** expression of the stated shape, with \( \tau_1 \ge \dots \ge \tau_s > 0 \) and both lists orthonormal. Keep the bases \( \sE, \sF \) and write \( \x'_k = \sum_i \xi_{ik}\e_i \) and \( \y'_k = \sum_j \eta_{jk}\f_j \). Let \( \X \in M_{m \times s}(\nC) \) have entries \( \xi_{ik} \) and \( \Y \in M_{n \times s}(\nC) \) have entries \( \eta_{jk} \). Orthonormality of the two lists says, by @thm-orthonormal-coordinates again, that the columns of \( \X \) and of \( \Y \) are orthonormal, that is
+**Step 4: uniqueness.** Suppose \( \z = \sum_{k=1}^{s}\tau_k\,\x'_k\otimes\y'_k \) is **any** expression of the stated shape, with \( \tau_1 \ge \dots \ge \tau_s > 0 \) and both lists orthonormal. Keep the bases \( \cE, \cF \) and write \( \x'_k = \sum_i \xi_{ik}\e_i \) and \( \y'_k = \sum_j \eta_{jk}\f_j \). Let \( \X \in M_{m \times s}(\nC) \) have entries \( \xi_{ik} \) and \( \Y \in M_{n \times s}(\nC) \) have entries \( \eta_{jk} \). Orthonormality of the two lists says, by @thm-orthonormal-coordinates again, that the columns of \( \X \) and of \( \Y \) are orthonormal, that is
 \[
 \X^{*}\X = \I_s, \qquad \Y^{*}\Y = \I_s .
 \]
@@ -193,7 +193,7 @@ Now read off the eigenvalues of \( \C\C^{*} \in M_m(\nC) \). For each \( k \), t
 \]
 and these \( s \) columns are orthonormal. If instead \( \z' \in \nC^m \) is orthogonal to every column of \( \X \) then \( \X^{*}\z' = \0 \), so \( \C\C^{*}\z' = \0 \). Since \( \nC^m = \col(\X) \oplus \col(\X)^{\perp} \) by @thm-orthogonal-decomposition, putting an orthonormal basis of \( \col(\X)^{\perp} \) beside the columns of \( \X \) produces an orthonormal basis of \( \nC^m \) consisting of eigenvectors of \( \C\C^{*} \). Hence the eigenvalue list of \( \C\C^{*} \), with multiplicity, is \( \tau_1^2, \dots, \tau_s^2 \) together with \( m - s \) zeros.
 
-Every \( \tau_k^2 \) is positive, so \( s \) is the number of non-zero eigenvalues of \( \C\C^{*} \), and \( (\tau_1^2, \dots, \tau_s^2) \) is the list of those eigenvalues in decreasing order. Both are determined by \( \C \), which is determined by \( \z \) once \( \sE \) and \( \sF \) are fixed. So any two expressions of the shape @eq-schmidt have the same \( s \) and the same \( \tau_k \); in particular they agree with the \( r \) and \( \sigma_k \) of Steps 2 and 3, and since the statement "\( \z \) admits @eq-schmidt with these \( r, \sigma_k \)" mentions no basis, the numbers cannot depend on \( \sE \) and \( \sF \) either.
+Every \( \tau_k^2 \) is positive, so \( s \) is the number of non-zero eigenvalues of \( \C\C^{*} \), and \( (\tau_1^2, \dots, \tau_s^2) \) is the list of those eigenvalues in decreasing order. Both are determined by \( \C \), which is determined by \( \z \) once \( \cE \) and \( \cF \) are fixed. So any two expressions of the shape @eq-schmidt have the same \( s \) and the same \( \tau_k \); in particular they agree with the \( r \) and \( \sigma_k \) of Steps 2 and 3, and since the statement "\( \z \) admits @eq-schmidt with these \( r, \sigma_k \)" mentions no basis, the numbers cannot depend on \( \cE \) and \( \cF \) either.
 
 **Step 5: the norm.** By @prp-tensor-inner-product, \( \inner{\x_k\otimes\y_k}{\x_l\otimes\y_l} = \inner{\x_k}{\x_l}\inner{\y_k}{\y_l} = \delta_{kl} \), so the \( r \) vectors \( \x_k\otimes\y_k \) are orthonormal in \( V \otimes W \). By @thm-pythagoras, \( \norm{\z}^2 = \sum_k \sigma_k^2 \). This proves the theorem.
 :::
@@ -229,7 +229,7 @@ In \( \nC^2 \otimes \nC^3 \), find the Schmidt decomposition, the Schmidt rank a
 \[
 \z = \tfrac12\bigl(\e_1\otimes\f_1 + \e_1\otimes\f_3 + \e_2\otimes\f_2 - \e_2\otimes\f_3\bigr),
 \]
-where \( \sE \) and \( \sF \) are the standard orthonormal bases.
+where \( \cE \) and \( \cF \) are the standard orthonormal bases.
 :::
 
 ::: {.solution}
@@ -431,7 +431,7 @@ since the non-zero \( \sigma_i \) are the singular values of \( \C \). Running S
 ::: {#exr-tensors-in-quantum-mechanics-c3}
 [C3: Does the field matter?]
 
-Let \( V \) and \( W \) be **real** inner product spaces of dimensions \( m \) and \( n \), with orthonormal bases \( \sE \) and \( \sF \), and let \( \z \in V\otimes W \) have coefficient matrix \( \C \in M_{m\times n}(\nR) \). Let \( \z_{\nC} \in \nC^m \otimes \nC^n \) be the vector whose coefficient matrix in the standard orthonormal bases is the same \( \C \).
+Let \( V \) and \( W \) be **real** inner product spaces of dimensions \( m \) and \( n \), with orthonormal bases \( \cE \) and \( \cF \), and let \( \z \in V\otimes W \) have coefficient matrix \( \C \in M_{m\times n}(\nR) \). Let \( \z_{\nC} \in \nC^m \otimes \nC^n \) be the vector whose coefficient matrix in the standard orthonormal bases is the same \( \C \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that @thm-schmidt-decomposition holds verbatim over \( \nR \), with orthonormal lists of real vectors.

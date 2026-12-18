@@ -6,7 +6,7 @@ Chapter 2 studied linear maps \( V \to W \) into arbitrary targets. The smallest
 
 After studying vector spaces and the maps between them, we look at the simplest possible target. Here are four maps we have already met, from four different families.
 
-- **A coordinate.** Fix a basis \( \sB = (\v_1, \dots, \v_n) \) of \( V \). The map \( V \to F \) sending \( \v \) to the first entry of \( \coord{\v}{\sB} \) respects sums and multiples, by @thm-coordinates-linear.
+- **A coordinate.** Fix a basis \( \cB = (\v_1, \dots, \v_n) \) of \( V \). The map \( V \to F \) sending \( \v \) to the first entry of \( \coord{\v}{\cB} \) respects sums and multiples, by @thm-coordinates-linear.
 - **Evaluation.** The map \( F[x] \to F \), \( p \mapsto p(3) \), satisfies \( (p + q)(3) = p(3) + q(3) \) and \( (cp)(3) = c\,p(3) \), by @thm-evaluation-respects-operations (a constant \( c \) is a polynomial with value \( c \)).
 - **Integration.** The map \( \nR[x] \to \nR \), \( p \mapsto \int_0^1 p(t)\,\dd t \), is linear by the linearity of the integral from calculus.
 - **Trace.** The map \( \tr \colon M_n(F) \to F \) is linear (@exm-trace-matrices).
@@ -117,7 +117,7 @@ Which of the following are linear functionals? (a) \( p \mapsto p(0) + 1 \) on \
 
 ## The dual basis
 
-Return to the coordinate functionals. Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and let \( \varphi_i(\v) \) be the \( i \)-th entry of \( \coord{\v}{\sB} \). The basis vector \( \v_j \) has coordinate vector \( \e_j \), so
+Return to the coordinate functionals. Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and let \( \varphi_i(\v) \) be the \( i \)-th entry of \( \coord{\v}{\cB} \). The basis vector \( \v_j \) has coordinate vector \( \e_j \), so
 \[
 \varphi_i(\v_j) = \delta_{ij} = \begin{cases} 1 & \text{if } i = j, \\ 0 & \text{if } i \neq j, \end{cases}
 \]
@@ -126,10 +126,10 @@ with the Kronecker delta of @def-identity-matrix. Each \( \varphi_i \) reads off
 ::: {#thm-dual-basis}
 [The Dual Basis]
 
-Let \( V \) be a finite-dimensional vector space over \( F \), and let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \).
+Let \( V \) be a finite-dimensional vector space over \( F \), and let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. There are **unique** \( \varphi_1, \dots, \varphi_n \in V^{*} \) with \( \varphi_i(\v_j) = \delta_{ij} \) for all \( i, j \). For every \( \v \in V \), \( \varphi_i(\v) \) is the \( i \)-th entry of \( \coord{\v}{\sB} \).
+1. There are **unique** \( \varphi_1, \dots, \varphi_n \in V^{*} \) with \( \varphi_i(\v_j) = \delta_{ij} \) for all \( i, j \). For every \( \v \in V \), \( \varphi_i(\v) \) is the \( i \)-th entry of \( \coord{\v}{\cB} \).
 2. The list \( (\varphi_1, \dots, \varphi_n) \) is a basis of \( V^{*} \).
 3. For every \( \v \in V \) and every \( \varphi \in V^{*} \),
 \[
@@ -147,7 +147,7 @@ Let \( V \) be a finite-dimensional vector space over \( F \), and let \( \sB = 
 \[
 \varphi_i(\v) = \sum_{j=1}^{n} a_j\varphi_i(\v_j) = \sum_{j=1}^{n} a_j\delta_{ij} = a_i ,
 \]
-the \( i \)-th entry of \( \coord{\v}{\sB} \) (@def-coordinates).
+the \( i \)-th entry of \( \coord{\v}{\cB} \) (@def-coordinates).
 
 (b) *Independence.* Let \( c_1\varphi_1 + \dots + c_n\varphi_n = 0 \) in \( V^{*} \). Applying both sides to \( \v_j \) and using the pointwise operations of @def-dual-space,
 \[
@@ -155,7 +155,7 @@ the \( i \)-th entry of \( \coord{\v}{\sB} \) (@def-coordinates).
 \]
 for each \( j \). Hence \( (\varphi_1, \dots, \varphi_n) \) is linearly independent.
 
-*Spanning.* Let \( \varphi \in V^{*} \), and put \( \psi \coloneqq \sum_{i=1}^{n} \varphi(\v_i)\varphi_i \in V^{*} \). For each \( j \), \( \psi(\v_j) = \sum_i \varphi(\v_i)\delta_{ij} = \varphi(\v_j) \). So \( \psi \) and \( \varphi \) are linear maps \( V \to F \) that agree on the basis \( \sB \), and \( \psi = \varphi \) by the uniqueness part of @thm-linear-transform-basis. Hence \( \varphi \in \Span(\varphi_1, \dots, \varphi_n) \), and \( (\varphi_1, \dots, \varphi_n) \) is a basis of \( V^{*} \).
+*Spanning.* Let \( \varphi \in V^{*} \), and put \( \psi \coloneqq \sum_{i=1}^{n} \varphi(\v_i)\varphi_i \in V^{*} \). For each \( j \), \( \psi(\v_j) = \sum_i \varphi(\v_i)\delta_{ij} = \varphi(\v_j) \). So \( \psi \) and \( \varphi \) are linear maps \( V \to F \) that agree on the basis \( \cB \), and \( \psi = \varphi \) by the uniqueness part of @thm-linear-transform-basis. Hence \( \varphi \in \Span(\varphi_1, \dots, \varphi_n) \), and \( (\varphi_1, \dots, \varphi_n) \) is a basis of \( V^{*} \).
 
 (c) The second formula was proved in the spanning step. The first is the definition of coordinates, since \( \varphi_i(\v) \) is the \( i \)-th coordinate of \( \v \) by (a). This proves the theorem.
 :::
@@ -165,7 +165,7 @@ The two formulas in (c) are mirror images. A vector is recovered from its measur
 ::: {#def-dual-basis}
 [Dual Basis]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of a finite-dimensional vector space \( V \) over \( F \). The basis \( (\varphi_1, \dots, \varphi_n) \) of \( V^{*} \) given by @thm-dual-basis, characterized by \( \varphi_i(\v_j) = \delta_{ij} \), is **the dual basis** of \( \sB \). We write it \( \sB^{*} \).
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a finite-dimensional vector space \( V \) over \( F \). The basis \( (\varphi_1, \dots, \varphi_n) \) of \( V^{*} \) given by @thm-dual-basis, characterized by \( \varphi_i(\v_j) = \delta_{ij} \), is **the dual basis** of \( \cB \). We write it \( \cB^{*} \).
 :::
 
 Counting the dual basis gives the dimension of the dual space at once.
@@ -183,7 +183,7 @@ Let \( n = \dim V \) and choose a basis of \( V \) (@cor-basis-existence). By @t
 For instance \( \dim M_{m \times n}(F)^{*} = mn \) and \( \dim F[x]_{\le n}^{*} = n + 1 \).
 
 ::: {.remark}
-Many books write \( \v_i^{*} \) for the dual basis functional \( \varphi_i \). We avoid that notation for two reasons. It suggests that \( \varphi_i \) is determined by \( \v_i \) alone, which is false (see the warning below). And in this book the star on a map is reserved for adjoints, which come much later. We write \( \varphi_i \), and speak of "the dual basis of \( \sB \)".
+Many books write \( \v_i^{*} \) for the dual basis functional \( \varphi_i \). We avoid that notation for two reasons. It suggests that \( \varphi_i \) is determined by \( \v_i \) alone, which is false (see the warning below). And in this book the star on a map is reserved for adjoints, which come much later. We write \( \varphi_i \), and speak of "the dual basis of \( \cB \)".
 :::
 
 How do we find a dual basis in practice? In \( F^n \), functionals are rows, and the conditions \( \varphi_i(\v_j) = \delta_{ij} \) turn into a single matrix equation.
@@ -192,8 +192,8 @@ How do we find a dual basis in practice? In \( F^n \), functionals are rows, and
 [The Dual Basis Is Read Off the Inverse Matrix]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Find the dual basis of \( \sB = ((1, 1), (1, -1)) \) in \( \nR^2 \).
-2. More generally, let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( F^n \), and let \( \P = \begin{pmatrix} \v_1 & \cdots & \v_n \end{pmatrix} \). Show that \( \P \) is invertible and that the dual basis of \( \sB \) is \( \varphi_i(\x) = \r_i\x \), where \( \r_i \) is the \( i \)-th **row** of \( \P^{-1} \).
+1. Find the dual basis of \( \cB = ((1, 1), (1, -1)) \) in \( \nR^2 \).
+2. More generally, let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( F^n \), and let \( \P = \begin{pmatrix} \v_1 & \cdots & \v_n \end{pmatrix} \). Show that \( \P \) is invertible and that the dual basis of \( \cB \) is \( \varphi_i(\x) = \r_i\x \), where \( \r_i \) is the \( i \)-th **row** of \( \P^{-1} \).
 :::
 ::::
 
@@ -206,11 +206,11 @@ Hence
 \[
 \varphi_1(x, y) = \frac{x + y}{2}, \qquad \varphi_2(x, y) = \frac{x - y}{2}.
 \]
-Check: \( \varphi_1(1, 1) = 1 \), \( \varphi_1(1, -1) = 0 \), \( \varphi_2(1, 1) = 0 \), \( \varphi_2(1, -1) = 1 \). And the first formula of @thm-dual-basis (c) for \( \v = (3, 1) \) reads \( (3, 1) = 2(1, 1) + 1(1, -1) \), which is true. The second formula expresses a functional in the dual basis through its values on \( \sB \): for \( \psi(x, y) = x \), the values are \( \psi(1, 1) = 1 \) and \( \psi(1, -1) = 1 \), so \( \psi = \varphi_1 + \varphi_2 \), and indeed \( \frac{x + y}{2} + \frac{x - y}{2} = x \).
+Check: \( \varphi_1(1, 1) = 1 \), \( \varphi_1(1, -1) = 0 \), \( \varphi_2(1, 1) = 0 \), \( \varphi_2(1, -1) = 1 \). And the first formula of @thm-dual-basis (c) for \( \v = (3, 1) \) reads \( (3, 1) = 2(1, 1) + 1(1, -1) \), which is true. The second formula expresses a functional in the dual basis through its values on \( \cB \): for \( \psi(x, y) = x \), the values are \( \psi(1, 1) = 1 \) and \( \psi(1, -1) = 1 \), so \( \psi = \varphi_1 + \varphi_2 \), and indeed \( \frac{x + y}{2} + \frac{x - y}{2} = x \).
 
 (b) The columns of \( \P \) form a basis of \( F^n \), so \( \P \) is invertible by @thm-invertible-tfae. Let \( \R \in M_n(F) \) have rows \( \r_1, \dots, \r_n \), and let \( \psi_i(\x) \coloneqq \r_i\x \). By the entry formula for a product (@thm-three-views-of-product), \( \psi_i(\v_j) = \r_i\v_j = (\R\P)_{ij} \). Hence \( \psi_i(\v_j) = \delta_{ij} \) for all \( i, j \) if and only if \( \R\P = \I_n \), if and only if \( \R = \P^{-1} \) (multiply by \( \P^{-1} \) on the right). Now take \( \R = \P^{-1} \): the functionals \( \psi_i(\x) = \r_i\x \) are linear (@thm-functionals-on-fn) and satisfy \( \psi_i(\v_j) = \delta_{ij} \), so by the uniqueness in @thm-dual-basis (a) they are the dual basis.
 
-This agrees with Chapter 2: \( \P = \mtx{\id}{\sB}{\sE} \) and \( \P^{-1} = \mtx{\id}{\sE}{\sB} \) (@thm-change-of-coordinates), so \( \P^{-1}\x = \coord{\x}{\sB} \), and row \( i \) of \( \P^{-1} \) computes the \( i \)-th coordinate, as @thm-dual-basis (a) predicts. The columns of \( \P \) are the basis; the rows of \( \P^{-1} \) are the dual basis.
+This agrees with Chapter 2: \( \P = \mtx{\id}{\cB}{\cE} \) and \( \P^{-1} = \mtx{\id}{\cE}{\cB} \) (@thm-change-of-coordinates), so \( \P^{-1}\x = \coord{\x}{\cB} \), and row \( i \) of \( \P^{-1} \) computes the \( i \)-th coordinate, as @thm-dual-basis (a) predicts. The columns of \( \P \) are the basis; the rows of \( \P^{-1} \) are the dual basis.
 :::
 
 ::: {.warning}

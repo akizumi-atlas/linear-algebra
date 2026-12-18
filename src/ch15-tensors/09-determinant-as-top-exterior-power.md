@@ -138,9 +138,9 @@ Three moves. ① \( \Lambda^nV \) is one-dimensional, so \( \Lambda^nT \) is mul
 :::
 
 ::: {.proof}
-Fix a basis \( \sB = (\v_1, \dots, \v_n) \) of \( V \). By @cor-top-exterior-power-is-a-line, \( \dim \Lambda^nV = 1 \) with basis the single wedge \( \omega_0 = \v_1 \wedge \dots \wedge \v_n \). Since \( \Lambda^nT \) is a linear operator on a one-dimensional space, there is a unique \( c \in F \) with \( \Lambda^nT(\omega_0) = c\,\omega_0 \), and then \( \Lambda^nT(a\omega_0) = ac\,\omega_0 \) for every \( a \in F \), so \( \Lambda^nT = c\,\id \) on all of \( \Lambda^nV \).
+Fix a basis \( \cB = (\v_1, \dots, \v_n) \) of \( V \). By @cor-top-exterior-power-is-a-line, \( \dim \Lambda^nV = 1 \) with basis the single wedge \( \omega_0 = \v_1 \wedge \dots \wedge \v_n \). Since \( \Lambda^nT \) is a linear operator on a one-dimensional space, there is a unique \( c \in F \) with \( \Lambda^nT(\omega_0) = c\,\omega_0 \), and then \( \Lambda^nT(a\omega_0) = ac\,\omega_0 \) for every \( a \in F \), so \( \Lambda^nT = c\,\id \) on all of \( \Lambda^nV \).
 
-It remains to show \( c = \det T \). Let \( \A = \mtx{T}{\sB}{\sB} \) have entries \( a_{ij} \), so that \( T\v_j = \sum_{i=1}^{n} a_{ij}\v_i \) (@def-matrix-of-linear-map). The wedge of \( n \) vectors is linear in each slot, so expanding slot by slot gives one term for each function \( \varphi \colon \{1, \dots, n\} \to \{1, \dots, n\} \):
+It remains to show \( c = \det T \). Let \( \A = \mtx{T}{\cB}{\cB} \) have entries \( a_{ij} \), so that \( T\v_j = \sum_{i=1}^{n} a_{ij}\v_i \) (@def-matrix-of-linear-map). The wedge of \( n \) vectors is linear in each slot, so expanding slot by slot gives one term for each function \( \varphi \colon \{1, \dots, n\} \to \{1, \dots, n\} \):
 \[
 T\v_1 \wedge \dots \wedge T\v_n
 = \sum_{\varphi} a_{\varphi(1)1} \cdots a_{\varphi(n)n}\;
@@ -153,7 +153,7 @@ If \( \varphi \) is not injective, two slots hold the same vector and the wedge 
 \]
 and the bracket is \( \det \A \) by @def-determinant, which is \( \det T \) by @def-det-operator. So \( c = \det T \).
 
-For the last display, note that both sides of @eq-top-wedge-determinant are \( n \)-linear in \( (\v_1, \dots, \v_n) \) and agree when the list is the basis \( \sB \); but in fact no extra argument is needed, since \( \v_1 \wedge \dots \wedge \v_n \in \Lambda^nV \) for **any** list, and the first display applies to it. This proves the theorem.
+For the last display, note that both sides of @eq-top-wedge-determinant are \( n \)-linear in \( (\v_1, \dots, \v_n) \) and agree when the list is the basis \( \cB \); but in fact no extra argument is needed, since \( \v_1 \wedge \dots \wedge \v_n \in \Lambda^nV \) for **any** list, and the first display applies to it. This proves the theorem.
 :::
 
 ::: {.warning}

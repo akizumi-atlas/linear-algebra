@@ -146,10 +146,10 @@ This is a dimension formula, so we start from the **smallest** space and extend 
 **Step 2: the Big Claim.**
 
 ::: {.claim}
-The list \( \sB = (\v_1, \dots, \v_r, \u_1, \dots, \u_s, \w_1, \dots, \w_t) \) is a basis of \( U + W \).
+The list \( \cB = (\v_1, \dots, \v_r, \u_1, \dots, \u_s, \w_1, \dots, \w_t) \) is a basis of \( U + W \).
 
 ::: {.proof}
-*Spanning.* By @prp-sum-of-spans, \( U + W = \Span(\v_1, \dots, \v_r, \u_1, \dots, \u_s) + \Span(\v_1, \dots, \v_r, \w_1, \dots, \w_t) \) is the span of the concatenated list. That list contains each \( \v_i \) twice; removing the second copies does not change the span, since every removed vector already lies in the span of what remains (@thm-span-absorb). Hence \( \sB \) spans \( U + W \).
+*Spanning.* By @prp-sum-of-spans, \( U + W = \Span(\v_1, \dots, \v_r, \u_1, \dots, \u_s) + \Span(\v_1, \dots, \v_r, \w_1, \dots, \w_t) \) is the span of the concatenated list. That list contains each \( \v_i \) twice; removing the second copies does not change the span, since every removed vector already lies in the span of what remains (@thm-span-absorb). Hence \( \cB \) spans \( U + W \).
 
 *Independence.* Let \( a_i, b_j, c_k \in F \) satisfy
 \[
@@ -167,7 +167,7 @@ This is a combination of the basis \( (\v_1, \dots, \v_r, \w_1, \dots, \w_t) \) 
 \[
 a_1\v_1 + \dots + a_r\v_r + b_1\u_1 + \dots + b_s\u_s = \0,
 \]
-a combination of the basis \( (\v_1, \dots, \v_r, \u_1, \dots, \u_s) \) of \( U \). By its independence, all \( a_i = 0 \) and all \( b_j = 0 \). Hence \( \sB \) is linearly independent (@def-linear-independence).
+a combination of the basis \( (\v_1, \dots, \v_r, \u_1, \dots, \u_s) \) of \( U \). By its independence, all \( a_i = 0 \) and all \( b_j = 0 \). Hence \( \cB \) is linearly independent (@def-linear-independence).
 :::
 :::
 
@@ -363,10 +363,10 @@ Let \( U_1, \dots, U_k \) be subspaces of a vector space \( V \), and write \( S
    \]
 :::
 
-If moreover each \( U_i \) is finite-dimensional with a basis \( \sB_i \), and \( \sB \) is the list obtained by writing \( \sB_1, \dots, \sB_k \) one after another, then (a)–(c) are also equivalent to
+If moreover each \( U_i \) is finite-dimensional with a basis \( \cB_i \), and \( \cB \) is the list obtained by writing \( \cB_1, \dots, \cB_k \) one after another, then (a)–(c) are also equivalent to
 
 ::: {.enumerate options="label=(\alph*)"}
-4. \( \sB \) is a basis of \( S \);
+4. \( \cB \) is a basis of \( S \);
 5. \( \dim S = \dim U_1 + \dots + \dim U_k \).
 :::
 :::
@@ -374,7 +374,7 @@ If moreover each \( U_i \) is finite-dimensional with a basis \( \sB_i \), and \
 Here \( \sum_{i \ne j} U_i \) is the sum of the \( k - 1 \) subspaces other than \( U_j \) (and \( \{\0\} \) if \( k = 1 \)).
 
 ::: {.idea}
-Condition (b) is uniqueness for the single vector \( \0 \), and just as for independence, uniqueness for \( \0 \) gives uniqueness everywhere by taking differences. For (b) \( \eqv \) (c), a non-trivial way of writing \( \0 \) is the same thing as a non-zero vector \( \u_j \) that equals minus the sum of the other pieces. For (d), a combination of \( \sB \) groups into one piece per \( U_i \); independence of each \( \sB_i \) turns "piece is \( \0 \)" into "coefficients are \( 0 \)". Finally (d) \( \eqv \) (e) is count instead of check: \( \sB \) always spans \( S \), so it is a basis exactly when its length is right.
+Condition (b) is uniqueness for the single vector \( \0 \), and just as for independence, uniqueness for \( \0 \) gives uniqueness everywhere by taking differences. For (b) \( \eqv \) (c), a non-trivial way of writing \( \0 \) is the same thing as a non-zero vector \( \u_j \) that equals minus the sum of the other pieces. For (d), a combination of \( \cB \) groups into one piece per \( U_i \); independence of each \( \cB_i \) turns "piece is \( \0 \)" into "coefficients are \( 0 \)". Finally (d) \( \eqv \) (e) is count instead of check: \( \cB \) always spans \( S \), so it is a basis exactly when its length is right.
 :::
 
 ::: {.proof}
@@ -398,15 +398,15 @@ with \( -\v \in U_j \) in the \( j \)-th slot. By (b), every piece is \( \0 \); 
 \]
 The left side lies in \( U_j \), and the right side lies in \( \sum_{i \ne j} U_i \) since each \( -\u_i \in U_i \). By (c), \( \u_j = \0 \). As \( j \) was arbitrary, all pieces are \( \0 \).
 
-For the rest, assume each \( U_i \) is finite-dimensional with basis \( \sB_i = (\b_{i1}, \dots, \b_{im_i}) \), where \( m_i = \dim U_i \). By @prp-sum-of-spans, \( \sB \) spans \( S = \Span(\sB_1) + \dots + \Span(\sB_k) \). In particular \( S \) is finite-dimensional.
+For the rest, assume each \( U_i \) is finite-dimensional with basis \( \cB_i = (\b_{i1}, \dots, \b_{im_i}) \), where \( m_i = \dim U_i \). By @prp-sum-of-spans, \( \cB \) spans \( S = \Span(\cB_1) + \dots + \Span(\cB_k) \). In particular \( S \) is finite-dimensional.
 
-(b) \( \imp \) (d). Since \( \sB \) spans \( S \), it remains to prove independence. Let \( \sum_{i=1}^{k} \sum_{r=1}^{m_i} a_{ir}\b_{ir} = \0 \), and group the terms by subspace: put \( \u_i = \sum_{r=1}^{m_i} a_{ir}\b_{ir} \in U_i \). Then \( \u_1 + \dots + \u_k = \0 \), so each \( \u_i = \0 \) by (b). Since \( \sB_i \) is independent, \( a_{i1} = \dots = a_{im_i} = 0 \) for each \( i \). Hence \( \sB \) is independent, and so a basis of \( S \).
+(b) \( \imp \) (d). Since \( \cB \) spans \( S \), it remains to prove independence. Let \( \sum_{i=1}^{k} \sum_{r=1}^{m_i} a_{ir}\b_{ir} = \0 \), and group the terms by subspace: put \( \u_i = \sum_{r=1}^{m_i} a_{ir}\b_{ir} \in U_i \). Then \( \u_1 + \dots + \u_k = \0 \), so each \( \u_i = \0 \) by (b). Since \( \cB_i \) is independent, \( a_{i1} = \dots = a_{im_i} = 0 \) for each \( i \). Hence \( \cB \) is independent, and so a basis of \( S \).
 
-(d) \( \imp \) (b). Assume (d), and let \( \u_1 + \dots + \u_k = \0 \) with \( \u_i \in U_i \). Since \( \sB_i \) spans \( U_i \), write \( \u_i = \sum_{r=1}^{m_i} a_{ir}\b_{ir} \). Then \( \sum_{i=1}^{k} \sum_{r=1}^{m_i} a_{ir}\b_{ir} = \0 \) is a combination of the independent list \( \sB \), so every \( a_{ir} = 0 \), and therefore every \( \u_i = \0 \).
+(d) \( \imp \) (b). Assume (d), and let \( \u_1 + \dots + \u_k = \0 \) with \( \u_i \in U_i \). Since \( \cB_i \) spans \( U_i \), write \( \u_i = \sum_{r=1}^{m_i} a_{ir}\b_{ir} \). Then \( \sum_{i=1}^{k} \sum_{r=1}^{m_i} a_{ir}\b_{ir} = \0 \) is a combination of the independent list \( \cB \), so every \( a_{ir} = 0 \), and therefore every \( \u_i = \0 \).
 
-(d) \( \imp \) (e). The list \( \sB \) has length \( m_1 + \dots + m_k \), so if it is a basis of \( S \), then \( \dim S = \dim U_1 + \dots + \dim U_k \) by @def-dimension.
+(d) \( \imp \) (e). The list \( \cB \) has length \( m_1 + \dots + m_k \), so if it is a basis of \( S \), then \( \dim S = \dim U_1 + \dots + \dim U_k \) by @def-dimension.
 
-(e) \( \imp \) (d). The list \( \sB \) spans \( S \) and has length \( m_1 + \dots + m_k \), which equals \( \dim S \) by (e). A spanning list whose length is the dimension is a basis (@thm-right-size-basis). This proves the theorem.
+(e) \( \imp \) (d). The list \( \cB \) spans \( S \) and has length \( m_1 + \dots + m_k \), which equals \( \dim S \) by (e). A spanning list whose length is the dimension is a basis (@thm-right-size-basis). This proves the theorem.
 :::
 
 For \( k = 2 \), condition (c) reads \( U_1 \cap U_2 = \{\0\} \) and \( U_2 \cap U_1 = \{\0\} \), so we recover @thm-direct-sum-criteria. The criteria (d) and (e) say that **bases of the pieces assemble into a basis of a direct sum, and dimensions add.**

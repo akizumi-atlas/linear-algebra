@@ -158,18 +158,18 @@ In one phrase: \( \Span(S) \) is a subspace containing \( S \), and it sits insi
 ::: {#cor-span-intersection}
 [Span as an Intersection]
 
-Let \( V \) be a vector space and \( S \subseteq V \). Let \( \sU \) be the set of all subspaces \( U \) of \( V \) with \( S \subseteq U \). Then
+Let \( V \) be a vector space and \( S \subseteq V \). Let \( \cU \) be the set of all subspaces \( U \) of \( V \) with \( S \subseteq U \). Then
 \[
-\Span(S) = \bigcap_{U \in \sU} U .
+\Span(S) = \bigcap_{U \in \cU} U .
 \]
 :::
 
 ::: {.proof}
-The index set \( \sU \) is non-empty, because \( V \) is a subspace of itself containing \( S \); so the intersection is defined (@def-indexed-family).
+The index set \( \cU \) is non-empty, because \( V \) is a subspace of itself containing \( S \); so the intersection is defined (@def-indexed-family).
 
-\( (\subseteq) \) By @thm-span-subspace (3), \( \Span(S) \subseteq U \) for every \( U \in \sU \). Hence \( \Span(S) \) is contained in the intersection.
+\( (\subseteq) \) By @thm-span-subspace (3), \( \Span(S) \subseteq U \) for every \( U \in \cU \). Hence \( \Span(S) \) is contained in the intersection.
 
-\( (\supseteq) \) By @thm-span-subspace (1) and (2), \( \Span(S) \) is itself a member of \( \sU \). An intersection is contained in each of its members, so the intersection is contained in \( \Span(S) \).
+\( (\supseteq) \) By @thm-span-subspace (1) and (2), \( \Span(S) \) is itself a member of \( \cU \). An intersection is contained in each of its members, so the intersection is contained in \( \Span(S) \).
 
 By @thm-double-inclusion, the two sets are equal.
 :::

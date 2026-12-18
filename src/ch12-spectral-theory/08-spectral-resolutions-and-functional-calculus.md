@@ -51,25 +51,25 @@ Everything is read off one orthonormal eigenbasis. Sorting its vectors by eigenv
 :::
 
 ::: {.proof}
-Let \( \sB = (\e_1, \dots, \e_n) \) be an orthonormal basis of \( V \) with \( T\e_j = \mu_j\e_j \), which exists by \( (\ast) \). Each \( \e_j \) is non-zero, so each \( \mu_j \) is an eigenvalue of \( T \) and therefore equals exactly one \( \lambda_i \). Put
+Let \( \cB = (\e_1, \dots, \e_n) \) be an orthonormal basis of \( V \) with \( T\e_j = \mu_j\e_j \), which exists by \( (\ast) \). Each \( \e_j \) is non-zero, so each \( \mu_j \) is an eigenvalue of \( T \) and therefore equals exactly one \( \lambda_i \). Put
 \[
-\sS_i \coloneqq \{\, j : \mu_j = \lambda_i \,\} ,
+\cS_i \coloneqq \{\, j : \mu_j = \lambda_i \,\} ,
 \]
-so that \( \{1, \dots, n\} \) is the disjoint union of \( \sS_1, \dots, \sS_k \).
+so that \( \{1, \dots, n\} \) is the disjoint union of \( \cS_1, \dots, \cS_k \).
 
-**Step 1.** *\( E_i = \Span(\e_j : j \in \sS_i) \).* The inclusion \( (\supseteq) \) is immediate, since \( T\e_j = \lambda_i\e_j \) for \( j \in \sS_i \). For \( (\subseteq) \), let \( \v \in E_i \) and write \( \v = \sum_{j}c_j\e_j \) in the basis \( \sB \). Applying \( T \),
+**Step 1.** *\( E_i = \Span(\e_j : j \in \cS_i) \).* The inclusion \( (\supseteq) \) is immediate, since \( T\e_j = \lambda_i\e_j \) for \( j \in \cS_i \). For \( (\subseteq) \), let \( \v \in E_i \) and write \( \v = \sum_{j}c_j\e_j \) in the basis \( \cB \). Applying \( T \),
 \[
 \sum_j c_j\mu_j\e_j = T\v = \lambda_i\v = \sum_j c_j\lambda_i\e_j .
 \]
-Coordinates in a basis are unique, so \( c_j(\mu_j - \lambda_i) = 0 \) for every \( j \), and hence \( c_j = 0 \) unless \( j \in \sS_i \). In particular \( \sS_i \ne \emptyset \), because \( E_i \ne \{\0\} \).
+Coordinates in a basis are unique, so \( c_j(\mu_j - \lambda_i) = 0 \) for every \( j \), and hence \( c_j = 0 \) unless \( j \in \cS_i \). In particular \( \cS_i \ne \emptyset \), because \( E_i \ne \{\0\} \).
 
-**Step 2 (a).** By Step 1, \( V = \Span(\sB) = E_1 + \dots + E_k \). If \( i \ne j \), then \( \sS_i \) and \( \sS_j \) are disjoint and \( \sB \) is orthonormal, so every spanning vector of \( E_i \) is orthogonal to every spanning vector of \( E_j \); hence \( E_i \perp E_j \). Pairwise orthogonal subspaces are independent: if \( \u_1 + \dots + \u_k = \0 \) with \( \u_i \in E_i \), then pairing with \( \u_l \) kills every term but one and leaves \( \norm{\u_l}^2 = 0 \), so \( \u_l = \0 \). By @thm-direct-sum-criteria the sum is direct.
+**Step 2 (a).** By Step 1, \( V = \Span(\cB) = E_1 + \dots + E_k \). If \( i \ne j \), then \( \cS_i \) and \( \cS_j \) are disjoint and \( \cB \) is orthonormal, so every spanning vector of \( E_i \) is orthogonal to every spanning vector of \( E_j \); hence \( E_i \perp E_j \). Pairwise orthogonal subspaces are independent: if \( \u_1 + \dots + \u_k = \0 \) with \( \u_i \in E_i \), then pairing with \( \u_l \) kills every term but one and leaves \( \norm{\u_l}^2 = 0 \), so \( \u_l = \0 \). By @thm-direct-sum-criteria the sum is direct.
 
 **Step 3 (b).** Each \( P_i \) is self-adjoint by @thm-projection-formula (b), and satisfies \( P_i^2 = P_i \) with \( \im P_i = E_i \) and \( \ker P_i = E_i^{\perp} \) (@def-orthogonal-projection and the discussion following it). For \( i \ne j \), Step 2 gives \( E_j \subseteq E_i^{\perp} \), so \( \im P_j \subseteq \ker P_i \) and \( P_iP_j = 0 \).
 
-**Step 4 (c) and (d).** By Step 1, \( (\e_j : j \in \sS_i) \) is an orthonormal basis of \( E_i \), so @thm-projection-formula (a) gives
+**Step 4 (c) and (d).** By Step 1, \( (\e_j : j \in \cS_i) \) is an orthonormal basis of \( E_i \), so @thm-projection-formula (a) gives
 \[
-P_i\v = \sum_{j \in \sS_i}\inner{\v}{\e_j}\e_j \qquad (\v \in V).
+P_i\v = \sum_{j \in \cS_i}\inner{\v}{\e_j}\e_j \qquad (\v \in V).
 \]
 Summing over \( i \) collects every index \( j \) exactly once, so by @thm-orthonormal-coordinates,
 \[
@@ -79,12 +79,12 @@ which is (c). Multiplying the \( i \)-th group by \( \lambda_i \) instead,
 \[
 \begin{aligned}
 \sum_{i=1}^{k}\lambda_iP_i\v
-  &= \sum_{i=1}^{k}\sum_{j \in \sS_i}\inner{\v}{\e_j}\,\lambda_i\e_j \\
+  &= \sum_{i=1}^{k}\sum_{j \in \cS_i}\inner{\v}{\e_j}\,\lambda_i\e_j \\
   &= \sum_{j=1}^{n}\inner{\v}{\e_j}\,\mu_j\e_j
    = T\Bigl(\sum_{j=1}^{n}\inner{\v}{\e_j}\e_j\Bigr) = T\v ,
 \end{aligned}
 \]
-where the second equality uses \( \mu_j = \lambda_i \) for \( j \in \sS_i \), and the third the linearity of \( T \) together with \( T\e_j = \mu_j\e_j \). This is (d).
+where the second equality uses \( \mu_j = \lambda_i \) for \( j \in \cS_i \), and the third the linearity of \( T \) together with \( T\e_j = \mu_j\e_j \). This is (d).
 
 **Step 5 (e).** For \( \v \in V \) we have \( P_i\v \in E_i \), so \( T(P_i\v) = \lambda_iP_i\v \); thus \( TP_i = \lambda_iP_i \). In the other order, (d) and (b) give
 \[
@@ -95,7 +95,7 @@ This proves the theorem.
 
 For matrices the picture is the familiar one, packaged differently. If \( \A \in M_n(\nC) \) is normal, write \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D \) diagonal (@cor-spectral-complex-matrix). Grouping the columns \( \q_1, \dots, \q_n \) of \( \U \) by their eigenvalue turns this into
 \[
-\A = \sum_{i=1}^{k}\lambda_i\P_i, \qquad \P_i = \sum_{j \in \sS_i}\q_j\q_j^{*},
+\A = \sum_{i=1}^{k}\lambda_i\P_i, \qquad \P_i = \sum_{j \in \cS_i}\q_j\q_j^{*},
 \]
 so each \( \P_i \) is a sum of rank-one projections and \( \rank\P_i = \dim E_i \).
 
@@ -310,11 +310,11 @@ f(T)^{*} = \sum_{i=1}^{k}\conj{f(\lambda_i)}\,P_i^{*} = \conj{f}(T) .
 \]
 If \( f \) is real-valued then \( \conj{f} = f \) and \( f(T)^{*} = f(T) \). If \( \lvert f(\lambda_i) \rvert = 1 \) for all \( i \), then \( \conj{f}f \equiv 1 \), so by (b) \( f(T)^{*}f(T) = (\conj{f}f)(T) = \id_V \), and likewise \( f(T)f(T)^{*} = \id_V \); so \( f(T) \) is unitary (@def-unitary-orthogonal).
 
-(d) Let \( \sB = (\e_1, \dots, \e_n) \) be an orthonormal eigenbasis of \( T \), with \( T\e_j = \mu_j\e_j \), and fix \( j \). Let \( i \) be the index with \( \mu_j = \lambda_i \). Then \( \e_j \in E_i \), so \( P_i\e_j = \e_j \), while \( P_l\e_j = \0 \) for \( l \ne i \) because \( E_i \subseteq E_l^{\perp} = \ker P_l \), by @thm-spectral-resolution (a) and @def-orthogonal-projection. Hence
+(d) Let \( \cB = (\e_1, \dots, \e_n) \) be an orthonormal eigenbasis of \( T \), with \( T\e_j = \mu_j\e_j \), and fix \( j \). Let \( i \) be the index with \( \mu_j = \lambda_i \). Then \( \e_j \in E_i \), so \( P_i\e_j = \e_j \), while \( P_l\e_j = \0 \) for \( l \ne i \) because \( E_i \subseteq E_l^{\perp} = \ker P_l \), by @thm-spectral-resolution (a) and @def-orthogonal-projection. Hence
 \[
 f(T)\e_j = f(\lambda_i)\e_j = f(\mu_j)\,\e_j .
 \]
-So \( \sB \) is an orthonormal basis of eigenvectors of \( f(T) \), which is \( (\ast) \) for \( f(T) \). The matrix of \( f(T) \) in \( \sB \) is \( \diag(f(\mu_1), \dots, f(\mu_n)) \), so its eigenvalues are exactly the numbers \( f(\mu_j) \), that is the numbers \( f(\lambda_i) \); hence \( \spec(f(T)) = f(\spec(T)) \).
+So \( \cB \) is an orthonormal basis of eigenvectors of \( f(T) \), which is \( (\ast) \) for \( f(T) \). The matrix of \( f(T) \) in \( \cB \) is \( \diag(f(\mu_1), \dots, f(\mu_n)) \), so its eigenvalues are exactly the numbers \( f(\mu_j) \), that is the numbers \( f(\lambda_i) \); hence \( \spec(f(T)) = f(\spec(T)) \).
 
 (e) Suppose \( ST = TS \). Each \( E_i \) is \( S \)-invariant: if \( T\v = \lambda_i\v \), then \( T(S\v) = S(T\v) = \lambda_iS\v \). Let \( \v \in V \) and write \( \v = \sum_iP_i\v \) with \( P_i\v \in E_i \) (@thm-spectral-resolution (c)). Applying \( S \) gives \( S\v = \sum_iSP_i\v \) with \( SP_i\v \in E_i \), and this is the decomposition of \( S\v \) in \( E_1 \oplus \dots \oplus E_k \), which is unique. Comparing it with \( S\v = \sum_iP_i(S\v) \) gives \( P_iS\v = SP_i\v \) for every \( i \), that is \( SP_i = P_iS \). Hence \( S \) commutes with \( f(T) = \sum_if(\lambda_i)P_i \). Since \( T \) commutes with itself, the last claim follows. This proves the theorem.
 :::

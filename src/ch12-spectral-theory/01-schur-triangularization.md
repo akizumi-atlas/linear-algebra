@@ -8,7 +8,7 @@ Throughout, \( V \) is a finite-dimensional inner product space over \( F = \nR 
 
 Here is the natural first attempt, and it is worth watching it fail, because the repair is the whole idea of the proof.
 
-We want an orthonormal basis \( \sB = (\v_1, \dots, \v_n) \) with \( \mtx{T}{\sB}{\sB} \) upper triangular, that is, with
+We want an orthonormal basis \( \cB = (\v_1, \dots, \v_n) \) with \( \mtx{T}{\cB}{\cB} \) upper triangular, that is, with
 \[
 T\v_j \in \Span(\v_1, \dots, \v_j) \qquad \text{for every } j .
 \]
@@ -24,7 +24,7 @@ Let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) act on \( \nC^2 \). 
 \( \A\e_1 = (1, 0) = \e_1 \), so \( \e_1 \) is an eigenvector for the eigenvalue \( 1 \). The orthogonal complement of \( \Span(\e_1) \) is \( \Span(\e_2) \), and \( \A\e_2 = (1, 2) \), which is not a multiple of \( \e_2 \). So \( (\Span(\e_1))^{\perp} \) is **not** invariant, and the induction has nothing to run on.
 :::
 
-So the first basis vector is the wrong end to start from. Look at the target instead. Suppose \( \sB \) is orthonormal and \( \mtx{T}{\sB}{\sB} = \T \) is upper triangular. By @thm-matrix-of-adjoint the matrix of \( T^{*} \) in the same basis is \( \T^{*} \), which is **lower** triangular; and the last column of a lower triangular matrix has only its bottom entry. Reading that column off,
+So the first basis vector is the wrong end to start from. Look at the target instead. Suppose \( \cB \) is orthonormal and \( \mtx{T}{\cB}{\cB} = \T \) is upper triangular. By @thm-matrix-of-adjoint the matrix of \( T^{*} \) in the same basis is \( \T^{*} \), which is **lower** triangular; and the last column of a lower triangular matrix has only its bottom entry. Reading that column off,
 \[
 T^{*}\v_n = \conj{t_{nn}}\,\v_n .
 \]
@@ -56,8 +56,8 @@ The special case we need is \( W = \Span(\v) \) with \( T^{*}\v = \mu\v \): one 
 Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. There is an **orthonormal** basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular.
-2. More precisely, let \( \lambda_1, \dots, \lambda_n \) be the eigenvalues of \( T \), each listed as often as its algebraic multiplicity, in **any** order we please. Then \( \sB \) can be chosen so that the \( i \)-th diagonal entry of \( \mtx{T}{\sB}{\sB} \) is \( \lambda_i \).
+1. There is an **orthonormal** basis \( \cB \) of \( V \) such that \( \mtx{T}{\cB}{\cB} \) is upper triangular.
+2. More precisely, let \( \lambda_1, \dots, \lambda_n \) be the eigenvalues of \( T \), each listed as often as its algebraic multiplicity, in **any** order we please. Then \( \cB \) can be chosen so that the \( i \)-th diagonal entry of \( \mtx{T}{\cB}{\cB} \) is \( \lambda_i \).
 :::
 :::
 
@@ -81,13 +81,13 @@ Choose an eigenvector of \( T^{*} \) for \( \conj{\lambda_n} \); it is non-zero,
 \inner{T\e}{\e} = \inner{\e}{T^{*}\e} = \inner{\e}{\conj{\lambda_n}\e} = \lambda_n\norm{\e}^2 = \lambda_n .
 \]
 
-**The shortened list belongs to \( S \).** Take any orthonormal basis \( (\f_1, \dots, \f_{n-1}) \) of \( U \) (@thm-gram-schmidt) and set \( \sC = (\f_1, \dots, \f_{n-1}, \e) \), an orthonormal list of \( n \) vectors, hence an orthonormal basis of \( V \) by @thm-orthogonal-independent and @thm-right-size-basis. Since \( U \) is \( T \)-invariant, @thm-invariant-subspace-matrix (b) applies with the basis \( \sC \) and gives \( p_T = p_S\,p_{\bar T} \), where \( \bar T \) is the induced operator on the one-dimensional quotient \( V/U \). Its matrix is the single bottom-right entry of \( \mtx{T}{\sC}{\sC} \), which is \( \inner{T\e}{\e} = \lambda_n \) by @thm-orthonormal-coordinates; so \( p_{\bar T} = x - \lambda_n \). Canceling that factor in \( \nC[x] \),
+**The shortened list belongs to \( S \).** Take any orthonormal basis \( (\f_1, \dots, \f_{n-1}) \) of \( U \) (@thm-gram-schmidt) and set \( \cC = (\f_1, \dots, \f_{n-1}, \e) \), an orthonormal list of \( n \) vectors, hence an orthonormal basis of \( V \) by @thm-orthogonal-independent and @thm-right-size-basis. Since \( U \) is \( T \)-invariant, @thm-invariant-subspace-matrix (b) applies with the basis \( \cC \) and gives \( p_T = p_S\,p_{\bar T} \), where \( \bar T \) is the induced operator on the one-dimensional quotient \( V/U \). Its matrix is the single bottom-right entry of \( \mtx{T}{\cC}{\cC} \), which is \( \inner{T\e}{\e} = \lambda_n \) by @thm-orthonormal-coordinates; so \( p_{\bar T} = x - \lambda_n \). Canceling that factor in \( \nC[x] \),
 \[
 p_S = (x - \lambda_1)\cdots(x - \lambda_{n-1}) .
 \]
 So \( \lambda_1, \dots, \lambda_{n-1} \) is a list of the eigenvalues of \( S \) with their algebraic multiplicities.
 
-**Induct.** By the inductive hypothesis there is an orthonormal basis \( (\v_1, \dots, \v_{n-1}) \) of \( U \) in which the matrix of \( S \) is upper triangular with diagonal \( \lambda_1, \dots, \lambda_{n-1} \). Put \( \sB = (\v_1, \dots, \v_{n-1}, \e) \), again an orthonormal basis of \( V \) for the reason given above. For \( j \le n - 1 \) we have \( T\v_j = S\v_j \in \Span(\v_1, \dots, \v_j) \), so the \( j \)-th column of \( \mtx{T}{\sB}{\sB} \) vanishes below row \( j \) and has \( \lambda_j \) in row \( j \). The \( n \)-th column has nothing below row \( n \), and its entry there is \( \inner{T\e}{\e} = \lambda_n \). Hence \( \mtx{T}{\sB}{\sB} \) is upper triangular with diagonal \( \lambda_1, \dots, \lambda_n \). This proves the theorem.
+**Induct.** By the inductive hypothesis there is an orthonormal basis \( (\v_1, \dots, \v_{n-1}) \) of \( U \) in which the matrix of \( S \) is upper triangular with diagonal \( \lambda_1, \dots, \lambda_{n-1} \). Put \( \cB = (\v_1, \dots, \v_{n-1}, \e) \), again an orthonormal basis of \( V \) for the reason given above. For \( j \le n - 1 \) we have \( T\v_j = S\v_j \in \Span(\v_1, \dots, \v_j) \), so the \( j \)-th column of \( \mtx{T}{\cB}{\cB} \) vanishes below row \( j \) and has \( \lambda_j \) in row \( j \). The \( n \)-th column has nothing below row \( n \), and its entry there is \( \inner{T\e}{\e} = \lambda_n \). Hence \( \mtx{T}{\cB}{\cB} \) is upper triangular with diagonal \( \lambda_1, \dots, \lambda_n \). This proves the theorem.
 :::
 
 Two hypotheses did all the work, and it is worth naming which. **Complex** produced the eigenvalue of \( T^{*} \), through the Fundamental Theorem of Algebra; over \( \nR \) the theorem is false as stated, and the last part of this section says what survives. **Inner product** produced the invariant complement, through @lem-adjoint-eigenline-complement; without one we would be back in Chapter 9's quotient. Notice also what the theorem does **not** claim: nothing was assumed about \( T \), and nothing beyond triangularity is promised. Diagonal is a different and much stronger request, and Sections 4 and 5 say exactly which operators grant it.
@@ -106,7 +106,7 @@ Let \( \A \in M_n(\nC) \) with \( n \ge 1 \), and let \( \lambda_1, \dots, \lamb
 :::
 
 ::: {.proof}
-Apply @thm-schur-triangularization to \( T_{\A} \) on \( \nC^n \) with the standard inner product and the given list: there is an orthonormal basis \( \sB = (\u_1, \dots, \u_n) \) of \( \nC^n \) with \( \T \coloneqq \mtx{T_{\A}}{\sB}{\sB} \) upper triangular and \( t_{ii} = \lambda_i \). Let \( \U \) be the matrix whose \( j \)-th column is \( \u_j \). Its columns are orthonormal, so \( \U \) is unitary (@thm-isometry-characterizations (f), @def-unitary-orthogonal), and \( \U = \mtx{\id}{\sB}{\sE} \) for the standard basis \( \sE \) (@def-change-of-coordinates-matrix). Since \( \mtx{T_{\A}}{\sE}{\sE} = \A \), @thm-change-of-basis-maps gives \( \T = \U^{-1}\A\U = \U^{*}\A\U \), the last step because \( \U^{-1} = \U^{*} \) for a unitary matrix. Rearranging gives \( \A = \U\T\U^{*} \).
+Apply @thm-schur-triangularization to \( T_{\A} \) on \( \nC^n \) with the standard inner product and the given list: there is an orthonormal basis \( \cB = (\u_1, \dots, \u_n) \) of \( \nC^n \) with \( \T \coloneqq \mtx{T_{\A}}{\cB}{\cB} \) upper triangular and \( t_{ii} = \lambda_i \). Let \( \U \) be the matrix whose \( j \)-th column is \( \u_j \). Its columns are orthonormal, so \( \U \) is unitary (@thm-isometry-characterizations (f), @def-unitary-orthogonal), and \( \U = \mtx{\id}{\cB}{\cE} \) for the standard basis \( \cE \) (@def-change-of-coordinates-matrix). Since \( \mtx{T_{\A}}{\cE}{\cE} = \A \), @thm-change-of-basis-maps gives \( \T = \U^{-1}\A\U = \U^{*}\A\U \), the last step because \( \U^{-1} = \U^{*} \) for a unitary matrix. Rearranging gives \( \A = \U\T\U^{*} \).
 :::
 
 The order of the diagonal is free because at each step of the induction we chose which eigenvalue to send to the bottom-right corner, and any of them was available. That freedom is used constantly: it lets us put a distinguished eigenvalue first, or collect equal eigenvalues into a block.
@@ -266,15 +266,15 @@ Let \( T = T_{\A} \) on \( \nR^n \) with the standard inner product, so that \( 
 
 Choose a \( T^{*} \)-invariant subspace \( W \) as follows. If \( T^{*} \) has a real eigenvalue, let \( W \) be a corresponding eigenline, so \( d \coloneqq \dim W = 1 \). If it does not, take a complex eigenvalue \( \mu = a + bi \) of \( \A\tp \) with \( b \ne 0 \), which exists by @thm-complex-operator-has-eigenvalue applied to \( \A\tp \) over \( \nC \), and a complex eigenvector \( \x + i\y \) with \( \x, \y \in \nR^n \). Comparing real and imaginary parts of \( \A\tp(\x + i\y) = \mu(\x + i\y) \) gives \( \A\tp\x = a\x - b\y \) and \( \A\tp\y = b\x + a\y \), so \( W \coloneqq \Span(\x, \y) \) is \( T^{*} \)-invariant. It has dimension \( 2 \): were \( \x, \y \) dependent, \( W \) would be a \( T^{*} \)-invariant line and \( T^{*} \) would have a real eigenvalue, contrary to the case we are in. So \( d = 2 \). (@exr-triangularization-c2 runs the same argument in Chapter 9.)
 
-Put \( U = W^{\perp} \), which is \( T \)-invariant by @lem-adjoint-eigenline-complement and has dimension \( n - d \) (@thm-orthogonal-decomposition (c)). Pick an orthonormal basis \( (\v_1, \dots, \v_{n-d}) \) of \( U \) and one \( (\v_{n-d+1}, \dots, \v_n) \) of \( W \) (@thm-gram-schmidt); together they form an orthonormal basis \( \sB \) of \( \nR^n \), since the two blocks are orthogonal to each other. Because \( T(U) \subseteq U \),
+Put \( U = W^{\perp} \), which is \( T \)-invariant by @lem-adjoint-eigenline-complement and has dimension \( n - d \) (@thm-orthogonal-decomposition (c)). Pick an orthonormal basis \( (\v_1, \dots, \v_{n-d}) \) of \( U \) and one \( (\v_{n-d+1}, \dots, \v_n) \) of \( W \) (@thm-gram-schmidt); together they form an orthonormal basis \( \cB \) of \( \nR^n \), since the two blocks are orthogonal to each other. Because \( T(U) \subseteq U \),
 \[
-\mtx{T}{\sB}{\sB} = \begin{pmatrix} \C & \ast \\ \0 & \B \end{pmatrix}
+\mtx{T}{\cB}{\cB} = \begin{pmatrix} \C & \ast \\ \0 & \B \end{pmatrix}
 \]
-with \( \C \in M_{n-d}(\nR) \) the matrix of \( T|_U \) and \( \B \in M_d(\nR) \). Writing \( \Q_{\sB} \) for the matrix whose columns are the vectors of \( \sB \), which is orthogonal because those columns are orthonormal, @thm-change-of-basis-maps gives \( \Q_{\sB}\tp\A\Q_{\sB} = \mtx{T}{\sB}{\sB} \).
+with \( \C \in M_{n-d}(\nR) \) the matrix of \( T|_U \) and \( \B \in M_d(\nR) \). Writing \( \Q_{\cB} \) for the matrix whose columns are the vectors of \( \cB \), which is orthogonal because those columns are orthonormal, @thm-change-of-basis-maps gives \( \Q_{\cB}\tp\A\Q_{\cB} = \mtx{T}{\cB}{\cB} \).
 
-*The block \( \B \) is of the allowed kind.* If \( d = 1 \) it is \( 1 \times 1 \). If \( d = 2 \), then by @thm-matrix-of-adjoint the matrix of \( T^{*} \) in \( \sB \) is the transpose of the display, whose bottom-right block is \( \B\tp \); as \( W \) is \( T^{*} \)-invariant, \( \B\tp \) is the matrix of \( T^{*}|_W \). A real eigenvalue of \( \B\tp \) would be a real eigenvalue of \( T^{*} \), which this case excludes. So \( p_{\B} = p_{\B\tp} \) has no real root, and its two complex roots form a conjugate pair by @thm-real-matrix-complex-eigenvalues.
+*The block \( \B \) is of the allowed kind.* If \( d = 1 \) it is \( 1 \times 1 \). If \( d = 2 \), then by @thm-matrix-of-adjoint the matrix of \( T^{*} \) in \( \cB \) is the transpose of the display, whose bottom-right block is \( \B\tp \); as \( W \) is \( T^{*} \)-invariant, \( \B\tp \) is the matrix of \( T^{*}|_W \). A real eigenvalue of \( \B\tp \) would be a real eigenvalue of \( T^{*} \), which this case excludes. So \( p_{\B} = p_{\B\tp} \) has no real root, and its two complex roots form a conjugate pair by @thm-real-matrix-complex-eigenvalues.
 
-*Close the induction.* If \( U = \{\0\} \) then \( n = d \le 2 \), the list \( \sB \) is a basis of \( W \), and \( \Q_{\sB}\tp\A\Q_{\sB} = \B \) is already a single allowed block; take \( \Q = \Q_{\sB} \). Otherwise \( 1 \le n - d < n \), and by the inductive hypothesis \( \C = \Q_1\T_1\Q_1\tp \) with \( \Q_1 \in \Orth(n - d) \) and \( \T_1 \) of the required shape. Put \( \Q = \Q_{\sB}(\Q_1 \oplus \I_d) \), a product of orthogonal matrices and so orthogonal (@prp-orthogonal-group-properties (a)). Then
+*Close the induction.* If \( U = \{\0\} \) then \( n = d \le 2 \), the list \( \cB \) is a basis of \( W \), and \( \Q_{\cB}\tp\A\Q_{\cB} = \B \) is already a single allowed block; take \( \Q = \Q_{\cB} \). Otherwise \( 1 \le n - d < n \), and by the inductive hypothesis \( \C = \Q_1\T_1\Q_1\tp \) with \( \Q_1 \in \Orth(n - d) \) and \( \T_1 \) of the required shape. Put \( \Q = \Q_{\cB}(\Q_1 \oplus \I_d) \), a product of orthogonal matrices and so orthogonal (@prp-orthogonal-group-properties (a)). Then
 \[
 \Q\tp\A\Q = (\Q_1 \oplus \I_d)\tp\begin{pmatrix} \C & \ast \\ \0 & \B \end{pmatrix}(\Q_1 \oplus \I_d)
 = \begin{pmatrix} \T_1 & \ast \\ \0 & \B \end{pmatrix},
@@ -309,7 +309,7 @@ with diagonal \( (2, 1) \) and a different corner entry. So a Schur form is **no
 ::::
 
 ::: {.solution}
-(a) Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \dim V \ge 1 \) and let \( T \in \Lin{V} \). Then \( V \) has an orthonormal basis \( \sB \) with \( \mtx{T}{\sB}{\sB} \) upper triangular, and the diagonal may be made to read the eigenvalues of \( T \), with algebraic multiplicity, in any prescribed order.
+(a) Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \dim V \ge 1 \) and let \( T \in \Lin{V} \). Then \( V \) has an orthonormal basis \( \cB \) with \( \mtx{T}{\cB}{\cB} \) upper triangular, and the diagonal may be made to read the eigenvalues of \( T \), with algebraic multiplicity, in any prescribed order.
 
 (b) Because the induction needs \( (\Span(\v))^{\perp} \) to be **\( T \)-invariant**, and @lem-adjoint-eigenline-complement gives that exactly when \( \Span(\v) \) is \( T^{*} \)-invariant, that is, when \( \v \) is an eigenvector of \( T^{*} \).
 

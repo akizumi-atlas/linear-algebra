@@ -121,7 +121,7 @@ Sorting an index tuple is now legal, so the basis of @thm-tensor-power-basis col
 ::: {#thm-symmetric-power-basis}
 [Basis of a Symmetric Power]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( k \ge 1 \). Then the symmetric products
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( k \ge 1 \). Then the symmetric products
 \[
 \v_{i_1}\v_{i_2}\cdots\v_{i_k},
 \qquad 1 \le i_1 \le i_2 \le \dots \le i_k \le n ,
@@ -140,7 +140,7 @@ Spanning is sorting: the image of any index tuple equals the image of its sorted
 ::: {.proof}
 *Spanning.* By @thm-tensor-power-basis the tensors \( \v_{j_1}\otimes\dots\otimes\v_{j_k} \), over all tuples \( J \), form a basis of \( V^{\otimes k} \), and \( q \) is surjective, so their images \( \v_{j_1}\cdots\v_{j_k} \) span \( \Sym^k V \). Given any \( J \), let \( \sigma \in S_k \) sort it, so that \( (j_{\sigma(1)}, \dots, j_{\sigma(k)}) \) is non-decreasing. Since \( \pi \) is symmetric, \( \v_{j_1}\cdots\v_{j_k} = \v_{j_{\sigma(1)}}\cdots\v_{j_{\sigma(k)}} \). So the non-decreasing tuples already give a spanning set.
 
-*Independence.* Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \sB \) (@thm-dual-basis). For a non-decreasing tuple \( I = (i_1, \dots, i_k) \), let
+*Independence.* Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \cB \) (@thm-dual-basis). For a non-decreasing tuple \( I = (i_1, \dots, i_k) \), let
 \[
 m_j = \lvert\{\, t : i_t = j \,\}\rvert, \qquad j = 1, \dots, n,
 \]
@@ -265,7 +265,7 @@ The bilinear extension exists and is unique because a bilinear map may be prescr
 ::: {#thm-symmetric-algebra-is-polynomials}
 [The Symmetric Algebra Is a Polynomial Algebra]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \). Then there is an isomorphism of \( F \)-algebras
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \). Then there is an isomorphism of \( F \)-algebras
 \[
 \Psi \colon \Sym(V) \xrightarrow{\ \sim\ } F[x_1, \dots, x_n],
 \qquad \Psi(\v_i) = x_i ,
@@ -346,7 +346,7 @@ For (a), a symmetric tensor must have equal coordinates along each orbit of basi
 :::
 
 ::: {.proof}
-(a) Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \). For a tuple \( J \) write \( \v_J = \v_{j_1}\otimes\dots\otimes\v_{j_k} \), so that \( (\v_J)_J \) is a basis of \( V^{\otimes k} \) (@thm-tensor-power-basis), and note \( P_\sigma \v_J = \v_{J\sigma} \), where \( J\sigma \) is the tuple \( t \mapsto j_{\sigma(t)} \). Two tuples lie in the same **orbit** when one is a rearrangement of the other, that is, when they have the same multiplicity vector. For each non-decreasing \( I \) let \( s_I = \sum_{J \in O_I}\v_J \), the sum over the orbit of \( I \).
+(a) Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \). For a tuple \( J \) write \( \v_J = \v_{j_1}\otimes\dots\otimes\v_{j_k} \), so that \( (\v_J)_J \) is a basis of \( V^{\otimes k} \) (@thm-tensor-power-basis), and note \( P_\sigma \v_J = \v_{J\sigma} \), where \( J\sigma \) is the tuple \( t \mapsto j_{\sigma(t)} \). Two tuples lie in the same **orbit** when one is a rearrangement of the other, that is, when they have the same multiplicity vector. For each non-decreasing \( I \) let \( s_I = \sum_{J \in O_I}\v_J \), the sum over the orbit of \( I \).
 
 Each \( s_I \) is symmetric, because \( J \mapsto J\sigma \) permutes \( O_I \). The \( s_I \) are independent, because distinct orbits involve disjoint sets of basis vectors. They span: if \( x = \sum_J a_J\v_J \) satisfies \( P_\sigma x = x \) for every \( \sigma \), then comparing coordinates in \( \sum_J a_J \v_{J\sigma} = \sum_J a_J\v_J \) gives \( a_{J} = a_{J\sigma} \) for all \( J \) and \( \sigma \), so \( J \mapsto a_J \) is constant on orbits and \( x = \sum_I a_I s_I \). Hence \( (s_I) \) is a basis, with one member per orbit, that is, per multiplicity vector of total \( k \). By the bijection in the proof of @thm-symmetric-power-basis there are \( \binom{n+k-1}{k} \) of those. No division occurred, so this holds over every field.
 

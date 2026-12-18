@@ -270,17 +270,17 @@ Write the matrix in an orthonormal basis adapted to \( U \). Invariance kills th
 :::
 
 ::: {.proof}
-Choose an orthonormal basis \( \sB_U = (\e_1, \dots, \e_r) \) of \( U \) and extend it to an orthonormal basis \( \sB \) of \( V \) (@cor-extend-orthonormal-basis). Since \( T\e_j \in U \) for \( j \le r \), the first \( r \) columns of \( \A = \mtx{T}{\sB}{\sB} \) have zeros below row \( r \), so
+Choose an orthonormal basis \( \cB_U = (\e_1, \dots, \e_r) \) of \( U \) and extend it to an orthonormal basis \( \cB \) of \( V \) (@cor-extend-orthonormal-basis). Since \( T\e_j \in U \) for \( j \le r \), the first \( r \) columns of \( \A = \mtx{T}{\cB}{\cB} \) have zeros below row \( r \), so
 \[
 \A = \begin{pmatrix} \B & \C \\ \0 & \D \end{pmatrix},
 \]
-with \( \B \) of size \( r \times r \). Because \( \sB \) is orthonormal, \( \mtx{T^{*}}{\sB}{\sB} = \A^{*} \) (@thm-matrix-of-adjoint), and \( T \) normal means \( \A^{*}\A = \A\A^{*} \). Comparing the \( (1,1) \) blocks (@thm-block-multiplication),
+with \( \B \) of size \( r \times r \). Because \( \cB \) is orthonormal, \( \mtx{T^{*}}{\cB}{\cB} = \A^{*} \) (@thm-matrix-of-adjoint), and \( T \) normal means \( \A^{*}\A = \A\A^{*} \). Comparing the \( (1,1) \) blocks (@thm-block-multiplication),
 \[
 (\A^{*}\A)_{11} = \B^{*}\B, \qquad (\A\A^{*})_{11} = \B\B^{*} + \C\C^{*} .
 \]
 Taking traces and using \( \tr(\B^{*}\B) = \tr(\B\B^{*}) \) (@thm-trace-properties (3)) gives \( \tr(\C\C^{*}) = 0 \). But \( \tr(\C\C^{*}) = \sum_{i,j}\lvert c_{ij}\rvert^2 \), a sum of non-negative reals, so \( \C = \0 \).
 
-Hence \( \A = \B \oplus \D \). Reading the last \( n - r \) columns, \( T\e_j \in U^{\perp} \) for \( j > r \), so \( U^{\perp} \) is \( T \)-invariant; reading the first \( r \) columns of \( \A^{*} \), \( U \) is \( T^{*} \)-invariant. Finally \( \mtx{T|_U}{\sB_U}{\sB_U} = \B \) and the \( (1,1) \) blocks above now read \( \B^{*}\B = \B\B^{*} \), so \( T|_U \) is normal. This shows all three claims.
+Hence \( \A = \B \oplus \D \). Reading the last \( n - r \) columns, \( T\e_j \in U^{\perp} \) for \( j > r \), so \( U^{\perp} \) is \( T \)-invariant; reading the first \( r \) columns of \( \A^{*} \), \( U \) is \( T^{*} \)-invariant. Finally \( \mtx{T|_U}{\cB_U}{\cB_U} = \B \) and the \( (1,1) \) blocks above now read \( \B^{*}\B = \B\B^{*} \), so \( T|_U \) is normal. This shows all three claims.
 :::
 
 ::: {.warning}
@@ -469,7 +469,7 @@ Normality is a property of \( T \) **together with** an inner product, not of \(
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Verify that \( T \) is normal for the standard inner product.
-2. Now use \( \inner{\x}{\y}_{\G} = \y\tp\G\x \) with \( \G = \diag(1, 2) \), which is an inner product on \( \nR^2 \). Using the rule \( \mtx{T^{*}}{\sE}{\sE} = \G^{-1}\A\tp\G \) in the standard basis \( \sE \) (@exr-adjoints-c3), compute the matrix of the adjoint of \( T \) for this inner product.
+2. Now use \( \inner{\x}{\y}_{\G} = \y\tp\G\x \) with \( \G = \diag(1, 2) \), which is an inner product on \( \nR^2 \). Using the rule \( \mtx{T^{*}}{\cE}{\cE} = \G^{-1}\A\tp\G \) in the standard basis \( \cE \) (@exr-adjoints-c3), compute the matrix of the adjoint of \( T \) for this inner product.
 3. Show that \( T \) is **not** normal for \( \inner{\cdot}{\cdot}_{\G} \), and reconcile this with (a).
 :::
 :::

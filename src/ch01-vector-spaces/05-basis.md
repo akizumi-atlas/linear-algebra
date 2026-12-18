@@ -50,7 +50,7 @@ Let \( V \) be a vector space over \( F \). A **basis** of \( V \) is a **list**
 2. \( (\v_1, \dots, \v_n) \) **spans** \( V \), that is, \( \Span(\v_1, \dots, \v_n) = V \).
 :::
 
-We usually name a basis with a calligraphic letter, \( \sB = (\v_1, \dots, \v_n) \), and call \( n \) its **length**. The plural of basis is **bases**.
+We usually name a basis with a calligraphic letter, \( \cB = (\v_1, \dots, \v_n) \), and call \( n \) its **length**. The plural of basis is **bases**.
 :::
 
 In words: (B1) says that the only combination of the \( \v_i \) equal to \( \0 \) is the one with **all** coefficients zero, so no vector in the list is wasted. (B2) says that **every** vector of \( V \) is some combination of the \( \v_i \), so nothing is out of reach. The basis is a list, so its entries come in a definite order, and a basis is always a basis **of** a particular space: \( (\e_1, \e_2) \) is a basis of \( \nR^2 \), but not of \( \nR^3 \).
@@ -134,7 +134,7 @@ We found the definition by asking for addresses that exist and are unique. The f
 ::: {#thm-unique-representation}
 [Unique Representation]
 
-Let \( V \) be a vector space over \( F \), and let \( \sB = (\v_1, \dots, \v_n) \) be a list in \( V \). Then \( \sB \) is a basis of \( V \) if and only if every \( \v \in V \) can be written as
+Let \( V \) be a vector space over \( F \), and let \( \cB = (\v_1, \dots, \v_n) \) be a list in \( V \). Then \( \cB \) is a basis of \( V \) if and only if every \( \v \in V \) can be written as
 \[
 \v = a_1\v_1 + \dots + a_n\v_n \qquad (a_1, \dots, a_n \in F)
 \]
@@ -142,13 +142,13 @@ in **exactly one** way.
 :::
 
 ::: {.proof}
-\( (\imp) \) Let \( \v \in V \). Since \( \sB \) spans \( V \), there are scalars with \( \v = a_1\v_1 + \dots + a_n\v_n \). Suppose also \( \v = b_1\v_1 + \dots + b_n\v_n \). Subtracting the two expressions and regrouping with the vector space axioms,
+\( (\imp) \) Let \( \v \in V \). Since \( \cB \) spans \( V \), there are scalars with \( \v = a_1\v_1 + \dots + a_n\v_n \). Suppose also \( \v = b_1\v_1 + \dots + b_n\v_n \). Subtracting the two expressions and regrouping with the vector space axioms,
 \[
 (a_1 - b_1)\v_1 + \dots + (a_n - b_n)\v_n = \v - \v = \0.
 \]
-Since \( \sB \) is linearly independent, \( a_i - b_i = 0 \) for every \( i \). Hence the two expressions are the same.
+Since \( \cB \) is linearly independent, \( a_i - b_i = 0 \) for every \( i \). Hence the two expressions are the same.
 
-\( (\impby) \) Every \( \v \in V \) is a combination of \( \sB \), so \( \sB \) spans \( V \). For independence, let \( a_1\v_1 + \dots + a_n\v_n = \0 \). We also have \( \0 = 0\v_1 + \dots + 0\v_n \). By uniqueness of the expression for the vector \( \0 \), all \( a_i = 0 \). Hence \( \sB \) is linearly independent, and \( \sB \) is a basis.
+\( (\impby) \) Every \( \v \in V \) is a combination of \( \cB \), so \( \cB \) spans \( V \). For independence, let \( a_1\v_1 + \dots + a_n\v_n = \0 \). We also have \( \0 = 0\v_1 + \dots + 0\v_n \). By uniqueness of the expression for the vector \( \0 \), all \( a_i = 0 \). Hence \( \cB \) is linearly independent, and \( \cB \) is a basis.
 :::
 
 This is @thm-independence-unique-combination in the special case where the span is the whole space. The theorem also gives a second way to check that a list is a basis: solve for the coefficients of a general vector, and see that there is always exactly one solution. We did exactly that for \( ((1, 1), (1, -1)) \).
@@ -158,11 +158,11 @@ Whenever something exists and is unique, it deserves a name.
 ::: {#def-coordinates}
 [Coordinates]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \), and let \( \v \in V \). The unique scalars \( a_1, \dots, a_n \) with \( \v = a_1\v_1 + \dots + a_n\v_n \) are the **coordinates** of \( \v \) **with respect to** \( \sB \). The column
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \), and let \( \v \in V \). The unique scalars \( a_1, \dots, a_n \) with \( \v = a_1\v_1 + \dots + a_n\v_n \) are the **coordinates** of \( \v \) **with respect to** \( \cB \). The column
 \[
-\coord{\v}{\sB} \coloneqq \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix} \in F^n
+\coord{\v}{\cB} \coloneqq \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix} \in F^n
 \]
-is the **coordinate vector** of \( \v \) with respect to \( \sB \).
+is the **coordinate vector** of \( \v \) with respect to \( \cB \).
 :::
 
 In the standard basis of \( F^n \), the coordinate vector of \( (x_1, \dots, x_n) \) is the column \( (x_1, \dots, x_n) \) itself. That is why we rarely notice coordinates in \( F^n \). In other bases and other spaces they carry real information.
@@ -170,7 +170,7 @@ In the standard basis of \( F^n \), the coordinate vector of \( (x_1, \dots, x_n
 ::: {#exm-polynomial-coordinates}
 [Coordinates of a Polynomial]
 
-Show that \( \sB = (1, 1 + x, 1 + x + x^2) \) is a basis of \( \nR[x]_{\le 2} \), and find \( \coord{p}{\sB} \) for \( p = 3 - x + 2x^2 \).
+Show that \( \cB = (1, 1 + x, 1 + x + x^2) \) is a basis of \( \nR[x]_{\le 2} \), and find \( \coord{p}{\cB} \) for \( p = 3 - x + 2x^2 \).
 :::
 
 ::: {.solution}
@@ -182,17 +182,17 @@ Two polynomials are equal exactly when their coefficients agree, so this equals 
 \[
 c = q_2, \qquad b + c = q_1, \qquad a + b + c = q_0.
 \]
-Solving from the top, \( c = q_2 \), then \( b = q_1 - q_2 \), then \( a = q_0 - q_1 \). So every \( q \) has exactly one expression, and \( \sB \) is a basis of \( \nR[x]_{\le 2} \).
+Solving from the top, \( c = q_2 \), then \( b = q_1 - q_2 \), then \( a = q_0 - q_1 \). So every \( q \) has exactly one expression, and \( \cB \) is a basis of \( \nR[x]_{\le 2} \).
 
 For \( p = 3 - x + 2x^2 \) we have \( q_0 = 3 \), \( q_1 = -1 \), \( q_2 = 2 \). Hence \( c = 2 \), \( b = -1 - 2 = -3 \), and \( a = 3 - (-1) = 4 \):
 \[
-\coord{p}{\sB} = \begin{pmatrix} 4 \\ -3 \\ 2 \end{pmatrix}.
+\coord{p}{\cB} = \begin{pmatrix} 4 \\ -3 \\ 2 \end{pmatrix}.
 \]
 Check: \( 4 - 3(1 + x) + 2(1 + x + x^2) = (4 - 3 + 2) + (-3 + 2)x + 2x^2 = 3 - x + 2x^2 \). In the standard basis \( (1, x, x^2) \), the same polynomial has coordinate vector \( (3, -1, 2) \).
 :::
 
 ::: {.warning}
-Coordinates depend on the basis **and on its order**. Take \( \v = (3, 1) \in \nR^2 \). With respect to the standard basis \( \sE = (\e_1, \e_2) \), \( \coord{\v}{\sE} = (3, 1) \). With respect to \( \sB = ((1, 1), (1, -1)) \), \( \coord{\v}{\sB} = (2, 1) \). With respect to \( \sB' = ((1, -1), (1, 1)) \), the same two vectors in the other order, \( \coord{\v}{\sB'} = (1, 2) \). A column of numbers means nothing until you say which ordered basis it refers to.
+Coordinates depend on the basis **and on its order**. Take \( \v = (3, 1) \in \nR^2 \). With respect to the standard basis \( \cE = (\e_1, \e_2) \), \( \coord{\v}{\cE} = (3, 1) \). With respect to \( \cB = ((1, 1), (1, -1)) \), \( \coord{\v}{\cB} = (2, 1) \). With respect to \( \cB' = ((1, -1), (1, 1)) \), the same two vectors in the other order, \( \coord{\v}{\cB'} = (1, 2) \). A column of numbers means nothing until you say which ordered basis it refers to.
 :::
 
 The point of coordinates is that they turn computations in \( V \) into computations with columns. That works because they respect the two operations.
@@ -200,24 +200,24 @@ The point of coordinates is that they turn computations in \( V \) into computat
 ::: {#thm-coordinates-linear}
 [Coordinates Respect the Operations]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Then for all \( \u, \v \in V \) and \( c \in F \),
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Then for all \( \u, \v \in V \) and \( c \in F \),
 \[
-\coord{\u + \v}{\sB} = \coord{\u}{\sB} + \coord{\v}{\sB}, \qquad \coord{c\v}{\sB} = c\,\coord{\v}{\sB}.
+\coord{\u + \v}{\cB} = \coord{\u}{\cB} + \coord{\v}{\cB}, \qquad \coord{c\v}{\cB} = c\,\coord{\v}{\cB}.
 \]
 Moreover, every column \( (a_1, \dots, a_n) \in F^n \) is the coordinate vector of exactly one vector of \( V \), namely \( a_1\v_1 + \dots + a_n\v_n \).
 :::
 
 ::: {.proof}
-Let \( \coord{\u}{\sB} = (a_1, \dots, a_n) \) and \( \coord{\v}{\sB} = (b_1, \dots, b_n) \). By the vector space axioms,
+Let \( \coord{\u}{\cB} = (a_1, \dots, a_n) \) and \( \coord{\v}{\cB} = (b_1, \dots, b_n) \). By the vector space axioms,
 \[
 \u + \v = \sum_{i=1}^n a_i\v_i + \sum_{i=1}^n b_i\v_i = \sum_{i=1}^n (a_i + b_i)\v_i, \qquad c\v = c\sum_{i=1}^n b_i\v_i = \sum_{i=1}^n (cb_i)\v_i.
 \]
-By @thm-unique-representation these are the only expressions of \( \u + \v \) and \( c\v \) in \( \sB \), so their coefficients are the coordinates: \( \coord{\u + \v}{\sB} = (a_i + b_i)_i \) and \( \coord{c\v}{\sB} = (cb_i)_i \), as claimed.
+By @thm-unique-representation these are the only expressions of \( \u + \v \) and \( c\v \) in \( \cB \), so their coefficients are the coordinates: \( \coord{\u + \v}{\cB} = (a_i + b_i)_i \) and \( \coord{c\v}{\cB} = (cb_i)_i \), as claimed.
 
-For the last statement, let \( (a_1, \dots, a_n) \in F^n \) and \( \w = a_1\v_1 + \dots + a_n\v_n \). By @def-coordinates, \( \coord{\w}{\sB} = (a_1, \dots, a_n) \). If also \( \coord{\w'}{\sB} = (a_1, \dots, a_n) \), then by definition \( \w' = a_1\v_1 + \dots + a_n\v_n = \w \).
+For the last statement, let \( (a_1, \dots, a_n) \in F^n \) and \( \w = a_1\v_1 + \dots + a_n\v_n \). By @def-coordinates, \( \coord{\w}{\cB} = (a_1, \dots, a_n) \). If also \( \coord{\w'}{\cB} = (a_1, \dots, a_n) \), then by definition \( \w' = a_1\v_1 + \dots + a_n\v_n = \w \).
 :::
 
-So a basis of length \( n \) sets up a one-to-one correspondence \( \v \mapsto \coord{\v}{\sB} \) between \( V \) and \( F^n \) that respects addition and scaling. Any question about sums and multiples in \( V \) can be answered in \( F^n \) instead. In Chapter 2 we will call such a correspondence an **isomorphism**.
+So a basis of length \( n \) sets up a one-to-one correspondence \( \v \mapsto \coord{\v}{\cB} \) between \( V \) and \( F^n \) that respects addition and scaling. Any question about sums and multiples in \( V \) can be answered in \( F^n \) instead. In Chapter 2 we will call such a correspondence an **isomorphism**.
 
 ## Every finite spanning list contains a basis
 
@@ -373,7 +373,7 @@ We now know that bases exist, and we can find one inside any finite spanning lis
 3. True or false: \( ((1, 0), (0, 1)) \) and \( ((0, 1), (1, 0)) \) are the same basis of \( \nR^2 \). Justify your answer.
 4. What is a basis of the zero space \( \{\0\} \)?
 5. When sifting a list, under what condition is the vector \( \v_r \) discarded?
-6. True or false: if \( \sB \) is a basis of \( V \) and \( \coord{\u}{\sB} = \coord{\v}{\sB} \), then \( \u = \v \). Justify your answer.
+6. True or false: if \( \cB \) is a basis of \( V \) and \( \coord{\u}{\cB} = \coord{\v}{\cB} \), then \( \u = \v \). Justify your answer.
 :::
 :::
 
@@ -388,7 +388,7 @@ We now know that bases exist, and we can find one inside any finite spanning lis
 
 (e) When \( \v_r \) lies in the span of the vectors kept before it, that is, \( \v_r \in \Span(S_{r-1}) \).
 
-(f) True. If both coordinate vectors equal \( (a_1, \dots, a_n) \), then \( \u = a_1\v_1 + \dots + a_n\v_n = \v \) by @def-coordinates, where \( \sB = (\v_1, \dots, \v_n) \).
+(f) True. If both coordinate vectors equal \( (a_1, \dots, a_n) \), then \( \u = a_1\v_1 + \dots + a_n\v_n = \v \) by @def-coordinates, where \( \cB = (\v_1, \dots, \v_n) \).
 :::
 
 ### B. Practice
@@ -396,7 +396,7 @@ We now know that bases exist, and we can find one inside any finite spanning lis
 ::: {#exr-basis-b1}
 [B1: A Basis of \( \nR^3 \) and Coordinates]
 
-Let \( \sB = ((1, 1, 0), (0, 1, 1), (1, 0, 1)) \). Show that \( \sB \) is a basis of \( \nR^3 \). Hence find \( \coord{\v}{\sB} \) for \( \v = (2, 3, 5) \).
+Let \( \cB = ((1, 1, 0), (0, 1, 1), (1, 0, 1)) \). Show that \( \cB \) is a basis of \( \nR^3 \). Hence find \( \coord{\v}{\cB} \) for \( \v = (2, 3, 5) \).
 :::
 
 ::: {.solution}
@@ -408,9 +408,9 @@ so this equals \( (p, q, r) \) if and only if \( a + c = p \), \( a + b = q \) a
 \[
 b = \frac{-p + q + r}{2}, \qquad c = \frac{p - q + r}{2}, \qquad a = \frac{p + q - r}{2}.
 \]
-Conversely, these values satisfy the three equations: for instance \( a + c = \frac{2p}{2} = p \), and the other two are checked the same way. So every vector of \( \nR^3 \) has exactly one expression in \( \sB \), and \( \sB \) is a basis by @thm-unique-representation.
+Conversely, these values satisfy the three equations: for instance \( a + c = \frac{2p}{2} = p \), and the other two are checked the same way. So every vector of \( \nR^3 \) has exactly one expression in \( \cB \), and \( \cB \) is a basis by @thm-unique-representation.
 
-For \( (p, q, r) = (2, 3, 5) \): \( a = \frac{2 + 3 - 5}{2} = 0 \), \( b = \frac{-2 + 3 + 5}{2} = 3 \), \( c = \frac{2 - 3 + 5}{2} = 2 \). Check: \( 0(1, 1, 0) + 3(0, 1, 1) + 2(1, 0, 1) = (2, 3, 5) \). Hence \( \coord{\v}{\sB} = (0, 3, 2) \).
+For \( (p, q, r) = (2, 3, 5) \): \( a = \frac{2 + 3 - 5}{2} = 0 \), \( b = \frac{-2 + 3 + 5}{2} = 3 \), \( c = \frac{2 - 3 + 5}{2} = 2 \). Check: \( 0(1, 1, 0) + 3(0, 1, 1) + 2(1, 0, 1) = (2, 3, 5) \). Hence \( \coord{\v}{\cB} = (0, 3, 2) \).
 :::
 
 ::: {#exr-basis-b2}
@@ -506,23 +506,23 @@ Hence the list is a basis of \( U \).
 ::: {#exr-basis-c3}
 [C3: Rescaling a Basis]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) over \( F \), and let \( c_1, \dots, c_n \in F \) be **non-zero**.
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \) over \( F \), and let \( c_1, \dots, c_n \in F \) be **non-zero**.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \sB' = (c_1\v_1, \dots, c_n\v_n) \) is a basis of \( V \).
-2. Express \( \coord{\v}{\sB'} \) in terms of \( \coord{\v}{\sB} \).
+1. Prove that \( \cB' = (c_1\v_1, \dots, c_n\v_n) \) is a basis of \( V \).
+2. Express \( \coord{\v}{\cB'} \) in terms of \( \coord{\v}{\cB} \).
 3. Explain why the conclusion of (a) can fail if some \( c_i = 0 \).
 :::
 :::
 
 ::: {.solution}
-(a) Let \( \v \in V \) and \( \coord{\v}{\sB} = (a_1, \dots, a_n) \). Since each \( c_i \ne 0 \), \( c_i^{-1} \) exists, and
+(a) Let \( \v \in V \) and \( \coord{\v}{\cB} = (a_1, \dots, a_n) \). Since each \( c_i \ne 0 \), \( c_i^{-1} \) exists, and
 \[
 \v = \sum_{i=1}^n a_i\v_i = \sum_{i=1}^n (a_ic_i^{-1})(c_i\v_i).
 \]
-So \( \v \) has an expression in \( \sB' \). Suppose \( \v = \sum_i b_i(c_i\v_i) = \sum_i (b_ic_i)\v_i \). By uniqueness of the expression in \( \sB \) (@thm-unique-representation), \( b_ic_i = a_i \) for each \( i \), so \( b_i = a_ic_i^{-1} \). Hence the expression in \( \sB' \) is unique, and \( \sB' \) is a basis by @thm-unique-representation.
+So \( \v \) has an expression in \( \cB' \). Suppose \( \v = \sum_i b_i(c_i\v_i) = \sum_i (b_ic_i)\v_i \). By uniqueness of the expression in \( \cB \) (@thm-unique-representation), \( b_ic_i = a_i \) for each \( i \), so \( b_i = a_ic_i^{-1} \). Hence the expression in \( \cB' \) is unique, and \( \cB' \) is a basis by @thm-unique-representation.
 
-(b) By (a), \( \coord{\v}{\sB'} = (a_1c_1^{-1}, \dots, a_nc_n^{-1}) \): divide the \( i \)-th coordinate by \( c_i \).
+(b) By (a), \( \coord{\v}{\cB'} = (a_1c_1^{-1}, \dots, a_nc_n^{-1}) \): divide the \( i \)-th coordinate by \( c_i \).
 
-(c) If \( c_1 = 0 \), then \( \sB' \) contains \( 0\v_1 = \0 \), and \( 1 \cdot \0 + 0 \cdot c_2\v_2 + \dots + 0 \cdot c_n\v_n = \0 \) is a combination with a non-zero coefficient. So \( \sB' \) is dependent and is not a basis.
+(c) If \( c_1 = 0 \), then \( \cB' \) contains \( 0\v_1 = \0 \), and \( 1 \cdot \0 + 0 \cdot c_2\v_2 + \dots + 0 \cdot c_n\v_n = \0 \) is a combination with a non-zero coefficient. So \( \cB' \) is dependent and is not a basis.
 :::

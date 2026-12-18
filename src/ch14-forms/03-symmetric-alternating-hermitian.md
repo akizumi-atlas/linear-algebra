@@ -34,17 +34,17 @@ The matrix of a form (@def-form-matrix) turns the condition into a matrix condit
 ::: {#prp-form-symmetry-matrix}
 [Symmetry Is Visible in the Matrix]
 
-Let \( \sB \) be a basis of \( V \) and \( \A = \mtx{\beta}{\sB}{\sB} \). Then \( \beta \) is symmetric if and only if \( \A\tp = \A \).
+Let \( \cB \) be a basis of \( V \) and \( \A = \mtx{\beta}{\cB}{\cB} \). Then \( \beta \) is symmetric if and only if \( \A\tp = \A \).
 :::
 
 ::: {.proof}
-\( (\imp) \) Suppose \( \beta \) is symmetric. Writing \( \sB = (\v_1, \dots, \v_n) \), the entries of \( \A \) are \( a_{ij} = \beta(\v_i, \v_j) \), so \( a_{ij} = \beta(\v_j, \v_i) = a_{ji} \), which is @def-symmetric-matrix.
+\( (\imp) \) Suppose \( \beta \) is symmetric. Writing \( \cB = (\v_1, \dots, \v_n) \), the entries of \( \A \) are \( a_{ij} = \beta(\v_i, \v_j) \), so \( a_{ij} = \beta(\v_j, \v_i) = a_{ji} \), which is @def-symmetric-matrix.
 
 \( (\impby) \) Suppose \( \A\tp = \A \), and let \( \u, \v \in V \). By @thm-form-matrix-determines,
 \[
-\beta(\u, \v) = \coord{\u}{\sB}\tp \A \coord{\v}{\sB} .
+\beta(\u, \v) = \coord{\u}{\cB}\tp \A \coord{\v}{\cB} .
 \]
-The right-hand side is a \( 1 \times 1 \) matrix, hence equal to its transpose, which by @thm-transpose-properties is \( \coord{\v}{\sB}\tp \A\tp \coord{\u}{\sB} = \coord{\v}{\sB}\tp \A \coord{\u}{\sB} = \beta(\v, \u) \). This proves the equivalence.
+The right-hand side is a \( 1 \times 1 \) matrix, hence equal to its transpose, which by @thm-transpose-properties is \( \coord{\v}{\cB}\tp \A\tp \coord{\u}{\cB} = \coord{\v}{\cB}\tp \A \coord{\u}{\cB} = \beta(\v, \u) \). This proves the equivalence.
 :::
 
 Because congruence sends \( \A \) to \( \P\tp\A\P \) and \( (\P\tp\A\P)\tp = \P\tp\A\tp\P \) by @thm-transpose-properties, a congruent copy of a symmetric matrix is symmetric. So the condition \( \A\tp = \A \) does not depend on which basis was used to build \( \A \) — as it must not, since by @prp-form-symmetry-matrix it says something about \( \beta \) alone.
@@ -67,7 +67,7 @@ Each condition reads off the matrix, and the two readings differ by the diagonal
 ::: {#prp-alternating-form-matrix}
 [Alternation and Skewness in the Matrix]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( \A = \mtx{\beta}{\sB}{\sB} \). Then:
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( \A = \mtx{\beta}{\cB}{\cB} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \beta \) is skew-symmetric if and only if \( \A\tp = -\A \);
@@ -80,7 +80,7 @@ Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( \A = \mtx{\beta
 
 (b) \( (\imp) \) If \( \beta \) is alternating then \( a_{ii} = \beta(\v_i, \v_i) = 0 \), and \( \beta \) is skew-symmetric by @thm-alternating-properties (a), so \( \A\tp = -\A \) by (a).
 
-\( (\impby) \) Suppose \( \A\tp = -\A \) with zero diagonal, and let \( \v \in V \) have coordinates \( \coord{\v}{\sB} = (c_1, \dots, c_n) \). By @thm-form-matrix-determines and bilinearity,
+\( (\impby) \) Suppose \( \A\tp = -\A \) with zero diagonal, and let \( \v \in V \) have coordinates \( \coord{\v}{\cB} = (c_1, \dots, c_n) \). By @thm-form-matrix-determines and bilinearity,
 \[
 \beta(\v, \v) = \sum_{i, j} c_ic_j a_{ij}
 = \sum_{i} c_i^2 a_{ii} + \sum_{i < j} c_ic_j\bigl(a_{ij} + a_{ji}\bigr),
@@ -206,7 +206,7 @@ Two clauses deserve separate readings. The first says how to build \( q \) from 
 
 Insisting on symmetry costs nothing in characteristic \( \ne 2 \). If \( q(\v) = \beta(\v,\v) \) for some bilinear \( \beta \), then by @thm-symmetric-alternating-decomposition we may split \( \beta = \beta_s + \beta_a \), and \( \beta_a(\v,\v) = 0 \), so \( q(\v) = \beta_s(\v,\v) \) with \( \beta_s \) symmetric. The alternating part is invisible to \( q \).
 
-In coordinates, with \( \A = \mtx{\beta}{\sB}{\sB} \) symmetric and \( \x = \coord{\v}{\sB} \),
+In coordinates, with \( \A = \mtx{\beta}{\cB}{\cB} \) symmetric and \( \x = \coord{\v}{\cB} \),
 
 \[
 q(\v) = \x\tp\A\x = \sum_{i} a_{ii}x_i^2 + 2\sum_{i<j} a_{ij}x_ix_j ,
@@ -291,7 +291,7 @@ The examples are the ones from Chapter 11 with positivity dropped: \( \beta(\x,\
 ::: {#prp-hermitian-form-matrix}
 [Hermitian Forms and Hermitian Matrices]
 
-Let \( \beta \) be linear in the first argument and conjugate-linear in the second, let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and let \( \A \) be the matrix with entries \( a_{ij} = \beta(\v_j, \v_i) \). Then \( \beta \) is Hermitian if and only if \( \A^{*} = \A \), and in that case \( \beta(\u,\v) = \coord{\v}{\sB}^{*}\A\coord{\u}{\sB} \).
+Let \( \beta \) be linear in the first argument and conjugate-linear in the second, let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and let \( \A \) be the matrix with entries \( a_{ij} = \beta(\v_j, \v_i) \). Then \( \beta \) is Hermitian if and only if \( \A^{*} = \A \), and in that case \( \beta(\u,\v) = \coord{\v}{\cB}^{*}\A\coord{\u}{\cB} \).
 :::
 
 ::: {.proof}
@@ -300,7 +300,7 @@ The index order \( a_{ij} = \beta(\v_j, \v_i) \) is the one used for Gram matric
 \beta(\u,\v) = \sum_{i,j} c_j\conj{d_i}\,\beta(\v_j,\v_i)
 = \sum_{i,j} \conj{d_i}\,a_{ij}c_j ,
 \]
-which is the matrix product \( \coord{\v}{\sB}^{*}\A\coord{\u}{\sB} \). If \( \beta \) is Hermitian then in particular \( a_{ji} = \beta(\v_i,\v_j) = \conj{\beta(\v_j,\v_i)} = \conj{a_{ij}} \), which is \( \A^{*} = \A \). Conversely, if \( a_{ji} = \conj{a_{ij}} \) then conjugating the display gives
+which is the matrix product \( \coord{\v}{\cB}^{*}\A\coord{\u}{\cB} \). If \( \beta \) is Hermitian then in particular \( a_{ji} = \beta(\v_i,\v_j) = \conj{\beta(\v_j,\v_i)} = \conj{a_{ij}} \), which is \( \A^{*} = \A \). Conversely, if \( a_{ji} = \conj{a_{ij}} \) then conjugating the display gives
 \[
 \conj{\beta(\u,\v)} = \sum_{i,j} d_i\,\conj{a_{ij}}\,\conj{c_j} = \sum_{i,j} \conj{c_j}\,a_{ji}\,d_i = \beta(\v,\u),
 \]
@@ -340,7 +340,7 @@ Three kinds of form, then, and three matrix shapes: symmetric, alternating, Herm
 
 (b) Alternating always implies skew-symmetric (@thm-alternating-vs-skew (a)). The converse holds if and only if \( \operatorname{char} F \ne 2 \); in characteristic \( 2 \) the dot product on \( \nF_2^2 \) is skew-symmetric and not alternating.
 
-(c) With \( \A = \mtx{\beta}{\sB}{\sB} \): symmetric means \( \A\tp = \A \); skew-symmetric means \( \A\tp = -\A \); alternating means \( \A\tp = -\A \) together with \( a_{ii} = 0 \) for all \( i \) (@prp-form-symmetry-matrix, @prp-alternating-form-matrix).
+(c) With \( \A = \mtx{\beta}{\cB}{\cB} \): symmetric means \( \A\tp = \A \); skew-symmetric means \( \A\tp = -\A \); alternating means \( \A\tp = -\A \) together with \( a_{ii} = 0 \) for all \( i \) (@prp-form-symmetry-matrix, @prp-alternating-form-matrix).
 
 (d) Incorrect. Since \( \operatorname{char}\nQ = 0 \ne 2 \), only the **symmetric** part is determined: any alternating form has \( \beta(\v,\v) = 0 \) identically, so \( \beta \) and \( \beta + \beta_a \) have the same quadratic form for every alternating \( \beta_a \). What is true is @thm-polarization-forms, which determines \( \beta \) among *symmetric* forms.
 
@@ -431,7 +431,7 @@ Let \( V \) be a vector space over \( \nF_2 \) with \( \dim V = n \ge 1 \).
 ::: {.solution}
 (a) Let \( \beta \) be alternating. By @thm-alternating-vs-skew (a), \( \beta(\u,\v) = -\beta(\v,\u) \). Over \( \nF_2 \) we have \( -1 = 1 \), so \( -\beta(\v,\u) = \beta(\v,\u) \) and \( \beta \) is symmetric.
 
-(b) Fix a basis \( \sB \). The map \( \beta \mapsto \mtx{\beta}{\sB}{\sB} \) is a linear bijection from bilinear forms to \( M_n(\nF_2) \) (@thm-form-matrix-determines). By @prp-alternating-form-matrix (b), \( \beta \) is alternating exactly when its matrix satisfies \( \A\tp = -\A \) with zero diagonal; over \( \nF_2 \) the first condition is \( \A\tp = \A \), so the image is the set of symmetric matrices with zero diagonal. Such a matrix is determined freely by its entries \( a_{ij} \) with \( i < j \), of which there are \( \binom{n}{2} \). These conditions are linear, so the set of alternating forms is a subspace, of dimension \( n(n-1)/2 \).
+(b) Fix a basis \( \cB \). The map \( \beta \mapsto \mtx{\beta}{\cB}{\cB} \) is a linear bijection from bilinear forms to \( M_n(\nF_2) \) (@thm-form-matrix-determines). By @prp-alternating-form-matrix (b), \( \beta \) is alternating exactly when its matrix satisfies \( \A\tp = -\A \) with zero diagonal; over \( \nF_2 \) the first condition is \( \A\tp = \A \), so the image is the set of symmetric matrices with zero diagonal. Such a matrix is determined freely by its entries \( a_{ij} \) with \( i < j \), of which there are \( \binom{n}{2} \). These conditions are linear, so the set of alternating forms is a subspace, of dimension \( n(n-1)/2 \).
 
 (c) For \( n = 2 \) the dimension is \( 1 \), so the space of alternating forms is \( \{\0, \beta\} \) for a single non-zero \( \beta \), whose matrix must be \( \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) — the only symmetric \( \nF_2 \)-matrix with zero diagonal other than \( \0 \). Concretely \( \beta(\x,\y) = x_1y_2 + x_2y_1 \), and indeed \( \beta(\x,\x) = 2x_1x_2 = 0 \).
 :::

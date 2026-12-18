@@ -36,7 +36,7 @@ When \( T \) or \( \A \) is clear from context we write simply \( a(\lambda) \) 
 
 In words: \( a_T(\lambda) \) is the **largest** \( m \) such that \( (x - \lambda)^m \) divides \( p_T \). It is a statement about a polynomial and can be computed by factoring. \( g_T(\lambda) \) is the dimension of the subspace of solutions of \( T\v = \lambda\v \), including \( \0 \). It is the largest number of **linearly independent** eigenvectors for \( \lambda \), not the number of eigenvectors, which is infinite over an infinite field. For matrices the second formula comes from @thm-rank-nullity-matrix applied to \( \A - \lambda \I_n \), and it is the one we compute with: find the rank of \( \A - \lambda \I \) by elimination and subtract from \( n \).
 
-**Well-definedness.** Both numbers are defined for every \( \lambda \in F \), eigenvalue or not. By @thm-eigenvalue-characterizations, \( \lambda \) is an eigenvalue if and only if \( p_T(\lambda) = 0 \), if and only if \( a_T(\lambda) \ge 1 \); and by @def-eigenvalue, if and only if \( E_\lambda(T) \ne \{\0\} \), that is, \( g_T(\lambda) \ge 1 \). So for a scalar that is not an eigenvalue both multiplicities are \( 0 \), and for an eigenvalue both are at least \( 1 \). Neither depends on a basis: \( p_T \) does not (@def-charpoly-operator), and \( E_\lambda(T) \) is defined without one. If \( \sB \) is a basis of \( V \), then \( a_T(\lambda) = a_{\mtx{T}{\sB}{\sB}}(\lambda) \) because \( p_T = p_{\mtx{T}{\sB}{\sB}} \), and \( g_T(\lambda) = g_{\mtx{T}{\sB}{\sB}}(\lambda) \) because the coordinate map is an isomorphism from \( \ker(T - \lambda\,\id_V) \) onto \( \nul(\mtx{T}{\sB}{\sB} - \lambda \I) \) (@thm-rank-map-equals-rank-matrix (a) and @cor-matrix-of-polynomial-of-operator).
+**Well-definedness.** Both numbers are defined for every \( \lambda \in F \), eigenvalue or not. By @thm-eigenvalue-characterizations, \( \lambda \) is an eigenvalue if and only if \( p_T(\lambda) = 0 \), if and only if \( a_T(\lambda) \ge 1 \); and by @def-eigenvalue, if and only if \( E_\lambda(T) \ne \{\0\} \), that is, \( g_T(\lambda) \ge 1 \). So for a scalar that is not an eigenvalue both multiplicities are \( 0 \), and for an eigenvalue both are at least \( 1 \). Neither depends on a basis: \( p_T \) does not (@def-charpoly-operator), and \( E_\lambda(T) \) is defined without one. If \( \cB \) is a basis of \( V \), then \( a_T(\lambda) = a_{\mtx{T}{\cB}{\cB}}(\lambda) \) because \( p_T = p_{\mtx{T}{\cB}{\cB}} \), and \( g_T(\lambda) = g_{\mtx{T}{\cB}{\cB}}(\lambda) \) because the coordinate map is an isomorphism from \( \ker(T - \lambda\,\id_V) \) onto \( \nul(\mtx{T}{\cB}{\cB} - \lambda \I) \) (@thm-rank-map-equals-rank-matrix (a) and @cor-matrix-of-polynomial-of-operator).
 
 **Examples.**
 
@@ -83,13 +83,13 @@ Start from the smallest subspace in sight, \( E_\lambda(T) \). Take a basis of i
 :::
 
 ::: {.proof}
-Since \( \lambda \) is an eigenvalue, \( E_\lambda(T) \ne \{\0\} \), so \( g = g_T(\lambda) \ge 1 \). Let \( (\v_1, \dots, \v_g) \) be a basis of \( E_\lambda(T) \). By @thm-basis-extension, it extends to a basis \( \sB = (\v_1, \dots, \v_g, \w_1, \dots, \w_{n-g}) \) of \( V \).
+Since \( \lambda \) is an eigenvalue, \( E_\lambda(T) \ne \{\0\} \), so \( g = g_T(\lambda) \ge 1 \). Let \( (\v_1, \dots, \v_g) \) be a basis of \( E_\lambda(T) \). By @thm-basis-extension, it extends to a basis \( \cB = (\v_1, \dots, \v_g, \w_1, \dots, \w_{n-g}) \) of \( V \).
 
-*Case \( g = n \).* Then \( T\v_i = \lambda\v_i \) for every basis vector, so \( \mtx{T}{\sB}{\sB} = \lambda \I_n \) by @def-matrix-of-linear-map, and \( p_T = (x - \lambda)^n \) by the triangular case of @def-characteristic-polynomial. Hence \( a_T(\lambda) = n = g \).
+*Case \( g = n \).* Then \( T\v_i = \lambda\v_i \) for every basis vector, so \( \mtx{T}{\cB}{\cB} = \lambda \I_n \) by @def-matrix-of-linear-map, and \( p_T = (x - \lambda)^n \) by the triangular case of @def-characteristic-polynomial. Hence \( a_T(\lambda) = n = g \).
 
-*Case \( g < n \).* For \( i \le g \), \( T\v_i = \lambda\v_i \), so column \( i \) of \( \mtx{T}{\sB}{\sB} \) is \( \lambda\e_i \). Hence
+*Case \( g < n \).* For \( i \le g \), \( T\v_i = \lambda\v_i \), so column \( i \) of \( \mtx{T}{\cB}{\cB} \) is \( \lambda\e_i \). Hence
 \[
-\mtx{T}{\sB}{\sB} = \begin{pmatrix} \lambda \I_g & \B \\ 0 & \D \end{pmatrix}, \qquad x\I_n - \mtx{T}{\sB}{\sB} = \begin{pmatrix} (x - \lambda)\I_g & -\B \\ 0 & x\I_{n-g} - \D \end{pmatrix},
+\mtx{T}{\cB}{\cB} = \begin{pmatrix} \lambda \I_g & \B \\ 0 & \D \end{pmatrix}, \qquad x\I_n - \mtx{T}{\cB}{\cB} = \begin{pmatrix} (x - \lambda)\I_g & -\B \\ 0 & x\I_{n-g} - \D \end{pmatrix},
 \]
 for some \( \B \in M_{g \times (n-g)}(F) \) and \( \D \in M_{n-g}(F) \). The second matrix is block upper triangular over \( F[x] \) with square diagonal blocks. By @thm-det-block-triangular, which holds over the commutative ring \( F[x] \) (the remark after it), and @def-charpoly-operator,
 \[
@@ -98,7 +98,7 @@ p_T = \det\big((x - \lambda)\I_g\big)\,\det(x\I_{n-g} - \D) = (x - \lambda)^g\,p
 where \( \det((x - \lambda)\I_g) = (x - \lambda)^g \) because the matrix is diagonal. So \( (x - \lambda)^g \mid p_T \). By @def-root-multiplicity, \( a_T(\lambda) \), the **largest** \( m \) with \( (x - \lambda)^m \mid p_T \), satisfies \( a_T(\lambda) \ge g \). This proves the theorem.
 :::
 
-The inequality is strict exactly when \( \lambda \) is also a root of \( p_{\D} \), the characteristic polynomial of the "rest" of the operator. For \( \J \), with \( \sB = (\e_1, \e_2) \), the block \( \D \) is \( (2) \), and \( p_{\D} = x - 2 \) contributes the second factor.
+The inequality is strict exactly when \( \lambda \) is also a root of \( p_{\D} \), the characteristic polynomial of the "rest" of the operator. For \( \J \), with \( \cB = (\e_1, \e_2) \), the block \( \D \) is \( (2) \), and \( p_{\D} = x - 2 \) contributes the second factor.
 
 A useful consequence: if \( a(\lambda) = 1 \), then \( g(\lambda) = 1 \). A **simple** root of \( p_T \) always has a one-dimensional eigenspace, and so the only eigenvalues whose eigenspaces need checking are the repeated ones.
 

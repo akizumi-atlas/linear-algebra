@@ -6,32 +6,32 @@ Throughout, \( V \) is a vector space over an arbitrary field \( F \) with \( \d
 
 ## The change-of-basis rule for a form
 
-Two bases \( \sB \) and \( \sB' \) of \( V \) give two matrices for one form. The link between them is the change-of-coordinates matrix of @def-change-of-coordinates-matrix, and the computation is three lines, because @thm-form-matrix-determines (a) already expresses the form through coordinates.
+Two bases \( \cB \) and \( \cB' \) of \( V \) give two matrices for one form. The link between them is the change-of-coordinates matrix of @def-change-of-coordinates-matrix, and the computation is three lines, because @thm-form-matrix-determines (a) already expresses the form through coordinates.
 
 ::: {#thm-change-of-basis-form}
 [Change of Basis for a Form]
 
-Let \( \beta \) be a bilinear form on a finite-dimensional \( V \), let \( \sB \) and \( \sB' \) be ordered bases of \( V \), and let \( \P = \mtx{\id}{\sB'}{\sB} \) be the change-of-coordinates matrix from \( \sB' \) to \( \sB \). Then
+Let \( \beta \) be a bilinear form on a finite-dimensional \( V \), let \( \cB \) and \( \cB' \) be ordered bases of \( V \), and let \( \P = \mtx{\id}{\cB'}{\cB} \) be the change-of-coordinates matrix from \( \cB' \) to \( \cB \). Then
 \[
-\mtx{\beta}{\sB'}{\sB'} = \P\tp\,\mtx{\beta}{\sB}{\sB}\,\P .
+\mtx{\beta}{\cB'}{\cB'} = \P\tp\,\mtx{\beta}{\cB}{\cB}\,\P .
 \]
 :::
 
 ::: {.idea}
-There is nothing to discover: write the form in \( \sB \)-coordinates, substitute \( \coord{\v}{\sB} = \P\coord{\v}{\sB'} \) in both slots, and read off the matrix that appears between the two coordinate vectors. The uniqueness clause of @thm-form-matrix-determines then says that matrix is the one we want, with no further checking.
+There is nothing to discover: write the form in \( \cB \)-coordinates, substitute \( \coord{\v}{\cB} = \P\coord{\v}{\cB'} \) in both slots, and read off the matrix that appears between the two coordinate vectors. The uniqueness clause of @thm-form-matrix-determines then says that matrix is the one we want, with no further checking.
 :::
 
 ::: {.proof}
-Write \( \A = \mtx{\beta}{\sB}{\sB} \). By @thm-change-of-coordinates (a), \( \coord{\v}{\sB} = \P\coord{\v}{\sB'} \) for every \( \v \in V \). So for all \( \u, \v \in V \), using @thm-form-matrix-determines (a) and then @thm-transpose-properties (part 4),
+Write \( \A = \mtx{\beta}{\cB}{\cB} \). By @thm-change-of-coordinates (a), \( \coord{\v}{\cB} = \P\coord{\v}{\cB'} \) for every \( \v \in V \). So for all \( \u, \v \in V \), using @thm-form-matrix-determines (a) and then @thm-transpose-properties (part 4),
 \[
 \begin{aligned}
 \beta(\u, \v)
-&= \coord{\u}{\sB}\tp\,\A\,\coord{\v}{\sB} \\
-&= \bigl(\P\coord{\u}{\sB'}\bigr)\tp\A\,\bigl(\P\coord{\v}{\sB'}\bigr) \\
-&= \coord{\u}{\sB'}\tp\,\bigl(\P\tp\A\P\bigr)\,\coord{\v}{\sB'} .
+&= \coord{\u}{\cB}\tp\,\A\,\coord{\v}{\cB} \\
+&= \bigl(\P\coord{\u}{\cB'}\bigr)\tp\A\,\bigl(\P\coord{\v}{\cB'}\bigr) \\
+&= \coord{\u}{\cB'}\tp\,\bigl(\P\tp\A\P\bigr)\,\coord{\v}{\cB'} .
 \end{aligned}
 \]
-Thus \( \P\tp\A\P \) is a matrix with the property that characterizes \( \mtx{\beta}{\sB'}{\sB'} \), and by the uniqueness in @thm-form-matrix-determines (b) it **is** \( \mtx{\beta}{\sB'}{\sB'} \). This proves the theorem.
+Thus \( \P\tp\A\P \) is a matrix with the property that characterizes \( \mtx{\beta}{\cB'}{\cB'} \), and by the uniqueness in @thm-form-matrix-determines (b) it **is** \( \mtx{\beta}{\cB'}{\cB'} \). This proves the theorem.
 :::
 
 Notice that \( \P \) is the same matrix as in @thm-change-of-basis-maps: the change-of-coordinates matrix from the **new** basis to the **old** one, whose columns are the new basis vectors written in old coordinates. Only the way it acts has changed, from \( \P^{-1}\A\P \) to \( \P\tp\A\P \).
@@ -41,13 +41,13 @@ Notice that \( \P \) is the same matrix as in @thm-change-of-basis-maps: the cha
 
 On \( \nR^2 \), let \( \beta(\x, \y) = x_1y_1 + 2x_1y_2 + 2x_2y_1 + x_2y_2 \), so that
 \[
-\A = \mtx{\beta}{\sE}{\sE} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}.
+\A = \mtx{\beta}{\cE}{\cE} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}.
 \]
-Compute \( \mtx{\beta}{\sB'}{\sB'} \) for \( \sB' = \bigl((1, 0),\ (-2, 1)\bigr) \), both by @thm-change-of-basis-form and directly from @def-form-matrix.
+Compute \( \mtx{\beta}{\cB'}{\cB'} \) for \( \cB' = \bigl((1, 0),\ (-2, 1)\bigr) \), both by @thm-change-of-basis-form and directly from @def-form-matrix.
 :::
 
 ::: {.solution}
-The columns of \( \P = \mtx{\id}{\sB'}{\sE} \) are the vectors of \( \sB' \) in standard coordinates, so
+The columns of \( \P = \mtx{\id}{\cB'}{\cE} \) are the vectors of \( \cB' \) in standard coordinates, so
 \[
 \P = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix},
 \qquad
@@ -194,7 +194,7 @@ The determinant itself is therefore **not** a congruence invariant — @exm-cong
 ::: {#def-discriminant}
 [Discriminant]
 
-Let \( \beta \) be a **non-degenerate** bilinear form on an \( n \)-dimensional \( V \). The **discriminant** of \( \beta \) is the square class of \( \det\mtx{\beta}{\sB}{\sB} \) in \( F^{\times} \), for any ordered basis \( \sB \) of \( V \).
+Let \( \beta \) be a **non-degenerate** bilinear form on an \( n \)-dimensional \( V \). The **discriminant** of \( \beta \) is the square class of \( \det\mtx{\beta}{\cB}{\cB} \) in \( F^{\times} \), for any ordered basis \( \cB \) of \( V \).
 :::
 
 This is well defined by @thm-congruence-determinant-class and @thm-change-of-basis-form: another basis changes the determinant by the square \( (\det\P)^2 \), hence not its class. The discriminant is coarse but genuinely useful, and how much it sees depends entirely on the field. Over \( \nC \) every non-zero number is a square, so there is only one class and the discriminant says nothing. Over \( \nR \) there are two, \( \{t > 0\} \) and \( \{t < 0\} \), so the discriminant records one bit: the sign of the determinant. Over \( \nQ \) there are infinitely many, and the discriminant is a strong invariant.
@@ -281,7 +281,7 @@ Exactly the positive definite symmetric matrices. If \( \B = \P\tp\I_n\P = \P\tp
 :::
 
 ::: {.solution}
-(a) @thm-change-of-basis-form: \( \mtx{\beta}{\sB'}{\sB'} = \P\tp\mtx{\beta}{\sB}{\sB}\P \), where \( \P = \mtx{\id}{\sB'}{\sB} \) is the change-of-coordinates matrix from the new basis to the old one.
+(a) @thm-change-of-basis-form: \( \mtx{\beta}{\cB'}{\cB'} = \P\tp\mtx{\beta}{\cB}{\cB}\P \), where \( \P = \mtx{\id}{\cB'}{\cB} \) is the change-of-coordinates matrix from the new basis to the old one.
 
 (b) @def-congruent: \( \B = \P\tp\A\P \) for some invertible \( \P \in M_n(F) \).
 
@@ -344,8 +344,8 @@ So \( \A \simeq \diag(2, -2) \) over \( \nQ \).
 On \( \nR^2 \), let \( \beta(\x, \y) = x_1y_1 - x_1y_2 - x_2y_1 + 2x_2y_2 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Write down \( \A = \mtx{\beta}{\sE}{\sE} \) and expand \( q(\x) = \beta(\x, \x) \) as a polynomial in \( x_1, x_2 \).
-2. Complete the square to find a basis \( \sB' \) with \( \mtx{\beta}{\sB'}{\sB'} = \I_2 \). Verify by computing \( \P\tp\A\P \).
+1. Write down \( \A = \mtx{\beta}{\cE}{\cE} \) and expand \( q(\x) = \beta(\x, \x) \) as a polynomial in \( x_1, x_2 \).
+2. Complete the square to find a basis \( \cB' \) with \( \mtx{\beta}{\cB'}{\cB'} = \I_2 \). Verify by computing \( \P\tp\A\P \).
 3. Hence find the eigenvalues of \( \A \) and compare them with those of \( \I_2 \).
 :::
 :::
@@ -361,7 +361,7 @@ On \( \nR^2 \), let \( \beta(\x, \y) = x_1y_1 - x_1y_2 - x_2y_1 + 2x_2y_2 \).
 \qquad
 \P\tp\A\P = \I_2 .
 \]
-By @thm-change-of-basis-form the basis is \( \sB' = \bigl((1,0),\ (1,1)\bigr) \), the columns of \( \P \).
+By @thm-change-of-basis-form the basis is \( \cB' = \bigl((1,0),\ (1,1)\bigr) \), the columns of \( \P \).
 
 (c) The characteristic polynomial of \( \A \) is \( x^2 - 3x + 1 \), with roots \( (3 \pm \sqrt5)/2 \); \( \I_2 \) has the eigenvalue \( 1 \) twice. The two matrices are congruent with no eigenvalue in common. What they share is that all eigenvalues are positive on both sides, which by the check above is no accident: the congruence class of \( \I_2 \) over \( \nR \) consists of exactly the positive definite matrices.
 :::

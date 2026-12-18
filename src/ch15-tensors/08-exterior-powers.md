@@ -183,7 +183,7 @@ Sorting is again the move, but now it costs a sign, and tuples with a repeat are
 ::: {#thm-exterior-power-basis}
 [Basis of an Exterior Power]
 
-Let \( \sB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( k \ge 1 \). Then the wedges
+Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \) and \( k \ge 1 \). Then the wedges
 \[
 \v_{i_1} \wedge \v_{i_2} \wedge \dots \wedge \v_{i_k},
 \qquad 1 \le i_1 < i_2 < \dots < i_k \le n ,
@@ -204,7 +204,7 @@ Spanning: start from the basis of @thm-tensor-power-basis, throw away every tupl
 ::: {.proof}
 *Spanning.* By @thm-tensor-power-basis the tensors \( \v_{j_1}\otimes\dots\otimes\v_{j_k} \), over all tuples \( J \), form a basis of \( V^{\otimes k} \), and \( q \) is surjective, so the wedges \( \v_{j_1}\wedge\dots\wedge\v_{j_k} \) span \( \Lambda^k V \). If \( J \) has two equal entries, the corresponding wedge is \( \0 \) because \( \wedge \) is alternating. If the entries of \( J \) are distinct, let \( \sigma \in S_k \) sort them into increasing order; then by @lem-alternating-map-properties (b) the wedge equals \( \pm \) the wedge of the sorted tuple. So the increasing tuples already span, and if \( k > n \) there are no such tuples at all, whence \( \Lambda^k V = \{\0\} \).
 
-*Independence.* Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \sB \) (@thm-dual-basis). For an increasing tuple \( I = (i_1 < \dots < i_k) \) define
+*Independence.* Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \cB \) (@thm-dual-basis). For an increasing tuple \( I = (i_1 < \dots < i_k) \) define
 \[
 g_I(\u_1, \dots, \u_k) = \det\Bigl(\varphi_{i_a}(\u_b)\Bigr)_{a, b = 1}^{k} \in F,
 \]
@@ -279,7 +279,7 @@ For \( k > n \) the wedge is always \( \0 \).
 ::: {.proof}
 \( (\imp) \) We prove the contrapositive. If \( (\u_1, \dots, \u_k) \) is dependent, then \( \u_1\wedge\dots\wedge\u_k = \0 \) by @lem-alternating-map-properties (c), applied to the alternating map \( \wedge \).
 
-\( (\impby) \) Suppose the list is independent. By the Basis Extension Theorem (@thm-basis-extension) it extends to a basis \( \sB = (\u_1, \dots, \u_k, \u_{k+1}, \dots, \u_n) \) of \( V \), which is possible because \( k \le n \). Apply @thm-exterior-power-basis to \( \sB \): the wedges indexed by increasing \( k \)-tuples form a basis of \( \Lambda^k V \), and \( \u_1\wedge\dots\wedge\u_k \) is the one indexed by \( (1, 2, \dots, k) \). A member of a basis is non-zero, so \( \u_1\wedge\dots\wedge\u_k \ne \0 \).
+\( (\impby) \) Suppose the list is independent. By the Basis Extension Theorem (@thm-basis-extension) it extends to a basis \( \cB = (\u_1, \dots, \u_k, \u_{k+1}, \dots, \u_n) \) of \( V \), which is possible because \( k \le n \). Apply @thm-exterior-power-basis to \( \cB \): the wedges indexed by increasing \( k \)-tuples form a basis of \( \Lambda^k V \), and \( \u_1\wedge\dots\wedge\u_k \) is the one indexed by \( (1, 2, \dots, k) \). A member of a basis is non-zero, so \( \u_1\wedge\dots\wedge\u_k \ne \0 \).
 
 For \( k > n \), \( \Lambda^k V = \{\0\} \) by @thm-exterior-power-basis, so every wedge vanishes; consistently, any \( k > n \) vectors in \( V \) are dependent. This proves the theorem.
 :::

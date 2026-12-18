@@ -23,9 +23,9 @@ One more ingredient is needed before the recursion can run: after cutting \( V \
 ::: {#thm-simultaneous-unitary-diagonalization}
 [One Orthonormal Eigenbasis for a Commuting Family]
 
-Let \( V \neq \{\0\} \) be a finite-dimensional **complex** inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family of **normal** operators. Then \( V \) has an orthonormal basis \( \sB \) each of whose vectors is an eigenvector of every \( T \in \cF \); equivalently, \( \mtx{T}{\sB}{\sB} \) is diagonal for every \( T \in \cF \).
+Let \( V \neq \{\0\} \) be a finite-dimensional **complex** inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family of **normal** operators. Then \( V \) has an orthonormal basis \( \cB \) each of whose vectors is an eigenvector of every \( T \in \cF \); equivalently, \( \mtx{T}{\cB}{\cB} \) is diagonal for every \( T \in \cF \).
 
-Conversely, if some orthonormal basis \( \sB \) makes every \( \mtx{T}{\sB}{\sB} \) diagonal, then \( \cF \) is commuting and every member of \( \cF \) is normal.
+Conversely, if some orthonormal basis \( \cB \) makes every \( \mtx{T}{\cB}{\cB} \) diagonal, then \( \cF \) is commuting and every member of \( \cF \) is normal.
 :::
 
 ::: {.idea}
@@ -41,7 +41,7 @@ Let \( n \ge 2 \) and assume the theorem for all complex inner product spaces of
 
 **Case 1: every \( T \in \cF \) is a scalar multiple of \( \id_V \).** Then every non-zero vector is an eigenvector of every \( T \in \cF \), and \( V \) has an orthonormal basis by @thm-gram-schmidt.
 
-**Case 2: some \( T_0 \in \cF \) is not a scalar multiple of \( \id_V \).** Since \( T_0 \) is normal, @thm-spectral-complex gives an orthonormal basis \( \sC = (\c_1, \dots, \c_n) \) of \( V \) with \( T_0\c_j = \mu_j\c_j \). Let \( \lambda_1, \dots, \lambda_k \) be the distinct values among \( \mu_1, \dots, \mu_n \), and put
+**Case 2: some \( T_0 \in \cF \) is not a scalar multiple of \( \id_V \).** Since \( T_0 \) is normal, @thm-spectral-complex gives an orthonormal basis \( \cC = (\c_1, \dots, \c_n) \) of \( V \) with \( T_0\c_j = \mu_j\c_j \). Let \( \lambda_1, \dots, \lambda_k \) be the distinct values among \( \mu_1, \dots, \mu_n \), and put
 \[
 V_i = \Span\{\c_j : \mu_j = \lambda_i\}, \qquad i = 1, \dots, k .
 \]
@@ -63,9 +63,9 @@ Fix \( i \) and let \( S \in \cF \). By @thm-commuting-preserves-eigenspaces, \(
 \]
 is commuting, since \( (S|_{V_i})(T|_{V_i}) = (ST)|_{V_i} = (TS)|_{V_i} = (T|_{V_i})(S|_{V_i}) \) for \( S, T \in \cF \), all four restrictions being defined because \( V_i \) is invariant.
 
-By the inductive hypothesis applied to \( V_i \neq \{\0\} \) and \( \cF_i \), there is an orthonormal basis \( \sB_i \) of \( V_i \) whose vectors are eigenvectors of every \( S|_{V_i} \); such a vector \( \v \in V_i \) satisfies \( S\v = (S|_{V_i})\v = \mu\v \), so it is an eigenvector of \( S \) itself. Let \( \sB \) be the concatenation \( \sB_1, \dots, \sB_k \). It is orthonormal, because each \( \sB_i \) is and because \( V_i \perp V_j \) for \( i \neq j \), and it has \( \sum_i \dim V_i = n \) vectors, so it is an orthonormal basis of \( V \) (@thm-orthogonal-independent and @thm-right-size-basis). Every vector of \( \sB \) is an eigenvector of every \( T \in \cF \). This completes the induction.
+By the inductive hypothesis applied to \( V_i \neq \{\0\} \) and \( \cF_i \), there is an orthonormal basis \( \cB_i \) of \( V_i \) whose vectors are eigenvectors of every \( S|_{V_i} \); such a vector \( \v \in V_i \) satisfies \( S\v = (S|_{V_i})\v = \mu\v \), so it is an eigenvector of \( S \) itself. Let \( \cB \) be the concatenation \( \cB_1, \dots, \cB_k \). It is orthonormal, because each \( \cB_i \) is and because \( V_i \perp V_j \) for \( i \neq j \), and it has \( \sum_i \dim V_i = n \) vectors, so it is an orthonormal basis of \( V \) (@thm-orthogonal-independent and @thm-right-size-basis). Every vector of \( \cB \) is an eigenvector of every \( T \in \cF \). This completes the induction.
 
-For the converse, suppose every \( \mtx{T}{\sB}{\sB} \) is diagonal with \( \sB \) orthonormal. Diagonal matrices commute, so \( \mtx{ST}{\sB}{\sB} = \mtx{TS}{\sB}{\sB} \) and hence \( ST = TS \) (@thm-linear-maps-isomorphic-to-matrices). And \( \mtx{T^{*}}{\sB}{\sB} = (\mtx{T}{\sB}{\sB})^{*} \) by @thm-matrix-of-adjoint is diagonal as well, so \( \mtx{T^{*}T}{\sB}{\sB} \) and \( \mtx{TT^{*}}{\sB}{\sB} \) are products of diagonal matrices in the two orders, hence equal; so \( T \) is normal. This proves the theorem.
+For the converse, suppose every \( \mtx{T}{\cB}{\cB} \) is diagonal with \( \cB \) orthonormal. Diagonal matrices commute, so \( \mtx{ST}{\cB}{\cB} = \mtx{TS}{\cB}{\cB} \) and hence \( ST = TS \) (@thm-linear-maps-isomorphic-to-matrices). And \( \mtx{T^{*}}{\cB}{\cB} = (\mtx{T}{\cB}{\cB})^{*} \) by @thm-matrix-of-adjoint is diagonal as well, so \( \mtx{T^{*}T}{\cB}{\cB} \) and \( \mtx{TT^{*}}{\cB}{\cB} \) are products of diagonal matrices in the two orders, hence equal; so \( T \) is normal. This proves the theorem.
 :::
 
 Notice which hypothesis did which job. *Commuting* made the eigenspaces of \( T_0 \) invariant under the rest of the family; *normal* made those eigenspaces orthogonal and made the restrictions normal again; and *complex* is what makes \( T_0 \) have any eigenvalues at all. Drop any one of the three and the argument stops.
@@ -79,7 +79,7 @@ Let \( \A_1, \dots, \A_r \in M_n(\nC) \) be normal and pairwise commuting. Then 
 :::
 
 ::: {.proof}
-Apply @thm-simultaneous-unitary-diagonalization to the family \( \{T_{\A_1}, \dots, T_{\A_r}\} \) on \( \nC^n \). Each \( T_{\A_i} \) is normal because \( T_{\A_i}^{*} = T_{\A_i^{*}} \) (@thm-matrix-of-adjoint, the standard basis being orthonormal) and \( \A_i^{*}\A_i = \A_i\A_i^{*} \); and the operators commute because the matrices do. Let \( \U \) have the resulting orthonormal basis \( \sB \) as its columns; then \( \U \in \Unit(n) \) by @thm-isometry-characterizations (f), and \( \U^{*}\A_i\U = \U^{-1}\A_i\U = \mtx{T_{\A_i}}{\sB}{\sB} \) is diagonal by @thm-change-of-basis-maps. Nothing in the argument used that the family is finite.
+Apply @thm-simultaneous-unitary-diagonalization to the family \( \{T_{\A_1}, \dots, T_{\A_r}\} \) on \( \nC^n \). Each \( T_{\A_i} \) is normal because \( T_{\A_i}^{*} = T_{\A_i^{*}} \) (@thm-matrix-of-adjoint, the standard basis being orthonormal) and \( \A_i^{*}\A_i = \A_i\A_i^{*} \); and the operators commute because the matrices do. Let \( \U \) have the resulting orthonormal basis \( \cB \) as its columns; then \( \U \in \Unit(n) \) by @thm-isometry-characterizations (f), and \( \U^{*}\A_i\U = \U^{-1}\A_i\U = \mtx{T_{\A_i}}{\cB}{\cB} \) is diagonal by @thm-change-of-basis-maps. Nothing in the argument used that the family is finite.
 :::
 
 ::: {#cor-simultaneous-orthogonal-real}
@@ -158,7 +158,7 @@ Let \( V \) be a finite-dimensional complex inner product space and let \( S, T 
 :::
 
 ::: {.proof}
-If \( V = \{\0\} \) there is nothing to prove. Otherwise apply @thm-simultaneous-unitary-diagonalization to the family \( \{S, T\} \): there is an orthonormal basis \( \sB \) with \( \mtx{S}{\sB}{\sB} = \D \) and \( \mtx{T}{\sB}{\sB} = \D' \) both diagonal. Then \( \mtx{S+T}{\sB}{\sB} = \D + \D' \) and \( \mtx{ST}{\sB}{\sB} = \D\D' \) are diagonal, so every vector of \( \sB \) is an eigenvector of both operators, and both are normal by @thm-spectral-complex.
+If \( V = \{\0\} \) there is nothing to prove. Otherwise apply @thm-simultaneous-unitary-diagonalization to the family \( \{S, T\} \): there is an orthonormal basis \( \cB \) with \( \mtx{S}{\cB}{\cB} = \D \) and \( \mtx{T}{\cB}{\cB} = \D' \) both diagonal. Then \( \mtx{S+T}{\cB}{\cB} = \D + \D' \) and \( \mtx{ST}{\cB}{\cB} = \D\D' \) are diagonal, so every vector of \( \cB \) is an eigenvector of both operators, and both are normal by @thm-spectral-complex.
 :::
 
 ::: {.remark}
@@ -186,7 +186,7 @@ If we ask only for triangular matrices, normality may be dropped entirely. Chapt
 ::: {#thm-simultaneous-unitary-triangularization}
 [Simultaneous Unitary Triangularization]
 
-Let \( V \neq \{\0\} \) be a finite-dimensional complex inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family. Then there is an orthonormal basis \( \sB \) of \( V \) such that \( \mtx{T}{\sB}{\sB} \) is upper triangular for **every** \( T \in \cF \). In particular, if \( \A_1, \dots, \A_r \in M_n(\nC) \) commute pairwise, there is \( \U \in \Unit(n) \) with every \( \U^{*}\A_i\U \) upper triangular.
+Let \( V \neq \{\0\} \) be a finite-dimensional complex inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family. Then there is an orthonormal basis \( \cB \) of \( V \) such that \( \mtx{T}{\cB}{\cB} \) is upper triangular for **every** \( T \in \cF \). In particular, if \( \A_1, \dots, \A_r \in M_n(\nC) \) commute pairwise, there is \( \U \in \Unit(n) \) with every \( \U^{*}\A_i\U \) upper triangular.
 :::
 
 ::: {.idea}
@@ -198,11 +198,11 @@ Induction on \( n = \dim V \ge 1 \). For \( n = 1 \) every \( 1 \times 1 \) matr
 
 Let \( n \ge 2 \) and assume the theorem in dimension \( n - 1 \). The family \( \cF^{*} = \{T^{*} : T \in \cF\} \) is commuting: for \( S, T \in \cF \), \( S^{*}T^{*} = (TS)^{*} = (ST)^{*} = T^{*}S^{*} \) by @thm-adjoint-properties. Since \( V \) is a complex space, @thm-commuting-common-eigenvector provides \( \u \neq \0 \) with \( T^{*}\u = \nu_T\u \) for every \( T \in \cF \); dividing by \( \norm{\u} \), take \( \norm{\u} = 1 \).
 
-Put \( W = \Span(\u) \) and \( U = W^{\perp} \), of dimension \( n - 1 \) by @thm-orthogonal-decomposition (c). For each \( T \in \cF \) the line \( W \) is \( T^{*} \)-invariant, since \( T^{*}\u = \nu_T\u \), so \( U \) is \( T \)-invariant by @lem-adjoint-eigenline-complement. The family \( \{T|_U : T \in \cF\} \) is commuting, by the same computation on restrictions as in the proof of @thm-simultaneous-unitary-diagonalization. By the inductive hypothesis there is an orthonormal basis \( \sB_U = (\v_1, \dots, \v_{n-1}) \) of \( U \) such that \( \mtx{T|_U}{\sB_U}{\sB_U} \) is upper triangular for every \( T \in \cF \).
+Put \( W = \Span(\u) \) and \( U = W^{\perp} \), of dimension \( n - 1 \) by @thm-orthogonal-decomposition (c). For each \( T \in \cF \) the line \( W \) is \( T^{*} \)-invariant, since \( T^{*}\u = \nu_T\u \), so \( U \) is \( T \)-invariant by @lem-adjoint-eigenline-complement. The family \( \{T|_U : T \in \cF\} \) is commuting, by the same computation on restrictions as in the proof of @thm-simultaneous-unitary-diagonalization. By the inductive hypothesis there is an orthonormal basis \( \cB_U = (\v_1, \dots, \v_{n-1}) \) of \( U \) such that \( \mtx{T|_U}{\cB_U}{\cB_U} \) is upper triangular for every \( T \in \cF \).
 
-Let \( \sB = (\v_1, \dots, \v_{n-1}, \u) \). It is orthonormal, since \( \u \) is a unit vector orthogonal to \( U \), and it has \( n \) vectors, so it is an orthonormal basis of \( V \). Fix \( T \in \cF \). For \( j \le n-1 \), \( T\v_j = T|_U\v_j \in \Span(\v_1, \dots, \v_j) \), because \( \mtx{T|_U}{\sB_U}{\sB_U} \) is upper triangular; so the \( j \)-th column of \( \mtx{T}{\sB}{\sB} \) has zeros below row \( j \). The last column is unconstrained, and an upper triangular matrix permits any entries there. Hence \( \mtx{T}{\sB}{\sB} \) is upper triangular, which completes the induction.
+Let \( \cB = (\v_1, \dots, \v_{n-1}, \u) \). It is orthonormal, since \( \u \) is a unit vector orthogonal to \( U \), and it has \( n \) vectors, so it is an orthonormal basis of \( V \). Fix \( T \in \cF \). For \( j \le n-1 \), \( T\v_j = T|_U\v_j \in \Span(\v_1, \dots, \v_j) \), because \( \mtx{T|_U}{\cB_U}{\cB_U} \) is upper triangular; so the \( j \)-th column of \( \mtx{T}{\cB}{\cB} \) has zeros below row \( j \). The last column is unconstrained, and an upper triangular matrix permits any entries there. Hence \( \mtx{T}{\cB}{\cB} \) is upper triangular, which completes the induction.
 
-For the matrix statement, apply this to the operators \( T_{\A_i} \) on \( \nC^n \) and let \( \U \) have the vectors of \( \sB \) as columns, as in @cor-simultaneous-unitary-matrix.
+For the matrix statement, apply this to the operators \( T_{\A_i} \) on \( \nC^n \) and let \( \U \) have the vectors of \( \cB \) as columns, as in @cor-simultaneous-unitary-matrix.
 :::
 
 The order matters: the common eigenvector of the adjoints goes last, and the triangular shape is built from the bottom right corner upward. Running the same recursion with a common eigenvector of \( \cF \) itself and putting it first would work only if \( \Span(\v)^{\perp} \) were invariant, which is the extra fact that normality supplies and a bare commuting family does not.
@@ -332,9 +332,9 @@ Note on the hypotheses: a theorem of Fuglede says that in (a) the operator \( S 
 :::
 
 ::: {.solution}
-(a) By @thm-simultaneous-unitary-diagonalization applied to the commuting family \( \{S, T\} \) of normal operators, there is an orthonormal basis \( \sB \) with \( \mtx{S}{\sB}{\sB} = \D \) and \( \mtx{T}{\sB}{\sB} = \D' \) diagonal. By @thm-matrix-of-adjoint, \( \mtx{T^{*}}{\sB}{\sB} = (\D')^{*} \), which is the diagonal matrix with the conjugated entries. Diagonal matrices commute, so
+(a) By @thm-simultaneous-unitary-diagonalization applied to the commuting family \( \{S, T\} \) of normal operators, there is an orthonormal basis \( \cB \) with \( \mtx{S}{\cB}{\cB} = \D \) and \( \mtx{T}{\cB}{\cB} = \D' \) diagonal. By @thm-matrix-of-adjoint, \( \mtx{T^{*}}{\cB}{\cB} = (\D')^{*} \), which is the diagonal matrix with the conjugated entries. Diagonal matrices commute, so
 \[
-\mtx{ST^{*}}{\sB}{\sB} = \D(\D')^{*} = (\D')^{*}\D = \mtx{T^{*}S}{\sB}{\sB},
+\mtx{ST^{*}}{\cB}{\cB} = \D(\D')^{*} = (\D')^{*}\D = \mtx{T^{*}S}{\cB}{\cB},
 \]
 and \( ST^{*} = T^{*}S \) because a map is determined by its matrix (@thm-linear-maps-isomorphic-to-matrices). Exchanging the roles of \( S \) and \( T \) gives \( TS^{*} = S^{*}T \).
 
@@ -355,7 +355,7 @@ which differ. Here it is \( T \), not \( S \), that fails to be normal, and that
 Let \( V \neq \{\0\} \) be a finite-dimensional inner product space over \( F = \nR \) or \( \nC \), and let \( P_1, \dots, P_r \in \Lin{V} \) be the orthogonal projections onto subspaces \( U_1, \dots, U_r \), pairwise commuting.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that there is an orthonormal basis \( \sB \) of \( V \) such that every vector of \( \sB \) lies in \( U_i \) or in \( U_i^{\perp} \), for every \( i \).
+1. Prove that there is an orthonormal basis \( \cB \) of \( V \) such that every vector of \( \cB \) lies in \( U_i \) or in \( U_i^{\perp} \), for every \( i \).
 2. Deduce that \( P_iP_j \) is the orthogonal projection onto \( U_i \cap U_j \).
 3. Prove that \( P_i + P_j \) is an orthogonal projection if and only if \( U_i \perp U_j \), and identify the subspace in that case.
 :::
@@ -364,9 +364,9 @@ Let \( V \neq \{\0\} \) be a finite-dimensional inner product space over \( F = 
 :::
 
 ::: {.solution}
-(a) Each \( P_i \) is self-adjoint, by @exm-adjoint-matrix-maps (d). Over \( \nR \), @cor-simultaneous-orthogonal-real applies directly to the commuting family \( \{P_1, \dots, P_r\} \); over \( \nC \) a self-adjoint operator is normal, since \( P^{*}P = P^2 = PP^{*} \), so @thm-simultaneous-unitary-diagonalization applies. Either way there is an orthonormal basis \( \sB \) of common eigenvectors. Let \( \v \in \sB \) and fix \( i \). If \( P_i\v = \mu\v \), then \( \mu^2\v = P_i^2\v = P_i\v = \mu\v \), so \( \mu \in \{0, 1\} \), since \( \v \neq \0 \). If \( \mu = 1 \) then \( \v = P_i\v \in \im P_i = U_i \); if \( \mu = 0 \) then \( \v \in \ker P_i = U_i^{\perp} \) (@def-orthogonal-projection).
+(a) Each \( P_i \) is self-adjoint, by @exm-adjoint-matrix-maps (d). Over \( \nR \), @cor-simultaneous-orthogonal-real applies directly to the commuting family \( \{P_1, \dots, P_r\} \); over \( \nC \) a self-adjoint operator is normal, since \( P^{*}P = P^2 = PP^{*} \), so @thm-simultaneous-unitary-diagonalization applies. Either way there is an orthonormal basis \( \cB \) of common eigenvectors. Let \( \v \in \cB \) and fix \( i \). If \( P_i\v = \mu\v \), then \( \mu^2\v = P_i^2\v = P_i\v = \mu\v \), so \( \mu \in \{0, 1\} \), since \( \v \neq \0 \). If \( \mu = 1 \) then \( \v = P_i\v \in \im P_i = U_i \); if \( \mu = 0 \) then \( \v \in \ker P_i = U_i^{\perp} \) (@def-orthogonal-projection).
 
-(b) Write \( \sB = (\v_1, \dots, \v_n) \) and let \( W = U_i \cap U_j \). By (a) each \( \v_t \) satisfies \( P_i\v_t = a_t\v_t \) and \( P_j\v_t = b_t\v_t \) with \( a_t, b_t \in \{0,1\} \), so \( P_iP_j\v_t = a_tb_t\v_t \), which is \( \v_t \) when \( \v_t \in U_i \cap U_j \) and \( \0 \) otherwise. Let \( L = \Span\{\v_t : a_tb_t = 1\} \); then \( L \subseteq W \). Conversely, if \( \w \in W \), expand \( \w = \sum_t c_t\v_t \); applying \( P_i \) gives \( \w = \sum_t a_tc_t\v_t \), so \( c_t = a_tc_t \) and hence \( c_t = 0 \) whenever \( a_t = 0 \), and likewise for \( b_t \). So \( \w \in L \) and \( W = L \). Now \( P_iP_j \) fixes each \( \v_t \in L \) and kills the rest, and by @thm-projection-formula (a) with the orthonormal basis \( \{\v_t : a_tb_t = 1\} \) of \( W \), so does \( P_W \); two operators agreeing on a basis are equal, so \( P_iP_j = P_W \).
+(b) Write \( \cB = (\v_1, \dots, \v_n) \) and let \( W = U_i \cap U_j \). By (a) each \( \v_t \) satisfies \( P_i\v_t = a_t\v_t \) and \( P_j\v_t = b_t\v_t \) with \( a_t, b_t \in \{0,1\} \), so \( P_iP_j\v_t = a_tb_t\v_t \), which is \( \v_t \) when \( \v_t \in U_i \cap U_j \) and \( \0 \) otherwise. Let \( L = \Span\{\v_t : a_tb_t = 1\} \); then \( L \subseteq W \). Conversely, if \( \w \in W \), expand \( \w = \sum_t c_t\v_t \); applying \( P_i \) gives \( \w = \sum_t a_tc_t\v_t \), so \( c_t = a_tc_t \) and hence \( c_t = 0 \) whenever \( a_t = 0 \), and likewise for \( b_t \). So \( \w \in L \) and \( W = L \). Now \( P_iP_j \) fixes each \( \v_t \in L \) and kills the rest, and by @thm-projection-formula (a) with the orthonormal basis \( \{\v_t : a_tb_t = 1\} \) of \( W \), so does \( P_W \); two operators agreeing on a basis are equal, so \( P_iP_j = P_W \).
 
 (c) Write \( Q = P_i + P_j \).
 

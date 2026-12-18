@@ -76,17 +76,17 @@ Let \( V \) be a finite-dimensional inner product space over \( \nC \) and let \
 :::
 
 ::: {.idea}
-\( (\impby) \) is a one-line check: in such a basis the matrix of \( T \) is diagonal, the matrix of \( T^{*} \) is its conjugate transpose, and two diagonal matrices commute. \( (\imp) \) is Schur plus the lemma: take an orthonormal basis making the matrix triangular, observe that normality of \( T \) is normality of that matrix because the basis is orthonormal, and apply @lem-triangular-normal-diagonal. A diagonal matrix in the basis \( \sB \) says precisely that each vector of \( \sB \) is an eigenvector.
+\( (\impby) \) is a one-line check: in such a basis the matrix of \( T \) is diagonal, the matrix of \( T^{*} \) is its conjugate transpose, and two diagonal matrices commute. \( (\imp) \) is Schur plus the lemma: take an orthonormal basis making the matrix triangular, observe that normality of \( T \) is normality of that matrix because the basis is orthonormal, and apply @lem-triangular-normal-diagonal. A diagonal matrix in the basis \( \cB \) says precisely that each vector of \( \cB \) is an eigenvector.
 :::
 
 ::: {.proof}
-\( (\impby) \) Suppose \( \sB = (\e_1, \dots, \e_n) \) is an orthonormal basis with \( T\e_j = \lambda_j\e_j \) for each \( j \). Then \( \D \coloneqq \mtx{T}{\sB}{\sB} = \diag(\lambda_1, \dots, \lambda_n) \), and since \( \sB \) is orthonormal, \( \mtx{T^{*}}{\sB}{\sB} = \D^{*} = \diag(\conj{\lambda_1}, \dots, \conj{\lambda_n}) \) by @thm-matrix-of-adjoint. Both products are the same diagonal matrix:
+\( (\impby) \) Suppose \( \cB = (\e_1, \dots, \e_n) \) is an orthonormal basis with \( T\e_j = \lambda_j\e_j \) for each \( j \). Then \( \D \coloneqq \mtx{T}{\cB}{\cB} = \diag(\lambda_1, \dots, \lambda_n) \), and since \( \cB \) is orthonormal, \( \mtx{T^{*}}{\cB}{\cB} = \D^{*} = \diag(\conj{\lambda_1}, \dots, \conj{\lambda_n}) \) by @thm-matrix-of-adjoint. Both products are the same diagonal matrix:
 \[
 \D^{*}\D = \D\D^{*} = \diag\bigl(\lvert\lambda_1\rvert^2, \dots, \lvert\lambda_n\rvert^2\bigr) .
 \]
 Taking the matrix of an operator in a fixed basis turns composition into matrix multiplication and is injective (@thm-matrix-of-composition, @thm-linear-maps-isomorphic-to-matrices), so \( T^{*}T = TT^{*} \).
 
-\( (\imp) \) Suppose \( T \) is normal. By Schur's theorem (@thm-schur-triangularization) there is an orthonormal basis \( \sB = (\e_1, \dots, \e_n) \) of \( V \) in which \( \T \coloneqq \mtx{T}{\sB}{\sB} \) is upper triangular. Because \( \sB \) is orthonormal, @thm-matrix-of-adjoint gives \( \mtx{T^{*}}{\sB}{\sB} = \T^{*} \), so the equation \( T^{*}T = TT^{*} \) reads \( \T^{*}\T = \T\T^{*} \): the matrix \( \T \) is normal. By @lem-triangular-normal-diagonal, \( \T \) is diagonal, say \( \T = \diag(\lambda_1, \dots, \lambda_n) \). Reading off the \( j \)-th column (@def-matrix-of-linear-map), \( T\e_j = \lambda_j\e_j \), and \( \e_j \neq \0 \) because \( \norm{\e_j} = 1 \). So \( \sB \) is an orthonormal basis of eigenvectors of \( T \). This proves the theorem.
+\( (\imp) \) Suppose \( T \) is normal. By Schur's theorem (@thm-schur-triangularization) there is an orthonormal basis \( \cB = (\e_1, \dots, \e_n) \) of \( V \) in which \( \T \coloneqq \mtx{T}{\cB}{\cB} \) is upper triangular. Because \( \cB \) is orthonormal, @thm-matrix-of-adjoint gives \( \mtx{T^{*}}{\cB}{\cB} = \T^{*} \), so the equation \( T^{*}T = TT^{*} \) reads \( \T^{*}\T = \T\T^{*} \): the matrix \( \T \) is normal. By @lem-triangular-normal-diagonal, \( \T \) is diagonal, say \( \T = \diag(\lambda_1, \dots, \lambda_n) \). Reading off the \( j \)-th column (@def-matrix-of-linear-map), \( T\e_j = \lambda_j\e_j \), and \( \e_j \neq \0 \) because \( \norm{\e_j} = 1 \). So \( \cB \) is an orthonormal basis of eigenvectors of \( T \). This proves the theorem.
 :::
 
 ::: {#cor-spectral-complex-matrix}

@@ -16,7 +16,7 @@ But there is a gap. A space has many bases. We counted the standard basis of \( 
 
 > **Goal.** Any two bases of a finite-dimensional vector space have the same length.
 
-A basis is independent **and** spanning, and the goal follows from a single inequality about the two properties separately: *an independent list is never longer than a spanning list.* Granting this, take two bases \( \sB \) and \( \sC \). Since \( \sB \) is independent and \( \sC \) spans, \( \sB \) is not longer than \( \sC \). Swapping the roles, \( \sC \) is not longer than \( \sB \). So they have the same length. Everything rests on the inequality.
+A basis is independent **and** spanning, and the goal follows from a single inequality about the two properties separately: *an independent list is never longer than a spanning list.* Granting this, take two bases \( \cB \) and \( \cC \). Since \( \cB \) is independent and \( \cC \) spans, \( \cB \) is not longer than \( \cC \). Swapping the roles, \( \cC \) is not longer than \( \cB \). So they have the same length. Everything rests on the inequality.
 
 ## The Steinitz Exchange Theorem
 
@@ -222,11 +222,11 @@ Let \( V \) be a vector space over \( F \) with \( \dim V = n \).
 :::
 
 ::: {.proof}
-Let \( \sB \) be a basis of \( V \); it has length \( n \).
+Let \( \cB \) be a basis of \( V \); it has length \( n \).
 
-(a) Let \( \sL \) be an independent list of length \( \ell \). Since \( \sB \) spans \( V \), @thm-steinitz gives \( \ell \le n \). The second sentence is the contrapositive.
+(a) Let \( \cL \) be an independent list of length \( \ell \). Since \( \cB \) spans \( V \), @thm-steinitz gives \( \ell \le n \). The second sentence is the contrapositive.
 
-(b) Let \( \sL \) be a list of length \( \ell \) that spans \( V \). Since \( \sB \) is independent, @thm-steinitz gives \( n \le \ell \). The second sentence is the contrapositive.
+(b) Let \( \cL \) be a list of length \( \ell \) that spans \( V \). Since \( \cB \) is independent, @thm-steinitz gives \( n \le \ell \). The second sentence is the contrapositive.
 :::
 
 So in a space of dimension \( n \),
@@ -242,22 +242,22 @@ To show a list is a basis we normally check two things, independence and spannin
 ::: {#thm-right-size-basis}
 [Count Instead of Check]
 
-Let \( V \) be a vector space with \( \dim V = n \), and let \( \sL = (\v_1, \dots, \v_n) \) be a list in \( V \) of length exactly \( n \).
+Let \( V \) be a vector space with \( \dim V = n \), and let \( \cL = (\v_1, \dots, \v_n) \) be a list in \( V \) of length exactly \( n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( \sL \) is linearly independent, then \( \sL \) is a basis of \( V \).
-2. If \( \sL \) spans \( V \), then \( \sL \) is a basis of \( V \).
+1. If \( \cL \) is linearly independent, then \( \cL \) is a basis of \( V \).
+2. If \( \cL \) spans \( V \), then \( \cL \) is a basis of \( V \).
 :::
 :::
 
 ::: {.idea}
-For (a), the exchange part of @thm-steinitz does the work: we can push all \( n \) vectors of \( \sL \) into a basis of length \( n \), and then no old vectors are left, so \( \sL \) alone spans. For (b), sift \( \sL \): the result is a basis, so it has length \( n \), so nothing was discarded.
+For (a), the exchange part of @thm-steinitz does the work: we can push all \( n \) vectors of \( \cL \) into a basis of length \( n \), and then no old vectors are left, so \( \cL \) alone spans. For (b), sift \( \cL \): the result is a basis, so it has length \( n \), so nothing was discarded.
 :::
 
 ::: {.proof}
-(a) Let \( (\w_1, \dots, \w_n) \) be a basis of \( V \); in particular it spans \( V \). Since \( \sL \) is independent of length \( n \), @thm-steinitz (b) with \( m = n \) says that, after renumbering the \( \w \)'s, the list \( (\v_1, \dots, \v_n, \w_{n+1}, \dots, \w_n) \) spans \( V \). This list contains no \( \w \)'s: it is \( \sL \). So \( \sL \) is independent and spans \( V \), and it is a basis.
+(a) Let \( (\w_1, \dots, \w_n) \) be a basis of \( V \); in particular it spans \( V \). Since \( \cL \) is independent of length \( n \), @thm-steinitz (b) with \( m = n \) says that, after renumbering the \( \w \)'s, the list \( (\v_1, \dots, \v_n, \w_{n+1}, \dots, \w_n) \) spans \( V \). This list contains no \( \w \)'s: it is \( \cL \). So \( \cL \) is independent and spans \( V \), and it is a basis.
 
-(b) By @thm-sift, \( \sL \) contains a sub-list that is a basis of \( V \). By @thm-basis-theorem, that sub-list has length \( \dim V = n \). The only sub-list of length \( n \) of a list of length \( n \) is the list itself. Hence \( \sL \) is a basis.
+(b) By @thm-sift, \( \cL \) contains a sub-list that is a basis of \( V \). By @thm-basis-theorem, that sub-list has length \( \dim V = n \). The only sub-list of length \( n \) of a list of length \( n \) is the list itself. Hence \( \cL \) is a basis.
 :::
 
 The theorem lets us choose the easier check, and independence is almost always easier: it is a single equation equal to \( \0 \), while spanning asks us to solve for an arbitrary vector.
@@ -323,22 +323,22 @@ Call an independent list \( (\v_1, \dots, \v_n) \) in \( V \) **maximal independ
 ::: {#thm-maximal-indep}
 [Maximal Independent and Minimal Spanning Lists]
 
-Let \( V \) be a vector space and \( \sL = (\v_1, \dots, \v_n) \) a list in \( V \).
+Let \( V \) be a vector space and \( \cL = (\v_1, \dots, \v_n) \) a list in \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \sL \) is a basis of \( V \) if and only if \( \sL \) is maximal independent.
-2. \( \sL \) is a basis of \( V \) if and only if \( \sL \) is minimal spanning.
+1. \( \cL \) is a basis of \( V \) if and only if \( \cL \) is maximal independent.
+2. \( \cL \) is a basis of \( V \) if and only if \( \cL \) is minimal spanning.
 :::
 :::
 
 ::: {.proof}
-(a) \( (\imp) \) Let \( \sL \) be a basis and \( \v \in V \). Then \( \v \in \Span(\sL) = V \), so \( (\v_1, \dots, \v_n, \v) \) is dependent by @lem-append-independent. Hence \( \sL \) is maximal independent.
+(a) \( (\imp) \) Let \( \cL \) be a basis and \( \v \in V \). Then \( \v \in \Span(\cL) = V \), so \( (\v_1, \dots, \v_n, \v) \) is dependent by @lem-append-independent. Hence \( \cL \) is maximal independent.
 
-\( (\impby) \) Let \( \sL \) be maximal independent and \( \v \in V \). The list \( (\v_1, \dots, \v_n, \v) \) is dependent while \( \sL \) is independent, so \( \v \in \Span(\sL) \) by @lem-append-independent. Hence \( \sL \) spans \( V \), and \( \sL \) is a basis.
+\( (\impby) \) Let \( \cL \) be maximal independent and \( \v \in V \). The list \( (\v_1, \dots, \v_n, \v) \) is dependent while \( \cL \) is independent, so \( \v \in \Span(\cL) \) by @lem-append-independent. Hence \( \cL \) spans \( V \), and \( \cL \) is a basis.
 
-(b) \( (\imp) \) Let \( \sL \) be a basis, and suppose that deleting \( \v_j \) gives a list that still spans \( V \). Then \( \v_j = \sum_{i \ne j} c_i\v_i \) for some scalars, so \( \sum_{i \ne j} c_i\v_i + (-1)\v_j = \0 \), a linear relation with the coefficient \( -1 \ne 0 \). This contradicts independence. Hence \( \sL \) is minimal spanning.
+(b) \( (\imp) \) Let \( \cL \) be a basis, and suppose that deleting \( \v_j \) gives a list that still spans \( V \). Then \( \v_j = \sum_{i \ne j} c_i\v_i \) for some scalars, so \( \sum_{i \ne j} c_i\v_i + (-1)\v_j = \0 \), a linear relation with the coefficient \( -1 \ne 0 \). This contradicts independence. Hence \( \cL \) is minimal spanning.
 
-\( (\impby) \) Let \( \sL \) be minimal spanning. By @thm-sift, some sub-list \( S \) of \( \sL \) is a basis of \( V \). Suppose \( S \ne \sL \). Then \( S \) omits some entry \( \v_j \), so every entry of \( S \) is an entry of the list \( \sL' \) obtained by deleting \( \v_j \). By @thm-span-subspace, \( \Span(\sL') \) contains \( \Span(S) = V \), so \( \sL' \) spans \( V \), contradicting minimality. Hence \( S = \sL \), and \( \sL \) is a basis.
+\( (\impby) \) Let \( \cL \) be minimal spanning. By @thm-sift, some sub-list \( S \) of \( \cL \) is a basis of \( V \). Suppose \( S \ne \cL \). Then \( S \) omits some entry \( \v_j \), so every entry of \( S \) is an entry of the list \( \cL' \) obtained by deleting \( \v_j \). By @thm-span-subspace, \( \Span(\cL') \) contains \( \Span(S) = V \), so \( \cL' \) spans \( V \), contradicting minimality. Hence \( S = \cL \), and \( \cL \) is a basis.
 :::
 
 "Maximal" means "cannot be enlarged", which is different from "longest possible". In a finite-dimensional space the two agree: by @thm-size-bounds a longest independent list has length \( \dim V \), and by @thm-right-size-basis every independent list of that length is a basis.
@@ -505,11 +505,11 @@ Let \( n \ge 1 \). For a field \( F \), let \( U_+ \) and \( U_- \) be the subsp
 :::
 
 ::: {.solution}
-(a) Consider the list \( \sS \) consisting of \( \E_{ii} \) for \( 1 \le i \le n \) and \( \E_{ij} + \E_{ji} \) for \( 1 \le i < j \le n \). Each is symmetric. If \( \A = (a_{ij}) \) is symmetric, then \( a_{ji} = a_{ij} \), so
+(a) Consider the list \( \cS \) consisting of \( \E_{ii} \) for \( 1 \le i \le n \) and \( \E_{ij} + \E_{ji} \) for \( 1 \le i < j \le n \). Each is symmetric. If \( \A = (a_{ij}) \) is symmetric, then \( a_{ji} = a_{ij} \), so
 \[
 \A = \sum_{i} a_{ii}\E_{ii} + \sum_{i < j} a_{ij}(\E_{ij} + \E_{ji}),
 \]
-because both sides have \( a_{ij} \) in entry \( (i, j) \) and \( a_{ij} = a_{ji} \) in entry \( (j, i) \). So \( \sS \) spans \( U_+ \). If \( \sum_i c_{ii}\E_{ii} + \sum_{i < j} c_{ij}(\E_{ij} + \E_{ji}) = 0 \), then for \( i \le j \) the entry \( (i, j) \) of the left side is \( c_{ij} \), so every coefficient is \( 0 \). Hence \( \sS \) is a basis, of length \( n + \frac{n(n - 1)}{2} = \frac{n(n + 1)}{2} \).
+because both sides have \( a_{ij} \) in entry \( (i, j) \) and \( a_{ij} = a_{ji} \) in entry \( (j, i) \). So \( \cS \) spans \( U_+ \). If \( \sum_i c_{ii}\E_{ii} + \sum_{i < j} c_{ij}(\E_{ij} + \E_{ji}) = 0 \), then for \( i \le j \) the entry \( (i, j) \) of the left side is \( c_{ij} \), so every coefficient is \( 0 \). Hence \( \cS \) is a basis, of length \( n + \frac{n(n - 1)}{2} = \frac{n(n + 1)}{2} \).
 
 (b) If \( \A\tp = -\A \), then comparing diagonal entries gives \( a_{ii} = -a_{ii} \), so \( 2a_{ii} = 0 \), and \( a_{ii} = 0 \) because \( 2 \ne 0 \) in \( \nR \). Off the diagonal, \( a_{ji} = -a_{ij} \). Hence
 \[
@@ -529,13 +529,13 @@ Let \( V \) be a vector space over \( \nC \) with \( \dim_\nC V = n \). Restrict
 :::
 
 ::: {.solution}
-Let \( (\v_1, \dots, \v_n) \) be a basis of \( V \) over \( \nC \). We show that \( \sB = (\v_1, i\v_1, \dots, \v_n, i\v_n) \) is a basis of \( V \) over \( \nR \).
+Let \( (\v_1, \dots, \v_n) \) be a basis of \( V \) over \( \nC \). We show that \( \cB = (\v_1, i\v_1, \dots, \v_n, i\v_n) \) is a basis of \( V \) over \( \nR \).
 
-*Spanning.* Let \( \v \in V \). Then \( \v = \sum_k z_k\v_k \) with \( z_k \in \nC \). Write \( z_k = a_k + b_ki \) with \( a_k, b_k \in \nR \). By the distributive and associative axioms of scalar multiplication, \( z_k\v_k = a_k\v_k + (b_ki)\v_k = a_k\v_k + b_k(i\v_k) \). Hence \( \v = \sum_k \big(a_k\v_k + b_k(i\v_k)\big) \), a real combination of \( \sB \).
+*Spanning.* Let \( \v \in V \). Then \( \v = \sum_k z_k\v_k \) with \( z_k \in \nC \). Write \( z_k = a_k + b_ki \) with \( a_k, b_k \in \nR \). By the distributive and associative axioms of scalar multiplication, \( z_k\v_k = a_k\v_k + (b_ki)\v_k = a_k\v_k + b_k(i\v_k) \). Hence \( \v = \sum_k \big(a_k\v_k + b_k(i\v_k)\big) \), a real combination of \( \cB \).
 
 *Independence.* Let \( \sum_k \big(a_k\v_k + b_k(i\v_k)\big) = \0 \) with \( a_k, b_k \in \nR \). Reading the same axioms backwards, \( \sum_k (a_k + b_ki)\v_k = \0 \). Since \( (\v_1, \dots, \v_n) \) is independent over \( \nC \), every \( a_k + b_ki = 0 \), so \( a_k = b_k = 0 \).
 
-Hence \( \sB \) is a basis over \( \nR \) of length \( 2n \), and \( \dim_\nR V = 2n \).
+Hence \( \cB \) is a basis over \( \nR \) of length \( 2n \), and \( \dim_\nR V = 2n \).
 :::
 
 ::: {#exr-dimension-c3}
@@ -553,7 +553,7 @@ Let \( p \) be a prime.
 :::
 
 ::: {.solution}
-(a) Let \( \sB \) be a basis of \( V \), of length \( k \). By @thm-coordinates-linear, \( \v \mapsto \coord{\v}{\sB} \) is a bijection from \( V \) to \( \nF_p^k \): every column is the coordinate vector of exactly one vector. So \( V \) has as many elements as \( \nF_p^k \). A column in \( \nF_p^k \) is a choice of \( k \) entries, each from the \( p \) elements of \( \nF_p \), so there are \( p^k \) columns. Hence \( V \) has \( p^k \) elements.
+(a) Let \( \cB \) be a basis of \( V \), of length \( k \). By @thm-coordinates-linear, \( \v \mapsto \coord{\v}{\cB} \) is a bijection from \( V \) to \( \nF_p^k \): every column is the coordinate vector of exactly one vector. So \( V \) has as many elements as \( \nF_p^k \). A column in \( \nF_p^k \) is a choice of \( k \) entries, each from the \( p \) elements of \( \nF_p \), so there are \( p^k \) columns. Hence \( V \) has \( p^k \) elements.
 
 (b) A vector space over \( \nF_2 \) with finitely many elements is spanned by the finite list of all its elements, so it is finite-dimensional, of some dimension \( k \). By (a) it has \( 2^k \) elements. Since \( 6 \) is not a power of \( 2 \), no such space has \( 6 \) elements.
 

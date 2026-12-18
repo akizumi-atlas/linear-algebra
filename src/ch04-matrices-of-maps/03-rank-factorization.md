@@ -68,7 +68,7 @@ Check by rows: row 2 of \( \C\R \) is \( 2(1, 2, 0, 3) + (0, 0, 1, -2) = (2, 4, 
 
 Go back to the change-of-basis square for a map \( T \colon V \to W \) (@thm-change-of-basis-maps):
 \[
-\mtx{T}{\sB'}{\sC'} = \mtx{\id}{\sC}{\sC'}\,\mtx{T}{\sB}{\sC}\,\mtx{\id}{\sB'}{\sB} .
+\mtx{T}{\cB'}{\cC'} = \mtx{\id}{\cC}{\cC'}\,\mtx{T}{\cB}{\cC}\,\mtx{\id}{\cB'}{\cB} .
 \]
 When \( V \ne W \), nothing ties the basis of \( V \) to the basis of \( W \). So the two outer matrices are **unrelated** invertible matrices, of sizes \( m \times m \) and \( n \times n \). Any two matrices of the same map are related in this way, and this recurring shape deserves a name.
 
@@ -110,26 +110,26 @@ with \( 1 \) in positions \( (1, 1), \dots, (r, r) \) and \( 0 \) everywhere els
 [Rank Normal Form]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( V \) and \( W \) be finite-dimensional with \( \dim V = n \) and \( \dim W = m \), and let \( T \colon V \to W \) be linear of rank \( r \). Then there are bases \( \sB \) of \( V \) and \( \sC \) of \( W \) such that \( \mtx{T}{\sB}{\sC} = \N_r \).
+1. Let \( V \) and \( W \) be finite-dimensional with \( \dim V = n \) and \( \dim W = m \), and let \( T \colon V \to W \) be linear of rank \( r \). Then there are bases \( \cB \) of \( V \) and \( \cC \) of \( W \) such that \( \mtx{T}{\cB}{\cC} = \N_r \).
 2. Every \( \A \in M_{m \times n}(F) \) is equivalent to \( \N_r \), where \( r = \rank \A \).
 3. Two matrices \( \A, \B \in M_{m \times n}(F) \) are equivalent if and only if \( \rank \A = \rank \B \).
 :::
 :::
 
 ::: {.idea}
-Work backwards from the goal. \( \mtx{T}{\sB}{\sC} = \N_r \) says: \( T \) sends the first \( r \) vectors of \( \sB \) to the first \( r \) vectors of \( \sC \), and sends the last \( n - r \) vectors of \( \sB \) to \( \0 \). So ① the last \( n - r \) vectors of \( \sB \) should be a basis of \( \ker T \), and by Rank–Nullity that is exactly the right number; ② the first \( r \) vectors of \( \sB \) extend it to a basis of \( V \); ③ their images are forced to be the first \( r \) vectors of \( \sC \), and we must show they are independent, which follows by counting; ④ extend them to a basis of \( W \). These are the bases of the proof of Rank–Nullity, one on each side.
+Work backwards from the goal. \( \mtx{T}{\cB}{\cC} = \N_r \) says: \( T \) sends the first \( r \) vectors of \( \cB \) to the first \( r \) vectors of \( \cC \), and sends the last \( n - r \) vectors of \( \cB \) to \( \0 \). So ① the last \( n - r \) vectors of \( \cB \) should be a basis of \( \ker T \), and by Rank–Nullity that is exactly the right number; ② the first \( r \) vectors of \( \cB \) extend it to a basis of \( V \); ③ their images are forced to be the first \( r \) vectors of \( \cC \), and we must show they are independent, which follows by counting; ④ extend them to a basis of \( W \). These are the bases of the proof of Rank–Nullity, one on each side.
 :::
 
 ::: {.proof}
-(a) By the Rank–Nullity Theorem (@thm-rank-nullity), \( \dim \ker T = n - r \). Let \( (\u_{r+1}, \dots, \u_n) \) be a basis of \( \ker T \), a subspace of \( V \) by @thm-prop-kernel. By the Basis Extension Theorem (@thm-basis-extension) there are \( \u_1, \dots, \u_r \in V \) such that \( \sB = (\u_1, \dots, \u_r, \u_{r+1}, \dots, \u_n) \) is a basis of \( V \); the new vectors may be listed first, since reordering a basis gives a basis. Put \( \w_i = T\u_i \) for \( i = 1, \dots, r \).
+(a) By the Rank–Nullity Theorem (@thm-rank-nullity), \( \dim \ker T = n - r \). Let \( (\u_{r+1}, \dots, \u_n) \) be a basis of \( \ker T \), a subspace of \( V \) by @thm-prop-kernel. By the Basis Extension Theorem (@thm-basis-extension) there are \( \u_1, \dots, \u_r \in V \) such that \( \cB = (\u_1, \dots, \u_r, \u_{r+1}, \dots, \u_n) \) is a basis of \( V \); the new vectors may be listed first, since reordering a basis gives a basis. Put \( \w_i = T\u_i \) for \( i = 1, \dots, r \).
 
-By @thm-image-spanned-by-basis-images, \( \im T = \Span(T\u_1, \dots, T\u_n) \). Since \( T\u_j = \0 \) for \( j > r \), removing these vectors does not change the span, so \( (\w_1, \dots, \w_r) \) spans \( \im T \). This list has length \( r = \dim \im T \), so it is a basis of \( \im T \) by @thm-right-size-basis (b); in particular it is linearly independent in \( W \). By the Basis Extension Theorem there are \( \w_{r+1}, \dots, \w_m \in W \) such that \( \sC = (\w_1, \dots, \w_m) \) is a basis of \( W \).
+By @thm-image-spanned-by-basis-images, \( \im T = \Span(T\u_1, \dots, T\u_n) \). Since \( T\u_j = \0 \) for \( j > r \), removing these vectors does not change the span, so \( (\w_1, \dots, \w_r) \) spans \( \im T \). This list has length \( r = \dim \im T \), so it is a basis of \( \im T \) by @thm-right-size-basis (b); in particular it is linearly independent in \( W \). By the Basis Extension Theorem there are \( \w_{r+1}, \dots, \w_m \in W \) such that \( \cC = (\w_1, \dots, \w_m) \) is a basis of \( W \).
 
-Now read off the columns of \( \mtx{T}{\sB}{\sC} \) (@def-matrix-of-linear-map). For \( i \le r \), \( T\u_i = \w_i \), whose \( \sC \)-coordinate vector is \( \e_i \). For \( j > r \), \( T\u_j = \0 \), whose coordinate vector is \( \0 \). These are the columns of \( \N_r \).
+Now read off the columns of \( \mtx{T}{\cB}{\cC} \) (@def-matrix-of-linear-map). For \( i \le r \), \( T\u_i = \w_i \), whose \( \cC \)-coordinate vector is \( \e_i \). For \( j > r \), \( T\u_j = \0 \), whose coordinate vector is \( \0 \). These are the columns of \( \N_r \).
 
-(b) Let \( T \colon F^n \to F^m \), \( T\x = \A\x \), and let \( \sE_n \), \( \sE_m \) be the standard bases. The \( j \)-th column of \( \mtx{T}{\sE_n}{\sE_m} \) is \( \coord{\A\e_j}{\sE_m} = \A\e_j \), the \( j \)-th column of \( \A \) (@thm-matrix-times-vector-columns), so \( \mtx{T}{\sE_n}{\sE_m} = \A \). By @thm-rank-map-equals-rank-matrix, \( \rank T = \rank \A = r \). Take \( \sB \), \( \sC \) as in (a). By @thm-change-of-basis-maps,
+(b) Let \( T \colon F^n \to F^m \), \( T\x = \A\x \), and let \( \cE_n \), \( \cE_m \) be the standard bases. The \( j \)-th column of \( \mtx{T}{\cE_n}{\cE_m} \) is \( \coord{\A\e_j}{\cE_m} = \A\e_j \), the \( j \)-th column of \( \A \) (@thm-matrix-times-vector-columns), so \( \mtx{T}{\cE_n}{\cE_m} = \A \). By @thm-rank-map-equals-rank-matrix, \( \rank T = \rank \A = r \). Take \( \cB \), \( \cC \) as in (a). By @thm-change-of-basis-maps,
 \[
-\N_r = \mtx{T}{\sB}{\sC} = \mtx{\id}{\sE_m}{\sC}\,\A\,\mtx{\id}{\sB}{\sE_n},
+\N_r = \mtx{T}{\cB}{\cC} = \mtx{\id}{\cE_m}{\cC}\,\A\,\mtx{\id}{\cB}{\cE_n},
 \]
 and both outer matrices are invertible by @thm-change-of-coordinates (c). Hence \( \A \) is equivalent to \( \N_r \).
 
@@ -153,9 +153,9 @@ Let \( \A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \end{pmatrix} \in M_{2 \times
 ::: {.solution}
 Subtracting \( 2 \) times row 1 from row 2 gives \( \begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & 1 \end{pmatrix} \), so \( r = \rank \A = 2 \), and the solutions of \( \A\x = \0 \) satisfy \( x_3 = 0 \), \( x_1 = -2x_2 \). Hence \( \nul(\A) = \Span((-2, 1, 0)) \), as Rank–Nullity predicts (\( 3 - 2 = 1 \)).
 
-Following the proof, let \( \u_3 = (-2, 1, 0) \), and extend with \( \u_1 = \e_1 \), \( \u_2 = \e_3 \). The list \( (\e_1, \e_3, \u_3) \) is independent: in \( a\e_1 + b\e_3 + c(-2, 1, 0) = (a - 2c, c, b) = \0 \), the second and third entries give \( c = b = 0 \), and then \( a = 0 \). So it is a basis \( \sB \) of \( \nR^3 \). The images are \( \w_1 = \A\e_1 = (1, 2) \) and \( \w_2 = \A\e_3 = (1, 3) \), which already form a basis \( \sC \) of \( \nR^2 \) since \( r = m = 2 \). Therefore
+Following the proof, let \( \u_3 = (-2, 1, 0) \), and extend with \( \u_1 = \e_1 \), \( \u_2 = \e_3 \). The list \( (\e_1, \e_3, \u_3) \) is independent: in \( a\e_1 + b\e_3 + c(-2, 1, 0) = (a - 2c, c, b) = \0 \), the second and third entries give \( c = b = 0 \), and then \( a = 0 \). So it is a basis \( \cB \) of \( \nR^3 \). The images are \( \w_1 = \A\e_1 = (1, 2) \) and \( \w_2 = \A\e_3 = (1, 3) \), which already form a basis \( \cC \) of \( \nR^2 \) since \( r = m = 2 \). Therefore
 \[
-\P = \mtx{\id}{\sB}{\sE_3} = \begin{pmatrix} 1 & 0 & -2 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad \Q = \mtx{\id}{\sE_2}{\sC} = \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix}^{-1} = \begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix},
+\P = \mtx{\id}{\cB}{\cE_3} = \begin{pmatrix} 1 & 0 & -2 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad \Q = \mtx{\id}{\cE_2}{\cC} = \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix}^{-1} = \begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix},
 \]
 using @thm-change-of-coordinates (c) and @thm-two-by-two-inverse. Check: \( \A\P = \begin{pmatrix} 1 & 1 & 0 \\ 2 & 3 & 0 \end{pmatrix} \) (the columns are \( \w_1 \), \( \w_2 \), \( \0 \)), and
 \[
@@ -292,7 +292,7 @@ Let \( \A = \begin{pmatrix} 1 & -1 & 2 \\ -2 & 2 & -4 \end{pmatrix} \in M_{2 \ti
 :::
 
 ::: {.solution}
-Row 2 is \( -2 \) times row 1, and \( \A \ne 0 \), so \( \rank \A = 1 \). The null space is \( \{ x_1 - x_2 + 2x_3 = 0 \} \); setting the free variables \( x_2, x_3 \) to \( (1, 0) \) and \( (0, 1) \) gives the basis \( \u_2 = (1, 1, 0) \), \( \u_3 = (-2, 0, 1) \). Extend with \( \u_1 = \e_1 \): in \( a\e_1 + b\u_2 + c\u_3 = (a + b - 2c, b, c) = \0 \), the last two entries give \( b = c = 0 \) and then \( a = 0 \), so \( \sB = (\e_1, \u_2, \u_3) \) is a basis of \( \nR^3 \). Its first image is \( \w_1 = \A\e_1 = (1, -2) \), which we extend to the basis \( \sC = ((1, -2), \e_2) \) of \( \nR^2 \) (independent, since \( a(1, -2) + b(0, 1) = (a, -2a + b) = \0 \) forces \( a = b = 0 \)). Then
+Row 2 is \( -2 \) times row 1, and \( \A \ne 0 \), so \( \rank \A = 1 \). The null space is \( \{ x_1 - x_2 + 2x_3 = 0 \} \); setting the free variables \( x_2, x_3 \) to \( (1, 0) \) and \( (0, 1) \) gives the basis \( \u_2 = (1, 1, 0) \), \( \u_3 = (-2, 0, 1) \). Extend with \( \u_1 = \e_1 \): in \( a\e_1 + b\u_2 + c\u_3 = (a + b - 2c, b, c) = \0 \), the last two entries give \( b = c = 0 \) and then \( a = 0 \), so \( \cB = (\e_1, \u_2, \u_3) \) is a basis of \( \nR^3 \). Its first image is \( \w_1 = \A\e_1 = (1, -2) \), which we extend to the basis \( \cC = ((1, -2), \e_2) \) of \( \nR^2 \) (independent, since \( a(1, -2) + b(0, 1) = (a, -2a + b) = \0 \) forces \( a = b = 0 \)). Then
 \[
 \P = \begin{pmatrix} 1 & 1 & -2 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad \Q = \begin{pmatrix} 1 & 0 \\ -2 & 1 \end{pmatrix}^{-1} = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}.
 \]

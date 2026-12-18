@@ -62,7 +62,7 @@ So to prove that *any two* norms on \( V \) are equivalent, it suffices to prove
 ::: {#thm-norm-equivalence}
 [Equivalence of Norms in Finite Dimension]
 
-Let \( V \) be a vector space over \( F = \nR \) or \( \nC \) with \( \dim V = n < \infty \). Then **any two** norms on \( V \) are equivalent. Explicitly, if \( \sB = (\v_1, \dots, \v_n) \) is a basis of \( V \), if \( \norm{\cdot}_2 \) denotes the Euclidean norm of the coordinate vector,
+Let \( V \) be a vector space over \( F = \nR \) or \( \nC \) with \( \dim V = n < \infty \). Then **any two** norms on \( V \) are equivalent. Explicitly, if \( \cB = (\v_1, \dots, \v_n) \) is a basis of \( V \), if \( \norm{\cdot}_2 \) denotes the Euclidean norm of the coordinate vector,
 \[
 \Bigl\lVert \sum_i x_i\v_i \Bigr\rVert_2
 \coloneqq \bigl(\lvert x_1\rvert^2 + \dots + \lvert x_n\rvert^2\bigr)^{1/2} ,
@@ -325,12 +325,12 @@ which is at most \( \bigl(28/k^2\bigr)^{1/2} = \sqrt{28}/k \) for \( k \ge 1 \),
 :::: {#exr-equivalence-of-norms-b3}
 [B3: An equivalence with the constants written down]
 
-Let \( V = \nR[x]_{\le 2} \) with basis \( \sB = (1, x, x^2) \). For \( p \in V \) let \( \norm{p}_{\sB} \) be the Euclidean norm of the coefficient vector, and let \( N(p) = \lvert p(0)\rvert + \lvert p(1)\rvert + \lvert p(-1)\rvert \).
+Let \( V = \nR[x]_{\le 2} \) with basis \( \cB = (1, x, x^2) \). For \( p \in V \) let \( \norm{p}_{\cB} \) be the Euclidean norm of the coefficient vector, and let \( N(p) = \lvert p(0)\rvert + \lvert p(1)\rvert + \lvert p(-1)\rvert \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( N \) is a norm on \( V \).
-2. Find an explicit \( M \) with \( N(p) \le M\norm{p}_{\sB} \), following Step 1 of the proof of @thm-norm-equivalence.
-3. Explain, without computing it, why a constant \( m > 0 \) with \( N(p) \ge m\norm{p}_{\sB} \) exists.
+2. Find an explicit \( M \) with \( N(p) \le M\norm{p}_{\cB} \), following Step 1 of the proof of @thm-norm-equivalence.
+3. Explain, without computing it, why a constant \( m > 0 \) with \( N(p) \ge m\norm{p}_{\cB} \) exists.
 :::
 ::::
 
@@ -342,7 +342,7 @@ Let \( V = \nR[x]_{\le 2} \) with basis \( \sB = (1, x, x^2) \). For \( p \in V 
 M = \bigl(9 + 4 + 4\bigr)^{1/2} = \sqrt{17} .
 \]
 
-(c) \( V \) is finite-dimensional, so @thm-norm-equivalence applies to the pair \( N \), \( \norm{\cdot}_{\sB} \) and delivers both constants at once. Only the upper one is computable by hand from the basis; the lower one comes from compactness and the proof gives no formula for it.
+(c) \( V \) is finite-dimensional, so @thm-norm-equivalence applies to the pair \( N \), \( \norm{\cdot}_{\cB} \) and delivers both constants at once. Only the upper one is computable by hand from the basis; the lower one comes from compactness and the proof gives no formula for it.
 :::
 
 ### C. Going deeper
@@ -350,7 +350,7 @@ M = \bigl(9 + 4 + 4\bigr)^{1/2} = \sqrt{17} .
 :::: {#exr-equivalence-of-norms-c1}
 [C1: Every linear map out of a finite-dimensional space is continuous]
 
-Let \( V \) be finite-dimensional over \( F \) with norm \( \norm{\cdot}_V \), let \( W \) be a normed space over \( F \) with norm \( \norm{\cdot}_W \), and let \( T \colon V \to W \) be linear. Fix a basis \( \sB = (\v_1, \dots, \v_n) \) of \( V \) and write \( \norm{\cdot}_1 \) for the \( 1 \)-norm of the coordinate vector in the basis \( \sB \).
+Let \( V \) be finite-dimensional over \( F \) with norm \( \norm{\cdot}_V \), let \( W \) be a normed space over \( F \) with norm \( \norm{\cdot}_W \), and let \( T \colon V \to W \) be linear. Fix a basis \( \cB = (\v_1, \dots, \v_n) \) of \( V \) and write \( \norm{\cdot}_1 \) for the \( 1 \)-norm of the coordinate vector in the basis \( \cB \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \norm{T\v}_W \le K\norm{\v}_1 \) for every \( \v \in V \), where \( K = \max_i\norm{T\v_i}_W \).

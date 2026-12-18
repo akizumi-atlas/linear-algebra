@@ -307,7 +307,7 @@ The chapter has built a dictionary. On the left is a finite-dimensional space \(
 | \( \ker T \) | \( \im T' = (\ker T)^{0} \) |
 | \( \im T \) | \( \ker T' = (\im T)^{0} \) |
 | \( \rank T \) | \( \rank T' = \rank T \) |
-| the matrix \( \A = \mtx{T}{\sB}{\sC} \) | the transpose \( \A\tp = \mtx{T'}{\sC^{*}}{\sB^{*}} \) |
+| the matrix \( \A = \mtx{T}{\cB}{\cC} \) | the transpose \( \A\tp = \mtx{T'}{\cC^{*}}{\cB^{*}} \) |
 | \( \nul(\A) \) | \( \row(\A) \), as \( \nul(\A)^{0} \) |
 | \( V \) | \( V^{**} \), naturally isomorphic via \( \ev_V \) |
 

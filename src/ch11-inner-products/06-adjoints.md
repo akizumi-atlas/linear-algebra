@@ -114,7 +114,7 @@ Part (d) is the first place where uniqueness earns its keep: we did not construc
 ::: {#exm-adjoint-differentiation}
 [Differentiation on a Polynomial Space]
 
-On \( V = \nR[x]_{\le 2} \) define \( \inner{p}{q} \coloneqq a_0b_0 + a_1b_1 + a_2b_2 \) for \( p = a_0 + a_1x + a_2x^2 \) and \( q = b_0 + b_1x + b_2x^2 \). (This is the standard inner product of \( \nR^3 \) transported by the coordinate map, so it is an inner product, and \( \sE = (1, x, x^2) \) is an orthonormal basis.) Find the adjoint of \( D \colon V \to V \), \( D(p) = p' \).
+On \( V = \nR[x]_{\le 2} \) define \( \inner{p}{q} \coloneqq a_0b_0 + a_1b_1 + a_2b_2 \) for \( p = a_0 + a_1x + a_2x^2 \) and \( q = b_0 + b_1x + b_2x^2 \). (This is the standard inner product of \( \nR^3 \) transported by the coordinate map, so it is an inner product, and \( \cE = (1, x, x^2) \) is an orthonormal basis.) Find the adjoint of \( D \colon V \to V \), \( D(p) = p' \).
 :::
 
 ::: {.solution}
@@ -219,9 +219,9 @@ Now fix bases and compute. The conclusion is the one the opening computation sug
 ::: {#thm-matrix-of-adjoint}
 [The Matrix of the Adjoint Is the Conjugate Transpose]
 
-Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), let \( \sB = (\v_1, \dots, \v_n) \) be an **orthonormal** basis of \( V \) and \( \sC = (\w_1, \dots, \w_m) \) an **orthonormal** basis of \( W \), and let \( T \in \Lin{V, W} \). Then
+Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), let \( \cB = (\v_1, \dots, \v_n) \) be an **orthonormal** basis of \( V \) and \( \cC = (\w_1, \dots, \w_m) \) an **orthonormal** basis of \( W \), and let \( T \in \Lin{V, W} \). Then
 \[
-\mtx{T^{*}}{\sC}{\sB} = \left(\mtx{T}{\sB}{\sC}\right)^{*} .
+\mtx{T^{*}}{\cC}{\cB} = \left(\mtx{T}{\cB}{\cC}\right)^{*} .
 \]
 :::
 
@@ -230,7 +230,7 @@ In an orthonormal basis a coordinate is an inner product (@thm-orthonormal-coord
 :::
 
 ::: {.proof}
-Write \( \A = \mtx{T}{\sB}{\sC} \) and \( \B = \mtx{T^{*}}{\sC}{\sB} \), of sizes \( m \times n \) and \( n \times m \). By @def-matrix-of-linear-map, the \( j \)-th column of \( \A \) holds the coordinates of \( T\v_j \) in \( \sC \), and by @thm-orthonormal-coordinates those coordinates are inner products:
+Write \( \A = \mtx{T}{\cB}{\cC} \) and \( \B = \mtx{T^{*}}{\cC}{\cB} \), of sizes \( m \times n \) and \( n \times m \). By @def-matrix-of-linear-map, the \( j \)-th column of \( \A \) holds the coordinates of \( T\v_j \) in \( \cC \), and by @thm-orthonormal-coordinates those coordinates are inner products:
 \[
 a_{ij} = \inner{T\v_j}{\w_i}, \qquad b_{ji} = \inner{T^{*}\w_i}{\v_j} .
 \]
@@ -241,42 +241,42 @@ b_{ji} = \inner{T^{*}\w_i}{\v_j} = \conj{\inner{\v_j}{T^{*}\w_i}} = \conj{\inner
 So \( \B \) is the matrix whose \( (j, i) \) entry is \( \conj{a_{ij}} \), which is \( \A^{*} \). This proves the theorem.
 :::
 
-Both hypotheses were used: orthonormality of \( \sC \) to read off \( a_{ij} \), orthonormality of \( \sB \) to read off \( b_{ji} \). Drop either one and the conclusion fails.
+Both hypotheses were used: orthonormality of \( \cC \) to read off \( a_{ij} \), orthonormality of \( \cB \) to read off \( b_{ji} \). Drop either one and the conclusion fails.
 
 ::: {.warning}
-**The rule \( \mtx{T^{*}}{\sB}{\sB} = \bigl(\mtx{T}{\sB}{\sB}\bigr)^{*} \) is false in a basis that is not orthonormal.** The next example exhibits a two-dimensional counterexample with integer entries. The correct general statement involves the Gram matrix and is recorded in the remark after it.
+**The rule \( \mtx{T^{*}}{\cB}{\cB} = \bigl(\mtx{T}{\cB}{\cB}\bigr)^{*} \) is false in a basis that is not orthonormal.** The next example exhibits a two-dimensional counterexample with integer entries. The correct general statement involves the Gram matrix and is recorded in the remark after it.
 :::
 
 ::: {#exm-adjoint-nonorthonormal-basis}
 [The Transpose Rule Breaks]
 
-Work in \( \nR^2 \) with the standard inner product and let \( T(x_1, x_2) = (x_2, 0) \). Let \( \sB = (\b_1, \b_2) \) with \( \b_1 = (1, 0) \) and \( \b_2 = (1, 1) \). Compute \( \mtx{T}{\sB}{\sB} \) and \( \mtx{T^{*}}{\sB}{\sB} \), and compare the second with the transpose of the first.
+Work in \( \nR^2 \) with the standard inner product and let \( T(x_1, x_2) = (x_2, 0) \). Let \( \cB = (\b_1, \b_2) \) with \( \b_1 = (1, 0) \) and \( \b_2 = (1, 1) \). Compute \( \mtx{T}{\cB}{\cB} \) and \( \mtx{T^{*}}{\cB}{\cB} \), and compare the second with the transpose of the first.
 :::
 
 ::: {.solution}
-First, \( \sB \) is a basis (two independent vectors in \( \nR^2 \)) but it is not orthonormal: \( \inner{\b_1}{\b_2} = 1 \neq 0 \) and \( \norm{\b_2} = \sqrt2 \).
+First, \( \cB \) is a basis (two independent vectors in \( \nR^2 \)) but it is not orthonormal: \( \inner{\b_1}{\b_2} = 1 \neq 0 \) and \( \norm{\b_2} = \sqrt2 \).
 
 By @exm-adjoint-matrix-maps (a) with \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), the adjoint is \( T^{*}(y_1, y_2) = (0, y_1) \).
 
 *The matrix of \( T \).* \( T\b_1 = (0, 0) = 0\b_1 + 0\b_2 \) and \( T\b_2 = (1, 0) = 1\b_1 + 0\b_2 \), so
 \[
-\mtx{T}{\sB}{\sB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad \left(\mtx{T}{\sB}{\sB}\right)\tp = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} .
+\mtx{T}{\cB}{\cB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad \left(\mtx{T}{\cB}{\cB}\right)\tp = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} .
 \]
 
 *The matrix of \( T^{*} \).* \( T^{*}\b_1 = (0, 1) \) and \( T^{*}\b_2 = (0, 1) \). Solving \( (0, 1) = c_1(1, 0) + c_2(1, 1) \) gives \( c_2 = 1 \) and \( c_1 = -1 \), so both columns are \( (-1, 1) \):
 \[
-\mtx{T^{*}}{\sB}{\sB} = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} .
+\mtx{T^{*}}{\cB}{\cB} = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} .
 \]
 
 The two displayed matrices are different: the transpose rule fails. A quick sanity check that nothing else went wrong: the traces are \( 0 \) and \( 0 \), and both matrices have rank \( 1 \), as they must, since \( \rank T = \rank T^{*} = 1 \).
 :::
 
 ::: {.remark}
-The correct rule. Let \( \G \) be the Gram matrix of \( \sB \), so \( g_{ij} = \inner{\b_j}{\b_i} \) (@def-gram-matrix), which is invertible because \( \sB \) is independent (@thm-gram-matrix-properties (c)). Then \( \mtx{T^{*}}{\sB}{\sB} = \G^{-1}\left(\mtx{T}{\sB}{\sB}\right)^{*}\G \). In the example, \( \G = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \) and \( \G^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} \), and indeed
+The correct rule. Let \( \G \) be the Gram matrix of \( \cB \), so \( g_{ij} = \inner{\b_j}{\b_i} \) (@def-gram-matrix), which is invertible because \( \cB \) is independent (@thm-gram-matrix-properties (c)). Then \( \mtx{T^{*}}{\cB}{\cB} = \G^{-1}\left(\mtx{T}{\cB}{\cB}\right)^{*}\G \). In the example, \( \G = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \) and \( \G^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} \), and indeed
 \[
 \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} .
 \]
-When \( \sB \) is orthonormal, \( \G = \I \) and the rule collapses to @thm-matrix-of-adjoint. @exr-adjoints-c3 asks for the general rule.
+When \( \cB \) is orthonormal, \( \G = \I \) and the rule collapses to @thm-matrix-of-adjoint. @exr-adjoints-c3 asks for the general rule.
 :::
 
 ## The adjoint and the dual map
@@ -489,7 +489,7 @@ Let \( T \in \Lin{V} \) be self-adjoint on a finite-dimensional inner product sp
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \inner{T\v}{\v} \in \nR \) for every \( \v \in V \), even when \( F = \nC \).
-2. If \( \sB \) is an orthonormal basis of \( V \), the diagonal entries of \( \mtx{T}{\sB}{\sB} \) are real.
+2. If \( \cB \) is an orthonormal basis of \( V \), the diagonal entries of \( \mtx{T}{\cB}{\cB} \) are real.
 3. \( T \) is normal.
 :::
 :::
@@ -501,7 +501,7 @@ Let \( T \in \Lin{V} \) be self-adjoint on a finite-dimensional inner product sp
 \]
 A complex number equal to its own conjugate is real.
 
-(b) Let \( \sB = (\v_1, \dots, \v_n) \) be orthonormal. By @thm-orthonormal-coordinates the \( i \)-th coordinate of \( T\v_i \) is \( \inner{T\v_i}{\v_i} \), so the \( (i, i) \) entry of \( \mtx{T}{\sB}{\sB} \) is \( a_{ii} = \inner{T\v_i}{\v_i} \), which is real by (a).
+(b) Let \( \cB = (\v_1, \dots, \v_n) \) be orthonormal. By @thm-orthonormal-coordinates the \( i \)-th coordinate of \( T\v_i \) is \( \inner{T\v_i}{\v_i} \), so the \( (i, i) \) entry of \( \mtx{T}{\cB}{\cB} \) is \( a_{ii} = \inner{T\v_i}{\v_i} \), which is real by (a).
 
 (c) \( T^{*}T = TT = TT^{*} \).
 :::
@@ -509,7 +509,7 @@ A complex number equal to its own conjugate is real.
 Part (a) is the first hint of the spectral theorem. If \( T\v = \lambda\v \) with \( \v \neq \0 \), then \( \inner{T\v}{\v} = \lambda\norm{\v}^2 \), and since the left side is real and \( \norm{\v}^2 \) is a positive real, \( \lambda \) must be real: a self-adjoint operator has no non-real eigenvalues. Chapter 12 turns this observation into the spectral theorems: a self-adjoint operator has an orthonormal basis of eigenvectors, with real eigenvalues; on a complex space the operators with an orthonormal basis of eigenvectors are exactly the normal ones, and on a real space exactly the self-adjoint ones. None of that is proved here, and none of it is used before then; but all of it is built from the adjoint and the orthogonal geometry of this chapter.
 
 ::: {.warning}
-**"Self-adjoint" cannot be read off an arbitrary basis.** Being self-adjoint is a property of \( T \) together with the inner product, and the Hermitian test applies only in an **orthonormal** basis. The operator \( T(x_1, x_2) = (x_2, 0) \) of @exm-adjoint-nonorthonormal-basis is not self-adjoint, and its matrix in the standard orthonormal basis, \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), is correctly non-symmetric. But the self-adjoint operator \( P(x_1, x_2) = (x_1, 0) \), the orthogonal projection onto the first axis, has the **non**-symmetric matrix \( \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} \) in the basis \( \sB \) of that example, since \( P\b_1 = \b_1 \) and \( P\b_2 = (1, 0) = \b_1 \). A non-symmetric matrix is evidence of nothing until the basis is known to be orthonormal.
+**"Self-adjoint" cannot be read off an arbitrary basis.** Being self-adjoint is a property of \( T \) together with the inner product, and the Hermitian test applies only in an **orthonormal** basis. The operator \( T(x_1, x_2) = (x_2, 0) \) of @exm-adjoint-nonorthonormal-basis is not self-adjoint, and its matrix in the standard orthonormal basis, \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), is correctly non-symmetric. But the self-adjoint operator \( P(x_1, x_2) = (x_1, 0) \), the orthogonal projection onto the first axis, has the **non**-symmetric matrix \( \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} \) in the basis \( \cB \) of that example, since \( P\b_1 = \b_1 \) and \( P\b_2 = (1, 0) = \b_1 \). A non-symmetric matrix is evidence of nothing until the basis is known to be orthonormal.
 :::
 
 ## Exercises
@@ -523,7 +523,7 @@ Part (a) is the first hint of the spectral theorem. If \( T\v = \lambda\v \) wit
 1. State the defining property of the adjoint \( T^{*} \) of \( T \in \Lin{V, W} \), including the domain and codomain of \( T^{*} \) and all quantifiers.
 2. Which hypothesis of @thm-adjoint-exists is used to produce \( T^{*} \), and which theorem supplies it?
 3. True or false: \( (cT)^{*} = cT^{*} \) for every scalar \( c \). Justify your answer.
-4. State the hypothesis needed for \( \mtx{T^{*}}{\sC}{\sB} = \bigl(\mtx{T}{\sB}{\sC}\bigr)^{*} \), and say what goes wrong without it.
+4. State the hypothesis needed for \( \mtx{T^{*}}{\cC}{\cB} = \bigl(\mtx{T}{\cB}{\cC}\bigr)^{*} \), and say what goes wrong without it.
 5. True or false: \( \ker T^{*} = (\ker T)^{\perp} \). Justify your answer.
 6. Give an example of a normal operator that is not self-adjoint.
 :::
@@ -536,7 +536,7 @@ Part (a) is the first hint of the spectral theorem. If \( T\v = \lambda\v \) wit
 
 (c) False: \( (cT)^{*} = \conj{c}\,T^{*} \) (@thm-adjoint-properties (b)). Over \( \nR \) the two agree; over \( \nC \) take \( T = \id \) and \( c = i \), so that \( (i\,\id)^{*} = -i\,\id \neq i\,\id \).
 
-(d) Both bases must be orthonormal (@thm-matrix-of-adjoint). Without it the rule fails: @exm-adjoint-nonorthonormal-basis has \( \bigl(\mtx{T}{\sB}{\sB}\bigr)\tp = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \) but \( \mtx{T^{*}}{\sB}{\sB} = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} \).
+(d) Both bases must be orthonormal (@thm-matrix-of-adjoint). Without it the rule fails: @exm-adjoint-nonorthonormal-basis has \( \bigl(\mtx{T}{\cB}{\cB}\bigr)\tp = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \) but \( \mtx{T^{*}}{\cB}{\cB} = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} \).
 
 (e) False. The correct statements are \( \ker T^{*} = (\im T)^{\perp} \) and \( \im T^{*} = (\ker T)^{\perp} \) (@thm-four-subspaces-orthogonal). The two sides need not even live in the same space when \( V \neq W \).
 
@@ -583,7 +583,7 @@ so \( T_{\B} \) is normal (@def-normal-operator) and not self-adjoint.
 ::: {#exr-adjoints-b2}
 [B2: Adjoints on a polynomial space]
 
-Let \( V = \nR[x]_{\le 2} \) and \( W = \nR[x]_{\le 3} \), each with the coefficient inner product of @exm-adjoint-differentiation, so that \( \sE = (1, x, x^2) \) and \( \sF = (1, x, x^2, x^3) \) are orthonormal bases.
+Let \( V = \nR[x]_{\le 2} \) and \( W = \nR[x]_{\le 3} \), each with the coefficient inner product of @exm-adjoint-differentiation, so that \( \cE = (1, x, x^2) \) and \( \cF = (1, x, x^2, x^3) \) are orthonormal bases.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find the adjoint of \( M \colon V \to W \), \( M(p) = xp \).
@@ -595,9 +595,9 @@ Let \( V = \nR[x]_{\le 2} \) and \( W = \nR[x]_{\le 3} \), each with the coeffic
 ::: {.solution}
 (a) \( M(1) = x \), \( M(x) = x^2 \), \( M(x^2) = x^3 \), so in the two orthonormal bases
 \[
-\mtx{M}{\sE}{\sF} = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix},
+\mtx{M}{\cE}{\cF} = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix},
 \qquad
-\mtx{M^{*}}{\sF}{\sE} = \bigl(\mtx{M}{\sE}{\sF}\bigr)\tp = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}
+\mtx{M^{*}}{\cF}{\cE} = \bigl(\mtx{M}{\cE}{\cF}\bigr)\tp = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}
 \]
 by @thm-matrix-of-adjoint. Hence \( M^{*}(c_0 + c_1x + c_2x^2 + c_3x^3) = c_1 + c_2x + c_3x^2 \): delete the constant term and divide by \( x \).
 
@@ -644,15 +644,15 @@ J \colon V \to W, \qquad J(p)(x) \coloneqq \int_0^x p(t)\,\dd t .
 :::
 
 ::: {.solution}
-(a) \( J(1) = x \) and \( J(x) = \tfrac12 x^2 \), so in the orthonormal bases \( \sD = (1, x) \) of \( V \) and \( \sE = (1, x, x^2) \) of \( W \),
+(a) \( J(1) = x \) and \( J(x) = \tfrac12 x^2 \), so in the orthonormal bases \( \cD = (1, x) \) of \( V \) and \( \cE = (1, x, x^2) \) of \( W \),
 \[
-\mtx{J}{\sD}{\sE} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \\ 0 & \tfrac12 \end{pmatrix},
+\mtx{J}{\cD}{\cE} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \\ 0 & \tfrac12 \end{pmatrix},
 \qquad
-\mtx{J^{*}}{\sE}{\sD} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & \tfrac12 \end{pmatrix}
+\mtx{J^{*}}{\cE}{\cD} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & \tfrac12 \end{pmatrix}
 \]
 by @thm-matrix-of-adjoint. Hence \( J^{*}(c_0 + c_1x + c_2x^2) = c_1 + \tfrac12 c_2x \).
 
-(b) \( D(c_0 + c_1x + c_2x^2) = c_1 + 2c_2x \), so \( J^{*} \) and \( D \) differ on \( x^2 \): \( J^{*}(x^2) = \tfrac12 x \) while \( D(x^2) = 2x \). Yet \( D(J(p)) = p \) for every \( p \in V \), by differentiating the integral, or by multiplying the two matrices: \( \mtx{D}{\sE}{\sD}\,\mtx{J}{\sD}{\sE} = \I_2 \).
+(b) \( D(c_0 + c_1x + c_2x^2) = c_1 + 2c_2x \), so \( J^{*} \) and \( D \) differ on \( x^2 \): \( J^{*}(x^2) = \tfrac12 x \) while \( D(x^2) = 2x \). Yet \( D(J(p)) = p \) for every \( p \in V \), by differentiating the integral, or by multiplying the two matrices: \( \mtx{D}{\cE}{\cD}\,\mtx{J}{\cD}{\cE} = \I_2 \).
 
 (c) Part (e) of @thm-adjoint-properties applies to an **invertible** map, and \( J \) is not invertible: it is injective but not surjective, since \( \dim V = 2 < 3 = \dim W \). A one-sided inverse carries no information about the adjoint.
 :::
@@ -688,28 +688,28 @@ Then \( A + iB = \tfrac12(S + S^{*}) + \tfrac12(S - S^{*}) = S \). Both are self
 ::: {#exr-adjoints-c3}
 [C3: The adjoint in an arbitrary basis]
 
-Let \( V \) be a finite-dimensional inner product space, let \( \sB = (\b_1, \dots, \b_n) \) be **any** ordered basis of \( V \), let \( \G \) be its Gram matrix, \( g_{ij} = \inner{\b_j}{\b_i} \), and let \( T \in \Lin{V} \).
+Let \( V \) be a finite-dimensional inner product space, let \( \cB = (\b_1, \dots, \b_n) \) be **any** ordered basis of \( V \), let \( \G \) be its Gram matrix, \( g_{ij} = \inner{\b_j}{\b_i} \), and let \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \inner{\u}{\v} = \coord{\v}{\sB}^{*}\,\G\,\coord{\u}{\sB} \) for all \( \u, \v \in V \).
-2. Deduce that \( \mtx{T^{*}}{\sB}{\sB} = \G^{-1}\left(\mtx{T}{\sB}{\sB}\right)^{*}\G \).
-3. Check that (b) returns @thm-matrix-of-adjoint when \( \sB \) is orthonormal, and verify it on @exm-adjoint-nonorthonormal-basis.
+1. Prove that \( \inner{\u}{\v} = \coord{\v}{\cB}^{*}\,\G\,\coord{\u}{\cB} \) for all \( \u, \v \in V \).
+2. Deduce that \( \mtx{T^{*}}{\cB}{\cB} = \G^{-1}\left(\mtx{T}{\cB}{\cB}\right)^{*}\G \).
+3. Check that (b) returns @thm-matrix-of-adjoint when \( \cB \) is orthonormal, and verify it on @exm-adjoint-nonorthonormal-basis.
 :::
 
 *Hint: for (b), write the defining identity of \( T^{*} \) in the coordinates of (a) and use that \( \x^{*}\M\y = \x^{*}\N\y \) for all \( \x, \y \) forces \( \M = \N \).*
 :::
 
 ::: {.solution}
-(a) Write \( \u = \sum_j x_j\b_j \) and \( \v = \sum_i y_i\b_i \), so \( \x = \coord{\u}{\sB} \) and \( \y = \coord{\v}{\sB} \). Expanding in the first slot and then in the second,
+(a) Write \( \u = \sum_j x_j\b_j \) and \( \v = \sum_i y_i\b_i \), so \( \x = \coord{\u}{\cB} \) and \( \y = \coord{\v}{\cB} \). Expanding in the first slot and then in the second,
 \[
 \inner{\u}{\v} = \sum_{i, j} x_j\conj{y_i}\inner{\b_j}{\b_i} = \sum_{i, j} \conj{y_i}\,g_{ij}\,x_j = \y^{*}\G\x .
 \]
 
-(b) Put \( \A = \mtx{T}{\sB}{\sB} \) and \( \B = \mtx{T^{*}}{\sB}{\sB} \). By @thm-matrix-of-map-coordinates, \( \coord{T\u}{\sB} = \A\x \) and \( \coord{T^{*}\v}{\sB} = \B\y \). So (a) turns \( \inner{T\u}{\v} = \inner{\u}{T^{*}\v} \) into
+(b) Put \( \A = \mtx{T}{\cB}{\cB} \) and \( \B = \mtx{T^{*}}{\cB}{\cB} \). By @thm-matrix-of-map-coordinates, \( \coord{T\u}{\cB} = \A\x \) and \( \coord{T^{*}\v}{\cB} = \B\y \). So (a) turns \( \inner{T\u}{\v} = \inner{\u}{T^{*}\v} \) into
 \[
 \y^{*}\G\A\x = (\B\y)^{*}\G\x = \y^{*}\B^{*}\G\x \qquad \text{for all } \x, \y \in F^n .
 \]
 Taking \( \x = \e_j \) and \( \y = \e_i \) reads off the \( (i, j) \) entries, so \( \G\A = \B^{*}\G \). The Gram matrix is invertible (@thm-gram-matrix-properties (c)), so \( \B^{*} = \G\A\G^{-1} \), and starring both sides gives \( \B = (\G^{-1})^{*}\A^{*}\G^{*} = \G^{-1}\A^{*}\G \), using \( \G^{*} = \G \) (@thm-gram-matrix-properties (a)) and hence \( (\G^{-1})^{*} = \G^{-1} \).
 
-(c) If \( \sB \) is orthonormal then \( g_{ij} = \delta_{ij} \), so \( \G = \I \) and the formula reads \( \B = \A^{*} \), which is @thm-matrix-of-adjoint. In @exm-adjoint-nonorthonormal-basis the computation in the remark after it is exactly this formula, with \( \G = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \).
+(c) If \( \cB \) is orthonormal then \( g_{ij} = \delta_{ij} \), so \( \G = \I \) and the formula reads \( \B = \A^{*} \), which is @thm-matrix-of-adjoint. In @exm-adjoint-nonorthonormal-basis the computation in the remark after it is exactly this formula, with \( \G = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \).
 :::

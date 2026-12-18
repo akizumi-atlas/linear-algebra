@@ -61,9 +61,9 @@ For (a) and (b), the kernel chain of Section 1 does the work: \( N^s = 0 \) says
 ::: {.proof}
 (a) If \( N^s = 0 \) for some \( s \ge 1 \), then \( \ker N^s = V \), so \( V = \ker N^{\max(s,n)} = \ker N^n \) by @thm-kernel-chain-stabilizes (a) and (d), that is, \( N^n = 0 \). The converse is the definition with \( s = n \). And \( G_0(N) = \ker N^n \) by @cor-generalized-eigenspace-is-kernel (a) with \( \lambda = 0 \), so \( G_0(N) = V \) if and only if \( N^n = 0 \).
 
-(c) Let \( s \) be the index and put \( K_k = \ker N^k \), so \( \{\0\} = K_0 \subseteq K_1 \subseteq \dots \subseteq K_s = V \) by (a) and @thm-kernel-chain-stabilizes (a). Choose a basis \( \sB_1 \) of \( K_1 \); extend it to a basis \( \sB_2 \) of \( K_2 \); and continuing, extend \( \sB_{k-1} \) to a basis \( \sB_k \) of \( K_k \) for \( k = 2, \dots, s \) (@thm-basis-extension, legitimate because \( \sB_{k-1} \) is an independent list in \( K_k \)). Then \( \sB = \sB_s = (\v_1, \dots, \v_n) \) is a basis of \( V \), and for each \( k \) the first \( \dim K_k \) of its vectors form a basis of \( K_k \). Let \( 1 \le j \le n \) and let \( k \) be the level at which \( \v_j \) was added, so \( \v_j \in K_k \) and \( \dim K_{k-1} < j \). Then \( N\v_j \in K_{k-1} = \Span(\v_1, \dots, \v_{\dim K_{k-1}}) \subseteq \Span(\v_1, \dots, \v_{j-1}) \). So the \( j \)-th column of \( \mtx{N}{\sB}{\sB} \) has zeros in rows \( j, j+1, \dots, n \) (@def-matrix-of-linear-map, @thm-unique-representation): the matrix is upper triangular with zero diagonal. Its diagonal entries are, with multiplicity, the eigenvalues of \( N \) (@thm-diagonal-of-triangular-form (b)), and they are all \( 0 \), so \( \spec(N) = \{0\} \).
+(c) Let \( s \) be the index and put \( K_k = \ker N^k \), so \( \{\0\} = K_0 \subseteq K_1 \subseteq \dots \subseteq K_s = V \) by (a) and @thm-kernel-chain-stabilizes (a). Choose a basis \( \cB_1 \) of \( K_1 \); extend it to a basis \( \cB_2 \) of \( K_2 \); and continuing, extend \( \cB_{k-1} \) to a basis \( \cB_k \) of \( K_k \) for \( k = 2, \dots, s \) (@thm-basis-extension, legitimate because \( \cB_{k-1} \) is an independent list in \( K_k \)). Then \( \cB = \cB_s = (\v_1, \dots, \v_n) \) is a basis of \( V \), and for each \( k \) the first \( \dim K_k \) of its vectors form a basis of \( K_k \). Let \( 1 \le j \le n \) and let \( k \) be the level at which \( \v_j \) was added, so \( \v_j \in K_k \) and \( \dim K_{k-1} < j \). Then \( N\v_j \in K_{k-1} = \Span(\v_1, \dots, \v_{\dim K_{k-1}}) \subseteq \Span(\v_1, \dots, \v_{j-1}) \). So the \( j \)-th column of \( \mtx{N}{\cB}{\cB} \) has zeros in rows \( j, j+1, \dots, n \) (@def-matrix-of-linear-map, @thm-unique-representation): the matrix is upper triangular with zero diagonal. Its diagonal entries are, with multiplicity, the eigenvalues of \( N \) (@thm-diagonal-of-triangular-form (b)), and they are all \( 0 \), so \( \spec(N) = \{0\} \).
 
-(b) By (a), \( N^n = 0 \), so \( s \le n \). The polynomial \( x^s \) annihilates \( N \), and \( x^{s-1} \) does not, so \( m_N \mid x^s \) and \( m_N \nmid x^{s-1} \) (@thm-minimal-polynomial-divides). Every monic divisor of \( x^s \) is \( x^j \) with \( 0 \le j \le s \) (@lem-monic-divisors), so \( m_N = x^{s} \). For \( p_N \), use the basis \( \sB \) of (c): there \( x\I_n - \mtx{N}{\sB}{\sB} \) is upper triangular with every diagonal entry equal to \( x \), so \( p_N = x^n \) by @thm-det-triangular and @def-charpoly-operator.
+(b) By (a), \( N^n = 0 \), so \( s \le n \). The polynomial \( x^s \) annihilates \( N \), and \( x^{s-1} \) does not, so \( m_N \mid x^s \) and \( m_N \nmid x^{s-1} \) (@thm-minimal-polynomial-divides). Every monic divisor of \( x^s \) is \( x^j \) with \( 0 \le j \le s \) (@lem-monic-divisors), so \( m_N = x^{s} \). For \( p_N \), use the basis \( \cB \) of (c): there \( x\I_n - \mtx{N}{\cB}{\cB} \) is upper triangular with every diagonal entry equal to \( x \), so \( p_N = x^n \) by @thm-det-triangular and @def-charpoly-operator.
 
 (d) If \( p_N = x^n \), then \( p_N(N) = N^n = 0 \) by @thm-cayley-hamilton.
 :::
@@ -72,7 +72,7 @@ So nilpotency is detected by the characteristic polynomial: \( N \) is nilpotent
 
 ## What one chain looks like
 
-Look again at \( \J_k(0) \) and read its columns, which is where a matrix always tells us what the operator does to basis vectors. With \( \sB = (\b_1, \dots, \b_k) \) the standard basis of \( F^k \), the matrix \( \J_k(0) \) says
+Look again at \( \J_k(0) \) and read its columns, which is where a matrix always tells us what the operator does to basis vectors. With \( \cB = (\b_1, \dots, \b_k) \) the standard basis of \( F^k \), the matrix \( \J_k(0) \) says
 \[
 N\b_1 = \0, \qquad N\b_2 = \b_1, \qquad N\b_3 = \b_2, \quad \dots, \quad N\b_k = \b_{k-1} .
 \]
@@ -125,14 +125,14 @@ k_1 \ge k_2 \ge \dots \ge k_r \ge 1, \qquad k_1 + k_2 + \dots + k_r = n,
 such that:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( N^{k_i}\u_i = \0 \) for each \( i \), and the list \( \sB \) obtained by writing the \( r \) Jordan chains one after another,
+1. \( N^{k_i}\u_i = \0 \) for each \( i \), and the list \( \cB \) obtained by writing the \( r \) Jordan chains one after another,
    \[
-   \sB = \big(\underbrace{N^{k_1-1}\u_1, \dots, N\u_1, \u_1}_{\text{chain } 1},\ \dots,\ \underbrace{N^{k_r-1}\u_r, \dots, N\u_r, \u_r}_{\text{chain } r}\big),
+   \cB = \big(\underbrace{N^{k_1-1}\u_1, \dots, N\u_1, \u_1}_{\text{chain } 1},\ \dots,\ \underbrace{N^{k_r-1}\u_r, \dots, N\u_r, \u_r}_{\text{chain } r}\big),
    \]
    is a basis of \( V \);
 2. with \( C_i = \Span(\u_i, N\u_i, \dots, N^{k_i-1}\u_i) \), each \( C_i \) is \( N \)-invariant, \( V = C_1 \oplus \dots \oplus C_r \), and
    \[
-   \mtx{N}{\sB}{\sB} = \J_{k_1}(0) \oplus \J_{k_2}(0) \oplus \dots \oplus \J_{k_r}(0) .
+   \mtx{N}{\cB}{\cB} = \J_{k_1}(0) \oplus \J_{k_2}(0) \oplus \dots \oplus \J_{k_r}(0) .
    \]
 :::
 :::
@@ -162,7 +162,7 @@ Induction on \( \dim V \), with the smaller object found inside: \( W = \im N \)
 ::: {.proof}
 We argue by induction on \( n = \dim V \ge 1 \), the statement being: for every nilpotent \( N \) on a space of dimension \( n \), chains as in (a) exist.
 
-*Base case \( n = 1 \).* Here \( N = 0 \), as noted after @def-nilpotent. Take \( r = 1 \), \( k_1 = 1 \) and \( \u_1 \) any non-zero vector; then \( N^{1}\u_1 = \0 \) and \( \sB = (\u_1) \) is a basis.
+*Base case \( n = 1 \).* Here \( N = 0 \), as noted after @def-nilpotent. Take \( r = 1 \), \( k_1 = 1 \) and \( \u_1 \) any non-zero vector; then \( N^{1}\u_1 = \0 \) and \( \cB = (\u_1) \) is a basis.
 
 *Induction step.* Let \( n \ge 2 \) and assume the statement for all spaces of dimension less than \( n \). Let \( N \in \Lin{V} \) be nilpotent with \( \dim V = n \).
 
@@ -170,7 +170,7 @@ We argue by induction on \( n = \dim V \ge 1 \), the statement being: for every 
 
 **Step 1. Chains inside \( \im N \).** If \( W = \{\0\} \), then \( N = 0 \); take \( r = n \), all \( k_i = 1 \) and \( (\u_1, \dots, \u_n) \) any basis of \( V \), and (a) holds. So assume \( W \ne \{\0\} \). Then \( W \) is \( N \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)), \( N|_W \) is nilpotent (\( (N|_W)^s = (N^s)|_W = 0 \)), and \( 1 \le \dim W < n \). By the induction hypothesis there are \( \w_1, \dots, \w_q \in W \) and \( l_1 \ge \dots \ge l_q \ge 1 \) with \( \sum_i l_i = \dim W \), \( (N|_W)^{l_i}\w_i = \0 \), and
 \[
-\sC = \big(N^{l_1-1}\w_1, \dots, \w_1,\ \dots,\ N^{l_q-1}\w_q, \dots, \w_q\big)
+\cC = \big(N^{l_1-1}\w_1, \dots, \w_1,\ \dots,\ N^{l_q-1}\w_q, \dots, \w_q\big)
 \]
 a basis of \( W \).
 
@@ -179,13 +179,13 @@ a basis of \( W \).
 N^{j}\u_i = N^{j-1}\w_i \quad (j \ge 1), \qquad \text{so} \qquad N^{k_i}\u_i = N^{l_i}\w_i = \0 .
 \]
 
-**Step 3. Fill up \( \ker N \).** The \( q \) vectors \( N^{l_i}\u_i = N^{l_i - 1}\w_i \) (\( i = 1, \dots, q \)) are members of the basis \( \sC \), hence linearly independent, and each lies in \( \ker N \), because \( N(N^{l_i}\u_i) = N^{k_i}\u_i = \0 \). By @thm-basis-extension applied inside \( \ker N \), there are vectors \( \u_{q+1}, \dots, \u_r \in \ker N \) such that
+**Step 3. Fill up \( \ker N \).** The \( q \) vectors \( N^{l_i}\u_i = N^{l_i - 1}\w_i \) (\( i = 1, \dots, q \)) are members of the basis \( \cC \), hence linearly independent, and each lies in \( \ker N \), because \( N(N^{l_i}\u_i) = N^{k_i}\u_i = \0 \). By @thm-basis-extension applied inside \( \ker N \), there are vectors \( \u_{q+1}, \dots, \u_r \in \ker N \) such that
 \[
 \big(N^{l_1}\u_1, \dots, N^{l_q}\u_q,\ \u_{q+1}, \dots, \u_r\big)
 \]
 is a basis of \( \ker N \); in particular \( r = \nullity N \). Put \( k_i = 1 \) for \( q < i \le r \), so that \( N^{k_i}\u_i = N\u_i = \0 \) for those \( i \) as well.
 
-**Step 4. The combined list is a basis.** Let \( \sB \) be the list of all \( N^{j}\u_i \) with \( 1 \le i \le r \) and \( 0 \le j \le k_i - 1 \), the chains written one after another as in (a). Its length is
+**Step 4. The combined list is a basis.** Let \( \cB \) be the list of all \( N^{j}\u_i \) with \( 1 \le i \le r \) and \( 0 \le j \le k_i - 1 \), the chains written one after another as in (a). Its length is
 \[
 \sum_{i=1}^{q}(l_i + 1) + (r - q) = \dim W + q + (r - q) = \rank N + \nullity N = n
 \]
@@ -199,7 +199,7 @@ with \( a_{ij} \in F \). Apply \( N \) to \( (\ast) \). For \( i > q \) we have 
 \[
 \sum_{i=1}^{q}\ \sum_{j=0}^{l_i-1} a_{ij}\,N^{j}\w_i = \0 .
 \]
-This is a linear combination of the members of the basis \( \sC \) of \( W \), so
+This is a linear combination of the members of the basis \( \cC \) of \( W \), so
 \[
 a_{ij} = 0 \qquad \text{for } 1 \le i \le q,\ 0 \le j \le l_i - 1 .
 \]
@@ -207,9 +207,9 @@ Substituting these zeros back into \( (\ast) \) leaves only the terms with \( i 
 \[
 \sum_{i=1}^{q} a_{i l_i} N^{l_i}\u_i + \sum_{i=q+1}^{r} a_{i0}\u_i = \0 .
 \]
-This is a linear combination of the members of the basis of \( \ker N \) from Step 3, so all the remaining coefficients vanish as well. Hence \( \sB \) is independent, and therefore a basis of \( V \). The lengths satisfy \( \sum_i k_i = n \) by the count above, and reindexing the chains so that the lengths decrease — a permutation of the chains — arranges \( k_1 \ge \dots \ge k_r \). This proves (a), and completes the induction.
+This is a linear combination of the members of the basis of \( \ker N \) from Step 3, so all the remaining coefficients vanish as well. Hence \( \cB \) is independent, and therefore a basis of \( V \). The lengths satisfy \( \sum_i k_i = n \) by the count above, and reindexing the chains so that the lengths decrease — a permutation of the chains — arranges \( k_1 \ge \dots \ge k_r \). This proves (a), and completes the induction.
 
-(b) Each \( C_i \) is \( N \)-invariant of dimension \( k_i \), and writing \( \sB_{C_i} = (N^{k_i-1}\u_i, \dots, N\u_i, \u_i) \) for its chain, \( \mtx{N|_{C_i}}{\sB_{C_i}}{\sB_{C_i}} = \J_{k_i}(0) \) by @lem-jordan-chain-independent (b). The chains together form the basis \( \sB \) of \( V \), so \( V = C_1 + \dots + C_r \). The sum is direct: if \( \c_1 + \dots + \c_r = \0 \) with \( \c_i \in C_i \), then writing each \( \c_i \) in terms of its own chain turns this into a linear combination of the members of the basis \( \sB \) equal to \( \0 \), so every coefficient is \( 0 \) and every \( \c_i = \0 \); now apply @thm-direct-sum-k-criteria ((b) \( \imp \) (a)). Finally @thm-direct-sum-invariant-block-diagonal gives that \( \mtx{N}{\sB}{\sB} \) is block diagonal with blocks \( \mtx{N|_{C_i}}{\sB_{C_i}}{\sB_{C_i}} = \J_{k_i}(0) \).
+(b) Each \( C_i \) is \( N \)-invariant of dimension \( k_i \), and writing \( \cB_{C_i} = (N^{k_i-1}\u_i, \dots, N\u_i, \u_i) \) for its chain, \( \mtx{N|_{C_i}}{\cB_{C_i}}{\cB_{C_i}} = \J_{k_i}(0) \) by @lem-jordan-chain-independent (b). The chains together form the basis \( \cB \) of \( V \), so \( V = C_1 + \dots + C_r \). The sum is direct: if \( \c_1 + \dots + \c_r = \0 \) with \( \c_i \in C_i \), then writing each \( \c_i \) in terms of its own chain turns this into a linear combination of the members of the basis \( \cB \) equal to \( \0 \), so every coefficient is \( 0 \) and every \( \c_i = \0 \); now apply @thm-direct-sum-k-criteria ((b) \( \imp \) (a)). Finally @thm-direct-sum-invariant-block-diagonal gives that \( \mtx{N}{\cB}{\cB} \) is block diagonal with blocks \( \mtx{N|_{C_i}}{\cB_{C_i}}{\cB_{C_i}} = \J_{k_i}(0) \).
 :::
 
 The theorem says that a nilpotent operator carries no information beyond the list of chain lengths. In matrix terms: **every nilpotent \( \A \in M_n(F) \) is similar to \( \J_{k_1}(0) \oplus \dots \oplus \J_{k_r}(0) \) for some \( k_1 \ge \dots \ge k_r \ge 1 \) summing to \( n \)** (apply the theorem to \( T_{\A} \) and use @thm-similar-iff-same-operator). The index of nilpotency is \( k_1 \), the largest block (it is also the stabilization index of the kernel chain of @thm-kernel-chain-stabilizes, since \( \ker N^{k_1} = V \)): \( \J_{k}(0)^{k} = 0 \) and \( \J_k(0)^{k-1} \ne 0 \), and powers of a block diagonal matrix act blockwise (@thm-block-diagonal-arithmetic (b)). Two questions remain: are the lengths unique, and how do we find them without finding the chains? One computation answers both.
@@ -221,7 +221,7 @@ The lengths are visible in the ranks of the powers of \( N \), which are similar
 ::: {#thm-nilpotent-block-sizes-from-ranks}
 [Block Sizes from Ranks of Powers]
 
-Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), let \( N \in \Lin{V} \) be nilpotent, and suppose \( \sB \) is a Jordan basis for \( N \) with chain lengths \( k_1 \ge \dots \ge k_r \ge 1 \), as in @thm-nilpotent-structure. Write \( r_j = \rank N^{j} \) for \( j \ge 0 \), so \( r_0 = n \). Then:
+Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), let \( N \in \Lin{V} \) be nilpotent, and suppose \( \cB \) is a Jordan basis for \( N \) with chain lengths \( k_1 \ge \dots \ge k_r \ge 1 \), as in @thm-nilpotent-structure. Write \( r_j = \rank N^{j} \) for \( j \ge 0 \), so \( r_0 = n \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. for every integer \( j \ge 0 \),
@@ -245,11 +245,11 @@ Everything follows from what \( N^j \) does to the basis: it shifts each chain \
 :::
 
 ::: {.proof}
-(a) The basis \( \sB \) consists of the vectors \( N^{m}\u_i \) with \( 1 \le i \le r \) and \( 0 \le m \le k_i - 1 \). Fix \( j \ge 0 \). Applying \( N^{j} \) to a member gives \( N^{j}(N^{m}\u_i) = N^{m+j}\u_i \), which is \( \0 \) when \( m + j \ge k_i \), because \( N^{k_i}\u_i = \0 \), and is a member of \( \sB \), hence non-zero, when \( m + j \le k_i - 1 \). Since the image is spanned by the images of a basis (@thm-image-spanned-by-basis-images),
+(a) The basis \( \cB \) consists of the vectors \( N^{m}\u_i \) with \( 1 \le i \le r \) and \( 0 \le m \le k_i - 1 \). Fix \( j \ge 0 \). Applying \( N^{j} \) to a member gives \( N^{j}(N^{m}\u_i) = N^{m+j}\u_i \), which is \( \0 \) when \( m + j \ge k_i \), because \( N^{k_i}\u_i = \0 \), and is a member of \( \cB \), hence non-zero, when \( m + j \le k_i - 1 \). Since the image is spanned by the images of a basis (@thm-image-spanned-by-basis-images),
 \[
 \im N^{j} = \Span\big(\, N^{m}\u_i : 1 \le i \le r,\ j \le m \le k_i - 1 \,\big).
 \]
-This spanning list is a sublist of the basis \( \sB \), hence linearly independent, so it is a basis of \( \im N^j \) and \( \rank N^j \) is its length: for each \( i \), the number of integers \( m \) with \( j \le m \le k_i - 1 \) is \( k_i - j \) if \( k_i > j \), and \( 0 \) otherwise, that is \( \max(k_i - j, 0) \). This gives the first formula, and the second follows from @thm-rank-nullity and \( \sum_i k_i = n \):
+This spanning list is a sublist of the basis \( \cB \), hence linearly independent, so it is a basis of \( \im N^j \) and \( \rank N^j \) is its length: for each \( i \), the number of integers \( m \) with \( j \le m \le k_i - 1 \) is \( k_i - j \) if \( k_i > j \), and \( 0 \) otherwise, that is \( \max(k_i - j, 0) \). This gives the first formula, and the second follows from @thm-rank-nullity and \( \sum_i k_i = n \):
 \[
 \dim\ker N^j = n - \rank N^j = \sum_{i=1}^{r}\big(k_i - \max(k_i - j, 0)\big) = \sum_{i=1}^{r}\min(k_i, j) .
 \]
@@ -400,15 +400,15 @@ The end of the long chain, \( \N^2\e_1 = (1, 0, 0, -1) \), is the second of thes
 *The basis and the matrix.* Take
 \[
 \begin{aligned}
-\sB &= \big(\,(1, 0, 0, -1),\ (1, 1, 1, -1),\ \e_1,\ (-1, 0, 1, 0)\,\big), \\
+\cB &= \big(\,(1, 0, 0, -1),\ (1, 1, 1, -1),\ \e_1,\ (-1, 0, 1, 0)\,\big), \\
 \P &= \begin{pmatrix} 1 & 1 & 1 & -1 \\ 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & 1 \\ -1 & -1 & 0 & 0 \end{pmatrix},
 \end{aligned}
 \]
-the matrix whose columns are the vectors of \( \sB \). Its third column has a single non-zero entry, the \( 1 \) in row \( 1 \), so expanding along that column (@thm-laplace-expansion) gives
+the matrix whose columns are the vectors of \( \cB \). Its third column has a single non-zero entry, the \( 1 \) in row \( 1 \), so expanding along that column (@thm-laplace-expansion) gives
 \[
 \det \P = \det\begin{pmatrix} 0 & 1 & 0 \\ 0 & 1 & 1 \\ -1 & -1 & 0 \end{pmatrix} = -1 ,
 \]
-the last determinant computed by expanding along its own first column. So \( \P \) is invertible and \( \sB \) is a basis. Then
+the last determinant computed by expanding along its own first column. So \( \P \) is invertible and \( \cB \) is a basis. Then
 \[
 \P^{-1}N\P = \J_3(0) \oplus \J_1(0) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
 \]
@@ -444,7 +444,7 @@ and these four statements are exactly how the chains were built (the first and l
 ::: {.solution}
 (a) \( N \in \Lin{V} \) is nilpotent if \( N^s = 0 \) for **some** integer \( s \ge 1 \); the index is the least such \( s \) (@def-nilpotent).
 
-(b) For nilpotent \( N \) on \( V \) with \( \dim V = n \ge 1 \), there are chains generated by \( \u_1, \dots, \u_r \) of lengths \( k_1 \ge \dots \ge k_r \ge 1 \) summing to \( n \) whose concatenation is a basis \( \sB \) of \( V \) — a Jordan basis — and \( \mtx{N}{\sB}{\sB} = \J_{k_1}(0) \oplus \dots \oplus \J_{k_r}(0) \) (@thm-nilpotent-structure).
+(b) For nilpotent \( N \) on \( V \) with \( \dim V = n \ge 1 \), there are chains generated by \( \u_1, \dots, \u_r \) of lengths \( k_1 \ge \dots \ge k_r \ge 1 \) summing to \( n \) whose concatenation is a basis \( \cB \) of \( V \) — a Jordan basis — and \( \mtx{N}{\cB}{\cB} = \J_{k_1}(0) \oplus \dots \oplus \J_{k_r}(0) \) (@thm-nilpotent-structure).
 
 (c) \( \#\{i : k_i \ge j\} = \rank N^{j-1} - \rank N^{j} \) (@thm-nilpotent-block-sizes-from-ranks (b)).
 
@@ -543,13 +543,13 @@ Hence \( \M\m_3 = -\M\m_2 = \0 \) and \( \M\m_4 = \M\m_1 = \0 \), so \( \M^2 = 0
 
 (c) We need two tops \( \u, \w \) with \( \M\u, \M\w \) independent; since \( \rank \M = 2 \) and \( \im \M = \Span(\m_1, \m_2) \), the vectors \( \u = \e_1 \) and \( \w = \e_2 \) do it, with \( \M\e_1 = \m_1 = (-1, 1, 1, 1) \) and \( \M\e_2 = \m_2 = (-1, 2, 2, 1) \). Take
 \[
-\sB = \big(\,(-1,1,1,1),\ \e_1,\ (-1,2,2,1),\ \e_2\,\big), \qquad \P = \begin{pmatrix} -1 & 1 & -1 & 0 \\ 1 & 0 & 2 & 1 \\ 1 & 0 & 2 & 0 \\ 1 & 0 & 1 & 0 \end{pmatrix} .
+\cB = \big(\,(-1,1,1,1),\ \e_1,\ (-1,2,2,1),\ \e_2\,\big), \qquad \P = \begin{pmatrix} -1 & 1 & -1 & 0 \\ 1 & 0 & 2 & 1 \\ 1 & 0 & 2 & 0 \\ 1 & 0 & 1 & 0 \end{pmatrix} .
 \]
 The last column of \( \P \) has a single non-zero entry, the \( 1 \) in row \( 2 \), so expanding along it (@thm-laplace-expansion) gives
 \[
 \det \P = \det\begin{pmatrix} -1 & 1 & -1 \\ 1 & 0 & 2 \\ 1 & 0 & 1 \end{pmatrix} = -1 \cdot (1 \cdot 1 - 2 \cdot 1) = 1 \ne 0,
 \]
-where the second determinant was expanded along its second column. So \( \sB \) is a basis, and
+where the second determinant was expanded along its second column. So \( \cB \) is a basis, and
 \[
 \P^{-1}\M \P = \J_2(0) \oplus \J_2(0).
 \]
