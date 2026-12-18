@@ -8,7 +8,7 @@ Objects come first, then the maps between them that respect their structure. For
 
 The standard example is a matrix. For \( \A \in M_{m \times n}(F) \), the rules of matrix multiplication (@thm-matrix-multiplication-properties) give
 \[
-\A(\x + \y) = \A\x + \A\y, \qquad \A(c\x) = c(\A\x) \qquad \text{for all } \x, \y \in F^n,\ c \in F .
+\A(\cvec{x} + \cvec{y}) = \A\cvec{x} + \A\cvec{y}, \qquad \A(c\cvec{x}) = c(\A\cvec{x}) \qquad \text{for all } \cvec{x}, \cvec{y} \in F^n,\ c \in F .
 \]
 Now look at three functions that are not given by matrices at all.
 
@@ -28,11 +28,11 @@ The inputs are polynomials, matrices and arrows, not columns. Yet all three obey
 Let \( V \) and \( W \) be vector spaces **over the same field** \( F \). A function \( T \colon V \to W \) is a **linear map** (or **linear transformation**) **over \( F \)** if
 
 ::: {.enumerate options="label=(LT\arabic*)"}
-1. \( T(\u + \v) = T(\u) + T(\v) \) **for all** \( \u, \v \in V \), and
-2. \( T(c\v) = cT(\v) \) **for all** \( c \in F \) and **all** \( \v \in V \).
+1. \( T(\elem{u} + \elem{v}) = T(\elem{u}) + T(\elem{v}) \) **for all** \( \elem{u}, \elem{v} \in V \), and
+2. \( T(c\elem{v}) = cT(\elem{v}) \) **for all** \( c \in F \) and **all** \( \elem{v} \in V \).
 :::
 
-A linear map \( T \colon V \to V \) from a space to itself is also called a **linear operator** on \( V \). We often write \( T\v \) for \( T(\v) \).
+A linear map \( T \colon V \to V \) from a space to itself is also called a **linear operator** on \( V \). We often write \( T\elem{v} \) for \( T(\elem{v}) \).
 :::
 
 In words: (LT1), **additivity**, says that adding first and then applying \( T \) gives the same result as applying \( T \) first and then adding. The sum on the left is taken in \( V \); the sum on the right is taken in \( W \). (LT2), **homogeneity**, says the same for scaling: the scalar \( c \) can be pulled out of \( T \). Both conditions must hold for **every** choice of vectors and scalars, so one counterexample is enough to show that a function is not linear.
@@ -48,14 +48,14 @@ We check the examples against (LT1) and (LT2), grouped by where they come from.
 ::: {#exm-matrix-transformation}
 [Multiplication by a Matrix]
 
-Let \( \A \in M_{m \times n}(F) \). Show that \( T_\A \colon F^n \to F^m \), \( T_\A(\x) = \A\x \), is a linear map.
+Let \( \A \in M_{m \times n}(F) \). Show that \( T_\A \colon F^n \to F^m \), \( T_\A(\cvec{x}) = \A\cvec{x} \), is a linear map.
 :::
 
 ::: {.solution}
-Let \( \x, \y \in F^n \) and \( c \in F \). By the distributive law in @thm-matrix-multiplication-properties, \( T_\A(\x + \y) = \A(\x + \y) = \A\x + \A\y = T_\A(\x) + T_\A(\y) \), which is (LT1). By the scalar rule in the same theorem, \( T_\A(c\x) = \A(c\x) = c(\A\x) = cT_\A(\x) \), which is (LT2). Hence \( T_\A \) is linear.
+Let \( \cvec{x}, \cvec{y} \in F^n \) and \( c \in F \). By the distributive law in @thm-matrix-multiplication-properties, \( T_\A(\cvec{x} + \cvec{y}) = \A(\cvec{x} + \cvec{y}) = \A\cvec{x} + \A\cvec{y} = T_\A(\cvec{x}) + T_\A(\cvec{y}) \), which is (LT1). By the scalar rule in the same theorem, \( T_\A(c\cvec{x}) = \A(c\cvec{x}) = c(\A\cvec{x}) = cT_\A(\cvec{x}) \), which is (LT2). Hence \( T_\A \) is linear.
 :::
 
-We will use the name \( T_\A \) for this map throughout the chapter. For \( F = \nR \) and \( n = m = 2 \), the map \( T_\A \) sends the unit square to the parallelogram spanned by \( \A\e_1 \) and \( \A\e_2 \), the columns of \( \A \) (@thm-matrix-times-vector-columns).
+We will use the name \( T_\A \) for this map throughout the chapter. For \( F = \nR \) and \( n = m = 2 \), the map \( T_\A \) sends the unit square to the parallelogram spanned by \( \A\cvec{e}_1 \) and \( \A\cvec{e}_2 \), the columns of \( \A \) (@thm-matrix-times-vector-columns).
 
 ::: {.widget src="widgets/linear-map.js" matrix="2,1,0,1" determinant="false"}
 ::: {.print}
@@ -66,8 +66,8 @@ We will use the name \( T_\A \) for this map throughout the chapter. For \( F = 
     \draw[dashed, gray] (0,0) rectangle (1,1);
     \fill[green!50!black, opacity=0.15] (0,0) -- (2,0) -- (3,1) -- (1,1) -- cycle;
     \draw[green!50!black] (0,0) -- (2,0) -- (3,1) -- (1,1) -- cycle;
-    \draw[thick, blue, ->] (0,0) -- (2,0) node[below] {$\A\e_1$};
-    \draw[thick, red, ->] (0,0) -- (1,1) node[above left] {$\A\e_2$};
+    \draw[thick, blue, ->] (0,0) -- (2,0) node[below] {$\A\cvec{e}_1$};
+    \draw[thick, red, ->] (0,0) -- (1,1) node[above left] {$\A\cvec{e}_2$};
 \end{tikzpicture}
 \end{center}
 
@@ -84,7 +84,7 @@ Drag the tips of the two arrows to change \( \A \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( T \colon F^3 \to F^2 \), \( T(a_1, a_2, a_3) = (2a_1 + a_3,\ a_2 - a_1) \), is linear.
-2. Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Show that the **coordinate map** \( V \to F^n \), \( \v \mapsto \coord{\v}{\cB} \), is linear.
+2. Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of a vector space \( V \) over \( F \). Show that the **coordinate map** \( V \to F^n \), \( \elem{v} \mapsto \coord{\elem{v}}{\cB} \), is linear.
 :::
 :::
 
@@ -95,7 +95,7 @@ Drag the tips of the two arrows to change \( \A \).
 \]
 So \( T = T_\A \) for this \( 2 \times 3 \) matrix \( \A \), and \( T \) is linear by @exm-matrix-transformation. The same argument shows that every map \( F^n \to F^m \) whose output entries are combinations of the input entries, with constant coefficients and no constant terms, is linear.
 
-(b) By @thm-coordinates-linear, \( \coord{\u + \v}{\cB} = \coord{\u}{\cB} + \coord{\v}{\cB} \) and \( \coord{c\v}{\cB} = c\coord{\v}{\cB} \). These are (LT1) and (LT2).
+(b) By @thm-coordinates-linear, \( \coord{\elem{u} + \elem{v}}{\cB} = \coord{\elem{u}}{\cB} + \coord{\elem{v}}{\cB} \) and \( \coord{c\elem{v}}{\cB} = c\coord{\elem{v}}{\cB} \). These are (LT1) and (LT2).
 :::
 
 **Geometry.**
@@ -117,11 +117,11 @@ Show that \( T \colon \nR^2 \to \nR^2 \), \( T(a_1, a_2) = (a_1, 0) \), is linea
 :::
 
 ::: {.solution}
-Let \( \u = (a_1, a_2) \), \( \v = (b_1, b_2) \) and \( c \in \nR \). Then
+Let \( \cvec{u} = (a_1, a_2) \), \( \cvec{v} = (b_1, b_2) \) and \( c \in \nR \). Then
 \[
 \begin{aligned}
-T(\u + \v) &= (a_1 + b_1, 0) = (a_1, 0) + (b_1, 0) = T(\u) + T(\v), \\
-T(c\u) &= (ca_1, 0) = c(a_1, 0) = cT(\u).
+T(\cvec{u} + \cvec{v}) &= (a_1 + b_1, 0) = (a_1, 0) + (b_1, 0) = T(\cvec{u}) + T(\cvec{v}), \\
+T(c\cvec{u}) &= (ca_1, 0) = c(a_1, 0) = cT(\cvec{u}).
 \end{aligned}
 \]
 So (LT1) and (LT2) hold. The map drops each point vertically onto the \( x \)-axis, like a shadow cast by light from straight above.
@@ -217,7 +217,7 @@ Show that both are linear.
 :::
 
 ::: {.solution}
-The operations on \( F^{\nN} \) are termwise. The entry in position \( k \ge 1 \) of \( R(\mathbf{s} + \mathbf{t}) \) is \( s_{k-1} + t_{k-1} \), which is the entry of \( R(\mathbf{s}) + R(\mathbf{t}) \); in position \( 0 \) both have \( 0 = 0 + 0 \). Similarly, \( R(c\mathbf{s}) \) has entries \( 0 = c \cdot 0 \) and \( cs_{k-1} \), the entries of \( cR(\mathbf{s}) \). For \( L \), the entry in position \( k \) of \( L(\mathbf{s} + \mathbf{t}) \) is \( s_{k+1} + t_{k+1} \), and of \( L(c\mathbf{s}) \) is \( cs_{k+1} \), as required.
+The operations on \( F^{\nN} \) are termwise. The entry in position \( k \ge 1 \) of \( R(\elem{s} + \elem{t}) \) is \( s_{k-1} + t_{k-1} \), which is the entry of \( R(\elem{s}) + R(\elem{t}) \); in position \( 0 \) both have \( 0 = 0 + 0 \). Similarly, \( R(c\elem{s}) \) has entries \( 0 = c \cdot 0 \) and \( cs_{k-1} \), the entries of \( cR(\elem{s}) \). For \( L \), the entry in position \( k \) of \( L(\elem{s} + \elem{t}) \) is \( s_{k+1} + t_{k+1} \), and of \( L(c\elem{s}) \) is \( cs_{k+1} \), as required.
 :::
 
 The right shift is the map promised in the warning of Chapter 1, §8, on what changes in infinite dimension: it matches \( F^{\nN} \) one-to-one with the sequences whose first entry is \( 0 \), respecting addition and scaling. In the next section we measure exactly how \( R \) and \( L \) fail to be bijective.
@@ -243,19 +243,19 @@ For the second claim, write \( \sigma \colon \nR[x] \to \nR[x] \) for \( p(x) \m
 ::: {#exm-identity}
 [Identity Map]
 
-The identity \( \id_V \colon V \to V \), \( \v \mapsto \v \), is linear: \( \id_V(\u + \v) = \u + \v = \id_V(\u) + \id_V(\v) \) and \( \id_V(c\v) = c\v = c\,\id_V(\v) \).
+The identity \( \id_V \colon V \to V \), \( \elem{v} \mapsto \elem{v} \), is linear: \( \id_V(\elem{u} + \elem{v}) = \elem{u} + \elem{v} = \id_V(\elem{u}) + \id_V(\elem{v}) \) and \( \id_V(c\elem{v}) = c\elem{v} = c\,\id_V(\elem{v}) \).
 :::
 
 ::: {#exm-inclusion}
 [Inclusion Map]
 
-If \( U \) is a subspace of \( V \), the inclusion \( \iota \colon U \to V \), \( \iota(\u) = \u \), is linear, because the operations of \( U \) are those of \( V \). Its formula is the identity's, but its codomain is bigger. For instance \( \nR[x]_{\le 2} \to \nR[x] \) is an inclusion.
+If \( U \) is a subspace of \( V \), the inclusion \( \iota \colon U \to V \), \( \iota(\elem{u}) = \elem{u} \), is linear, because the operations of \( U \) are those of \( V \). Its formula is the identity's, but its codomain is bigger. For instance \( \nR[x]_{\le 2} \to \nR[x] \) is an inclusion.
 :::
 
 ::: {#exm-zero-map}
 [Zero Map]
 
-For any \( V \) and \( W \) over \( F \), the zero map \( 0 \colon V \to W \), \( \v \mapsto \0_W \), is linear: \( \0_W = \0_W + \0_W \) and \( \0_W = c\0_W \) (@thm-scalar-zero-vector).
+For any \( V \) and \( W \) over \( F \), the zero map \( 0 \colon V \to W \), \( \elem{v} \mapsto \elem{0}_W \), is linear: \( \elem{0}_W = \elem{0}_W + \elem{0}_W \) and \( \elem{0}_W = c\elem{0}_W \) (@thm-scalar-zero-vector).
 :::
 
 ## Three consequences of linearity
@@ -265,23 +265,23 @@ The two axioms already force several other rules. The first is the quickest test
 ::: {#thm-zero-maps-to-zero}
 [Linear Maps Send Zero to Zero]
 
-Let \( T \colon V \to W \) be linear. Then \( T(\0_V) = \0_W \).
+Let \( T \colon V \to W \) be linear. Then \( T(\elem{0}_V) = \elem{0}_W \).
 :::
 
 ::: {.proof}
-By (LT1), \( T(\0_V) = T(\0_V + \0_V) = T(\0_V) + T(\0_V) \). Adding \( -T(\0_V) \) to both sides gives \( \0_W = T(\0_V) \).
+By (LT1), \( T(\elem{0}_V) = T(\elem{0}_V + \elem{0}_V) = T(\elem{0}_V) + T(\elem{0}_V) \). Adding \( -T(\elem{0}_V) \) to both sides gives \( \elem{0}_W = T(\elem{0}_V) \).
 :::
 
-The proof used only (LT1). Homogeneity with \( c = 0 \) would also give it: \( T(\0_V) = T(0\v) = 0T(\v) = \0_W \).
+The proof used only (LT1). Homogeneity with \( c = 0 \) would also give it: \( T(\elem{0}_V) = T(0\elem{v}) = 0T(\elem{v}) = \elem{0}_W \).
 
 ::: {#thm-preserves-negation}
 [Linear Maps Preserve Negatives]
 
-Let \( T \colon V \to W \) be linear. Then \( T(-\v) = -T(\v) \) and \( T(\u - \v) = T(\u) - T(\v) \) for all \( \u, \v \in V \).
+Let \( T \colon V \to W \) be linear. Then \( T(-\elem{v}) = -T(\elem{v}) \) and \( T(\elem{u} - \elem{v}) = T(\elem{u}) - T(\elem{v}) \) for all \( \elem{u}, \elem{v} \in V \).
 :::
 
 ::: {.proof}
-By @thm-negation-scalar, \( -\v = (-1)\v \). So (LT2) gives \( T(-\v) = (-1)T(\v) = -T(\v) \), using @thm-negation-scalar again in \( W \). Then (LT1) gives \( T(\u - \v) = T(\u + (-\v)) = T(\u) + T(-\v) = T(\u) - T(\v) \).
+By @thm-negation-scalar, \( -\elem{v} = (-1)\elem{v} \). So (LT2) gives \( T(-\elem{v}) = (-1)T(\elem{v}) = -T(\elem{v}) \), using @thm-negation-scalar again in \( W \). Then (LT1) gives \( T(\elem{u} - \elem{v}) = T(\elem{u} + (-\elem{v})) = T(\elem{u}) + T(-\elem{v}) = T(\elem{u}) - T(\elem{v}) \).
 :::
 
 Checking two conditions separately is often longer than necessary. One combined condition suffices.
@@ -291,14 +291,14 @@ Checking two conditions separately is often longer than necessary. One combined 
 
 Let \( V \) and \( W \) be vector spaces over \( F \), and let \( T \colon V \to W \) be a function. Then \( T \) is linear **if and only if**
 \[
-T(c\u + \v) = cT(\u) + T(\v) \qquad \text{for all } c \in F \text{ and all } \u, \v \in V .
+T(c\elem{u} + \elem{v}) = cT(\elem{u}) + T(\elem{v}) \qquad \text{for all } c \in F \text{ and all } \elem{u}, \elem{v} \in V .
 \]
 :::
 
 ::: {.proof}
-\( (\imp) \) Suppose \( T \) is linear. By (LT1) and then (LT2), \( T(c\u + \v) = T(c\u) + T(\v) = cT(\u) + T(\v) \).
+\( (\imp) \) Suppose \( T \) is linear. By (LT1) and then (LT2), \( T(c\elem{u} + \elem{v}) = T(c\elem{u}) + T(\elem{v}) = cT(\elem{u}) + T(\elem{v}) \).
 
-\( (\impby) \) Suppose the condition holds. Taking \( c = 1 \) gives \( T(\u + \v) = T(\u) + T(\v) \), which is (LT1). Taking \( \u = \v = \0 \) and \( c = 1 \) gives \( T(\0) = T(\0) + T(\0) \), so \( T(\0) = \0 \). Now taking \( \v = \0 \) gives \( T(c\u) = cT(\u) + T(\0) = cT(\u) \), which is (LT2).
+\( (\impby) \) Suppose the condition holds. Taking \( c = 1 \) gives \( T(\elem{u} + \elem{v}) = T(\elem{u}) + T(\elem{v}) \), which is (LT1). Taking \( \elem{u} = \elem{v} = \elem{0} \) and \( c = 1 \) gives \( T(\elem{0}) = T(\elem{0}) + T(\elem{0}) \), so \( T(\elem{0}) = \elem{0} \). Now taking \( \elem{v} = \elem{0} \) gives \( T(c\elem{u}) = cT(\elem{u}) + T(\elem{0}) = cT(\elem{u}) \), which is (LT2).
 :::
 
 Finally, the slogan. Two applications of the axioms handle a combination of two vectors; induction handles any finite combination.
@@ -306,16 +306,16 @@ Finally, the slogan. Two applications of the axioms handle a combination of two 
 ::: {#thm-linear-combination}
 [Linear Maps Preserve Linear Combinations]
 
-Let \( T \colon V \to W \) be linear, let \( \v_1, \dots, \v_k \in V \) and \( a_1, \dots, a_k \in F \), where \( k \ge 0 \). Then
+Let \( T \colon V \to W \) be linear, let \( \elem{v}_1, \dots, \elem{v}_k \in V \) and \( a_1, \dots, a_k \in F \), where \( k \ge 0 \). Then
 \[
-T(a_1\v_1 + \dots + a_k\v_k) = a_1T(\v_1) + \dots + a_kT(\v_k).
+T(a_1\elem{v}_1 + \dots + a_k\elem{v}_k) = a_1T(\elem{v}_1) + \dots + a_kT(\elem{v}_k).
 \]
 :::
 
 ::: {.proof}
-We use induction on \( k \). For \( k = 0 \) both sides are empty sums, so the claim is \( T(\0) = \0 \), which is @thm-zero-maps-to-zero. Let \( k \ge 1 \) and suppose the claim holds for \( k - 1 \) vectors. By (LT1), then the induction hypothesis and (LT2),
+We use induction on \( k \). For \( k = 0 \) both sides are empty sums, so the claim is \( T(\elem{0}) = \elem{0} \), which is @thm-zero-maps-to-zero. Let \( k \ge 1 \) and suppose the claim holds for \( k - 1 \) vectors. By (LT1), then the induction hypothesis and (LT2),
 \[
-T\Bigl(\sum_{i=1}^{k-1} a_i\v_i + a_k\v_k\Bigr) = T\Bigl(\sum_{i=1}^{k-1} a_i\v_i\Bigr) + T(a_k\v_k) = \sum_{i=1}^{k-1} a_iT(\v_i) + a_kT(\v_k).
+T\Bigl(\sum_{i=1}^{k-1} a_i\elem{v}_i + a_k\elem{v}_k\Bigr) = T\Bigl(\sum_{i=1}^{k-1} a_i\elem{v}_i\Bigr) + T(a_k\elem{v}_k) = \sum_{i=1}^{k-1} a_iT(\elem{v}_i) + a_kT(\elem{v}_k).
 \]
 This completes the induction.
 :::
@@ -324,7 +324,7 @@ In words: to apply \( T \) to a combination, apply it to each vector and keep th
 
 ## Non-examples
 
-A function fails to be linear as soon as **one** instance of (LT1) or (LT2) fails. The cheapest instance to try is \( \0 \), by @thm-zero-maps-to-zero.
+A function fails to be linear as soon as **one** instance of (LT1) or (LT2) fails. The cheapest instance to try is \( \elem{0} \), by @thm-zero-maps-to-zero.
 
 ::: {#exm-constant-function}
 [A Constant Function]
@@ -339,11 +339,11 @@ No. A linear map sends \( 0 \) to \( 0 \) by @thm-zero-maps-to-zero, but \( T(0)
 ::: {#exm-translation}
 [Translation]
 
-Let \( \b \in \nR^2 \) be **non-zero**. Is the translation \( T \colon \nR^2 \to \nR^2 \), \( T(\v) = \v + \b \), linear?
+Let \( \cvec{b} \in \nR^2 \) be **non-zero**. Is the translation \( T \colon \nR^2 \to \nR^2 \), \( T(\cvec{v}) = \cvec{v} + \cvec{b} \), linear?
 :::
 
 ::: {.solution}
-No: \( T(\0) = \b \neq \0 \), which is impossible for a linear map by @thm-zero-maps-to-zero. This is a minimal change of the identity map (@exm-identity): the formula differs only by the constant \( \b \), and that constant is exactly what breaks linearity. For the record, (LT1) fails too: \( T(\u + \v) = \u + \v + \b \), while \( T(\u) + T(\v) = \u + \v + 2\b \). Maps of the form \( \v \mapsto \A\v + \b \) are called **affine**; they are linear exactly when \( \b = \0 \).
+No: \( T(\cvec{0}) = \cvec{b} \neq \cvec{0} \), which is impossible for a linear map by @thm-zero-maps-to-zero. This is a minimal change of the identity map (@exm-identity): the formula differs only by the constant \( \cvec{b} \), and that constant is exactly what breaks linearity. For the record, (LT1) fails too: \( T(\cvec{u} + \cvec{v}) = \cvec{u} + \cvec{v} + \cvec{b} \), while \( T(\cvec{u}) + T(\cvec{v}) = \cvec{u} + \cvec{v} + 2\cvec{b} \). Maps of the form \( \cvec{v} \mapsto \A\cvec{v} + \cvec{b} \) are called **affine**; they are linear exactly when \( \cvec{b} = \cvec{0} \).
 :::
 
 Passing the zero test does not make a function linear.
@@ -355,7 +355,7 @@ Is \( T \colon \nR^2 \to \nR^2 \), \( T(a_1, a_2) = (a_1^2, 0) \), linear?
 :::
 
 ::: {.solution}
-No. Here \( T(\0) = \0 \), so the quick test says nothing. But (LT2) fails for \( \v = (1, 0) \) and \( c = 2 \): \( T(2\v) = T(2, 0) = (4, 0) \), while \( 2T(\v) = 2(1, 0) = (2, 0) \). Compare with the projection \( (a_1, a_2) \mapsto (a_1, 0) \) of @exm-projection: squaring the first entry is the one change, and it destroys homogeneity.
+No. Here \( T(\cvec{0}) = \cvec{0} \), so the quick test says nothing. But (LT2) fails for \( \cvec{v} = (1, 0) \) and \( c = 2 \): \( T(2\cvec{v}) = T(2, 0) = (4, 0) \), while \( 2T(\cvec{v}) = 2(1, 0) = (2, 0) \). Compare with the projection \( (a_1, a_2) \mapsto (a_1, 0) \) of @exm-projection: squaring the first entry is the one change, and it destroys homogeneity.
 :::
 
 ::: {#exm-norm}
@@ -365,7 +365,7 @@ Is \( T \colon \nR^2 \to \nR \), \( T(x, y) = \sqrt{x^2 + y^2} \), linear?
 :::
 
 ::: {.solution}
-No. Take \( \v = (1, 0) \) and \( c = -1 \). Then \( T(-\v) = 1 \), but \( -T(\v) = -1 \), so (LT2) fails. Length does satisfy \( T(c\v) = \lvert c \rvert T(\v) \), which agrees with \( cT(\v) \) only for \( c \ge 0 \). Additivity fails too: \( T((1, 0) + (0, 1)) = \sqrt{2} \), but \( T(1, 0) + T(0, 1) = 2 \).
+No. Take \( \cvec{v} = (1, 0) \) and \( c = -1 \). Then \( T(-\cvec{v}) = 1 \), but \( -T(\cvec{v}) = -1 \), so (LT2) fails. Length does satisfy \( T(c\cvec{v}) = \lvert c \rvert T(\cvec{v}) \), which agrees with \( cT(\cvec{v}) \) only for \( c \ge 0 \). Additivity fails too: \( T((1, 0) + (0, 1)) = \sqrt{2} \), but \( T(1, 0) + T(0, 1) = 2 \).
 :::
 
 The last non-example shows that linearity depends on the field, not only on the function.
@@ -385,7 +385,7 @@ Let \( T \colon \nC \to \nC \), \( T(z) = \conj{z} \). Is \( T \) linear when \(
 :::
 
 ::: {.warning}
-**"Linear" here is not the "linear function" of school.** A function \( f(x) = mx + b \) has a straight-line graph, but it is a linear map \( \nR \to \nR \) only when \( b = 0 \): \( f(0) = b \), and @thm-zero-maps-to-zero demands \( f(0) = 0 \). In fact every linear map \( T \colon \nR \to \nR \) has the form \( T(x) = mx \): by (LT2), \( T(x) = T(x \cdot 1) = xT(1) \), so \( m = T(1) \). And \( T(\0) = \0 \) is **necessary but not sufficient** for linearity, as @exm-squaring shows.
+**"Linear" here is not the "linear function" of school.** A function \( f(x) = mx + b \) has a straight-line graph, but it is a linear map \( \nR \to \nR \) only when \( b = 0 \): \( f(0) = b \), and @thm-zero-maps-to-zero demands \( f(0) = 0 \). In fact every linear map \( T \colon \nR \to \nR \) has the form \( T(x) = mx \): by (LT2), \( T(x) = T(x \cdot 1) = xT(1) \), so \( m = T(1) \). And \( T(\elem{0}) = \elem{0} \) is **necessary but not sufficient** for linearity, as @exm-squaring shows.
 :::
 
 ::: {.check}
@@ -393,63 +393,63 @@ Which of these maps \( \nR^2 \to \nR^2 \) are linear? (i) \( (x, y) \mapsto (y, 
 :::
 
 ::: {.solution}
-(i) Linear: it is \( T_\A \) with \( \A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \). (ii) Not linear: \( (0, 0) \mapsto (0, 1) \neq \0 \). (iii) Not linear, although \( \0 \mapsto \0 \): \( (2, 2) \mapsto (4, 0) \), but \( 2 \cdot T(1, 1) = 2(1, 0) = (2, 0) \), so (LT2) fails.
+(i) Linear: it is \( T_\A \) with \( \A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \). (ii) Not linear: \( (0, 0) \mapsto (0, 1) \neq \cvec{0} \). (iii) Not linear, although \( \cvec{0} \mapsto \cvec{0} \): \( (2, 2) \mapsto (4, 0) \), but \( 2 \cdot T(1, 1) = 2(1, 0) = (2, 0) \), so (LT2) fails.
 :::
 
 **Why this definition.** Could one condition be dropped? Complex conjugation on \( \nC \) over \( \nC \) satisfies (LT1) but not (LT2), so additivity alone is not enough. (Over \( \nQ \), surprisingly, additivity does imply homogeneity; see @exr-linear-maps-c1.) Conversely, \( T \colon \nR^2 \to \nR \), \( T(x, y) = \sqrt[3]{x^3 + y^3} \) (the real cube root), satisfies (LT2), since \( \sqrt[3]{c^3x^3 + c^3y^3} = c\sqrt[3]{x^3 + y^3} \) for every real \( c \). But \( T(1, 0) + T(0, 1) = 2 \), while \( T(1, 1) = \sqrt[3]{2} \), so (LT1) fails. Neither condition implies the other, and we need both to get @thm-linear-combination. The name comes from the case \( \nR \to \nR \) just described: the graph of a linear map is a line through the origin.
 
 ## A linear map is determined by a basis
 
-A function on an infinite set normally needs infinitely many values to describe it. A linear map needs far fewer. If \( \cB = (\v_1, \dots, \v_n) \) is a basis of \( V \), every \( \v \in V \) is a combination \( a_1\v_1 + \dots + a_n\v_n \), and @thm-linear-combination forces
+A function on an infinite set normally needs infinitely many values to describe it. A linear map needs far fewer. If \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) is a basis of \( V \), every \( \elem{v} \in V \) is a combination \( a_1\elem{v}_1 + \dots + a_n\elem{v}_n \), and @thm-linear-combination forces
 \[
-T(\v) = a_1T(\v_1) + \dots + a_nT(\v_n).
+T(\elem{v}) = a_1T(\elem{v}_1) + \dots + a_nT(\elem{v}_n).
 \]
-So the \( n \) vectors \( T(\v_1), \dots, T(\v_n) \) already fix every value of \( T \). The converse question is whether **any** choice of these \( n \) vectors comes from a linear map. It does, and that is the theorem.
+So the \( n \) vectors \( T(\elem{v}_1), \dots, T(\elem{v}_n) \) already fix every value of \( T \). The converse question is whether **any** choice of these \( n \) vectors comes from a linear map. It does, and that is the theorem.
 
 ::: {#thm-linear-transform-basis}
 [Linear Maps Are Determined by a Basis]
 
-Let \( V \) and \( W \) be vector spaces over \( F \), let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and let \( \w_1, \dots, \w_n \in W \) be **any** vectors. Then there **exists exactly one** linear map \( T \colon V \to W \) such that
+Let \( V \) and \( W \) be vector spaces over \( F \), let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of \( V \), and let \( \elem{w}_1, \dots, \elem{w}_n \in W \) be **any** vectors. Then there **exists exactly one** linear map \( T \colon V \to W \) such that
 \[
-T(\v_i) = \w_i \qquad \text{for } i = 1, \dots, n .
+T(\elem{v}_i) = \elem{w}_i \qquad \text{for } i = 1, \dots, n .
 \]
-It is given by \( T(a_1\v_1 + \dots + a_n\v_n) = a_1\w_1 + \dots + a_n\w_n \) for all \( a_1, \dots, a_n \in F \).
+It is given by \( T(a_1\elem{v}_1 + \dots + a_n\elem{v}_n) = a_1\elem{w}_1 + \dots + a_n\elem{w}_n \) for all \( a_1, \dots, a_n \in F \).
 :::
 
 ::: {.idea}
-**Uniqueness** is the computation above: any linear \( T \) with these values must be given by the formula. **Existence** asks us to *use* the formula as a definition. The only danger is that a vector might have two expressions \( \sum a_i\v_i \), giving two candidate values; the basis rules that out, because coordinates are unique. So: ① define \( T(\v) \) from the coordinates of \( \v \); ② check (LT1), (LT2), using that coordinates respect the operations; ③ check \( T(\v_i) = \w_i \); ④ prove uniqueness by @thm-linear-combination.
+**Uniqueness** is the computation above: any linear \( T \) with these values must be given by the formula. **Existence** asks us to *use* the formula as a definition. The only danger is that a vector might have two expressions \( \sum a_i\elem{v}_i \), giving two candidate values; the basis rules that out, because coordinates are unique. So: ① define \( T(\elem{v}) \) from the coordinates of \( \elem{v} \); ② check (LT1), (LT2), using that coordinates respect the operations; ③ check \( T(\elem{v}_i) = \elem{w}_i \); ④ prove uniqueness by @thm-linear-combination.
 :::
 
 ::: {.proof}
-*Existence.* Let \( \v \in V \). By @thm-unique-representation, there are **unique** scalars \( a_1, \dots, a_n \in F \) with \( \v = a_1\v_1 + \dots + a_n\v_n \); they are the entries of \( \coord{\v}{\cB} \) (@def-coordinates). Define
+*Existence.* Let \( \elem{v} \in V \). By @thm-unique-representation, there are **unique** scalars \( a_1, \dots, a_n \in F \) with \( \elem{v} = a_1\elem{v}_1 + \dots + a_n\elem{v}_n \); they are the entries of \( \coord{\elem{v}}{\cB} \) (@def-coordinates). Define
 \[
-T(\v) \coloneqq a_1\w_1 + \dots + a_n\w_n .
+T(\elem{v}) \coloneqq a_1\elem{w}_1 + \dots + a_n\elem{w}_n .
 \]
-Since the scalars are unique, this assigns exactly one vector of \( W \) to each \( \v \in V \), so \( T \colon V \to W \) is a well-defined function.
+Since the scalars are unique, this assigns exactly one vector of \( W \) to each \( \elem{v} \in V \), so \( T \colon V \to W \) is a well-defined function.
 
-Let \( \u, \v \in V \) and \( c \in F \), with \( \coord{\u}{\cB} = (b_1, \dots, b_n) \) and \( \coord{\v}{\cB} = (a_1, \dots, a_n) \). By @thm-coordinates-linear, \( \coord{c\u + \v}{\cB} = c\coord{\u}{\cB} + \coord{\v}{\cB} = (cb_1 + a_1, \dots, cb_n + a_n) \). Hence, by the definition of \( T \) and the vector space axioms in \( W \),
+Let \( \elem{u}, \elem{v} \in V \) and \( c \in F \), with \( \coord{\elem{u}}{\cB} = (b_1, \dots, b_n) \) and \( \coord{\elem{v}}{\cB} = (a_1, \dots, a_n) \). By @thm-coordinates-linear, \( \coord{c\elem{u} + \elem{v}}{\cB} = c\coord{\elem{u}}{\cB} + \coord{\elem{v}}{\cB} = (cb_1 + a_1, \dots, cb_n + a_n) \). Hence, by the definition of \( T \) and the vector space axioms in \( W \),
 \[
-T(c\u + \v) = \sum_{i=1}^n (cb_i + a_i)\w_i = c\sum_{i=1}^n b_i\w_i + \sum_{i=1}^n a_i\w_i = cT(\u) + T(\v).
+T(c\elem{u} + \elem{v}) = \sum_{i=1}^n (cb_i + a_i)\elem{w}_i = c\sum_{i=1}^n b_i\elem{w}_i + \sum_{i=1}^n a_i\elem{w}_i = cT(\elem{u}) + T(\elem{v}).
 \]
-By @thm-equivalent-condition, \( T \) is linear. Moreover, \( \v_i = 0\v_1 + \dots + 1\v_i + \dots + 0\v_n \), so \( \coord{\v_i}{\cB} = \e_i \) and \( T(\v_i) = \w_i \).
+By @thm-equivalent-condition, \( T \) is linear. Moreover, \( \elem{v}_i = 0\elem{v}_1 + \dots + 1\elem{v}_i + \dots + 0\elem{v}_n \), so \( \coord{\elem{v}_i}{\cB} = \cvec{e}_i \) and \( T(\elem{v}_i) = \elem{w}_i \).
 
-*Uniqueness.* Let \( S \colon V \to W \) be any linear map with \( S(\v_i) = \w_i \) for all \( i \). For \( \v = a_1\v_1 + \dots + a_n\v_n \in V \), @thm-linear-combination gives
+*Uniqueness.* Let \( S \colon V \to W \) be any linear map with \( S(\elem{v}_i) = \elem{w}_i \) for all \( i \). For \( \elem{v} = a_1\elem{v}_1 + \dots + a_n\elem{v}_n \in V \), @thm-linear-combination gives
 \[
-S(\v) = a_1S(\v_1) + \dots + a_nS(\v_n) = a_1\w_1 + \dots + a_n\w_n = T(\v).
+S(\elem{v}) = a_1S(\elem{v}_1) + \dots + a_nS(\elem{v}_n) = a_1\elem{w}_1 + \dots + a_n\elem{w}_n = T(\elem{v}).
 \]
-Since \( S(\v) = T(\v) \) for every \( \v \in V \), the functions are equal: \( S = T \). This proves the theorem.
+Since \( S(\elem{v}) = T(\elem{v}) \) for every \( \elem{v} \in V \), the functions are equal: \( S = T \). This proves the theorem.
 :::
 
-The theorem has two halves, and they are used differently. Uniqueness says that **to check two linear maps are equal, check them on a basis**. Existence says that **to build a linear map, choose the images of a basis freely**. The same holds for the infinite bases of Chapter 1, §8, because every vector is still a unique **finite** combination of basis vectors; we record this as @thm-linear-map-from-any-basis below. In Chapter 4 this theorem turns into the matrix of a linear map: once bases are fixed, the \( n \) vectors \( T(\v_i) \), written in coordinates, are the columns.
+The theorem has two halves, and they are used differently. Uniqueness says that **to check two linear maps are equal, check them on a basis**. Existence says that **to build a linear map, choose the images of a basis freely**. The same holds for the infinite bases of Chapter 1, §8, because every vector is still a unique **finite** combination of basis vectors; we record this as @thm-linear-map-from-any-basis below. In Chapter 4 this theorem turns into the matrix of a linear map: once bases are fixed, the \( n \) vectors \( T(\elem{v}_i) \), written in coordinates, are the columns.
 
 ::: {#thm-linear-map-from-any-basis}
 [Linear Maps on an Arbitrary Basis]
 
-Let \( V \) and \( W \) be vector spaces over \( F \), let \( B \) be a basis of \( V \) (possibly infinite, in the sense of @thm-basis-extension-general), and for each \( \b \in B \) let \( \w_{\b} \in W \) be any vector. Then there is exactly one linear map \( T \colon V \to W \) with \( T\b = \w_{\b} \) for every \( \b \in B \).
+Let \( V \) and \( W \) be vector spaces over \( F \), let \( B \) be a basis of \( V \) (possibly infinite, in the sense of @thm-basis-extension-general), and for each \( \elem{b} \in B \) let \( \elem{w}_{\elem{b}} \in W \) be any vector. Then there is exactly one linear map \( T \colon V \to W \) with \( T\elem{b} = \elem{w}_{\elem{b}} \) for every \( \elem{b} \in B \).
 :::
 
 ::: {.proof}
-Let \( \v \in V \). Since \( B \) spans \( V \) and is independent, \( \v \) is a finite combination \( \v = \sum_{\b \in B} a_{\b}\b \) in which only finitely many \( a_{\b} \) are non-zero, and these coefficients are unique: two such expressions differ by a finite combination of distinct elements of \( B \) equal to \( \0 \), whose coefficients all vanish by independence. Define \( T\v = \sum_{\b \in B} a_{\b}\w_{\b} \), a finite sum. The coefficients of \( \v + \u \) and of \( c\v \) are \( a_{\b} + a'_{\b} \) and \( ca_{\b} \) by uniqueness, so \( T \) is linear, and \( T\b = \w_{\b} \) because the coefficients of \( \b \) are \( 1 \) at \( \b \) and \( 0 \) elsewhere. If \( S \) is another linear map with \( S\b = \w_{\b} \) for all \( \b \), then \( S\v = \sum a_{\b} S\b = T\v \) by @thm-linear-combination. This proves the theorem.
+Let \( \elem{v} \in V \). Since \( B \) spans \( V \) and is independent, \( \elem{v} \) is a finite combination \( \elem{v} = \sum_{\elem{b} \in B} a_{\elem{b}}\elem{b} \) in which only finitely many \( a_{\elem{b}} \) are non-zero, and these coefficients are unique: two such expressions differ by a finite combination of distinct elements of \( B \) equal to \( \elem{0} \), whose coefficients all vanish by independence. Define \( T\elem{v} = \sum_{\elem{b} \in B} a_{\elem{b}}\elem{w}_{\elem{b}} \), a finite sum. The coefficients of \( \elem{v} + \elem{u} \) and of \( c\elem{v} \) are \( a_{\elem{b}} + a'_{\elem{b}} \) and \( ca_{\elem{b}} \) by uniqueness, so \( T \) is linear, and \( T\elem{b} = \elem{w}_{\elem{b}} \) because the coefficients of \( \elem{b} \) are \( 1 \) at \( \elem{b} \) and \( 0 \) elsewhere. If \( S \) is another linear map with \( S\elem{b} = \elem{w}_{\elem{b}} \) for all \( \elem{b} \), then \( S\elem{v} = \sum a_{\elem{b}} S\elem{b} = T\elem{v} \) by @thm-linear-combination. This proves the theorem.
 :::
 
 ::: {#exm-map-from-basis-values}
@@ -463,7 +463,7 @@ and find \( T(x, y) \).
 :::
 
 ::: {.solution}
-First, \( ((1, 1), (1, -1)) \) is a basis of \( \nR^2 \). It is independent: if \( a(1, 1) + b(1, -1) = \0 \), then \( a + b = 0 \) and \( a - b = 0 \), so \( a = b = 0 \). It has \( 2 = \dim \nR^2 \) entries, so it is a basis (@thm-right-size-basis). By @thm-linear-transform-basis, exactly one such \( T \) exists.
+First, \( ((1, 1), (1, -1)) \) is a basis of \( \nR^2 \). It is independent: if \( a(1, 1) + b(1, -1) = \cvec{0} \), then \( a + b = 0 \) and \( a - b = 0 \), so \( a = b = 0 \). It has \( 2 = \dim \nR^2 \) entries, so it is a basis (@thm-right-size-basis). By @thm-linear-transform-basis, exactly one such \( T \) exists.
 
 To find it, write \( (x, y) \) in the basis. Solving \( a(1, 1) + b(1, -1) = (x, y) \), that is \( a + b = x \) and \( a - b = y \), gives \( a = \frac{x + y}{2} \) and \( b = \frac{x - y}{2} \). By the formula in the theorem,
 \[
@@ -482,7 +482,7 @@ T(1, 0) = (2, 3, 4), \qquad T(1, 1) = (3, 4, 5), \qquad T(2, 3) = (4, 5, 6)?
 :::
 
 ::: {.solution}
-No. As in @exm-map-from-basis-values, \( ((1, 0), (1, 1)) \) is a basis of \( \nR^2 \): if \( a(1, 0) + b(1, 1) = \0 \) then \( b = 0 \) and \( a + b = 0 \), so \( a = b = 0 \), and two independent vectors in a \( 2 \)-dimensional space form a basis (@thm-right-size-basis). By @thm-linear-transform-basis, the first two conditions already determine \( T \), and the third condition must be checked against them, not imposed. Since \( (2, 3) = -1 \cdot (1, 0) + 3 \cdot (1, 1) \), any linear \( T \) with the first two values satisfies
+No. As in @exm-map-from-basis-values, \( ((1, 0), (1, 1)) \) is a basis of \( \nR^2 \): if \( a(1, 0) + b(1, 1) = \cvec{0} \) then \( b = 0 \) and \( a + b = 0 \), so \( a = b = 0 \), and two independent vectors in a \( 2 \)-dimensional space form a basis (@thm-right-size-basis). By @thm-linear-transform-basis, the first two conditions already determine \( T \), and the third condition must be checked against them, not imposed. Since \( (2, 3) = -1 \cdot (1, 0) + 3 \cdot (1, 1) \), any linear \( T \) with the first two values satisfies
 \[
 T(2, 3) = -T(1, 0) + 3T(1, 1) = -(2, 3, 4) + 3(3, 4, 5) = (7, 9, 11)
 \]
@@ -526,18 +526,18 @@ We now have a supply of linear maps and a way to build new ones from a basis. Th
 ::: {.enumerate options="label=(\alph*)"}
 1. Define a linear map \( T \colon V \to W \) over \( F \).
 2. State the theorem that says a linear map is determined by a basis, including both existence and uniqueness.
-3. True or false: if \( T \colon V \to W \) satisfies \( T(\0) = \0 \), then \( T \) is linear. Justify your answer.
+3. True or false: if \( T \colon V \to W \) satisfies \( T(\elem{0}) = \elem{0} \), then \( T \) is linear. Justify your answer.
 4. True or false: there is a linear map \( T \colon \nR^2 \to \nR^2 \) with \( T(1, 1) = (1, 0) \) and \( T(2, 2) = (3, 0) \). Justify your answer.
 5. True or false: complex conjugation \( \nC \to \nC \) is linear over \( \nR \). Justify your answer.
 :::
 :::
 
 ::: {.solution}
-(a) See @def-linear-transformation: \( V, W \) are vector spaces over the same field \( F \), and \( T(\u + \v) = T(\u) + T(\v) \) and \( T(c\v) = cT(\v) \) for all \( \u, \v \in V \) and \( c \in F \).
+(a) See @def-linear-transformation: \( V, W \) are vector spaces over the same field \( F \), and \( T(\elem{u} + \elem{v}) = T(\elem{u}) + T(\elem{v}) \) and \( T(c\elem{v}) = cT(\elem{v}) \) for all \( \elem{u}, \elem{v} \in V \) and \( c \in F \).
 
-(b) See @thm-linear-transform-basis: if \( (\v_1, \dots, \v_n) \) is a basis of \( V \) and \( \w_1, \dots, \w_n \in W \) are arbitrary, there is one and only one linear \( T \colon V \to W \) with \( T(\v_i) = \w_i \) for all \( i \).
+(b) See @thm-linear-transform-basis: if \( (\elem{v}_1, \dots, \elem{v}_n) \) is a basis of \( V \) and \( \elem{w}_1, \dots, \elem{w}_n \in W \) are arbitrary, there is one and only one linear \( T \colon V \to W \) with \( T(\elem{v}_i) = \elem{w}_i \) for all \( i \).
 
-(c) False. \( T \colon \nR^2 \to \nR^2 \), \( T(a_1, a_2) = (a_1^2, 0) \), sends \( \0 \) to \( \0 \) but is not linear (@exm-squaring).
+(c) False. \( T \colon \nR^2 \to \nR^2 \), \( T(a_1, a_2) = (a_1^2, 0) \), sends \( \cvec{0} \) to \( \cvec{0} \) but is not linear (@exm-squaring).
 
 (d) False. By (LT2), \( T(2, 2) = 2T(1, 1) = (2, 0) \neq (3, 0) \).
 
@@ -564,7 +564,7 @@ Determine which of the following functions are linear maps over \( \nR \). Justi
 ::: {.solution}
 (a) Linear. \( T = T_\A \) with \( \A = \begin{pmatrix} 1 & 0 & -2 \\ 0 & 3 & 0 \end{pmatrix} \), which is linear by @exm-matrix-transformation.
 
-(b) Not linear. \( T(0, 0) = (1, 0) \neq \0 \), contradicting @thm-zero-maps-to-zero.
+(b) Not linear. \( T(0, 0) = (1, 0) \neq \cvec{0} \), contradicting @thm-zero-maps-to-zero.
 
 (c) Not linear. Take \( \I_2 \) and \( c = 2 \): \( T(2\I_2) = 2 \cdot 2 - 0 = 4 \), but \( 2T(\I_2) = 2 \cdot 1 = 2 \). So (LT2) fails. (Additivity fails too: \( T(\E_{11}) + T(\E_{22}) = 0 + 0 = 0 \), but \( T(\E_{11} + \E_{22}) = T(\I_2) = 1 \).)
 
@@ -572,7 +572,7 @@ Determine which of the following functions are linear maps over \( \nR \). Justi
 
 (e) Not linear, although \( T(0, 0) = 0 \). \( T(2(1, 1)) = T(2, 2) = 4 \), but \( 2T(1, 1) = 2 \).
 
-(f) Linear. The entry in position \( k \) of \( T(c\mathbf{s} + \mathbf{t}) \) is \( (cs_{k+1} + t_{k+1}) - (cs_k + t_k) = c(s_{k+1} - s_k) + (t_{k+1} - t_k) \), which is the entry in position \( k \) of \( cT(\mathbf{s}) + T(\mathbf{t}) \). By @thm-equivalent-condition, \( T \) is linear.
+(f) Linear. The entry in position \( k \) of \( T(c\elem{s} + \elem{t}) \) is \( (cs_{k+1} + t_{k+1}) - (cs_k + t_k) = c(s_{k+1} - s_k) + (t_{k+1} - t_k) \), which is the entry in position \( k \) of \( cT(\elem{s}) + T(\elem{t}) \). By @thm-equivalent-condition, \( T \) is linear.
 :::
 
 ::: {#exr-linear-maps-b2}
@@ -585,7 +585,7 @@ Determine which of the following functions are linear maps over \( \nR \). Justi
 :::
 
 ::: {.solution}
-(a) The list \( ((2, 1), (1, 1)) \) is independent: if \( a(2, 1) + b(1, 1) = \0 \), then \( 2a + b = 0 \) and \( a + b = 0 \), so \( a = 0 \) and then \( b = 0 \). It has \( 2 = \dim \nR^2 \) entries, so it is a basis (@thm-right-size-basis). By @thm-linear-transform-basis, exactly one such \( T \) exists. Solving \( a(2, 1) + b(1, 1) = (x, y) \), that is \( 2a + b = x \) and \( a + b = y \), gives \( a = x - y \) and \( b = 2y - x \). Hence
+(a) The list \( ((2, 1), (1, 1)) \) is independent: if \( a(2, 1) + b(1, 1) = \cvec{0} \), then \( 2a + b = 0 \) and \( a + b = 0 \), so \( a = 0 \) and then \( b = 0 \). It has \( 2 = \dim \nR^2 \) entries, so it is a basis (@thm-right-size-basis). By @thm-linear-transform-basis, exactly one such \( T \) exists. Solving \( a(2, 1) + b(1, 1) = (x, y) \), that is \( 2a + b = x \) and \( a + b = y \), gives \( a = x - y \) and \( b = 2y - x \). Hence
 \[
 T(x, y) = (x - y)(1, 4) + (2y - x)(0, 3) = (x - y,\ x + 2y).
 \]
@@ -623,27 +623,27 @@ S(a + bx + cx^2) = aS(1) + bS(x) + cS(x^2) = a + 2b + 3c .
 ::: {#exr-linear-maps-c1}
 [C1: Over \( \nQ \), Additivity Is Enough]
 
-Let \( V \) and \( W \) be vector spaces over \( \nQ \), and let \( T \colon V \to W \) be **additive**: \( T(\u + \v) = T(\u) + T(\v) \) for all \( \u, \v \in V \).
+Let \( V \) and \( W \) be vector spaces over \( \nQ \), and let \( T \colon V \to W \) be **additive**: \( T(\elem{u} + \elem{v}) = T(\elem{u}) + T(\elem{v}) \) for all \( \elem{u}, \elem{v} \in V \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( T(n\v) = nT(\v) \) for every \( n \in \nN \) and \( \v \in V \).
-2. Prove that \( T(n\v) = nT(\v) \) for every \( n \in \nZ \).
-3. Prove that \( T(q\v) = qT(\v) \) for every \( q \in \nQ \). Deduce that \( T \) is linear.
+1. Prove that \( T(n\elem{v}) = nT(\elem{v}) \) for every \( n \in \nN \) and \( \elem{v} \in V \).
+2. Prove that \( T(n\elem{v}) = nT(\elem{v}) \) for every \( n \in \nZ \).
+3. Prove that \( T(q\elem{v}) = qT(\elem{v}) \) for every \( q \in \nQ \). Deduce that \( T \) is linear.
 :::
 
-*Hint: for (c), apply (b) to the vector \( q\v \).*
+*Hint: for (c), apply (b) to the vector \( q\elem{v} \).*
 :::
 
 ::: {.solution}
-(a) We use induction on \( n \). For \( n = 0 \): the proof of @thm-zero-maps-to-zero used only additivity, so \( T(\0) = \0 \), that is, \( T(0\v) = 0T(\v) \). If \( T(n\v) = nT(\v) \), then by additivity \( T((n + 1)\v) = T(n\v + \v) = T(n\v) + T(\v) = nT(\v) + T(\v) = (n + 1)T(\v) \).
+(a) We use induction on \( n \). For \( n = 0 \): the proof of @thm-zero-maps-to-zero used only additivity, so \( T(\elem{0}) = \elem{0} \), that is, \( T(0\elem{v}) = 0T(\elem{v}) \). If \( T(n\elem{v}) = nT(\elem{v}) \), then by additivity \( T((n + 1)\elem{v}) = T(n\elem{v} + \elem{v}) = T(n\elem{v}) + T(\elem{v}) = nT(\elem{v}) + T(\elem{v}) = (n + 1)T(\elem{v}) \).
 
-(b) Let \( n \in \nN \). By additivity and \( T(\0) = \0 \), \( \0 = T(n\v + (-n)\v) = T(n\v) + T((-n)\v) \), so \( T((-n)\v) = -T(n\v) = -nT(\v) = (-n)T(\v) \), using (a). Every integer is \( n \) or \( -n \) for some \( n \in \nN \).
+(b) Let \( n \in \nN \). By additivity and \( T(\elem{0}) = \elem{0} \), \( \elem{0} = T(n\elem{v} + (-n)\elem{v}) = T(n\elem{v}) + T((-n)\elem{v}) \), so \( T((-n)\elem{v}) = -T(n\elem{v}) = -nT(\elem{v}) = (-n)T(\elem{v}) \), using (a). Every integer is \( n \) or \( -n \) for some \( n \in \nN \).
 
-(c) Let \( q = m/n \) with \( m \in \nZ \) and \( n \ge 1 \). By (b) applied to the vector \( q\v \), and then to \( \v \),
+(c) Let \( q = m/n \) with \( m \in \nZ \) and \( n \ge 1 \). By (b) applied to the vector \( q\elem{v} \), and then to \( \elem{v} \),
 \[
-nT(q\v) = T(nq\v) = T(m\v) = mT(\v).
+nT(q\elem{v}) = T(nq\elem{v}) = T(m\elem{v}) = mT(\elem{v}).
 \]
-Multiplying by \( \frac1n \in \nQ \) gives \( T(q\v) = \frac{m}{n}T(\v) = qT(\v) \). So (LT2) holds for every scalar \( q \in \nQ \), and with additivity, which is (LT1), \( T \) is linear.
+Multiplying by \( \frac1n \in \nQ \) gives \( T(q\elem{v}) = \frac{m}{n}T(\elem{v}) = qT(\elem{v}) \). So (LT2) holds for every scalar \( q \in \nQ \), and with additivity, which is (LT1), \( T \) is linear.
 :::
 
 ::: {#exr-linear-maps-c2}
@@ -651,18 +651,18 @@ Multiplying by \( \frac1n \in \nQ \) gives \( T(q\v) = \frac{m}{n}T(\v) = qT(\v)
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Give an additive map \( \nC \to \nC \) that is **not** linear over \( \nC \), and explain which step of @exr-linear-maps-c1 fails for it.
-2. Let \( V \) and \( W \) be vector spaces over \( \nC \). Regarding them also as spaces over \( \nR \), let \( T \colon V \to W \) be linear **over \( \nR \)**, and suppose \( T(i\v) = iT(\v) \) for all \( \v \in V \). Prove that \( T \) is linear over \( \nC \).
+2. Let \( V \) and \( W \) be vector spaces over \( \nC \). Regarding them also as spaces over \( \nR \), let \( T \colon V \to W \) be linear **over \( \nR \)**, and suppose \( T(i\elem{v}) = iT(\elem{v}) \) for all \( \elem{v} \in V \). Prove that \( T \) is linear over \( \nC \).
 :::
 :::
 
 ::: {.solution}
 (a) Complex conjugation \( T(z) = \conj{z} \) is additive and not \( \nC \)-linear (@exm-complex-conjugation). The argument of @exr-linear-maps-c1 still shows \( T(q z) = qT(z) \) for rational \( q \), and that is true for conjugation. What fails is that the rational numbers are not all the scalars: nothing in that argument reaches a scalar like \( i \), which is not built from \( 1 \) by adding, subtracting, multiplying and dividing.
 
-(b) (LT1) holds because \( T \) is linear over \( \nR \). For (LT2), let \( c = a + bi \in \nC \) with \( a, b \in \nR \), and \( \v \in V \). By the vector space axioms, \( c\v = a\v + b(i\v) \). Using (LT1), then \( \nR \)-homogeneity, then the hypothesis,
+(b) (LT1) holds because \( T \) is linear over \( \nR \). For (LT2), let \( c = a + bi \in \nC \) with \( a, b \in \nR \), and \( \elem{v} \in V \). By the vector space axioms, \( c\elem{v} = a\elem{v} + b(i\elem{v}) \). Using (LT1), then \( \nR \)-homogeneity, then the hypothesis,
 \[
 \begin{aligned}
-T(c\v) &= T(a\v) + T(b(i\v)) = aT(\v) + bT(i\v) \\
-&= aT(\v) + b\,iT(\v) = (a + bi)T(\v) = cT(\v).
+T(c\elem{v}) &= T(a\elem{v}) + T(b(i\elem{v})) = aT(\elem{v}) + bT(i\elem{v}) \\
+&= aT(\elem{v}) + b\,iT(\elem{v}) = (a + bi)T(\elem{v}) = cT(\elem{v}).
 \end{aligned}
 \]
 Hence \( T \) is linear over \( \nC \).

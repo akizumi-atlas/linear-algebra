@@ -34,15 +34,15 @@ Let \( T \in \Lin{V, W} \) be bijective. Then its inverse function \( T^{-1} \co
 :::
 
 ::: {.idea}
-To show \( T^{-1}(\w_1 + \w_2) = T^{-1}\w_1 + T^{-1}\w_2 \), we cannot compute \( T^{-1} \) directly. But we can apply \( T \), which we know is linear, to the right-hand side, and see that it lands on \( \w_1 + \w_2 \). Since \( T \) is injective, only one vector does that, namely \( T^{-1}(\w_1 + \w_2) \).
+To show \( T^{-1}(\elem{w}_1 + \elem{w}_2) = T^{-1}\elem{w}_1 + T^{-1}\elem{w}_2 \), we cannot compute \( T^{-1} \) directly. But we can apply \( T \), which we know is linear, to the right-hand side, and see that it lands on \( \elem{w}_1 + \elem{w}_2 \). Since \( T \) is injective, only one vector does that, namely \( T^{-1}(\elem{w}_1 + \elem{w}_2) \).
 :::
 
 ::: {.proof}
-Let \( \w_1, \w_2 \in W \) and \( c \in F \), and put \( \v_i \coloneqq T^{-1}\w_i \), so that \( T\v_i = \w_i \). Since \( T \) is linear,
+Let \( \elem{w}_1, \elem{w}_2 \in W \) and \( c \in F \), and put \( \elem{v}_i \coloneqq T^{-1}\elem{w}_i \), so that \( T\elem{v}_i = \elem{w}_i \). Since \( T \) is linear,
 \[
-T(\v_1 + \v_2) = \w_1 + \w_2, \qquad T(c\v_1) = c\w_1 .
+T(\elem{v}_1 + \elem{v}_2) = \elem{w}_1 + \elem{w}_2, \qquad T(c\elem{v}_1) = c\elem{w}_1 .
 \]
-Applying \( T^{-1} \) to both equations gives \( T^{-1}(\w_1 + \w_2) = \v_1 + \v_2 = T^{-1}\w_1 + T^{-1}\w_2 \) and \( T^{-1}(c\w_1) = c\v_1 = c\,T^{-1}\w_1 \). Hence \( T^{-1} \) is linear.
+Applying \( T^{-1} \) to both equations gives \( T^{-1}(\elem{w}_1 + \elem{w}_2) = \elem{v}_1 + \elem{v}_2 = T^{-1}\elem{w}_1 + T^{-1}\elem{w}_2 \) and \( T^{-1}(c\elem{w}_1) = c\elem{v}_1 = c\,T^{-1}\elem{w}_1 \). Hence \( T^{-1} \) is linear.
 
 For the last statement: if \( T \) is invertible, it is bijective by @thm-bijective-iff-invertible. Conversely, if \( T \) is bijective, its inverse function \( S = T^{-1} \) satisfies \( ST = \id_V \) and \( TS = \id_W \) by @def-inverse-function, and \( S \) is linear by the first part. So \( T \) is invertible. This proves the theorem.
 :::
@@ -72,7 +72,7 @@ Show that each map is an isomorphism, and give its inverse.
 1. \( \Phi \colon \nR[x]_{\le n} \to \nR^{n+1} \), \( a_0 + a_1x + \dots + a_nx^n \mapsto (a_0, a_1, \dots, a_n) \).
 2. \( \Psi \colon M_{m \times n}(F) \to F^{mn} \), which lists the entries row by row: \( (a_{ij}) \mapsto (a_{11}, \dots, a_{1n}, a_{21}, \dots, a_{mn}) \).
 3. \( \Theta \colon \nC \to \nR^2 \), \( a + bi \mapsto (a, b) \), where \( \nC \) is a vector space **over \( \nR \)**.
-4. \( T_\A \colon F^n \to F^n \), \( \x \mapsto \A\x \), for an invertible \( \A \in M_n(F) \); and \( \id_V \) for any \( V \).
+4. \( T_\A \colon F^n \to F^n \), \( \cvec{x} \mapsto \A\cvec{x} \), for an invertible \( \A \in M_n(F) \); and \( \id_V \) for any \( V \).
 :::
 :::
 
@@ -81,12 +81,12 @@ Show that each map is an isomorphism, and give its inverse.
 
 (b) Matrices are added and scaled entrywise, and so are vectors of \( F^{mn} \), so \( \Psi \) is linear. The map that writes the first \( n \) entries of a vector into row 1, the next \( n \) into row 2, and so on, undoes \( \Psi \) on both sides. Hence \( M_{m \times n}(F) \cong F^{mn} \).
 
-(c) For \( a, b, a', b', c \in \nR \): \( (a + bi) + (a' + b'i) = (a + a') + (b + b')i \) and \( c(a + bi) = ca + cbi \), so \( \Theta \) is linear over \( \nR \). Every complex number has unique real and imaginary parts (@def-complex-numbers), so \( (a, b) \mapsto a + bi \) is a two-sided inverse. Hence \( \nC \cong \nR^2 \) **as real vector spaces**. In the same way @exm-complexification-rn showed that \( (\x, \y) \mapsto \x + i\y \) is a bijection \( (\nR^n)_\nC \to \nC^n \) respecting complex scalars; in our new language, \( (\nR^n)_\nC \cong \nC^n \) over \( \nC \).
+(c) For \( a, b, a', b', c \in \nR \): \( (a + bi) + (a' + b'i) = (a + a') + (b + b')i \) and \( c(a + bi) = ca + cbi \), so \( \Theta \) is linear over \( \nR \). Every complex number has unique real and imaginary parts (@def-complex-numbers), so \( (a, b) \mapsto a + bi \) is a two-sided inverse. Hence \( \nC \cong \nR^2 \) **as real vector spaces**. In the same way @exm-complexification-rn showed that \( (\cvec{x}, \cvec{y}) \mapsto \cvec{x} + i\cvec{y} \) is a bijection \( (\nR^n)_\nC \to \nC^n \) respecting complex scalars; in our new language, \( (\nR^n)_\nC \cong \nC^n \) over \( \nC \).
 
-(d) \( T_\A \) is linear (@exm-matrix-transformation). Since \( \A(\A^{-1}\x) = (\A\A^{-1})\x = \x \) and \( \A^{-1}(\A\x) = \x \) by @thm-matrix-multiplication-properties, the linear map \( T_{\A^{-1}} \) is a two-sided inverse: \( T_\A^{-1} = T_{\A^{-1}} \). The identity \( \id_V \) is its own inverse. This degenerate example matters: it shows \( V \cong V \), and even the zero space is isomorphic to itself, via the zero map \( \{\0\} \to \{\0\} \), which is \( \id_{\{\0\}} \).
+(d) \( T_\A \) is linear (@exm-matrix-transformation). Since \( \A(\A^{-1}\cvec{x}) = (\A\A^{-1})\cvec{x} = \cvec{x} \) and \( \A^{-1}(\A\cvec{x}) = \cvec{x} \) by @thm-matrix-multiplication-properties, the linear map \( T_{\A^{-1}} \) is a two-sided inverse: \( T_\A^{-1} = T_{\A^{-1}} \). The identity \( \id_V \) is its own inverse. This degenerate example matters: it shows \( V \cong V \), and even the zero space is isomorphic to itself, via the zero map \( \{\elem{0}\} \to \{\elem{0}\} \), which is \( \id_{\{\elem{0}\}} \).
 :::
 
-Here is a non-example by minimal change. Take (a) with \( n = 3 \), but keep only three coefficients: \( \Phi' \colon \nR[x]_{\le 3} \to \nR^3 \), \( a_0 + a_1x + a_2x^2 + a_3x^3 \mapsto (a_0, a_1, a_2) \). It is still linear, and still onto, since \( (a_0, a_1, a_2) = \Phi'(a_0 + a_1x + a_2x^2) \). But \( \Phi'(x^3) = \0 = \Phi'(0) \), so \( \Phi' \) is **not injective**. No \( S \) can satisfy \( S\Phi' = \id \), because \( S\Phi'(x^3) = S(\0) = 0 \neq x^3 \). The clause \( ST = \id_V \) is the one that fails.
+Here is a non-example by minimal change. Take (a) with \( n = 3 \), but keep only three coefficients: \( \Phi' \colon \nR[x]_{\le 3} \to \nR^3 \), \( a_0 + a_1x + a_2x^2 + a_3x^3 \mapsto (a_0, a_1, a_2) \). It is still linear, and still onto, since \( (a_0, a_1, a_2) = \Phi'(a_0 + a_1x + a_2x^2) \). But \( \Phi'(x^3) = \cvec{0} = \Phi'(0) \), so \( \Phi' \) is **not injective**. No \( S \) can satisfy \( S\Phi' = \id \), because \( S\Phi'(x^3) = S(\cvec{0}) = 0 \neq x^3 \). The clause \( ST = \id_V \) is the one that fails.
 
 **Why this definition.** Could we drop one of the two equations? The next example says no.
 
@@ -99,7 +99,7 @@ On \( \nR[x] \), let \( D \) be differentiation and \( J(p) \coloneqq \int_0^x p
 ::: {.solution}
 All four maps are linear, by @exm-differentiation, @exm-integration and @exm-shift. For each \( k \in \nN \), \( DJ(x^k) = D\bigl(\tfrac{x^{k+1}}{k+1}\bigr) = x^k \), so \( DJ \) and \( \id \) agree on every \( x^k \). Every polynomial is a finite combination of the \( x^k \), so \( DJ = \id \) by @thm-linear-combination. Directly, \( LR(a_0, a_1, \dots) = L(0, a_0, a_1, \dots) = (a_0, a_1, \dots) \), so \( LR = \id \).
 
-But \( JD(1) = J(0) = 0 \neq 1 \), and \( RL(1, 0, 0, \dots) = R(0, 0, \dots) = \0 \). In fact \( D(1) = 0 = D(0) \) and \( L(1, 0, 0, \dots) = \0 = L(\0) \), so \( D \) and \( L \) are not injective; and \( 1 \notin \im J \) (every \( J(p) \) has constant coefficient \( 0 \)) and \( (1, 0, 0, \dots) \notin \im R \), so \( J \) and \( R \) are not surjective. None of the four is bijective, so none is invertible (@thm-inverse-is-linear).
+But \( JD(1) = J(0) = 0 \neq 1 \), and \( RL(1, 0, 0, \dots) = R(0, 0, \dots) = \elem{0} \). In fact \( D(1) = 0 = D(0) \) and \( L(1, 0, 0, \dots) = \elem{0} = L(\elem{0}) \), so \( D \) and \( L \) are not injective; and \( 1 \notin \im J \) (every \( J(p) \) has constant coefficient \( 0 \)) and \( (1, 0, 0, \dots) \notin \im R \), so \( J \) and \( R \) are not surjective. None of the four is bijective, so none is invertible (@thm-inverse-is-linear).
 :::
 
 So a one-sided inverse can exist without invertibility. The spaces here are infinite-dimensional, and that is not an accident: later in this section we prove that in finite dimension one equation does imply the other.
@@ -113,11 +113,11 @@ The first payoff of the definition is that an isomorphism carries all linear str
 ::: {#thm-isomorphism-preserves-bases}
 [Isomorphisms Carry Bases to Bases]
 
-Let \( T \colon V \to W \) be an isomorphism, and let \( (\v_1, \dots, \v_n) \) be a basis of \( V \). Then \( (T\v_1, \dots, T\v_n) \) is a basis of \( W \).
+Let \( T \colon V \to W \) be an isomorphism, and let \( (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of \( V \). Then \( (T\elem{v}_1, \dots, T\elem{v}_n) \) is a basis of \( W \).
 :::
 
 ::: {.proof}
-Since \( T \) is injective, the list \( (T\v_1, \dots, T\v_n) \) is linearly independent by @thm-injective-preserves-independence. By @thm-image-spanned-by-basis-images, it spans \( \im T \), and \( \im T = W \) because \( T \) is surjective. Hence it is a basis of \( W \).
+Since \( T \) is injective, the list \( (T\elem{v}_1, \dots, T\elem{v}_n) \) is linearly independent by @thm-injective-preserves-independence. By @thm-image-spanned-by-basis-images, it spans \( \im T \), and \( \im T = W \) because \( T \) is surjective. Hence it is a basis of \( W \).
 :::
 
 ::: {#thm-isomorphic-equivalence-relation}
@@ -146,34 +146,34 @@ V \cong W \quad \eqv \quad \dim V = \dim W .
 :::
 
 ::: {.idea}
-\( (\imp) \) is the payoff we just proved: an isomorphism moves a basis to a basis of the same length. For \( (\impby) \) we must **build** an isomorphism, and the only material we have is a basis on each side, \( (\v_1, \dots, \v_n) \) and \( (\w_1, \dots, \w_n) \). The obvious dictionary sends \( \v_i \) to \( \w_i \). Linear maps can be prescribed freely on a basis, so this defines \( T \), and the reverse prescription defines \( S \). To see \( ST = \id_V \) we do not compute: both sides are linear and agree on the basis, so they are equal. The hypothesis "same dimension" is exactly what makes the two bases the same length, so that "\( \v_i \mapsto \w_i \)" makes sense.
+\( (\imp) \) is the payoff we just proved: an isomorphism moves a basis to a basis of the same length. For \( (\impby) \) we must **build** an isomorphism, and the only material we have is a basis on each side, \( (\elem{v}_1, \dots, \elem{v}_n) \) and \( (\elem{w}_1, \dots, \elem{w}_n) \). The obvious dictionary sends \( \elem{v}_i \) to \( \elem{w}_i \). Linear maps can be prescribed freely on a basis, so this defines \( T \), and the reverse prescription defines \( S \). To see \( ST = \id_V \) we do not compute: both sides are linear and agree on the basis, so they are equal. The hypothesis "same dimension" is exactly what makes the two bases the same length, so that "\( \elem{v}_i \mapsto \elem{w}_i \)" makes sense.
 :::
 
 ::: {.proof}
-\( (\imp) \) Suppose \( T \colon V \to W \) is an isomorphism, and let \( (\v_1, \dots, \v_n) \) be a basis of \( V \), with \( n = \dim V \) (@cor-basis-existence). By @thm-isomorphism-preserves-bases, \( (T\v_1, \dots, T\v_n) \) is a basis of \( W \), so \( \dim W = n = \dim V \).
+\( (\imp) \) Suppose \( T \colon V \to W \) is an isomorphism, and let \( (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of \( V \), with \( n = \dim V \) (@cor-basis-existence). By @thm-isomorphism-preserves-bases, \( (T\elem{v}_1, \dots, T\elem{v}_n) \) is a basis of \( W \), so \( \dim W = n = \dim V \).
 
-\( (\impby) \) Suppose \( \dim V = \dim W = n \), and choose bases \( (\v_1, \dots, \v_n) \) of \( V \) and \( (\w_1, \dots, \w_n) \) of \( W \) (@cor-basis-existence). By @thm-linear-transform-basis there are linear maps \( T \in \Lin{V, W} \) with \( T\v_i = \w_i \) and \( S \in \Lin{W, V} \) with \( S\w_i = \v_i \), for \( i = 1, \dots, n \). Then \( ST \in \Lin{V} \) is linear (@thm-composition-linear) and \( ST\v_i = S\w_i = \v_i = \id_V\v_i \) for every \( i \). Two linear maps that agree on a basis are equal, by the uniqueness part of @thm-linear-transform-basis, so \( ST = \id_V \). Swapping the roles of \( V \) and \( W \) gives \( TS = \id_W \). Hence \( T \) is invertible, and \( V \cong W \). This proves the theorem.
+\( (\impby) \) Suppose \( \dim V = \dim W = n \), and choose bases \( (\elem{v}_1, \dots, \elem{v}_n) \) of \( V \) and \( (\elem{w}_1, \dots, \elem{w}_n) \) of \( W \) (@cor-basis-existence). By @thm-linear-transform-basis there are linear maps \( T \in \Lin{V, W} \) with \( T\elem{v}_i = \elem{w}_i \) and \( S \in \Lin{W, V} \) with \( S\elem{w}_i = \elem{v}_i \), for \( i = 1, \dots, n \). Then \( ST \in \Lin{V} \) is linear (@thm-composition-linear) and \( ST\elem{v}_i = S\elem{w}_i = \elem{v}_i = \id_V\elem{v}_i \) for every \( i \). Two linear maps that agree on a basis are equal, by the uniqueness part of @thm-linear-transform-basis, so \( ST = \id_V \). Swapping the roles of \( V \) and \( W \) gives \( TS = \id_W \). Hence \( T \) is invertible, and \( V \cong W \). This proves the theorem.
 :::
 
 The theorem needs both spaces to be over the **same** field; this is part of @def-isomorphic. \( \nC \) over \( \nC \) has dimension \( 1 \) and \( \nR \) over \( \nR \) has dimension \( 1 \), but the question "is \( \nC \cong \nR \)?" makes no sense, since a linear map must respect one common set of scalars.
 
-Taking \( W = F^n \) with its standard basis, the proof builds a specific isomorphism \( V \to F^n \): the one sending \( \v_i \) to \( \e_i \). It is an old friend.
+Taking \( W = F^n \) with its standard basis, the proof builds a specific isomorphism \( V \to F^n \): the one sending \( \elem{v}_i \) to \( \cvec{e}_i \). It is an old friend.
 
 ::: {#cor-coordinate-isomorphism}
 [The Coordinate Isomorphism]
 
-Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Then the coordinate map
+Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of a vector space \( V \) over \( F \). Then the coordinate map
 \[
-V \to F^n, \qquad \v \mapsto \coord{\v}{\cB}
+V \to F^n, \qquad \elem{v} \mapsto \coord{\elem{v}}{\cB}
 \]
-is an isomorphism, with inverse \( (a_1, \dots, a_n) \mapsto a_1\v_1 + \dots + a_n\v_n \). In particular, every \( n \)-dimensional vector space over \( F \) is isomorphic to \( F^n \).
+is an isomorphism, with inverse \( (a_1, \dots, a_n) \mapsto a_1\elem{v}_1 + \dots + a_n\elem{v}_n \). In particular, every \( n \)-dimensional vector space over \( F \) is isomorphic to \( F^n \).
 :::
 
 ::: {.proof}
-By @thm-coordinates-linear, the coordinate map is linear, and every column \( (a_1, \dots, a_n) \in F^n \) is the coordinate vector of exactly one vector of \( V \), namely \( a_1\v_1 + \dots + a_n\v_n \). So the coordinate map is bijective, with the stated inverse function, and it is an isomorphism by @thm-inverse-is-linear.
+By @thm-coordinates-linear, the coordinate map is linear, and every column \( (a_1, \dots, a_n) \in F^n \) is the coordinate vector of exactly one vector of \( V \), namely \( a_1\elem{v}_1 + \dots + a_n\elem{v}_n \). So the coordinate map is bijective, with the stated inverse function, and it is an isomorphism by @thm-inverse-is-linear.
 :::
 
-This is the promise of Chapter 1 kept: the correspondence \( \v \mapsto \coord{\v}{\cB} \) from @thm-coordinates-linear is an isomorphism. Its practical meaning is the slogan behind the rest of this chapter: **any computation with sums and multiples in an \( n \)-dimensional space can be done with columns in \( F^n \)**, at the price of choosing a basis.
+This is the promise of Chapter 1 kept: the correspondence \( \elem{v} \mapsto \coord{\elem{v}}{\cB} \) from @thm-coordinates-linear is an isomorphism. Its practical meaning is the slogan behind the rest of this chapter: **any computation with sums and multiples in an \( n \)-dimensional space can be done with columns in \( F^n \)**, at the price of choosing a basis.
 
 ::: {#exm-classify-by-dimension}
 [Sorting Spaces by Dimension]
@@ -212,7 +212,7 @@ Is \( M_2(\nR) \) isomorphic to \( \nR[x]_{\le 3} \)? Is it isomorphic to \( \nR
 
 ## One-sided inverses
 
-To know that \( T \) is invertible with inverse \( S \), the definition asks for two equations, \( ST = \id \) and \( TS = \id \). Often only one is easy to check. When is one enough? Not always: @exm-differentiation-integration-one-sided shows that it is not enough for operators on infinite-dimensional spaces. And it fails between spaces of different dimension: for \( T \colon \nR^2 \to \nR^3 \), \( (x, y) \mapsto (x, y, 0) \), and \( S \colon \nR^3 \to \nR^2 \), \( (x, y, z) \mapsto (x, y) \), we have \( ST = \id_{\nR^2} \) but \( TS(0, 0, 1) = \0 \), so \( TS \neq \id_{\nR^3} \). What survives is exactly the case that looks like "square":
+To know that \( T \) is invertible with inverse \( S \), the definition asks for two equations, \( ST = \id \) and \( TS = \id \). Often only one is easy to check. When is one enough? Not always: @exm-differentiation-integration-one-sided shows that it is not enough for operators on infinite-dimensional spaces. And it fails between spaces of different dimension: for \( T \colon \nR^2 \to \nR^3 \), \( (x, y) \mapsto (x, y, 0) \), and \( S \colon \nR^3 \to \nR^2 \), \( (x, y, z) \mapsto (x, y) \), we have \( ST = \id_{\nR^2} \) but \( TS(0, 0, 1) = \cvec{0} \), so \( TS \neq \id_{\nR^3} \). What survives is exactly the case that looks like "square":
 
 ::: {#thm-one-sided-inverse-maps}
 [One-Sided Inverses of Linear Maps]
@@ -221,11 +221,11 @@ Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \) with \(
 :::
 
 ::: {.idea}
-Without any dimension hypothesis, \( ST = \id_V \) already gives half of what we need: \( T \) must be injective, since \( S \) recovers \( \v \) from \( T\v \). The missing half, surjectivity, is exactly what the Rank–Nullity Theorem (@thm-rank-nullity) supplies for free when \( \dim V = \dim W \) is finite. Once \( T \) is known to be invertible, we cancel it: \( S = (ST)T^{-1} = T^{-1} \). So the one hypothesis the infinite-dimensional counterexamples violate, finite equal dimension, is spent on a single line: injective \( \imp \) surjective.
+Without any dimension hypothesis, \( ST = \id_V \) already gives half of what we need: \( T \) must be injective, since \( S \) recovers \( \elem{v} \) from \( T\elem{v} \). The missing half, surjectivity, is exactly what the Rank–Nullity Theorem (@thm-rank-nullity) supplies for free when \( \dim V = \dim W \) is finite. Once \( T \) is known to be invertible, we cancel it: \( S = (ST)T^{-1} = T^{-1} \). So the one hypothesis the infinite-dimensional counterexamples violate, finite equal dimension, is spent on a single line: injective \( \imp \) surjective.
 :::
 
 ::: {.proof}
-Suppose \( ST = \id_V \), and let \( \v \in \ker T \). Then \( \v = \id_V\v = S(T\v) = S\0 = \0 \), since \( S \) is linear. So \( \ker T = \{\0\} \), and \( T \) is injective by @thm-injective-iff-trivial-kernel. Since \( V \) and \( W \) are finite-dimensional with \( \dim V = \dim W \), @cor-rank-nullity-consequences shows that \( T \) is also surjective. Hence \( T \) is bijective, and by @thm-inverse-is-linear it has a linear inverse \( T^{-1} \in \Lin{W, V} \). By @thm-composition-linear (b) and (c),
+Suppose \( ST = \id_V \), and let \( \elem{v} \in \ker T \). Then \( \elem{v} = \id_V\elem{v} = S(T\elem{v}) = S\elem{0} = \elem{0} \), since \( S \) is linear. So \( \ker T = \{\elem{0}\} \), and \( T \) is injective by @thm-injective-iff-trivial-kernel. Since \( V \) and \( W \) are finite-dimensional with \( \dim V = \dim W \), @cor-rank-nullity-consequences shows that \( T \) is also surjective. Hence \( T \) is bijective, and by @thm-inverse-is-linear it has a linear inverse \( T^{-1} \in \Lin{W, V} \). By @thm-composition-linear (b) and (c),
 \[
 S = S\,\id_W = S(TT^{-1}) = (ST)T^{-1} = \id_V T^{-1} = T^{-1} .
 \]
@@ -250,7 +250,7 @@ Let \( V \) be a **finite-dimensional** vector space over \( F \), and let \( T 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is invertible.
 2. \( T \) is injective.
-3. \( \ker T = \{\0\} \), that is, \( \nullity T = 0 \).
+3. \( \ker T = \{\elem{0}\} \), that is, \( \nullity T = 0 \).
 4. \( T \) is surjective.
 5. \( \rank T = \dim V \).
 6. There is \( S \in \Lin{V} \) with \( ST = \id_V \).
@@ -273,7 +273,7 @@ Nine conditions, but almost every arrow is a citation. The plan:
 ::: {.proof}
 **(a) \( \imp \) (b).** An invertible map is bijective (@thm-inverse-is-linear).
 
-**(b) \( \eqv \) (c).** This is @thm-injective-iff-trivial-kernel, and \( \ker T = \{\0\} \) is the same as \( \dim \ker T = 0 \).
+**(b) \( \eqv \) (c).** This is @thm-injective-iff-trivial-kernel, and \( \ker T = \{\elem{0}\} \) is the same as \( \dim \ker T = 0 \).
 
 **(b) \( \eqv \) (d).** Since \( T \) maps the finite-dimensional space \( V \) to a space of the same dimension, this is @cor-rank-nullity-consequences.
 
@@ -289,12 +289,12 @@ Nine conditions, but almost every arrow is a citation. The plan:
 
 **(i) \( \imp \) (h).** \( V \) has a basis by @cor-basis-existence, and by (i) its image is a basis.
 
-**(h) \( \imp \) (d).** Let \( (\v_1, \dots, \v_n) \) be a basis whose image \( (T\v_1, \dots, T\v_n) \) is a basis of \( V \). Each \( T\v_i \) lies in the subspace \( \im T \), so \( V = \Span(T\v_1, \dots, T\v_n) \subseteq \im T \) by @thm-span-subspace. Hence \( \im T = V \).
+**(h) \( \imp \) (d).** Let \( (\elem{v}_1, \dots, \elem{v}_n) \) be a basis whose image \( (T\elem{v}_1, \dots, T\elem{v}_n) \) is a basis of \( V \). Each \( T\elem{v}_i \) lies in the subspace \( \im T \), so \( V = \Span(T\elem{v}_1, \dots, T\elem{v}_n) \subseteq \im T \) by @thm-span-subspace. Hence \( \im T = V \).
 
 All nine conditions are equivalent. This proves the theorem.
 :::
 
-As with the matrix theorem, the list is a menu. To prove that an operator **is** invertible, pick the cheapest item, usually (c): take \( \v \) with \( T\v = \0 \) and show \( \v = \0 \). To prove that it is **not**, exhibit one non-zero vector in the kernel.
+As with the matrix theorem, the list is a menu. To prove that an operator **is** invertible, pick the cheapest item, usually (c): take \( \elem{v} \) with \( T\elem{v} = \elem{0} \) and show \( \elem{v} = \elem{0} \). To prove that it is **not**, exhibit one non-zero vector in the kernel.
 
 ::: {#exm-invertible-operator-by-kernel}
 [Invertibility Without Solving Equations]
@@ -452,7 +452,7 @@ By @thm-isomorphic-iff-same-dimension, in each case we compare dimensions over \
 ::: {.solution}
 (a) The inverse \( (ST)^{-1} \) lies in \( \Lin{V} \) (@thm-inverse-is-linear), and \( (ST)(ST)^{-1} = \id_V = (ST)^{-1}(ST) \). By associativity (@thm-composition-linear (b)), \( S\bigl(T(ST)^{-1}\bigr) = \id_V \) and \( \bigl((ST)^{-1}S\bigr)T = \id_V \). By @thm-invertible-operator-tfae, (g) \( \imp \) (a) applied to \( S \) with right inverse \( T(ST)^{-1} \) shows that \( S \) is invertible, and (f) \( \imp \) (a) applied to \( T \) with left inverse \( (ST)^{-1}S \) shows that \( T \) is invertible. Then \( TS \) is a composition of isomorphisms, hence an isomorphism by @thm-isomorphic-equivalence-relation.
 
-(b) Let \( S = L \) and \( T = R \) be the left and right shifts of @exm-differentiation-integration-one-sided. Then \( ST = LR = \id \), which is invertible. But \( L \) is not injective and \( R \) is not surjective, so neither is invertible, and \( TS = RL \) sends \( (1, 0, 0, \dots) \) to \( \0 \), so it is not injective and not invertible. The proof of (a) breaks at the appeal to @thm-invertible-operator-tfae, which needs finite dimension.
+(b) Let \( S = L \) and \( T = R \) be the left and right shifts of @exm-differentiation-integration-one-sided. Then \( ST = LR = \id \), which is invertible. But \( L \) is not injective and \( R \) is not surjective, so neither is invertible, and \( TS = RL \) sends \( (1, 0, 0, \dots) \) to \( \elem{0} \), so it is not injective and not invertible. The proof of (a) breaks at the appeal to @thm-invertible-operator-tfae, which needs finite dimension.
 :::
 
 ::: {#exr-isomorphisms-c2}

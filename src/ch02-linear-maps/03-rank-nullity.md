@@ -59,49 +59,49 @@ Let \( V \) be a **finite-dimensional** vector space, let \( W \) be any vector 
     \node[lab] at (0.35,3.1) {$V$};
     \draw[thick, dashed, rounded corners=4pt] (0.3,0.3) rectangle (1.9,2.7);
     \node[lab] at (1.1,2.45) {$\ker T$};
-    \node[lab] at (1.1,1.4) {$\u_1, \dots, \u_k$};
-    \node[lab] at (3.0,1.4) {$\v_1, \dots, \v_r$};
+    \node[lab] at (1.1,1.4) {$\elem{u}_1, \dots, \elem{u}_k$};
+    \node[lab] at (3.0,1.4) {$\elem{v}_1, \dots, \elem{v}_r$};
     \node[lab] at (3.0,2.45) {added};
     \draw[thick, rounded corners=6pt] (7,0) rectangle (11,3.4);
     \node[lab] at (10.65,3.1) {$W$};
     \draw[thick, dashed, rounded corners=4pt] (8.2,0.9) rectangle (10.6,2.7);
     \node[lab] at (9.4,2.45) {$\im T$};
-    \node[lab] at (9.4,1.5) {$T\v_1, \dots, T\v_r$};
-    \node[lab] at (7.7,0.45) {$\0$};
+    \node[lab] at (9.4,1.5) {$T\elem{v}_1, \dots, T\elem{v}_r$};
+    \node[lab] at (7.7,0.45) {$\elem{0}$};
     \draw[arr] (1.6,1.1) to[out=-30, in=180] (7.55,0.45);
     \draw[arr] (3.6,1.4) -- (8.3,1.5);
     \node[lab] at (5.5,1.8) {$T$};
-    \node[lab] at (4.9,0.25) {$T$ kills the $\u$'s};
+    \node[lab] at (4.9,0.25) {$T$ kills the $\elem{u}$'s};
 \end{tikzpicture}
 \end{center}
 
 ::: {.idea}
-The picture is the whole proof. The \( \u \)'s all go to \( \0 \); the \( \v \)'s carry everything else.
+The picture is the whole proof. The \( \elem{u} \)'s all go to \( \elem{0} \); the \( \elem{v} \)'s carry everything else.
 
-① Take a basis \( (\u_1, \dots, \u_k) \) of \( \ker T \), the smallest space in sight.
-② Extend it to a basis \( (\u_1, \dots, \u_k, \v_1, \dots, \v_r) \) of \( V \) (Basis Extension).
-③ **Big Claim:** \( (T\v_1, \dots, T\v_r) \) is a basis of \( \im T \). *Spanning:* apply \( T \) to a general vector of \( V \); the \( \u \)-terms die because they are in the kernel. *Independence:* the only way to use linearity is backwards, turning \( \sum b_jT\v_j = \0 \) into \( T(\sum b_j\v_j) = \0 \). Then \( \sum b_j\v_j \) is in the kernel, where the \( \u \)'s are a basis, and the big basis of \( V \) finishes it.
+① Take a basis \( (\elem{u}_1, \dots, \elem{u}_k) \) of \( \ker T \), the smallest space in sight.
+② Extend it to a basis \( (\elem{u}_1, \dots, \elem{u}_k, \elem{v}_1, \dots, \elem{v}_r) \) of \( V \) (Basis Extension).
+③ **Big Claim:** \( (T\elem{v}_1, \dots, T\elem{v}_r) \) is a basis of \( \im T \). *Spanning:* apply \( T \) to a general vector of \( V \); the \( \elem{u} \)-terms die because they are in the kernel. *Independence:* the only way to use linearity is backwards, turning \( \sum b_jT\elem{v}_j = \elem{0} \) into \( T(\sum b_j\elem{v}_j) = \elem{0} \). Then \( \sum b_j\elem{v}_j \) is in the kernel, where the \( \elem{u} \)'s are a basis, and the big basis of \( V \) finishes it.
 ④ Count: \( \dim V = k + r = \nullity T + \rank T \).
 
 This is the move of @thm-dimension-formula-subspace-dim: basis of the smallest space, extend, Big Claim, count. The new ingredient is that the Big Claim is about the **images** of the added vectors.
 :::
 
 ::: {.proof}
-**Step 1: bases.** By @thm-prop-kernel, \( \ker T \) is a subspace of \( V \). Since \( V \) is finite-dimensional, so is \( \ker T \) (@thm-subspace-dimension), and it has a basis \( (\u_1, \dots, \u_k) \) with \( k = \nullity T \) (@cor-basis-existence). This list is linearly independent in \( V \), so by the Basis Extension Theorem (@thm-basis-extension) there are \( \v_1, \dots, \v_r \in V \) such that \( (\u_1, \dots, \u_k, \v_1, \dots, \v_r) \) is a basis of \( V \). Thus \( \dim V = k + r \).
+**Step 1: bases.** By @thm-prop-kernel, \( \ker T \) is a subspace of \( V \). Since \( V \) is finite-dimensional, so is \( \ker T \) (@thm-subspace-dimension), and it has a basis \( (\elem{u}_1, \dots, \elem{u}_k) \) with \( k = \nullity T \) (@cor-basis-existence). This list is linearly independent in \( V \), so by the Basis Extension Theorem (@thm-basis-extension) there are \( \elem{v}_1, \dots, \elem{v}_r \in V \) such that \( (\elem{u}_1, \dots, \elem{u}_k, \elem{v}_1, \dots, \elem{v}_r) \) is a basis of \( V \). Thus \( \dim V = k + r \).
 
 **Step 2: the Big Claim.**
 
 ::: {.claim}
-The list \( (T\v_1, \dots, T\v_r) \) is a basis of \( \im T \).
+The list \( (T\elem{v}_1, \dots, T\elem{v}_r) \) is a basis of \( \im T \).
 
 ::: {.proof}
-*Spanning.* By @thm-image-spanned-by-basis-images applied to the basis of Step 1, \( \im T = \Span(T\u_1, \dots, T\u_k, T\v_1, \dots, T\v_r) \). Each \( T\u_i = \0 \), since \( \u_i \in \ker T \), and deleting a zero vector from a list does not change its span, because \( \0 \) lies in every span (@thm-span-absorb). Hence \( \im T = \Span(T\v_1, \dots, T\v_r) \).
+*Spanning.* By @thm-image-spanned-by-basis-images applied to the basis of Step 1, \( \im T = \Span(T\elem{u}_1, \dots, T\elem{u}_k, T\elem{v}_1, \dots, T\elem{v}_r) \). Each \( T\elem{u}_i = \elem{0} \), since \( \elem{u}_i \in \ker T \), and deleting a zero vector from a list does not change its span, because \( \elem{0} \) lies in every span (@thm-span-absorb). Hence \( \im T = \Span(T\elem{v}_1, \dots, T\elem{v}_r) \).
 
-*Independence.* Let \( b_1, \dots, b_r \in F \) satisfy \( b_1T\v_1 + \dots + b_rT\v_r = \0 \). By @thm-linear-combination, \( T(b_1\v_1 + \dots + b_r\v_r) = \0 \), so \( b_1\v_1 + \dots + b_r\v_r \in \ker T \). Since \( (\u_1, \dots, \u_k) \) spans \( \ker T \), there are \( a_1, \dots, a_k \in F \) with
+*Independence.* Let \( b_1, \dots, b_r \in F \) satisfy \( b_1T\elem{v}_1 + \dots + b_rT\elem{v}_r = \elem{0} \). By @thm-linear-combination, \( T(b_1\elem{v}_1 + \dots + b_r\elem{v}_r) = \elem{0} \), so \( b_1\elem{v}_1 + \dots + b_r\elem{v}_r \in \ker T \). Since \( (\elem{u}_1, \dots, \elem{u}_k) \) spans \( \ker T \), there are \( a_1, \dots, a_k \in F \) with
 \[
-b_1\v_1 + \dots + b_r\v_r = a_1\u_1 + \dots + a_k\u_k .
+b_1\elem{v}_1 + \dots + b_r\elem{v}_r = a_1\elem{u}_1 + \dots + a_k\elem{u}_k .
 \]
-Rearranging, \( (-a_1)\u_1 + \dots + (-a_k)\u_k + b_1\v_1 + \dots + b_r\v_r = \0 \). This is a combination of the basis \( (\u_1, \dots, \u_k, \v_1, \dots, \v_r) \) of \( V \), which is linearly independent, so all its coefficients are \( 0 \). In particular \( b_1 = \dots = b_r = 0 \). Hence \( (T\v_1, \dots, T\v_r) \) is linearly independent.
+Rearranging, \( (-a_1)\elem{u}_1 + \dots + (-a_k)\elem{u}_k + b_1\elem{v}_1 + \dots + b_r\elem{v}_r = \elem{0} \). This is a combination of the basis \( (\elem{u}_1, \dots, \elem{u}_k, \elem{v}_1, \dots, \elem{v}_r) \) of \( V \), which is linearly independent, so all its coefficients are \( 0 \). In particular \( b_1 = \dots = b_r = 0 \). Hence \( (T\elem{v}_1, \dots, T\elem{v}_r) \) is linearly independent.
 :::
 :::
 
@@ -112,9 +112,9 @@ Rearranging, \( (-a_1)\u_1 + \dots + (-a_k)\u_k + b_1\v_1 + \dots + b_r\v_r = \0
 as claimed.
 :::
 
-The proof reads correctly when \( k = 0 \) (injective \( T \): the \( \v \)'s are a basis of \( V \)) and when \( r = 0 \) (\( \ker T = V \): the claim says \( \im T \) has the empty basis). Notice what was **not** used: nothing about \( W \) beyond its being a vector space. The theorem counts only in the domain.
+The proof reads correctly when \( k = 0 \) (injective \( T \): the \( \elem{v} \)'s are a basis of \( V \)) and when \( r = 0 \) (\( \ker T = V \): the claim says \( \im T \) has the empty basis). Notice what was **not** used: nothing about \( W \) beyond its being a vector space. The theorem counts only in the domain.
 
-Applied to the matrix map \( T_\A \colon F^n \to F^m \), the theorem says \( \nullity T_\A + \rank T_\A = n \). In particular, **the solutions of a homogeneous system \( \A\x = \0 \) in \( n \) unknowns form a subspace of dimension \( n - \rank T_\A \)**, whatever method is used to find the rank. Chapter 3 proves this equation a second way, by counting the free and pivot columns of a reduced matrix; here we counted basis vectors, and no row operation appeared.
+Applied to the matrix map \( T_\A \colon F^n \to F^m \), the theorem says \( \nullity T_\A + \rank T_\A = n \). In particular, **the solutions of a homogeneous system \( \A\cvec{x} = \cvec{0} \) in \( n \) unknowns form a subspace of dimension \( n - \rank T_\A \)**, whatever method is used to find the rank. Chapter 3 proves this equation a second way, by counting the free and pivot columns of a reduced matrix; here we counted basis vectors, and no row operation appeared.
 
 In the online version you can test the count on any matrix map.
 
@@ -151,7 +151,7 @@ Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), and le
 :::
 
 ::: {.proof}
-(a) By @thm-injective-iff-trivial-kernel, \( T \) is injective if and only if \( \ker T = \{\0\} \). A finite-dimensional space is \( \{\0\} \) exactly when its dimension is \( 0 \), because the empty list is a basis of \( \{\0\} \) and a basis of length \( 0 \) spans only \( \{\0\} \). So \( T \) is injective if and only if \( \nullity T = 0 \), which by @thm-rank-nullity means \( \rank T = \dim V \).
+(a) By @thm-injective-iff-trivial-kernel, \( T \) is injective if and only if \( \ker T = \{\elem{0}\} \). A finite-dimensional space is \( \{\elem{0}\} \) exactly when its dimension is \( 0 \), because the empty list is a basis of \( \{\elem{0}\} \) and a basis of length \( 0 \) spans only \( \{\elem{0}\} \). So \( T \) is injective if and only if \( \nullity T = 0 \), which by @thm-rank-nullity means \( \rank T = \dim V \).
 
 (b) If \( T \) is surjective, then \( \im T = W \) (@thm-prop-image), so \( \rank T = \dim W \). Conversely, if \( \rank T = \dim W \), then \( \im T \) is a subspace of \( W \) of the same dimension, so \( \im T = W \) by @thm-dim-impl-eq, and \( T \) is surjective.
 
@@ -162,7 +162,7 @@ Let \( V \) and \( W \) be finite-dimensional vector spaces over \( F \), and le
 (e) If \( \dim V = \dim W \), then (a) and (b) have the same right-hand side, so \( T \) is injective if and only if it is surjective. Hence either property gives both, which is bijectivity; and bijective maps are injective by definition.
 :::
 
-Part (e) is the linear version of the pigeonhole principle for finite sets (@thm-finite-injective-iff-surjective), with dimension in place of the number of elements. It is a **count instead of check**: to show that a map between spaces of the same finite dimension is bijective, check **only** the kernel, usually the easier half, and let the count supply surjectivity. For \( T_\A \) with \( \A \) square, it says that if \( \A\x = \0 \) has only the trivial solution then \( \A\x = \b \) is solvable for every \( \b \); Chapter 3 puts that equivalence at the center of its account of square systems. Parts (c) and (d) are the linear version of "no injection from a bigger finite set into a smaller one, and no surjection the other way".
+Part (e) is the linear version of the pigeonhole principle for finite sets (@thm-finite-injective-iff-surjective), with dimension in place of the number of elements. It is a **count instead of check**: to show that a map between spaces of the same finite dimension is bijective, check **only** the kernel, usually the easier half, and let the count supply surjectivity. For \( T_\A \) with \( \A \) square, it says that if \( \A\cvec{x} = \cvec{0} \) has only the trivial solution then \( \A\cvec{x} = \cvec{b} \) is solvable for every \( \cvec{b} \); Chapter 3 puts that equivalence at the center of its account of square systems. Parts (c) and (d) are the linear version of "no injection from a bigger finite set into a smaller one, and no surjection the other way".
 
 ::: {.warning}
 **Both finiteness and equal dimension are needed.** Rank–Nullity requires \( V \) to be finite-dimensional; \( W \) may be anything, as for the inclusion \( \nR[x]_{\le 2} \to \nR[x] \), with nullity \( 0 \) and rank \( 3 \). Part (e) fails when the spaces are infinite-dimensional, even for an operator \( V \to V \): the right shift \( R \) on \( F^{\nN} \) is injective but not surjective, and the left shift \( L \) is surjective but not injective (@exm-shift-kernel-image). And the hypothesis \( \dim V = \dim W \) cannot be dropped: \( T(x, y) = (2x - y,\ x + y,\ x - y) \) from \( \nR^2 \) to \( \nR^3 \) is injective but not surjective.
@@ -203,7 +203,7 @@ Hence find the cubic that rises from \( 0 \) at \( x = 0 \) to \( 1 \) at \( x =
 ::: {.solution}
 Define \( T \colon \nR[x]_{\le 3} \to \nR^4 \) by \( T(p) = \bigl(p(0),\ p(1),\ p'(0),\ p'(1)\bigr) \). Each entry is linear in \( p \): evaluation respects sums and scalar multiples (@thm-evaluation-respects-operations), and so does differentiation (@exm-differentiation). Hence \( T \) is linear by @thm-equivalent-condition.
 
-*Kernel.* Let \( p = c_0 + c_1x + c_2x^2 + c_3x^3 \) with \( T(p) = \0 \). Then \( p(0) = c_0 = 0 \) and \( p'(0) = c_1 = 0 \). So \( p = c_2x^2 + c_3x^3 \), and the remaining conditions read
+*Kernel.* Let \( p = c_0 + c_1x + c_2x^2 + c_3x^3 \) with \( T(p) = \cvec{0} \). Then \( p(0) = c_0 = 0 \) and \( p'(0) = c_1 = 0 \). So \( p = c_2x^2 + c_3x^3 \), and the remaining conditions read
 \[
 p(1) = c_2 + c_3 = 0, \qquad p'(1) = 2c_2 + 3c_3 = 0 .
 \]
@@ -282,7 +282,7 @@ For each map, find a basis of the kernel and a basis of the image, and verify th
 :::
 
 ::: {.solution}
-(a) \( T \) is linear by @thm-evaluation-respects-operations. *Kernel:* for \( p = a_0 + a_1x + a_2x^2 + a_3x^3 \), \( T(p) = \0 \) means \( a_0 = 0 \) and \( a_1 + a_2 + a_3 = 0 \), that is, \( p = a_2(x^2 - x) + a_3(x^3 - x) \). The list \( (x^2 - x, x^3 - x) \) spans \( \ker T \), and it is independent by @thm-distinct-degrees-independent, so it is a basis. *Image:* \( T(1) = (1, 1) \) and \( T(x) = (0, 1) \) are independent, so they span a \( 2 \)-dimensional subspace of \( \nR^2 \), which is \( \nR^2 \) (@thm-dim-impl-eq). So \( \im T = \nR^2 \) with basis \( ((1, 1), (0, 1)) \). Hence \( 2 + 2 = 4 = \dim \nR[x]_{\le 3} \).
+(a) \( T \) is linear by @thm-evaluation-respects-operations. *Kernel:* for \( p = a_0 + a_1x + a_2x^2 + a_3x^3 \), \( T(p) = \cvec{0} \) means \( a_0 = 0 \) and \( a_1 + a_2 + a_3 = 0 \), that is, \( p = a_2(x^2 - x) + a_3(x^3 - x) \). The list \( (x^2 - x, x^3 - x) \) spans \( \ker T \), and it is independent by @thm-distinct-degrees-independent, so it is a basis. *Image:* \( T(1) = (1, 1) \) and \( T(x) = (0, 1) \) are independent, so they span a \( 2 \)-dimensional subspace of \( \nR^2 \), which is \( \nR^2 \) (@thm-dim-impl-eq). So \( \im T = \nR^2 \) with basis \( ((1, 1), (0, 1)) \). Hence \( 2 + 2 = 4 = \dim \nR[x]_{\le 3} \).
 
 (b) \( T \) is linear because the transpose is (@exm-trace-matrices). *Kernel:* \( \A + \A\tp = 0 \) means \( a_{11} = a_{22} = 0 \) and \( a_{21} = -a_{12} \), so \( \ker T = \Span(\E_{12} - \E_{21}) \), with basis \( (\E_{12} - \E_{21}) \). *Image:* each \( \A + \A\tp \) is symmetric, since \( (\A + \A\tp)\tp = \A\tp + \A \), and each symmetric \( \B \) equals \( T(\tfrac12 \B) \). So \( \im T \) is the space of symmetric matrices, with basis \( (\E_{11}, \E_{22}, \E_{12} + \E_{21}) \) (as in @exr-kernel-image-b2). Hence \( 1 + 3 = 4 = \dim M_2(\nR) \).
 :::
@@ -325,7 +325,7 @@ The polynomials \( (x - 1)(x - 2) \), \( x(x - 1)(x - 2) \) and \( x^2(x - 1)(x 
 ::: {#exr-rank-nullity-c1}
 [C1: A Lower Bound for the Rank of a Composite]
 
-Let \( U \) and \( V \) be finite-dimensional, let \( W \) be a vector space, all over \( F \), and let \( T \colon U \to V \) and \( S \colon V \to W \) be linear. Write \( ST \) for the composite \( S \circ T \), which is linear (see the note before @exr-kernel-image-c1). Let \( S' \colon \im T \to W \) be the restriction of \( S \) to \( \im T \), that is, \( S'(\v) = S(\v) \) for \( \v \in \im T \).
+Let \( U \) and \( V \) be finite-dimensional, let \( W \) be a vector space, all over \( F \), and let \( T \colon U \to V \) and \( S \colon V \to W \) be linear. Write \( ST \) for the composite \( S \circ T \), which is linear (see the note before @exr-kernel-image-c1). Let \( S' \colon \im T \to W \) be the restriction of \( S \) to \( \im T \), that is, \( S'(\elem{v}) = S(\elem{v}) \) for \( \elem{v} \in \im T \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( S' \) is linear, that \( \im S' = \im(ST) \) and that \( \ker S' = \ker S \cap \im T \).
@@ -337,7 +337,7 @@ Let \( U \) and \( V \) be finite-dimensional, let \( W \) be a vector space, al
 :::
 
 ::: {.solution}
-(a) \( S' \) satisfies (LT1) and (LT2) because \( S \) does and \( \im T \) is a subspace (@thm-prop-image) with the operations of \( V \). A vector \( \w \) lies in \( \im S' \) exactly when \( \w = S(\v) \) with \( \v = T(\u) \) for some \( \u \in U \), that is, when \( \w = ST(\u) \); so \( \im S' = \im(ST) \). A vector \( \v \in \im T \) lies in \( \ker S' \) exactly when \( S(\v) = \0 \); so \( \ker S' = \ker S \cap \im T \).
+(a) \( S' \) satisfies (LT1) and (LT2) because \( S \) does and \( \im T \) is a subspace (@thm-prop-image) with the operations of \( V \). A vector \( \elem{w} \) lies in \( \im S' \) exactly when \( \elem{w} = S(\elem{v}) \) with \( \elem{v} = T(\elem{u}) \) for some \( \elem{u} \in U \), that is, when \( \elem{w} = ST(\elem{u}) \); so \( \im S' = \im(ST) \). A vector \( \elem{v} \in \im T \) lies in \( \ker S' \) exactly when \( S(\elem{v}) = \elem{0} \); so \( \ker S' = \ker S \cap \im T \).
 
 (b) \( \im T \) is finite-dimensional with \( \dim \im T = \rank T \), since \( U \) is finite-dimensional (@thm-image-spanned-by-basis-images). By @thm-rank-nullity applied to \( S' \colon \im T \to W \) and by (a),
 \[
@@ -366,7 +366,7 @@ Let \( V \) be finite-dimensional and \( T \colon V \to V \) linear with \( \ker
 ::: {.solution}
 (a) By @thm-rank-nullity, \( \dim V = \nullity T + \rank T = \dim \ker T + \dim \im T = 2\dim \im T \), which is even.
 
-(b) On \( \nR^2 \), let \( T(x, y) = (y, 0) \). Then \( T(x, y) = \0 \) exactly when \( y = 0 \), so \( \ker T \) is the \( x \)-axis; and the outputs \( (y, 0) \) fill the \( x \)-axis, so \( \im T \) is the \( x \)-axis too. On \( \nR^4 \), let \( T(x_1, x_2, x_3, x_4) = (x_2, 0, x_4, 0) \). Its kernel is \( \{ x_2 = x_4 = 0 \} = \Span(\e_1, \e_3) \), and its image is \( \{ (a, 0, b, 0) \} = \Span(\e_1, \e_3) \). Both maps are matrix maps, hence linear.
+(b) On \( \nR^2 \), let \( T(x, y) = (y, 0) \). Then \( T(x, y) = \cvec{0} \) exactly when \( y = 0 \), so \( \ker T \) is the \( x \)-axis; and the outputs \( (y, 0) \) fill the \( x \)-axis, so \( \im T \) is the \( x \)-axis too. On \( \nR^4 \), let \( T(x_1, x_2, x_3, x_4) = (x_2, 0, x_4, 0) \). Its kernel is \( \{ x_2 = x_4 = 0 \} = \Span(\cvec{e}_1, \cvec{e}_3) \), and its image is \( \{ (a, 0, b, 0) \} = \Span(\cvec{e}_1, \cvec{e}_3) \). Both maps are matrix maps, hence linear.
 
 (c) No. By (a), \( \dim V \) would be even, but \( \dim \nR^3 = 3 \).
 :::
