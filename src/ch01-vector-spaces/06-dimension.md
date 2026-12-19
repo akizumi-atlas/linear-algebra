@@ -20,23 +20,23 @@ A basis is independent **and** spanning, and the goal follows from a single ineq
 
 ## The Steinitz Exchange Theorem
 
-Why should an independent list be no longer than a spanning list? In \( \nR^2 \) the spanning list \( (\e_1, \e_2) \) has length 2, and three vectors in the plane always satisfy a linear relation, but "the plane is two-dimensional" is what we are trying to define, so we cannot use it. The idea is instead to feed the independent vectors into the spanning list one at a time, pushing out one spanning vector each time, while keeping the list spanning. If the independent vectors outnumbered the spanning ones, we would run out of vectors to push out.
+Why should an independent list be no longer than a spanning list? In \( \nR^2 \) the spanning list \( (\cvec{e}_1, \cvec{e}_2) \) has length 2, and three vectors in the plane always satisfy a linear relation, but "the plane is two-dimensional" is what we are trying to define, so we cannot use it. The idea is instead to feed the independent vectors into the spanning list one at a time, pushing out one spanning vector each time, while keeping the list spanning. If the independent vectors outnumbered the spanning ones, we would run out of vectors to push out.
 
 ::: {#thm-steinitz}
 [Steinitz Exchange Theorem]
 
-Let \( V \) be a vector space over \( F \). Suppose that \( (\u_1, \dots, \u_m) \) is a **linearly independent** list in \( V \) and that \( (\w_1, \dots, \w_n) \) is a list that **spans** \( V \). Then
+Let \( V \) be a vector space over \( F \). Suppose that \( (\elem{u}_1, \dots, \elem{u}_m) \) is a **linearly independent** list in \( V \) and that \( (\elem{w}_1, \dots, \elem{w}_n) \) is a list that **spans** \( V \). Then
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( m \le n \), and
-2. after renumbering \( \w_1, \dots, \w_n \) suitably, the list \( (\u_1, \dots, \u_m, \w_{m+1}, \dots, \w_n) \) spans \( V \).
+2. after renumbering \( \elem{w}_1, \dots, \elem{w}_n \) suitably, the list \( (\elem{u}_1, \dots, \elem{u}_m, \elem{w}_{m+1}, \dots, \elem{w}_n) \) spans \( V \).
 :::
 :::
 
-In words: an independent list is at most as long as a spanning list, and the independent vectors can **replace** \( m \) of the spanning vectors without losing the spanning property. "Renumbering" means listing the \( \w \)'s in a different order; which \( \w \)'s get replaced depends on the \( \u \)'s.
+In words: an independent list is at most as long as a spanning list, and the independent vectors can **replace** \( m \) of the spanning vectors without losing the spanning property. "Renumbering" means listing the \( \elem{w} \)'s in a different order; which \( \elem{w} \)'s get replaced depends on the \( \elem{u} \)'s.
 
 ::: {.idea}
-Picture a row of \( n \) slots holding \( \w_1, \dots, \w_n \); the row spans \( V \). We push \( \u_1 \) into the row and push one \( \w \) out, then \( \u_2 \), and so on, keeping the row spanning after every exchange. Here is the picture for \( m = 3 \), \( n = 4 \), with the \( \w \)'s numbered in the order they leave.
+Picture a row of \( n \) slots holding \( \elem{w}_1, \dots, \elem{w}_n \); the row spans \( V \). We push \( \elem{u}_1 \) into the row and push one \( \elem{w} \) out, then \( \elem{u}_2 \), and so on, keeping the row spanning after every exchange. Here is the picture for \( m = 3 \), \( n = 4 \), with the \( \elem{w} \)'s numbered in the order they leave.
 
 \begin{center}
 \begin{tikzpicture}[x=1.3cm, y=1.05cm,
@@ -45,41 +45,41 @@ Picture a row of \( n \) slots holding \( \w_1, \dots, \w_n \); the row spans \(
   \foreach \row/\k in {0/0, 1/1, 2/2, 3/3} {
     \node[anchor=east] at (-0.5, -\row) {after $\k$};
   }
-  \node[slot] at (0,0) {$\w_1$}; \node[slot] at (1,0) {$\w_2$}; \node[slot] at (2,0) {$\w_3$}; \node[slot] at (3,0) {$\w_4$};
-  \node[uslot] at (0,-1) {$\u_1$}; \node[slot] at (1,-1) {$\w_2$}; \node[slot] at (2,-1) {$\w_3$}; \node[slot] at (3,-1) {$\w_4$};
-  \node[uslot] at (0,-2) {$\u_1$}; \node[uslot] at (1,-2) {$\u_2$}; \node[slot] at (2,-2) {$\w_3$}; \node[slot] at (3,-2) {$\w_4$};
-  \node[uslot] at (0,-3) {$\u_1$}; \node[uslot] at (1,-3) {$\u_2$}; \node[uslot] at (2,-3) {$\u_3$}; \node[slot] at (3,-3) {$\w_4$};
+  \node[slot] at (0,0) {$\elem{w}_1$}; \node[slot] at (1,0) {$\elem{w}_2$}; \node[slot] at (2,0) {$\elem{w}_3$}; \node[slot] at (3,0) {$\elem{w}_4$};
+  \node[uslot] at (0,-1) {$\elem{u}_1$}; \node[slot] at (1,-1) {$\elem{w}_2$}; \node[slot] at (2,-1) {$\elem{w}_3$}; \node[slot] at (3,-1) {$\elem{w}_4$};
+  \node[uslot] at (0,-2) {$\elem{u}_1$}; \node[uslot] at (1,-2) {$\elem{u}_2$}; \node[slot] at (2,-2) {$\elem{w}_3$}; \node[slot] at (3,-2) {$\elem{w}_4$};
+  \node[uslot] at (0,-3) {$\elem{u}_1$}; \node[uslot] at (1,-3) {$\elem{u}_2$}; \node[uslot] at (2,-3) {$\elem{u}_3$}; \node[slot] at (3,-3) {$\elem{w}_4$};
   \foreach \row/\k in {1/1, 2/2, 3/3} {
-    \node[anchor=west] at (3.7, -\row) {$\u_{\k}$ in, $\w_{\k}$ out};
+    \node[anchor=west] at (3.7, -\row) {$\elem{u}_{\k}$ in, $\elem{w}_{\k}$ out};
   }
   \node[anchor=west] at (3.7, 0) {spans $V$};
   \node at (1.5, -3.8) {every row spans $V$};
 \end{tikzpicture}
 \end{center}
 
-Which \( \w \) may leave? Write the incoming \( \u_{k+1} \) as a combination of the current row. Any \( \w \) with a **non-zero** coefficient can be solved for, so it lies in the span of the other entries together with \( \u_{k+1} \), and removing it costs nothing. Such a \( \w \) must exist: otherwise \( \u_{k+1} \) would be a combination of \( \u_1, \dots, \u_k \) alone, which independence forbids. In particular, while \( \u \)'s remain to be inserted, a \( \w \) remains to be removed, and that is why \( m \le n \).
+Which \( \elem{w} \) may leave? Write the incoming \( \elem{u}_{k+1} \) as a combination of the current row. Any \( \elem{w} \) with a **non-zero** coefficient can be solved for, so it lies in the span of the other entries together with \( \elem{u}_{k+1} \), and removing it costs nothing. Such a \( \elem{w} \) must exist: otherwise \( \elem{u}_{k+1} \) would be a combination of \( \elem{u}_1, \dots, \elem{u}_k \) alone, which independence forbids. In particular, while \( \elem{u} \)'s remain to be inserted, a \( \elem{w} \) remains to be removed, and that is why \( m \le n \).
 
 *Step roadmap.* Induction on the number \( k \) of exchanges, with the invariant
 
-> \( P(k) \): \( k \le n \), and after renumbering the \( \w \)'s, the list \( (\u_1, \dots, \u_k, \w_{k+1}, \dots, \w_n) \) spans \( V \).
+> \( P(k) \): \( k \le n \), and after renumbering the \( \elem{w} \)'s, the list \( (\elem{u}_1, \dots, \elem{u}_k, \elem{w}_{k+1}, \dots, \elem{w}_n) \) spans \( V \).
 
-**Step 1** is the base case \( k = 0 \). **Step 2** writes \( \u_{k+1} \) in the current list. **Step 3** is the Claim that some remaining \( \w \) has a non-zero coefficient. **Step 4** exchanges that \( \w \) for \( \u_{k+1} \) and checks the span.
+**Step 1** is the base case \( k = 0 \). **Step 2** writes \( \elem{u}_{k+1} \) in the current list. **Step 3** is the Claim that some remaining \( \elem{w} \) has a non-zero coefficient. **Step 4** exchanges that \( \elem{w} \) for \( \elem{u}_{k+1} \) and checks the span.
 :::
 
 ::: {.proof}
 We prove \( P(k) \) for \( k = 0, 1, \dots, m \) by induction on \( k \). The case \( k = m \) is the theorem.
 
-**Step 1 (base case).** For \( k = 0 \) the list in \( P(0) \) is \( (\w_1, \dots, \w_n) \), which spans \( V \) by hypothesis, and \( 0 \le n \). So \( P(0) \) holds.
+**Step 1 (base case).** For \( k = 0 \) the list in \( P(0) \) is \( (\elem{w}_1, \dots, \elem{w}_n) \), which spans \( V \) by hypothesis, and \( 0 \le n \). So \( P(0) \) holds.
 
-**Step 2.** Let \( 0 \le k < m \) and suppose \( P(k) \) holds. Renumber the \( \w \)'s as \( P(k) \) allows, so that
+**Step 2.** Let \( 0 \le k < m \) and suppose \( P(k) \) holds. Renumber the \( \elem{w} \)'s as \( P(k) \) allows, so that
 \[
-L_k = (\u_1, \dots, \u_k, \w_{k+1}, \dots, \w_n)
+L_k = (\elem{u}_1, \dots, \elem{u}_k, \elem{w}_{k+1}, \dots, \elem{w}_n)
 \]
-spans \( V \). Since \( k < m \), the vector \( \u_{k+1} \) exists, and \( \u_{k+1} \in V = \Span(L_k) \). Hence there are scalars \( a_1, \dots, a_k, b_{k+1}, \dots, b_n \in F \) with
+spans \( V \). Since \( k < m \), the vector \( \elem{u}_{k+1} \) exists, and \( \elem{u}_{k+1} \in V = \Span(L_k) \). Hence there are scalars \( a_1, \dots, a_k, b_{k+1}, \dots, b_n \in F \) with
 \[
-\u_{k+1} = a_1\u_1 + \dots + a_k\u_k + b_{k+1}\w_{k+1} + \dots + b_n\w_n. \tag{$\ast$}
+\elem{u}_{k+1} = a_1\elem{u}_1 + \dots + a_k\elem{u}_k + b_{k+1}\elem{w}_{k+1} + \dots + b_n\elem{w}_n. \tag{$\ast$}
 \]
-(If \( k = n \), the list \( L_k \) contains no \( \w \)'s and the second group of terms is empty.)
+(If \( k = n \), the list \( L_k \) contains no \( \elem{w} \)'s and the second group of terms is empty.)
 
 **Step 3.**
 
@@ -88,34 +88,34 @@ We have \( k + 1 \le n \), and \( b_j \ne 0 \) for some \( j \) with \( k + 1 \l
 :::
 
 ::: {.proof}
-Suppose not. Then either \( k = n \), so that there are no \( b \)'s at all, or \( k < n \) and \( b_{k+1} = \dots = b_n = 0 \). In both cases \( (\ast) \) reads \( \u_{k+1} = a_1\u_1 + \dots + a_k\u_k \). Therefore
+Suppose not. Then either \( k = n \), so that there are no \( b \)'s at all, or \( k < n \) and \( b_{k+1} = \dots = b_n = 0 \). In both cases \( (\ast) \) reads \( \elem{u}_{k+1} = a_1\elem{u}_1 + \dots + a_k\elem{u}_k \). Therefore
 \[
-a_1\u_1 + \dots + a_k\u_k + (-1)\u_{k+1} + 0\u_{k+2} + \dots + 0\u_m = \0
+a_1\elem{u}_1 + \dots + a_k\elem{u}_k + (-1)\elem{u}_{k+1} + 0\elem{u}_{k+2} + \dots + 0\elem{u}_m = \elem{0}
 \]
-is a linear relation among \( \u_1, \dots, \u_m \) in which the coefficient of \( \u_{k+1} \) is \( -1 \ne 0 \). This contradicts the linear independence of \( (\u_1, \dots, \u_m) \). Hence there is at least one \( \w \) in \( L_k \), so \( k + 1 \le n \), and some \( b_j \) with \( j \ge k + 1 \) is non-zero.
+is a linear relation among \( \elem{u}_1, \dots, \elem{u}_m \) in which the coefficient of \( \elem{u}_{k+1} \) is \( -1 \ne 0 \). This contradicts the linear independence of \( (\elem{u}_1, \dots, \elem{u}_m) \). Hence there is at least one \( \elem{w} \) in \( L_k \), so \( k + 1 \le n \), and some \( b_j \) with \( j \ge k + 1 \) is non-zero.
 :::
 
-**Step 4.** Renumber \( \w_{k+1}, \dots, \w_n \) among themselves so that \( b_{k+1} \ne 0 \). This only changes the order of entries of \( L_k \), so \( L_k \) still spans \( V \) (the span of a list does not depend on the order of its entries), and \( (\ast) \) still holds with the coefficients renumbered in the same way. Put
+**Step 4.** Renumber \( \elem{w}_{k+1}, \dots, \elem{w}_n \) among themselves so that \( b_{k+1} \ne 0 \). This only changes the order of entries of \( L_k \), so \( L_k \) still spans \( V \) (the span of a list does not depend on the order of its entries), and \( (\ast) \) still holds with the coefficients renumbered in the same way. Put
 \[
-L_{k+1} = (\u_1, \dots, \u_{k+1}, \w_{k+2}, \dots, \w_n).
+L_{k+1} = (\elem{u}_1, \dots, \elem{u}_{k+1}, \elem{w}_{k+2}, \dots, \elem{w}_n).
 \]
-Since \( b_{k+1} \ne 0 \), the scalar \( b_{k+1}^{-1} \) exists, and solving \( (\ast) \) for \( \w_{k+1} \) gives
+Since \( b_{k+1} \ne 0 \), the scalar \( b_{k+1}^{-1} \) exists, and solving \( (\ast) \) for \( \elem{w}_{k+1} \) gives
 \[
-\w_{k+1} = b_{k+1}^{-1}\big( \u_{k+1} - a_1\u_1 - \dots - a_k\u_k - b_{k+2}\w_{k+2} - \dots - b_n\w_n \big).
+\elem{w}_{k+1} = b_{k+1}^{-1}\big( \elem{u}_{k+1} - a_1\elem{u}_1 - \dots - a_k\elem{u}_k - b_{k+2}\elem{w}_{k+2} - \dots - b_n\elem{w}_n \big).
 \]
-The right side is a combination of the entries of \( L_{k+1} \), so \( \w_{k+1} \in \Span(L_{k+1}) \). By @thm-span-absorb, inserting \( \w_{k+1} \) into \( L_{k+1} \) does not change the span:
+The right side is a combination of the entries of \( L_{k+1} \), so \( \elem{w}_{k+1} \in \Span(L_{k+1}) \). By @thm-span-absorb, inserting \( \elem{w}_{k+1} \) into \( L_{k+1} \) does not change the span:
 \[
-\Span(L_{k+1}) = \Span(\u_1, \dots, \u_{k+1}, \w_{k+1}, \w_{k+2}, \dots, \w_n).
+\Span(L_{k+1}) = \Span(\elem{u}_1, \dots, \elem{u}_{k+1}, \elem{w}_{k+1}, \elem{w}_{k+2}, \dots, \elem{w}_n).
 \]
 The list on the right contains every entry of \( L_k \), so its span is a subspace containing all entries of \( L_k \), and hence contains \( \Span(L_k) = V \) by @thm-span-subspace. Therefore \( \Span(L_{k+1}) = V \). Together with \( k + 1 \le n \) from the Claim, this is \( P(k + 1) \).
 
-By induction, \( P(m) \) holds: \( m \le n \), and after renumbering the \( \w \)'s, \( (\u_1, \dots, \u_m, \w_{m+1}, \dots, \w_n) \) spans \( V \). This proves the theorem.
+By induction, \( P(m) \) holds: \( m \le n \), and after renumbering the \( \elem{w} \)'s, \( (\elem{u}_1, \dots, \elem{u}_m, \elem{w}_{m+1}, \dots, \elem{w}_n) \) spans \( V \). This proves the theorem.
 :::
 
 Part (a) is the inequality our goal needed. Part (b), the exchange itself, is a bonus that we will spend later in this section, to extend independent lists to bases.
 
 ::: {.warning}
-The \( \w \) that leaves must have a **non-zero** coefficient; an arbitrary \( \w \) will not do. In \( \nR^2 \), take the spanning list \( (\w_1, \w_2) = ((1, 0), (0, 1)) \) and the independent vector \( \u_1 = (1, 0) = 1\w_1 + 0\w_2 \). Exchanging \( \u_1 \) for \( \w_1 \) gives \( ((1, 0), (0, 1)) \), which spans. Exchanging \( \u_1 \) for \( \w_2 \), whose coefficient is \( 0 \), gives \( ((1, 0), (1, 0)) \), which does not reach \( (0, 1) \).
+The \( \cvec{w} \) that leaves must have a **non-zero** coefficient; an arbitrary \( \cvec{w} \) will not do. In \( \nR^2 \), take the spanning list \( (\cvec{w}_1, \cvec{w}_2) = ((1, 0), (0, 1)) \) and the independent vector \( \cvec{u}_1 = (1, 0) = 1\cvec{w}_1 + 0\cvec{w}_2 \). Exchanging \( \cvec{u}_1 \) for \( \cvec{w}_1 \) gives \( ((1, 0), (0, 1)) \), which spans. Exchanging \( \cvec{u}_1 \) for \( \cvec{w}_2 \), whose coefficient is \( 0 \), gives \( ((1, 0), (1, 0)) \), which does not reach \( (0, 1) \).
 :::
 
 The theorem already settles questions that would otherwise need a computation.
@@ -139,7 +139,7 @@ Let \( V \) be a finite-dimensional vector space. Then \( V \) has a basis, and 
 :::
 
 ::: {.proof}
-By @cor-basis-existence, \( V \) has a basis. Let \( (\v_1, \dots, \v_n) \) and \( (\w_1, \dots, \w_m) \) be bases of \( V \). The first is linearly independent and the second spans \( V \), so \( n \le m \) by @thm-steinitz. Swapping the roles of the two bases gives \( m \le n \). Hence \( m = n \).
+By @cor-basis-existence, \( V \) has a basis. Let \( (\elem{v}_1, \dots, \elem{v}_n) \) and \( (\elem{w}_1, \dots, \elem{w}_m) \) be bases of \( V \). The first is linearly independent and the second spans \( V \), so \( n \le m \) by @thm-steinitz. Swapping the roles of the two bases gives \( m \le n \). Hence \( m = n \).
 :::
 
 We started from a question: how big is a vector space? The Basis Theorem says that one number, the length of a basis, answers it without depending on any choice. So we give that number a name.
@@ -163,7 +163,7 @@ Find the dimension of each space.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( F^n \), \( M_{m \times n}(F) \) and \( F[x]_{\le n} \).
-2. The zero space \( \{\0\} \).
+2. The zero space \( \{\elem{0}\} \).
 3. \( \nC \) over \( \nC \), and \( \nC \) over \( \nR \).
 4. \( U = \{ \A \in M_2(\nR) : \A\tp = \A \} \), the symmetric \( 2 \times 2 \) real matrices.
 5. \( \nQ(\sqrt 2) = \{ a + b\sqrt 2 : a, b \in \nQ \} \) over \( \nQ \) (@exm-q-adjoin-sqrt2).
@@ -175,7 +175,7 @@ In each case we exhibit one basis and count it.
 
 (a) The standard bases of @exm-standard-bases have lengths \( n \), \( mn \) and \( n + 1 \). So \( \dim F^n = n \), \( \dim M_{m \times n}(F) = mn \), and \( \dim F[x]_{\le n} = n + 1 \).
 
-(b) The empty list is a basis of \( \{\0\} \) (@exm-more-bases), so \( \dim \{\0\} = 0 \).
+(b) The empty list is a basis of \( \{\elem{0}\} \) (@exm-more-bases), so \( \dim \{\elem{0}\} = 0 \).
 
 (c) Over \( \nC \), the list \( (1) \) is a basis of \( \nC \): every \( z \) equals \( z \cdot 1 \), and \( z \cdot 1 = 0 \) forces \( z = 0 \). So \( \dim_\nC \nC = 1 \). Over \( \nR \), the list \( (1, i) \) is a basis (@exm-more-bases), so \( \dim_\nR \nC = 2 \).
 
@@ -184,7 +184,7 @@ In each case we exhibit one basis and count it.
 (e) Every element is \( a \cdot 1 + b\sqrt 2 \) with \( a, b \in \nQ \), so \( (1, \sqrt 2) \) spans. Let \( a + b\sqrt 2 = 0 \) with \( a, b \in \nQ \). If \( b \ne 0 \), then \( \sqrt 2 = -a/b \in \nQ \), contradicting @thm-sqrt2-irrational. So \( b = 0 \), and then \( a = 0 \). Hence \( (1, \sqrt 2) \) is a basis, and \( \dim_\nQ \nQ(\sqrt 2) = 2 \).
 :::
 
-The zero space in (b) is the degenerate case: it has dimension \( 0 \) because its basis is empty, not because it has no elements. It has one element, \( \0 \).
+The zero space in (b) is the degenerate case: it has dimension \( 0 \) because its basis is empty, not because it has no elements. It has one element, \( \elem{0} \).
 
 **Non-example by minimal change.** Remove the degree bound from \( F[x]_{\le n} \). The space \( F[x] \) is not spanned by any finite list (@thm-polynomials-infinite-dimensional), so it has no finite basis and no dimension in the sense of @def-dimension. The hypothesis "finite-dimensional" in the Basis Theorem is exactly what fails.
 
@@ -242,7 +242,7 @@ To show a list is a basis we normally check two things, independence and spannin
 ::: {#thm-right-size-basis}
 [Count Instead of Check]
 
-Let \( V \) be a vector space with \( \dim V = n \), and let \( \cL = (\v_1, \dots, \v_n) \) be a list in \( V \) of length exactly \( n \).
+Let \( V \) be a vector space with \( \dim V = n \), and let \( \cL = (\elem{v}_1, \dots, \elem{v}_n) \) be a list in \( V \) of length exactly \( n \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. If \( \cL \) is linearly independent, then \( \cL \) is a basis of \( V \).
@@ -255,12 +255,12 @@ For (a), the exchange part of @thm-steinitz does the work: we can push all \( n 
 :::
 
 ::: {.proof}
-(a) Let \( (\w_1, \dots, \w_n) \) be a basis of \( V \); in particular it spans \( V \). Since \( \cL \) is independent of length \( n \), @thm-steinitz (b) with \( m = n \) says that, after renumbering the \( \w \)'s, the list \( (\v_1, \dots, \v_n, \w_{n+1}, \dots, \w_n) \) spans \( V \). This list contains no \( \w \)'s: it is \( \cL \). So \( \cL \) is independent and spans \( V \), and it is a basis.
+(a) Let \( (\elem{w}_1, \dots, \elem{w}_n) \) be a basis of \( V \); in particular it spans \( V \). Since \( \cL \) is independent of length \( n \), @thm-steinitz (b) with \( m = n \) says that, after renumbering the \( \elem{w} \)'s, the list \( (\elem{v}_1, \dots, \elem{v}_n, \elem{w}_{n+1}, \dots, \elem{w}_n) \) spans \( V \). This list contains no \( \elem{w} \)'s: it is \( \cL \). So \( \cL \) is independent and spans \( V \), and it is a basis.
 
 (b) By @thm-sift, \( \cL \) contains a sub-list that is a basis of \( V \). By @thm-basis-theorem, that sub-list has length \( \dim V = n \). The only sub-list of length \( n \) of a list of length \( n \) is the list itself. Hence \( \cL \) is a basis.
 :::
 
-The theorem lets us choose the easier check, and independence is almost always easier: it is a single equation equal to \( \0 \), while spanning asks us to solve for an arbitrary vector.
+The theorem lets us choose the easier check, and independence is almost always easier: it is a single equation equal to \( \elem{0} \), while spanning asks us to solve for an arbitrary vector.
 
 ::: {#exm-count-instead-of-check}
 [A Basis by Counting]
@@ -285,18 +285,18 @@ Sifting finds a basis **inside** a spanning list. The opposite direction starts 
 ::: {#thm-basis-extension}
 [Basis Extension Theorem]
 
-Let \( V \) be a finite-dimensional vector space with \( \dim V = n \), and let \( (\u_1, \dots, \u_m) \) be a linearly independent list in \( V \). Then \( m \le n \), and there are vectors \( \v_{m+1}, \dots, \v_n \in V \) such that
+Let \( V \) be a finite-dimensional vector space with \( \dim V = n \), and let \( (\elem{u}_1, \dots, \elem{u}_m) \) be a linearly independent list in \( V \). Then \( m \le n \), and there are vectors \( \elem{v}_{m+1}, \dots, \elem{v}_n \in V \) such that
 \[
-(\u_1, \dots, \u_m, \v_{m+1}, \dots, \v_n)
+(\elem{u}_1, \dots, \elem{u}_m, \elem{v}_{m+1}, \dots, \elem{v}_n)
 \]
-is a basis of \( V \). Moreover, the \( \v \)'s can be chosen from any given basis of \( V \).
+is a basis of \( V \). Moreover, the \( \elem{v} \)'s can be chosen from any given basis of \( V \).
 :::
 
 ::: {.proof}
-Let \( (\w_1, \dots, \w_n) \) be a basis of \( V \). It spans \( V \), so by @thm-steinitz, \( m \le n \), and after renumbering the \( \w \)'s the list \( (\u_1, \dots, \u_m, \w_{m+1}, \dots, \w_n) \) spans \( V \). This list has length \( m + (n - m) = n = \dim V \), so it is a basis by @thm-right-size-basis (b). Take \( \v_j = \w_j \) for \( m < j \le n \).
+Let \( (\elem{w}_1, \dots, \elem{w}_n) \) be a basis of \( V \). It spans \( V \), so by @thm-steinitz, \( m \le n \), and after renumbering the \( \elem{w} \)'s the list \( (\elem{u}_1, \dots, \elem{u}_m, \elem{w}_{m+1}, \dots, \elem{w}_n) \) spans \( V \). This list has length \( m + (n - m) = n = \dim V \), so it is a basis by @thm-right-size-basis (b). Take \( \elem{v}_j = \elem{w}_j \) for \( m < j \le n \).
 :::
 
-Alternatively, sift the list \( (\u_1, \dots, \u_m, \w_1, \dots, \w_n) \). It spans \( V \), and sifting keeps every \( \u_k \): the sub-list \( (\u_1, \dots, \u_k) \) is independent (@exr-independence-b3), so \( \u_k \notin \Span(\u_1, \dots, \u_{k-1}) \) by @lem-append-independent. Sifting has the advantage of telling us **which** \( \w \)'s to add.
+Alternatively, sift the list \( (\elem{u}_1, \dots, \elem{u}_m, \elem{w}_1, \dots, \elem{w}_n) \). It spans \( V \), and sifting keeps every \( \elem{u}_k \): the sub-list \( (\elem{u}_1, \dots, \elem{u}_k) \) is independent (@exr-independence-b3), so \( \elem{u}_k \notin \Span(\elem{u}_1, \dots, \elem{u}_{k-1}) \) by @lem-append-independent. Sifting has the advantage of telling us **which** \( \elem{w} \)'s to add.
 
 ::: {#exm-extend-to-basis}
 [Extending an Independent List]
@@ -305,25 +305,25 @@ Extend the list \( ((1, 1, 0), (0, 1, 1)) \) to a basis of \( \nR^3 \).
 :::
 
 ::: {.solution}
-The list is independent: \( a(1, 1, 0) + b(0, 1, 1) = (a, a + b, b) = \0 \) forces \( a = b = 0 \). By @thm-basis-extension, one vector from the standard basis will do, so we try \( \e_1 \). Let
+The list is independent: \( a(1, 1, 0) + b(0, 1, 1) = (a, a + b, b) = \cvec{0} \) forces \( a = b = 0 \). By @thm-basis-extension, one vector from the standard basis will do, so we try \( \cvec{e}_1 \). Let
 \[
 a(1, 1, 0) + b(0, 1, 1) + c(1, 0, 0) = (a + c, \; a + b, \; b) = (0, 0, 0).
 \]
 Then \( b = 0 \), so \( a = 0 \) from the second entry, so \( c = 0 \) from the first. Hence \( ((1, 1, 0), (0, 1, 1), (1, 0, 0)) \) is independent, with \( 3 = \dim \nR^3 \) elements, and therefore a basis by @thm-right-size-basis (a).
 :::
 
-The extension is far from unique. The same computation with \( \e_2 \) gives \( (a, a + b + c, b) = \0 \), and with \( \e_3 \) gives \( (a, a + b, b + c) = \0 \); both force \( a = b = c = 0 \). So any one of \( \e_1, \e_2, \e_3 \) completes this list to a basis.
+The extension is far from unique. The same computation with \( \cvec{e}_2 \) gives \( (a, a + b + c, b) = \cvec{0} \), and with \( \cvec{e}_3 \) gives \( (a, a + b, b + c) = \cvec{0} \); both force \( a = b = c = 0 \). So any one of \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \) completes this list to a basis.
 
 ## Largest independent lists and smallest spanning lists
 
 We claimed that a basis is where independence and spanning meet. Here is the precise statement. It does not need finite dimension, and it is the form of "basis" that generalizes to infinite-dimensional spaces later in this chapter.
 
-Call an independent list \( (\v_1, \dots, \v_n) \) in \( V \) **maximal independent** if for **every** \( \v \in V \) the longer list \( (\v_1, \dots, \v_n, \v) \) is dependent. Call a spanning list **minimal spanning** if deleting **any one** of its entries gives a list that does not span \( V \).
+Call an independent list \( (\elem{v}_1, \dots, \elem{v}_n) \) in \( V \) **maximal independent** if for **every** \( \elem{v} \in V \) the longer list \( (\elem{v}_1, \dots, \elem{v}_n, \elem{v}) \) is dependent. Call a spanning list **minimal spanning** if deleting **any one** of its entries gives a list that does not span \( V \).
 
 ::: {#thm-maximal-indep}
 [Maximal Independent and Minimal Spanning Lists]
 
-Let \( V \) be a vector space and \( \cL = (\v_1, \dots, \v_n) \) a list in \( V \).
+Let \( V \) be a vector space and \( \cL = (\elem{v}_1, \dots, \elem{v}_n) \) a list in \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \cL \) is a basis of \( V \) if and only if \( \cL \) is maximal independent.
@@ -332,13 +332,13 @@ Let \( V \) be a vector space and \( \cL = (\v_1, \dots, \v_n) \) a list in \( V
 :::
 
 ::: {.proof}
-(a) \( (\imp) \) Let \( \cL \) be a basis and \( \v \in V \). Then \( \v \in \Span(\cL) = V \), so \( (\v_1, \dots, \v_n, \v) \) is dependent by @lem-append-independent. Hence \( \cL \) is maximal independent.
+(a) \( (\imp) \) Let \( \cL \) be a basis and \( \elem{v} \in V \). Then \( \elem{v} \in \Span(\cL) = V \), so \( (\elem{v}_1, \dots, \elem{v}_n, \elem{v}) \) is dependent by @lem-append-independent. Hence \( \cL \) is maximal independent.
 
-\( (\impby) \) Let \( \cL \) be maximal independent and \( \v \in V \). The list \( (\v_1, \dots, \v_n, \v) \) is dependent while \( \cL \) is independent, so \( \v \in \Span(\cL) \) by @lem-append-independent. Hence \( \cL \) spans \( V \), and \( \cL \) is a basis.
+\( (\impby) \) Let \( \cL \) be maximal independent and \( \elem{v} \in V \). The list \( (\elem{v}_1, \dots, \elem{v}_n, \elem{v}) \) is dependent while \( \cL \) is independent, so \( \elem{v} \in \Span(\cL) \) by @lem-append-independent. Hence \( \cL \) spans \( V \), and \( \cL \) is a basis.
 
-(b) \( (\imp) \) Let \( \cL \) be a basis, and suppose that deleting \( \v_j \) gives a list that still spans \( V \). Then \( \v_j = \sum_{i \ne j} c_i\v_i \) for some scalars, so \( \sum_{i \ne j} c_i\v_i + (-1)\v_j = \0 \), a linear relation with the coefficient \( -1 \ne 0 \). This contradicts independence. Hence \( \cL \) is minimal spanning.
+(b) \( (\imp) \) Let \( \cL \) be a basis, and suppose that deleting \( \elem{v}_j \) gives a list that still spans \( V \). Then \( \elem{v}_j = \sum_{i \ne j} c_i\elem{v}_i \) for some scalars, so \( \sum_{i \ne j} c_i\elem{v}_i + (-1)\elem{v}_j = \elem{0} \), a linear relation with the coefficient \( -1 \ne 0 \). This contradicts independence. Hence \( \cL \) is minimal spanning.
 
-\( (\impby) \) Let \( \cL \) be minimal spanning. By @thm-sift, some sub-list \( S \) of \( \cL \) is a basis of \( V \). Suppose \( S \ne \cL \). Then \( S \) omits some entry \( \v_j \), so every entry of \( S \) is an entry of the list \( \cL' \) obtained by deleting \( \v_j \). By @thm-span-subspace, \( \Span(\cL') \) contains \( \Span(S) = V \), so \( \cL' \) spans \( V \), contradicting minimality. Hence \( S = \cL \), and \( \cL \) is a basis.
+\( (\impby) \) Let \( \cL \) be minimal spanning. By @thm-sift, some sub-list \( S \) of \( \cL \) is a basis of \( V \). Suppose \( S \ne \cL \). Then \( S \) omits some entry \( \elem{v}_j \), so every entry of \( S \) is an entry of the list \( \cL' \) obtained by deleting \( \elem{v}_j \). By @thm-span-subspace, \( \Span(\cL') \) contains \( \Span(S) = V \), so \( \cL' \) spans \( V \), contradicting minimality. Hence \( S = \cL \), and \( \cL \) is a basis.
 :::
 
 "Maximal" means "cannot be enlarged", which is different from "longest possible". In a finite-dimensional space the two agree: by @thm-size-bounds a longest independent list has length \( \dim V \), and by @thm-right-size-basis every independent list of that length is a basis.
@@ -358,11 +358,11 @@ The tempting proof is: "take a basis of \( U \); it is independent in \( V \), s
 :::
 
 ::: {.proof}
-Let \( n = \dim V \). Independence of a list depends only on its vectors and the operations of \( V \), which \( U \) shares, so every independent list in \( U \) is an independent list in \( V \), and has length at most \( n \) by @thm-size-bounds. The empty list is independent in \( U \). Hence the set of lengths of independent lists in \( U \) is a non-empty set of integers in \( \{0, 1, \dots, n\} \), and it has a largest element \( k \le n \). Choose an independent list \( (\u_1, \dots, \u_k) \) in \( U \) of this length.
+Let \( n = \dim V \). Independence of a list depends only on its vectors and the operations of \( V \), which \( U \) shares, so every independent list in \( U \) is an independent list in \( V \), and has length at most \( n \) by @thm-size-bounds. The empty list is independent in \( U \). Hence the set of lengths of independent lists in \( U \) is a non-empty set of integers in \( \{0, 1, \dots, n\} \), and it has a largest element \( k \le n \). Choose an independent list \( (\elem{u}_1, \dots, \elem{u}_k) \) in \( U \) of this length.
 
-We claim \( \Span(\u_1, \dots, \u_k) = U \). Since \( U \) is a subspace containing every \( \u_i \), @thm-span-subspace gives \( \Span(\u_1, \dots, \u_k) \subseteq U \). Conversely, let \( \u \in U \), and suppose \( \u \notin \Span(\u_1, \dots, \u_k) \). By @lem-append-independent, \( (\u_1, \dots, \u_k, \u) \) is an independent list in \( U \) of length \( k + 1 \), contradicting the maximality of \( k \). Hence \( \u \in \Span(\u_1, \dots, \u_k) \).
+We claim \( \Span(\elem{u}_1, \dots, \elem{u}_k) = U \). Since \( U \) is a subspace containing every \( \elem{u}_i \), @thm-span-subspace gives \( \Span(\elem{u}_1, \dots, \elem{u}_k) \subseteq U \). Conversely, let \( \elem{u} \in U \), and suppose \( \elem{u} \notin \Span(\elem{u}_1, \dots, \elem{u}_k) \). By @lem-append-independent, \( (\elem{u}_1, \dots, \elem{u}_k, \elem{u}) \) is an independent list in \( U \) of length \( k + 1 \), contradicting the maximality of \( k \). Hence \( \elem{u} \in \Span(\elem{u}_1, \dots, \elem{u}_k) \).
 
-Therefore \( (\u_1, \dots, \u_k) \) spans \( U \), so \( U \) is finite-dimensional (@def-finite-dimensional), and the list is a basis of \( U \). Hence \( \dim U = k \le n = \dim V \).
+Therefore \( (\elem{u}_1, \dots, \elem{u}_k) \) spans \( U \), so \( U \) is finite-dimensional (@def-finite-dimensional), and the list is a basis of \( U \). Hence \( \dim U = k \le n = \dim V \).
 :::
 
 When the dimensions are equal, there is no room left.
@@ -374,7 +374,7 @@ Let \( V \) be a finite-dimensional vector space and \( U \) a subspace of \( V 
 :::
 
 ::: {.proof}
-Let \( n = \dim U = \dim V \); \( U \) is finite-dimensional by @thm-subspace-dimension. Let \( (\u_1, \dots, \u_n) \) be a basis of \( U \) (@cor-basis-existence). It is an independent list in \( V \) of length \( n = \dim V \), so it is a basis of \( V \) by @thm-right-size-basis (a). Hence \( V = \Span(\u_1, \dots, \u_n) \subseteq U \), where the inclusion is @thm-span-subspace (3) applied to the subspace \( U \). Since also \( U \subseteq V \), we get \( U = V \).
+Let \( n = \dim U = \dim V \); \( U \) is finite-dimensional by @thm-subspace-dimension. Let \( (\elem{u}_1, \dots, \elem{u}_n) \) be a basis of \( U \) (@cor-basis-existence). It is an independent list in \( V \) of length \( n = \dim V \), so it is a basis of \( V \) by @thm-right-size-basis (a). Hence \( V = \Span(\elem{u}_1, \dots, \elem{u}_n) \subseteq U \), where the inclusion is @thm-span-subspace (3) applied to the subspace \( U \). Since also \( U \subseteq V \), we get \( U = V \).
 :::
 
 This is the dimension version of "count instead of check": to prove two subspaces are equal, prove **one** inclusion and compare dimensions. It is usually much less work than proving both inclusions.
@@ -409,7 +409,7 @@ Both hypotheses of @thm-dim-impl-eq matter. Containment is needed: the \( xy \)-
 :::
 
 ::: {.solution}
-(a) See @thm-steinitz: if \( (\u_1, \dots, \u_m) \) is independent and \( (\w_1, \dots, \w_n) \) spans \( V \), then \( m \le n \), and after renumbering the \( \w \)'s, \( (\u_1, \dots, \u_m, \w_{m+1}, \dots, \w_n) \) spans \( V \).
+(a) See @thm-steinitz: if \( (\elem{u}_1, \dots, \elem{u}_m) \) is independent and \( (\elem{w}_1, \dots, \elem{w}_n) \) spans \( V \), then \( m \le n \), and after renumbering the \( \elem{w} \)'s, \( (\elem{u}_1, \dots, \elem{u}_m, \elem{w}_{m+1}, \dots, \elem{w}_n) \) spans \( V \).
 
 (b) False. The basis \( (1, x, x^2, x^3) \) has length \( 4 \), so \( \dim \nR[x]_{\le 3} = 4 \).
 
@@ -417,9 +417,9 @@ Both hypotheses of @thm-dim-impl-eq matter. Containment is needed: the \( xy \)-
 
 (d) False. \( \dim M_2(\nR) = 4 \), and by @thm-size-bounds (a) every list of length \( 5 > 4 \) is dependent.
 
-(e) False. The subspaces \( \Span(\e_1, \e_2) \) and \( \Span(\e_3, \e_4) \) both have dimension \( 2 \), but \( \e_1 \) lies in the first and not in the second. @thm-dim-impl-eq needs one subspace to be contained in the other.
+(e) False. The subspaces \( \Span(\cvec{e}_1, \cvec{e}_2) \) and \( \Span(\cvec{e}_3, \cvec{e}_4) \) both have dimension \( 2 \), but \( \cvec{e}_1 \) lies in the first and not in the second. @thm-dim-impl-eq needs one subspace to be contained in the other.
 
-(f) \( \dim_\nC \nC^2 = 2 \), with basis \( (\e_1, \e_2) \). Over \( \nR \), the list \( (\e_1, i\e_1, \e_2, i\e_2) \) is a basis: every \( (a + bi, c + di) \) with \( a, b, c, d \in \nR \) equals \( a\e_1 + b(i\e_1) + c\e_2 + d(i\e_2) \), and this is \( \0 \) only if \( a + bi = 0 \) and \( c + di = 0 \), that is, \( a = b = c = d = 0 \). So \( \dim_\nR \nC^2 = 4 \).
+(f) \( \dim_\nC \nC^2 = 2 \), with basis \( (\cvec{e}_1, \cvec{e}_2) \). Over \( \nR \), the list \( (\cvec{e}_1, i\cvec{e}_1, \cvec{e}_2, i\cvec{e}_2) \) is a basis: every \( (a + bi, c + di) \) with \( a, b, c, d \in \nR \) equals \( a\cvec{e}_1 + b(i\cvec{e}_1) + c\cvec{e}_2 + d(i\cvec{e}_2) \), and this is \( \cvec{0} \) only if \( a + bi = 0 \) and \( c + di = 0 \), that is, \( a = b = c = d = 0 \). So \( \dim_\nR \nC^2 = 4 \).
 :::
 
 ### B. Practice
@@ -441,7 +441,7 @@ Find a basis and the dimension of each subspace.
 \[
 (x_1, -x_1, x_4, x_4) = x_1(1, -1, 0, 0) + x_4(0, 0, 1, 1).
 \]
-So \( ((1, -1, 0, 0), (0, 0, 1, 1)) \) spans \( U_1 \). It is independent: \( a(1, -1, 0, 0) + b(0, 0, 1, 1) = (a, -a, b, b) = \0 \) forces \( a = b = 0 \). Hence it is a basis, and \( \dim U_1 = 2 \).
+So \( ((1, -1, 0, 0), (0, 0, 1, 1)) \) spans \( U_1 \). It is independent: \( a(1, -1, 0, 0) + b(0, 0, 1, 1) = (a, -a, b, b) = \cvec{0} \) forces \( a = b = 0 \). Hence it is a basis, and \( \dim U_1 = 2 \).
 
 (b) Write \( \A = (a_{ij}) \). The condition \( a_{11} + a_{22} + a_{33} = 0 \) says \( a_{33} = -a_{11} - a_{22} \), so
 \[
@@ -463,15 +463,15 @@ Show that \( ((1, 1, 0, 0), (0, 1, 1, 0)) \) is linearly independent, and extend
 :::
 
 ::: {.solution}
-Let \( \u_1 = (1, 1, 0, 0) \) and \( \u_2 = (0, 1, 1, 0) \). If \( a\u_1 + b\u_2 = (a, a + b, b, 0) = \0 \), then \( a = b = 0 \), so the list is independent. By @thm-basis-extension, two standard basis vectors complete it; we sift \( (\u_1, \u_2, \e_1, \e_2, \e_3, \e_4) \) to find which.
+Let \( \cvec{u}_1 = (1, 1, 0, 0) \) and \( \cvec{u}_2 = (0, 1, 1, 0) \). If \( a\cvec{u}_1 + b\cvec{u}_2 = (a, a + b, b, 0) = \cvec{0} \), then \( a = b = 0 \), so the list is independent. By @thm-basis-extension, two standard basis vectors complete it; we sift \( (\cvec{u}_1, \cvec{u}_2, \cvec{e}_1, \cvec{e}_2, \cvec{e}_3, \cvec{e}_4) \) to find which.
 
-- \( \u_1 \ne \0 \): keep. \( \u_2 \notin \Span(\u_1) \), since a multiple \( (a, a, 0, 0) \) of \( \u_1 \) has third entry \( 0 \): keep.
-- \( \e_1 \): if \( (a, a + b, b, 0) = (1, 0, 0, 0) \), then \( a = 1 \) and \( b = 0 \), but then \( a + b = 1 \ne 0 \). So \( \e_1 \notin \Span(\u_1, \u_2) \): keep.
-- \( \e_2 = \u_1 - \e_1 \): discard.
-- \( \e_3 = -\u_1 + \u_2 + \e_1 \), since \( -(1, 1, 0, 0) + (0, 1, 1, 0) + (1, 0, 0, 0) = (0, 0, 1, 0) \): discard.
-- \( \e_4 \): every combination of \( \u_1, \u_2, \e_1 \) has fourth entry \( 0 \): keep.
+- \( \cvec{u}_1 \ne \cvec{0} \): keep. \( \cvec{u}_2 \notin \Span(\cvec{u}_1) \), since a multiple \( (a, a, 0, 0) \) of \( \cvec{u}_1 \) has third entry \( 0 \): keep.
+- \( \cvec{e}_1 \): if \( (a, a + b, b, 0) = (1, 0, 0, 0) \), then \( a = 1 \) and \( b = 0 \), but then \( a + b = 1 \ne 0 \). So \( \cvec{e}_1 \notin \Span(\cvec{u}_1, \cvec{u}_2) \): keep.
+- \( \cvec{e}_2 = \cvec{u}_1 - \cvec{e}_1 \): discard.
+- \( \cvec{e}_3 = -\cvec{u}_1 + \cvec{u}_2 + \cvec{e}_1 \), since \( -(1, 1, 0, 0) + (0, 1, 1, 0) + (1, 0, 0, 0) = (0, 0, 1, 0) \): discard.
+- \( \cvec{e}_4 \): every combination of \( \cvec{u}_1, \cvec{u}_2, \cvec{e}_1 \) has fourth entry \( 0 \): keep.
 
-The sifted list \( (\u_1, \u_2, \e_1, \e_4) \) is independent by @thm-sift. It has \( 4 = \dim \nR^4 \) entries, so it is a basis of \( \nR^4 \) by @thm-right-size-basis (a).
+The sifted list \( (\cvec{u}_1, \cvec{u}_2, \cvec{e}_1, \cvec{e}_4) \) is independent by @thm-sift. It has \( 4 = \dim \nR^4 \) entries, so it is a basis of \( \nR^4 \) by @thm-right-size-basis (a).
 :::
 
 ::: {#exr-dimension-b3}
@@ -525,15 +525,15 @@ Each \( \E_{ij} - \E_{ji} \) is skew-symmetric, so these matrices span \( U_- \)
 
 Let \( V \) be a vector space over \( \nC \) with \( \dim_\nC V = n \). Restricting the scalars to real numbers makes \( V \) a vector space over \( \nR \). Prove that \( \dim_\nR V = 2n \).
 
-*Hint: start from a basis \( (\v_1, \dots, \v_n) \) over \( \nC \), and consider the vectors \( i\v_k \).*
+*Hint: start from a basis \( (\elem{v}_1, \dots, \elem{v}_n) \) over \( \nC \), and consider the vectors \( i\elem{v}_k \).*
 :::
 
 ::: {.solution}
-Let \( (\v_1, \dots, \v_n) \) be a basis of \( V \) over \( \nC \). We show that \( \cB = (\v_1, i\v_1, \dots, \v_n, i\v_n) \) is a basis of \( V \) over \( \nR \).
+Let \( (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of \( V \) over \( \nC \). We show that \( \cB = (\elem{v}_1, i\elem{v}_1, \dots, \elem{v}_n, i\elem{v}_n) \) is a basis of \( V \) over \( \nR \).
 
-*Spanning.* Let \( \v \in V \). Then \( \v = \sum_k z_k\v_k \) with \( z_k \in \nC \). Write \( z_k = a_k + b_ki \) with \( a_k, b_k \in \nR \). By the distributive and associative axioms of scalar multiplication, \( z_k\v_k = a_k\v_k + (b_ki)\v_k = a_k\v_k + b_k(i\v_k) \). Hence \( \v = \sum_k \big(a_k\v_k + b_k(i\v_k)\big) \), a real combination of \( \cB \).
+*Spanning.* Let \( \elem{v} \in V \). Then \( \elem{v} = \sum_k z_k\elem{v}_k \) with \( z_k \in \nC \). Write \( z_k = a_k + b_ki \) with \( a_k, b_k \in \nR \). By the distributive and associative axioms of scalar multiplication, \( z_k\elem{v}_k = a_k\elem{v}_k + (b_ki)\elem{v}_k = a_k\elem{v}_k + b_k(i\elem{v}_k) \). Hence \( \elem{v} = \sum_k \big(a_k\elem{v}_k + b_k(i\elem{v}_k)\big) \), a real combination of \( \cB \).
 
-*Independence.* Let \( \sum_k \big(a_k\v_k + b_k(i\v_k)\big) = \0 \) with \( a_k, b_k \in \nR \). Reading the same axioms backwards, \( \sum_k (a_k + b_ki)\v_k = \0 \). Since \( (\v_1, \dots, \v_n) \) is independent over \( \nC \), every \( a_k + b_ki = 0 \), so \( a_k = b_k = 0 \).
+*Independence.* Let \( \sum_k \big(a_k\elem{v}_k + b_k(i\elem{v}_k)\big) = \elem{0} \) with \( a_k, b_k \in \nR \). Reading the same axioms backwards, \( \sum_k (a_k + b_ki)\elem{v}_k = \elem{0} \). Since \( (\elem{v}_1, \dots, \elem{v}_n) \) is independent over \( \nC \), every \( a_k + b_ki = 0 \), so \( a_k = b_k = 0 \).
 
 Hence \( \cB \) is a basis over \( \nR \) of length \( 2n \), and \( \dim_\nR V = 2n \).
 :::
@@ -553,7 +553,7 @@ Let \( p \) be a prime.
 :::
 
 ::: {.solution}
-(a) Let \( \cB \) be a basis of \( V \), of length \( k \). By @thm-coordinates-linear, \( \v \mapsto \coord{\v}{\cB} \) is a bijection from \( V \) to \( \nF_p^k \): every column is the coordinate vector of exactly one vector. So \( V \) has as many elements as \( \nF_p^k \). A column in \( \nF_p^k \) is a choice of \( k \) entries, each from the \( p \) elements of \( \nF_p \), so there are \( p^k \) columns. Hence \( V \) has \( p^k \) elements.
+(a) Let \( \cB \) be a basis of \( V \), of length \( k \). By @thm-coordinates-linear, \( \elem{v} \mapsto \coord{\elem{v}}{\cB} \) is a bijection from \( V \) to \( \nF_p^k \): every column is the coordinate vector of exactly one vector. So \( V \) has as many elements as \( \nF_p^k \). A column in \( \nF_p^k \) is a choice of \( k \) entries, each from the \( p \) elements of \( \nF_p \), so there are \( p^k \) columns. Hence \( V \) has \( p^k \) elements.
 
 (b) A vector space over \( \nF_2 \) with finitely many elements is spanned by the finite list of all its elements, so it is finite-dimensional, of some dimension \( k \). By (a) it has \( 2^k \) elements. Since \( 6 \) is not a power of \( 2 \), no such space has \( 6 \) elements.
 
