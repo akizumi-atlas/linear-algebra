@@ -22,7 +22,7 @@ Let \( \G \in M_k(F) \). The following are equivalent.
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \G \) is the Gram matrix of some list of \( k \) vectors in some inner product space over \( F \);
 2. \( \G \) is the Gram matrix of some list of \( k \) vectors in \( F^{r} \) with the standard inner product, where \( r = \rank \G \);
-3. \( \G \succeq 0 \).
+3. \( \G \succeq \O \).
 :::
 
 Moreover the list is unique up to an isometry: if \( (\elem{v}_1, \dots, \elem{v}_k) \) in \( V \) and \( (\elem{w}_1, \dots, \elem{w}_k) \) in \( W \) have the same Gram matrix, then there is an isometry from \( \Span(\elem{v}_1, \dots, \elem{v}_k) \) onto \( \Span(\elem{w}_1, \dots, \elem{w}_k) \) carrying \( \elem{v}_j \) to \( \elem{w}_j \) for every \( j \).
@@ -35,7 +35,7 @@ Moreover the list is unique up to an isometry: if \( (\elem{v}_1, \dots, \elem{v
 ::: {.proof}
 (b) \( \imp \) (a) is immediate, since \( F^{r} \) with the standard inner product is an inner product space.
 
-(a) \( \imp \) (c). Let \( \G \) be the Gram matrix of \( (\elem{v}_1, \dots, \elem{v}_k) \). By @thm-gram-matrix-properties (a), \( \G^{*} = \G \), and by (b) of the same theorem \( \cvec{x}^{*}\G\cvec{x} = \lVert\sum_j x_j\elem{v}_j\rVert^2 \ge 0 \) for every \( \cvec{x} \in F^k \). Hence \( \G \succeq 0 \) by @def-positive-semidefinite.
+(a) \( \imp \) (c). Let \( \G \) be the Gram matrix of \( (\elem{v}_1, \dots, \elem{v}_k) \). By @thm-gram-matrix-properties (a), \( \G^{*} = \G \), and by (b) of the same theorem \( \cvec{x}^{*}\G\cvec{x} = \lVert\sum_j x_j\elem{v}_j\rVert^2 \ge 0 \) for every \( \cvec{x} \in F^k \). Hence \( \G \succeq \O \) by @def-positive-semidefinite.
 
 (c) \( \imp \) (b). Since \( \G \) is Hermitian, the spectral theorem for matrices gives a unitary \( \U \) and a diagonal \( \D \) with \( \G = \U\D\U^{*} \) (@cor-spectral-complex-matrix over \( \nC \); @cor-spectral-real-matrix over \( \nR \), with \( \U \) orthogonal and \( \D \) real). The diagonal entries of \( \D \) are the eigenvalues of \( \G \), so they are real and \( \ge 0 \) by @thm-psd-characterizations, and we may prescribe their order: let \( d_1, \dots, d_r > 0 \) and \( d_{r+1} = \dots = d_k = 0 \). Here \( r \) is the number of non-zero eigenvalues, which is \( \rank \G \), because \( \G \) and \( \D \) have the same rank.
 
@@ -73,7 +73,7 @@ Third, the theorem is a free source of examples in both directions: any vectors 
 \[
 \G = \begin{pmatrix} 5 & -3 & -3 \\ -3 & 5 & -3 \\ -3 & -3 & 5 \end{pmatrix} .
 \]
-Its three \( 2 \times 2 \) principal minors are all \( 25 - 9 = 16 > 0 \), so any two of the three vectors would be a legitimate pair. But \( \G(1,1,1)\tp = (-1, -1, -1)\tp \), so \( -1 \) is an eigenvalue and \( \G \not\succeq 0 \): no three vectors in any inner product space have this table. In words, three vectors of squared length \( 5 \) cannot be **pairwise** at an angle with cosine \( -3/5 \); two of them can.
+Its three \( 2 \times 2 \) principal minors are all \( 25 - 9 = 16 > 0 \), so any two of the three vectors would be a legitimate pair. But \( \G(1,1,1)\tp = (-1, -1, -1)\tp \), so \( -1 \) is an eigenvalue and \( \G \not\succeq \O \): no three vectors in any inner product space have this table. In words, three vectors of squared length \( 5 \) cannot be **pairwise** at an angle with cosine \( -3/5 \); two of them can.
 :::
 
 ::: {.check}
@@ -252,7 +252,7 @@ The numerator \( 36 \) is the squared volume of the parallelepiped on \( \cvec{v
 ::::
 
 ::: {.solution}
-(a) \( \G \) is a Gram matrix if and only if \( \G \succeq 0 \) (@thm-gram-iff-psd). The list may then be taken in \( F^{r} \) with \( r = \rank\G \).
+(a) \( \G \) is a Gram matrix if and only if \( \G \succeq \O \) (@thm-gram-iff-psd). The list may then be taken in \( F^{r} \) with \( r = \rank\G \).
 
 (b) Incorrect. \( \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \) has non-negative entries and eigenvalues \( 3 \) and \( -1 \), so it is not positive semidefinite and by @thm-gram-iff-psd it is no Gram matrix. (Concretely: two unit vectors cannot have inner product \( 2 \), by Cauchy–Schwarz, @thm-cauchy-schwarz.)
 

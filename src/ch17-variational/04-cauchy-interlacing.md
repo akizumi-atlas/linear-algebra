@@ -391,7 +391,7 @@ n_+(\B) \le n_+(\A) \le n_+(\B) + m,
 \qquad
 n_-(\B) \le n_-(\A) \le n_-(\B) + m .
 \]
-In particular \( \A \succeq 0 \) implies \( \B \succeq 0 \), and \( \A \succ 0 \) implies \( \B \succ 0 \).
+In particular \( \A \succeq \O \) implies \( \B \succeq \O \), and \( \A \succ \O \) implies \( \B \succ \O \).
 :::
 
 ::: {.proof}
@@ -403,7 +403,7 @@ Write \( r = n_+(\B) \) and \( s = n_+(\A) \), and abbreviate \( \lambda_i = \la
 
 For the two statements about \( n_- \), apply what has just been proved to \( -\A \), whose principal submatrix on \( I \) is \( -\B \). By @lem-eigenvalues-of-negation the eigenvalue lists are negated and reversed, so \( n_+(-\A) = n_-(\A) \) and \( n_+(-\B) = n_-(\B) \), and the two displayed chains are the same statement.
 
-Finally, \( \A \succeq 0 \) means every eigenvalue of \( \A \) is \( \ge 0 \) (@thm-psd-characterizations (b)), that is, \( n_-(\A) = 0 \); then \( n_-(\B) \le n_-(\A) = 0 \), so \( \B \succeq 0 \). And \( \A \succ 0 \) means \( n_+(\A) = n \) (@thm-pd-characterizations (b)); then \( n_+(\B) \ge n_+(\A) - m = n - m \), which is the size of \( \B \), so every eigenvalue of \( \B \) is positive and \( \B \succ 0 \). This proves the corollary.
+Finally, \( \A \succeq \O \) means every eigenvalue of \( \A \) is \( \ge 0 \) (@thm-psd-characterizations (b)), that is, \( n_-(\A) = 0 \); then \( n_-(\B) \le n_-(\A) = 0 \), so \( \B \succeq \O \). And \( \A \succ \O \) means \( n_+(\A) = n \) (@thm-pd-characterizations (b)); then \( n_+(\B) \ge n_+(\A) - m = n - m \), which is the size of \( \B \), so every eigenvalue of \( \B \) is positive and \( \B \succ \O \). This proves the corollary.
 :::
 
 The last two sentences are a second proof of something Chapter 13 already knew. That a principal submatrix of a positive semidefinite matrix is positive semidefinite is the step (a) \( \imp \) (e) in the proof of @thm-psd-characterizations, where it comes from the observation that a principal submatrix is what the quadratic form does to vectors supported on the corresponding coordinates — one line, needing no interlacing. What is new here is the quantitative form. Sylvester's law of inertia (@thm-sylvester-inertia) says that the triple of counts is an invariant of a real symmetric matrix up to congruence, and @thm-inertia-from-eigenvalues identifies Chapter 14's counts with the eigenvalue counts \( n_+ \) and \( n_- \) used here; the corollary says that deleting \( m \) rows and the matching \( m \) columns can destroy at most \( m \) positive and at most \( m \) negative eigenvalues, and create none of either. Section 10 gives a second proof of Sylvester's law from Courant–Fischer, and bounds how far a low-rank perturbation can move the inertia.

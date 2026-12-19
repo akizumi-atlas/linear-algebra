@@ -321,7 +321,7 @@ Find the best approximations of rank \( 1 \) and rank \( 2 \), and compute the e
 :::
 
 ::: {.solution}
-\( \A \) is symmetric and block diagonal. The \( 2 \times 2 \) block \( \begin{psmallmatrix} 3 & 1 \\ 1 & 3\end{psmallmatrix} \) has trace \( 6 \) and determinant \( 8 \), hence eigenvalues \( 4 \) and \( 2 \), with orthonormal eigenvectors \( \tfrac{1}{\sqrt2}(1,1) \) and \( \tfrac{1}{\sqrt2}(1,-1) \); the third eigenvalue is \( 1 \), with eigenvector \( \cvec{e}_3 \). All three eigenvalues are positive, so \( \A \succ 0 \) and its singular values are those eigenvalues (@thm-pd-characterizations; \( \A^{*}\A = \A^2 \) has eigenvalues their squares):
+\( \A \) is symmetric and block diagonal. The \( 2 \times 2 \) block \( \begin{psmallmatrix} 3 & 1 \\ 1 & 3\end{psmallmatrix} \) has trace \( 6 \) and determinant \( 8 \), hence eigenvalues \( 4 \) and \( 2 \), with orthonormal eigenvectors \( \tfrac{1}{\sqrt2}(1,1) \) and \( \tfrac{1}{\sqrt2}(1,-1) \); the third eigenvalue is \( 1 \), with eigenvector \( \cvec{e}_3 \). All three eigenvalues are positive, so \( \A \succ \O \) and its singular values are those eigenvalues (@thm-pd-characterizations; \( \A^{*}\A = \A^2 \) has eigenvalues their squares):
 \[
 \sigma_1 = 4, \quad \sigma_2 = 2, \quad \sigma_3 = 1,
 \]

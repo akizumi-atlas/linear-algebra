@@ -471,7 +471,7 @@ Let \( n \ge 1 \) and \( \A \in M_n(F) \).
 ::: {.solution}
 (a) \( (\impby) \) If \( \A = c\I_n \), then \( \P^{-1}\A\P = c\P^{-1}\P = c\I_n = \A \) for every invertible \( \P \), so the only matrix similar to \( \A \) is \( \A \).
 
-\( (\imp) \) Suppose \( \P^{-1}\A\P = \A \) for every invertible \( \P \), that is, \( \A\P = \P\A \). If \( n = 1 \), \( \A = (a_{11}) = a_{11}\I_1 \). Let \( n \ge 2 \), and fix \( i \ne j \). The matrix \( \I_n + \E_{ij} \) is invertible, with inverse \( \I_n - \E_{ij} \), since \( \E_{ij}\E_{ij} = 0 \) for \( i \ne j \). So \( \A(\I_n + \E_{ij}) = (\I_n + \E_{ij})\A \), which gives \( \A\E_{ij} = \E_{ij}\A \). Compare the entries in position \( (k, l) \): by @def-matrix-multiplication,
+\( (\imp) \) Suppose \( \P^{-1}\A\P = \A \) for every invertible \( \P \), that is, \( \A\P = \P\A \). If \( n = 1 \), \( \A = (a_{11}) = a_{11}\I_1 \). Let \( n \ge 2 \), and fix \( i \ne j \). The matrix \( \I_n + \E_{ij} \) is invertible, with inverse \( \I_n - \E_{ij} \), since \( \E_{ij}\E_{ij} = \O \) for \( i \ne j \). So \( \A(\I_n + \E_{ij}) = (\I_n + \E_{ij})\A \), which gives \( \A\E_{ij} = \E_{ij}\A \). Compare the entries in position \( (k, l) \): by @def-matrix-multiplication,
 \[
 (\A\E_{ij})_{kl} = \begin{cases} a_{ki} & l = j \\ 0 & l \ne j \end{cases}, \qquad (\E_{ij}\A)_{kl} = \begin{cases} a_{jl} & k = i \\ 0 & k \ne i. \end{cases}
 \]

@@ -1,6 +1,6 @@
 # Which Functions Respect the Order
 
-Chapter 13 §05 ended on two facts that sit awkwardly together. If \( \A \succeq \B \succeq 0 \), then \( \A^{1/2} \succeq \B^{1/2} \) (@prp-square-root-monotone); but \( \A^2 \succeq \B^2 \) can fail (@exm-loewner-not-monotone). For numbers, both \( t \mapsto t^{1/2} \) and \( t \mapsto t^2 \) are increasing on \( [0, \infty) \), and both preserve inequalities. This section names the property that separates them and proves it for every function the book can reach. It then compares that property with what §02's min–max theorem already gives for *every* increasing function, and states without proof the classification that settles the question. Since this is the last section of the chapter, it ends by summing up the chapter's moves and listing the promises the chapter has paid.
+Chapter 13 §05 ended on two facts that sit awkwardly together. If \( \A \succeq \B \succeq \O \), then \( \A^{1/2} \succeq \B^{1/2} \) (@prp-square-root-monotone); but \( \A^2 \succeq \B^2 \) can fail (@exm-loewner-not-monotone). For numbers, both \( t \mapsto t^{1/2} \) and \( t \mapsto t^2 \) are increasing on \( [0, \infty) \), and both preserve inequalities. This section names the property that separates them and proves it for every function the book can reach. It then compares that property with what §02's min–max theorem already gives for *every* increasing function, and states without proof the classification that settles the question. Since this is the last section of the chapter, it ends by summing up the chapter's moves and listing the promises the chapter has paid.
 
 **Throughout, \( F = \nR \) or \( F = \nC \), and every matrix whose eigenvalues are indexed is Hermitian**, with eigenvalues \( \lambda_1(\A) \ge \dots \ge \lambda_n(\A) \) indexed decreasingly and repeated according to multiplicity. The letter \( I \) denotes an **interval** of real numbers (open, closed or half-open, bounded or not). It is plain italic, and it is not the bold identity matrix \( \I \). A function \( f \colon I \to \nR \) is **increasing** when \( s \le t \) implies \( f(s) \le f(t) \); strictness is not required. Every result below holds for either choice of \( F \), with the same proof. No analysis is used anywhere in this section except in the last part, which states a theorem without proving it.
 
@@ -21,13 +21,13 @@ In this section \( f \) is always defined on an interval \( I \) containing \( \
 - **Real-valued \( f \) gives a Hermitian \( f(\A) \)** (part (c)). This is what lets \( f(\A) \) be compared with anything in the Loewner order.
 - **The eigenvectors do not change** (part (d)): \( f(\A) \) has the same orthonormal eigenbasis as \( \A \).
 
-Two instances have names already. If \( 0 \notin \spec(\A) \), then \( t \mapsto 1/t \) gives \( \A^{-1} \), as Chapter 12 §08 records right after @def-function-of-normal-operator. If \( \A \succeq 0 \), then \( t \mapsto t^{1/2} \) gives the positive square root \( \A^{1/2} \) of @thm-psd-square-root, which Chapter 13 §02 constructed in exactly this way.
+Two instances have names already. If \( 0 \notin \spec(\A) \), then \( t \mapsto 1/t \) gives \( \A^{-1} \), as Chapter 12 §08 records right after @def-function-of-normal-operator. If \( \A \succeq \O \), then \( t \mapsto t^{1/2} \) gives the positive square root \( \A^{1/2} \) of @thm-psd-square-root, which Chapter 13 §02 constructed in exactly this way.
 
 ## Operator monotone and operator convex functions
 
-Chapter 13 §05 introduced the Loewner order \( \A \succeq \B \), meaning \( \A - \B \succeq 0 \) (@def-loewner-order). With the functional calculus available, the natural question is which functions \( f \) carry \( \A \succeq \B \) to \( f(\A) \succeq f(\B) \).
+Chapter 13 §05 introduced the Loewner order \( \A \succeq \B \), meaning \( \A - \B \succeq \O \) (@def-loewner-order). With the functional calculus available, the natural question is which functions \( f \) carry \( \A \succeq \B \) to \( f(\A) \succeq f(\B) \).
 
-The obvious guess is "the increasing ones", since that is the answer for numbers. It is wrong. The function \( t \mapsto t^2 \) is increasing on \( [0, \infty) \), and @exm-loewner-not-monotone gives Hermitian \( 2 \times 2 \) matrices \( \A \succeq \B \succeq 0 \) with \( \A^2 \not\succeq \B^2 \). So the property we want is stronger than being increasing, and it needs its own name.
+The obvious guess is "the increasing ones", since that is the answer for numbers. It is wrong. The function \( t \mapsto t^2 \) is increasing on \( [0, \infty) \), and @exm-loewner-not-monotone gives Hermitian \( 2 \times 2 \) matrices \( \A \succeq \B \succeq \O \) with \( \A^2 \not\succeq \B^2 \). So the property we want is stronger than being increasing, and it needs its own name.
 
 *A function is operator monotone when applying it to Hermitian matrices never breaks the Loewner order, at every size at once.*
 
@@ -68,13 +68,13 @@ If \( f \) is operator monotone on \( I \), then \( f \) is increasing on \( I \
 :::
 
 ::: {.proof}
-Let \( s \le t \) in \( I \), and take \( n = 1 \), \( \A = (t) \), \( \B = (s) \). These are Hermitian, their spectra \( \{t\} \) and \( \{s\} \) lie in \( I \), and \( \A - \B = (t - s) \succeq 0 \). Hence \( f(\A) \succeq f(\B) \), and since \( f(\A) = (f(t)) \) and \( f(\B) = (f(s)) \), this says \( f(t) - f(s) \ge 0 \). This shows that \( f \) is increasing.
+Let \( s \le t \) in \( I \), and take \( n = 1 \), \( \A = (t) \), \( \B = (s) \). These are Hermitian, their spectra \( \{t\} \) and \( \{s\} \) lie in \( I \), and \( \A - \B = (t - s) \succeq \O \). Hence \( f(\A) \succeq f(\B) \), and since \( f(\A) = (f(t)) \) and \( f(\B) = (f(s)) \), this says \( f(t) - f(s) \ge 0 \). This shows that \( f \) is increasing.
 :::
 
 The converse is false, and the failure is the reason this section exists.
 
 ::: {.warning}
-**Increasing is not enough.** "Increasing" is exactly the case \( n = 1 \) of the definition, and sizes \( n \ge 2 \) are where all the new content lies. The function \( t \mapsto t^2 \) is increasing on \( [0, \infty) \) and is **not** operator monotone there. The \( 2 \times 2 \) matrices \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \) and \( \B = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \) of @exm-loewner-not-monotone satisfy \( \A \succeq \B \succeq 0 \), yet \( \A^2 - \B^2 \) has negative determinant. Chapter 13 §05 traced the failure to non-commutativity: the number proof factors \( a^2 - b^2 \) as \( (a - b)(a + b) \), and for matrices that factorization needs \( \A\B = \B\A \).
+**Increasing is not enough.** "Increasing" is exactly the case \( n = 1 \) of the definition, and sizes \( n \ge 2 \) are where all the new content lies. The function \( t \mapsto t^2 \) is increasing on \( [0, \infty) \) and is **not** operator monotone there. The \( 2 \times 2 \) matrices \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \) and \( \B = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \) of @exm-loewner-not-monotone satisfy \( \A \succeq \B \succeq \O \), yet \( \A^2 - \B^2 \) has negative determinant. Chapter 13 §05 traced the failure to non-commutativity: the number proof factors \( a^2 - b^2 \) as \( (a - b)(a + b) \), and for matrices that factorization needs \( \A\B = \B\A \).
 :::
 
 ::: {.check}
@@ -116,7 +116,7 @@ The second example is the one that behaves like the square root: \( t \mapsto -1
 ::: {#prp-inverse-operator-monotone}
 [The Negative Reciprocal Is Operator Monotone]
 
-The function \( t \mapsto -1/t \) is operator monotone on \( (0, \infty) \). Explicitly: if \( \A, \B \in M_n(F) \) are Hermitian with \( \A \succeq \B \succ 0 \), then \( \A \succ 0 \) and
+The function \( t \mapsto -1/t \) is operator monotone on \( (0, \infty) \). Explicitly: if \( \A, \B \in M_n(F) \) are Hermitian with \( \A \succeq \B \succ \O \), then \( \A \succ \O \) and
 \[
 -\A^{-1} \ \succeq\ -\B^{-1}, \qquad\text{that is,}\qquad \B^{-1} \succeq \A^{-1} .
 \]
@@ -127,7 +127,7 @@ A congruence removes the non-commutativity. Conjugating by \( \B^{-1/2} \) turns
 :::
 
 ::: {.proof}
-Let \( \A \succeq \B \) be Hermitian with spectra in \( (0, \infty) \). By @thm-pd-characterizations (b), a Hermitian matrix whose eigenvalues are all positive is positive definite, so \( \B \succ 0 \). By @thm-loewner-basic (d), \( \A \succ 0 \) and \( \B^{-1} \succeq \A^{-1} \). Put \( f(t) = -1/t \). By @def-function-of-normal-operator and the instance \( t \mapsto 1/t \) recalled above, \( f(\A) = -\A^{-1} \) and \( f(\B) = -\B^{-1} \). Hence
+Let \( \A \succeq \B \) be Hermitian with spectra in \( (0, \infty) \). By @thm-pd-characterizations (b), a Hermitian matrix whose eigenvalues are all positive is positive definite, so \( \B \succ \O \). By @thm-loewner-basic (d), \( \A \succ \O \) and \( \B^{-1} \succeq \A^{-1} \). Put \( f(t) = -1/t \). By @def-function-of-normal-operator and the instance \( t \mapsto 1/t \) recalled above, \( f(\A) = -\A^{-1} \) and \( f(\B) = -\B^{-1} \). Hence
 \[
 f(\A) - f(\B) = \B^{-1} - \A^{-1} \ \succeq\ 0 ,
 \]
@@ -150,7 +150,7 @@ Let \( f \) and \( g \) be operator monotone on \( I \).
 ::::
 
 ::: {.proof}
-(a) Let \( \A \succeq \B \) be Hermitian of the same size with spectra in \( I \). By @thm-functional-calculus-properties (b), \( (f + g)(\A) - (f + g)(\B) = \bigl(f(\A) - f(\B)\bigr) + \bigl(g(\A) - g(\B)\bigr) \). Both brackets are \( \succeq 0 \) by hypothesis, and for every \( \cvec{x} \) the quadratic form of the sum is the sum of the two non-negative quadratic forms. So the sum is \( \succeq 0 \) by @def-positive-semidefinite. Likewise, using (b) and (a) of the same theorem, \( (\alpha + cf)(\A) - (\alpha + cf)(\B) = c\bigl(f(\A) - f(\B)\bigr) \), whose quadratic form is \( c \ge 0 \) times a non-negative one.
+(a) Let \( \A \succeq \B \) be Hermitian of the same size with spectra in \( I \). By @thm-functional-calculus-properties (b), \( (f + g)(\A) - (f + g)(\B) = \bigl(f(\A) - f(\B)\bigr) + \bigl(g(\A) - g(\B)\bigr) \). Both brackets are \( \succeq \O \) by hypothesis, and for every \( \cvec{x} \) the quadratic form of the sum is the sum of the two non-negative quadratic forms. So the sum is \( \succeq \O \) by @def-positive-semidefinite. Likewise, using (b) and (a) of the same theorem, \( (\alpha + cf)(\A) - (\alpha + cf)(\B) = c\bigl(f(\A) - f(\B)\bigr) \), whose quadratic form is \( c \ge 0 \) times a non-negative one.
 
 (b) Let \( g(t) = f(t + s) \) on \( I - s \), and let \( \A \) be Hermitian with spectrum in \( I - s \), with spectral resolution \( \A = \sum_j\mu_j\P_j \). By @thm-spectral-resolution (c) and (d),
 \[
@@ -160,7 +160,7 @@ and the numbers \( \mu_j + s \) are distinct. The \( \P_j \) are non-zero self-a
 \[
 f(\A + s\I) = \sum_j f(\mu_j + s)\P_j = g(\A) .
 \]
-Now if \( \A \succeq \B \) with spectra in \( I - s \), then \( (\A + s\I) - (\B + s\I) = \A - \B \succeq 0 \), and both shifted matrices have spectra in \( I \). Hence \( g(\A) = f(\A + s\I) \succeq f(\B + s\I) = g(\B) \).
+Now if \( \A \succeq \B \) with spectra in \( I - s \), then \( (\A + s\I) - (\B + s\I) = \A - \B \succeq \O \), and both shifted matrices have spectra in \( I \). Hence \( g(\A) = f(\A + s\I) \succeq f(\B + s\I) = g(\B) \).
 :::
 
 Combining the last two propositions produces a whole one-parameter family. It will reappear in the final part of the section as the building block of every operator monotone function.
@@ -178,7 +178,7 @@ t \longmapsto \frac{t}{t + s} = 1 - \frac{s}{t + s} .
 By @prp-inverse-operator-monotone and @prp-operator-monotone-cone (b), \( t \mapsto -1/(t + s) \) is operator monotone on \( (0, \infty) - s = (-s, \infty) \). Every Hermitian matrix with spectrum in \( (0, \infty) \) has spectrum in \( (-s, \infty) \), so it is in particular operator monotone on \( (0, \infty) \). For the second function, \( t/(t + s) = 1 + s\cdot\bigl(-1/(t + s)\bigr) \) with \( s > 0 \), so @prp-operator-monotone-cone (a) applies.
 :::
 
-The fourth example is the one that started the section, and it is already proved. By @prp-square-root-monotone, \( \A \succeq \B \succeq 0 \) implies \( \A^{1/2} \succeq \B^{1/2} \). A Hermitian matrix has spectrum in \( [0, \infty) \) exactly when it is \( \succeq 0 \) (@thm-psd-characterizations (b)), and \( \A^{1/2} \) is \( f(\A) \) for \( f(t) = t^{1/2} \). So Chapter 13 §05's proposition says precisely that **\( t \mapsto t^{1/2} \) is operator monotone on \( [0, \infty) \)**. It is not re-proved here. Its proof was a different kind of argument, an eigenvector of \( \A^{1/2} - \B^{1/2} \) pushed to a contradiction, and it too never needs \( \A \) and \( \B \) to commute.
+The fourth example is the one that started the section, and it is already proved. By @prp-square-root-monotone, \( \A \succeq \B \succeq \O \) implies \( \A^{1/2} \succeq \B^{1/2} \). A Hermitian matrix has spectrum in \( [0, \infty) \) exactly when it is \( \succeq \O \) (@thm-psd-characterizations (b)), and \( \A^{1/2} \) is \( f(\A) \) for \( f(t) = t^{1/2} \). So Chapter 13 §05's proposition says precisely that **\( t \mapsto t^{1/2} \) is operator monotone on \( [0, \infty) \)**. It is not re-proved here. Its proof was a different kind of argument, an eigenvector of \( \A^{1/2} - \B^{1/2} \) pushed to a contradiction, and it too never needs \( \A \) and \( \B \) to commute.
 
 **A non-example by minimal change.** The function \( t \mapsto t = t^1 \) is operator monotone on \( [0, \infty) \) by @prp-affine-operator-monotone. Raise the exponent from \( 1 \) to \( 2 \). The function is still increasing, still a polynomial, and still satisfies the case \( n = 1 \). What fails is the clause "for every \( n \)", already at \( n = 2 \), with the witness of @exm-loewner-not-monotone. Lowering the exponent from \( 1 \) to \( \tfrac12 \) instead keeps the property. Among the powers, then, the dividing line lies somewhere around the exponent \( 1 \). Chapter 13 §05 said where it lies exactly, and the last part of this section returns to that.
 
@@ -225,7 +225,7 @@ So the squaring map, which is not operator monotone, is nevertheless monotone on
 ::: {#exm-eigenvalues-of-squares}
 [The Squares Are Not Ordered, but Their Eigenvalues Are]
 
-Let \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \) and \( \B = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \), the pair of @exm-loewner-not-monotone, for which \( \A \succeq \B \succeq 0 \) and \( \A^2 \not\succeq \B^2 \). Compute the eigenvalues of \( \A^2 \) and \( \B^2 \) and compare them index by index.
+Let \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \) and \( \B = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \), the pair of @exm-loewner-not-monotone, for which \( \A \succeq \B \succeq \O \) and \( \A^2 \not\succeq \B^2 \). Compute the eigenvalues of \( \A^2 \) and \( \B^2 \) and compare them index by index.
 :::
 
 ::: {.solution}
@@ -233,7 +233,7 @@ From @exm-loewner-not-monotone, \( \A^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2\en
 \[
 \lambda_1(\A^2) = \frac{7 + 3\sqrt5}{2} \approx 6.854, \qquad \lambda_2(\A^2) = \frac{7 - 3\sqrt5}{2} \approx 0.146 .
 \]
-The second has trace \( 4 \) and determinant \( 0 \), so \( \lambda_1(\B^2) = 4 \) and \( \lambda_2(\B^2) = 0 \). Index by index: \( \frac{7 + 3\sqrt5}{2} \ge 4 \) because \( 3\sqrt5 \ge 1 \), and \( \frac{7 - 3\sqrt5}{2} \ge 0 \) because \( 49 \ge 45 \). So \( \lambda_i(\A^2) \ge \lambda_i(\B^2) \) for \( i = 1, 2 \), as @prp-eigenvalue-monotone-increasing predicts for the increasing function \( t \mapsto t^2 \) on \( [0, \infty) \). Nevertheless \( \A^2 - \B^2 \) is not \( \succeq 0 \).
+The second has trace \( 4 \) and determinant \( 0 \), so \( \lambda_1(\B^2) = 4 \) and \( \lambda_2(\B^2) = 0 \). Index by index: \( \frac{7 + 3\sqrt5}{2} \ge 4 \) because \( 3\sqrt5 \ge 1 \), and \( \frac{7 - 3\sqrt5}{2} \ge 0 \) because \( 49 \ge 45 \). So \( \lambda_i(\A^2) \ge \lambda_i(\B^2) \) for \( i = 1, 2 \), as @prp-eigenvalue-monotone-increasing predicts for the increasing function \( t \mapsto t^2 \) on \( [0, \infty) \). Nevertheless \( \A^2 - \B^2 \) is not \( \succeq \O \).
 :::
 
 So for every increasing \( f \), the eigenvalues of \( f(\A) \) dominate those of \( f(\B) \) one index at a time. What operator monotonicity adds is that the *matrices* are ordered, and the example shows that this is strictly more.
@@ -259,7 +259,7 @@ The function \( t \mapsto t^2 \) is operator convex on \( \nR \). Explicitly: fo
 :::
 
 ::: {.idea}
-For numbers, \( \theta a^2 + (1-\theta)b^2 - (\theta a + (1-\theta)b)^2 = \theta(1-\theta)(a - b)^2 \), which is a variance. The matrix version of the expansion produces \( \A\B + \B\A \) where the number version has \( 2ab \), and that is exactly the cross term of \( (\A - \B)^2 = \A^2 - \A\B - \B\A + \B^2 \). So this time non-commutativity cancels itself out and costs nothing. The square of a Hermitian matrix is \( \succeq 0 \), which finishes the proof.
+For numbers, \( \theta a^2 + (1-\theta)b^2 - (\theta a + (1-\theta)b)^2 = \theta(1-\theta)(a - b)^2 \), which is a variance. The matrix version of the expansion produces \( \A\B + \B\A \) where the number version has \( 2ab \), and that is exactly the cross term of \( (\A - \B)^2 = \A^2 - \A\B - \B\A + \B^2 \). So this time non-commutativity cancels itself out and costs nothing. The square of a Hermitian matrix is \( \succeq \O \), which finishes the proof.
 :::
 
 ::: {.proof}
@@ -279,7 +279,7 @@ Subtracting this from \( \theta\A^2 + (1-\theta)\B^2 \), and using \( \theta - \
   &= \theta(1-\theta)(\A - \B)^2 .
 \end{aligned}
 \]
-The matrix \( \D = \A - \B \) is Hermitian, so \( \D^2 = \D^{*}\D \succeq 0 \) by @thm-psd-characterizations (c). Since \( \theta(1-\theta) \ge 0 \), the quadratic form of \( \theta(1-\theta)\D^2 \) is non-negative, which proves the inequality.
+The matrix \( \D = \A - \B \) is Hermitian, so \( \D^2 = \D^{*}\D \succeq \O \) by @thm-psd-characterizations (c). Since \( \theta(1-\theta) \ge 0 \), the quadratic form of \( \theta(1-\theta)\D^2 \) is non-negative, which proves the inequality.
 :::
 
 The contrast is now complete, and it runs both ways.
@@ -386,7 +386,7 @@ Some things the chapter did not do. Bounds for the eigenvalues of non-Hermitian 
 
 (d) Incorrect. \( \diag(1, 0) \) and \( \diag(0, 1) \) have the same eigenvalues, but their difference \( \diag(1, -1) \) is indefinite, so neither dominates the other.
 
-(e) \( t \mapsto -1/t \) is operator monotone on \( (0, \infty) \) (@prp-inverse-operator-monotone) and is not operator convex, since already the scalar function is not convex: at \( 1 \), \( 3 \) and their midpoint \( 2 \), \( -\tfrac12 > \tfrac12(-1 - \tfrac13) = -\tfrac23 \). \( t \mapsto t^2 \) is operator convex (@prp-square-operator-convex) and not operator monotone on \( (0, \infty) \). The witness of @exm-loewner-not-monotone has \( 0 \) in the spectrum of \( \B \), but the pair \( \A = \begin{psmallmatrix} 3 & 1 \\ 1 & 1\end{psmallmatrix} \succeq \B = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \succ 0 \) works: \( \A^2 - \B^2 = \begin{psmallmatrix} 5 & 1 \\ 1 & 0\end{psmallmatrix} \) has determinant \( -1 \).
+(e) \( t \mapsto -1/t \) is operator monotone on \( (0, \infty) \) (@prp-inverse-operator-monotone) and is not operator convex, since already the scalar function is not convex: at \( 1 \), \( 3 \) and their midpoint \( 2 \), \( -\tfrac12 > \tfrac12(-1 - \tfrac13) = -\tfrac23 \). \( t \mapsto t^2 \) is operator convex (@prp-square-operator-convex) and not operator monotone on \( (0, \infty) \). The witness of @exm-loewner-not-monotone has \( 0 \) in the spectrum of \( \B \), but the pair \( \A = \begin{psmallmatrix} 3 & 1 \\ 1 & 1\end{psmallmatrix} \succeq \B = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \succ \O \) works: \( \A^2 - \B^2 = \begin{psmallmatrix} 5 & 1 \\ 1 & 0\end{psmallmatrix} \) has determinant \( -1 \).
 
 (f) Only the statement (@thm-loewner-statement) and the fact that its building blocks \( t \mapsto -1/(t + s) \) are operator monotone (@cor-shifted-inverse-operator-monotone). The theorem itself is proved in Chapter 21.
 :::
@@ -416,7 +416,7 @@ Determine which of the following functions are operator monotone on the interval
 
 (iv) Operator monotone, by @cor-shifted-inverse-operator-monotone with \( s = 2 > 0 \).
 
-(v) Not operator monotone: @exm-loewner-not-monotone gives \( \A \succeq \B \succeq 0 \), with spectra \( \{(3\pm\sqrt5)/2\} \) and \( \{0, 2\} \) in \( [0, \infty) \), and \( \A^2 \not\succeq \B^2 \).
+(v) Not operator monotone: @exm-loewner-not-monotone gives \( \A \succeq \B \succeq \O \), with spectra \( \{(3\pm\sqrt5)/2\} \) and \( \{0, 2\} \) in \( [0, \infty) \), and \( \A^2 \not\succeq \B^2 \).
 :::
 
 :::: {#exr-monotone-matrix-functions-b2}
@@ -428,7 +428,7 @@ Let
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( \A \succeq \B \succ 0 \).
+1. Show that \( \A \succeq \B \succ \O \).
 2. Compute \( \A^{-1} \) and \( \B^{-1} \), and verify directly that \( \B^{-1} \succeq \A^{-1} \), as @prp-inverse-operator-monotone predicts.
 3. Show that \( \A^2 \not\succeq \B^2 \) by exhibiting a vector \( \cvec{x} \) with \( \cvec{x}\tp(\A^2 - \B^2)\cvec{x} < 0 \).
 4. Compute the eigenvalues of \( \A^2 \) and \( \B^2 \), and verify that \( \lambda_i(\A^2) \ge \lambda_i(\B^2) \) for \( i = 1, 2 \). Hence explain which result of this section (c) and (d) illustrate together.
@@ -436,7 +436,7 @@ Let
 ::::
 
 ::: {.solution}
-(a) \( \A - \B = \diag(1, 0) \), a diagonal matrix with non-negative entries, so \( \A - \B \succeq 0 \) and \( \A \succeq \B \). The leading principal minors of \( \B \) are \( 2 \) and \( 2 - 1 = 1 \), both positive, so \( \B \succ 0 \) by Sylvester's criterion (@thm-pd-characterizations (d)).
+(a) \( \A - \B = \diag(1, 0) \), a diagonal matrix with non-negative entries, so \( \A - \B \succeq \O \) and \( \A \succeq \B \). The leading principal minors of \( \B \) are \( 2 \) and \( 2 - 1 = 1 \), both positive, so \( \B \succ \O \) by Sylvester's criterion (@thm-pd-characterizations (d)).
 
 (b) \( \det\A = 2 \) and \( \det\B = 1 \), so
 \[
@@ -470,7 +470,7 @@ From B2, \( \tfrac12\A^2 + \tfrac12\B^2 = \tfrac12\begin{psmallmatrix} 15 & 7 \\
 \begin{pmatrix} \tfrac{25}{4} + 1 & \tfrac52 + 1 \\ \tfrac52 + 1 & 1 + 1 \end{pmatrix}
 = \begin{pmatrix} \tfrac{29}{4} & \tfrac72 \\ \tfrac72 & 2 \end{pmatrix} .
 \]
-Hence \( \M = \begin{psmallmatrix} 15/2 - 29/4 & 0 \\ 0 & 0 \end{psmallmatrix} = \diag(\tfrac14, 0) \). On the other side, \( \A - \B = \diag(1, 0) \), so \( \tfrac14(\A - \B)^2 = \diag(\tfrac14, 0) = \M \), as @prp-square-operator-convex says with \( \theta(1 - \theta) = \tfrac14 \). Since \( \diag(\tfrac14, 0) \) is diagonal with non-negative entries, \( \M \succeq 0 \), which is the displayed inequality.
+Hence \( \M = \begin{psmallmatrix} 15/2 - 29/4 & 0 \\ 0 & 0 \end{psmallmatrix} = \diag(\tfrac14, 0) \). On the other side, \( \A - \B = \diag(1, 0) \), so \( \tfrac14(\A - \B)^2 = \diag(\tfrac14, 0) = \M \), as @prp-square-operator-convex says with \( \theta(1 - \theta) = \tfrac14 \). Since \( \diag(\tfrac14, 0) \) is diagonal with non-negative entries, \( \M \succeq \O \), which is the displayed inequality.
 :::
 
 ### C. Going deeper
@@ -479,7 +479,7 @@ Hence \( \M = \begin{psmallmatrix} 15/2 - 29/4 & 0 \\ 0 & 0 \end{psmallmatrix} =
 [C1: Iterated square roots]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( \A \succeq \B \succeq 0 \). Prove that \( \A^{1/4} \succeq \B^{1/4} \), where \( \A^{1/4} \) is \( f(\A) \) for \( f(t) = t^{1/4} \) on \( [0, \infty) \).
+1. Let \( \A \succeq \B \succeq \O \). Prove that \( \A^{1/4} \succeq \B^{1/4} \), where \( \A^{1/4} \) is \( f(\A) \) for \( f(t) = t^{1/4} \) on \( [0, \infty) \).
 2. Deduce that \( t \mapsto t^{1/2^k} \) is operator monotone on \( [0, \infty) \) for every integer \( k \ge 0 \).
 3. Explain why the argument of (b) cannot reach \( t \mapsto t^{3/4} \), and say where the operator monotonicity of \( t^p \) for every \( p \in (0, 1) \) is proved.
 :::
@@ -488,9 +488,9 @@ Hence \( \M = \begin{psmallmatrix} 15/2 - 29/4 & 0 \\ 0 & 0 \end{psmallmatrix} =
 ::::
 
 ::: {.solution}
-(a) Let \( g(t) = t^{1/4} \) on \( [0, \infty) \). Since \( \A \succeq 0 \), its spectrum lies in \( [0, \infty) \) (@thm-psd-characterizations (b)), and \( g(\A) = \sum_j\mu_j^{1/4}\P_j \) is Hermitian with non-negative eigenvalues by @thm-functional-calculus-properties (c) and (d), so \( g(\A) \succeq 0 \). By @thm-functional-calculus-properties (b), \( g(\A)^2 = (g^2)(\A) \), and \( g^2(t) = t^{1/2} \), so \( g(\A)^2 = \A^{1/2} \). By the uniqueness in @thm-psd-characterizations (d), applied to \( \A^{1/2} \succeq 0 \), \( g(\A) \) is the positive square root of \( \A^{1/2} \): \( \A^{1/4} = (\A^{1/2})^{1/2} \). The same holds for \( \B \). Now @prp-square-root-monotone applied to \( \A \succeq \B \succeq 0 \) gives \( \A^{1/2} \succeq \B^{1/2} \), and \( \B^{1/2} \succeq 0 \) by @thm-psd-square-root. Applying @prp-square-root-monotone again, to \( \A^{1/2} \succeq \B^{1/2} \succeq 0 \), gives \( (\A^{1/2})^{1/2} \succeq (\B^{1/2})^{1/2} \), that is \( \A^{1/4} \succeq \B^{1/4} \).
+(a) Let \( g(t) = t^{1/4} \) on \( [0, \infty) \). Since \( \A \succeq \O \), its spectrum lies in \( [0, \infty) \) (@thm-psd-characterizations (b)), and \( g(\A) = \sum_j\mu_j^{1/4}\P_j \) is Hermitian with non-negative eigenvalues by @thm-functional-calculus-properties (c) and (d), so \( g(\A) \succeq \O \). By @thm-functional-calculus-properties (b), \( g(\A)^2 = (g^2)(\A) \), and \( g^2(t) = t^{1/2} \), so \( g(\A)^2 = \A^{1/2} \). By the uniqueness in @thm-psd-characterizations (d), applied to \( \A^{1/2} \succeq \O \), \( g(\A) \) is the positive square root of \( \A^{1/2} \): \( \A^{1/4} = (\A^{1/2})^{1/2} \). The same holds for \( \B \). Now @prp-square-root-monotone applied to \( \A \succeq \B \succeq \O \) gives \( \A^{1/2} \succeq \B^{1/2} \), and \( \B^{1/2} \succeq \O \) by @thm-psd-square-root. Applying @prp-square-root-monotone again, to \( \A^{1/2} \succeq \B^{1/2} \succeq \O \), gives \( (\A^{1/2})^{1/2} \succeq (\B^{1/2})^{1/2} \), that is \( \A^{1/4} \succeq \B^{1/4} \).
 
-(b) Induction on \( k \). For \( k = 0 \) the function is \( t \mapsto t \), operator monotone by @prp-affine-operator-monotone. Suppose \( \A^{1/2^k} \succeq \B^{1/2^k} \) whenever \( \A \succeq \B \succeq 0 \). The argument of (a), with \( t^{1/2^{k+1}} \) in place of \( t^{1/4} \) and \( t^{1/2^k} \) in place of \( t^{1/2} \), shows that \( \A^{1/2^{k+1}} = (\A^{1/2^k})^{1/2} \), and similarly for \( \B \). Both \( \A^{1/2^k} \) and \( \B^{1/2^k} \) are \( \succeq 0 \), so @prp-square-root-monotone applied to \( \A^{1/2^k} \succeq \B^{1/2^k} \succeq 0 \) gives \( \A^{1/2^{k+1}} \succeq \B^{1/2^{k+1}} \).
+(b) Induction on \( k \). For \( k = 0 \) the function is \( t \mapsto t \), operator monotone by @prp-affine-operator-monotone. Suppose \( \A^{1/2^k} \succeq \B^{1/2^k} \) whenever \( \A \succeq \B \succeq \O \). The argument of (a), with \( t^{1/2^{k+1}} \) in place of \( t^{1/4} \) and \( t^{1/2^k} \) in place of \( t^{1/2} \), shows that \( \A^{1/2^{k+1}} = (\A^{1/2^k})^{1/2} \), and similarly for \( \B \). Both \( \A^{1/2^k} \) and \( \B^{1/2^k} \) are \( \succeq \O \), so @prp-square-root-monotone applied to \( \A^{1/2^k} \succeq \B^{1/2^k} \succeq \O \) gives \( \A^{1/2^{k+1}} \succeq \B^{1/2^{k+1}} \).
 
 (c) Each step of (b) takes a square root, which halves the exponent. Starting from \( 1 \), the exponents reached are exactly \( 1, \tfrac12, \tfrac14, \dots \), and \( \tfrac34 \) is not among them. The operator monotonicity of \( t^p \) for every \( p \in (0, 1) \) needs a new idea, an integral representation of the kind in @thm-loewner-statement, and it is proved in Chapter 21.
 :::
@@ -499,8 +499,8 @@ Hence \( \M = \begin{psmallmatrix} 15/2 - 29/4 & 0 \\ 0 & 0 \end{psmallmatrix} =
 [C2: The reciprocal is operator convex]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( \G \in M_n(F) \) with \( \G \succ 0 \). Prove that the \( 2n \times 2n \) matrix \( \begin{pmatrix} \G & \I_n \\ \I_n & \G^{-1} \end{pmatrix} \) is Hermitian and \( \succeq 0 \).
-2. Let \( \A, \B \succ 0 \) be of the same size and \( \theta \in [0, 1] \). Prove that
+1. Let \( \G \in M_n(F) \) with \( \G \succ \O \). Prove that the \( 2n \times 2n \) matrix \( \begin{pmatrix} \G & \I_n \\ \I_n & \G^{-1} \end{pmatrix} \) is Hermitian and \( \succeq \O \).
+2. Let \( \A, \B \succ \O \) be of the same size and \( \theta \in [0, 1] \). Prove that
 \[
 \bigl(\theta\A + (1 - \theta)\B\bigr)^{-1} \ \preceq\ \theta\A^{-1} + (1 - \theta)\B^{-1} ,
 \]
@@ -512,21 +512,21 @@ that is, \( t \mapsto 1/t \) is operator convex on \( (0, \infty) \).
 ::::
 
 ::: {.solution}
-(a) \( \G \) is Hermitian, and so is \( \G^{-1} \), since \( (\G^{-1})^{*} = (\G^{*})^{-1} = \G^{-1} \). The off-diagonal blocks are \( \I_n \) and \( \I_n^{*} = \I_n \), so the block matrix \( \M_{\G} \) is Hermitian. Its corner \( \G \) is \( \succ 0 \), and its Schur complement is
+(a) \( \G \) is Hermitian, and so is \( \G^{-1} \), since \( (\G^{-1})^{*} = (\G^{*})^{-1} = \G^{-1} \). The off-diagonal blocks are \( \I_n \) and \( \I_n^{*} = \I_n \), so the block matrix \( \M_{\G} \) is Hermitian. Its corner \( \G \) is \( \succ \O \), and its Schur complement is
 \[
-\M_{\G}/\G = \G^{-1} - \I_n^{*}\G^{-1}\I_n = \O \succeq 0 .
+\M_{\G}/\G = \G^{-1} - \I_n^{*}\G^{-1}\I_n = \O \succeq \O .
 \]
-By @thm-block-psd-schur (b), \( \M_{\G} \succeq 0 \).
+By @thm-block-psd-schur (b), \( \M_{\G} \succeq \O \).
 
-(b) Put \( \C = \theta\A + (1 - \theta)\B \). For \( \cvec{x} \ne \cvec{0} \), \( \inner{\C\cvec{x}}{\cvec{x}} = \theta\inner{\A\cvec{x}}{\cvec{x}} + (1 - \theta)\inner{\B\cvec{x}}{\cvec{x}} \). Both inner products are \( > 0 \), and \( \theta \) and \( 1 - \theta \) are \( \ge 0 \) and not both zero, so the sum is \( > 0 \). Thus \( \C \succ 0 \). By (a), \( \M_{\A} \succeq 0 \) and \( \M_{\B} \succeq 0 \), so for every \( \cvec{y} \in F^{2n} \) the quadratic form of
+(b) Put \( \C = \theta\A + (1 - \theta)\B \). For \( \cvec{x} \ne \cvec{0} \), \( \inner{\C\cvec{x}}{\cvec{x}} = \theta\inner{\A\cvec{x}}{\cvec{x}} + (1 - \theta)\inner{\B\cvec{x}}{\cvec{x}} \). Both inner products are \( > 0 \), and \( \theta \) and \( 1 - \theta \) are \( \ge 0 \) and not both zero, so the sum is \( > 0 \). Thus \( \C \succ 0 \). By (a), \( \M_{\A} \succeq \O \) and \( \M_{\B} \succeq \O \), so for every \( \cvec{y} \in F^{2n} \) the quadratic form of
 \[
 \theta\M_{\A} + (1 - \theta)\M_{\B} = \begin{pmatrix} \C & \I_n \\ \I_n & \theta\A^{-1} + (1 - \theta)\B^{-1} \end{pmatrix}
 \]
-is \( \theta\inner{\M_{\A}\cvec{y}}{\cvec{y}} + (1 - \theta)\inner{\M_{\B}\cvec{y}}{\cvec{y}} \ge 0 \), and this block matrix is \( \succeq 0 \). Its corner \( \C \) is \( \succ 0 \), so @thm-block-psd-schur (b) gives
+is \( \theta\inner{\M_{\A}\cvec{y}}{\cvec{y}} + (1 - \theta)\inner{\M_{\B}\cvec{y}}{\cvec{y}} \ge 0 \), and this block matrix is \( \succeq \O \). Its corner \( \C \) is \( \succ \O \), so @thm-block-psd-schur (b) gives
 \[
 \theta\A^{-1} + (1 - \theta)\B^{-1} - \C^{-1} \ \succeq\ 0 ,
 \]
-which is the claim. Since \( t \mapsto 1/t \) sends a positive definite matrix to its inverse (@def-function-of-normal-operator), and a Hermitian matrix has spectrum in \( (0, \infty) \) exactly when it is \( \succ 0 \) (@thm-pd-characterizations (b)), this is @def-operator-monotone (b) for \( f(t) = 1/t \).
+which is the claim. Since \( t \mapsto 1/t \) sends a positive definite matrix to its inverse (@def-function-of-normal-operator), and a Hermitian matrix has spectrum in \( (0, \infty) \) exactly when it is \( \succ \O \) (@thm-pd-characterizations (b)), this is @def-operator-monotone (b) for \( f(t) = 1/t \).
 
 (c) Operator monotone by @prp-inverse-operator-monotone. Operator concave by definition, because its negative \( t \mapsto 1/t \) is operator convex by (b).
 :::
@@ -536,12 +536,12 @@ which is the claim. Since \( t \mapsto 1/t \) sends a positive definite matrix t
 
 ::: {.enumerate options="label=(\alph*)"}
 1. With \( \A \) and \( \B \) as in B2, show that \( \A^3 \not\succeq \B^3 \). Conclude that \( t \mapsto t^3 \) is not operator monotone on \( [0, \infty) \).
-2. One might hope to deduce (a) from the failure of \( t \mapsto t^2 \). Suppose \( t \mapsto t^3 \) were operator monotone on \( [0, \infty) \). Applying it and \( t \mapsto t^{1/2} \) (@prp-square-root-monotone) to both sides of \( \A \succeq \B \succeq 0 \), repeatedly and in any order, yields inequalities \( \A^q \succeq \B^q \) for certain exponents \( q \). Show that every such \( q \) has the form \( 3^j/2^k \) with integers \( j, k \ge 0 \), and that \( 2 \) never has this form. Explain why this means (a) needed a witness of its own.
+2. One might hope to deduce (a) from the failure of \( t \mapsto t^2 \). Suppose \( t \mapsto t^3 \) were operator monotone on \( [0, \infty) \). Applying it and \( t \mapsto t^{1/2} \) (@prp-square-root-monotone) to both sides of \( \A \succeq \B \succeq \O \), repeatedly and in any order, yields inequalities \( \A^q \succeq \B^q \) for certain exponents \( q \). Show that every such \( q \) has the form \( 3^j/2^k \) with integers \( j, k \ge 0 \), and that \( 2 \) never has this form. Explain why this means (a) needed a witness of its own.
 :::
 ::::
 
 ::: {.solution}
-(a) From B2, \( \A \succeq \B \succeq 0 \), with spectra in \( (0, \infty) \). Multiplying the squares of B2 once more,
+(a) From B2, \( \A \succeq \B \succeq \O \), with spectra in \( (0, \infty) \). Multiplying the squares of B2 once more,
 \[
 \A^3 = \begin{pmatrix} 34 & 14 \\ 14 & 6 \end{pmatrix}, \qquad
 \B^3 = \begin{pmatrix} 13 & 8 \\ 8 & 5 \end{pmatrix}, \qquad

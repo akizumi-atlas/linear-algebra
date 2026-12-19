@@ -2,7 +2,7 @@
 
 Section 3 proved that the spectral radius of a non-negative matrix is an eigenvalue, and that for an irreducible matrix it comes with a positive eigenvector. It did not say how to find the number. Finding it through the characteristic polynomial means finding the largest root of a polynomial of degree \( n \), which in general has no formula in radicals once \( n \ge 5 \). This section gives a way to trap \( \rho(\A) \) between two numbers read off from a single test vector, with no eigenvalue computed. Each test vector gives a lower and an upper bound, and the bounds meet exactly at the Perron vector. That turns \( \rho(\A) \) into a maximum and a minimum over vectors, much as Chapter 17 turned the eigenvalues of a Hermitian matrix into extreme values of the Rayleigh quotient (@def-rayleigh-quotient).
 
-Throughout, matrices have real entries, and \( \ge \), \( > \) between matrices or vectors are the entrywise order of Section 1. We use one elementary fact repeatedly. If \( \A \ge 0 \) and \( \cvec{u} \ge \cvec{u}' \), then \( \A\cvec{u} \ge \A\cvec{u}' \), because each entry of \( \A(\cvec{u} - \cvec{u}') \) is a sum of products of non-negative numbers. In words, a non-negative matrix preserves the order.
+Throughout, matrices have real entries, and \( \ge \), \( > \) between matrices or vectors are the entrywise order of Section 1. We use one elementary fact repeatedly. If \( \A \ge \O \) and \( \cvec{u} \ge \cvec{u}' \), then \( \A\cvec{u} \ge \A\cvec{u}' \), because each entry of \( \A(\cvec{u} - \cvec{u}') \) is a sum of products of non-negative numbers. In words, a non-negative matrix preserves the order.
 
 ## Bounds from a single test vector
 
@@ -17,7 +17,7 @@ they are \( 2, 3, 4 \). The characteristic polynomial is \( t^3 - 4t^2 + 2t - 1 
 ::: {#prp-subinvariance}
 [Subinvariance]
 
-Let \( \A \in M_n(\nR) \) with \( \A \ge 0 \), and let \( s \in \nR \).
+Let \( \A \in M_n(\nR) \) with \( \A \ge \O \), and let \( s \in \nR \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. If \( \cvec{x} > \cvec{0} \) and \( \A\cvec{x} \le s\cvec{x} \), then \( \rho(\A) \le s \).
@@ -54,7 +54,7 @@ The lower end needs no positivity at all, and it holds for every non-negative ma
 ::: {#prp-superinvariance}
 [Superinvariance]
 
-Let \( \A \in M_n(\nR) \) with \( \A \ge 0 \), let \( s \in \nR \), and let \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} \ne \cvec{0} \), with \( \A\cvec{x} \ge s\cvec{x} \).
+Let \( \A \in M_n(\nR) \) with \( \A \ge \O \), let \( s \in \nR \), and let \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} \ne \cvec{0} \), with \( \A\cvec{x} \ge s\cvec{x} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Then \( \rho(\A) \ge s \).
@@ -71,7 +71,7 @@ For (a), the proof cannot use a similarity, because \( \cvec{x} \) may have zero
 \[
 \A^{k+1}\cvec{x} = \A(\A^k\cvec{x}) \ge \A(s^k\cvec{x}) = s^k\A\cvec{x} \ge s^{k+1}\cvec{x} ,
 \]
-where the first inequality holds because \( \A \ge 0 \) preserves the order, and the second multiplies \( \A\cvec{x} \ge s\cvec{x} \) by \( s^k > 0 \). This proves the claim.
+where the first inequality holds because \( \A \ge \O \) preserves the order, and the second multiplies \( \A\cvec{x} \ge s\cvec{x} \) by \( s^k > 0 \). This proves the claim.
 
 Choose \( i \) with \( x_i = \norm{\cvec{x}}_{\infty} \), which is positive since \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} \ne \cvec{0} \). By the claim, and @thm-operator-norm-properties (a),
 \[
@@ -101,7 +101,7 @@ The propositions ask for a number \( s \) with \( \A\cvec{x} \le s\cvec{x} \) or
 ::: {#def-collatz-wielandt-functions}
 [Collatz–Wielandt Functions]
 
-Let \( \A \in M_n(\nR) \) with \( \A \ge 0 \).
+Let \( \A \in M_n(\nR) \) with \( \A \ge \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. For \( \cvec{x} \ge \cvec{0} \) with \( \cvec{x} \ne \cvec{0} \), the **lower Collatz–Wielandt function** is
@@ -131,7 +131,7 @@ Some examples, simplest first.
 - **A standard basis vector.** \( \underline{r}_{\A}(\cvec{e}_j) = a_{jj} \): only the coordinate \( j \) counts, and there the ratio is \( (\A\cvec{e}_j)_j/1 = a_{jj} \).
 - **The \( 1 \times 1 \) case.** For \( \A = (a) \), both functions are the constant \( a = \rho(\A) \).
 
-**Non-example by minimal change.** Try to define \( \overline{r}_{\A} \) on vectors with zero entries in the same way as \( \underline{r}_{\A} \), as the maximum over the coordinates with \( x_i > 0 \). For the swap \( \A = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) and \( \cvec{x} = \cvec{e}_1 \), we get \( \A\cvec{x} = \cvec{e}_2 \), and the only ratio is \( 0/1 = 0 \). But \( \rho(\A) = 1 \), so this "upper bound" is \( 0 < \rho \). What fails is the inequality \( \A\cvec{x} \le 0 \cdot \cvec{x} \): in the ignored coordinate, \( (\A\cvec{x})_2 = 1 > 0 \). The coordinates where \( \cvec{x} \) vanishes are harmless for a lower bound, where they contribute \( (\A\cvec{x})_i \ge 0 \), and fatal for an upper bound.
+**Non-example by minimal change.** Try to define \( \overline{r}_{\A} \) on vectors with zero entries in the same way as \( \underline{r}_{\A} \), as the maximum over the coordinates with \( x_i > 0 \). For the swap \( \A = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) and \( \cvec{x} = \cvec{e}_1 \), we get \( \A\cvec{x} = \cvec{e}_2 \), and the only ratio is \( 0/1 = 0 \). But \( \rho(\A) = 1 \), so this "upper bound" is \( 0 < \rho \). What fails is the inequality \( \A\cvec{x} \le \cvec{0} \cdot \cvec{x} \): in the ignored coordinate, \( (\A\cvec{x})_2 = 1 > 0 \). The coordinates where \( \cvec{x} \) vanishes are harmless for a lower bound, where they contribute \( (\A\cvec{x})_i \ge 0 \), and fatal for an upper bound.
 
 ::: {.warning}
 **The two functions are not mirror images.** The lower function accepts every non-zero \( \cvec{x} \ge \cvec{0} \); the upper one accepts only \( \cvec{x} > \cvec{0} \). The formula of the next subsection is therefore a maximum over the closed orthant and a minimum over the open one, and letting the minimum range over the closed orthant too would make it false, as the non-example shows.
@@ -168,7 +168,7 @@ Let \( \rho = \rho(\A) \).
 So \( \rho(\A) \) is characterized without eigenvalues: it is the largest growth factor that \( \A \) guarantees in every coordinate of some non-negative vector, and the smallest growth factor that bounds every coordinate of some positive vector.
 
 ::: {.remark}
-Irreducibility is used only for the attainment of the minimum and for the "only" clause. For **every** \( \A \ge 0 \), the inequalities hold by the same two propositions, and the maximum is still attained, at the non-negative eigenvector \( \cvec{x} \) of @thm-nonnegative-rho-eigenvalue: every ratio over a coordinate with \( x_i > 0 \) equals \( \rho \). The minimum can fail to be attained; Exercise C3 at the end of this section works out an example.
+Irreducibility is used only for the attainment of the minimum and for the "only" clause. For **every** \( \A \ge \O \), the inequalities hold by the same two propositions, and the maximum is still attained, at the non-negative eigenvector \( \cvec{x} \) of @thm-nonnegative-rho-eigenvalue: every ratio over a coordinate with \( x_i > 0 \) equals \( \rho \). The minimum can fail to be attained; Exercise C3 at the end of this section works out an example.
 :::
 
 ## Row sums and column sums
@@ -178,7 +178,7 @@ The simplest test vector is \( \cvec{1} \), and the transpose supplies a second 
 ::: {#cor-row-sum-bounds-rho}
 [Row and Column Sums Bound the Spectral Radius]
 
-Let \( \A \in M_n(\nR) \) with \( \A \ge 0 \).
+Let \( \A \in M_n(\nR) \) with \( \A \ge \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \min_i r_i \le \rho(\A) \le \max_i r_i \) and \( \min_j c_j \le \rho(\A) \le \max_j c_j \).
@@ -191,12 +191,12 @@ Use the test vector \( \cvec{1} \), whose ratios are the row sums: the two propo
 :::
 
 ::: {.proof}
-(a) \( \A\cvec{1} \) is the vector of row sums, so \( \A\cvec{1} \ge (\min_i r_i)\cvec{1} \) and \( \A\cvec{1} \le (\max_i r_i)\cvec{1} \), with \( \cvec{1} > \cvec{0} \). @prp-superinvariance (a) and @prp-subinvariance (a) give the row bounds. The column sums of \( \A \) are the row sums of \( \A\tp \ge 0 \), and \( \rho(\A\tp) = \rho(\A) \) because \( p_{\A\tp} = p_{\A} \) (@prp-left-eigenvectors-transpose (b)); so the row bounds for \( \A\tp \) are the column bounds for \( \A \).
+(a) \( \A\cvec{1} \) is the vector of row sums, so \( \A\cvec{1} \ge (\min_i r_i)\cvec{1} \) and \( \A\cvec{1} \le (\max_i r_i)\cvec{1} \), with \( \cvec{1} > \cvec{0} \). @prp-superinvariance (a) and @prp-subinvariance (a) give the row bounds. The column sums of \( \A \) are the row sums of \( \A\tp \ge \O \), and \( \rho(\A\tp) = \rho(\A) \) because \( p_{\A\tp} = p_{\A} \) (@prp-left-eigenvectors-transpose (b)); so the row bounds for \( \A\tp \) are the column bounds for \( \A \).
 
 (b) If all row sums equal \( r \), then \( \min_i r_i = \max_i r_i = r \), and (a) gives \( \rho(\A) = r \). Conversely, suppose \( \rho(\A) = \min_i r_i = \underline{r}_{\A}(\cvec{1}) \). By the "only" clause of @thm-collatz-wielandt, \( \cvec{1} \) is a positive multiple of the Perron vector, so \( \A\cvec{1} = \rho(\A)\cvec{1} \), and every row sum equals \( \rho(\A) \). The same argument with \( \overline{r}_{\A}(\cvec{1}) = \max_i r_i \) handles the maximum. For the columns, apply this to \( \A\tp \), which is irreducible with \( \rho(\A\tp) = \rho(\A) \) by @cor-left-perron-vector (a).
 :::
 
-Compare this with Chapter 16. @cor-spectral-radius-row-column-bound gives \( \rho(\A) \le \norm{\A}_{\infty} \) and \( \rho(\A) \le \norm{\A}_1 \) for **every** complex matrix, and for \( \A \ge 0 \) these are exactly the upper bounds in (a), since the absolute row and column sums are then the row and column sums. What non-negativity adds is the **lower** bound. For a matrix with entries of both signs there is none:
+Compare this with Chapter 16. @cor-spectral-radius-row-column-bound gives \( \rho(\A) \le \norm{\A}_{\infty} \) and \( \rho(\A) \le \norm{\A}_1 \) for **every** complex matrix, and for \( \A \ge \O \) these are exactly the upper bounds in (a), since the absolute row and column sums are then the row and column sums. What non-negativity adds is the **lower** bound. For a matrix with entries of both signs there is none:
 \[
 \M = \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}
 \]
@@ -282,8 +282,8 @@ Two things about this computation deserve a comment. First, every number in it i
 ::: {.enumerate options="label=(\alph*)"}
 1. Define \( \underline{r}_{\A}(\cvec{x}) \) and \( \overline{r}_{\A}(\cvec{x}) \), and state on which vectors each is defined.
 2. For \( \A = \begin{psmallmatrix} 1 & 2 \\ 3 & 0 \end{psmallmatrix} \), compute \( \underline{r}_{\A}(\cvec{1}) \) and \( \overline{r}_{\A}(\cvec{1}) \). What do you conclude about \( \rho(\A) \)?
-3. True or false: if \( \A \ge 0 \), \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} \ne \cvec{0} \) and \( \A\cvec{x} \le 2\cvec{x} \), then \( \rho(\A) \le 2 \). Justify your answer.
-4. True or false: for every \( \A \ge 0 \), \( \rho(\A) \) is at least the smallest row sum of \( \A \). Justify your answer.
+3. True or false: if \( \A \ge \O \), \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} \ne \cvec{0} \) and \( \A\cvec{x} \le 2\cvec{x} \), then \( \rho(\A) \le 2 \). Justify your answer.
+4. True or false: for every \( \A \ge \O \), \( \rho(\A) \) is at least the smallest row sum of \( \A \). Justify your answer.
 5. Name the result from Chapter 16 that gives the upper bound in @cor-row-sum-bounds-rho (a), and say what that result does not give.
 :::
 ::::
@@ -345,7 +345,7 @@ For each matrix, give the bounds of @cor-row-sum-bounds-rho (a) from rows and fr
 ::: {.solution}
 (a) Row sums \( 4, 4, 4 \); column sums \( 4, 4, 4 \). Both bracket \( \rho \) in \( [4, 4] \), so \( \rho = 4 \), with eigenvector \( \cvec{1} \).
 
-(b) Row sums \( 4, 2 \), giving \( [2, 4] \); column sums \( 3, 3 \), giving \( [3, 3] \). So \( \rho = 3 \), with \( \cvec{1} \) as a left eigenvector: \( \cvec{1}\tp\A = (3, 3) \). Check: \( p(t) = t^2 - t - 6 = (t - 3)(t + 2) \). The matrix is irreducible (\( \I + \A > 0 \)), and the row sums are unequal, so by @cor-row-sum-bounds-rho (b) the row bracket is strict, \( 2 < 3 < 4 \), as it is.
+(b) Row sums \( 4, 2 \), giving \( [2, 4] \); column sums \( 3, 3 \), giving \( [3, 3] \). So \( \rho = 3 \), with \( \cvec{1} \) as a left eigenvector: \( \cvec{1}\tp\A = (3, 3) \). Check: \( p(t) = t^2 - t - 6 = (t - 3)(t + 2) \). The matrix is irreducible (\( \I + \A > \O \)), and the row sums are unequal, so by @cor-row-sum-bounds-rho (b) the row bracket is strict, \( 2 < 3 < 4 \), as it is.
 
 (c) Row sums \( 2, 8 \), giving \( [2, 8] \); column sums \( 7, 3 \), giving \( [3, 7] \). Together, \( 3 \le \rho \le 7 \). The matrix is lower triangular, so its eigenvalues are \( 2 \) and \( 3 \) and \( \rho = 3 \), the smallest column sum, although the column sums are unequal. This does not contradict @cor-row-sum-bounds-rho (b): the matrix is reducible, since \( \I + \A \) has a zero entry in position \( (1, 2) \) and \( n - 1 = 1 \).
 :::
@@ -357,7 +357,7 @@ Let
 \[
 \A = \frac{1}{10}\begin{pmatrix} 5 & 20 \\ 1 & 2 \end{pmatrix} .
 \]
-Show that neither the row sums nor the column sums prove \( \rho(\A) < 1 \). Then use the test vector \( \cvec{x} = (5, 1) \) to prove \( \rho(\A) \le \tfrac{9}{10} \). Hence deduce that \( \A^k \to 0 \) as \( k \to \infty \).
+Show that neither the row sums nor the column sums prove \( \rho(\A) < 1 \). Then use the test vector \( \cvec{x} = (5, 1) \) to prove \( \rho(\A) \le \tfrac{9}{10} \). Hence deduce that \( \A^k \to \O \) as \( k \to \infty \).
 ::::
 
 ::: {.solution}
@@ -367,7 +367,7 @@ With \( \cvec{x} = (5, 1) > \cvec{0} \),
 \[
 \A\cvec{x} = \tfrac{1}{10}(25 + 20,\ 5 + 2) = \bigl(\tfrac{45}{10},\ \tfrac{7}{10}\bigr) ,
 \]
-and the ratios are \( \tfrac{45}{50} = \tfrac{9}{10} \) and \( \tfrac{7}{10} \). So \( \A\cvec{x} \le \tfrac{9}{10}\cvec{x} \), and @prp-subinvariance (a) gives \( \rho(\A) \le \tfrac{9}{10} < 1 \). Hence \( \A^k \to 0 \) by @cor-powers-converge-iff-rho-lt-one (a).
+and the ratios are \( \tfrac{45}{50} = \tfrac{9}{10} \) and \( \tfrac{7}{10} \). So \( \A\cvec{x} \le \tfrac{9}{10}\cvec{x} \), and @prp-subinvariance (a) gives \( \rho(\A) \le \tfrac{9}{10} < 1 \). Hence \( \A^k \to \O \) by @cor-powers-converge-iff-rho-lt-one (a).
 :::
 
 ### C. Going deeper
@@ -375,7 +375,7 @@ and the ratios are \( \tfrac{45}{50} = \tfrac{9}{10} \) and \( \tfrac{7}{10} \).
 :::: {#exr-collatz-wielandt-c1}
 [C1: Lower bounds from single entries]
 
-Let \( \A \in M_n(\nR) \) with \( \A \ge 0 \), not necessarily irreducible.
+Let \( \A \in M_n(\nR) \) with \( \A \ge \O \), not necessarily irreducible.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \rho(\A) \ge a_{ii} \) for every \( i \).
@@ -402,7 +402,7 @@ and the other coordinates satisfy \( (\A\cvec{x})_k \ge 0 = s x_k \). So \( \A\c
 :::: {#exr-collatz-wielandt-c2}
 [C2: Strict monotonicity]
 
-Let \( \A, \B \in M_n(\nR) \) with \( 0 \le \A \le \B \) and \( \A \ne \B \).
+Let \( \A, \B \in M_n(\nR) \) with \( \O \le \A \le \B \) and \( \A \ne \B \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if \( \A \) is irreducible, then so is \( \B \), and \( \rho(\A) < \rho(\B) \).
@@ -411,11 +411,11 @@ Let \( \A, \B \in M_n(\nR) \) with \( 0 \le \A \le \B \) and \( \A \ne \B \).
 ::::
 
 ::: {.solution}
-(a) Since \( \I + \B \ge \I + \A \ge 0 \) and a non-negative matrix preserves the order, induction on \( k \) gives \( (\I + \B)^k \ge (\I + \A)^k \): indeed \( (\I + \B)^{k+1} = (\I + \B)(\I + \B)^k \ge (\I + \B)(\I + \A)^k \ge (\I + \A)^{k+1} \), column by column. With \( k = n - 1 \), \( (\I + \B)^{n-1} \ge (\I + \A)^{n-1} > 0 \), so \( \B \) is irreducible by @thm-irreducible-power-positive.
+(a) Since \( \I + \B \ge \I + \A \ge \O \) and a non-negative matrix preserves the order, induction on \( k \) gives \( (\I + \B)^k \ge (\I + \A)^k \): indeed \( (\I + \B)^{k+1} = (\I + \B)(\I + \B)^k \ge (\I + \B)(\I + \A)^k \ge (\I + \A)^{k+1} \), column by column. With \( k = n - 1 \), \( (\I + \B)^{n-1} \ge (\I + \A)^{n-1} > \O \), so \( \B \) is irreducible by @thm-irreducible-power-positive.
 
-Let \( \cvec{v} > \cvec{0} \) be the Perron vector of \( \A \). Then \( \B\cvec{v} = \A\cvec{v} + (\B - \A)\cvec{v} \ge \A\cvec{v} = \rho(\A)\cvec{v} \). Moreover \( \B - \A \ge 0 \) has some entry \( b_{ij} - a_{ij} > 0 \), and then \( \bigl((\B - \A)\cvec{v}\bigr)_i \ge (b_{ij} - a_{ij})v_j > 0 \), so \( \B\cvec{v} \ne \rho(\A)\cvec{v} \). By @prp-superinvariance (b) applied to the irreducible \( \B \), \( \rho(\B) > \rho(\A) \).
+Let \( \cvec{v} > \cvec{0} \) be the Perron vector of \( \A \). Then \( \B\cvec{v} = \A\cvec{v} + (\B - \A)\cvec{v} \ge \A\cvec{v} = \rho(\A)\cvec{v} \). Moreover \( \B - \A \ge \O \) has some entry \( b_{ij} - a_{ij} > 0 \), and then \( \bigl((\B - \A)\cvec{v}\bigr)_i \ge (b_{ij} - a_{ij})v_j > 0 \), so \( \B\cvec{v} \ne \rho(\A)\cvec{v} \). By @prp-superinvariance (b) applied to the irreducible \( \B \), \( \rho(\B) > \rho(\A) \).
 
-(b) \( \A = \diag(1, 0) \) and \( \B = \diag(1, \tfrac12) \) satisfy \( 0 \le \A \le \B \), \( \A \ne \B \), and \( \rho(\A) = \rho(\B) = 1 \).
+(b) \( \A = \diag(1, 0) \) and \( \B = \diag(1, \tfrac12) \) satisfy \( \O \le \A \le \B \), \( \A \ne \B \), and \( \rho(\A) = \rho(\B) = 1 \).
 :::
 
 :::: {#exr-collatz-wielandt-c3}

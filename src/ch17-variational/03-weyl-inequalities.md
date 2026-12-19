@@ -221,7 +221,7 @@ Let \( \A, \B \in M_n(F) \) be Hermitian. Then for every \( i \),
 For the upper bound take \( j = 1 \) in @thm-weyl-inequalities (a): the hypothesis \( i + 1 - 1 = i \le n \) holds, and the conclusion is \( \lambda_i(\A+\B) \le \lambda_i(\A) + \lambda_1(\B) \). For the lower bound take \( j = n \) in @thm-weyl-inequalities (b): the hypothesis \( i + n - n = i \ge 1 \) holds, and the conclusion is \( \lambda_i(\A+\B) \ge \lambda_i(\A) + \lambda_n(\B) \). This proves the corollary.
 :::
 
-In words: adding \( \B \) shifts each eigenvalue of \( \A \), in order, by an amount trapped between the smallest and the largest eigenvalue of \( \B \). Taking \( \B \succeq 0 \), so that \( \lambda_n(\B) \ge 0 \) by @thm-psd-characterizations (b), the lower bound becomes \( \lambda_i(\A+\B) \ge \lambda_i(\A) \) — which is @cor-loewner-eigenvalue-monotone again, now as a special case of Weyl's inequalities.
+In words: adding \( \B \) shifts each eigenvalue of \( \A \), in order, by an amount trapped between the smallest and the largest eigenvalue of \( \B \). Taking \( \B \succeq \O \), so that \( \lambda_n(\B) \ge 0 \) by @thm-psd-characterizations (b), the lower bound becomes \( \lambda_i(\A+\B) \ge \lambda_i(\A) \) — which is @cor-loewner-eigenvalue-monotone again, now as a special case of Weyl's inequalities.
 
 To turn @cor-weyl-monotone into a bound of the kind Chapter 16 wanted, the two numbers \( \lambda_1(\B) \) and \( \lambda_n(\B) \) must be replaced by one, and the right one is a norm.
 
@@ -474,7 +474,7 @@ Let \( \A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2\end{pmatrix} \),
 \]
 the centers being \( 2+\sqrt2 \approx 3.41421 \), \( 2 \) and \( 2 - \sqrt2 \approx 0.58579 \).
 
-(b) Every interval lies strictly to the right of \( 0 \), so all three eigenvalues of the Hermitian matrix \( \A + \E \) are positive and \( \A + \E \succ 0 \) by @thm-pd-characterizations (b). No characteristic polynomial was computed. (For the record, the exact eigenvalues are \( 2 \) and \( \tfrac{403 \pm \sqrt{81609}}{200} \), that is \( 2 \), \( 3.44336\dots \) and \( 0.58664\dots \); the middle one is unmoved because \( (1,0,-1) \) is an eigenvector of both \( \A \) and \( \J \).)
+(b) Every interval lies strictly to the right of \( 0 \), so all three eigenvalues of the Hermitian matrix \( \A + \E \) are positive and \( \A + \E \succ \O \) by @thm-pd-characterizations (b). No characteristic polynomial was computed. (For the record, the exact eigenvalues are \( 2 \) and \( \tfrac{403 \pm \sqrt{81609}}{200} \), that is \( 2 \), \( 3.44336\dots \) and \( 0.58664\dots \); the middle one is unmoved because \( (1,0,-1) \) is an eigenvector of both \( \A \) and \( \J \).)
 :::
 
 :::: {#exr-weyl-inequalities-b3}
@@ -507,13 +507,13 @@ Let \( \A, \B \in M_n(F) \) be Hermitian.
 ::::
 
 ::: {.solution}
-(a) Put \( \C = \A - \B \), which is Hermitian, and \( \C \succeq 0 \) by hypothesis and @def-loewner-order. By @thm-psd-characterizations (b) every eigenvalue of \( \C \) is \( \ge 0 \), in particular \( \lambda_n(\C) \ge 0 \). Applying @cor-weyl-monotone to \( \B \) and \( \C \),
+(a) Put \( \C = \A - \B \), which is Hermitian, and \( \C \succeq \O \) by hypothesis and @def-loewner-order. By @thm-psd-characterizations (b) every eigenvalue of \( \C \) is \( \ge 0 \), in particular \( \lambda_n(\C) \ge 0 \). Applying @cor-weyl-monotone to \( \B \) and \( \C \),
 \[
 \lambda_i(\A) = \lambda_i(\B + \C) \ \ge\ \lambda_i(\B) + \lambda_n(\C) \ \ge\ \lambda_i(\B) .
 \]
 This is @cor-loewner-eigenvalue-monotone.
 
-(b) Put \( \C = \A - \B \) again, now with no sign hypothesis, and let \( t = \norm{\C}_2 \). By @lem-hermitian-spectral-norm, \( -t \le \lambda_n(\C) \) and \( \lambda_1(\C) \le t \), so \( t\I - \C \succeq 0 \) and \( \C + t\I \succeq 0 \) by @thm-psd-characterizations (b) applied to the Hermitian matrices \( t\I - \C \) and \( \C + t\I \), whose eigenvalues are \( t - \lambda_q(\C) \) and \( \lambda_q(\C) + t \). Hence \( \B + t\I \succeq \A \succeq \B - t\I \), and part (a) gives
+(b) Put \( \C = \A - \B \) again, now with no sign hypothesis, and let \( t = \norm{\C}_2 \). By @lem-hermitian-spectral-norm, \( -t \le \lambda_n(\C) \) and \( \lambda_1(\C) \le t \), so \( t\I - \C \succeq \O \) and \( \C + t\I \succeq \O \) by @thm-psd-characterizations (b) applied to the Hermitian matrices \( t\I - \C \) and \( \C + t\I \), whose eigenvalues are \( t - \lambda_q(\C) \) and \( \lambda_q(\C) + t \). Hence \( \B + t\I \succeq \A \succeq \B - t\I \), and part (a) gives
 \[
 \begin{aligned}
 \lambda_i(\B) + t &= \lambda_i(\B + t\I) \ \ge\ \lambda_i(\A) , \\

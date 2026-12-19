@@ -92,7 +92,7 @@ which is the claim for \( k+1 \). Taking traces and moving the leading \( \X^{1/
 \[
 \tr\bigl((\X\Y)^{k}\bigr) = \tr\bigl(\S^{\,k-1}\X^{1/2}\Y\X^{1/2}\bigr) = \tr(\S^{\,k}) .
 \]
-Now \( \S = (\X^{1/2})^{*}\Y\X^{1/2} \succeq 0 \) by @prp-congruence-positivity (a), since \( \X^{1/2} \) is Hermitian. So \( \S^{k} \) is Hermitian with eigenvalues the \( k \)-th powers of those of \( \S \), all \( \ge 0 \) by @thm-psd-characterizations (b). Its trace is the sum of its eigenvalues (@thm-trace-det-eigenvalues), hence real and \( \ge 0 \).
+Now \( \S = (\X^{1/2})^{*}\Y\X^{1/2} \succeq \O \) by @prp-congruence-positivity (a), since \( \X^{1/2} \) is Hermitian. So \( \S^{k} \) is Hermitian with eigenvalues the \( k \)-th powers of those of \( \S \), all \( \ge 0 \) by @thm-psd-characterizations (b). Its trace is the sum of its eigenvalues (@thm-trace-det-eigenvalues), hence real and \( \ge 0 \).
 :::
 
 ::: {.check}
@@ -141,7 +141,7 @@ By the inductive hypothesis (a),
 \[
 \tr\bigl((\A^{*})^{q}\A^{q}\bigr) \le \tr\bigl((\A\A^{*})^{q}\bigr) = \tr\bigl((\X\Y^{2}\X)^{q}\bigr) = \tr\bigl((\X^{2}\Y^{2})^{q}\bigr) ,
 \]
-the last step by Claim 2. Now \( \X^{2} = \X^{*}\X \succeq 0 \) and \( \Y^{2} \succeq 0 \) by @thm-psd-characterizations (c), so the inductive hypothesis (b) applies to the pair \( \X^{2}, \Y^{2} \) and gives
+the last step by Claim 2. Now \( \X^{2} = \X^{*}\X \succeq \O \) and \( \Y^{2} \succeq \O \) by @thm-psd-characterizations (c), so the inductive hypothesis (b) applies to the pair \( \X^{2}, \Y^{2} \) and gives
 \[
 \tr\bigl((\X^{2}\Y^{2})^{q}\bigr) \le \tr\bigl(\X^{2q}\Y^{2q}\bigr) .
 \]
@@ -183,7 +183,7 @@ Run the trace power inequality at the \( m \)-th root of each exponential and le
 :::
 
 ::: {.proof}
-Fix \( r \ge 0 \) and put \( m = 2^{r} \), \( \X = e^{\A/m} \) and \( \Y = e^{\B/m} \). Since \( \A/m \) is Hermitian with spectral resolution \( \sum_i\mu_i\P_i \), @thm-unitary-exponential (a) gives \( \X = \sum_ie^{\mu_i}\P_i \), which is Hermitian with all eigenvalues \( e^{\mu_i} > 0 \); so \( \X \succ 0 \) by @thm-pd-characterizations (b), and likewise \( \Y \succ 0 \). As in Step 1 of the proof of @lem-lie-product, \( \X^{m} = e^{\A} \) and \( \Y^{m} = e^{\B} \).
+Fix \( r \ge 0 \) and put \( m = 2^{r} \), \( \X = e^{\A/m} \) and \( \Y = e^{\B/m} \). Since \( \A/m \) is Hermitian with spectral resolution \( \sum_i\mu_i\P_i \), @thm-unitary-exponential (a) gives \( \X = \sum_ie^{\mu_i}\P_i \), which is Hermitian with all eigenvalues \( e^{\mu_i} > 0 \); so \( \X \succ \O \) by @thm-pd-characterizations (b), and likewise \( \Y \succ \O \). As in Step 1 of the proof of @lem-lie-product, \( \X^{m} = e^{\A} \) and \( \Y^{m} = e^{\B} \).
 
 By @lem-trace-power-inequality (b),
 \[
@@ -191,7 +191,7 @@ By @lem-trace-power-inequality (b),
 \]
 The right side does not depend on \( r \). By @lem-lie-product the matrices \( \bigl(e^{\A/m}e^{\B/m}\bigr)^{m} \) converge entrywise to \( e^{\A+\B} \) as \( m = 2^{r} \to \infty \), so their traces, being sums of \( n \) entries, converge to \( \tr e^{\A+\B} \). A non-strict inequality survives a limit, so \( \tr e^{\A+\B} \le \tr(e^{\A}e^{\B}) \).
 
-Both sides are real and \( \ge 0 \): the left because \( \A+\B \) is Hermitian, so \( e^{\A+\B} \succ 0 \) by the argument just given, and the right by @lem-trace-of-positive-product with \( k = 1 \). They are in fact positive, since a positive definite matrix has positive trace. If \( \A\B = \B\A \), then \( e^{\A}e^{\B} = e^{\A+\B} \) by @thm-exponential-properties (d), and the two sides are equal.
+Both sides are real and \( \ge 0 \): the left because \( \A+\B \) is Hermitian, so \( e^{\A+\B} \succ \O \) by the argument just given, and the right by @lem-trace-of-positive-product with \( k = 1 \). They are in fact positive, since a positive definite matrix has positive trace. If \( \A\B = \B\A \), then \( e^{\A}e^{\B} = e^{\A+\B} \) by @thm-exponential-properties (d), and the two sides are equal.
 :::
 
 A two-by-two family shows that the inequality is genuinely an inequality, and lets the reader see what the two sides look like.
@@ -227,7 +227,7 @@ Equality therefore forces every term with \( i, j \ge 1 \) to vanish, that is \(
 :::
 
 ::: {.warning}
-**Golden–Thompson is a statement about traces and about nothing else.** It is tempting to guess the Loewner-order version \( e^{\A+\B} \preceq e^{\A/2}e^{\B}e^{\A/2} \), whose right side is Hermitian and positive semidefinite and has the same trace as \( e^{\A}e^{\B} \). It is false in general. Indeed both sides have the same determinant, namely \( e^{\tr\A + \tr\B} \) by @thm-exponential-properties (e) — and if \( \M \succeq \N \succ 0 \) with \( \det\M = \det\N \), then \( \Z = \N^{-1/2}\M\N^{-1/2} \succeq \I \) by @thm-loewner-basic (a), so all eigenvalues of \( \Z \) are \( \ge 1 \) while their product is \( \det\Z = \det\M/\det\N = 1 \); hence they are all \( 1 \), the Hermitian matrix \( \Z \) equals \( \I \), and \( \M = \N^{1/2}\Z\N^{1/2} = \N \). So the Loewner inequality would force \( e^{\A+\B} = e^{\A/2}e^{\B}e^{\A/2} \), and taking traces would force equality in Golden–Thompson, which @exm-golden-thompson-two-by-two refutes for \( a = b = 1 \).
+**Golden–Thompson is a statement about traces and about nothing else.** It is tempting to guess the Loewner-order version \( e^{\A+\B} \preceq e^{\A/2}e^{\B}e^{\A/2} \), whose right side is Hermitian and positive semidefinite and has the same trace as \( e^{\A}e^{\B} \). It is false in general. Indeed both sides have the same determinant, namely \( e^{\tr\A + \tr\B} \) by @thm-exponential-properties (e) — and if \( \M \succeq \N \succ \O \) with \( \det\M = \det\N \), then \( \Z = \N^{-1/2}\M\N^{-1/2} \succeq \I \) by @thm-loewner-basic (a), so all eigenvalues of \( \Z \) are \( \ge 1 \) while their product is \( \det\Z = \det\M/\det\N = 1 \); hence they are all \( 1 \), the Hermitian matrix \( \Z \) equals \( \I \), and \( \M = \N^{1/2}\Z\N^{1/2} = \N \). So the Loewner inequality would force \( e^{\A+\B} = e^{\A/2}e^{\B}e^{\A/2} \), and taking traces would force equality in Golden–Thompson, which @exm-golden-thompson-two-by-two refutes for \( a = b = 1 \).
 :::
 
 ## Three matrices are one too many
@@ -536,7 +536,7 @@ Let \( \X = \diag(2, 1) \) and \( \Y = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{p
 ::::
 
 ::: {.solution}
-(a) \( \X \) is diagonal, so its eigenvalues are \( 2 \) and \( 1 \); \( \Y \) is symmetric with trace \( 2 \) and determinant \( 0 \), so its eigenvalues are \( 2 \) and \( 0 \). Both lists are non-negative, so \( \X \succeq 0 \) and \( \Y \succeq 0 \) by @thm-psd-characterizations (b).
+(a) \( \X \) is diagonal, so its eigenvalues are \( 2 \) and \( 1 \); \( \Y \) is symmetric with trace \( 2 \) and determinant \( 0 \), so its eigenvalues are \( 2 \) and \( 0 \). Both lists are non-negative, so \( \X \succeq \O \) and \( \Y \succeq \O \) by @thm-psd-characterizations (b).
 
 Now \( \X\Y = \begin{psmallmatrix} 2 & 2 \\ 1 & 1\end{psmallmatrix} \), which has trace \( 3 \) and determinant \( 0 \), so its eigenvalues are \( 3 \) and \( 0 \) and \( \tr\bigl((\X\Y)^{m}\bigr) = 3^{m} \): the values are \( 3, 9, 81 \). On the other side \( \Y^{m} = 2^{m-1}\Y \), since \( \Y^{2} = 2\Y \), and \( \X^{m} = \diag(2^{m}, 1) \), so
 \[

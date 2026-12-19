@@ -2,7 +2,7 @@
 
 Perron's theorem (@thm-perron) asks for every entry to be positive, and most matrices that arise in practice do not oblige. The bicycle chain of Chapter 9 §11 has a zero entry, since a bicycle at station \( 3 \) never reaches station \( 1 \) in one night; the Leslie matrix of the same section is mostly zeros; the swap has only two non-zero entries. Some zeros are harmless and some are fatal: the swap keeps \( \rho = 1 \) as a simple eigenvalue with a positive eigenvector, while for \( \I_2 \) the eigenvalue \( 1 \) is double and its positive eigenvectors are no longer all multiples of one. This section finds the dividing line. It depends only on **where** the zero entries are, and the right way to read that pattern is as a map of one-step moves between the indices: a directed graph. The matrices on the good side of the line are the **irreducible** ones, and §03 proves that they enjoy nearly all of Perron's conclusions.
 
-**Throughout, \( F \) is \( \nR \) or \( \nC \).** The definitions of this section use only whether an entry is zero, so they make sense for any matrix. The statements about powers and positivity need \( \A \ge 0 \), and say so.
+**Throughout, \( F \) is \( \nR \) or \( \nC \).** The definitions of this section use only whether an entry is zero, so they make sense for any matrix. The statements about powers and positivity need \( \A \ge \O \), and say so.
 
 ## The graph of a matrix
 
@@ -68,13 +68,13 @@ Induction on \( k \), peeling off the first step of a walk. Expanding \( (\A^{k+
 :::
 
 ::: {.proof}
-(a) Induction on \( k \). For \( k = 0 \), \( (\I)_{ij} > 0 \) exactly when \( i = j \), which is exactly when there is a walk of length \( 0 \) from \( j \) to \( i \). Suppose (a) holds for \( k \). By @lem-entrywise-order-rules (c), \( \A^{k} \ge 0 \), so
+(a) Induction on \( k \). For \( k = 0 \), \( (\I)_{ij} > 0 \) exactly when \( i = j \), which is exactly when there is a walk of length \( 0 \) from \( j \) to \( i \). Suppose (a) holds for \( k \). By @lem-entrywise-order-rules (c), \( \A^{k} \ge \O \), so
 \[
 (\A^{k+1})_{ij} = \sum_{l=1}^{n}(\A^{k})_{il}\,a_{lj}
 \]
 is a sum of non-negative terms. It is positive if and only if some term is, that is, if and only if there is an \( l \) with \( a_{lj} > 0 \) and \( (\A^{k})_{il} > 0 \). By the definition of \( G(\A) \) and the induction hypothesis, this says: there is an edge \( j \to l \) and a walk of length \( k \) from \( l \) to \( i \). Putting \( j \) in front of that walk gives a walk of length \( k + 1 \) from \( j \) to \( i \), and every such walk arises this way, with \( l \) its second vertex.
 
-(b) Induction on \( k \), with the same base case, since \( (\I + \A)^0 = \I \). Suppose (b) holds for \( k \). As \( (\I + \A)^{k} \ge 0 \) and \( \I + \A \ge 0 \),
+(b) Induction on \( k \), with the same base case, since \( (\I + \A)^0 = \I \). Suppose (b) holds for \( k \). As \( (\I + \A)^{k} \ge \O \) and \( \I + \A \ge \O \),
 \[
 \bigl((\I + \A)^{k+1}\bigr)_{ij} = \sum_{l=1}^{n}\bigl((\I + \A)^{k}\bigr)_{il}\,(\delta_{lj} + a_{lj})
 \]
@@ -251,7 +251,7 @@ For a non-negative matrix, @lem-powers-and-walks turns strong connectivity into 
 
 Let \( n \ge 1 \) and let \( \A \in M_n(\nR) \) be non-negative. Then \( \A \) is irreducible if and only if
 \[
-(\I + \A)^{n-1} > 0 .
+(\I + \A)^{n-1} > \O .
 \]
 :::
 
@@ -260,10 +260,10 @@ Read both sides as statements about walks. Positivity of \( (\I + \A)^{n-1} \) a
 :::
 
 ::: {.proof}
-By @lem-powers-and-walks (b), \( (\I + \A)^{n-1} > 0 \) if and only if, for every ordered pair \( (j, i) \), there is a walk of length at most \( n - 1 \) from \( j \) to \( i \). By @lem-walk-contains-path, if there is any walk from \( j \) to \( i \) then there is one of length at most \( n - 1 \), namely a path; so the condition is equivalent to asking for a walk of any length from \( j \) to \( i \), for every ordered pair. That is @def-strongly-connected, and by @thm-irreducible-iff-strongly-connected it is equivalent to irreducibility.
+By @lem-powers-and-walks (b), \( (\I + \A)^{n-1} > \O \) if and only if, for every ordered pair \( (j, i) \), there is a walk of length at most \( n - 1 \) from \( j \) to \( i \). By @lem-walk-contains-path, if there is any walk from \( j \) to \( i \) then there is one of length at most \( n - 1 \), namely a path; so the condition is equivalent to asking for a walk of any length from \( j \) to \( i \), for every ordered pair. That is @def-strongly-connected, and by @thm-irreducible-iff-strongly-connected it is equivalent to irreducibility.
 :::
 
-Both sides always hold for \( n = 1 \), as the convention intends. The hypothesis \( \A \ge 0 \) cannot be dropped: \( \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix} \) is irreducible, but adding \( \I \) cancels its diagonal and leaves the swap, which is not positive. Cancellation is exactly what non-negativity rules out, since a sum of non-negative terms is zero only when every term is.
+Both sides always hold for \( n = 1 \), as the convention intends. The hypothesis \( \A \ge \O \) cannot be dropped: \( \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix} \) is irreducible, but adding \( \I \) cancels its diagonal and leaves the swap, which is not positive. Cancellation is exactly what non-negativity rules out, since a sum of non-negative terms is zero only when every term is.
 
 ::: {#exm-cycle-power}
 [The cycle, by one power]
@@ -279,7 +279,7 @@ For the cycle \( \C = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{p
 so \( \C \) is irreducible by @thm-irreducible-power-positive, as the graph already showed. On the other hand every power \( \C^{k} \) is \( \I \), \( \C \) or \( \C^2 \), each with six zero entries, so **no** power of \( \C \) is positive. In the graph, the walks from \( j \) have lengths forced modulo \( 3 \) by where they end. The loops of \( \I + \C \) let a walk wait, which is what \( \C \) alone cannot do. §05 returns to this difference; it is the difference between irreducible and primitive.
 :::
 
-The theorem is the reason irreducibility is enough for most of Perron's conclusions. If \( \A \ge 0 \) is irreducible, then \( \B = (\I + \A)^{n-1} \) is positive, so @thm-perron applies to \( \B \), and \( \B \) is a polynomial in \( \A \), so every eigenvector of \( \A \) is an eigenvector of \( \B \). §03 turns this observation into the Perron–Frobenius theorem.
+The theorem is the reason irreducibility is enough for most of Perron's conclusions. If \( \A \ge \O \) is irreducible, then \( \B = (\I + \A)^{n-1} \) is positive, so @thm-perron applies to \( \B \), and \( \B \) is a polynomial in \( \A \), so every eigenvector of \( \A \) is an eigenvector of \( \B \). §03 turns this observation into the Perron–Frobenius theorem.
 
 ## The reducible normal form
 
@@ -297,7 +297,7 @@ Let \( n \ge 1 \) and \( \A \in M_n(F) \).
    \]
    block upper triangular, with every diagonal block \( \A_{ii} \) square and **irreducible**.
 2. In that case \( p_{\A} = p_{\A_{11}}\,p_{\A_{22}}\cdots p_{\A_{mm}} \), so the eigenvalues of \( \A \), with their algebraic multiplicities, are those of the diagonal blocks taken together.
-3. \( \rho(\A) = \max_i \rho(\A_{ii}) \); if \( \A \ge 0 \), every \( \A_{ii} \ge 0 \).
+3. \( \rho(\A) = \max_i \rho(\A_{ii}) \); if \( \A \ge \O \), every \( \A_{ii} \ge \O \).
 :::
 :::
 
@@ -318,7 +318,7 @@ This is block upper triangular, and its diagonal blocks are those of \( \Q_1\tp\
 
 (b) \( \P\tp = \P^{-1} \) by @lem-permutation-matrices (b), so \( \P\tp\A\P \) is similar to \( \A \), and \( p_{\A} = p_{\P\tp\A\P} \) by @thm-charpoly-similarity-invariant. The matrix \( x\I - \P\tp\A\P \) is block upper triangular with diagonal blocks \( x\I - \A_{ii} \). Applying @thm-det-block-triangular over \( F[x] \), as the paragraph after it notes, to the first diagonal block and the rest, and then to the rest by induction on \( m \), gives \( p_{\A} = \prod_i p_{\A_{ii}} \). The roots of a product, with multiplicities, are those of the factors together.
 
-(c) By (b), \( \spec(\A) = \bigcup_i\spec(\A_{ii}) \), and the largest modulus over a union is the largest of the largest moduli. If \( \A \ge 0 \), then by @lem-permutation-similarity-entries the entries of \( \P\tp\A\P \) are entries of \( \A \), so they are \( \ge 0 \), and so are those of each \( \A_{ii} \).
+(c) By (b), \( \spec(\A) = \bigcup_i\spec(\A_{ii}) \), and the largest modulus over a union is the largest of the largest moduli. If \( \A \ge \O \), then by @lem-permutation-similarity-entries the entries of \( \P\tp\A\P \) are entries of \( \A \), so they are \( \ge 0 \), and so are those of each \( \A_{ii} \).
 :::
 
 The diagonal blocks of the normal form correspond to groups of vertices of \( G(\A) \) that can all reach one another. The first block is a group with no exit, and each later block can send edges only to the blocks before it. In a Markov chain the first block is therefore a set of states that the chain, once inside, never leaves; §06 uses exactly this. The blocks are unique up to their order and up to relabeling within each block, but we shall not need this and do not prove it.
@@ -348,7 +348,7 @@ with diagonal blocks \( (2) \), \( (3) \) and the swap \( \begin{pmatrix} 0 & 1 
 1. Define the directed graph \( G(\A) \), a walk, and strong connectivity. Which way does the edge for \( a_{ij} \ne 0 \) point?
 2. Define **irreducible**, including the case \( n = 1 \), and state @thm-irreducible-power-positive.
 3. True or false: a matrix with a zero entry is reducible. Justify your answer.
-4. True or false: if \( \A \ge 0 \) is irreducible, then so is \( \A^2 \). Justify your answer.
+4. True or false: if \( \A \ge \O \) is irreducible, then so is \( \A^2 \). Justify your answer.
 5. True or false: \( \A \) is irreducible if and only if \( \A\tp \) is. Justify your answer.
 6. True or false: the \( 2 \times 2 \) zero matrix is irreducible. Justify your answer.
 :::
@@ -357,7 +357,7 @@ with diagonal blocks \( (2) \), \( (3) \) and the swap \( \begin{pmatrix} 0 & 1 
 ::: {.solution}
 (a) \( G(\A) \) has vertices \( 1, \dots, n \) and an edge \( j \to i \) for each \( a_{ij} \ne 0 \), pointing from the column index to the row index. A walk of length \( k \) from \( j \) to \( i \) is a list \( j = i_0, \dots, i_k = i \) with each \( i_{t-1} \to i_t \) an edge. \( G(\A) \) is strongly connected if there is a walk from \( j \) to \( i \) for every ordered pair \( (j, i) \).
 
-(b) For \( n \ge 2 \), \( \A \) is reducible if \( \P\tp\A\P = \begin{psmallmatrix} \B & \C \\ \O & \D \end{psmallmatrix} \) for some permutation matrix \( \P \) and square blocks \( \B \), \( \D \) of sizes \( k \) and \( n - k \), \( 1 \le k \le n - 1 \); irreducible means not reducible. Every \( 1 \times 1 \) matrix is irreducible. The theorem: a non-negative \( \A \in M_n(\nR) \) is irreducible if and only if \( (\I + \A)^{n-1} > 0 \).
+(b) For \( n \ge 2 \), \( \A \) is reducible if \( \P\tp\A\P = \begin{psmallmatrix} \B & \C \\ \O & \D \end{psmallmatrix} \) for some permutation matrix \( \P \) and square blocks \( \B \), \( \D \) of sizes \( k \) and \( n - k \), \( 1 \le k \le n - 1 \); irreducible means not reducible. Every \( 1 \times 1 \) matrix is irreducible. The theorem: a non-negative \( \A \in M_n(\nR) \) is irreducible if and only if \( (\I + \A)^{n-1} > \O \).
 
 (c) False. The swap \( \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) has two zero entries and is irreducible, since its graph \( 1 \to 2 \to 1 \) is strongly connected (@thm-irreducible-iff-strongly-connected).
 
@@ -456,25 +456,25 @@ Let \( n \ge 2 \) and let \( \C_n \) be the cyclic permutation matrix with \( \C
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \C_n \) is irreducible, but that \( (\I + \C_n)^{n-2} \) is not positive.
-2. Prove that if \( \A \ge 0 \) is irreducible, then \( (\I + \A)^{k} > 0 \) for every \( k \ge n - 1 \).
+2. Prove that if \( \A \ge \O \) is irreducible, then \( (\I + \A)^{k} > \O \) for every \( k \ge n - 1 \).
 :::
 ::::
 
 ::: {.solution}
 (a) The non-zero entries of \( \C_n \) are \( (\C_n)_{j+1,j} = 1 \) for \( j < n \) and \( (\C_n)_{1n} = 1 \), so the edges of \( G(\C_n) \) are \( j \to j + 1 \) and \( n \to 1 \), and there are no others. Following them from any vertex visits every vertex, so \( G(\C_n) \) is strongly connected and \( \C_n \) is irreducible (@thm-irreducible-iff-strongly-connected). Each vertex has exactly one outgoing edge, so the only walk from \( 1 \) of length \( m \le n - 1 \) is \( 1 \to 2 \to \dots \to m + 1 \). In particular the shortest walk from \( 1 \) to \( n \) has length \( n - 1 \), and there is no walk of length at most \( n - 2 \) from \( 1 \) to \( n \). By @lem-powers-and-walks (b), \( \bigl((\I + \C_n)^{n-2}\bigr)_{n1} = 0 \).
 
-(b) By @lem-powers-and-walks (b), \( ((\I + \A)^{k})_{ij} > 0 \) exactly when there is a walk of length at most \( k \) from \( j \) to \( i \). For \( k \ge n - 1 \), a walk of length at most \( n - 1 \) is one of length at most \( k \), and such walks exist for every pair by the proof of @thm-irreducible-power-positive. Hence \( (\I + \A)^{k} > 0 \).
+(b) By @lem-powers-and-walks (b), \( ((\I + \A)^{k})_{ij} > 0 \) exactly when there is a walk of length at most \( k \) from \( j \) to \( i \). For \( k \ge n - 1 \), a walk of length at most \( n - 1 \) is one of length at most \( k \), and such walks exist for every pair by the proof of @thm-irreducible-power-positive. Hence \( (\I + \A)^{k} > \O \).
 :::
 
 :::: {#exr-irreducibility-and-graphs-c3}
 [C3: Irreducibility as growth of supports]
 
-Let \( n \ge 2 \) and \( \A \in M_n(\nR) \) with \( \A \ge 0 \). For \( \cvec{x} \ge \cvec{0} \), call \( \{i : x_i > 0\} \) the **support** of \( \cvec{x} \).
+Let \( n \ge 2 \) and \( \A \in M_n(\nR) \) with \( \A \ge \O \). For \( \cvec{x} \ge \cvec{0} \), call \( \{i : x_i > 0\} \) the **support** of \( \cvec{x} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that the support of \( (\I + \A)\cvec{x} \) is the support \( S \) of \( \cvec{x} \) together with every vertex \( i \) for which there is an edge \( j \to i \) with \( j \in S \).
 2. Prove that \( \A \) is irreducible if and only if, for every \( \cvec{x} \ge \cvec{0} \) with at least one zero entry and at least one positive entry, \( (\I + \A)\cvec{x} \) has more positive entries than \( \cvec{x} \).
-3. Deduce, without using walks, that \( (\I + \A)^{n-1}\cvec{x} > \cvec{0} \) for every non-zero \( \cvec{x} \ge \cvec{0} \) when \( \A \) is irreducible, and hence that \( (\I + \A)^{n-1} > 0 \).
+3. Deduce, without using walks, that \( (\I + \A)^{n-1}\cvec{x} > \cvec{0} \) for every non-zero \( \cvec{x} \ge \cvec{0} \) when \( \A \) is irreducible, and hence that \( (\I + \A)^{n-1} > \O \).
 :::
 
 *Hint for (b): use @lem-reducible-closed-set.*

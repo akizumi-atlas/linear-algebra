@@ -481,7 +481,7 @@ has trace \( 3 \) and determinant \( 2 - 2 = 0 \), so \( \cvec{\lambda}(\A - \B)
 
 (b) The differences at equal indices are \( 3 - 1 = 2 \) and \( 0 - (-1) = 1 \). For \( (1) \): \( 2 \le 3 \). For \( (2) \): \( 1 \le 3 \). For \( (1, 2) \): \( 3 \le 3 + 0 = 3 \), an equality. It had to be one, since for the full index set both sides equal \( \tr\A - \tr\B = \tr(\A - \B) \).
 
-(c) The bounds are \( \lambda_2(\A - \B) = 0 \le 2 \le 3 \) and \( 0 \le 1 \le 3 \). The lower bound \( \lambda_n(\A - \B) = 0 \) is non-negative because \( \A - \B \succeq 0 \): it is Hermitian with eigenvalues \( 3, 0 \ge 0 \) (@thm-psd-characterizations). So \( \A \succeq \B \), and @cor-loewner-eigenvalue-monotone already forces \( \lambda_i(\A) \ge \lambda_i(\B) \) for each \( i \).
+(c) The bounds are \( \lambda_2(\A - \B) = 0 \le 2 \le 3 \) and \( 0 \le 1 \le 3 \). The lower bound \( \lambda_n(\A - \B) = 0 \) is non-negative because \( \A - \B \succeq \O \): it is Hermitian with eigenvalues \( 3, 0 \ge 0 \) (@thm-psd-characterizations). So \( \A \succeq \B \), and @cor-loewner-eigenvalue-monotone already forces \( \lambda_i(\A) \ge \lambda_i(\B) \) for each \( i \).
 :::
 
 :::: {#exr-wielandt-and-lidskii-b3}
@@ -515,7 +515,7 @@ Let \( \A, \B \in M_n(F) \) be Hermitian, put \( \C = \A - \B \), and fix an ind
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( c \in \nR \). Show that replacing \( \A \) by \( \A - c\I \), with \( \B \) unchanged, lowers both sides of @thm-lidskii-inequality by \( kc \). Deduce that it suffices to prove the inequality when \( \lambda_k(\C) = 0 \).
-2. Assume \( \lambda_k(\C) = 0 \). Write \( \C = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1(\C), \dots, \lambda_n(\C)) \), and put \( \C_+ = \U\D_+\U^{*} \), where \( \D_+ \) replaces each negative diagonal entry of \( \D \) by \( 0 \). Prove that \( \C_+ \succeq \C \), \( \C_+ \succeq 0 \) and \( \tr\C_+ = \sum_{j\le k}\lambda_j(\C) \).
+2. Assume \( \lambda_k(\C) = 0 \). Write \( \C = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1(\C), \dots, \lambda_n(\C)) \), and put \( \C_+ = \U\D_+\U^{*} \), where \( \D_+ \) replaces each negative diagonal entry of \( \D \) by \( 0 \). Prove that \( \C_+ \succeq \C \), \( \C_+ \succeq \O \) and \( \tr\C_+ = \sum_{j\le k}\lambda_j(\C) \).
 3. Prove that \( \lambda_i(\A) \le \lambda_i(\B + \C_+) \) and \( \lambda_i(\B + \C_+) \ge \lambda_i(\B) \) for every \( i \), and deduce @thm-lidskii-inequality.
 4. Which of the ingredients of this proof were available before this section? What does this proof not give that @thm-wielandt-minimax does?
 :::
@@ -526,9 +526,9 @@ Let \( \A, \B \in M_n(F) \) be Hermitian, put \( \C = \A - \B \), and fix an ind
 ::: {.solution}
 (a) For every Hermitian \( \M \) and real \( c \), \( \lambda_i(\M - c\I) = \lambda_i(\M) - c \) for all \( i \). Indeed, if \( \M = \U\D\U^{*} \) with \( \U \) unitary and \( \D \) real diagonal (@cor-spectral-complex-matrix, or @cor-spectral-real-matrix over \( \nR \)), then \( \M - c\I = \U(\D - c\I)\U^{*} \), and subtracting \( c \) from every diagonal entry keeps the order. Replacing \( \A \) by \( \A - c\I \) lowers each \( \lambda_{i_j}(\A) \) by \( c \), so the left side drops by \( kc \). It also replaces \( \C \) by \( \C - c\I \), so each \( \lambda_j(\C) \) drops by \( c \) and the right side drops by \( kc \). So the inequality for \( (\A - c\I, \B) \) is equivalent to the one for \( (\A, \B) \). With \( c = \lambda_k(\C) \), the new difference \( \C - c\I \) has \( \lambda_k = 0 \).
 
-(b) \( \C_+ - \C = \U(\D_+ - \D)\U^{*} \), and \( \D_+ - \D \) is diagonal with entries \( \max(-\lambda_i(\C), 0) \ge 0 \). So \( \C_+ - \C \) is Hermitian with non-negative eigenvalues, hence \( \C_+ - \C \succeq 0 \) by @thm-psd-characterizations, that is, \( \C_+ \succeq \C \). In the same way \( \C_+ \succeq 0 \), since the entries of \( \D_+ \) are \( \ge 0 \). For the trace, \( \tr\C_+ = \tr\D_+ = \sum_i\max(\lambda_i(\C), 0) \) by @thm-trace-properties (3). For \( i \le k \), \( \lambda_i(\C) \ge \lambda_k(\C) = 0 \), so the term is \( \lambda_i(\C) \). For \( i > k \), \( \lambda_i(\C) \le 0 \), so the term is \( 0 \). Hence \( \tr\C_+ = \sum_{j\le k}\lambda_j(\C) \).
+(b) \( \C_+ - \C = \U(\D_+ - \D)\U^{*} \), and \( \D_+ - \D \) is diagonal with entries \( \max(-\lambda_i(\C), 0) \ge 0 \). So \( \C_+ - \C \) is Hermitian with non-negative eigenvalues, hence \( \C_+ - \C \succeq \O \) by @thm-psd-characterizations, that is, \( \C_+ \succeq \C \). In the same way \( \C_+ \succeq \O \), since the entries of \( \D_+ \) are \( \ge 0 \). For the trace, \( \tr\C_+ = \tr\D_+ = \sum_i\max(\lambda_i(\C), 0) \) by @thm-trace-properties (3). For \( i \le k \), \( \lambda_i(\C) \ge \lambda_k(\C) = 0 \), so the term is \( \lambda_i(\C) \). For \( i > k \), \( \lambda_i(\C) \le 0 \), so the term is \( 0 \). Hence \( \tr\C_+ = \sum_{j\le k}\lambda_j(\C) \).
 
-(c) \( \A = \B + \C \preceq \B + \C_+ \) by (b), and \( \B + \C_+ \succeq \B \) because \( \C_+ \succeq 0 \). @cor-loewner-eigenvalue-monotone turns both into the stated eigenvalue inequalities. Therefore
+(c) \( \A = \B + \C \preceq \B + \C_+ \) by (b), and \( \B + \C_+ \succeq \B \) because \( \C_+ \succeq \O \). @cor-loewner-eigenvalue-monotone turns both into the stated eigenvalue inequalities. Therefore
 \[
 \begin{aligned}
 \sum_{j=1}^{k}\bigl(\lambda_{i_j}(\A) - \lambda_{i_j}(\B)\bigr)

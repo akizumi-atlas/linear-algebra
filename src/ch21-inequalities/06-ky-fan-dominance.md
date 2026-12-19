@@ -166,13 +166,13 @@ Peel off \( \W \). Unitary invariance turns the comparison of \( \A - \Q \) with
 \[
 \A - \Q = \W\lvert\A\rvert - \Q = \W\bigl(\lvert\A\rvert - \W^{*}\Q\bigr) = \W(\lvert\A\rvert - \U) ,
 \]
-so \( \uinorm{\A - \Q} = \uinorm{\lvert\A\rvert - \U} \) by unitary invariance (@def-unitarily-invariant-norm). Taking \( \Q = \W \) gives \( \U = \I \) and \( \uinorm{\A - \W} = \uinorm{\lvert\A\rvert - \I} \). Writing \( \S = \lvert\A\rvert \succeq 0 \), it suffices to prove
+so \( \uinorm{\A - \Q} = \uinorm{\lvert\A\rvert - \U} \) by unitary invariance (@def-unitarily-invariant-norm). Taking \( \Q = \W \) gives \( \U = \I \) and \( \uinorm{\A - \W} = \uinorm{\lvert\A\rvert - \I} \). Writing \( \S = \lvert\A\rvert \succeq \O \), it suffices to prove
 \[
 \uinorm{\S - \I} \le \uinorm{\S - \U} \qquad \text{for every unitary } \U .
 \]
 By @thm-ky-fan-dominance this is the weak majorization \( \sigma(\S - \I) \prec_w \sigma(\S - \U) \).
 
-**Step 2: the singular values of \( \S - \I \).** Let \( t_1 \ge \dots \ge t_n \ge 0 \) be the eigenvalues of \( \S \), which are non-negative because \( \S \succeq 0 \) (@thm-psd-characterizations). The spectral theorem writes \( \S = \Y\diag(t_1, \dots, t_n)\Y^{*} \) with \( \Y \) unitary, and this is a singular value decomposition, so \( \sigma_i(\S) = t_i \). The matrix \( \S - \I \) is Hermitian with eigenvalues \( t_i - 1 \), and \( (\S - \I)^{*}(\S-\I) = (\S-\I)^2 \) has eigenvalues \( (t_i-1)^2 \), so by @def-singular-values
+**Step 2: the singular values of \( \S - \I \).** Let \( t_1 \ge \dots \ge t_n \ge 0 \) be the eigenvalues of \( \S \), which are non-negative because \( \S \succeq \O \) (@thm-psd-characterizations). The spectral theorem writes \( \S = \Y\diag(t_1, \dots, t_n)\Y^{*} \) with \( \Y \) unitary, and this is a singular value decomposition, so \( \sigma_i(\S) = t_i \). The matrix \( \S - \I \) is Hermitian with eigenvalues \( t_i - 1 \), and \( (\S - \I)^{*}(\S-\I) = (\S-\I)^2 \) has eigenvalues \( (t_i-1)^2 \), so by @def-singular-values
 \[
 \sigma(\S - \I) = \bigl(\lvert t_1 - 1\rvert, \dots, \lvert t_n - 1\rvert\bigr)^{\downarrow} .
 \]
@@ -314,7 +314,7 @@ Let \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 3\end{psmallmatrix} \) and let \( 
 ::::
 
 ::: {.solution}
-\( \P\A\P = \begin{psmallmatrix} 2 & 0 \\ 0 & 0\end{psmallmatrix} \), whose singular values are \( (2, 0) \), so its trace norm is \( 2 \). The matrix \( \A \) is symmetric with \( \tr\A = 5 \) and \( \det\A = 5 \), so its eigenvalues are \( (5 \pm\sqrt5)/2 \), both positive; hence \( \A \succ 0 \), its singular values are its eigenvalues, and its trace norm is \( \tr\A = 5 \). Indeed \( 2 \le 5 \).
+\( \P\A\P = \begin{psmallmatrix} 2 & 0 \\ 0 & 0\end{psmallmatrix} \), whose singular values are \( (2, 0) \), so its trace norm is \( 2 \). The matrix \( \A \) is symmetric with \( \tr\A = 5 \) and \( \det\A = 5 \), so its eigenvalues are \( (5 \pm\sqrt5)/2 \), both positive; hence \( \A \succ \O \), its singular values are its eigenvalues, and its trace norm is \( \tr\A = 5 \). Indeed \( 2 \le 5 \).
 :::
 
 ### C. Going deeper

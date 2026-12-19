@@ -509,7 +509,7 @@ Let \( n \ge 1 \). For a field \( F \), let \( U_+ \) and \( U_- \) be the subsp
 \[
 \A = \sum_{i} a_{ii}\E_{ii} + \sum_{i < j} a_{ij}(\E_{ij} + \E_{ji}),
 \]
-because both sides have \( a_{ij} \) in entry \( (i, j) \) and \( a_{ij} = a_{ji} \) in entry \( (j, i) \). So \( \cS \) spans \( U_+ \). If \( \sum_i c_{ii}\E_{ii} + \sum_{i < j} c_{ij}(\E_{ij} + \E_{ji}) = 0 \), then for \( i \le j \) the entry \( (i, j) \) of the left side is \( c_{ij} \), so every coefficient is \( 0 \). Hence \( \cS \) is a basis, of length \( n + \frac{n(n - 1)}{2} = \frac{n(n + 1)}{2} \).
+because both sides have \( a_{ij} \) in entry \( (i, j) \) and \( a_{ij} = a_{ji} \) in entry \( (j, i) \). So \( \cS \) spans \( U_+ \). If \( \sum_i c_{ii}\E_{ii} + \sum_{i < j} c_{ij}(\E_{ij} + \E_{ji}) = \O \), then for \( i \le j \) the entry \( (i, j) \) of the left side is \( c_{ij} \), so every coefficient is \( 0 \). Hence \( \cS \) is a basis, of length \( n + \frac{n(n - 1)}{2} = \frac{n(n + 1)}{2} \).
 
 (b) If \( \A\tp = -\A \), then comparing diagonal entries gives \( a_{ii} = -a_{ii} \), so \( 2a_{ii} = 0 \), and \( a_{ii} = 0 \) because \( 2 \ne 0 \) in \( \nR \). Off the diagonal, \( a_{ji} = -a_{ij} \). Hence
 \[

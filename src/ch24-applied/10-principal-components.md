@@ -198,7 +198,7 @@ Change the definition in one place and it stops being a covariance. Replacing \(
 Let \( \X_c \in M_{n \times N}(\nR) \) be a centered data matrix with singular values \( \sigma_1 \ge \sigma_2 \ge \dots \) (padded with zeros to length \( n \)), and let \( \X_c = \U\vSigma\V\tp \) be a singular value decomposition with columns \( \cvec{u}_1, \dots, \cvec{u}_n \) of \( \U \). Put \( \S = \tfrac1N\X_c\X_c\tp \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \S \) is symmetric and \( \S \succeq 0 \);
+1. \( \S \) is symmetric and \( \S \succeq \O \);
 2. \( \S\cvec{u}_i = \dfrac{\sigma_i^2}{N}\,\cvec{u}_i \) for every \( i \), so the eigenvalues of \( \S \) are \( \sigma_1^2/N \ge \dots \ge \sigma_n^2/N \) and the \( \cvec{u}_i \) are an orthonormal eigenbasis;
 3. for every \( \cvec{w} \ne \cvec{0} \), the variance of the data in the direction \( \cvec{w} \) is the Rayleigh quotient \( R_{\S}(\cvec{w}) \) of @def-rayleigh-quotient;
 4. \( \tr\S = \dfrac1N\sum_{j=1}^{N}\norm{\cvec{x}_j - \bar{\cvec{x}}}^2 = \dfrac1N\sum_{i}\sigma_i^2 \).

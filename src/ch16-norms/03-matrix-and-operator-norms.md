@@ -6,7 +6,7 @@ Chapter 12 §11 gave the Frobenius norm its own symbol and explained the subscri
 
 ## What a matrix norm has to do
 
-Chapter 10 §10 decided whether \( \A^{m} \to 0 \) by looking at one entry of one Jordan block at a time. A single number attached to \( \A \) would be a far better instrument — but only if it interacts with matrix multiplication, because the questions we want to answer are questions about products: \( \A^{m} \), \( \sum_k \A^{k} \), \( e^{\A} \). A norm that satisfies
+Chapter 10 §10 decided whether \( \A^{m} \to \O \) by looking at one entry of one Jordan block at a time. A single number attached to \( \A \) would be a far better instrument — but only if it interacts with matrix multiplication, because the questions we want to answer are questions about products: \( \A^{m} \), \( \sum_k \A^{k} \), \( e^{\A} \). A norm that satisfies
 
 \[
 \norm{\A\B} \le \norm{\A}\,\norm{\B}

@@ -335,7 +335,7 @@ Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 3\end{pmatrix} \in M_2(\nR) \). Find th
 ::::
 
 ::: {.solution}
-\( \A \) is symmetric with eigenvalues \( 4 \) and \( 2 \) (trace \( 6 \), determinant \( 8 \)) and orthonormal eigenvectors \( \cvec{q}_1 = \tfrac{1}{\sqrt2}(1, 1) \), \( \cvec{q}_2 = \tfrac{1}{\sqrt2}(1, -1) \). Both eigenvalues are positive, so \( \A \succ 0 \), and \( \A\tp\A = \A^2 \) has eigenvalues \( 16 \) and \( 4 \); hence \( \sigma_1 = 4 \), \( \sigma_2 = 2 \), with \( \cvec{u}_i = \cvec{v}_i = \cvec{q}_i \).
+\( \A \) is symmetric with eigenvalues \( 4 \) and \( 2 \) (trace \( 6 \), determinant \( 8 \)) and orthonormal eigenvectors \( \cvec{q}_1 = \tfrac{1}{\sqrt2}(1, 1) \), \( \cvec{q}_2 = \tfrac{1}{\sqrt2}(1, -1) \). Both eigenvalues are positive, so \( \A \succ \O \), and \( \A\tp\A = \A^2 \) has eigenvalues \( 16 \) and \( 4 \); hence \( \sigma_1 = 4 \), \( \sigma_2 = 2 \), with \( \cvec{u}_i = \cvec{v}_i = \cvec{q}_i \).
 
 Therefore
 \[

@@ -292,7 +292,7 @@ Let \( \A \in M_n(\nC) \).
 ::: {.solution}
 (a) Apply @thm-von-neumann-trace with the pair \( \I_n \) and \( \A \), in that order: \( \tr(\I^{*}\A) = \tr\A \), and \( \sigma_i(\I) = 1 \) for every \( i \), so \( \lvert\tr\A\rvert \le \sum_i 1 \cdot \sigma_i(\A) \).
 
-(b) For \( \A \succeq 0 \) the eigenvalues are non-negative (@thm-psd-characterizations) and, by the spectral theorem, \( \A = \U\diag(\lambda_1, \dots, \lambda_n)\U^{*} \) with \( \lambda_i \ge 0 \) decreasing; this is a singular value decomposition, so \( \sigma_i(\A) = \lambda_i(\A) \). Hence \( \tr\A = \sum_i\lambda_i = \sum_i\sigma_i(\A) \) by @cor-trace-sum-eigenvalues-again: equality holds for **every** positive semidefinite \( \A \). (Consistently with the theorem, \( \I \) and such an \( \A \) are aligned, with \( \V = \U \).)
+(b) For \( \A \succeq \O \) the eigenvalues are non-negative (@thm-psd-characterizations) and, by the spectral theorem, \( \A = \U\diag(\lambda_1, \dots, \lambda_n)\U^{*} \) with \( \lambda_i \ge 0 \) decreasing; this is a singular value decomposition, so \( \sigma_i(\A) = \lambda_i(\A) \). Hence \( \tr\A = \sum_i\lambda_i = \sum_i\sigma_i(\A) \) by @cor-trace-sum-eigenvalues-again: equality holds for **every** positive semidefinite \( \A \). (Consistently with the theorem, \( \I \) and such an \( \A \) are aligned, with \( \V = \U \).)
 :::
 
 :::: {#exr-von-neumann-trace-inequality-b3}

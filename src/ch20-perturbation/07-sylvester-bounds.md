@@ -242,7 +242,7 @@ Taking adjoints in the second, \( \cvec{u}^{*}\X = s\cvec{v}^{*} \). Multiply \(
 &= s\,\cvec{u}^{*}\A\cvec{u} - s\,\cvec{v}^{*}\B\cvec{v} .
 \end{aligned}
 \]
-Since \( \A - \alpha\I_m \succeq 0 \) and \( \cvec{u} \) is a unit vector, \( \cvec{u}^{*}\A\cvec{u} - \alpha = \inner{(\A - \alpha\I_m)\cvec{u}}{\cvec{u}} \ge 0 \). Since \( \beta\I_n - \B \succeq 0 \), likewise \( \cvec{v}^{*}\B\cvec{v} \le \beta \). Hence \( \cvec{u}^{*}\C\cvec{v} \) is real and
+Since \( \A - \alpha\I_m \succeq \O \) and \( \cvec{u} \) is a unit vector, \( \cvec{u}^{*}\A\cvec{u} - \alpha = \inner{(\A - \alpha\I_m)\cvec{u}}{\cvec{u}} \ge 0 \). Since \( \beta\I_n - \B \succeq \O \), likewise \( \cvec{v}^{*}\B\cvec{v} \le \beta \). Hence \( \cvec{u}^{*}\C\cvec{v} \) is real and
 \[
 \cvec{u}^{*}\C\cvec{v} \ge s(\alpha - \beta) .
 \]
@@ -277,10 +277,10 @@ has exactly one solution, and it satisfies
 :::
 
 ::: {.proof}
-The equation reads \( \S\X - \X(-\T) = \C \). The matrix \( -\T \) is Hermitian, and \( -\beta\I_n - (-\T) = \T - \beta\I_n \succeq 0 \), so \( -\T \preceq -\beta\I_n \). Since \( \alpha > -\beta \), @thm-sylvester-one-sided applies to the pair \( (\S, -\T) \) with the numbers \( \alpha \) and \( -\beta \), and \( \alpha - (-\beta) = \alpha + \beta \).
+The equation reads \( \S\X - \X(-\T) = \C \). The matrix \( -\T \) is Hermitian, and \( -\beta\I_n - (-\T) = \T - \beta\I_n \succeq \O \), so \( -\T \preceq -\beta\I_n \). Since \( \alpha > -\beta \), @thm-sylvester-one-sided applies to the pair \( (\S, -\T) \) with the numbers \( \alpha \) and \( -\beta \), and \( \alpha - (-\beta) = \alpha + \beta \).
 :::
 
-The hypothesis is weaker than it looks: \( \alpha \) or \( \beta \) may be negative, provided their sum is positive. The typical case is \( \S, \T \succ 0 \) with \( \alpha = \lambda_m(\S) \) and \( \beta = \lambda_n(\T) \), the smallest eigenvalues, which are the best constants because \( \S \succeq \lambda_m(\S)\I_m \) (@lem-extreme-eigenvalues-quadratic-form). Section 10 applies the corollary twice in this form, once with \( \S \) and \( \T \) the square roots of two positive definite matrices and once with them the positive factors of two polar decompositions.
+The hypothesis is weaker than it looks: \( \alpha \) or \( \beta \) may be negative, provided their sum is positive. The typical case is \( \S, \T \succ \O \) with \( \alpha = \lambda_m(\S) \) and \( \beta = \lambda_n(\T) \), the smallest eigenvalues, which are the best constants because \( \S \succeq \lambda_m(\S)\I_m \) (@lem-extreme-eigenvalues-quadratic-form). Section 10 applies the corollary twice in this form, once with \( \S \) and \( \T \) the square roots of two positive definite matrices and once with them the positive factors of two polar decompositions.
 
 ::: {#exm-positive-sylvester-sharp}
 [The Bound Can Be Attained]

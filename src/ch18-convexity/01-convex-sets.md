@@ -59,11 +59,11 @@ where the inequality multiplies the first hypothesis by \( t \) and the second b
 \]
 where homogeneity used \( \lvert t \rvert = t \) and \( \lvert 1 - t\rvert = 1 - t \). With \( \elem{p} = \elem{0} \) and \( r = 1 \) this is the closed unit ball of @def-unit-ball, and the computation is the one Chapter 16 §01 made there.
 
-(e) The Hermitian matrices form a real vector space: a real linear combination of Hermitian matrices is Hermitian. Let \( \A \succeq 0 \) and \( \B \succeq 0 \). Then \( t\A + (1-t)\B \) is Hermitian, and for every \( \cvec{x} \in \nC^n \),
+(e) The Hermitian matrices form a real vector space: a real linear combination of Hermitian matrices is Hermitian. Let \( \A \succeq \O \) and \( \B \succeq \O \). Then \( t\A + (1-t)\B \) is Hermitian, and for every \( \cvec{x} \in \nC^n \),
 \[
 \inner{(t\A + (1-t)\B)\cvec{x}}{\cvec{x}} = t\inner{\A\cvec{x}}{\cvec{x}} + (1-t)\inner{\B\cvec{x}}{\cvec{x}} \ge 0 ,
 \]
-since both inner products on the right are \( \ge 0 \) by (P2) and both coefficients are \( \ge 0 \). So (P1) and (P2) hold, and \( t\A + (1-t)\B \succeq 0 \). The same computation with any \( s, t \ge 0 \) in place of \( t \) and \( 1 - t \) shows \( s\A + t\B \succeq 0 \), so the positive semidefinite matrices form a convex cone, in the sense of §05. (This is what @exr-positive-definite-matrices-c2 (a) asks.)
+since both inner products on the right are \( \ge 0 \) by (P2) and both coefficients are \( \ge 0 \). So (P1) and (P2) hold, and \( t\A + (1-t)\B \succeq \O \). The same computation with any \( s, t \ge 0 \) in place of \( t \) and \( 1 - t \) shows \( s\A + t\B \succeq \O \), so the positive semidefinite matrices form a convex cone, in the sense of §05. (This is what @exr-positive-definite-matrices-c2 (a) asks.)
 :::
 
 The standard example of a convex set in coordinates gets its own name, because the rest of this section keeps returning to it.
@@ -192,7 +192,7 @@ The proposition turns many checks into one line. The solution set of a system of
 \[
 \{\cvec{x} \in \nR^n : \A\cvec{x} \le \cvec{b}\} = \bigcap_{i=1}^{m} \{\cvec{x} : \cvec{a}_i\tp\cvec{x} \le b_i\} ,
 \]
-where \( \cvec{a}_i\tp \) is the \( i \)-th row of \( \A \in M_{m \times n}(\nR) \) and \( \A\cvec{x} \le \cvec{b} \) means \( \le \) in every entry, is an intersection of closed half-spaces (a zero row gives \( \nR^n \) or \( \emptyset \)), hence convex by (a). This is the kind of set that the closing remark of Chapter 3 §07 points to, where non-negativity and capacities are added to a flow problem, and §06 of this chapter optimizes over it. The set of **density matrices** \( \{\A : \A \succeq 0,\ \tr\A = 1\} \) is convex for the same reason: it is the intersection of the positive semidefinite set of @exm-convex-first-examples (e) with the preimage of \( \{1\} \) under the linear map \( \tr \).
+where \( \cvec{a}_i\tp \) is the \( i \)-th row of \( \A \in M_{m \times n}(\nR) \) and \( \A\cvec{x} \le \cvec{b} \) means \( \le \) in every entry, is an intersection of closed half-spaces (a zero row gives \( \nR^n \) or \( \emptyset \)), hence convex by (a). This is the kind of set that the closing remark of Chapter 3 §07 points to, where non-negativity and capacities are added to a flow problem, and §06 of this chapter optimizes over it. The set of **density matrices** \( \{\A : \A \succeq \O,\ \tr\A = 1\} \) is convex for the same reason: it is the intersection of the positive semidefinite set of @exm-convex-first-examples (e) with the preimage of \( \{1\} \) under the linear map \( \tr \).
 
 ## Convex combinations and the convex hull
 

@@ -27,7 +27,7 @@ Congruence and similarity coincide in exactly one situation: when \( \S \) is un
 ::: {#thm-simultaneous-congruence}
 [Diagonalizing Two Forms by Congruence]
 
-Let \( \A, \B \in M_n(F) \) be self-adjoint with \( \A \succ 0 \). Then there is an invertible \( \S \in M_n(F) \) with
+Let \( \A, \B \in M_n(F) \) be self-adjoint with \( \A \succ \O \). Then there is an invertible \( \S \in M_n(F) \) with
 \[
 \S^{*}\A\S = \I_n \qquad\text{and}\qquad \S^{*}\B\S = \D
 \]
@@ -35,11 +35,11 @@ for some **real** diagonal \( \D \). Over \( \nR \), with \( \A, \B \) symmetric
 :::
 
 ::: {.idea}
-Two steps, and the first one is the whole idea. ① *Whiten.* The hypothesis \( \A \succ 0 \) gives an invertible positive definite square root \( \A^{1/2} \), and the congruence by \( \A^{-1/2} \) turns \( \A \) into \( \I \). That uses up the definiteness of \( \A \) and nothing else. ② Now \( \I \) is invariant under every **unitary** congruence, because a unitary congruence is a similarity; so we still have the whole spectral theorem available for the transformed \( \B \), and it is self-adjoint. Diagonalize it and compose the two changes of variable.
+Two steps, and the first one is the whole idea. ① *Whiten.* The hypothesis \( \A \succ \O \) gives an invertible positive definite square root \( \A^{1/2} \), and the congruence by \( \A^{-1/2} \) turns \( \A \) into \( \I \). That uses up the definiteness of \( \A \) and nothing else. ② Now \( \I \) is invariant under every **unitary** congruence, because a unitary congruence is a similarity; so we still have the whole spectral theorem available for the transformed \( \B \), and it is self-adjoint. Diagonalize it and compose the two changes of variable.
 :::
 
 ::: {.proof}
-Since \( \A \succ 0 \), @thm-psd-square-root gives a unique \( \A^{1/2} \succeq 0 \) with \( (\A^{1/2})^2 = \A \). Its eigenvalues are the non-negative square roots of the eigenvalues of \( \A \), which are \( > 0 \) by @thm-pd-characterizations; hence \( \A^{1/2} \succ 0 \) and in particular \( \A^{1/2} \) is invertible. Write \( \A^{-1/2} = (\A^{1/2})^{-1} \), which is again self-adjoint, since the inverse of an invertible self-adjoint matrix is self-adjoint.
+Since \( \A \succ \O \), @thm-psd-square-root gives a unique \( \A^{1/2} \succeq \O \) with \( (\A^{1/2})^2 = \A \). Its eigenvalues are the non-negative square roots of the eigenvalues of \( \A \), which are \( > 0 \) by @thm-pd-characterizations; hence \( \A^{1/2} \succ \O \) and in particular \( \A^{1/2} \) is invertible. Write \( \A^{-1/2} = (\A^{1/2})^{-1} \), which is again self-adjoint, since the inverse of an invertible self-adjoint matrix is self-adjoint.
 
 Put \( \C = \A^{-1/2}\B\A^{-1/2} \). Then \( \C^{*} = \A^{-1/2}\B^{*}\A^{-1/2} = \C \), so \( \C \) is self-adjoint. By the spectral theorem for matrices there is a unitary \( \U \) and a real diagonal \( \D \) with \( \C = \U\D\U^{*} \) (@cor-spectral-complex-matrix over \( \nC \); @cor-spectral-real-matrix over \( \nR \), with \( \U \) orthogonal and real).
 
@@ -78,14 +78,14 @@ Let \( \A, \B \in M_n(F) \). A scalar \( \lambda \in F \) is a **generalized eig
 and such an \( \cvec{x} \) is a **generalized eigenvector** for \( \lambda \). The family of matrices \( \B - \lambda\A \) is called the **pencil** of the pair.
 :::
 
-Taking \( \A = \I \) recovers @def-eigenvalue, so the word "generalized" is honest. The condition \( \B\cvec{x} = \lambda\A\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \) says that \( \B - \lambda\A \) is singular, that is \( \det(\B - \lambda\A) = 0 \); so the generalized eigenvalues are the roots of the polynomial \( \det(\B - \lambda\A) \) in \( \lambda \), the **characteristic polynomial of the pencil**. Its degree is at most \( n \), and exactly \( n \) when \( \A \) is invertible, since the \( \lambda^n \)-coefficient is \( (-1)^n\det\A \). When \( \A \) is singular the degree can drop, and the polynomial can even be a non-zero constant, in which case the pair has no generalized eigenvalues at all; exercise C3 below is such a pair. From here on \( \A \succ 0 \), so this does not arise.
+Taking \( \A = \I \) recovers @def-eigenvalue, so the word "generalized" is honest. The condition \( \B\cvec{x} = \lambda\A\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \) says that \( \B - \lambda\A \) is singular, that is \( \det(\B - \lambda\A) = 0 \); so the generalized eigenvalues are the roots of the polynomial \( \det(\B - \lambda\A) \) in \( \lambda \), the **characteristic polynomial of the pencil**. Its degree is at most \( n \), and exactly \( n \) when \( \A \) is invertible, since the \( \lambda^n \)-coefficient is \( (-1)^n\det\A \). When \( \A \) is singular the degree can drop, and the polynomial can even be a non-zero constant, in which case the pair has no generalized eigenvalues at all; exercise C3 below is such a pair. From here on \( \A \succ \O \), so this does not arise.
 
 Nothing so far forces those roots to be real: for \( \A = \I \) they are just eigenvalues, and a general \( \B \) has complex ones. Self-adjointness of \( \B \) alone is not enough either, as the warning at the end of this section shows. It is definiteness of \( \A \) that makes the problem behave.
 
 :::: {#thm-generalized-eigenvalues-real}
 [The Definite Generalized Eigenvalue Problem]
 
-Let \( \A, \B \in M_n(F) \) be self-adjoint with \( \A \succ 0 \), and let \( \S \) and \( \D = \diag(d_1, \dots, d_n) \) be as in @thm-simultaneous-congruence, with columns \( \cvec{s}_1, \dots, \cvec{s}_n \) of \( \S \). Then:
+Let \( \A, \B \in M_n(F) \) be self-adjoint with \( \A \succ \O \), and let \( \S \) and \( \D = \diag(d_1, \dots, d_n) \) be as in @thm-simultaneous-congruence, with columns \( \cvec{s}_1, \dots, \cvec{s}_n \) of \( \S \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \B\cvec{s}_i = d_i\A\cvec{s}_i \) for every \( i \), and \( \cvec{s}_i^{*}\A\cvec{s}_j = \delta_{ij} \): the columns of \( \S \) are a basis of \( F^n \) of generalized eigenvectors, orthonormal for the inner product \( \inner{\cvec{x}}{\cvec{y}}_{\A} = \cvec{y}^{*}\A\cvec{x} \);
@@ -106,7 +106,7 @@ Everything is already in the two equations \( \S^{*}\A\S = \I \) and \( \S^{*}\B
 \[
 \B\S = \A\S\D .
 \]
-Column \( i \) of the left side is \( \B\cvec{s}_i \) and of the right side is \( d_i\A\cvec{s}_i \), since \( \D \) is diagonal. Each \( \cvec{s}_i \neq \cvec{0} \) because \( \S \) is invertible, so each \( d_i \) is a generalized eigenvalue with eigenvector \( \cvec{s}_i \). The entry \( (i, j) \) of \( \S^{*}\A\S = \I \) is \( \cvec{s}_i^{*}\A\cvec{s}_j \), which is therefore \( \delta_{ij} \). Finally \( \inner{\cvec{x}}{\cvec{y}}_{\A} = \cvec{y}^{*}\A\cvec{x} \) is an inner product on \( F^n \), exactly because \( \A \succ 0 \): it is sesquilinear, \( \conj{\inner{\cvec{y}}{\cvec{x}}_{\A}} = \conj{\cvec{x}^{*}\A\cvec{y}} = \cvec{y}^{*}\A^{*}\cvec{x} = \inner{\cvec{x}}{\cvec{y}}_{\A} \), and \( \inner{\cvec{x}}{\cvec{x}}_{\A} = \cvec{x}^{*}\A\cvec{x} > 0 \) for \( \cvec{x} \ne \cvec{0} \).
+Column \( i \) of the left side is \( \B\cvec{s}_i \) and of the right side is \( d_i\A\cvec{s}_i \), since \( \D \) is diagonal. Each \( \cvec{s}_i \neq \cvec{0} \) because \( \S \) is invertible, so each \( d_i \) is a generalized eigenvalue with eigenvector \( \cvec{s}_i \). The entry \( (i, j) \) of \( \S^{*}\A\S = \I \) is \( \cvec{s}_i^{*}\A\cvec{s}_j \), which is therefore \( \delta_{ij} \). Finally \( \inner{\cvec{x}}{\cvec{y}}_{\A} = \cvec{y}^{*}\A\cvec{x} \) is an inner product on \( F^n \), exactly because \( \A \succ \O \): it is sesquilinear, \( \conj{\inner{\cvec{y}}{\cvec{x}}_{\A}} = \conj{\cvec{x}^{*}\A\cvec{y}} = \cvec{y}^{*}\A^{*}\cvec{x} = \inner{\cvec{x}}{\cvec{y}}_{\A} \), and \( \inner{\cvec{x}}{\cvec{x}}_{\A} = \cvec{x}^{*}\A\cvec{x} > 0 \) for \( \cvec{x} \ne \cvec{0} \).
 
 (b) From \( \S^{*}\A\S = \I \) and \( \S^{*}\B\S = \D \) we get \( \A = (\S^{*})^{-1}\S^{-1} \) and \( \B = (\S^{*})^{-1}\D\S^{-1} \), hence
 \[
@@ -135,11 +135,11 @@ Let
 \A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad
 \B = \begin{pmatrix} 0 & 3 \\ 3 & 6 \end{pmatrix} .
 \]
-Check that \( \A \succ 0 \), that \( \A\B \ne \B\A \), and that \( \B \) is indefinite. Find the generalized eigenvalues and an \( \A \)-orthonormal basis of generalized eigenvectors, and write down \( \S \).
+Check that \( \A \succ \O \), that \( \A\B \ne \B\A \), and that \( \B \) is indefinite. Find the generalized eigenvalues and an \( \A \)-orthonormal basis of generalized eigenvectors, and write down \( \S \).
 ::::
 
 ::: {.solution}
-*Setting up.* \( \A \) is symmetric with leading principal minors \( 2 > 0 \) and \( 4 - 1 = 3 > 0 \), so \( \A \succ 0 \) by @thm-pd-characterizations. Its own eigenvalues are \( 1 \) and \( 3 \). The products are
+*Setting up.* \( \A \) is symmetric with leading principal minors \( 2 > 0 \) and \( 4 - 1 = 3 > 0 \), so \( \A \succ \O \) by @thm-pd-characterizations. Its own eigenvalues are \( 1 \) and \( 3 \). The products are
 \[
 \A\B = \begin{pmatrix} 3 & 12 \\ 6 & 15 \end{pmatrix}, \qquad
 \B\A = \begin{pmatrix} 3 & 6 \\ 12 & 15 \end{pmatrix},
@@ -171,7 +171,7 @@ The generalized eigenvalues are \( \lambda = -1 \) and \( \lambda = 3 \), both r
 So in the coordinates \( \cvec{x} = \S\cvec{y} \) the two forms read \( \cvec{x}\tp\A\cvec{x} = y_1^2 + y_2^2 \) and \( \cvec{x}\tp\B\cvec{x} = -y_1^2 + 3y_2^2 \). The signs \( (-, +) \) match the signs of the eigenvalues of \( \B \) itself, which are \( 3 \pm 3\sqrt2 \); Chapter 14 shows that this is no coincidence.
 :::
 
-The problem \( \B\cvec{x} = \lambda\A\cvec{x} \) with \( \A \succ 0 \) is the one an engineer meets first: for a vibrating structure, \( \A \) is the mass matrix and \( \B \) the stiffness matrix, the generalized eigenvalues are the squared natural frequencies, and the \( \A \)-orthonormal eigenvectors are the normal modes, in which the motion decouples into independent one-dimensional oscillations.
+The problem \( \B\cvec{x} = \lambda\A\cvec{x} \) with \( \A \succ \O \) is the one an engineer meets first: for a vibrating structure, \( \A \) is the mass matrix and \( \B \) the stiffness matrix, the generalized eigenvalues are the squared natural frequencies, and the \( \A \)-orthonormal eigenvectors are the normal modes, in which the motion decouples into independent one-dimensional oscillations.
 
 ## When neither form is definite
 
@@ -194,7 +194,7 @@ so \( \A^{-1}\B \) would be similar to a real diagonal matrix and would have rea
 has characteristic polynomial \( \lambda^2 + 1 \), with roots \( \pm i \). So no such \( \S \) exists — and the pencil has **no** generalized eigenvalues in \( \nR \) at all.
 :::
 
-The obstruction in the warning is exactly the failure of part (c) of @thm-generalized-eigenvalues-real. That part is in fact the right way to test a pair: if \( \A \) is invertible, a necessary condition for simultaneous diagonalization by congruence is that \( \A^{-1}\B \) be diagonalizable with real eigenvalues, and the theorem says that \( \A \succ 0 \) is enough to guarantee it.
+The obstruction in the warning is exactly the failure of part (c) of @thm-generalized-eigenvalues-real. That part is in fact the right way to test a pair: if \( \A \) is invertible, a necessary condition for simultaneous diagonalization by congruence is that \( \A^{-1}\B \) be diagonalizable with real eigenvalues, and the theorem says that \( \A \succ \O \) is enough to guarantee it.
 
 ## Exercises
 
@@ -208,14 +208,14 @@ The obstruction in the warning is exactly the failure of part (c) of @thm-genera
 2. State @thm-simultaneous-congruence, with all hypotheses.
 3. Name two differences between @thm-simultaneous-congruence and @thm-simultaneous-unitary-diagonalization.
 4. Determine whether the following statement is correct, and justify your answer: the generalized eigenvalues of \( (\A, \B) \) are eigenvalues of \( \B \).
-5. For \( \A \succ 0 \) and \( \B \) self-adjoint, what inner product makes \( \A^{-1}\B \) self-adjoint?
+5. For \( \A \succ \O \) and \( \B \) self-adjoint, what inner product makes \( \A^{-1}\B \) self-adjoint?
 :::
 ::::
 
 ::: {.solution}
 (a) \( \A \) and \( \C \) are congruent if \( \C = \S^{*}\A\S \) for some invertible \( \S \). Congruence is the natural relation for a form, since the substitution \( \cvec{x} = \S\cvec{y} \) turns \( \cvec{x}^{*}\A\cvec{x} \) into \( \cvec{y}^{*}(\S^{*}\A\S)\cvec{y} \); similarity \( \S^{-1}\A\S \) is the natural relation for an operator.
 
-(b) If \( \A, \B \in M_n(F) \) are self-adjoint and \( \A \succ 0 \), there is an invertible \( \S \) with \( \S^{*}\A\S = \I_n \) and \( \S^{*}\B\S \) real diagonal.
+(b) If \( \A, \B \in M_n(F) \) are self-adjoint and \( \A \succ \O \), there is an invertible \( \S \) with \( \S^{*}\A\S = \I_n \) and \( \S^{*}\B\S \) real diagonal.
 
 (c) Chapter 12's theorem assumes the operators commute and are normal, and delivers a **unitary** change of basis preserving eigenvalues; this one assumes nothing about commuting but assumes one matrix is positive definite, and delivers a merely invertible \( \S \) under which eigenvalues are not preserved.
 
@@ -236,13 +236,13 @@ Let
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Verify that \( \A \succ 0 \) and find the generalized eigenvalues of \( (\A, \B) \).
+1. Verify that \( \A \succ \O \) and find the generalized eigenvalues of \( (\A, \B) \).
 2. Find generalized eigenvectors and an invertible \( \S \) with \( \S\tp\A\S = \I_2 \) and \( \S\tp\B\S \) diagonal.
 :::
 ::::
 
 ::: {.solution}
-(a) The leading principal minors of \( \A \) are \( 1 > 0 \) and \( 2 - 1 = 1 > 0 \), so \( \A \succ 0 \) by @thm-pd-characterizations. Then
+(a) The leading principal minors of \( \A \) are \( 1 > 0 \) and \( 2 - 1 = 1 > 0 \), so \( \A \succ \O \) by @thm-pd-characterizations. Then
 \[
 \B - \lambda\A = \begin{pmatrix} 2 - \lambda & 2 - \lambda \\ 2 - \lambda & 1 - 2\lambda \end{pmatrix},
 \]
@@ -307,7 +307,7 @@ which is non-zero with \( (\A^{-1}\B)^2 = \O \), hence has \( 0 \) as its only e
 :::: {#exr-simultaneous-diagonalization-c1}
 [C1: The \( \A \)-inner product]
 
-Let \( \A \succ 0 \) and \( \B \) be self-adjoint in \( M_n(F) \), and write \( \inner{\cvec{x}}{\cvec{y}}_{\A} = \cvec{y}^{*}\A\cvec{x} \).
+Let \( \A \succ \O \) and \( \B \) be self-adjoint in \( M_n(F) \), and write \( \inner{\cvec{x}}{\cvec{y}}_{\A} = \cvec{y}^{*}\A\cvec{x} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \inner{\cdot}{\cdot}_{\A} \) is an inner product on \( F^n \).
@@ -317,7 +317,7 @@ Let \( \A \succ 0 \) and \( \B \) be self-adjoint in \( M_n(F) \), and write \( 
 ::::
 
 ::: {.solution}
-(a) Sesquilinearity in the first slot is clear from the formula. Conjugate symmetry: \( \conj{\inner{\cvec{y}}{\cvec{x}}_{\A}} = \conj{\cvec{x}^{*}\A\cvec{y}} = \cvec{y}^{*}\A^{*}\cvec{x} = \cvec{y}^{*}\A\cvec{x} = \inner{\cvec{x}}{\cvec{y}}_{\A} \), using \( \A^{*} = \A \). Positive definiteness: \( \inner{\cvec{x}}{\cvec{x}}_{\A} = \cvec{x}^{*}\A\cvec{x} > 0 \) for \( \cvec{x} \ne \cvec{0} \), which is @def-positive-semidefinite for \( \A \succ 0 \).
+(a) Sesquilinearity in the first slot is clear from the formula. Conjugate symmetry: \( \conj{\inner{\cvec{y}}{\cvec{x}}_{\A}} = \conj{\cvec{x}^{*}\A\cvec{y}} = \cvec{y}^{*}\A^{*}\cvec{x} = \cvec{y}^{*}\A\cvec{x} = \inner{\cvec{x}}{\cvec{y}}_{\A} \), using \( \A^{*} = \A \). Positive definiteness: \( \inner{\cvec{x}}{\cvec{x}}_{\A} = \cvec{x}^{*}\A\cvec{x} > 0 \) for \( \cvec{x} \ne \cvec{0} \), which is @def-positive-semidefinite for \( \A \succ \O \).
 
 (b) For all \( \cvec{x}, \cvec{y} \),
 \[
@@ -335,11 +335,11 @@ using \( (\A^{-1})^{*} = \A^{-1} \) and \( \B^{*} = \B \). The two agree, so \( 
 :::: {#exr-simultaneous-diagonalization-c2}
 [C2: Signs of the generalized eigenvalues]
 
-Let \( \A \succ 0 \) and \( \B \) be self-adjoint in \( M_n(F) \), with generalized eigenvalues \( d_1, \dots, d_n \).
+Let \( \A \succ \O \) and \( \B \) be self-adjoint in \( M_n(F) \), with generalized eigenvalues \( d_1, \dots, d_n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \B \succeq 0 \) if and only if every \( d_i \ge 0 \), and \( \B \succ 0 \) if and only if every \( d_i > 0 \).
-2. Deduce that if \( \A \succ 0 \) and \( \B \succ 0 \), then \( \det\B/\det\A = \prod_i d_i > 0 \).
+1. Prove that \( \B \succeq \O \) if and only if every \( d_i \ge 0 \), and \( \B \succ \O \) if and only if every \( d_i > 0 \).
+2. Deduce that if \( \A \succ \O \) and \( \B \succ \O \), then \( \det\B/\det\A = \prod_i d_i > 0 \).
 :::
 ::::
 
@@ -348,7 +348,7 @@ Let \( \A \succ 0 \) and \( \B \) be self-adjoint in \( M_n(F) \), with generali
 \[
 \cvec{x}^{*}\B\cvec{x} = \cvec{y}^{*}\S^{*}\B\S\cvec{y} = \cvec{y}^{*}\D\cvec{y} = \sum_{i} d_i\lvert y_i\rvert^2 .
 \]
-If every \( d_i \ge 0 \), this is \( \ge 0 \) for all \( \cvec{y} \), so \( \B \succeq 0 \). Conversely, taking \( \cvec{y} = \cvec{e}_i \) gives \( d_i \ge 0 \). The same argument with strict inequalities gives the second claim, using that \( \sum_i d_i\lvert y_i\rvert^2 > 0 \) for \( \cvec{y} \ne \cvec{0} \) when every \( d_i > 0 \).
+If every \( d_i \ge 0 \), this is \( \ge 0 \) for all \( \cvec{y} \), so \( \B \succeq \O \). Conversely, taking \( \cvec{y} = \cvec{e}_i \) gives \( d_i \ge 0 \). The same argument with strict inequalities gives the second claim, using that \( \sum_i d_i\lvert y_i\rvert^2 > 0 \) for \( \cvec{y} \ne \cvec{0} \) when every \( d_i > 0 \).
 
 (b) Taking determinants in \( \S^{*}\B\S = \D \) and \( \S^{*}\A\S = \I \) gives \( \lvert\det\S\rvert^2\det\B = \prod_i d_i \) and \( \lvert\det\S\rvert^2\det\A = 1 \). Dividing, \( \det\B/\det\A = \prod_i d_i \), which is \( > 0 \) by (a).
 :::
@@ -356,7 +356,7 @@ If every \( d_i \ge 0 \), this is \( \ge 0 \) for all \( \cvec{y} \), so \( \B \
 :::: {#exr-simultaneous-diagonalization-c3}
 [C3: Dropping definiteness of \( \A \)]
 
-Let \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \), so that \( \A \succeq 0 \) but \( \A \not\succ 0 \).
+Let \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \), so that \( \A \succeq \O \) but \( \A \not\succ \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Compute \( \det(\B - \lambda\A) \) and deduce that the pair has no generalized eigenvalues at all.

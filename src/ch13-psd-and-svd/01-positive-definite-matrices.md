@@ -15,14 +15,14 @@ It is not obvious that the three agree, and for a general matrix they do not: th
 ::: {#def-positive-semidefinite}
 [Positive Semidefinite and Positive Definite]
 
-Let \( \A \in M_n(F) \). Then \( \A \) is **positive semidefinite**, written \( \A \succeq 0 \), if
+Let \( \A \in M_n(F) \). Then \( \A \) is **positive semidefinite**, written \( \A \succeq \O \), if
 
 ::: {.enumerate options="label=(P\arabic*)"}
 1. \( \A \) is **Hermitian**, that is \( \A^{*} = \A \) (over \( \nR \): symmetric, \( \A\tp = \A \)); and
 2. \( \inner{\A\cvec{x}}{\cvec{x}} \ge 0 \) for **every** \( \cvec{x} \in F^n \).
 :::
 
-It is **positive definite**, written \( \A \succ 0 \), if (P1) holds and \( \inner{\A\cvec{x}}{\cvec{x}} > 0 \) for every **non-zero** \( \cvec{x} \in F^n \).
+It is **positive definite**, written \( \A \succ \O \), if (P1) holds and \( \inner{\A\cvec{x}}{\cvec{x}} > 0 \) for every **non-zero** \( \cvec{x} \in F^n \).
 
 The same words apply to an operator \( T \in \Lin{V} \) on a finite-dimensional inner product space: \( T \) is positive semidefinite if \( T^{*} = T \) and \( \inner{T\elem{v}}{\elem{v}} \ge 0 \) for every \( \elem{v} \in V \), and positive definite if the inequality is strict for \( \elem{v} \ne \elem{0} \).
 :::
@@ -78,17 +78,17 @@ Decide which of the following are positive semidefinite, and which are positive 
 \[
 \inner{\D\cvec{x}}{\cvec{x}} = \cvec{x}^{*}\D\cvec{x} = \sum_{i=1}^{n} d_i \lvert x_i\rvert^2 .
 \]
-So \( \D \succeq 0 \) exactly when every \( d_i \ge 0 \), and \( \D \succ 0 \) exactly when every \( d_i > 0 \): if some \( d_i < 0 \), the vector \( \cvec{e}_i \) refutes (P2), and if some \( d_i = 0 \), the vector \( \cvec{e}_i \) refutes definiteness. In particular \( \I_n \succ 0 \), with \( \inner{\cvec{x}}{\cvec{x}} = \norm{\cvec{x}}^2 \).
+So \( \D \succeq \O \) exactly when every \( d_i \ge 0 \), and \( \D \succ \O \) exactly when every \( d_i > 0 \): if some \( d_i < 0 \), the vector \( \cvec{e}_i \) refutes (P2), and if some \( d_i = 0 \), the vector \( \cvec{e}_i \) refutes definiteness. In particular \( \I_n \succ \O \), with \( \inner{\cvec{x}}{\cvec{x}} = \norm{\cvec{x}}^2 \).
 
 (b) \( (\cvec{x}\cvec{x}^{*})^{*} = \cvec{x}^{**}\cvec{x}^{*} = \cvec{x}\cvec{x}^{*} \), so (P1) holds. For (P2), using \( \inner{\cvec{u}}{\cvec{w}} = \cvec{w}^{*}\cvec{u} \) twice,
 \[
 \cvec{y}^{*}(\cvec{x}\cvec{x}^{*})\cvec{y} = (\cvec{y}^{*}\cvec{x})(\cvec{x}^{*}\cvec{y}) = \inner{\cvec{x}}{\cvec{y}}\,\conj{\inner{\cvec{x}}{\cvec{y}}} = \lvert\inner{\cvec{x}}{\cvec{y}}\rvert^2 \ge 0 .
 \]
-So \( \cvec{x}\cvec{x}^{*} \succeq 0 \). It is never positive definite for \( n \ge 2 \), since any \( \cvec{y} \ne \cvec{0} \) orthogonal to \( \cvec{x} \) makes the value \( 0 \); and for \( \cvec{x} = \cvec{0} \) it is the zero matrix.
+So \( \cvec{x}\cvec{x}^{*} \succeq \O \). It is never positive definite for \( n \ge 2 \), since any \( \cvec{y} \ne \cvec{0} \) orthogonal to \( \cvec{x} \) makes the value \( 0 \); and for \( \cvec{x} = \cvec{0} \) it is the zero matrix.
 
-(c) \( \G^{*} = \G \) by @thm-gram-matrix-properties (a), and \( \cvec{x}^{*}\G\cvec{x} = \norm{\sum_j x_j\elem{v}_j}^2 \ge 0 \) by part (b) of the same theorem. So \( \G \succeq 0 \) always, and by (c) of that theorem \( \G \succ 0 \) exactly when the list is linearly independent.
+(c) \( \G^{*} = \G \) by @thm-gram-matrix-properties (a), and \( \cvec{x}^{*}\G\cvec{x} = \norm{\sum_j x_j\elem{v}_j}^2 \ge 0 \) by part (b) of the same theorem. So \( \G \succeq \O \) always, and by (c) of that theorem \( \G \succ \O \) exactly when the list is linearly independent.
 
-(d) \( 0^{*} = 0 \) and \( \inner{0\cvec{x}}{\cvec{x}} = 0 \ge 0 \), so \( 0 \succeq 0 \). This is the degenerate case, and it matters: it is the bottom of the order introduced in Section 5, and it shows that (P2) can hold with equality everywhere.
+(d) \( \O^{*} = \O \) and \( \inner{\O\cvec{x}}{\cvec{x}} = 0 \ge 0 \), so \( \O \succeq \O \). This is the degenerate case, and it matters: it is the bottom of the order introduced in Section 5, and it shows that (P2) can hold with equality everywhere.
 
 (e) Symmetric, so (P1) holds; but \( \inner{\A\cvec{e}_2}{\cvec{e}_2} = -1 < 0 \). Not positive semidefinite. This is (a) with \( d_2 = -1 \).
 :::
@@ -111,8 +111,8 @@ Before the equivalences, one small result that will be used in almost every proo
 Let \( \A \in M_n(F) \) be Hermitian and \( \S \in M_{n \times m}(F) \). Then \( \S^{*}\A\S \in M_m(F) \) is Hermitian, and:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. if \( \A \succeq 0 \), then \( \S^{*}\A\S \succeq 0 \);
-2. if \( \A \succ 0 \) and \( \nul(\S) = \{\cvec{0}\} \), then \( \S^{*}\A\S \succ 0 \). In particular, for \( m = n \) and \( \S \) invertible, \( \A \succ 0 \) if and only if \( \S^{*}\A\S \succ 0 \).
+1. if \( \A \succeq \O \), then \( \S^{*}\A\S \succeq \O \);
+2. if \( \A \succ \O \) and \( \nul(\S) = \{\cvec{0}\} \), then \( \S^{*}\A\S \succ \O \). In particular, for \( m = n \) and \( \S \) invertible, \( \A \succ \O \) if and only if \( \S^{*}\A\S \succ \O \).
 :::
 :::
 
@@ -122,9 +122,9 @@ Let \( \A \in M_n(F) \) be Hermitian and \( \S \in M_{n \times m}(F) \). Then \(
 \cvec{y}^{*}(\S^{*}\A\S)\cvec{y} = (\S\cvec{y})^{*}\A(\S\cvec{y}) = \inner{\A(\S\cvec{y})}{\S\cvec{y}} . \tag{$\ast$}
 \]
 
-(a) If \( \A \succeq 0 \), the right-hand side of \( (\ast) \) is \( \ge 0 \) for every \( \cvec{y} \).
+(a) If \( \A \succeq \O \), the right-hand side of \( (\ast) \) is \( \ge 0 \) for every \( \cvec{y} \).
 
-(b) If \( \A \succ 0 \) and \( \nul(\S) = \{\cvec{0}\} \), then \( \cvec{y} \ne \cvec{0} \) forces \( \S\cvec{y} \ne \cvec{0} \), so the right-hand side of \( (\ast) \) is \( > 0 \). For the last claim, take \( \S \) invertible: one direction is what we just proved, and the other is the same statement applied to \( \S^{-1} \) and the matrix \( \S^{*}\A\S \), since \( (\S^{-1})^{*}(\S^{*}\A\S)\S^{-1} = \A \).
+(b) If \( \A \succ \O \) and \( \nul(\S) = \{\cvec{0}\} \), then \( \cvec{y} \ne \cvec{0} \) forces \( \S\cvec{y} \ne \cvec{0} \), so the right-hand side of \( (\ast) \) is \( > 0 \). For the last claim, take \( \S \) invertible: one direction is what we just proved, and the other is the same statement applied to \( \S^{-1} \) and the matrix \( \S^{*}\A\S \), since \( (\S^{-1})^{*}(\S^{*}\A\S)\S^{-1} = \A \).
 :::
 
 ## The equivalent descriptions
@@ -171,10 +171,10 @@ Here is the main theorem of the section.
 Let \( \A \in M_n(F) \) be Hermitian. The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A \succeq 0 \).
+1. \( \A \succeq \O \).
 2. Every eigenvalue of \( \A \) is a non-negative real number.
 3. \( \A = \B^{*}\B \) for some \( \B \in M_n(F) \).
-4. \( \A = \C^2 \) for exactly one \( \C \in M_n(F) \) with \( \C \succeq 0 \).
+4. \( \A = \C^2 \) for exactly one \( \C \in M_n(F) \) with \( \C \succeq \O \).
 5. Every principal minor of \( \A \) is \( \ge 0 \).
 :::
 :::
@@ -194,7 +194,7 @@ so \( \lambda \ge 0 \), as \( \norm{\cvec{v}}^2 > 0 \). \( (\impby) \) By @cor-s
 \]
 every term being a product of two non-negative reals.
 
-**(b) \( \imp \) (d).** A Hermitian matrix has an orthonormal basis of eigenvectors, so the operator \( T_{\A} \) on \( F^n \) satisfies the hypothesis of @thm-normal-square-root, whose spectral condition \( \spec(T_{\A}) \subseteq [0, \infty) \) is exactly (b). That theorem gives a unique \( \C \) with an orthonormal eigenbasis, non-negative spectrum and \( \C^2 = \A \), and it is self-adjoint; by the equivalence just proved, applied to \( \C \), this says \( \C \succeq 0 \). Conversely any \( \C \succeq 0 \) with \( \C^2 = \A \) is Hermitian with non-negative spectrum, hence is that one. So there is exactly one such \( \C \).
+**(b) \( \imp \) (d).** A Hermitian matrix has an orthonormal basis of eigenvectors, so the operator \( T_{\A} \) on \( F^n \) satisfies the hypothesis of @thm-normal-square-root, whose spectral condition \( \spec(T_{\A}) \subseteq [0, \infty) \) is exactly (b). That theorem gives a unique \( \C \) with an orthonormal eigenbasis, non-negative spectrum and \( \C^2 = \A \), and it is self-adjoint; by the equivalence just proved, applied to \( \C \), this says \( \C \succeq \O \). Conversely any \( \C \succeq \O \) with \( \C^2 = \A \) is Hermitian with non-negative spectrum, hence is that one. So there is exactly one such \( \C \).
 
 **(d) \( \imp \) (c).** Take \( \B = \C \); then \( \B^{*}\B = \C^{*}\C = \C^2 = \A \).
 
@@ -204,7 +204,7 @@ every term being a product of two non-negative reals.
 \]
 which is (P2). Both facts are recorded in operator form in @exr-self-adjoint-operators-c1 (a), applied to the map \( \cvec{x} \mapsto \B\cvec{x} \).
 
-**(a) \( \imp \) (e).** Let \( I = \{i_1 < \dots < i_k\} \). Given \( \cvec{y} \in F^k \), let \( \cvec{x} \in F^n \) have \( x_{i_p} = y_p \) and all other entries \( 0 \). Then \( \cvec{x}^{*}\A\cvec{x} = \cvec{y}^{*}\A_{I,I}\cvec{y} \), because the terms \( \conj{x_i}a_{ij}x_j \) with \( i \notin I \) or \( j \notin I \) vanish. So \( \A_{I,I} \) is Hermitian and satisfies (P2), that is \( \A_{I,I} \succeq 0 \). By the equivalence (a) \( \eqv \) (b) applied to \( \A_{I,I} \), all its eigenvalues are \( \ge 0 \). Diagonalizing it as \( \A_{I,I} = \U\D\U^{*} \) as above, with \( \U^{*} = \U^{-1} \), and taking determinants (@thm-det-multiplicative, @cor-det-inverse),
+**(a) \( \imp \) (e).** Let \( I = \{i_1 < \dots < i_k\} \). Given \( \cvec{y} \in F^k \), let \( \cvec{x} \in F^n \) have \( x_{i_p} = y_p \) and all other entries \( 0 \). Then \( \cvec{x}^{*}\A\cvec{x} = \cvec{y}^{*}\A_{I,I}\cvec{y} \), because the terms \( \conj{x_i}a_{ij}x_j \) with \( i \notin I \) or \( j \notin I \) vanish. So \( \A_{I,I} \) is Hermitian and satisfies (P2), that is \( \A_{I,I} \succeq \O \). By the equivalence (a) \( \eqv \) (b) applied to \( \A_{I,I} \), all its eigenvalues are \( \ge 0 \). Diagonalizing it as \( \A_{I,I} = \U\D\U^{*} \) as above, with \( \U^{*} = \U^{-1} \), and taking determinants (@thm-det-multiplicative, @cor-det-inverse),
 \[
 \det \A_{I,I} = \det \D = \lambda_1\cdots\lambda_k \ge 0 .
 \]
@@ -228,7 +228,7 @@ The definite versions of (a), (b) and (c) are proved by putting "strict" in fron
 Let \( \A \in M_n(F) \) be Hermitian, and for \( 1 \le k \le n \) let \( \A_k \) be its leading principal submatrix, the top-left \( k \times k \) corner. The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A \succ 0 \).
+1. \( \A \succ \O \).
 2. Every eigenvalue of \( \A \) is a positive real number.
 3. \( \A = \B^{*}\B \) for some **invertible** \( \B \in M_n(F) \).
 4. **(Sylvester's criterion)** \( \det \A_k > 0 \) for every \( k = 1, \dots, n \).
@@ -242,11 +242,11 @@ Steps (a) \( \eqv \) (b) \( \eqv \) (c) repeat the previous proof with strict in
 ::: {.proof}
 **(a) \( \eqv \) (b).** As in @thm-psd-characterizations, with \( \ge \) replaced by \( > \) throughout: for \( (\imp) \), \( 0 < \lambda\norm{\cvec{v}}^2 \) forces \( \lambda > 0 \); for \( (\impby) \), \( \sum_i\lambda_i\lvert y_i\rvert^2 > 0 \) whenever \( \cvec{y} = \U^{*}\cvec{x} \ne \cvec{0} \), which happens exactly when \( \cvec{x} \ne \cvec{0} \) because \( \U^{*} \) is invertible.
 
-**(b) \( \imp \) (c).** Let \( \C \succeq 0 \) with \( \C^2 = \A \) (@thm-psd-characterizations (d)). Since every eigenvalue of \( \A \) is positive, \( 0 \notin \spec(\A) \) and \( \A \) is invertible (@thm-invertible-tfae-eigen). If \( \C\cvec{x} = \cvec{0} \) then \( \A\cvec{x} = \C^2\cvec{x} = \cvec{0} \), so \( \cvec{x} = \cvec{0} \); hence \( \C \) is invertible too (@thm-invertible-tfae). Take \( \B = \C \).
+**(b) \( \imp \) (c).** Let \( \C \succeq \O \) with \( \C^2 = \A \) (@thm-psd-characterizations (d)). Since every eigenvalue of \( \A \) is positive, \( 0 \notin \spec(\A) \) and \( \A \) is invertible (@thm-invertible-tfae-eigen). If \( \C\cvec{x} = \cvec{0} \) then \( \A\cvec{x} = \C^2\cvec{x} = \cvec{0} \), so \( \cvec{x} = \cvec{0} \); hence \( \C \) is invertible too (@thm-invertible-tfae). Take \( \B = \C \).
 
 **(c) \( \imp \) (a).** For \( \cvec{x} \ne \cvec{0} \), \( \B\cvec{x} \ne \cvec{0} \), so \( \inner{\B^{*}\B\cvec{x}}{\cvec{x}} = \norm{\B\cvec{x}}^2 > 0 \).
 
-**(a) \( \imp \) (d).** As in the proof of (a) \( \imp \) (e) of @thm-psd-characterizations with \( I = \{1, \dots, k\} \), the corner \( \A_k \) satisfies \( \cvec{y}^{*}\A_k\cvec{y} = \cvec{x}^{*}\A\cvec{x} > 0 \) for \( \cvec{y} \ne \cvec{0} \), so \( \A_k \succ 0 \). Its eigenvalues are positive, and \( \det \A_k \) is their product, computed as in the proof of @thm-psd-characterizations, so \( \det \A_k > 0 \).
+**(a) \( \imp \) (d).** As in the proof of (a) \( \imp \) (e) of @thm-psd-characterizations with \( I = \{1, \dots, k\} \), the corner \( \A_k \) satisfies \( \cvec{y}^{*}\A_k\cvec{y} = \cvec{x}^{*}\A\cvec{x} > 0 \) for \( \cvec{y} \ne \cvec{0} \), so \( \A_k \succ \O \). Its eigenvalues are positive, and \( \det \A_k \) is their product, computed as in the proof of @thm-psd-characterizations, so \( \det \A_k > 0 \).
 
 **(d) \( \imp \) (a).** Induct on \( n \). For \( n = 1 \), \( \A = (a_{11}) \) with \( a_{11} = \det \A_1 > 0 \), and \( \inner{\A x}{x} = a_{11}\lvert x\rvert^2 > 0 \) for \( x \ne 0 \).
 
@@ -254,7 +254,7 @@ Let \( n \ge 2 \), and write
 \[
 \A = \begin{pmatrix} \A' & \cvec{b} \\ \cvec{b}^{*} & d \end{pmatrix}, \qquad \A' = \A_{n-1},\ \cvec{b} \in F^{n-1},\ d \in \nR .
 \]
-The leading principal submatrices of \( \A' \) are \( \A_1, \dots, \A_{n-1} \), so the inductive hypothesis gives \( \A' \succ 0 \); in particular \( \A' \) is invertible, since \( \det \A' = \det \A_{n-1} > 0 \). Put
+The leading principal submatrices of \( \A' \) are \( \A_1, \dots, \A_{n-1} \), so the inductive hypothesis gives \( \A' \succ \O \); in particular \( \A' \) is invertible, since \( \det \A' = \det \A_{n-1} > 0 \). Put
 \[
 \S = \begin{pmatrix} \I_{n-1} & -\A'^{-1}\cvec{b} \\ \cvec{0}\tp & 1 \end{pmatrix},
 \qquad
@@ -272,7 +272,7 @@ and \( \det \A' > 0 \), so \( s > 0 \). The right-hand side of \( (\ast) \) is t
 \[
 \cvec{y}^{*}\begin{pmatrix} \A' & \cvec{0} \\ \cvec{0}\tp & s\end{pmatrix}\cvec{y} = \cvec{y}'^{*}\A'\cvec{y}' + s\lvert y_n\rvert^2 > 0 ,
 \]
-since the two terms are \( \ge 0 \) and not both zero. Finally \( \S \) is invertible, so @prp-congruence-positivity (b) turns \( \S^{*}\A\S \succ 0 \) back into \( \A \succ 0 \). This completes the induction and proves the theorem.
+since the two terms are \( \ge 0 \) and not both zero. Finally \( \S \) is invertible, so @prp-congruence-positivity (b) turns \( \S^{*}\A\S \succ \O \) back into \( \A \succ \O \). This completes the induction and proves the theorem.
 :::
 
 The number \( s = d - \cvec{b}^{*}\A'^{-1}\cvec{b} \) in that proof is the Schur complement \( \A/\A' \) of @def-schur-complement, and \( (\ast) \) is the block \( \L\D\U \) factorization of @thm-block-ldu written as a congruence. Section 6 replaces the scalar \( s \) by a block and gets the general test.
@@ -300,15 +300,15 @@ The \( 2 \times 2 \) case is worth memorizing, because it is the one that appear
 ::: {#exm-two-by-two-criterion}
 [The \( 2 \times 2 \) Test]
 
-Let \( \A = \begin{pmatrix} a & b \\ \conj{b} & d\end{pmatrix} \) be Hermitian, so \( a, d \in \nR \) and \( b \in F \). State and justify the tests for \( \A \succ 0 \) and for \( \A \succeq 0 \).
+Let \( \A = \begin{pmatrix} a & b \\ \conj{b} & d\end{pmatrix} \) be Hermitian, so \( a, d \in \nR \) and \( b \in F \). State and justify the tests for \( \A \succ \O \) and for \( \A \succeq \O \).
 :::
 
 ::: {.solution}
-\( \A \succ 0 \) if and only if \( a > 0 \) and \( ad - \lvert b\rvert^2 > 0 \). This is Sylvester's criterion, @thm-pd-characterizations (d): the two leading principal minors are \( a \) and \( \det \A = ad - \lvert b\rvert^2 \).
+\( \A \succ \O \) if and only if \( a > 0 \) and \( ad - \lvert b\rvert^2 > 0 \). This is Sylvester's criterion, @thm-pd-characterizations (d): the two leading principal minors are \( a \) and \( \det \A = ad - \lvert b\rvert^2 \).
 
-\( \A \succeq 0 \) if and only if \( a \ge 0 \), \( d \ge 0 \) and \( ad - \lvert b\rvert^2 \ge 0 \). This is @thm-psd-characterizations (e): the principal minors are \( a \), \( d \) and \( \det \A \), and all three are needed. Dropping \( d \ge 0 \) readmits \( \diag(0, -1) \).
+\( \A \succeq \O \) if and only if \( a \ge 0 \), \( d \ge 0 \) and \( ad - \lvert b\rvert^2 \ge 0 \). This is @thm-psd-characterizations (e): the principal minors are \( a \), \( d \) and \( \det \A \), and all three are needed. Dropping \( d \ge 0 \) readmits \( \diag(0, -1) \).
 
-Note what the second condition says: \( \lvert b\rvert^2 \le ad \), so an off-diagonal entry can never be larger in modulus than the geometric mean of the two diagonal entries it sits between. For \( \A = \begin{pmatrix} 2 & 1+i \\ 1-i & 3\end{pmatrix} \) over \( \nC \): \( a = 2 > 0 \) and \( ad - \lvert b\rvert^2 = 6 - 2 = 4 > 0 \), so \( \A \succ 0 \).
+Note what the second condition says: \( \lvert b\rvert^2 \le ad \), so an off-diagonal entry can never be larger in modulus than the geometric mean of the two diagonal entries it sits between. For \( \A = \begin{pmatrix} 2 & 1+i \\ 1-i & 3\end{pmatrix} \) over \( \nC \): \( a = 2 > 0 \) and \( ad - \lvert b\rvert^2 = 6 - 2 = 4 > 0 \), so \( \A \succ \O \).
 :::
 
 Where do positive semidefinite matrices come from? Almost always from item (c) of @thm-psd-characterizations, and the standard source is data.
@@ -328,7 +328,7 @@ Multiplying out, \( a_{ij} \) is the dot product of columns \( i \) and \( j \) 
 \[
 \A = \begin{pmatrix} 6 & 2 & -1 \\ 2 & 4 & 2 \\ -1 & 2 & 2 \end{pmatrix} .
 \]
-The columns of \( \X \) are linearly independent: if \( \X\cvec{x} = \cvec{0} \), rows \( 1 \) and \( 3 \) read \( 2x_1 + x_2 = 0 \) and \( -x_1 - x_2 = 0 \), which force \( x_1 = x_2 = 0 \), and then row \( 2 \) reads \( x_3 = 0 \). So \( \nul(\X) = \{\cvec{0}\} \), and taking \( \S = \X \) in @prp-congruence-positivity (b) with the positive definite matrix \( \I_4 \) gives \( \A = \X\tp\I_4\X \succ 0 \). Equivalently, \( \inner{\A\cvec{x}}{\cvec{x}} = \norm{\X\cvec{x}}^2 > 0 \) for \( \cvec{x} \ne \cvec{0} \).
+The columns of \( \X \) are linearly independent: if \( \X\cvec{x} = \cvec{0} \), rows \( 1 \) and \( 3 \) read \( 2x_1 + x_2 = 0 \) and \( -x_1 - x_2 = 0 \), which force \( x_1 = x_2 = 0 \), and then row \( 2 \) reads \( x_3 = 0 \). So \( \nul(\X) = \{\cvec{0}\} \), and taking \( \S = \X \) in @prp-congruence-positivity (b) with the positive definite matrix \( \I_4 \) gives \( \A = \X\tp\I_4\X \succ \O \). Equivalently, \( \inner{\A\cvec{x}}{\cvec{x}} = \norm{\X\cvec{x}}^2 > 0 \) for \( \cvec{x} \ne \cvec{0} \).
 
 Sylvester's criterion agrees: \( \det \A_1 = 6 \), \( \det \A_2 = 24 - 4 = 20 \), and expanding along the first row,
 \[
@@ -348,11 +348,11 @@ Let \( \A \in M_n(F) \) with \( F = \nR \) or \( F = \nC \). The following are e
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A \) is invertible.
-2. \( \A^{*}\A \succ 0 \).
-3. \( \A\A^{*} \succ 0 \).
+2. \( \A^{*}\A \succ \O \).
+3. \( \A\A^{*} \succ \O \).
 :::
 
-For a general \( \A \in M_{m \times n}(F) \), one always has \( \A^{*}\A \succeq 0 \), with \( \A^{*}\A \succ 0 \) if and only if the columns of \( \A \) are linearly independent.
+For a general \( \A \in M_{m \times n}(F) \), one always has \( \A^{*}\A \succeq \O \), with \( \A^{*}\A \succ \O \) if and only if the columns of \( \A \) are linearly independent.
 :::
 
 ::: {.proof}
@@ -371,10 +371,10 @@ The two new items look like a detour — why test \( \A^{*}\A \) when \( \A \) i
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. State the definition of \( \A \succeq 0 \) and of \( \A \succ 0 \), including every quantifier and the field.
+1. State the definition of \( \A \succeq \O \) and of \( \A \succ \O \), including every quantifier and the field.
 2. Explain why clause (P1) cannot be dropped from the real definition, with a concrete matrix.
-3. True or false: if \( \A \) is Hermitian and every leading principal minor of \( \A \) is \( \ge 0 \), then \( \A \succeq 0 \). Justify your answer.
-4. Write down the three conditions of the \( 2 \times 2 \) test for \( \A \succeq 0 \).
+3. True or false: if \( \A \) is Hermitian and every leading principal minor of \( \A \) is \( \ge 0 \), then \( \A \succeq \O \). Justify your answer.
+4. Write down the three conditions of the \( 2 \times 2 \) test for \( \A \succeq \O \).
 5. Name the item of @thm-psd-characterizations that says every positive semidefinite matrix is a Gram matrix.
 :::
 ::::
@@ -437,7 +437,7 @@ positive definite? Justify your answer.
 \[
 \det \A_1 = 1, \qquad \det \A_2 = 2 - t^2, \qquad \det \A_3 = 6 - 4t^2 ,
 \]
-the last by expansion along the first row: \( 1\cdot(6 - t^2) - t\cdot(3t - 0) = 6 - 4t^2 \). All three are positive exactly when \( t^2 < 2 \) and \( t^2 < 3/2 \), that is when \( t^2 < 3/2 \). Hence \( \A(t) \succ 0 \) if and only if \( \lvert t\rvert < \sqrt{6}/2 \).
+the last by expansion along the first row: \( 1\cdot(6 - t^2) - t\cdot(3t - 0) = 6 - 4t^2 \). All three are positive exactly when \( t^2 < 2 \) and \( t^2 < 3/2 \), that is when \( t^2 < 3/2 \). Hence \( \A(t) \succ \O \) if and only if \( \lvert t\rvert < \sqrt{6}/2 \).
 
 At \( t = \sqrt{6}/2 \) the matrix is positive semidefinite but singular, and for \( \lvert t\rvert > \sqrt{6}/2 \) the determinant is negative, so \( \A(t) \) has an odd number of negative eigenvalues and is not even semidefinite.
 :::
@@ -445,13 +445,13 @@ At \( t = \sqrt{6}/2 \) the matrix is positive semidefinite but singular, and fo
 :::: {#exr-positive-definite-matrices-b3}
 [B3: The inverse of a positive definite matrix]
 
-Let \( \A \in M_n(F) \) with \( \A \succ 0 \). Prove that \( \A \) is invertible and that \( \A^{-1} \succ 0 \).
+Let \( \A \in M_n(F) \) with \( \A \succ \O \). Prove that \( \A \) is invertible and that \( \A^{-1} \succ \O \).
 ::::
 
 ::: {.solution}
 By @thm-pd-characterizations (b), every eigenvalue of \( \A \) is positive, so \( 0 \notin \spec(\A) \) and \( \A \) is invertible (@thm-invertible-tfae-eigen). Then \( (\A^{-1})^{*} = (\A^{*})^{-1} = \A^{-1} \), so \( \A^{-1} \) is Hermitian. Apply @prp-congruence-positivity (b) with \( \S = \A^{-1} \), which is invertible:
 \[
-\S^{*}\A\S = \A^{-1}\A\A^{-1} = \A^{-1} \succ 0 .
+\S^{*}\A\S = \A^{-1}\A\A^{-1} = \A^{-1} \succ \O .
 \]
 (Alternatively: the eigenvalues of \( \A^{-1} \) are the reciprocals \( 1/\lambda_i \) of those of \( \A \), hence positive, and @thm-pd-characterizations (b) applies again.)
 :::
@@ -461,12 +461,12 @@ By @thm-pd-characterizations (b), every eigenvalue of \( \A \) is positive, so \
 :::: {#exr-positive-definite-matrices-c1}
 [C1: Zero trace forces zero]
 
-Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
+Let \( \A \in M_n(F) \) with \( \A \succeq \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( a_{ii} \ge 0 \) for every \( i \), and that \( \tr \A \ge 0 \).
-2. Prove that if \( \tr \A = 0 \) then \( \A = 0 \).
-3. Deduce that if \( \A \succeq 0 \) and \( -\A \succeq 0 \), then \( \A = \O \).
+2. Prove that if \( \tr \A = 0 \) then \( \A = \O \).
+3. Deduce that if \( \A \succeq \O \) and \( -\A \succeq \O \), then \( \A = \O \).
 :::
 ::::
 
@@ -477,7 +477,7 @@ Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
 
 Alternatively, without eigenvalues: by (a) each \( a_{ii} \ge 0 \), so \( \tr \A = 0 \) forces every \( a_{ii} = 0 \). Writing \( \A = \B^{*}\B \) (@thm-psd-characterizations (c)), the \( i \)-th diagonal entry is \( \norm{\cvec{b}_i}^2 \) for the \( i \)-th column \( \cvec{b}_i \) of \( \B \); so every column of \( \B \) is \( \cvec{0} \), that is \( \B = \O \) and \( \A = \O \).
 
-(c) If both \( \A \succeq 0 \) and \( -\A \succeq 0 \), then by (a) \( \tr \A \ge 0 \) and \( \tr(-\A) = -\tr \A \ge 0 \), so \( \tr \A = 0 \) and (b) gives \( \A = \O \).
+(c) If both \( \A \succeq \O \) and \( -\A \succeq \O \), then by (a) \( \tr \A \ge 0 \) and \( \tr(-\A) = -\tr \A \ge 0 \), so \( \tr \A = 0 \) and (b) gives \( \A = \O \).
 :::
 
 :::: {#exr-positive-definite-matrices-c2}
@@ -511,13 +511,13 @@ both positive semidefinite (\( \A = \cvec{e}_1\cvec{e}_1\tp \) and \( \B = \cvec
 \[
 \A\B = \begin{pmatrix} 1 & 1 \\ 0 & 0\end{pmatrix} ,
 \]
-which is not symmetric, so it is not positive semidefinite — it fails (P1), never mind (P2). Section 2 shows what does survive: \( \tr(\A\B) \ge 0 \), and \( \A\B \succeq 0 \) whenever \( \A \) and \( \B \) commute.
+which is not symmetric, so it is not positive semidefinite — it fails (P1), never mind (P2). Section 2 shows what does survive: \( \tr(\A\B) \ge 0 \), and \( \A\B \succeq \O \) whenever \( \A \) and \( \B \) commute.
 :::
 
 :::: {#exr-positive-definite-matrices-c3}
 [C3: The largest entry sits on the diagonal]
 
-Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
+Let \( \A \in M_n(F) \) with \( \A \succeq \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \lvert a_{ij}\rvert^2 \le a_{ii}a_{jj} \) for all \( i, j \).
@@ -529,7 +529,7 @@ Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
 ::::
 
 ::: {.solution}
-(a) For \( i = j \) the claim is \( a_{ii}^2 \le a_{ii}^2 \). For \( i \ne j \), take \( I = \{i, j\} \). By the proof of @thm-psd-characterizations ((a) \( \imp \) (e)), \( \A_{I,I} \succeq 0 \), and @exm-two-by-two-criterion gives \( a_{ii}a_{jj} - \lvert a_{ij}\rvert^2 = \det \A_{I,I} \ge 0 \).
+(a) For \( i = j \) the claim is \( a_{ii}^2 \le a_{ii}^2 \). For \( i \ne j \), take \( I = \{i, j\} \). By the proof of @thm-psd-characterizations ((a) \( \imp \) (e)), \( \A_{I,I} \succeq \O \), and @exm-two-by-two-criterion gives \( a_{ii}a_{jj} - \lvert a_{ij}\rvert^2 = \det \A_{I,I} \ge 0 \).
 
 (b) If \( a_{ii} = 0 \), then (a) gives \( \lvert a_{ij}\rvert^2 \le 0 \cdot a_{jj} = 0 \) for every \( j \), so \( a_{ij} = 0 \); and \( a_{ji} = \conj{a_{ij}} = 0 \) since \( \A \) is Hermitian.
 

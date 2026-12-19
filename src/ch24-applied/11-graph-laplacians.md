@@ -34,7 +34,7 @@ Let \( G \) be a graph on \( m \) vertices with \( k \ge 1 \) edges and Laplacia
    \[
    \cvec{x}\tp\L\cvec{x} = \sum_{e = 1}^{k} \bigl(x_{u_e} - x_{v_e}\bigr)^2 ,
    \]
-   where \( u_e \) and \( v_e \) are the two ends of the edge \( e \). Consequently \( \L \succeq 0 \).
+   where \( u_e \) and \( v_e \) are the two ends of the edge \( e \). Consequently \( \L \succeq \O \).
 3. \( \L\cvec{1} = \cvec{0} \), where \( \cvec{1} = (1, \dots, 1) \in \nR^m \).
 :::
 :::
@@ -50,7 +50,7 @@ Everything is one line of \( \N \). Part (a) reads the product \( \N\N\tp \) ent
 \[
 \cvec{x}\tp\L\cvec{x} = \cvec{x}\tp\N\N\tp\cvec{x} = (\N\tp\cvec{x})\tp(\N\tp\cvec{x}) = \norm{\N\tp\cvec{x}}^2 ,
 \]
-and expanding the squared length coordinate by coordinate gives the stated sum, the signs disappearing because each term is squared. For the standard real inner product, \( \inner{\L\cvec{x}}{\cvec{x}} = \cvec{x}\tp\L\cvec{x} \), which is a sum of squares of real numbers and hence \( \ge 0 \); and \( \L \) is symmetric by (a). So \( \L \succeq 0 \) by @def-positive-semidefinite.
+and expanding the squared length coordinate by coordinate gives the stated sum, the signs disappearing because each term is squared. For the standard real inner product, \( \inner{\L\cvec{x}}{\cvec{x}} = \cvec{x}\tp\L\cvec{x} \), which is a sum of squares of real numbers and hence \( \ge 0 \); and \( \L \) is symmetric by (a). So \( \L \succeq \O \) by @def-positive-semidefinite.
 
 (c) Each column of \( \N \) has exactly one \( 1 \) and one \( -1 \), so \( \N\tp\cvec{1} = \cvec{0} \), and \( \L\cvec{1} = \N(\N\tp\cvec{1}) = \cvec{0} \).
 :::
@@ -126,7 +126,7 @@ This is the first of the two theorems that the Laplacian is for. Notice how litt
 
 @thm-laplacian-kernel says that \( 0 \) is always an eigenvalue and that its multiplicity detects whether the graph falls apart. The natural next question is quantitative: if the graph is connected, *how* connected is it? The eigenvalue just above \( 0 \) answers this, and the reason is @prp-laplacian-basic (b) again.
 
-Because \( \L \succeq 0 \), all its eigenvalues are \( \ge 0 \) (@thm-psd-characterizations (b)), and it is convenient here to list them **increasingly**, against the book's usual convention. Write
+Because \( \L \succeq \O \), all its eigenvalues are \( \ge 0 \) (@thm-psd-characterizations (b)), and it is convenient here to list them **increasingly**, against the book's usual convention. Write
 \[
 \mu_1(\L) \le \mu_2(\L) \le \dots \le \mu_m(\L)
 \]
@@ -245,7 +245,7 @@ In particular the Fiedler value does not decrease when an edge is added.
 :::
 
 ::: {.proof}
-The extra edge adds \( 1 \) to \( \deg(u) \) and to \( \deg(v) \) and \( 1 \) to \( a_{uv} \) and \( a_{vu} \), so by @prp-laplacian-basic (a), \( \L' - \L \) has entries \( 1 \) at \( (u,u) \) and \( (v,v) \), \( -1 \) at \( (u,v) \) and \( (v,u) \), and \( 0 \) elsewhere; that matrix is \( \cvec{w}\cvec{w}\tp \). Now \( \cvec{w}\cvec{w}\tp \) is symmetric, and \( \cvec{x}\tp\cvec{w}\cvec{w}\tp\cvec{x} = (\cvec{w}\tp\cvec{x})^2 \ge 0 \) for every \( \cvec{x} \), so \( \cvec{w}\cvec{w}\tp \succeq 0 \) and \( \L' \succeq \L \) in the Loewner order (@def-loewner-order). By @cor-loewner-eigenvalue-monotone, \( \lambda_i(\L') \ge \lambda_i(\L) \) for every \( i \), and rewriting the decreasing index \( i = m+1-j \) as the increasing index \( j \) gives the claim.
+The extra edge adds \( 1 \) to \( \deg(u) \) and to \( \deg(v) \) and \( 1 \) to \( a_{uv} \) and \( a_{vu} \), so by @prp-laplacian-basic (a), \( \L' - \L \) has entries \( 1 \) at \( (u,u) \) and \( (v,v) \), \( -1 \) at \( (u,v) \) and \( (v,u) \), and \( 0 \) elsewhere; that matrix is \( \cvec{w}\cvec{w}\tp \). Now \( \cvec{w}\cvec{w}\tp \) is symmetric, and \( \cvec{x}\tp\cvec{w}\cvec{w}\tp\cvec{x} = (\cvec{w}\tp\cvec{x})^2 \ge 0 \) for every \( \cvec{x} \), so \( \cvec{w}\cvec{w}\tp \succeq \O \) and \( \L' \succeq \L \) in the Loewner order (@def-loewner-order). By @cor-loewner-eigenvalue-monotone, \( \lambda_i(\L') \ge \lambda_i(\L) \) for every \( i \), and rewriting the decreasing index \( i = m+1-j \) as the increasing index \( j \) gives the claim.
 :::
 
 ## Counting spanning trees
@@ -390,7 +390,7 @@ Two theorems, both proved from the single identity \( \cvec{x}\tp\L\cvec{x} = \s
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Define the Laplacian of a graph, and say why it does not depend on the orientation used to define it.
-2. Write down the formula for \( \cvec{x}\tp\L\cvec{x} \) as a sum over edges, and deduce that \( \L \succeq 0 \).
+2. Write down the formula for \( \cvec{x}\tp\L\cvec{x} \) as a sum over edges, and deduce that \( \L \succeq \O \).
 3. State the matrix-tree theorem, including all its hypotheses.
 4. True or false: a graph on \( m \) vertices is connected if and only if \( \rank\L = m - 1 \). Justify your answer.
 5. True or false: if \( \L \) has eigenvalue \( 0 \) with multiplicity \( 1 \), then \( \det\L_0 > 0 \). Justify your answer.
@@ -400,7 +400,7 @@ Two theorems, both proved from the single identity \( \cvec{x}\tp\L\cvec{x} = \s
 ::: {.solution}
 (a) With \( \N \) the incidence matrix of any orientation, \( \L = \N\N\tp \) (@def-graph-laplacian). By @prp-laplacian-basic (a), \( \L = \D - \A \), and the degree matrix and the adjacency matrix are determined by the graph alone.
 
-(b) \( \cvec{x}\tp\L\cvec{x} = \sum_{e}(x_{u_e} - x_{v_e})^2 \), where \( u_e, v_e \) are the ends of \( e \) (@prp-laplacian-basic (b)). This is a sum of squares of real numbers, hence \( \ge 0 \), and \( \L \) is symmetric, so \( \L \succeq 0 \) by @def-positive-semidefinite.
+(b) \( \cvec{x}\tp\L\cvec{x} = \sum_{e}(x_{u_e} - x_{v_e})^2 \), where \( u_e, v_e \) are the ends of \( e \) (@prp-laplacian-basic (b)). This is a sum of squares of real numbers, hence \( \ge 0 \), and \( \L \) is symmetric, so \( \L \succeq \O \) by @def-positive-semidefinite.
 
 (c) For a graph on \( m \ge 2 \) vertices with at least one edge, and any vertex \( r \), the matrix \( \L_0 \) obtained from \( \L \) by deleting the row and the column of \( r \) satisfies \( \det\L_0 = \) the number of spanning trees (@thm-matrix-tree). Multiple edges are allowed; loops are not, since edges join distinct vertices.
 
@@ -554,7 +554,7 @@ Deleting the row and column of any one vertex from \( m\I_m - \J_m \) leaves \( 
 Give each edge \( e \) of a graph \( G \) on \( m \ge 2 \) vertices a weight \( w_e > 0 \), let \( \W = \diag(w_1, \dots, w_k) \), and define the **weighted Laplacian** \( \L^{\cvec{w}} \coloneqq \N\W\N\tp \), with \( \N \) the incidence matrix of any orientation.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \cvec{x}\tp\L^{\cvec{w}}\cvec{x} = \sum_{e} w_e (x_{u_e} - x_{v_e})^2 \), and deduce that \( \L^{\cvec{w}} \succeq 0 \) with the same kernel as \( \L \).
+1. Prove that \( \cvec{x}\tp\L^{\cvec{w}}\cvec{x} = \sum_{e} w_e (x_{u_e} - x_{v_e})^2 \), and deduce that \( \L^{\cvec{w}} \succeq \O \) with the same kernel as \( \L \).
 2. Prove the weighted matrix-tree theorem: for any vertex \( r \),
    \[
    \det\L^{\cvec{w}}_0 = \sum_{T} \ \prod_{e \in T} w_e ,
@@ -571,7 +571,7 @@ Give each edge \( e \) of a graph \( G \) on \( m \ge 2 \) vertices a weight \( 
 \[
 \cvec{x}\tp\L^{\cvec{w}}\cvec{x} = \norm{\M\tp\cvec{x}}^2 = \sum_{e} w_e\bigl(x_{u_e} - x_{v_e}\bigr)^2 ,
 \]
-since entry \( e \) of \( \M\tp\cvec{x} = \W^{1/2}\N\tp\cvec{x} \) is \( \sqrt{w_e} \) times entry \( e \) of \( \N\tp\cvec{x} \). The matrix is symmetric because \( (\M\M\tp)\tp = \M\M\tp \), and the sum is \( \ge 0 \), so \( \L^{\cvec{w}} \succeq 0 \). As in Steps 1 and 2 of the proof of @thm-laplacian-kernel, \( \cvec{x} \in \nul(\L^{\cvec{w}}) \) if and only if this sum vanishes; every \( w_e \) is **strictly** positive, so the sum vanishes exactly when every difference \( x_{u_e} - x_{v_e} \) does, which is the same condition as for \( \L \). Hence the kernels agree.
+since entry \( e \) of \( \M\tp\cvec{x} = \W^{1/2}\N\tp\cvec{x} \) is \( \sqrt{w_e} \) times entry \( e \) of \( \N\tp\cvec{x} \). The matrix is symmetric because \( (\M\M\tp)\tp = \M\M\tp \), and the sum is \( \ge 0 \), so \( \L^{\cvec{w}} \succeq \O \). As in Steps 1 and 2 of the proof of @thm-laplacian-kernel, \( \cvec{x} \in \nul(\L^{\cvec{w}}) \) if and only if this sum vanishes; every \( w_e \) is **strictly** positive, so the sum vanishes exactly when every difference \( x_{u_e} - x_{v_e} \) does, which is the same condition as for \( \L \). Hence the kernels agree.
 
 (b) With \( \M = \N\W^{1/2} \) as above and \( I = [m]\setminus\{r\} \), the argument of Step 1 of @thm-matrix-tree gives \( \L^{\cvec{w}}_0 = \M_0\M_0\tp \) with \( \M_0 = \M_{I,[k]} \). By @cor-gram-determinant-nonnegative,
 \[

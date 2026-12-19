@@ -375,7 +375,7 @@ Let \( F \) have characteristic not \( 2 \), and let \( P, Q \in \Lin{V} \) be p
 Let \( n \ge 1 \), and let \( \varphi \colon M_n(F) \to F \) be linear with \( \varphi(\A\B) = \varphi(\B\A) \) for all \( \A, \B \in M_n(F) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Using \( \E_{ij}\E_{jk} = \E_{ik} \) and \( \E_{jk}\E_{ij} = 0 \) for \( k \ne i \), show that \( \varphi(\E_{ik}) = 0 \) whenever \( i \ne k \).
+1. Using \( \E_{ij}\E_{jk} = \E_{ik} \) and \( \E_{jk}\E_{ij} = \O \) for \( k \ne i \), show that \( \varphi(\E_{ik}) = 0 \) whenever \( i \ne k \).
 2. Show that \( \varphi(\E_{ii}) = \varphi(\E_{jj}) \) for all \( i, j \).
 3. Deduce that \( \varphi = c\,\tr \) for some \( c \in F \), and conversely that every \( c\,\tr \) has the property.
 :::

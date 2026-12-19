@@ -77,7 +77,7 @@ Here \( j = 2 \), so the entry is \( \binom{m}{2}\lambda^{m-2} \), of modulus \(
 ::: {#thm-matrix-powers-converge-to-zero}
 [Powers Tending to Zero]
 
-Let \( \A \in M_n(\nC) \), \( n \ge 1 \). Then \( \A^{m} \to 0 \) if and only if every eigenvalue \( \lambda \) of \( \A \) satisfies \( \lvert\lambda\rvert < 1 \).
+Let \( \A \in M_n(\nC) \), \( n \ge 1 \). Then \( \A^{m} \to \O \) if and only if every eigenvalue \( \lambda \) of \( \A \) satisfies \( \lvert\lambda\rvert < 1 \).
 :::
 
 ::: {.idea}
@@ -91,7 +91,7 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \). Then \( \A^{m} \to 0 \) if and only if
 \]
 by (B1), the factor \( r^{-j} \) being a constant. So \( \J^{m} \to \O \), and \( \A^{m} \to \P\,\O\,\P^{-1} = \O \) by @lem-powers-transfer-along-similarity (a).
 
-\( (\imp) \) Suppose \( \A^{m} \to 0 \) and let \( \lambda \in \spec(\A) \) with eigenvector \( \cvec{v} \ne \cvec{0} \). Then \( \A^{m}\cvec{v} = \lambda^{m}\cvec{v} \) for every \( m \) (induction on \( m \)). Pick a coordinate \( r \) with \( v_r \ne 0 \). The \( r \)-th entry of \( \A^{m}\cvec{v} \) is a linear combination of entries of \( \A^{m} \) with coefficients \( v_1, \dots, v_n \), so it tends to \( 0 \) by (B3); that entry is \( \lambda^{m}v_r \), so \( \lambda^{m} \to 0 \) and hence \( \lvert\lambda\rvert^{m} = \lvert\lambda^{m}\rvert \to 0 \) by (B3). If \( \lvert\lambda\rvert \ge 1 \), then \( \lvert\lambda\rvert^{m} \ge 1 \) for every \( m \) and the limit cannot be \( 0 \). Hence \( \lvert\lambda\rvert < 1 \). This proves the theorem.
+\( (\imp) \) Suppose \( \A^{m} \to \O \) and let \( \lambda \in \spec(\A) \) with eigenvector \( \cvec{v} \ne \cvec{0} \). Then \( \A^{m}\cvec{v} = \lambda^{m}\cvec{v} \) for every \( m \) (induction on \( m \)). Pick a coordinate \( r \) with \( v_r \ne 0 \). The \( r \)-th entry of \( \A^{m}\cvec{v} \) is a linear combination of entries of \( \A^{m} \) with coefficients \( v_1, \dots, v_n \), so it tends to \( 0 \) by (B3); that entry is \( \lambda^{m}v_r \), so \( \lambda^{m} \to 0 \) and hence \( \lvert\lambda\rvert^{m} = \lvert\lambda^{m}\rvert \to 0 \) by (B3). If \( \lvert\lambda\rvert \ge 1 \), then \( \lvert\lambda\rvert^{m} \ge 1 \) for every \( m \) and the limit cannot be \( 0 \). Hence \( \lvert\lambda\rvert < 1 \). This proves the theorem.
 :::
 
 Note the asymmetry: the hard direction needs the Jordan form, the easy one needs only an eigenvector. That pattern repeats in the next two theorems.
@@ -118,7 +118,7 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \), with Jordan form \( \J \). The sequenc
 ::: {.proof}
 Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) (@thm-jordan-canonical-form). By @lem-powers-transfer-along-similarity (b), \( (\A^{m}) \) is bounded if and only if \( (\J^{m}) \) is, and by @thm-block-diagonal-arithmetic (b) the latter holds if and only if every block sequence \( \bigl(\J_{k_i}(\lambda_i)^{m}\bigr) \) is bounded. The three reformulations in (ii) are @cor-jordan-invariants (a), (b) and (c): all \( \lambda \)-blocks have size \( 1 \) exactly when their number equals their total size, and exactly when the largest of their sizes is \( 1 \).
 
-\( (\impby) \) Assume (i) and (ii), and fix a block \( \J_k(\lambda) \) of \( \J \). If \( \lvert\lambda\rvert < 1 \), then \( \J_k(\lambda)^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero applied to the single block \( \J_k(\lambda) \), whose only eigenvalue is \( \lambda \), hence \( \bigl(\J_k(\lambda)^{m}\bigr) \) is bounded by (B3). If \( \lvert\lambda\rvert = 1 \), then \( k = 1 \) by (ii), so \( \J_k(\lambda)^{m} = (\lambda^{m}) \) is a \( 1 \times 1 \) matrix of modulus \( \lvert\lambda\rvert^{m} = 1 \). Either way the block sequence is bounded, so \( (\J^{m}) \) is bounded and so is \( (\A^{m}) \).
+\( (\impby) \) Assume (i) and (ii), and fix a block \( \J_k(\lambda) \) of \( \J \). If \( \lvert\lambda\rvert < 1 \), then \( \J_k(\lambda)^{m} \to \O \) by @thm-matrix-powers-converge-to-zero applied to the single block \( \J_k(\lambda) \), whose only eigenvalue is \( \lambda \), hence \( \bigl(\J_k(\lambda)^{m}\bigr) \) is bounded by (B3). If \( \lvert\lambda\rvert = 1 \), then \( k = 1 \) by (ii), so \( \J_k(\lambda)^{m} = (\lambda^{m}) \) is a \( 1 \times 1 \) matrix of modulus \( \lvert\lambda\rvert^{m} = 1 \). Either way the block sequence is bounded, so \( (\J^{m}) \) is bounded and so is \( (\A^{m}) \).
 
 \( (\imp) \) Assume \( (\A^{m}) \) is bounded, hence so is \( (\J^{m}) \), hence so is every block sequence.
 
@@ -155,7 +155,7 @@ For the shape of the answer, take the Jordan form and let \( m \to \infty \) in 
 ::: {.proof}
 Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) (@thm-jordan-canonical-form), and let \( \cB = (\cvec{b}_1, \dots, \cvec{b}_n) \) be the corresponding Jordan basis, the columns of \( \P \). For each \( i \) let \( C_i \subseteq \nC^{n} \) be the span of the \( k_i \) basis vectors belonging to block \( i \), so that \( \nC^{n} = C_1 \oplus \dots \oplus C_d \).
 
-\( (\impby) \) Suppose every eigenvalue satisfies (i) or (ii). Fix a block. If \( \lvert\lambda_i\rvert < 1 \), then \( \J_{k_i}(\lambda_i)^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero applied to the block \( \J_{k_i}(\lambda_i) \), whose only eigenvalue is \( \lambda_i \). If \( \lambda_i = 1 \), then \( k_i = 1 \) by (ii) and \( \J_1(1)^{m} = (1) \) for every \( m \). By @thm-block-diagonal-arithmetic (b), \( \J^{m} \) is the direct sum of these, so
+\( (\impby) \) Suppose every eigenvalue satisfies (i) or (ii). Fix a block. If \( \lvert\lambda_i\rvert < 1 \), then \( \J_{k_i}(\lambda_i)^{m} \to \O \) by @thm-matrix-powers-converge-to-zero applied to the block \( \J_{k_i}(\lambda_i) \), whose only eigenvalue is \( \lambda_i \). If \( \lambda_i = 1 \), then \( k_i = 1 \) by (ii) and \( \J_1(1)^{m} = (1) \) for every \( m \). By @thm-block-diagonal-arithmetic (b), \( \J^{m} \) is the direct sum of these, so
 \[
 \J^{m} \longrightarrow \E ,
 \]
@@ -204,7 +204,7 @@ For each matrix, decide whether \( \A^{m} \) tends to \( 0 \), stays bounded, co
 \]
 which grows linearly.
 
-(b) \( p_{\A_2} = x^{2} + \tfrac14 \), with roots \( \pm\tfrac{i}{2} \), both of modulus \( \tfrac12 < 1 \). By @thm-matrix-powers-converge-to-zero, \( \A_2^{m} \to 0 \) (so also bounded and convergent). Explicitly \( \A_2^{2} = -\tfrac14 \I \), so \( \A_2^{2l} = (-\tfrac14)^{l}\I \) and \( \A_2^{2l+1} = (-\tfrac14)^{l}\A_2 \), and every entry has modulus at most \( 4^{-l} \to 0 \).
+(b) \( p_{\A_2} = x^{2} + \tfrac14 \), with roots \( \pm\tfrac{i}{2} \), both of modulus \( \tfrac12 < 1 \). By @thm-matrix-powers-converge-to-zero, \( \A_2^{m} \to \O \) (so also bounded and convergent). Explicitly \( \A_2^{2} = -\tfrac14 \I \), so \( \A_2^{2l} = (-\tfrac14)^{l}\I \) and \( \A_2^{2l+1} = (-\tfrac14)^{l}\A_2 \), and every entry has modulus at most \( 4^{-l} \to 0 \).
 
 (c) \( \A_3 = (1) \oplus \J_2(\tfrac13) \) is already a Jordan matrix. Its eigenvalues are \( 1 \), with a single block of size \( 1 \), and \( \tfrac13 \), with \( \lvert\tfrac13\rvert < 1 \). So condition (i) or (ii) holds for each eigenvalue and \( \A_3^{m} \) converges by @thm-matrix-powers-converge. With \( \P = \I \), the matrix \( \E \) of the proof is \( \diag(1, 0, 0) \), so
 \[
@@ -282,9 +282,9 @@ Telescoping gives \( (\I - \A)(\I + \A + \dots + \A^{K}) = \I - \A^{K+1} \), an 
 \[
 (\I - \A)\S_K = \sum_{k=0}^{K}\A^{k} - \sum_{k=1}^{K+1}\A^{k} = \I - \A^{K+1},
 \]
-hence \( \S_K = (\I-\A)^{-1}\bigl(\I - \A^{K+1}\bigr) \). By @thm-matrix-powers-converge-to-zero, \( \A^{K+1} \to 0 \). Each entry of \( \S_K \) is a fixed linear combination of the entries of \( \I - \A^{K+1} \), with coefficients from \( (\I-\A)^{-1} \), so by (B3) it converges to the corresponding combination for \( \I \), that is, \( \S_K \to (\I-\A)^{-1}\I = (\I-\A)^{-1} \).
+hence \( \S_K = (\I-\A)^{-1}\bigl(\I - \A^{K+1}\bigr) \). By @thm-matrix-powers-converge-to-zero, \( \A^{K+1} \to \O \). Each entry of \( \S_K \) is a fixed linear combination of the entries of \( \I - \A^{K+1} \), with coefficients from \( (\I-\A)^{-1} \), so by (B3) it converges to the corresponding combination for \( \I \), that is, \( \S_K \to (\I-\A)^{-1}\I = (\I-\A)^{-1} \).
 
-\( (\imp) \) Suppose \( \sum_k \A^{k} \) converges. Fix a position \( (r,s) \); the series of complex numbers \( \sum_k (\A^{k})_{rs} \) converges, so \( (\A^{k})_{rs} \to 0 \) by (B4). This holds at every position, so \( \A^{k} \to 0 \), and @thm-matrix-powers-converge-to-zero gives \( \lvert\lambda\rvert < 1 \) for every eigenvalue. This proves the theorem.
+\( (\imp) \) Suppose \( \sum_k \A^{k} \) converges. Fix a position \( (r,s) \); the series of complex numbers \( \sum_k (\A^{k})_{rs} \) converges, so \( (\A^{k})_{rs} \to 0 \) by (B4). This holds at every position, so \( \A^{k} \to \O \), and @thm-matrix-powers-converge-to-zero gives \( \lvert\lambda\rvert < 1 \) for every eigenvalue. This proves the theorem.
 :::
 
 ::: {#exm-neumann-2x2}
@@ -314,7 +314,7 @@ The first thing every criterion in this section looks at is the largest modulus 
 \[
 \rho(\A) = \max\{\lvert\lambda\rvert : \lambda \in \spec(\A)\},
 \]
-called the **spectral radius** of \( \A \). Two of the criteria need nothing else: \( \A^{m} \to 0 \) if and only if \( \rho(\A) < 1 \), and \( \sum_k \A^{k} \) converges if and only if \( \rho(\A) < 1 \). The other two need more when \( \rho(\A) = 1 \): boundedness also asks for the block sizes at modulus \( 1 \), and convergence asks in addition that \( 1 \) be the only eigenvalue of modulus \( 1 \). Chapter 16 measures matrices by norms, proves that the spectral radius never exceeds the norm of \( \A \) induced by any vector norm, and recovers \( \rho(\A) \) as a limit built from the norms of the powers \( \A^{m} \); that is what turns these exact criteria into usable estimates.
+called the **spectral radius** of \( \A \). Two of the criteria need nothing else: \( \A^{m} \to \O \) if and only if \( \rho(\A) < 1 \), and \( \sum_k \A^{k} \) converges if and only if \( \rho(\A) < 1 \). The other two need more when \( \rho(\A) = 1 \): boundedness also asks for the block sizes at modulus \( 1 \), and convergence asks in addition that \( 1 \) be the only eigenvalue of modulus \( 1 \). Chapter 16 measures matrices by norms, proves that the spectral radius never exceeds the norm of \( \A \) induced by any vector norm, and recovers \( \rho(\A) \) as a limit built from the norms of the powers \( \A^{m} \); that is what turns these exact criteria into usable estimates.
 :::
 
 ## Exercises
@@ -327,8 +327,8 @@ called the **spectral radius** of \( \A \). Two of the criteria need nothing els
 ::: {.enumerate options="label=(\alph*)"}
 1. Define entrywise convergence and entrywise boundedness for a sequence of matrices.
 2. Write down the entries of \( \J_k(\lambda)^{m} \), and say which one shows that a block of size \( \ge 2 \) with \( \lvert\lambda\rvert = 1 \) has unbounded powers.
-3. State the three criteria: \( \A^{m} \to 0 \), \( (\A^{m}) \) bounded, \( (\A^{m}) \) convergent.
-4. True or false: if every entry of \( \A \) has modulus less than \( 1 \), then \( \A^{m} \to 0 \). Justify your answer.
+3. State the three criteria: \( \A^{m} \to \O \), \( (\A^{m}) \) bounded, \( (\A^{m}) \) convergent.
+4. True or false: if every entry of \( \A \) has modulus less than \( 1 \), then \( \A^{m} \to \O \). Justify your answer.
 5. True or false: if \( (\A^{m}) \) is bounded then it converges. Justify your answer.
 6. For which \( \A \) does \( \sum_k \A^{k} \) converge, and what is the sum?
 :::
@@ -339,7 +339,7 @@ called the **spectral radius** of \( \A \). Two of the criteria need nothing els
 
 (b) \( \bigl(\J_k(\lambda)^{m}\bigr)_{r,r+j} = \binom{m}{j}\lambda^{m-j} \) for \( 0 \le j \le k-1 \), with zeros below the diagonal (@lem-polynomial-of-jordan-block with \( p = x^{m} \)). The entry with \( j = 1 \) is \( m\lambda^{m-1} \), of modulus \( m \) when \( \lvert\lambda\rvert = 1 \).
 
-(c) \( \A^{m} \to 0 \) iff every eigenvalue has \( \lvert\lambda\rvert < 1 \) (@thm-matrix-powers-converge-to-zero); \( (\A^{m}) \) is bounded iff every eigenvalue has \( \lvert\lambda\rvert \le 1 \) and those with \( \lvert\lambda\rvert = 1 \) have only \( 1 \times 1 \) blocks (@thm-matrix-powers-bounded); \( (\A^{m}) \) converges iff every eigenvalue has \( \lvert\lambda\rvert < 1 \) or equals \( 1 \) with only \( 1 \times 1 \) blocks (@thm-matrix-powers-converge).
+(c) \( \A^{m} \to \O \) iff every eigenvalue has \( \lvert\lambda\rvert < 1 \) (@thm-matrix-powers-converge-to-zero); \( (\A^{m}) \) is bounded iff every eigenvalue has \( \lvert\lambda\rvert \le 1 \) and those with \( \lvert\lambda\rvert = 1 \) have only \( 1 \times 1 \) blocks (@thm-matrix-powers-bounded); \( (\A^{m}) \) converges iff every eigenvalue has \( \lvert\lambda\rvert < 1 \) or equals \( 1 \) with only \( 1 \times 1 \) blocks (@thm-matrix-powers-converge).
 
 (d) False. \( \A = \begin{pmatrix} 0.9 & 0.9 \\ 0.9 & 0.9\end{pmatrix} \) has the eigenvalue \( 1.8 \), and \( \A^{m}\cvec{1} = 1.8^{m}\cvec{1} \) is unbounded; see the warning after @thm-matrix-powers-converge-to-zero.
 
@@ -353,7 +353,7 @@ called the **spectral radius** of \( \A \). Two of the criteria need nothing els
 :::: {#exr-convergent-matrices-b1}
 [B1: Decide the behavior]
 
-For each matrix over \( \nC \), decide whether \( \A^{m} \to 0 \), whether \( (\A^{m}) \) is bounded, and whether \( (\A^{m}) \) converges. Justify your answer.
+For each matrix over \( \nC \), decide whether \( \A^{m} \to \O \), whether \( (\A^{m}) \) is bounded, and whether \( (\A^{m}) \) converges. Justify your answer.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A_1 = \begin{pmatrix} 1/2 & 1 \\ 0 & 1/2 \end{pmatrix} \).
@@ -364,7 +364,7 @@ For each matrix over \( \nC \), decide whether \( \A^{m} \to 0 \), whether \( (\
 ::::
 
 ::: {.solution}
-(a) The only eigenvalue is \( \tfrac12 \), of modulus \( < 1 \), so \( \A_1^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero; hence it is bounded and convergent. (The superdiagonal \( 1 \) is irrelevant: by @lem-polynomial-of-jordan-block the \( (1,2) \)-entry of \( \A_1^{m} \) is \( m\,2^{-(m-1)} \to 0 \) by (B1).)
+(a) The only eigenvalue is \( \tfrac12 \), of modulus \( < 1 \), so \( \A_1^{m} \to \O \) by @thm-matrix-powers-converge-to-zero; hence it is bounded and convergent. (The superdiagonal \( 1 \) is irrelevant: by @lem-polynomial-of-jordan-block the \( (1,2) \)-entry of \( \A_1^{m} \) is \( m\,2^{-(m-1)} \to 0 \) by (B1).)
 
 (b) \( p_{\A_2} = x^{2} + 1 \), so \( \spec(\A_2) = \{i, -i\} \), both of modulus \( 1 \), and the eigenvalues are distinct, so every block has size \( 1 \). By @thm-matrix-powers-bounded, \( (\A_2^{m}) \) is **bounded**; it does not tend to \( 0 \) (@thm-matrix-powers-converge-to-zero) and does not converge, since the eigenvalue \( i \) has modulus \( 1 \) and is not \( 1 \) (@thm-matrix-powers-converge). Concretely \( \A_2^{4} = \I \), so the powers cycle through four matrices.
 
@@ -429,7 +429,7 @@ Summing the whole series the same way, \( (\I-\A)^{-1} = \bigl(\sum_{k \ge 0}3^{
 [C1: Bounded but not convergent]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Give an example of \( \A \in M_2(\nR) \) with \( (\A^{m}) \) bounded but not convergent, and one with \( (\A^{m}) \) convergent but \( \A^{m} \not\to 0 \).
+1. Give an example of \( \A \in M_2(\nR) \) with \( (\A^{m}) \) bounded but not convergent, and one with \( (\A^{m}) \) convergent but \( \A^{m} \not\to \O \).
 2. Prove that if \( \A^{m} \to \L \), then \( \L^{2} = \L \) and \( \A \L = \L \A = \L \).
 3. Deduce that if \( \A^{m} \to \L \) with \( \L \) **invertible**, then \( \L = \I \) and \( \A = \I \).
 4. Give an invertible \( \A \) with \( \A^{m} \to \L \) and \( \L \notin \{0, \I\} \), so that the invertibility of \( \L \), not of \( \A \), is what part (c) needs.

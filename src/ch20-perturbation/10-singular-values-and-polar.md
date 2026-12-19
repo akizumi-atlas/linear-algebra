@@ -135,7 +135,7 @@ where \( \norm{\cdot} \) is either \( \norm{\cdot}_2 \) or \( \norm{\cdot}_F \).
 :::
 
 ::: {.proof}
-Put \( \S = \P^{1/2} \) and \( \T = \Q^{1/2} \), the positive square roots of @thm-psd-square-root. By that theorem the eigenvalues of \( \S \) are the non-negative square roots of those of \( \P \), and \( t \mapsto \sqrt{t} \) is increasing, so the smallest eigenvalue of \( \S \) is \( \alpha \coloneqq \lambda_n(\P)^{1/2} \), which is positive because \( \P \succ 0 \). Every eigenvalue of the Hermitian matrix \( \S - \alpha\I \) is therefore non-negative, so \( \S \succeq \alpha\I \) by @thm-psd-characterizations (b). In the same way \( \T \succeq \beta\I \) with \( \beta \coloneqq \lambda_n(\Q)^{1/2} > 0 \).
+Put \( \S = \P^{1/2} \) and \( \T = \Q^{1/2} \), the positive square roots of @thm-psd-square-root. By that theorem the eigenvalues of \( \S \) are the non-negative square roots of those of \( \P \), and \( t \mapsto \sqrt{t} \) is increasing, so the smallest eigenvalue of \( \S \) is \( \alpha \coloneqq \lambda_n(\P)^{1/2} \), which is positive because \( \P \succ \O \). Every eigenvalue of the Hermitian matrix \( \S - \alpha\I \) is therefore non-negative, so \( \S \succeq \alpha\I \) by @thm-psd-characterizations (b). In the same way \( \T \succeq \beta\I \) with \( \beta \coloneqq \lambda_n(\Q)^{1/2} > 0 \).
 
 By @eq-sqrt-sylvester, \( \X = \S - \T \) satisfies \( \S\X + \X\T = \P - \Q \). Since \( \alpha + \beta > 0 \), @cor-positive-sylvester applies to this equation, whose solution is therefore unique and equal to \( \X \), and gives
 \[
@@ -151,7 +151,7 @@ The proof used only \( \alpha + \beta > 0 \), so the conclusion holds as soon as
 :::
 
 ::: {.warning}
-**The square root is not Lipschitz on all positive semidefinite matrices.** Take \( \P = \varepsilon\I_n \) with \( 0 < \varepsilon < 1 \) and \( \Q = \O \). Then \( \norm{\P - \Q}_2 = \varepsilon \), while \( \P^{1/2} - \Q^{1/2} = \sqrt{\varepsilon}\,\I_n \) has spectral norm \( \sqrt{\varepsilon} \), which is larger by the factor \( 1/\sqrt{\varepsilon} \). That factor is unbounded as \( \varepsilon \to 0^{+} \), so no inequality \( \norm{\P^{1/2} - \Q^{1/2}}_2 \le C\norm{\P - \Q}_2 \) can hold for all \( \P, \Q \succeq 0 \). The denominator of the theorem is what records this. By the remark the theorem still applies, with denominator \( \sqrt{\varepsilon} + 0 \), and the bound \( \varepsilon/\sqrt{\varepsilon} = \sqrt{\varepsilon} \) is attained. @exr-singular-values-and-polar-c1 shows that the square root is nevertheless continuous everywhere, with a square-root modulus.
+**The square root is not Lipschitz on all positive semidefinite matrices.** Take \( \P = \varepsilon\I_n \) with \( 0 < \varepsilon < 1 \) and \( \Q = \O \). Then \( \norm{\P - \Q}_2 = \varepsilon \), while \( \P^{1/2} - \Q^{1/2} = \sqrt{\varepsilon}\,\I_n \) has spectral norm \( \sqrt{\varepsilon} \), which is larger by the factor \( 1/\sqrt{\varepsilon} \). That factor is unbounded as \( \varepsilon \to 0^{+} \), so no inequality \( \norm{\P^{1/2} - \Q^{1/2}}_2 \le C\norm{\P - \Q}_2 \) can hold for all \( \P, \Q \succeq \O \). The denominator of the theorem is what records this. By the remark the theorem still applies, with denominator \( \sqrt{\varepsilon} + 0 \), and the bound \( \varepsilon/\sqrt{\varepsilon} = \sqrt{\varepsilon} \) is attained. @exr-singular-values-and-polar-c1 shows that the square root is nevertheless continuous everywhere, with a square-root modulus.
 :::
 
 ## The positive polar factor
@@ -366,7 +366,7 @@ Let \( \S = \begin{psmallmatrix} 3 & 2 \\ 2 & 3 \end{psmallmatrix} \), \( \T = \
 ::::
 
 ::: {.solution}
-(a) Squaring, \( \P = \begin{psmallmatrix} 13 & 12 \\ 12 & 13 \end{psmallmatrix} \) and \( \Q = \begin{psmallmatrix} 13 & 14 \\ 14 & 20 \end{psmallmatrix} \). \( \S \) is symmetric with eigenvalues \( 5 \) and \( 1 \) (eigenvectors \( (1, \pm1) \)), and \( \T \) is symmetric with trace \( 7 \) and determinant \( 8 \), so both eigenvalues of each are positive, and \( \S, \T \succ 0 \). By the uniqueness in @thm-psd-square-root, \( \S = \P^{1/2} \) and \( \T = \Q^{1/2} \).
+(a) Squaring, \( \P = \begin{psmallmatrix} 13 & 12 \\ 12 & 13 \end{psmallmatrix} \) and \( \Q = \begin{psmallmatrix} 13 & 14 \\ 14 & 20 \end{psmallmatrix} \). \( \S \) is symmetric with eigenvalues \( 5 \) and \( 1 \) (eigenvectors \( (1, \pm1) \)), and \( \T \) is symmetric with trace \( 7 \) and determinant \( 8 \), so both eigenvalues of each are positive, and \( \S, \T \succ \O \). By the uniqueness in @thm-psd-square-root, \( \S = \P^{1/2} \) and \( \T = \Q^{1/2} \).
 
 (b) The eigenvalues of \( \P \) are \( 25 \) and \( 1 \), so \( \lambda_2(\P) = 1 \). The eigenvalues of \( \T \) are \( \tfrac{7 \pm \sqrt{17}}{2} \), and by @thm-psd-square-root those of \( \Q \) are their squares, so \( \lambda_2(\Q)^{1/2} = \lambda_2(\T) = \tfrac{7 - \sqrt{17}}{2} \approx 1.438 \).
 
@@ -386,7 +386,7 @@ Let \( \A = 2\I_2 \) and \( \B = \begin{psmallmatrix} 2 & -1 \\ 1 & 2 \end{psmal
 ::::
 
 ::: {.solution}
-(a) \( \A = \I \cdot 2\I \), with \( \U = \I \) and \( \lvert\A\rvert = 2\I \succ 0 \). The columns of \( \B \) are orthogonal, each of length \( \sqrt5 \), so \( \V = \tfrac{1}{\sqrt5}\B \) is orthogonal and \( \B = \V \cdot \sqrt5\,\I \), with \( \sqrt5\,\I \succ 0 \). Both matrices are invertible, so these are their polar decompositions (@thm-polar-decomposition), and \( \sigma_2(\A) = 2 \), \( \sigma_2(\B) = \sqrt5 \).
+(a) \( \A = \I \cdot 2\I \), with \( \U = \I \) and \( \lvert\A\rvert = 2\I \succ \O \). The columns of \( \B \) are orthogonal, each of length \( \sqrt5 \), so \( \V = \tfrac{1}{\sqrt5}\B \) is orthogonal and \( \B = \V \cdot \sqrt5\,\I \), with \( \sqrt5\,\I \succ \O \). Both matrices are invertible, so these are their polar decompositions (@thm-polar-decomposition), and \( \sigma_2(\A) = 2 \), \( \sigma_2(\B) = \sqrt5 \).
 
 (b) \( \V \) is the rotation with \( \cos\varphi = \tfrac{2}{\sqrt5} \), so, as in @exm-polar-factors-nearby, \( (\U - \V)\tp(\U - \V) = (2 - 2\cos\varphi)\I = (2 - \tfrac{4}{\sqrt5})\I \). Hence \( \norm{\U - \V}_2 = \sqrt{2 - 4/\sqrt5} \approx 0.4595 \) and \( \norm{\U - \V}_F = \sqrt2\,\norm{\U - \V}_2 \approx 0.6498 \). Next, \( \A - \B = \begin{psmallmatrix} 0 & 1 \\ -1 & 0 \end{psmallmatrix} \) is orthogonal, so \( \norm{\A - \B}_2 = 1 \) and \( \norm{\A - \B}_F = \sqrt2 \). The bounds are
 \[
@@ -425,7 +425,7 @@ Let \( \S, \T \in M_n(\nC) \) be positive semidefinite.
 \]
 Since \( (\S - \T)\cvec{x} = \lambda\cvec{x} \) with \( \lambda \) real (@thm-self-adjoint-real-eigenvalues) and \( \S - \T \) Hermitian, also \( \cvec{x}^{*}(\S - \T) = \lambda\cvec{x}^{*} \). Hence \( \cvec{x}^{*}(\S - \T)^2\cvec{x} = \lambda^2\cvec{x}^{*}\cvec{x} = \lambda^2 \), \( \cvec{x}^{*}(\S - \T)\T\cvec{x} = \lambda\,\cvec{x}^{*}\T\cvec{x} \) and \( \cvec{x}^{*}\T(\S - \T)\cvec{x} = \lambda\,\cvec{x}^{*}\T\cvec{x} \). Adding gives the claim.
 
-(b) \( \cvec{x}^{*}\T\cvec{x} \ge 0 \) because \( \T \succeq 0 \), so if \( \lambda \ge 0 \), (a) gives \( \lambda^2 \le \cvec{x}^{*}(\S^2 - \T^2)\cvec{x} \). By @thm-cauchy-schwarz and @thm-operator-norm-properties (a), \( \cvec{x}^{*}\M\cvec{x} \le \norm{\M\cvec{x}}\norm{\cvec{x}} \le \norm{\M}_2 \) for any \( \M \) and unit \( \cvec{x} \). So \( \lambda^2 \le \norm{\S^2 - \T^2}_2 \).
+(b) \( \cvec{x}^{*}\T\cvec{x} \ge 0 \) because \( \T \succeq \O \), so if \( \lambda \ge 0 \), (a) gives \( \lambda^2 \le \cvec{x}^{*}(\S^2 - \T^2)\cvec{x} \). By @thm-cauchy-schwarz and @thm-operator-norm-properties (a), \( \cvec{x}^{*}\M\cvec{x} \le \norm{\M\cvec{x}}\norm{\cvec{x}} \le \norm{\M}_2 \) for any \( \M \) and unit \( \cvec{x} \). So \( \lambda^2 \le \norm{\S^2 - \T^2}_2 \).
 
 (c) Put \( \S = \P^{1/2} \) and \( \T = \Q^{1/2} \), so \( \S^2 - \T^2 = \P - \Q \). By @lem-hermitian-spectral-norm, \( \norm{\S - \T}_2 = \lvert\lambda\rvert \) for some eigenvalue \( \lambda \) of \( \S - \T \). If \( \lambda \ge 0 \), (b) gives \( \lambda^2 \le \norm{\P - \Q}_2 \). If \( \lambda < 0 \), then \( -\lambda > 0 \) is an eigenvalue of \( \T - \S \), and (b) applied to the pair \( (\T, \S) \) gives \( \lambda^2 \le \norm{\T^2 - \S^2}_2 = \norm{\P - \Q}_2 \). In both cases \( \norm{\P^{1/2} - \Q^{1/2}}_2 = \lvert\lambda\rvert \le \norm{\P - \Q}_2^{1/2} \).
 

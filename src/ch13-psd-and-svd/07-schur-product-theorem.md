@@ -76,15 +76,15 @@ That one line is the whole theorem; everything else is bookkeeping over the spec
 Let \( \A, \B \in M_n(F) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( \A \succeq 0 \) and \( \B \succeq 0 \), then \( \A \circ \B \succeq 0 \).
-2. If \( \A \succ 0 \) and \( \B \succ 0 \), then \( \A \circ \B \succ 0 \).
+1. If \( \A \succeq \O \) and \( \B \succeq \O \), then \( \A \circ \B \succeq \O \).
+2. If \( \A \succ \O \) and \( \B \succ \O \), then \( \A \circ \B \succ \O \).
 :::
 :::
 
 ::: {.idea}
 For (a): the spectral theorem writes \( \A = \sum_i\lambda_i\cvec{u}_i\cvec{u}_i^{*} \) and \( \B = \sum_j\mu_j\cvec{w}_j\cvec{w}_j^{*} \) with all \( \lambda_i, \mu_j \ge 0 \). Expand \( \A \circ \B \) by bilinearity into \( n^2 \) terms; by @lem-hadamard-rank-one each term is a non-negative multiple of a matrix \( \cvec{z}\cvec{z}^{*} \), and those are positive semidefinite. A sum of positive semidefinite matrices is positive semidefinite, so we are done.
 
-For (b), do not redo the argument with strict inequalities: the vectors \( \cvec{u}_i \circ \cvec{w}_j \) need not span, and the bookkeeping becomes unpleasant. Instead peel a multiple of the identity off \( \B \). If \( \varepsilon > 0 \) is the smallest eigenvalue of \( \B \), then \( \B = (\B - \varepsilon\I) + \varepsilon\I \) with \( \B - \varepsilon\I \succeq 0 \), so
+For (b), do not redo the argument with strict inequalities: the vectors \( \cvec{u}_i \circ \cvec{w}_j \) need not span, and the bookkeeping becomes unpleasant. Instead peel a multiple of the identity off \( \B \). If \( \varepsilon > 0 \) is the smallest eigenvalue of \( \B \), then \( \B = (\B - \varepsilon\I) + \varepsilon\I \) with \( \B - \varepsilon\I \succeq \O \), so
 \[
 \A \circ \B = \A \circ (\B - \varepsilon\I) + \varepsilon\,(\A \circ \I) ,
 \]
@@ -112,15 +112,15 @@ where \( \cvec{z}_{ij} = \cvec{u}_i \circ \cvec{w}_j \) and the second equality 
 \inner{\Bigl(\textstyle\sum_{i,j}\lambda_i\mu_j\cvec{z}_{ij}\cvec{z}_{ij}^{*}\Bigr)\cvec{x}}{\cvec{x}}
 = \sum_{i,j}\lambda_i\mu_j\inner{\cvec{z}_{ij}\cvec{z}_{ij}^{*}\cvec{x}}{\cvec{x}} \ \ge\ 0 ,
 \]
-every term being a product of non-negative reals. So \( \A \circ \B \succeq 0 \).
+every term being a product of non-negative reals. So \( \A \circ \B \succeq \O \).
 
-(b) Let \( \varepsilon > 0 \) be the smallest eigenvalue of \( \B \), which is positive by @thm-pd-characterizations (b). The matrix \( \B - \varepsilon\I \) is Hermitian with eigenvalues \( \mu_j - \varepsilon \ge 0 \), so \( \B - \varepsilon\I \succeq 0 \) by @thm-psd-characterizations (b). Since \( \circ \) is bilinear and \( \A \circ \I = \diag(a_{11}, \dots, a_{nn}) \),
+(b) Let \( \varepsilon > 0 \) be the smallest eigenvalue of \( \B \), which is positive by @thm-pd-characterizations (b). The matrix \( \B - \varepsilon\I \) is Hermitian with eigenvalues \( \mu_j - \varepsilon \ge 0 \), so \( \B - \varepsilon\I \succeq \O \) by @thm-psd-characterizations (b). Since \( \circ \) is bilinear and \( \A \circ \I = \diag(a_{11}, \dots, a_{nn}) \),
 
 \[
 \A \circ \B = \A \circ (\B - \varepsilon\I) \;+\; \varepsilon\,\diag(a_{11}, \dots, a_{nn}) .
 \]
 
-The first term is positive semidefinite by (a). In the second, \( a_{ii} = \inner{\A\cvec{e}_i}{\cvec{e}_i} > 0 \) because \( \A \succ 0 \) and \( \cvec{e}_i \ne \cvec{0} \), so \( \varepsilon\diag(a_{11}, \dots, a_{nn}) \succ 0 \) by @exm-psd-first-examples (a). For \( \cvec{x} \ne \cvec{0} \), the quadratic form of the sum is \( \ge 0 \) plus \( > 0 \), hence \( > 0 \). So \( \A \circ \B \succ 0 \), and the theorem is proved.
+The first term is positive semidefinite by (a). In the second, \( a_{ii} = \inner{\A\cvec{e}_i}{\cvec{e}_i} > 0 \) because \( \A \succ \O \) and \( \cvec{e}_i \ne \cvec{0} \), so \( \varepsilon\diag(a_{11}, \dots, a_{nn}) \succ \O \) by @exm-psd-first-examples (a). For \( \cvec{x} \ne \cvec{0} \), the quadratic form of the sum is \( \ge 0 \) plus \( > 0 \), hence \( > 0 \). So \( \A \circ \B \succ \O \), and the theorem is proved.
 :::
 
 The theorem is a genuine addition to the list of operations that preserve positivity. Sums and non-negative multiples were easy (@exr-positive-definite-matrices-c2), congruence was easy (@prp-congruence-positivity), and the ordinary product is not on the list at all, since \( \A\B \) need not even be Hermitian. The entrywise product is on the list, and nothing in the definition of positivity suggests it should be.
@@ -136,13 +136,13 @@ Let
 \B = \begin{pmatrix} 1 & -1 & 1 \\ -1 & 2 & -1 \\ 1 & -1 & 3 \end{pmatrix} .
 \]
 
-Check that \( \A \succ 0 \) and \( \B \succ 0 \), compute \( \A \circ \B \), and verify directly that it is positive definite.
+Check that \( \A \succ \O \) and \( \B \succ \O \), compute \( \A \circ \B \), and verify directly that it is positive definite.
 :::
 
 ::: {.solution}
-The leading principal minors of \( \A \) are \( 2 \), \( 4 - 1 = 3 \) and, expanding along the first row, \( 2(4-1) - 1(2-0) = 4 \). All are positive, so \( \A \succ 0 \) by Sylvester's criterion (@thm-pd-characterizations (d)).
+The leading principal minors of \( \A \) are \( 2 \), \( 4 - 1 = 3 \) and, expanding along the first row, \( 2(4-1) - 1(2-0) = 4 \). All are positive, so \( \A \succ \O \) by Sylvester's criterion (@thm-pd-characterizations (d)).
 
-Those of \( \B \) are \( 1 \), \( 2 - 1 = 1 \) and \( 1(6-1) + 1(-3+1) + 1(1-2) = 5 - 2 - 1 = 2 \). All positive, so \( \B \succ 0 \).
+Those of \( \B \) are \( 1 \), \( 2 - 1 = 1 \) and \( 1(6-1) + 1(-3+1) + 1(1-2) = 5 - 2 - 1 = 2 \). All positive, so \( \B \succ \O \).
 
 Entry by entry,
 
@@ -150,7 +150,7 @@ Entry by entry,
 \A \circ \B = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 6 \end{pmatrix} ,
 \]
 
-whose leading principal minors are \( 2 \), \( 8 - 1 = 7 \) and \( 2(24 - 1) + 1(-6 - 0) = 46 - 6 = 40 \). All positive, so \( \A \circ \B \succ 0 \), as @thm-schur-product (b) promised. Note that the eigenvalues of \( \A \circ \B \) have nothing to do with those of \( \A \) and \( \B \), and that \( \det(\A \circ \B) = 40 \) is much larger than \( \det \A\det \B = 4 \cdot 2 = 8 \). The next theorem explains part of that: it forces \( \det(\A \circ \B) \ge \det\A \prod_i b_{ii} = 24 \). Getting down to the product \( \det\A\det\B \) needs Hadamard's inequality (@thm-hadamard-inequality) as well, which is @exr-schur-product-theorem-c2.
+whose leading principal minors are \( 2 \), \( 8 - 1 = 7 \) and \( 2(24 - 1) + 1(-6 - 0) = 46 - 6 = 40 \). All positive, so \( \A \circ \B \succ \O \), as @thm-schur-product (b) promised. Note that the eigenvalues of \( \A \circ \B \) have nothing to do with those of \( \A \) and \( \B \), and that \( \det(\A \circ \B) = 40 \) is much larger than \( \det \A\det \B = 4 \cdot 2 = 8 \). The next theorem explains part of that: it forces \( \det(\A \circ \B) \ge \det\A \prod_i b_{ii} = 24 \). Getting down to the product \( \det\A\det\B \) needs Hadamard's inequality (@thm-hadamard-inequality) as well, which is @exr-schur-product-theorem-c2.
 :::
 
 ::: {.check}
@@ -158,7 +158,7 @@ Let \( \A = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \) and \( \B =
 :::
 
 ::: {.solution}
-\( \A \circ \B = \begin{psmallmatrix} 2 & -1 \\ -1 & 2\end{psmallmatrix} \), with leading principal minors \( 2 \) and \( 3 \), so it is positive definite. There is no contradiction: @thm-schur-product (b) is an implication, not an equivalence. Here \( \A \) is only positive semidefinite (\( \A = \cvec{1}\cvec{1}\tp \), so \( \det \A = 0 \)), and the theorem's hypothesis fails — but the conclusion happens to hold anyway. Part (a) is what applies, and it correctly predicts \( \A \circ \B \succeq 0 \).
+\( \A \circ \B = \begin{psmallmatrix} 2 & -1 \\ -1 & 2\end{psmallmatrix} \), with leading principal minors \( 2 \) and \( 3 \), so it is positive definite. There is no contradiction: @thm-schur-product (b) is an implication, not an equivalence. Here \( \A \) is only positive semidefinite (\( \A = \cvec{1}\cvec{1}\tp \), so \( \det \A = 0 \)), and the theorem's hypothesis fails — but the conclusion happens to hold anyway. Part (a) is what applies, and it correctly predicts \( \A \circ \B \succeq \O \).
 :::
 
 ## Oppenheim's inequality
@@ -168,7 +168,7 @@ Hadamard's inequality of Section 6 compared \( \det \A \) with the product of th
 ::: {#thm-oppenheim}
 [Oppenheim's Inequality]
 
-Let \( \A, \B \in M_n(F) \) with \( \A \succeq 0 \) and \( \B \succeq 0 \). Then
+Let \( \A, \B \in M_n(F) \) with \( \A \succeq \O \) and \( \B \succeq \O \). Then
 
 \[
 \det(\A \circ \B) \ \ge \ \det \A \cdot b_{11}b_{22}\cdots b_{nn} .
@@ -186,7 +186,7 @@ a positive definite matrix plus a positive semidefinite one. So its determinant 
 :::
 
 ::: {.proof}
-*Case 1: \( \A \succ 0 \) and \( \B \succ 0 \).* Induct on \( n \). For \( n = 1 \) both sides are \( a_{11}b_{11} \).
+*Case 1: \( \A \succ \O \) and \( \B \succ \O \).* Induct on \( n \). For \( n = 1 \) both sides are \( a_{11}b_{11} \).
 
 Let \( n \ge 2 \), and split both matrices with a \( 1 \times (n-1) \) partition:
 
@@ -226,10 +226,10 @@ By @lem-hadamard-rank-one the subtracted term is \( \tfrac1{\alpha\beta}(\cvec{a
 and the last term of this is exactly \( \tfrac1{\alpha\beta}(\cvec{a}\cvec{a}^{*}) \circ (\cvec{b}\cvec{b}^{*}) \). It therefore cancels, leaving
 
 \[
-(\A \circ \B)/(\alpha\beta) = \underbrace{(\A/\alpha) \circ \B'}_{\textstyle \succ 0} \;+\; \underbrace{\tfrac1\alpha\,(\cvec{a}\cvec{a}^{*}) \circ (\B/\beta)}_{\textstyle \succeq 0} . \tag{$\ast$}
+(\A \circ \B)/(\alpha\beta) = \underbrace{(\A/\alpha) \circ \B'}_{\textstyle \succ \O} \;+\; \underbrace{\tfrac1\alpha\,(\cvec{a}\cvec{a}^{*}) \circ (\B/\beta)}_{\textstyle \succeq \O} . \tag{$\ast$}
 \]
 
-The first term is positive definite by @thm-schur-product (b), since \( \A/\alpha \succ 0 \) and \( \B' \succ 0 \) (the latter by @thm-block-psd-schur (a) applied to \( \B \)). The second is positive semidefinite by @thm-schur-product (a), since \( \cvec{a}\cvec{a}^{*} \succeq 0 \) by @exm-psd-first-examples (b) and \( \B/\beta \succ 0 \), and \( 1/\alpha > 0 \).
+The first term is positive definite by @thm-schur-product (b), since \( \A/\alpha \succ \O \) and \( \B' \succ \O \) (the latter by @thm-block-psd-schur (a) applied to \( \B \)). The second is positive semidefinite by @thm-schur-product (a), since \( \cvec{a}\cvec{a}^{*} \succeq \O \) by @exm-psd-first-examples (b) and \( \B/\beta \succ \O \), and \( 1/\alpha > 0 \).
 
 Now compute. By @thm-schur-determinant applied to \( \A \circ \B \), then \( (\ast) \) with @lem-det-psd-increment, then the inductive hypothesis applied to the pair \( \A/\alpha \) and \( \B' \):
 
@@ -249,7 +249,7 @@ By @thm-schur-determinant again, now for \( \A \), we have \( \det(\A/\alpha) = 
 
 which completes the induction.
 
-*Case 2: \( \A \succeq 0 \) and \( \B \succeq 0 \).* For real \( t > 0 \), the matrices \( \A + t\I \) and \( \B + t\I \) are positive definite, as in the proof of @cor-fischer-inequality. Case 1 gives
+*Case 2: \( \A \succeq \O \) and \( \B \succeq \O \).* For real \( t > 0 \), the matrices \( \A + t\I \) and \( \B + t\I \) are positive definite, as in the proof of @cor-fischer-inequality. Case 1 gives
 
 \[
 \det\bigl[(\A + t\I) \circ (\B + t\I)\bigr] \ \ge \ \det(\A + t\I)\cdot\prod_{i=1}^{n}(b_{ii} + t) .
@@ -281,7 +281,7 @@ The natural home of the Hadamard product is data. A covariance matrix is a Gram 
 1. Define \( \A \circ \B \), and say what shapes the two factors must have.
 2. What is \( \A \circ \I \)? What is \( \A \circ \J \)?
 3. State the Schur product theorem.
-4. True or false: if \( \A \succ 0 \), then the matrix with entries \( 1/a_{ij} \) (assuming no entry is \( 0 \)) is positive definite. Justify your answer.
+4. True or false: if \( \A \succ \O \), then the matrix with entries \( 1/a_{ij} \) (assuming no entry is \( 0 \)) is positive definite. Justify your answer.
 5. What does Oppenheim's inequality say when \( \B = \I \)?
 :::
 ::::
@@ -291,9 +291,9 @@ The natural home of the Hadamard product is data. A covariance matrix is a Gram 
 
 (b) \( \A \circ \I = \diag(a_{11}, \dots, a_{nn}) \), and \( \A \circ \J = \A \), since \( \J \) has every entry \( 1 \).
 
-(c) If \( \A \succeq 0 \) and \( \B \succeq 0 \), then \( \A \circ \B \succeq 0 \); if both are positive definite, so is \( \A \circ \B \) (@thm-schur-product).
+(c) If \( \A \succeq \O \) and \( \B \succeq \O \), then \( \A \circ \B \succeq \O \); if both are positive definite, so is \( \A \circ \B \) (@thm-schur-product).
 
-(d) False. For \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 2\end{psmallmatrix} \succ 0 \), the entrywise reciprocal is \( \begin{psmallmatrix} 1/2 & 1 \\ 1 & 1/2\end{psmallmatrix} \), with determinant \( -3/4 < 0 \).
+(d) False. For \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 2\end{psmallmatrix} \succ \O \), the entrywise reciprocal is \( \begin{psmallmatrix} 1/2 & 1 \\ 1 & 1/2\end{psmallmatrix} \), with determinant \( -3/4 < 0 \).
 
 (e) By @thm-oppenheim it says \( \det(\A \circ \I) \ge \det \A \cdot 1 \), that is \( a_{11}\cdots a_{nn} \ge \det \A \): Hadamard's inequality, @thm-hadamard-inequality (a).
 :::
@@ -313,11 +313,11 @@ For each pair below, compute \( \A \circ \B \) and determine whether it is posit
 ::::
 
 ::: {.solution}
-(a) \( \A \circ \B = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \). Both factors are \( \cvec{1}\cvec{1}\tp \succeq 0 \) (@exm-psd-first-examples (b)), so @thm-schur-product (a) applies and predicts \( \succeq 0 \). The product has determinant \( 0 \), so it is positive semidefinite but not definite.
+(a) \( \A \circ \B = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \). Both factors are \( \cvec{1}\cvec{1}\tp \succeq \O \) (@exm-psd-first-examples (b)), so @thm-schur-product (a) applies and predicts \( \succeq \O \). The product has determinant \( 0 \), so it is positive semidefinite but not definite.
 
 (b) \( \A \circ \B = \begin{psmallmatrix} 1 & 2 \\ 2 & 1\end{psmallmatrix} \), whose determinant is \( 1 - 4 = -3 < 0 \): neither. The theorem does not apply, since \( \B \) is not positive semidefinite (its determinant is \( -3 \)). This is what the hypothesis is for.
 
-(c) \( \A \succ 0 \) (minors \( 2 \), \( 3 \)) and \( \B \succ 0 \) (minors \( 3 \), \( 2 \)), so @thm-schur-product (b) applies. Indeed \( \A \circ \B = \begin{psmallmatrix} 6 & -1 \\ -1 & 2\end{psmallmatrix} \), with minors \( 6 \) and \( 11 \), is positive definite. @thm-oppenheim also checks out: \( 11 \ge \det \A\cdot b_{11}b_{22} = 3 \cdot 3 = 9 \).
+(c) \( \A \succ \O \) (minors \( 2 \), \( 3 \)) and \( \B \succ \O \) (minors \( 3 \), \( 2 \)), so @thm-schur-product (b) applies. Indeed \( \A \circ \B = \begin{psmallmatrix} 6 & -1 \\ -1 & 2\end{psmallmatrix} \), with minors \( 6 \) and \( 11 \), is positive definite. @thm-oppenheim also checks out: \( 11 \ge \det \A\cdot b_{11}b_{22} = 3 \cdot 3 = 9 \).
 :::
 
 :::: {#exr-schur-product-theorem-b2}
@@ -326,18 +326,18 @@ For each pair below, compute \( \A \circ \B \) and determine whether it is posit
 Let \( \A = \begin{psmallmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & 3\end{psmallmatrix} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( \A \succ 0 \).
+1. Show that \( \A \succ \O \).
 2. Compute \( \A \circ \A \), the matrix of squared entries, and verify that it is positive definite.
 3. Explain why (b) needed no computation.
 :::
 ::::
 
 ::: {.solution}
-(a) The leading principal minors are \( 1 \), \( 2 - 1 = 1 \) and, expanding along the first row, \( 1(6-4) - 1(3-2) + 1(2-2) = 1 \). All positive, so \( \A \succ 0 \) by @thm-pd-characterizations (d).
+(a) The leading principal minors are \( 1 \), \( 2 - 1 = 1 \) and, expanding along the first row, \( 1(6-4) - 1(3-2) + 1(2-2) = 1 \). All positive, so \( \A \succ \O \) by @thm-pd-characterizations (d).
 
 (b) \( \A \circ \A = \begin{psmallmatrix} 1 & 1 & 1 \\ 1 & 4 & 4 \\ 1 & 4 & 9\end{psmallmatrix} \), with leading principal minors \( 1 \), \( 4 - 1 = 3 \) and \( 1(36 - 16) - 1(9 - 4) + 1(4 - 4) = 20 - 5 = 15 \). All positive, so it is positive definite.
 
-(c) @thm-schur-product (b) with \( \B = \A \) gives \( \A \circ \A \succ 0 \) immediately.
+(c) @thm-schur-product (b) with \( \B = \A \) gives \( \A \circ \A \succ \O \) immediately.
 :::
 
 ### C. Going deeper
@@ -345,19 +345,19 @@ Let \( \A = \begin{psmallmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & 3\end{psmallm
 :::: {#exr-schur-product-theorem-c1}
 [C1: Polynomials applied entrywise]
 
-Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
+Let \( \A \in M_n(F) \) with \( \A \succeq \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that the entrywise power \( \A^{\circ m} \), with \( (i, j) \) entry \( a_{ij}^{\,m} \), is positive semidefinite for every integer \( m \ge 1 \).
 2. Let \( p(x) = c_0 + c_1x + \dots + c_dx^d \) have **non-negative real** coefficients. Prove that the matrix \( p^{\circ}(\A) \) with \( (i, j) \) entry \( p(a_{ij}) \) is positive semidefinite.
-3. Give an example of \( \A \succeq 0 \) and a polynomial \( p \) with a negative coefficient for which \( p^{\circ}(\A) \) is not positive semidefinite.
+3. Give an example of \( \A \succeq \O \) and a polynomial \( p \) with a negative coefficient for which \( p^{\circ}(\A) \) is not positive semidefinite.
 :::
 ::::
 
 ::: {.solution}
-(a) Induct on \( m \). For \( m = 1 \) the claim is the hypothesis. If \( \A^{\circ m} \succeq 0 \), then \( \A^{\circ(m+1)} = \A^{\circ m} \circ \A \succeq 0 \) by @thm-schur-product (a).
+(a) Induct on \( m \). For \( m = 1 \) the claim is the hypothesis. If \( \A^{\circ m} \succeq \O \), then \( \A^{\circ(m+1)} = \A^{\circ m} \circ \A \succeq \O \) by @thm-schur-product (a).
 
-(b) By definition of the entries, \( p^{\circ}(\A) = c_0\J + c_1\A + c_2\A^{\circ 2} + \dots + c_d\A^{\circ d} \), since each side has \( (i, j) \) entry \( \sum_k c_ka_{ij}^{\,k} \) (with \( a_{ij}^0 = 1 \), which is the \( (i,j) \) entry of \( \J \)). Now \( \J = \cvec{1}\cvec{1}\tp \succeq 0 \) by @exm-psd-first-examples (b), each \( \A^{\circ k} \succeq 0 \) by (a), and each \( c_k \ge 0 \). A non-negative combination of positive semidefinite matrices is positive semidefinite (@exr-positive-definite-matrices-c2 (a)).
+(b) By definition of the entries, \( p^{\circ}(\A) = c_0\J + c_1\A + c_2\A^{\circ 2} + \dots + c_d\A^{\circ d} \), since each side has \( (i, j) \) entry \( \sum_k c_ka_{ij}^{\,k} \) (with \( a_{ij}^0 = 1 \), which is the \( (i,j) \) entry of \( \J \)). Now \( \J = \cvec{1}\cvec{1}\tp \succeq \O \) by @exm-psd-first-examples (b), each \( \A^{\circ k} \succeq \O \) by (a), and each \( c_k \ge 0 \). A non-negative combination of positive semidefinite matrices is positive semidefinite (@exr-positive-definite-matrices-c2 (a)).
 
 (c) Take \( \A = \J \in M_2(\nR) \), which is positive semidefinite, and \( p(x) = x - 2 \). Then \( p^{\circ}(\A) \) has every entry \( -1 \), that is \( p^{\circ}(\A) = -\J \), and \( \inner{-\J\cvec{e}_1}{\cvec{e}_1} = -1 < 0 \). So the hypothesis on the coefficients cannot be dropped.
 :::
@@ -365,7 +365,7 @@ Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
 :::: {#exr-schur-product-theorem-c2}
 [C2: The product of the determinants]
 
-Let \( \A, \B \in M_n(F) \) with \( \A \succeq 0 \) and \( \B \succeq 0 \). Prove that
+Let \( \A, \B \in M_n(F) \) with \( \A \succeq \O \) and \( \B \succeq \O \). Prove that
 
 \[
 \det(\A \circ \B) \ \ge \ \det \A \cdot \det \B .
@@ -375,19 +375,19 @@ Is the inequality ever an equality with both matrices positive definite?
 ::::
 
 ::: {.solution}
-By @thm-oppenheim, \( \det(\A \circ \B) \ge \det \A\cdot\prod_i b_{ii} \). By @thm-hadamard-inequality (a) applied to \( \B \succeq 0 \), \( \prod_i b_{ii} \ge \det \B \). Both \( \det \A \ge 0 \) and \( \prod_i b_{ii} \ge 0 \) (the diagonal entries of a positive semidefinite matrix are \( \ge 0 \) by @exr-positive-definite-matrices-c1 (a)), so multiplying the second inequality by \( \det \A \ge 0 \) and chaining,
+By @thm-oppenheim, \( \det(\A \circ \B) \ge \det \A\cdot\prod_i b_{ii} \). By @thm-hadamard-inequality (a) applied to \( \B \succeq \O \), \( \prod_i b_{ii} \ge \det \B \). Both \( \det \A \ge 0 \) and \( \prod_i b_{ii} \ge 0 \) (the diagonal entries of a positive semidefinite matrix are \( \ge 0 \) by @exr-positive-definite-matrices-c1 (a)), so multiplying the second inequality by \( \det \A \ge 0 \) and chaining,
 
 \[
 \det(\A \circ \B) \ \ge\ \det \A\prod_i b_{ii} \ \ge\ \det \A\det \B .
 \]
 
-Yes, equality can occur: take \( \A = \B = \I_n \), so that \( \A \circ \B = \I_n \) and all three quantities are \( 1 \). More generally, take \( \A \succ 0 \) diagonal and \( \B = \I_n \).
+Yes, equality can occur: take \( \A = \B = \I_n \), so that \( \A \circ \B = \I_n \) and all three quantities are \( 1 \). More generally, take \( \A \succ \O \) diagonal and \( \B = \I_n \).
 :::
 
 :::: {#exr-schur-product-theorem-c3}
 [C3: The rank of an entrywise product]
 
-Let \( \A, \B \in M_n(F) \) with \( \A \succeq 0 \) and \( \B \succeq 0 \), of ranks \( r \) and \( s \). Prove that
+Let \( \A, \B \in M_n(F) \) with \( \A \succeq \O \) and \( \B \succeq \O \), of ranks \( r \) and \( s \). Prove that
 
 \[
 \rank(\A \circ \B) \le rs .

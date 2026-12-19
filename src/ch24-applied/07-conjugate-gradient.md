@@ -40,7 +40,7 @@ In particular \( \cvec{x}^{\star} \) is the **unique** minimizer of \( \phi \).
 :::
 
 ::: {.proof}
-\( \A \) is invertible, since \( \A \succ 0 \) has only positive eigenvalues (@thm-pd-characterizations, (a) \( \imp \) (b)), so \( \cvec{x}^{\star} \) is defined and \( \A\cvec{x}^{\star} = \cvec{b} \). Expand, using \( \A\tp = \A \):
+\( \A \) is invertible, since \( \A \succ \O \) has only positive eigenvalues (@thm-pd-characterizations, (a) \( \imp \) (b)), so \( \cvec{x}^{\star} \) is defined and \( \A\cvec{x}^{\star} = \cvec{b} \). Expand, using \( \A\tp = \A \):
 \[
 \begin{aligned}
 \tfrac12\norm{\cvec{x} - \cvec{x}^{\star}}_{\A}^{2}
@@ -84,7 +84,7 @@ Which \( \cvec{d} \) should we take? Read @eq-line-search for small \( t \): the
 ::: {#def-steepest-descent}
 [Steepest Descent]
 
-Let \( \A \succ 0 \) and \( \cvec{b} \in \nR^n \), and let \( \cvec{x}^{(0)} \in \nR^n \). **Steepest descent** is the iteration: for \( k = 0, 1, 2, \dots \), set \( \cvec{r}^{(k)} = \cvec{b} - \A\cvec{x}^{(k)} \); if \( \cvec{r}^{(k)} = \cvec{0} \), stop, since \( \cvec{x}^{(k)} = \cvec{x}^{\star} \); otherwise put
+Let \( \A \succ \O \) and \( \cvec{b} \in \nR^n \), and let \( \cvec{x}^{(0)} \in \nR^n \). **Steepest descent** is the iteration: for \( k = 0, 1, 2, \dots \), set \( \cvec{r}^{(k)} = \cvec{b} - \A\cvec{x}^{(k)} \); if \( \cvec{r}^{(k)} = \cvec{0} \), stop, since \( \cvec{x}^{(k)} = \cvec{x}^{\star} \); otherwise put
 \[
 t_k = \frac{(\cvec{r}^{(k)})\tp\cvec{r}^{(k)}}{(\cvec{r}^{(k)})\tp\A\cvec{r}^{(k)}},
 \qquad
@@ -92,7 +92,7 @@ t_k = \frac{(\cvec{r}^{(k)})\tp\cvec{r}^{(k)}}{(\cvec{r}^{(k)})\tp\A\cvec{r}^{(k
 \]
 :::
 
-The denominator is positive because \( \cvec{r}^{(k)} \ne \cvec{0} \) and \( \A \succ 0 \), so \( t_k \) is defined, and \( t_k > 0 \). One step costs one matrix--vector product.
+The denominator is positive because \( \cvec{r}^{(k)} \ne \cvec{0} \) and \( \A \succ \O \), so \( t_k \) is defined, and \( t_k > 0 \). One step costs one matrix--vector product.
 
 To see how fast this is we need one inequality, and it is a statement about weighted averages, not about matrices at all.
 
@@ -140,7 +140,7 @@ and dividing by \( ac \) gives the bound. This proves the lemma.
 Equality is attainable: take \( \cvec{y} = (\cvec{q}_1 + \cvec{q}_n)/\sqrt2 \), so that \( w_1 = w_n = \tfrac12 \) and every other weight is \( 0 \). Then \( (\ast) \) is an equality at each \( \lambda_i \) carrying weight, since those are \( a \) and \( c \), and \( \mu = (a+c)/2 \) makes the last step an equality too. Only the weights \( w_i = u_i^2 \) enter, so \( (\cvec{q}_1 - \cvec{q}_n)/\sqrt2 \) serves just as well, and so does any non-zero multiple of either. @exm-steepest-descent-sharp does exactly this, up to sign and scale.
 :::
 
-We also record the condition number in the form we shall use it. For \( \A \succ 0 \), @lem-hermitian-spectral-norm gives \( \norm{\A}_2 = \lambda_1 \), since all eigenvalues are positive; the eigenvalues of \( \A^{-1} \) are the \( \lambda_i^{-1} \), so the same lemma gives \( \norm{\A^{-1}}_2 = \lambda_n^{-1} \). Hence, by @def-condition-number,
+We also record the condition number in the form we shall use it. For \( \A \succ \O \), @lem-hermitian-spectral-norm gives \( \norm{\A}_2 = \lambda_1 \), since all eigenvalues are positive; the eigenvalues of \( \A^{-1} \) are the \( \lambda_i^{-1} \), so the same lemma gives \( \norm{\A^{-1}}_2 = \lambda_n^{-1} \). Hence, by @def-condition-number,
 \[
 \kappa \coloneqq \kappa_2(\A) = \frac{\lambda_1}{\lambda_n} \ \ge 1 .
 \]{#eq-kappa-of-a-positive-matrix}
@@ -255,7 +255,7 @@ For \( k = 0, 1, 2, \dots \): if \( \cvec{r}^{(k)} = \cvec{0} \), stop. Otherwis
 and \( \cvec{p}^{(k+1)} = \cvec{r}^{(k+1)} + \beta_k\cvec{p}^{(k)} \). This is the **conjugate gradient** iteration, or **CG**.
 :::
 
-**A non-example, by dropping one clause.** Keep everything about the recursion and only weaken \( \A \succ 0 \) to "symmetric and invertible". Take
+**A non-example, by dropping one clause.** Keep everything about the recursion and only weaken \( \A \succ \O \) to "symmetric and invertible". Take
 \[
 \A = \begin{pmatrix} 1 & 0 \\ 0 & -1\end{pmatrix},
 \qquad \cvec{b} = (1, 1), \qquad \cvec{x}^{(0)} = \cvec{0} .
@@ -267,7 +267,7 @@ Three remarks on the shape of the recursion. The update of \( \cvec{r} \) is not
 ::: {#thm-cg-optimality}
 [Conjugate Gradients: Orthogonality and Optimality]
 
-Let \( \A \succ 0 \), \( \cvec{b} \in \nR^n \), \( \cvec{x}^{(0)} \in \nR^n \), and write \( \cK_k = \cK_k(\A, \cvec{r}^{(0)}) \) for the Krylov subspaces of @def-krylov-subspace, with \( \cK_0 = \{\cvec{0}\} \). Suppose the iteration of @def-conjugate-gradient has produced non-zero \( \cvec{r}^{(0)}, \dots, \cvec{r}^{(k)} \). Then:
+Let \( \A \succ \O \), \( \cvec{b} \in \nR^n \), \( \cvec{x}^{(0)} \in \nR^n \), and write \( \cK_k = \cK_k(\A, \cvec{r}^{(0)}) \) for the Krylov subspaces of @def-krylov-subspace, with \( \cK_0 = \{\cvec{0}\} \). Suppose the iteration of @def-conjugate-gradient has produced non-zero \( \cvec{r}^{(0)}, \dots, \cvec{r}^{(k)} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \cvec{p}^{(0)}, \dots, \cvec{p}^{(k)} \) are non-zero and pairwise \( \A \)-orthogonal, and every \( \alpha_j \) and \( \beta_j \) with \( j \le k \) is defined, with \( \alpha_j > 0 \);
@@ -350,7 +350,7 @@ In exact arithmetic the conjugate gradient iteration reaches \( \cvec{r}^{(m)} =
 ::: {.proof}
 Suppose \( \cvec{r}^{(0)}, \dots, \cvec{r}^{(k)} \) are all non-zero. By @thm-cg-optimality (c), \( \dim\cK_{k+1} = k+1 \). Since \( \cK_{k+1} \subseteq \nR^n \), this forces \( k + 1 \le n \); so the residuals cannot all be non-zero for \( k = n \), and \( \cvec{r}^{(m)} = \cvec{0} \) for some \( m \le n \). Then \( \A\cvec{x}^{(m)} = \cvec{b} \), so \( \cvec{x}^{(m)} = \cvec{x}^{\star} \).
 
-For the refinement, let \( \mu_1, \dots, \mu_d \) be the distinct eigenvalues and put \( q(x) = (x - \mu_1)\cdots(x - \mu_d) \). By @cor-spectral-real-matrix, \( \A = \Q\D\Q\tp \) with \( \Q \) orthogonal and \( \D \) diagonal carrying the eigenvalues, so \( q(\A) = \Q\,q(\D)\,\Q\tp = 0 \), every diagonal entry of \( q(\D) \) being \( q \) at an eigenvalue. Hence \( \A^{d}\cvec{r}^{(0)} \) is a combination of \( \cvec{r}^{(0)}, \A\cvec{r}^{(0)}, \dots, \A^{d-1}\cvec{r}^{(0)} \), so \( \cK_{d+1} = \cK_d \) and \( \dim\cK_{k} \le d \) for every \( k \). If \( \cvec{r}^{(0)}, \dots, \cvec{r}^{(d)} \) were all non-zero we would get \( \dim\cK_{d+1} = d+1 > d \), a contradiction. So \( m \le d \).
+For the refinement, let \( \mu_1, \dots, \mu_d \) be the distinct eigenvalues and put \( q(x) = (x - \mu_1)\cdots(x - \mu_d) \). By @cor-spectral-real-matrix, \( \A = \Q\D\Q\tp \) with \( \Q \) orthogonal and \( \D \) diagonal carrying the eigenvalues, so \( q(\A) = \Q\,q(\D)\,\Q\tp = \O \), every diagonal entry of \( q(\D) \) being \( q \) at an eigenvalue. Hence \( \A^{d}\cvec{r}^{(0)} \) is a combination of \( \cvec{r}^{(0)}, \A\cvec{r}^{(0)}, \dots, \A^{d-1}\cvec{r}^{(0)} \), so \( \cK_{d+1} = \cK_d \) and \( \dim\cK_{k} \le d \) for every \( k \). If \( \cvec{r}^{(0)}, \dots, \cvec{r}^{(d)} \) were all non-zero we would get \( \dim\cK_{d+1} = d+1 > d \), a contradiction. So \( m \le d \).
 :::
 
 ::: {#exm-cg-two-eigenvalues}
