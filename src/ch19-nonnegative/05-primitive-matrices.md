@@ -2,7 +2,7 @@
 
 The Perron–Frobenius theorem tells us what an irreducible non-negative matrix looks like at its spectral radius: \( \rho(\A) \) is an algebraically simple eigenvalue with a positive eigenvector. It says nothing about what the powers \( \A^{m} \) do, and Chapter 9 §11 already met the obstacle. The swap \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) is irreducible, has a positive eigenvector for \( \rho = 1 \), and its powers alternate forever. This section finds the extra hypothesis that makes the powers settle down, proves that under it \( (\A/\rho)^{m} \) converges to an explicit rank-one matrix, and explains what goes wrong without it: the eigenvalues of modulus \( \rho \) are then spread evenly around a circle, and their number is read off the zero pattern of \( \A \).
 
-**Throughout, matrices are real and \( \A \ge 0 \) is meant entrywise**, as are \( \A > 0 \), \( \x \ge \0 \) and \( \x > \0 \). The spectrum is taken over \( \nC \), and \( \rho(\A) \) is the spectral radius (@def-spectral-radius).
+**Throughout, matrices are real and \( \A \ge 0 \) is meant entrywise**, as are \( \A > 0 \), \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} > \cvec{0} \). The spectrum is taken over \( \nC \), and \( \rho(\A) \) is the spectral radius (@def-spectral-radius).
 
 ## Walks in a non-negative matrix
 
@@ -85,20 +85,20 @@ Part (c) is the whole spectral content of primitivity, and the rest of the secti
 
 For the swap, \( \rho = 1 \) and the powers do not converge. We now show that primitivity is exactly what makes \( (\A/\rho)^{m} \) converge, and we identify the limit. The answer involves eigenvectors on both sides.
 
-If \( \A \ge 0 \) is irreducible, then @thm-perron-frobenius (a) and @cor-left-perron-vector (a)–(c) provide \( \v > \0 \) and \( \w > \0 \) with \( \A\v = \rho(\A)\v \), \( \w\tp\A = \rho(\A)\w\tp \) and \( \w\tp\v > 0 \), and the right and left Perron vectors of @def-perron-root-and-vectors are the pair scaled so that \( \1\tp\v = 1 \) and \( \w\tp\v = 1 \). Each of \( \v, \w \) is determined up to a positive factor, because \( \rho(\A) \) is algebraically simple (@thm-perron-frobenius (b)), so its eigenspaces for \( \A \) and \( \A\tp \) are lines (@thm-geometric-le-algebraic, @prp-left-eigenvectors-transpose (b)).
+If \( \A \ge 0 \) is irreducible, then @thm-perron-frobenius (a) and @cor-left-perron-vector (a)–(c) provide \( \cvec{v} > \cvec{0} \) and \( \cvec{w} > \cvec{0} \) with \( \A\cvec{v} = \rho(\A)\cvec{v} \), \( \cvec{w}\tp\A = \rho(\A)\cvec{w}\tp \) and \( \cvec{w}\tp\cvec{v} > 0 \), and the right and left Perron vectors of @def-perron-root-and-vectors are the pair scaled so that \( \cvec{1}\tp\cvec{v} = 1 \) and \( \cvec{w}\tp\cvec{v} = 1 \). Each of \( \cvec{v}, \cvec{w} \) is determined up to a positive factor, because \( \rho(\A) \) is algebraically simple (@thm-perron-frobenius (b)), so its eigenspaces for \( \A \) and \( \A\tp \) are lines (@thm-geometric-le-algebraic, @prp-left-eigenvectors-transpose (b)).
 
 ::: {#thm-primitive-limit}
 [Limit Theorem for Primitive Matrices]
 
-Let \( \A \in M_n(\nR) \) be primitive, \( \rho = \rho(\A) \), and let \( \v > \0 \) and \( \w > \0 \) satisfy \( \A\v = \rho\v \) and \( \w\tp\A = \rho\w\tp \), for instance the right and left Perron vectors of \( \A \). Then, entrywise,
+Let \( \A \in M_n(\nR) \) be primitive, \( \rho = \rho(\A) \), and let \( \cvec{v} > \cvec{0} \) and \( \cvec{w} > \cvec{0} \) satisfy \( \A\cvec{v} = \rho\cvec{v} \) and \( \cvec{w}\tp\A = \rho\cvec{w}\tp \), for instance the right and left Perron vectors of \( \A \). Then, entrywise,
 \[
-\Big(\frac{1}{\rho}\A\Big)^{m} \longrightarrow \frac{\v\w\tp}{\w\tp\v} \qquad (m \to \infty).
+\Big(\frac{1}{\rho}\A\Big)^{m} \longrightarrow \frac{\cvec{v}\cvec{w}\tp}{\cvec{w}\tp\cvec{v}} \qquad (m \to \infty).
 \]
-The limit is a positive matrix of rank one, and it does not depend on how \( \v \) and \( \w \) are scaled. The same conclusion holds for every irreducible \( \A \ge 0 \) with \( \rho(\A) > 0 \) whose only eigenvalue of modulus \( \rho(\A) \) is \( \rho(\A) \) itself.
+The limit is a positive matrix of rank one, and it does not depend on how \( \cvec{v} \) and \( \cvec{w} \) are scaled. The same conclusion holds for every irreducible \( \A \ge 0 \) with \( \rho(\A) > 0 \) whose only eigenvalue of modulus \( \rho(\A) \) is \( \rho(\A) \) itself.
 :::
 
 ::: {.idea}
-Divide by \( \rho \), so that the Perron eigenvalue becomes \( 1 \) and every other eigenvalue lies strictly inside the unit circle. Chapter 10 §10 then says the powers converge, with no diagonalizability needed, because it works with the Jordan form. It remains to name the limit \( \L \). Three identities pin it down: \( \B\L = \L \) puts every column of \( \L \) on the line through \( \v \); \( \L\B = \L \) puts every row on the line through \( \w\tp \); and \( \L\v = \v \) fixes the scale.
+Divide by \( \rho \), so that the Perron eigenvalue becomes \( 1 \) and every other eigenvalue lies strictly inside the unit circle. Chapter 10 §10 then says the powers converge, with no diagonalizability needed, because it works with the Jordan form. It remains to name the limit \( \L \). Three identities pin it down: \( \B\L = \L \) puts every column of \( \L \) on the line through \( \cvec{v} \); \( \L\B = \L \) puts every row on the line through \( \cvec{w}\tp \); and \( \L\cvec{v} = \cvec{v} \) fixes the scale.
 :::
 
 ::: {.proof}
@@ -106,18 +106,18 @@ It suffices to prove the last sentence, since a primitive matrix is irreducible 
 
 So let \( \A \ge 0 \) be irreducible with \( \rho > 0 \) the only eigenvalue of modulus \( \rho \), and put \( \B = \rho^{-1}\A \). By @thm-spectral-mapping with \( q = x/\rho \), the eigenvalues of \( \B \) are the numbers \( \lambda/\rho \), \( \lambda \in \spec(\A) \), with the same algebraic multiplicities. So \( 1 \) is an eigenvalue of \( \B \) with \( a_{\B}(1) = a_{\A}(\rho) = 1 \) by @thm-perron-frobenius, and every other eigenvalue of \( \B \) has modulus less than \( 1 \). Since the \( 1 \)-blocks in a Jordan form of \( \B \) have total size \( a_{\B}(1) = 1 \) (@cor-jordan-invariants (a)), there is a single \( 1 \)-block, of size \( 1 \). By @thm-matrix-powers-converge, \( \B^{m} \) converges to some \( \L \in M_n(\nC) \).
 
-*Three identities.* By the algebra of limits, (B3) of Chapter 10 §10, applied entry by entry, \( \B^{m+1} = \B\,\B^{m} \to \B\L \) and \( \B^{m+1} = \B^{m}\B \to \L\B \); but \( (\B^{m+1}) \) is a tail of \( (\B^{m}) \), so it also tends to \( \L \). Hence \( \B\L = \L = \L\B \). Also \( \B\v = \v \), so \( \B^{m}\v = \v \) for every \( m \), and letting \( m \to \infty \) gives \( \L\v = \v \).
+*Three identities.* By the algebra of limits, (B3) of Chapter 10 §10, applied entry by entry, \( \B^{m+1} = \B\,\B^{m} \to \B\L \) and \( \B^{m+1} = \B^{m}\B \to \L\B \); but \( (\B^{m+1}) \) is a tail of \( (\B^{m}) \), so it also tends to \( \L \). Hence \( \B\L = \L = \L\B \). Also \( \B\cvec{v} = \cvec{v} \), so \( \B^{m}\cvec{v} = \cvec{v} \) for every \( m \), and letting \( m \to \infty \) gives \( \L\cvec{v} = \cvec{v} \).
 
-*The columns.* \( \B\L = \L \) says that every column of \( \L \) lies in \( E_1(\B) = E_{\rho}(\A) \), which is the line \( \Span(\v) \), as noted before the theorem. So column \( j \) of \( \L \) is \( u_j\v \) for some \( u_j \in \nC \), that is, \( \L = \v\u\tp \) with \( \u = (u_1, \dots, u_n) \).
+*The columns.* \( \B\L = \L \) says that every column of \( \L \) lies in \( E_1(\B) = E_{\rho}(\A) \), which is the line \( \Span(\cvec{v}) \), as noted before the theorem. So column \( j \) of \( \L \) is \( u_j\cvec{v} \) for some \( u_j \in \nC \), that is, \( \L = \cvec{v}\cvec{u}\tp \) with \( \cvec{u} = (u_1, \dots, u_n) \).
 
-*The rows.* \( \L\B = \L \) reads \( \v(\u\tp\B) = \v\u\tp \). Choose \( r \) with \( v_r \ne 0 \) and compare row \( r \): \( \u\tp\B = \u\tp \), so \( \B\tp\u = \u \), and \( \u \) lies in the eigenspace of \( \A\tp \) for \( \rho \). That eigenspace is the line through \( \w \), so \( \u = c\w \) for some \( c \in \nC \).
+*The rows.* \( \L\B = \L \) reads \( \cvec{v}(\cvec{u}\tp\B) = \cvec{v}\cvec{u}\tp \). Choose \( r \) with \( v_r \ne 0 \) and compare row \( r \): \( \cvec{u}\tp\B = \cvec{u}\tp \), so \( \B\tp\cvec{u} = \cvec{u} \), and \( \cvec{u} \) lies in the eigenspace of \( \A\tp \) for \( \rho \). That eigenspace is the line through \( \cvec{w} \), so \( \cvec{u} = c\cvec{w} \) for some \( c \in \nC \).
 
-*The scale.* Now \( \v = \L\v = c\,\v(\w\tp\v) \), and comparing entry \( r \) gives \( c\,\w\tp\v = 1 \). Since \( \w\tp\v > 0 \), \( c = 1/(\w\tp\v) \), and \( \L = \v\w\tp/(\w\tp\v) \).
+*The scale.* Now \( \cvec{v} = \L\cvec{v} = c\,\cvec{v}(\cvec{w}\tp\cvec{v}) \), and comparing entry \( r \) gives \( c\,\cvec{w}\tp\cvec{v} = 1 \). Since \( \cvec{w}\tp\cvec{v} > 0 \), \( c = 1/(\cvec{w}\tp\cvec{v}) \), and \( \L = \cvec{v}\cvec{w}\tp/(\cvec{w}\tp\cvec{v}) \).
 
-Finally, \( \v\w\tp \) has \( (i,j) \)-entry \( v_iw_j > 0 \) and every column a multiple of \( \v \), so the limit is positive of rank one; replacing \( \v, \w \) by \( s\v, t\w \) with \( s, t > 0 \) multiplies numerator and denominator by \( st \). This proves the theorem.
+Finally, \( \cvec{v}\cvec{w}\tp \) has \( (i,j) \)-entry \( v_iw_j > 0 \) and every column a multiple of \( \cvec{v} \), so the limit is positive of rank one; replacing \( \cvec{v}, \cvec{w} \) by \( s\cvec{v}, t\cvec{w} \) with \( s, t > 0 \) multiplies numerator and denominator by \( st \). This proves the theorem.
 :::
 
-Note what the proof did **not** use: no eigenvector basis, no computation of the other eigenvalues. Chapter 10's Jordan-form criterion did the analysis once and for all; Perron–Frobenius supplied the simple eigenvalue and the two positive eigenvectors. With the normalization \( \w\tp\v = 1 \) of §03, the limit is simply the idempotent \( \v\w\tp \). §06 turns the theorem into the long-run theorem for Markov chains.
+Note what the proof did **not** use: no eigenvector basis, no computation of the other eigenvalues. Chapter 10's Jordan-form criterion did the analysis once and for all; Perron–Frobenius supplied the simple eigenvalue and the two positive eigenvectors. With the normalization \( \cvec{w}\tp\cvec{v} = 1 \) of §03, the limit is simply the idempotent \( \cvec{v}\cvec{w}\tp \). §06 turns the theorem into the long-run theorem for Markov chains.
 
 ::: {#exm-primitive-limit-2x2}
 [A Limit Computed Two Ways]
@@ -126,11 +126,11 @@ Let \( \A = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix} \), which is primitive 
 :::
 
 ::: {.solution}
-*The theorem.* \( p_{\A} = x^{2} - x - 2 = (x - 2)(x + 1) \), so \( \rho = 2 \). A positive right eigenvector solves \( (\A - 2\I)\v = \0 \), that is, \( -v_1 + v_2 = 0 \): take \( \v = (1, 1) \). A positive left eigenvector solves \( (\A\tp - 2\I)\w = \0 \), with \( \A\tp - 2\I = \begin{pmatrix} -1 & 2 \\ 1 & -2 \end{pmatrix} \): take \( \w = (2, 1) \). Then \( \w\tp\v = 3 \), and
+*The theorem.* \( p_{\A} = x^{2} - x - 2 = (x - 2)(x + 1) \), so \( \rho = 2 \). A positive right eigenvector solves \( (\A - 2\I)\cvec{v} = \cvec{0} \), that is, \( -v_1 + v_2 = 0 \): take \( \cvec{v} = (1, 1) \). A positive left eigenvector solves \( (\A\tp - 2\I)\cvec{w} = \cvec{0} \), with \( \A\tp - 2\I = \begin{pmatrix} -1 & 2 \\ 1 & -2 \end{pmatrix} \): take \( \cvec{w} = (2, 1) \). Then \( \cvec{w}\tp\cvec{v} = 3 \), and
 \[
 \Big(\frac{1}{2}\A\Big)^{m} \longrightarrow \L = \frac13\begin{pmatrix} 1 \\ 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \end{pmatrix} = \frac13\begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix} .
 \]
-*The formula.* \( \L^{2} = \L \), because \( \w\tp\v/3 = 1 \), and \( \L(\I - \L) = \0 \). A direct check gives \( 3\L - \I = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix} = \A \), so \( \A = 2\L - (\I - \L) \). Since \( \L \) and \( \I - \L \) are complementary projections, induction on \( m \) gives
+*The formula.* \( \L^{2} = \L \), because \( \cvec{w}\tp\cvec{v}/3 = 1 \), and \( \L(\I - \L) = \O \). A direct check gives \( 3\L - \I = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix} = \A \), so \( \A = 2\L - (\I - \L) \). Since \( \L \) and \( \I - \L \) are complementary projections, induction on \( m \) gives
 \[
 \begin{aligned}
 \A^{m} &= 2^{m}\L + (-1)^{m}(\I - \L), \\
@@ -141,7 +141,7 @@ For \( m = 2 \) this is \( \frac13\begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix} +
 :::
 
 ::: {.warning}
-**The limit uses the left eigenvector, not the transpose of the right one.** For the matrix above, \( \v\v\tp/(\v\tp\v) = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \), which is not the limit. The two agree when \( \A \) is symmetric, since then \( \w = \v \); in general \( \w \) carries the information about how much each starting index contributes in the long run.
+**The limit uses the left eigenvector, not the transpose of the right one.** For the matrix above, \( \cvec{v}\cvec{v}\tp/(\cvec{v}\tp\cvec{v}) = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \), which is not the limit. The two agree when \( \A \) is symmetric, since then \( \cvec{w} = \cvec{v} \); in general \( \cvec{w} \) carries the information about how much each starting index contributes in the long run.
 :::
 
 The limit theorem also gives the converse of @prp-primitive-basic (c).
@@ -178,7 +178,7 @@ Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible and not the \( 1 \time
 
 There is at least one closed walk, so the definition makes sense. If \( n = 1 \), then \( \A = (a) \) with \( a > 0 \), and the loop \( 1 \to 1 \) is a closed walk of length \( 1 \). If \( n \ge 2 \), then \( G(\A) \) is strongly connected (@thm-irreducible-iff-strongly-connected), so there are walks from \( 1 \) to \( 2 \) and from \( 2 \) to \( 1 \), and one followed by the other is a closed walk. For the swap, every edge joins \( 1 \) and \( 2 \), so closed walks have even length, and \( 1 \to 2 \to 1 \) has length \( 2 \): the period is \( 2 \). For \( \W \) above, closed walks of lengths \( 3 \) and \( 2 \) give period \( 1 \). A single positive diagonal entry \( a_{ii} \) is a loop \( i \to i \), a closed walk of length \( 1 \), and forces period \( 1 \).
 
-The main theorem of this part says that the period counts the peripheral eigenvalues, and that they sit at the corners of a regular polygon. As in §01, \( \lvert\z\rvert = (\lvert z_1\rvert, \dots, \lvert z_n\rvert) \) is the entrywise absolute value of \( \z \in \nC^{n} \).
+The main theorem of this part says that the period counts the peripheral eigenvalues, and that they sit at the corners of a regular polygon. As in §01, \( \lvert\cvec{z}\rvert = (\lvert z_1\rvert, \dots, \lvert z_n\rvert) \) is the entrywise absolute value of \( \cvec{z} \in \nC^{n} \).
 
 ::: {#thm-peripheral-spectrum}
 [The Peripheral Spectrum]
@@ -193,19 +193,19 @@ Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible and not the \( 1 \time
 :::
 
 ::: {.idea}
-**Step roadmap.** ① Take an eigenvector \( \z \) for a peripheral eigenvalue \( \rho e^{i\theta} \). The triangle inequality (@thm-complex-triangle-inequality) gives \( \A\lvert\z\rvert \ge \rho\lvert\z\rvert \), and superinvariance (@prp-superinvariance) forces equality, so \( \lvert\z\rvert \) is a positive multiple of \( \v \). Equality in the triangle inequality then says all terms of each row sum point in the same direction, and that is a similarity \( \D^{-1}\A\D = e^{i\theta}\A \) with \( \D \) diagonal. ② So the spectrum is invariant under rotation by every peripheral angle, the peripheral points form a finite group of rotations, and a finite group of \( h \) points on the unit circle must be the \( h \)-th roots of unity. ③ The diagonal matrix \( \D \) records a phase at each vertex, and each edge advances the phase by one step; going round a closed walk returns the phase, which ties \( h \) to walk lengths.
+**Step roadmap.** ① Take an eigenvector \( \cvec{z} \) for a peripheral eigenvalue \( \rho e^{i\theta} \). The triangle inequality (@thm-complex-triangle-inequality) gives \( \A\lvert\cvec{z}\rvert \ge \rho\lvert\cvec{z}\rvert \), and superinvariance (@prp-superinvariance) forces equality, so \( \lvert\cvec{z}\rvert \) is a positive multiple of \( \cvec{v} \). Equality in the triangle inequality then says all terms of each row sum point in the same direction, and that is a similarity \( \D^{-1}\A\D = e^{i\theta}\A \) with \( \D \) diagonal. ② So the spectrum is invariant under rotation by every peripheral angle, the peripheral points form a finite group of rotations, and a finite group of \( h \) points on the unit circle must be the \( h \)-th roots of unity. ③ The diagonal matrix \( \D \) records a phase at each vertex, and each edge advances the phase by one step; going round a closed walk returns the phase, which ties \( h \) to walk lengths.
 :::
 
 ::: {.proof}
-Recall that \( \rho > 0 \) (the remark after @thm-primitive-iff-single-peripheral), and let \( \v > \0 \) be an eigenvector of \( \A \) for \( \rho \) (@thm-perron-frobenius (a)).
+Recall that \( \rho > 0 \) (the remark after @thm-primitive-iff-single-peripheral), and let \( \cvec{v} > \cvec{0} \) be an eigenvector of \( \A \) for \( \rho \) (@thm-perron-frobenius (a)).
 
 **Step 1.** *Let \( \lambda = \rho e^{i\theta} \) be an eigenvalue. Then there are real numbers \( \varphi_1, \dots, \varphi_n \) such that \( e^{i\varphi_j} = e^{i\theta}e^{i\varphi_i} \) whenever \( a_{ij} > 0 \); consequently, with \( \D = \diag(e^{i\varphi_1}, \dots, e^{i\varphi_n}) \), we have \( \D^{-1}\A\D = e^{i\theta}\A \).*
 
-Let \( \A\z = \lambda\z \) with \( \z \ne \0 \). By @lem-entrywise-absolute-value (a), with \( \lvert\A\rvert = \A \) since \( \A \ge 0 \), in each row
+Let \( \A\cvec{z} = \lambda\cvec{z} \) with \( \cvec{z} \ne \cvec{0} \). By @lem-entrywise-absolute-value (a), with \( \lvert\A\rvert = \A \) since \( \A \ge 0 \), in each row
 \[
-\rho\,\lvert z_i\rvert = \lvert\lambda z_i\rvert = \Big\lvert\sum_j a_{ij}z_j\Big\rvert \le \sum_j a_{ij}\lvert z_j\rvert = (\A\lvert\z\rvert)_i .
+\rho\,\lvert z_i\rvert = \lvert\lambda z_i\rvert = \Big\lvert\sum_j a_{ij}z_j\Big\rvert \le \sum_j a_{ij}\lvert z_j\rvert = (\A\lvert\cvec{z}\rvert)_i .
 \]
-So \( \A\lvert\z\rvert \ge \rho\lvert\z\rvert \), where \( \lvert\z\rvert \ge \0 \) and \( \lvert\z\rvert \ne \0 \). If \( \A\lvert\z\rvert \ne \rho\lvert\z\rvert \), then @prp-superinvariance (b) with \( s = \rho \) would give \( \rho > \rho \); hence \( \A\lvert\z\rvert = \rho\lvert\z\rvert \). So \( \lvert\z\rvert \) is a non-negative eigenvector of \( \A \), and by @thm-perron-frobenius (c) it is a positive multiple of \( \v \). Therefore \( \lvert\z\rvert > \0 \), and we may write \( z_j = \lvert z_j\rvert e^{i\varphi_j} \) in polar form.
+So \( \A\lvert\cvec{z}\rvert \ge \rho\lvert\cvec{z}\rvert \), where \( \lvert\cvec{z}\rvert \ge \cvec{0} \) and \( \lvert\cvec{z}\rvert \ne \cvec{0} \). If \( \A\lvert\cvec{z}\rvert \ne \rho\lvert\cvec{z}\rvert \), then @prp-superinvariance (b) with \( s = \rho \) would give \( \rho > \rho \); hence \( \A\lvert\cvec{z}\rvert = \rho\lvert\cvec{z}\rvert \). So \( \lvert\cvec{z}\rvert \) is a non-negative eigenvector of \( \A \), and by @thm-perron-frobenius (c) it is a positive multiple of \( \cvec{v} \). Therefore \( \lvert\cvec{z}\rvert > \cvec{0} \), and we may write \( z_j = \lvert z_j\rvert e^{i\varphi_j} \) in polar form.
 
 Now every inequality in the display is an equality. Fix \( i \). The number \( S = \sum_j a_{ij}z_j = \lambda z_i = \rho\lvert z_i\rvert e^{i(\theta + \varphi_i)} \) (@thm-polar-multiplication) is non-zero, since \( \rho > 0 \) and \( \lvert z_i\rvert > 0 \), and \( \lvert S\rvert = \sum_j\lvert a_{ij}z_j\rvert \). So @lem-triangle-equality-complex, applied to the \( n \) numbers \( a_{ij}z_j \), with \( S/\lvert S\rvert = e^{i(\theta + \varphi_i)} \), gives \( a_{ij}z_j = a_{ij}\lvert z_j\rvert e^{i(\theta + \varphi_i)} \) for every \( j \). If \( a_{ij} > 0 \), dividing by \( a_{ij}\lvert z_j\rvert > 0 \) gives \( e^{i\varphi_j} = e^{i(\theta + \varphi_i)} = e^{i\theta}e^{i\varphi_i} \). This is the first statement. For the second, the \( (i,j) \)-entry of \( \D^{-1}\A\D \) is \( e^{-i\varphi_i}a_{ij}e^{i\varphi_j} \), which is \( e^{i\theta}a_{ij} \) when \( a_{ij} > 0 \) and \( 0 = e^{i\theta}a_{ij} \) when \( a_{ij} = 0 \).
 
@@ -255,15 +255,15 @@ The standard irreducible matrix that is not primitive is the cyclic shift. It ge
 ::: {#exm-cyclic-permutation}
 [The Cyclic Permutation]
 
-Let \( n \ge 2 \) and let \( \sigma \in S_n \) send \( j \mapsto j + 1 \) for \( j < n \) and \( n \mapsto 1 \). Its permutation matrix \( \P = \P_\sigma \) (@def-permutation-matrix) has columns \( \e_2, \e_3, \dots, \e_n, \e_1 \). Show that \( \P \) is irreducible with period \( n \), find its peripheral eigenvalues, and show that \( \P^{m} \) does not converge.
+Let \( n \ge 2 \) and let \( \sigma \in S_n \) send \( j \mapsto j + 1 \) for \( j < n \) and \( n \mapsto 1 \). Its permutation matrix \( \P = \P_\sigma \) (@def-permutation-matrix) has columns \( \cvec{e}_2, \cvec{e}_3, \dots, \cvec{e}_n, \cvec{e}_1 \). Show that \( \P \) is irreducible with period \( n \), find its peripheral eigenvalues, and show that \( \P^{m} \) does not converge.
 :::
 
 ::: {.solution}
 *Walks.* The non-zero entries of \( \P \) are \( p_{j+1,\,j} \) for \( j < n \) and \( p_{1n} \), so the edges of \( G(\P) \) are \( j \to j + 1 \) for \( j < n \) and \( n \to 1 \): the graph is the cycle \( 1 \to 2 \to \dots \to n \to 1 \). Every walk runs round it, and a closed walk goes round a whole number of times, so its length is a multiple of \( n \); the walk \( 1 \to 2 \to \dots \to n \to 1 \) has length \( n \). So the period is \( n \). Following the cycle, every vertex reaches every vertex, so \( G(\P) \) is strongly connected and \( \P \) is irreducible (@thm-irreducible-iff-strongly-connected).
 
-*Eigenvalues.* Since \( \P\e_j = \e_{\sigma(j)} \) and \( \sigma^{n} \) is the identity, \( \P^{n}\e_j = \e_j \) for every \( j \), so \( \P^{n} = \I \). If \( \P\z = \lambda\z \) with \( \z \ne \0 \), then \( \z = \P^{n}\z = \lambda^{n}\z \), so \( \lambda^{n} = 1 \) and \( \lvert\lambda\rvert = 1 \). Hence \( \rho(\P) = 1 \) and **every** eigenvalue is peripheral. By @thm-peripheral-spectrum, \( h = n \), so the peripheral eigenvalues are the \( n \) numbers \( 1, \omega, \dots, \omega^{n-1} \), \( \omega = e^{2\pi i/n} \), each algebraically simple. That accounts for all \( n \) eigenvalues, and \( p_{\P} = (x - 1)(x - \omega)\cdots(x - \omega^{n-1}) = x^{n} - 1 \), the last equality because both sides are monic of degree \( n \) with the same \( n \) distinct roots.
+*Eigenvalues.* Since \( \P\cvec{e}_j = \cvec{e}_{\sigma(j)} \) and \( \sigma^{n} \) is the identity, \( \P^{n}\cvec{e}_j = \cvec{e}_j \) for every \( j \), so \( \P^{n} = \I \). If \( \P\cvec{z} = \lambda\cvec{z} \) with \( \cvec{z} \ne \cvec{0} \), then \( \cvec{z} = \P^{n}\cvec{z} = \lambda^{n}\cvec{z} \), so \( \lambda^{n} = 1 \) and \( \lvert\lambda\rvert = 1 \). Hence \( \rho(\P) = 1 \) and **every** eigenvalue is peripheral. By @thm-peripheral-spectrum, \( h = n \), so the peripheral eigenvalues are the \( n \) numbers \( 1, \omega, \dots, \omega^{n-1} \), \( \omega = e^{2\pi i/n} \), each algebraically simple. That accounts for all \( n \) eigenvalues, and \( p_{\P} = (x - 1)(x - \omega)\cdots(x - \omega^{n-1}) = x^{n} - 1 \), the last equality because both sides are monic of degree \( n \) with the same \( n \) distinct roots.
 
-*Powers.* \( \P^{n} = \I \), so the sequence \( \P, \P^{2}, \dots \) repeats with period \( n \), and \( \P^{m} \) runs through \( n \) distinct permutation matrices. A sequence that returns to each of two different matrices infinitely often has no limit, so \( \P^{m} \) does not converge. Starting a chain at \( \e_1 \), \( \P^{m}\e_1 \) runs round \( \e_1, \e_2, \dots, \e_n, \e_1, \dots \) forever, although \( \P \) has the steady state \( \frac1n\1 \).
+*Powers.* \( \P^{n} = \I \), so the sequence \( \P, \P^{2}, \dots \) repeats with period \( n \), and \( \P^{m} \) runs through \( n \) distinct permutation matrices. A sequence that returns to each of two different matrices infinitely often has no limit, so \( \P^{m} \) does not converge. Starting a chain at \( \cvec{e}_1 \), \( \P^{m}\cvec{e}_1 \) runs round \( \cvec{e}_1, \cvec{e}_2, \dots, \cvec{e}_n, \cvec{e}_1, \dots \) forever, although \( \P \) has the steady state \( \frac1n\cvec{1} \).
 :::
 
 For \( n = 2 \) this is exactly the warning in Chapter 9 §11: the swap has the eigenvalue \( -1 = e^{2\pi i/2} \), and Chapter 10 §10 identified an eigenvalue of modulus \( 1 \) other than \( 1 \) as the only obstruction to convergence (@cor-markov-powers-converge). We now know where that eigenvalue comes from. It is forced by the period: every closed walk has even length. §06 shows that the chain still settles down **on average**.
@@ -302,7 +302,7 @@ The bound is quadratic in \( n \), not \( n - 1 \) as for \( (\I + \A)^{n-1} \) 
 ::::
 
 ::: {.solution}
-(a) \( \A \in M_n(\nR) \), \( \A \ge 0 \), is primitive if \( \A^{k} > 0 \) for some \( k \ge 1 \) (@def-primitive). @thm-primitive-limit: if \( \A \) is primitive with \( \rho = \rho(\A) \), and \( \v > \0 \), \( \w > \0 \) satisfy \( \A\v = \rho\v \) and \( \w\tp\A = \rho\w\tp \), then \( (\A/\rho)^{m} \to \v\w\tp/(\w\tp\v) \) entrywise.
+(a) \( \A \in M_n(\nR) \), \( \A \ge 0 \), is primitive if \( \A^{k} > 0 \) for some \( k \ge 1 \) (@def-primitive). @thm-primitive-limit: if \( \A \) is primitive with \( \rho = \rho(\A) \), and \( \cvec{v} > \cvec{0} \), \( \cvec{w} > \cvec{0} \) satisfy \( \A\cvec{v} = \rho\cvec{v} \) and \( \cvec{w}\tp\A = \rho\cvec{w}\tp \), then \( (\A/\rho)^{m} \to \cvec{v}\cvec{w}\tp/(\cvec{w}\tp\cvec{v}) \) entrywise.
 
 (b) True, by @prp-primitive-basic (b).
 
@@ -312,7 +312,7 @@ The bound is quadratic in \( n \), not \( n - 1 \) as for \( (\I + \A)^{n-1} \) 
 
 (e) By @thm-peripheral-spectrum, \( h = 4 \), so the eigenvalues of modulus \( 2 \) are \( 2, 2i, -2, -2i \), each algebraically simple. The others cannot be named, but they come in orbits of multiplication by \( i \), by part (b) of that theorem.
 
-(f) The Jordan-form convergence criterion of Chapter 10 §10 (@thm-matrix-powers-converge), which gives convergence of \( (\A/\rho)^{m} \); and the Perron–Frobenius theorem (@thm-perron-frobenius), which gives the simple eigenvalue \( \rho \) and the positive vectors \( \v, \w \) that identify the limit.
+(f) The Jordan-form convergence criterion of Chapter 10 §10 (@thm-matrix-powers-converge), which gives convergence of \( (\A/\rho)^{m} \); and the Perron–Frobenius theorem (@thm-perron-frobenius), which gives the simple eigenvalue \( \rho \) and the positive vectors \( \cvec{v}, \cvec{w} \) that identify the limit.
 :::
 
 ### B. Practice
@@ -333,7 +333,7 @@ Determine which of the following matrices are primitive. Justify your answer.
 ::: {.solution}
 (a) Primitive: its square is \( \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} > 0 \).
 
-(b) Not primitive. It is the cyclic permutation matrix of @exm-cyclic-permutation with \( n = 3 \) (columns \( \e_3, \e_1, \e_2 \), the same shift run the other way), and every power of a permutation matrix is a permutation matrix (@lem-permutation-matrices), which has zero entries.
+(b) Not primitive. It is the cyclic permutation matrix of @exm-cyclic-permutation with \( n = 3 \) (columns \( \cvec{e}_3, \cvec{e}_1, \cvec{e}_2 \), the same shift run the other way), and every power of a permutation matrix is a permutation matrix (@lem-permutation-matrices), which has zero entries.
 
 (c) Not primitive. The positive entries are at \( (1,2), (2,1), (2,3), (3,2) \), so the edges of \( G(\A) \) are \( 1 \to 2 \), \( 2 \to 1 \), \( 2 \to 3 \) and \( 3 \to 2 \), and every edge joins vertex \( 2 \) to the set \( \{1, 3\} \). A closed walk therefore has even length, and \( 1 \to 2 \to 1 \) has length \( 2 \): the matrix has period \( 2 \). It is irreducible, since every vertex reaches every other through \( 2 \), so \( G(\A) \) is strongly connected (@thm-irreducible-iff-strongly-connected). By @cor-primitive-iff-aperiodic it is not primitive. (Directly: \( \A^{m} \) has zero \( (1,2) \)-entry for even \( m \) and zero \( (1,1) \)-entry for odd \( m \).)
 
@@ -368,7 +368,7 @@ p_{\A} &= x\bigl(x^{2} - 1\bigr) + (-1)\bigl((-2)(-1) - x(-2)\bigr) \\
 \]
 Since \( (x - 2)(x + 1)^{2} = (x - 2)(x^{2} + 2x + 1) = x^{3} - 3x - 2 \), this is the claimed factorization. For \( \lambda = -1 \), \( \A + \I = \begin{pmatrix} 1 & 0 & 1 \\ 2 & 1 & 1 \\ 2 & 1 & 1 \end{pmatrix} \) has rank \( 2 \) (rows 2 and 3 agree, rows 1 and 2 are independent), so \( g_{\A}(-1) = 1 < 2 = a_{\A}(-1) \), and \( \A \) is not diagonalizable.
 
-(c) \( \A - 2\I = \begin{pmatrix} -2 & 0 & 1 \\ 2 & -2 & 1 \\ 2 & 1 & -2 \end{pmatrix} \): the first row gives \( v_3 = 2v_1 \), and then the second gives \( 2v_1 - 2v_2 + 2v_1 = 0 \), so \( v_2 = 2v_1 \). Take \( \v = (1, 2, 2) \); check: \( \A\v = (2, 4, 4) \). For the left vector, \( \A\tp - 2\I = \begin{pmatrix} -2 & 2 & 2 \\ 0 & -2 & 1 \\ 1 & 1 & -2 \end{pmatrix} \): the second row gives \( w_3 = 2w_2 \), and the first gives \( w_1 = w_2 + w_3 = 3w_2 \). Take \( \w = (3, 1, 2) \); check: \( \w\tp\A = (0 + 2 + 4,\ 0 + 0 + 2,\ 3 + 1 + 0) = (6, 2, 4) = 2\w\tp \). Then \( \w\tp\v = 3 + 2 + 4 = 9 \), and by @thm-primitive-limit
+(c) \( \A - 2\I = \begin{pmatrix} -2 & 0 & 1 \\ 2 & -2 & 1 \\ 2 & 1 & -2 \end{pmatrix} \): the first row gives \( v_3 = 2v_1 \), and then the second gives \( 2v_1 - 2v_2 + 2v_1 = 0 \), so \( v_2 = 2v_1 \). Take \( \cvec{v} = (1, 2, 2) \); check: \( \A\cvec{v} = (2, 4, 4) \). For the left vector, \( \A\tp - 2\I = \begin{pmatrix} -2 & 2 & 2 \\ 0 & -2 & 1 \\ 1 & 1 & -2 \end{pmatrix} \): the second row gives \( w_3 = 2w_2 \), and the first gives \( w_1 = w_2 + w_3 = 3w_2 \). Take \( \cvec{w} = (3, 1, 2) \); check: \( \cvec{w}\tp\A = (0 + 2 + 4,\ 0 + 0 + 2,\ 3 + 1 + 0) = (6, 2, 4) = 2\cvec{w}\tp \). Then \( \cvec{w}\tp\cvec{v} = 3 + 2 + 4 = 9 \), and by @thm-primitive-limit
 \[
 \Big(\frac12\A\Big)^{m} \longrightarrow \frac19\begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}\begin{pmatrix} 3 & 1 & 2 \end{pmatrix} = \frac19\begin{pmatrix} 3 & 1 & 2 \\ 6 & 2 & 4 \\ 6 & 2 & 4 \end{pmatrix} .
 \]
@@ -396,7 +396,7 @@ p_{\A} = \det\begin{pmatrix} x & -1 & 0 \\ -2 & x & -2 \\ 0 & -1 & x \end{pmatri
 \]
 So \( \rho = 2 \), the peripheral eigenvalues are \( \pm 2 \), and the remaining eigenvalue \( 0 \) is its own negative, as predicted.
 
-(c) The vector \( \z = (1, -2, 1) \) satisfies \( \A\z = (-2, 4, -2) = -2\z \), so \( \A/2 \) has the eigenvalue \( -1 \). By @thm-matrix-powers-converge, the powers of a matrix with an eigenvalue of modulus \( 1 \) other than \( 1 \) do not converge. Concretely, \( (\A/2)^{m}\z = (-1)^{m}\z \) alternates in sign.
+(c) The vector \( \cvec{z} = (1, -2, 1) \) satisfies \( \A\cvec{z} = (-2, 4, -2) = -2\cvec{z} \), so \( \A/2 \) has the eigenvalue \( -1 \). By @thm-matrix-powers-converge, the powers of a matrix with an eigenvalue of modulus \( 1 \) other than \( 1 \) do not converge. Concretely, \( (\A/2)^{m}\cvec{z} = (-1)^{m}\cvec{z} \) alternates in sign.
 :::
 
 ### C. Going deeper
@@ -404,18 +404,18 @@ So \( \rho = 2 \), the peripheral eigenvalues are \( \pm 2 \), and the remaining
 :::: {#exr-primitive-matrices-c1}
 [C1: Shifting by the identity]
 
-Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible, with right and left Perron vectors \( \v, \w \), and let \( t > 0 \).
+Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible, with right and left Perron vectors \( \cvec{v}, \cvec{w} \), and let \( t > 0 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \A + t\I \) is primitive, with \( \rho(\A + t\I) = \rho(\A) + t \) and the same Perron vectors \( \v, \w \).
-2. Deduce that \( \bigl((\A + t\I)/(\rho(\A) + t)\bigr)^{m} \to \v\w\tp/(\w\tp\v) \), and apply this to the swap with \( t = 1 \).
+1. Prove that \( \A + t\I \) is primitive, with \( \rho(\A + t\I) = \rho(\A) + t \) and the same Perron vectors \( \cvec{v}, \cvec{w} \).
+2. Deduce that \( \bigl((\A + t\I)/(\rho(\A) + t)\bigr)^{m} \to \cvec{v}\cvec{w}\tp/(\cvec{w}\tp\cvec{v}) \), and apply this to the swap with \( t = 1 \).
 :::
 ::::
 
 ::: {.solution}
-(a) \( \A + t\I \ge 0 \) has the same off-diagonal pattern as \( \A \), so \( (\I + \A + t\I)^{n-1} \ge (\I + \A)^{n-1} > 0 \) entrywise, since each product of non-negative matrices can only grow when an entry grows; so \( \A + t\I \) is irreducible (@thm-irreducible-power-positive). Its diagonal entries are \( \ge t > 0 \), so it is primitive by @cor-primitive-iff-aperiodic. By @thm-spectral-mapping with \( q = x + t \), its eigenvalues are \( \lambda + t \), \( \lambda \in \spec(\A) \), and \( \lvert\lambda + t\rvert \le \lvert\lambda\rvert + t \le \rho(\A) + t \) by @thm-complex-triangle-inequality, with \( \rho(\A) + t \) itself an eigenvalue, since \( \rho(\A) \in \spec(\A) \). So \( \rho(\A + t\I) = \rho(\A) + t \). Finally \( (\A + t\I)\v = (\rho(\A) + t)\v \) and \( \w\tp(\A + t\I) = (\rho(\A) + t)\w\tp \), with \( \v, \w > \0 \).
+(a) \( \A + t\I \ge 0 \) has the same off-diagonal pattern as \( \A \), so \( (\I + \A + t\I)^{n-1} \ge (\I + \A)^{n-1} > 0 \) entrywise, since each product of non-negative matrices can only grow when an entry grows; so \( \A + t\I \) is irreducible (@thm-irreducible-power-positive). Its diagonal entries are \( \ge t > 0 \), so it is primitive by @cor-primitive-iff-aperiodic. By @thm-spectral-mapping with \( q = x + t \), its eigenvalues are \( \lambda + t \), \( \lambda \in \spec(\A) \), and \( \lvert\lambda + t\rvert \le \lvert\lambda\rvert + t \le \rho(\A) + t \) by @thm-complex-triangle-inequality, with \( \rho(\A) + t \) itself an eigenvalue, since \( \rho(\A) \in \spec(\A) \). So \( \rho(\A + t\I) = \rho(\A) + t \). Finally \( (\A + t\I)\cvec{v} = (\rho(\A) + t)\cvec{v} \) and \( \cvec{w}\tp(\A + t\I) = (\rho(\A) + t)\cvec{w}\tp \), with \( \cvec{v}, \cvec{w} > \cvec{0} \).
 
-(b) By (a) and @thm-primitive-limit applied to \( \A + t\I \). For the swap \( \S \), \( \rho = 1 \), and \( \1 \) is a positive right and left eigenvector, so the limit is \( \1\1\tp/(\1\tp\1) = \1\1\tp/2 \). Directly, \( (\S + \I)/2 = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \), whose powers are all equal to itself, in agreement.
+(b) By (a) and @thm-primitive-limit applied to \( \A + t\I \). For the swap \( \S \), \( \rho = 1 \), and \( \cvec{1} \) is a positive right and left eigenvector, so the limit is \( \cvec{1}\cvec{1}\tp/(\cvec{1}\tp\cvec{1}) = \cvec{1}\cvec{1}\tp/2 \). Directly, \( (\S + \I)/2 = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \), whose powers are all equal to itself, in agreement.
 :::
 
 :::: {#exr-primitive-matrices-c2}

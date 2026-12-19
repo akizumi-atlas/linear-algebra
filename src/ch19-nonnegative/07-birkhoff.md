@@ -2,7 +2,7 @@
 
 Chapter 18 §08 met the doubly stochastic matrices, the non-negative matrices whose rows and columns all add up to \( 1 \). It showed that every permutation matrix is an extreme point of the set \( \Omega_n \) they form, stated Birkhoff's theorem that there are no other extreme points, proved that this is equivalent to "every doubly stochastic matrix is an average of permutation matrices", and left the proof to this chapter. This section supplies it. The proof is a count: a corner of \( \Omega_n \) has so many zero entries that some row holds a single \( 1 \), and deleting that row and its column leaves a corner of \( \Omega_{n-1} \). We then bound how many permutation matrices an average needs, turn the theorem into a procedure for finding them, and use it to give the second proof of Schur's majorization theorem that Chapter 18 §08 sketched.
 
-Throughout, the field is \( \nR \), and inequalities between matrices or vectors are entrywise, as in §01. Recall @def-doubly-stochastic: \( \M \in M_n(\nR) \) is **doubly stochastic** if \( m_{ij} \ge 0 \) for all \( i, j \), and every row and every column adds up to \( 1 \); in terms of the all-ones vector, \( \M\1 = \1 \) and \( \1\tp\M = \1\tp \). So \( \M \) is stochastic in the book's column sense (@def-stochastic-matrix), and so is \( \M\tp \).
+Throughout, the field is \( \nR \), and inequalities between matrices or vectors are entrywise, as in §01. Recall @def-doubly-stochastic: \( \M \in M_n(\nR) \) is **doubly stochastic** if \( m_{ij} \ge 0 \) for all \( i, j \), and every row and every column adds up to \( 1 \); in terms of the all-ones vector, \( \M\cvec{1} = \cvec{1} \) and \( \cvec{1}\tp\M = \cvec{1}\tp \). So \( \M \) is stochastic in the book's column sense (@def-stochastic-matrix), and so is \( \M\tp \).
 
 ## What is left to prove
 
@@ -12,11 +12,11 @@ So one implication is missing: **every extreme point of \( \Omega_n \) is a perm
 
 ## The doubly stochastic matrices form a polyhedron
 
-Recall @def-polyhedron and @thm-vertices-basic-feasible. A polyhedron is a set \( \{\x \in \nR^N : \A\x \le \b\} \); its extreme points are called vertices; and a point \( \x \) of it is a vertex exactly when the rows \( \a_i\tp \) of the constraints that hold with equality at \( \x \), the **active** rows, include \( N \) linearly independent ones. An equation is allowed, as a pair of inequalities \( \a\tp\x \le \beta \) and \( -\a\tp\x \le -\beta \); both are active at every point of the polyhedron.
+Recall @def-polyhedron and @thm-vertices-basic-feasible. A polyhedron is a set \( \{\cvec{x} \in \nR^N : \A\cvec{x} \le \cvec{b}\} \); its extreme points are called vertices; and a point \( \cvec{x} \) of it is a vertex exactly when the rows \( \cvec{a}_i\tp \) of the constraints that hold with equality at \( \cvec{x} \), the **active** rows, include \( N \) linearly independent ones. An equation is allowed, as a pair of inequalities \( \cvec{a}\tp\cvec{x} \le \beta \) and \( -\cvec{a}\tp\cvec{x} \le -\beta \); both are active at every point of the polyhedron.
 
 To put \( \Omega_n \) in this form, list the \( n^2 \) entries of a matrix \( \X \) as one column, the vectorization \( \vecop\X \in \nR^{n^2} \) of Chapter 8. A linear expression \( \sum_{i,j} b_{ij}x_{ij} \) in the entries is then the dot product of \( \vecop\X \) with \( \vecop\B \), and we may treat the coefficient matrix \( \B \in M_n(\nR) \) itself as the row of the constraint. Three families of coefficient matrices appear. With \( \E_{ij} \) the matrix unit (a \( 1 \) in position \( (i,j) \), zeros elsewhere), let
 \[
-\R_i = \e_i\1\tp , \qquad \C_j = \1\e_j\tp \qquad (1 \le i, j \le n) ,
+\R_i = \cvec{e}_i\cvec{1}\tp , \qquad \C_j = \cvec{1}\cvec{e}_j\tp \qquad (1 \le i, j \le n) ,
 \]
 the matrices whose \( i \)-th row, respectively \( j \)-th column, consists of ones and whose other entries are zero. The letter \( \C_j \) is local to this section; elsewhere \( \C(p) \) is a companion matrix and \( \C_k(\lambda) \) a real Jordan block. Then \( \sum_{k,l}(\R_i)_{kl}x_{kl} \) is the \( i \)-th row sum of \( \X \), and \( \C_j \) gives the \( j \)-th column sum. So \( \Omega_n \subseteq M_n(\nR) \cong \nR^{n^2} \) is the polyhedron cut out by
 
@@ -37,7 +37,7 @@ with \( \J \) the all-ones matrix. The next lemma says that this is the only rel
 
 Let \( n \ge 1 \), and let
 \[
-W_n = \{\X \in M_n(\nR) : \X\1 = \0,\ \1\tp\X = \0\tp\}
+W_n = \{\X \in M_n(\nR) : \X\cvec{1} = \cvec{0},\ \cvec{1}\tp\X = \cvec{0}\tp\}
 \]
 be the space of real matrices whose rows and columns all add up to \( 0 \). Then:
 
@@ -52,7 +52,7 @@ A matrix in \( W_n \) is determined by its top-left \( (n-1) \times (n-1) \) blo
 :::
 
 ::: {.proof}
-(a) If \( n = 1 \), \( W_1 = \{\0\} \) and \( (n-1)^2 = 0 \). Let \( n \ge 2 \), and let \( \varphi \colon W_n \to M_{n-1}(\nR) \) delete the last row and the last column; it is linear. It is injective: if \( \X \in W_n \) has top-left block zero, then for \( i < n \) the \( i \)-th row sum is \( x_{in} = 0 \), for \( j < n \) the \( j \)-th column sum is \( x_{nj} = 0 \), and then the last row sum is \( x_{nn} = 0 \). So \( \X = \0 \). It is surjective: given \( \B \in M_{n-1}(\nR) \), with row sums \( r_i \), column sums \( c_j \) and total \( s = \sum_i r_i = \sum_j c_j \), let \( \X \) have top-left block \( \B \), last column \( (-r_1, \dots, -r_{n-1}, s) \) and last row \( (-c_1, \dots, -c_{n-1}, s) \). The \( i \)-th row sum for \( i < n \) is \( r_i - r_i = 0 \), the \( j \)-th column sum for \( j < n \) is \( c_j - c_j = 0 \), and the last row and last column both sum to \( -s + s = 0 \). So \( \X \in W_n \) and \( \varphi(\X) = \B \). Hence \( \varphi \) is an isomorphism and \( \dim W_n = \dim M_{n-1}(\nR) = (n-1)^2 \).
+(a) If \( n = 1 \), \( W_1 = \{\cvec{0}\} \) and \( (n-1)^2 = 0 \). Let \( n \ge 2 \), and let \( \varphi \colon W_n \to M_{n-1}(\nR) \) delete the last row and the last column; it is linear. It is injective: if \( \X \in W_n \) has top-left block zero, then for \( i < n \) the \( i \)-th row sum is \( x_{in} = 0 \), for \( j < n \) the \( j \)-th column sum is \( x_{nj} = 0 \), and then the last row sum is \( x_{nn} = 0 \). So \( \X = \O \). It is surjective: given \( \B \in M_{n-1}(\nR) \), with row sums \( r_i \), column sums \( c_j \) and total \( s = \sum_i r_i = \sum_j c_j \), let \( \X \) have top-left block \( \B \), last column \( (-r_1, \dots, -r_{n-1}, s) \) and last row \( (-c_1, \dots, -c_{n-1}, s) \). The \( i \)-th row sum for \( i < n \) is \( r_i - r_i = 0 \), the \( j \)-th column sum for \( j < n \) is \( c_j - c_j = 0 \), and the last row and last column both sum to \( -s + s = 0 \). So \( \X \in W_n \) and \( \varphi(\X) = \B \). Hence \( \varphi \) is an isomorphism and \( \dim W_n = \dim M_{n-1}(\nR) = (n-1)^2 \).
 
 (b) Let \( \K \) be the \( 2n \times n^2 \) matrix whose rows are the transposed vectorizations \( (\vecop\R_i)\tp \) and \( (\vecop\C_j)\tp \), for \( 1 \le i, j \le n \). Then \( \K\,\vecop\X \) lists the row sums and the column sums of \( \X \), so the null space of \( \K \) is \( \vecop(W_n) \), of dimension \( (n-1)^2 \) by (a), as \( \vecop \) is an isomorphism. By @thm-rank-nullity-matrix, \( \rank\K = n^2 - (n-1)^2 = 2n - 1 \), and by @thm-row-rank-equals-column-rank this is the dimension of the span of the rows of \( \K \). Since \( \vecop \) is an isomorphism, the \( 2n \) matrices \( \R_i, \C_j \) span a subspace of dimension \( 2n - 1 \), as claimed.
 :::
@@ -93,7 +93,7 @@ Let \( n \ge 1 \). The extreme points of \( \Omega_n \) are exactly the \( n! \)
 :::
 
 ::: {.proof}
-By @prp-permutation-matrices-extreme, every permutation matrix is an extreme point of \( \Omega_n \). Distinct permutations give distinct matrices, since column \( j \) of \( \P_\sigma \) is \( \e_{\sigma(j)} \), so there are \( n! \) of them. The equivalence of the two forms was proved in Chapter 18 §08, from @thm-minkowski-extreme and @prp-extreme-points-of-hull. It remains to show that every extreme point of \( \Omega_n \) is a permutation matrix. We prove this by induction on \( n \ge 1 \).
+By @prp-permutation-matrices-extreme, every permutation matrix is an extreme point of \( \Omega_n \). Distinct permutations give distinct matrices, since column \( j \) of \( \P_\sigma \) is \( \cvec{e}_{\sigma(j)} \), so there are \( n! \) of them. The equivalence of the two forms was proved in Chapter 18 §08, from @thm-minkowski-extreme and @prp-extreme-points-of-hull. It remains to show that every extreme point of \( \Omega_n \) is a permutation matrix. We prove this by induction on \( n \ge 1 \).
 
 For \( n = 1 \), \( \Omega_1 = \{(1)\} \), and \( (1) = \P_{\id} \).
 
@@ -139,7 +139,7 @@ All of \( \Omega_n \) lies in the coset of matrices with row and column sums \( 
 :::
 
 ::: {.proof}
-Let \( \M \in \Omega_n \). By @thm-birkhoff and @thm-convex-hull-combinations, \( \M = \sum_{k=1}^{m} t_k\P_k \) for some permutation matrices \( \P_k \) and weights \( (t_1, \dots, t_m) \in \Delta_m \). Put \( \X_0 = \tfrac1n\J \in \Omega_n \). Every doubly stochastic matrix \( \X \) satisfies \( (\X - \X_0)\1 = \1 - \1 = \0 \) and \( \1\tp(\X - \X_0) = \0\tp \), so \( \X - \X_0 \in W_n \). As the weights add up to \( 1 \),
+Let \( \M \in \Omega_n \). By @thm-birkhoff and @thm-convex-hull-combinations, \( \M = \sum_{k=1}^{m} t_k\P_k \) for some permutation matrices \( \P_k \) and weights \( (t_1, \dots, t_m) \in \Delta_m \). Put \( \X_0 = \tfrac1n\J \in \Omega_n \). Every doubly stochastic matrix \( \X \) satisfies \( (\X - \X_0)\cvec{1} = \cvec{1} - \cvec{1} = \cvec{0} \) and \( \cvec{1}\tp(\X - \X_0) = \cvec{0}\tp \), so \( \X - \X_0 \in W_n \). As the weights add up to \( 1 \),
 \[
 \M - \X_0 = \sum_{k=1}^{m} t_k(\P_k - \X_0) ,
 \]
@@ -212,39 +212,39 @@ The route can be run the other way. @cor-doubly-stochastic-positive-diagonal is 
 
 ## Schur's theorem again
 
-Chapter 17 §08 proved Schur's majorization theorem, @thm-schur-majorization: for a Hermitian \( \A \), the diagonal vector \( \d(\A) \) is majorized by the eigenvalue vector \( \vlambda(\A) \). The proof there went through Ky Fan's maximum principle. Chapter 18 §08 noted that Birkhoff's theorem would give a second proof, and sketched it. Here it is in full. The first ingredient says that the diagonal is a doubly stochastic image of the spectrum.
+Chapter 17 §08 proved Schur's majorization theorem, @thm-schur-majorization: for a Hermitian \( \A \), the diagonal vector \( \cvec{d}(\A) \) is majorized by the eigenvalue vector \( \cvec{\lambda}(\A) \). The proof there went through Ky Fan's maximum principle. Chapter 18 §08 noted that Birkhoff's theorem would give a second proof, and sketched it. Here it is in full. The first ingredient says that the diagonal is a doubly stochastic image of the spectrum.
 
 ::: {#lem-diagonal-doubly-stochastic-image}
 [The Diagonal Is a Doubly Stochastic Image of the Spectrum]
 
 Let \( F = \nR \) or \( \nC \), let \( \A \in M_n(F) \) be Hermitian, and let \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1(\A), \dots, \lambda_n(\A)) \). Then the matrix \( \S = (\lvert u_{ij}\rvert^2) \) is doubly stochastic, and
 \[
-\d(\A) = \S\,\vlambda(\A) .
+\cvec{d}(\A) = \S\,\cvec{\lambda}(\A) .
 \]
 Such a \( \U \) exists by @cor-spectral-complex-matrix, after reordering the columns of \( \U \), since a Hermitian matrix is normal: the diagonal entries of the \( \D \) it gives are the eigenvalues of \( \A \) with multiplicity, because similar matrices have the same characteristic polynomial \( p_{\A} \) (@thm-charpoly-similarity-invariant), and they are real (@thm-self-adjoint-real-eigenvalues), so they can be put in decreasing order.
 :::
 
 ::: {.proof}
-Write \( \lambda_j = \lambda_j(\A) \). By the definition of the matrix product, \( a_{ii} = \sum_{j}u_{ij}\lambda_j\conj{u_{ij}} = \sum_j \lvert u_{ij}\rvert^2\lambda_j \), which is the \( i \)-th entry of \( \S\vlambda(\A) \). The entries of \( \S \) are non-negative. Row \( i \) of \( \S \) adds up to \( \sum_j \lvert u_{ij}\rvert^2 = (\U\U^{*})_{ii} = 1 \), and column \( j \) adds up to \( \sum_i \lvert u_{ij}\rvert^2 = (\U^{*}\U)_{jj} = 1 \), since \( \U \) is unitary. So \( \S \in \Omega_n \).
+Write \( \lambda_j = \lambda_j(\A) \). By the definition of the matrix product, \( a_{ii} = \sum_{j}u_{ij}\lambda_j\conj{u_{ij}} = \sum_j \lvert u_{ij}\rvert^2\lambda_j \), which is the \( i \)-th entry of \( \S\cvec{\lambda}(\A) \). The entries of \( \S \) are non-negative. Row \( i \) of \( \S \) adds up to \( \sum_j \lvert u_{ij}\rvert^2 = (\U\U^{*})_{ii} = 1 \), and column \( j \) adds up to \( \sum_i \lvert u_{ij}\rvert^2 = (\U^{*}\U)_{jj} = 1 \), since \( \U \) is unitary. So \( \S \in \Omega_n \).
 :::
 
-A doubly stochastic matrix of the form \( (\lvert u_{ij}\rvert^2) \) is called **unistochastic**. Not every doubly stochastic matrix is one (Exercise C3 asks for a witness), but the lemma needs only that \( \S \in \Omega_n \). The second ingredient is Birkhoff's theorem, which makes \( \S\vlambda \) an average of rearrangements of \( \vlambda \).
+A doubly stochastic matrix of the form \( (\lvert u_{ij}\rvert^2) \) is called **unistochastic**. Not every doubly stochastic matrix is one (Exercise C3 asks for a witness), but the lemma needs only that \( \S \in \Omega_n \). The second ingredient is Birkhoff's theorem, which makes \( \S\cvec{\lambda} \) an average of rearrangements of \( \cvec{\lambda} \).
 
 ::: {#prp-doubly-stochastic-image-majorized}
 [Doubly Stochastic Maps Even Out]
 
-Let \( \S \in \Omega_n \) and \( \y \in \nR^n \). Then \( \S\y \prec \y \).
+Let \( \S \in \Omega_n \) and \( \cvec{y} \in \nR^n \). Then \( \S\cvec{y} \prec \cvec{y} \).
 :::
 
 ::: {.idea}
-A permutation matrix only rearranges \( \y \), and rearrangements are invisible to majorization. Birkhoff's theorem writes \( \S\y \) as an average of rearrangements, and the vectors majorized by \( \y \) form a convex set.
+A permutation matrix only rearranges \( \cvec{y} \), and rearrangements are invisible to majorization. Birkhoff's theorem writes \( \S\cvec{y} \) as an average of rearrangements, and the vectors majorized by \( \cvec{y} \) form a convex set.
 :::
 
 ::: {.proof}
-By @thm-birkhoff, \( \S = \sum_{k=1}^{m} t_k\P_{\sigma_k} \) with \( (t_1, \dots, t_m) \in \Delta_m \), so \( \S\y = \sum_k t_k\P_{\sigma_k}\y \). Each \( \P_{\sigma}\y = \sum_j y_j\e_{\sigma(j)} \) has entry \( y_j \) in position \( \sigma(j) \), so it is a rearrangement of \( \y \). As observed after @def-majorization, majorization sees only which numbers occur and how often, so \( \y \prec \y \) (@prp-majorization-basic (a)) gives \( \P_\sigma\y \prec \y \). By @exm-majorization-set-convex the set \( \{\x : \x \prec \y\} \) is convex, and a convex set contains every convex combination of its points (@lem-convex-contains-combinations). Hence \( \S\y \prec \y \).
+By @thm-birkhoff, \( \S = \sum_{k=1}^{m} t_k\P_{\sigma_k} \) with \( (t_1, \dots, t_m) \in \Delta_m \), so \( \S\cvec{y} = \sum_k t_k\P_{\sigma_k}\cvec{y} \). Each \( \P_{\sigma}\cvec{y} = \sum_j y_j\cvec{e}_{\sigma(j)} \) has entry \( y_j \) in position \( \sigma(j) \), so it is a rearrangement of \( \cvec{y} \). As observed after @def-majorization, majorization sees only which numbers occur and how often, so \( \cvec{y} \prec \cvec{y} \) (@prp-majorization-basic (a)) gives \( \P_\sigma\cvec{y} \prec \cvec{y} \). By @exm-majorization-set-convex the set \( \{\cvec{x} : \cvec{x} \prec \cvec{y}\} \) is convex, and a convex set contains every convex combination of its points (@lem-convex-contains-combinations). Hence \( \S\cvec{y} \prec \cvec{y} \).
 :::
 
-*Second proof of @thm-schur-majorization.* Let \( \A \) be Hermitian. By @lem-diagonal-doubly-stochastic-image, \( \d(\A) = \S\vlambda(\A) \) with \( \S \in \Omega_n \), and by @prp-doubly-stochastic-image-majorized, \( \S\vlambda(\A) \prec \vlambda(\A) \). So \( \d(\A) \prec \vlambda(\A) \). \( \square \)
+*Second proof of @thm-schur-majorization.* Let \( \A \) be Hermitian. By @lem-diagonal-doubly-stochastic-image, \( \cvec{d}(\A) = \S\cvec{\lambda}(\A) \) with \( \S \in \Omega_n \), and by @prp-doubly-stochastic-image-majorized, \( \S\cvec{\lambda}(\A) \prec \cvec{\lambda}(\A) \). So \( \cvec{d}(\A) \prec \cvec{\lambda}(\A) \). \( \square \)
 
 The first proof compared running totals using a variational principle; this one never compares running totals directly. It sees Schur's theorem as a statement about averaging: the diagonal entries are weighted averages of the eigenvalues, with weights that form a doubly stochastic matrix, and averaging can only even out a vector.
 
@@ -255,31 +255,31 @@ For
 \[
 \A = \begin{pmatrix} 3 & 2 & 0 \\ 2 & 4 & 2 \\ 0 & 2 & 5 \end{pmatrix}
 \]
-of Chapter 17 §08, whose eigenvalues are \( \vlambda(\A) = (7, 4, 1) \) with unit eigenvectors \( \u_1 = \tfrac13(1, 2, 2) \), \( \u_2 = \tfrac13(-2, -1, 2) \), \( \u_3 = \tfrac13(2, -2, 1) \) (@exm-schur-three-by-three), compute \( \S \), check \( \d(\A) = \S\vlambda(\A) \), and write \( \d(\A) \) as an average of rearrangements of \( \vlambda(\A) \).
+of Chapter 17 §08, whose eigenvalues are \( \cvec{\lambda}(\A) = (7, 4, 1) \) with unit eigenvectors \( \cvec{u}_1 = \tfrac13(1, 2, 2) \), \( \cvec{u}_2 = \tfrac13(-2, -1, 2) \), \( \cvec{u}_3 = \tfrac13(2, -2, 1) \) (@exm-schur-three-by-three), compute \( \S \), check \( \cvec{d}(\A) = \S\cvec{\lambda}(\A) \), and write \( \cvec{d}(\A) \) as an average of rearrangements of \( \cvec{\lambda}(\A) \).
 :::
 
 ::: {.solution}
-Take \( \U \) with columns \( \u_1, \u_2, \u_3 \); it is orthogonal and \( \A = \U\D\U\tp \). Squaring its entries,
+Take \( \U \) with columns \( \cvec{u}_1, \cvec{u}_2, \cvec{u}_3 \); it is orthogonal and \( \A = \U\D\U\tp \). Squaring its entries,
 \[
 \U = \frac13\begin{pmatrix} 1 & -2 & 2 \\ 2 & -1 & -2 \\ 2 & 2 & 1 \end{pmatrix} , \qquad
 \S = \frac19\begin{pmatrix} 1 & 4 & 4 \\ 4 & 1 & 4 \\ 4 & 4 & 1 \end{pmatrix} .
 \]
 Every row and column of \( 9\S \) adds up to \( 9 \). Then
 \[
-\S\vlambda(\A) = \frac19\begin{pmatrix} 7 + 16 + 4 \\ 28 + 4 + 4 \\ 28 + 16 + 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 4 \\ 5 \end{pmatrix} = \d(\A) .
+\S\cvec{\lambda}(\A) = \frac19\begin{pmatrix} 7 + 16 + 4 \\ 28 + 4 + 4 \\ 28 + 16 + 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 4 \\ 5 \end{pmatrix} = \cvec{d}(\A) .
 \]
 To decompose \( \S \), let \( \P \) be the permutation matrix of \( \sigma = (1\ 2\ 3) \), \( \sigma(1) = 2 \), \( \sigma(2) = 3 \), \( \sigma(3) = 1 \). Then \( \P + \P^2 = \J - \I \), since \( \P \) and \( \P^2 \) have their \( 1 \)'s in the off-diagonal positions and never in the same place, so
 \[
 \S = \tfrac19\,\I + \tfrac49\,\P + \tfrac49\,\P^2 .
 \]
-With \( \P\vlambda = (1, 7, 4) \) and \( \P^2\vlambda = (4, 1, 7) \), the cyclic shifts of \( (7, 4, 1) \),
+With \( \P\cvec{\lambda} = (1, 7, 4) \) and \( \P^2\cvec{\lambda} = (4, 1, 7) \), the cyclic shifts of \( (7, 4, 1) \),
 \[
-\d(\A) = \tfrac19(7, 4, 1) + \tfrac49(1, 7, 4) + \tfrac49(4, 1, 7) = (3, 4, 5) .
+\cvec{d}(\A) = \tfrac19(7, 4, 1) + \tfrac49(1, 7, 4) + \tfrac49(4, 1, 7) = (3, 4, 5) .
 \]
 Each diagonal entry is an average of all three eigenvalues, with weight \( \tfrac19 \) on one of them and \( \tfrac49 \) on the other two. That is why the diagonal \( (3, 4, 5) \) is so much flatter than \( (7, 4, 1) \).
 :::
 
-Together with @thm-schur-horn, the lemma and the proposition already show that the diagonals of the Hermitian matrices with spectrum \( \vlambda \) are exactly the vectors \( \S\vlambda \) with \( \S \in \Omega_n \). The lemma puts every such diagonal among the \( \S\vlambda \); the proposition puts every \( \S\vlambda \) among the \( \x \prec \vlambda \); and Schur–Horn realizes every \( \x \prec \vlambda \) as a diagonal. So all three sets coincide, and in particular every \( \x \prec \vlambda \) is \( \S\vlambda \) for some \( \S \in \Omega_n \). This converse of the proposition is part of the theorem of Hardy, Littlewood and Pólya, which Chapter 21 takes up.
+Together with @thm-schur-horn, the lemma and the proposition already show that the diagonals of the Hermitian matrices with spectrum \( \cvec{\lambda} \) are exactly the vectors \( \S\cvec{\lambda} \) with \( \S \in \Omega_n \). The lemma puts every such diagonal among the \( \S\cvec{\lambda} \); the proposition puts every \( \S\cvec{\lambda} \) among the \( \cvec{x} \prec \cvec{\lambda} \); and Schur–Horn realizes every \( \cvec{x} \prec \cvec{\lambda} \) as a diagonal. So all three sets coincide, and in particular every \( \cvec{x} \prec \cvec{\lambda} \) is \( \S\cvec{\lambda} \) for some \( \S \in \Omega_n \). This converse of the proposition is part of the theorem of Hardy, Littlewood and Pólya, which Chapter 21 takes up.
 
 ## Exercises
 
@@ -307,7 +307,7 @@ Together with @thm-schur-horn, the lemma and the proposition already show that t
 
 (d) False. The matrix \( \N \) in the warning after @thm-birkhoff lies in \( \Omega_3 \) and has \( 5 = 2 \cdot 3 - 1 \) non-zero entries, but it is not a permutation matrix.
 
-(e) True. If \( \A, \B \in \Omega_n \), the entries of \( \A\B \) are sums of products of non-negative numbers, and \( \A\B\1 = \A\1 = \1 \), \( \1\tp\A\B = \1\tp\B = \1\tp \).
+(e) True. If \( \A, \B \in \Omega_n \), the entries of \( \A\B \) are sums of products of non-negative numbers, and \( \A\B\cvec{1} = \A\cvec{1} = \cvec{1} \), \( \cvec{1}\tp\A\B = \cvec{1}\tp\B = \cvec{1}\tp \).
 
 (f) True, by @cor-birkhoff-convex-combination with \( n = 3 \): \( (3-1)^2 + 1 = 5 \).
 :::
@@ -376,22 +376,22 @@ with weights non-negative and adding up to \( 1 \). Hence \( \M \) uses four per
 Let \( \A = \begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Find \( \vlambda(\A) \) and an orthogonal \( \U \) with \( \A = \U\diag(\vlambda(\A))\U\tp \).
-2. Compute \( \S = (u_{ij}^2) \) and check that \( \d(\A) = \S\vlambda(\A) \).
-3. Write \( \S \) as a convex combination of permutation matrices, and hence \( \d(\A) \) as an average of rearrangements of \( \vlambda(\A) \). Confirm \( \d(\A) \prec \vlambda(\A) \) from @def-majorization.
+1. Find \( \cvec{\lambda}(\A) \) and an orthogonal \( \U \) with \( \A = \U\diag(\cvec{\lambda}(\A))\U\tp \).
+2. Compute \( \S = (u_{ij}^2) \) and check that \( \cvec{d}(\A) = \S\cvec{\lambda}(\A) \).
+3. Write \( \S \) as a convex combination of permutation matrices, and hence \( \cvec{d}(\A) \) as an average of rearrangements of \( \cvec{\lambda}(\A) \). Confirm \( \cvec{d}(\A) \prec \cvec{\lambda}(\A) \) from @def-majorization.
 :::
 ::::
 
 ::: {.solution}
-(a) \( \A(2, 1) = (10, 5) = 5(2, 1) \) and \( \A(1, -2) = (0, 0) \), so \( \vlambda(\A) = (5, 0) \). With the unit eigenvectors \( \tfrac{1}{\sqrt5}(2, 1) \) and \( \tfrac{1}{\sqrt5}(1, -2) \) as columns,
+(a) \( \A(2, 1) = (10, 5) = 5(2, 1) \) and \( \A(1, -2) = (0, 0) \), so \( \cvec{\lambda}(\A) = (5, 0) \). With the unit eigenvectors \( \tfrac{1}{\sqrt5}(2, 1) \) and \( \tfrac{1}{\sqrt5}(1, -2) \) as columns,
 \[
 \U = \frac{1}{\sqrt5}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix} ,
 \]
 which is orthogonal, and \( \A = \U\diag(5, 0)\U\tp \) by @cor-spectral-real-matrix.
 
-(b) \( \S = \tfrac15\begin{pmatrix} 4 & 1 \\ 1 & 4 \end{pmatrix} \), and \( \S(5, 0) = (4, 1) = \d(\A) \).
+(b) \( \S = \tfrac15\begin{pmatrix} 4 & 1 \\ 1 & 4 \end{pmatrix} \), and \( \S(5, 0) = (4, 1) = \cvec{d}(\A) \).
 
-(c) \( \S = \tfrac45\I + \tfrac15\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \), so \( \d(\A) = \tfrac45(5, 0) + \tfrac15(0, 5) = (4, 1) \). Directly: both vectors are decreasing, the totals are \( 5 = 5 \), and at \( k = 1 \), \( 4 \le 5 \). So \( \d(\A) \prec \vlambda(\A) \).
+(c) \( \S = \tfrac45\I + \tfrac15\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \), so \( \cvec{d}(\A) = \tfrac45(5, 0) + \tfrac15(0, 5) = (4, 1) \). Directly: both vectors are decreasing, the totals are \( 5 = 5 \), and at \( k = 1 \), \( 4 \le 5 \). So \( \cvec{d}(\A) \prec \cvec{\lambda}(\A) \).
 :::
 
 ### C. Going deeper
@@ -403,7 +403,7 @@ Let \( \P \) be the permutation matrix of the \( 3 \)-cycle \( 1 \mapsto 2 \maps
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that each of the nine positions \( (i, j) \) holds a \( 1 \) in exactly one even and exactly one odd permutation matrix, and that each even and each odd permutation matrix share exactly one position of a \( 1 \).
-2. Deduce that if \( \sum_\sigma c_\sigma\P_\sigma = \0 \) for real numbers \( c_\sigma \), then \( c_\sigma = c \) for the even \( \sigma \) and \( c_\sigma = -c \) for the odd \( \sigma \), for some \( c \in \nR \).
+2. Deduce that if \( \sum_\sigma c_\sigma\P_\sigma = \O \) for real numbers \( c_\sigma \), then \( c_\sigma = c \) for the even \( \sigma \) and \( c_\sigma = -c \) for the odd \( \sigma \), for some \( c \in \nR \).
 3. Let \( \M = \tfrac{1}{15}\bigl(\I + 2\P + 3\P^2 + 4\T_{12} + 5\T_{13}\bigr) \). Show that every way of writing \( \M \) as a convex combination of permutation matrices uses at least five of them with positive weight.
 :::
 
@@ -432,7 +432,7 @@ Let \( k \ge 1 \), and let \( \N \in M_n(\nR) \) have non-negative **integer** e
 ::::
 
 ::: {.solution}
-(a) By induction on \( k \). The matrix \( \tfrac1k\N \) is doubly stochastic, so by @cor-doubly-stochastic-positive-diagonal there is \( \sigma \) with \( n_{\sigma(j)j} > 0 \) for every \( j \). These are positive integers, so each is at least \( 1 \), and \( \N - \P_\sigma \) has non-negative integer entries with every row and column adding up to \( k - 1 \). If \( k = 1 \), then \( \N - \P_\sigma \) has line sums \( 0 \) and non-negative entries, so it is \( \0 \) and \( \N = \P_\sigma \). If \( k \ge 2 \), the induction hypothesis writes \( \N - \P_\sigma \) as a sum of \( k - 1 \) permutation matrices, and adding \( \P_\sigma \) gives \( k \).
+(a) By induction on \( k \). The matrix \( \tfrac1k\N \) is doubly stochastic, so by @cor-doubly-stochastic-positive-diagonal there is \( \sigma \) with \( n_{\sigma(j)j} > 0 \) for every \( j \). These are positive integers, so each is at least \( 1 \), and \( \N - \P_\sigma \) has non-negative integer entries with every row and column adding up to \( k - 1 \). If \( k = 1 \), then \( \N - \P_\sigma \) has line sums \( 0 \) and non-negative entries, so it is \( \O \) and \( \N = \P_\sigma \). If \( k \ge 2 \), the induction hypothesis writes \( \N - \P_\sigma \) as a sum of \( k - 1 \) permutation matrices, and adding \( \P_\sigma \) gives \( k \).
 
 (b) Every row and column adds up to \( 3 \). The diagonal \( 2, 1, 1 \) is positive; subtracting \( \I \) leaves
 \[
@@ -455,7 +455,7 @@ Let \( n \ge 2 \).
 ::::
 
 ::: {.solution}
-(a) The entries of \( \tfrac1n\J + \X \) are \( \tfrac1n + x_{ij} \ge \tfrac1n - \tfrac1n = 0 \), and its rows and columns add up to \( 1 + 0 = 1 \), since \( \X \in W_n \). So it lies in \( \Omega_n \). The proof of @cor-birkhoff-convex-combination showed \( \Omega_n \subseteq \tfrac1n\J + W_n \), a coset, which is an affine set containing \( \Omega_n \), so \( \operatorname{aff}\Omega_n \subseteq \tfrac1n\J + W_n \). Conversely, let \( \X \in W_n \), \( \X \ne \0 \), and put \( c = n\max_{i,j}\lvert x_{ij}\rvert > 0 \). Then \( \tfrac1n\J \) and \( \tfrac1n\J + \tfrac1c\X \) lie in \( \Omega_n \), and the affine combination
+(a) The entries of \( \tfrac1n\J + \X \) are \( \tfrac1n + x_{ij} \ge \tfrac1n - \tfrac1n = 0 \), and its rows and columns add up to \( 1 + 0 = 1 \), since \( \X \in W_n \). So it lies in \( \Omega_n \). The proof of @cor-birkhoff-convex-combination showed \( \Omega_n \subseteq \tfrac1n\J + W_n \), a coset, which is an affine set containing \( \Omega_n \), so \( \operatorname{aff}\Omega_n \subseteq \tfrac1n\J + W_n \). Conversely, let \( \X \in W_n \), \( \X \ne \O \), and put \( c = n\max_{i,j}\lvert x_{ij}\rvert > 0 \). Then \( \tfrac1n\J \) and \( \tfrac1n\J + \tfrac1c\X \) lie in \( \Omega_n \), and the affine combination
 \[
 \tfrac1n\J + \X = (1 - c)\,\tfrac1n\J + c\,\bigl(\tfrac1n\J + \tfrac1c\X\bigr)
 \]
