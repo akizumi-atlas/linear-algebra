@@ -31,7 +31,7 @@ Note what is **not** required. Nothing says \( \rho \) is injective, and nothing
 
 - **The trivial representation.** \( V = F \) and \( \rho(g) = \id_F \) for every \( g \). It is a representation because \( \id_F \cdot \id_F = \id_F \), matching \( \rho(gh) = \rho(g)\rho(h) \). Its degree is \( 1 \). This is the degenerate case, and it is not a curiosity: it is one of the basic building blocks, and in Section 08 it is the piece that detects averages.
 - **The sign representation of \( S_n \).** \( V = F \) and \( \rho(\sigma) = \sgn(\sigma)\,\id_F \), where \( \sgn \) is the sign of a permutation (@def-sign-permutation). It is a homomorphism because \( \sgn(\sigma\tau) = \sgn(\sigma)\sgn(\tau) \) (@thm-sign-multiplicative). Over a field of characteristic \( 2 \) we have \( -1 = 1 \), so the sign representation coincides with the trivial one; over \( \nC \) it does not. It is faithful on \( S_2 \), whose two elements have signs \( 1 \) and \( -1 \), but not on \( S_n \) for \( n \ge 3 \), where \( \sgn((1\ 2\ 3)) = 1 = \sgn(\id) \) while \( (1\ 2\ 3) \ne \id \).
-- **The permutation representation of \( S_n \).** \( V = F^n \) and \( \rho(\sigma)\e_i = \e_{\sigma(i)} \), extended linearly (@thm-linear-map-from-any-basis). Then \( \rho(\sigma)\rho(\tau)\e_i = \rho(\sigma)\e_{\tau(i)} = \e_{\sigma(\tau(i))} = \rho(\sigma\tau)\e_i \), where the last step uses that \( \sigma\tau \) means "first \( \tau \), then \( \sigma \)". So \( \rho \) is a homomorphism, and each \( \rho(\sigma) \) is invertible with inverse \( \rho(\sigma^{-1}) \). The matrix of \( \rho(\sigma) \) in the standard basis is the permutation matrix \( \P_\sigma \) of @def-permutation-matrix. The same recipe works for any subgroup of \( S_n \).
+- **The permutation representation of \( S_n \).** \( V = F^n \) and \( \rho(\sigma)\cvec{e}_i = \cvec{e}_{\sigma(i)} \), extended linearly (@thm-linear-map-from-any-basis). Then \( \rho(\sigma)\rho(\tau)\cvec{e}_i = \rho(\sigma)\cvec{e}_{\tau(i)} = \cvec{e}_{\sigma(\tau(i))} = \rho(\sigma\tau)\cvec{e}_i \), where the last step uses that \( \sigma\tau \) means "first \( \tau \), then \( \sigma \)". So \( \rho \) is a homomorphism, and each \( \rho(\sigma) \) is invertible with inverse \( \rho(\sigma^{-1}) \). The matrix of \( \rho(\sigma) \) in the standard basis is the permutation matrix \( \P_\sigma \) of @def-permutation-matrix. The same recipe works for any subgroup of \( S_n \).
 - **The rotation representation of \( \nZ/n\nZ \) over \( \nR \).** \( V = \nR^2 \) and \( \rho([k]) \) is rotation by \( 2\pi k/n \), with matrix \( \begin{pmatrix} \cos(2\pi k/n) & -\sin(2\pi k/n) \\ \sin(2\pi k/n) & \cos(2\pi k/n)\end{pmatrix} \). Composing rotations adds angles, so \( \rho([k])\rho([l]) = \rho([k+l]) \); and rotating by \( 2\pi n/n = 2\pi \) is the identity, so the recipe does not depend on the representative \( k \). For \( n \ge 3 \) this representation has no invariant line. A line invariant under \( \rho([1]) \) would give that matrix a real eigenvalue (@prp-one-dimensional-invariant), but with \( c = \cos(2\pi/n) \) and \( s = \sin(2\pi/n) \) its characteristic polynomial is \( x^2 - 2cx + 1 \), of discriminant \( 4c^2 - 4 = -4s^2 \), which is negative because \( 0 < 2\pi/n < \pi \) forces \( s \ne 0 \) when \( n \ge 3 \). (The quarter-turn case is @exm-rotation-invariant-subspaces.) Section 04 turned this into the standard warning about Schur's lemma over \( \nR \).
 - **The regular representation.** \( V = F[G] \), the group algebra of @def-group-algebra: the free vector space on the set \( G \) (@def-free-vector-space), with basis \( \{\delta_g : g \in G\} \) and multiplication determined by \( \delta_g\delta_h = \delta_{gh} \). Its dimension is \( \lvert G\rvert \). Put \( \rho_{\mathrm{reg}}(g)\delta_h = \delta_{gh} \), extended linearly. Then \( \rho_{\mathrm{reg}}(g)\rho_{\mathrm{reg}}(g')\delta_h = \delta_{gg'h} = \rho_{\mathrm{reg}}(gg')\delta_h \), so \( \rho_{\mathrm{reg}} \) is a homomorphism, and \( \rho_{\mathrm{reg}}(g) \) is invertible with inverse \( \rho_{\mathrm{reg}}(g^{-1}) \). It is faithful: if \( \rho_{\mathrm{reg}}(g) = \id \) then \( \delta_g = \rho_{\mathrm{reg}}(g)\delta_1 = \delta_1 \), so \( g = 1 \) because the \( \delta_h \) are distinct basis vectors. Its degree is \( \lvert G\rvert \).
 
@@ -56,10 +56,10 @@ Having made operators, we ask the question this book always asks of a family of 
 ::: {#def-subrepresentation}
 [Subrepresentation]
 
-Let \( \rho \) be a representation of \( G \) on \( V \). A subspace \( U \subseteq V \) is **\( G \)-invariant** if \( \rho(g)\u \in U \) **for every** \( g \in G \) and every \( \u \in U \). In that case the restrictions \( \rho(g)|_U \) define a representation \( \rho|_U \) of \( G \) on \( U \), the **subrepresentation** of \( \rho \) on \( U \).
+Let \( \rho \) be a representation of \( G \) on \( V \). A subspace \( U \subseteq V \) is **\( G \)-invariant** if \( \rho(g)\elem{u} \in U \) **for every** \( g \in G \) and every \( \elem{u} \in U \). In that case the restrictions \( \rho(g)|_U \) define a representation \( \rho|_U \) of \( G \) on \( U \), the **subrepresentation** of \( \rho \) on \( U \).
 :::
 
-Two checks make this legitimate. First, \( \rho(g)|_U \) really is an operator **on** \( U \), by invariance. Second, it is invertible on \( U \): applying invariance to \( g^{-1} \) gives \( \rho(g)^{-1}U = \rho(g^{-1})U \subseteq U \), so \( \rho(g)|_U \) has a two-sided inverse on \( U \), namely \( \rho(g^{-1})|_U \). Multiplicativity is inherited. The subspaces \( \{\0\} \) and \( V \) are always \( G \)-invariant; we call them the **trivial** invariant subspaces.
+Two checks make this legitimate. First, \( \rho(g)|_U \) really is an operator **on** \( U \), by invariance. Second, it is invertible on \( U \): applying invariance to \( g^{-1} \) gives \( \rho(g)^{-1}U = \rho(g^{-1})U \subseteq U \), so \( \rho(g)|_U \) has a two-sided inverse on \( U \), namely \( \rho(g^{-1})|_U \). Multiplicativity is inherited. The subspaces \( \{\elem{0}\} \) and \( V \) are always \( G \)-invariant; we call them the **trivial** invariant subspaces.
 
 ::: {#def-equivalent-representations}
 [Equivalence of representations]
@@ -76,19 +76,19 @@ Equivalence is what "the same representation written in another basis" means. In
 ::: {#def-irreducible-representation}
 [Irreducible representation]
 
-A representation \( \rho \) of \( G \) on \( V \) is **irreducible** if \( V \ne \{\0\} \) and the only \( G \)-invariant subspaces of \( V \) are \( \{\0\} \) and \( V \). A representation with \( V \ne \{\0\} \) that is not irreducible is **reducible**.
+A representation \( \rho \) of \( G \) on \( V \) is **irreducible** if \( V \ne \{\elem{0}\} \) and the only \( G \)-invariant subspaces of \( V \) are \( \{\elem{0}\} \) and \( V \). A representation with \( V \ne \{\elem{0}\} \) that is not irreducible is **reducible**.
 :::
 
 Read the two clauses separately. The zero space is excluded by decree, exactly as \( 1 \) is excluded from the primes: keeping it would break every statement of the form "every representation is built from irreducible ones". The second clause is the real content.
 
 **Examples and a non-example.**
 
-- Every representation of degree \( 1 \) is irreducible: a one-dimensional space has no subspaces but \( \{\0\} \) and itself.
-- The permutation representation of \( S_3 \) on \( F^3 \) is **reducible** for every \( F \). The line \( L = \Span(\e_1 + \e_2 + \e_3) \) is \( S_3 \)-invariant, since \( \rho(\sigma)(\e_1+\e_2+\e_3) = \e_{\sigma(1)}+\e_{\sigma(2)}+\e_{\sigma(3)} = \e_1+\e_2+\e_3 \), the same three basis vectors in another order. And \( L \ne \{\0\} \), \( L \ne F^3 \).
-- So is the **sum-zero** subspace \( W = \{\x \in F^3 : x_1 + x_2 + x_3 = 0\} \), of dimension \( 2 \): permuting the coordinates of \( \x \) does not change their sum. We will see below that over \( \nC \) the subrepresentation on \( W \) is irreducible; this is the **standard representation** of \( S_3 \).
-- **Non-example by minimal change.** Replace \( S_3 \) by the subgroup \( H = \{\id, (1\ 2)\} \subseteq S_3 \) and keep \( V = F^3 \). Then \( \Span(\e_3) \) is \( H \)-invariant, though it is not \( S_3 \)-invariant. Invariance depends on the whole group, not on one element of it.
+- Every representation of degree \( 1 \) is irreducible: a one-dimensional space has no subspaces but \( \{\elem{0}\} \) and itself.
+- The permutation representation of \( S_3 \) on \( F^3 \) is **reducible** for every \( F \). The line \( L = \Span(\cvec{e}_1 + \cvec{e}_2 + \cvec{e}_3) \) is \( S_3 \)-invariant, since \( \rho(\sigma)(\cvec{e}_1+\cvec{e}_2+\cvec{e}_3) = \cvec{e}_{\sigma(1)}+\cvec{e}_{\sigma(2)}+\cvec{e}_{\sigma(3)} = \cvec{e}_1+\cvec{e}_2+\cvec{e}_3 \), the same three basis vectors in another order. And \( L \ne \{\cvec{0}\} \), \( L \ne F^3 \).
+- So is the **sum-zero** subspace \( W = \{\cvec{x} \in F^3 : x_1 + x_2 + x_3 = 0\} \), of dimension \( 2 \): permuting the coordinates of \( \cvec{x} \) does not change their sum. We will see below that over \( \nC \) the subrepresentation on \( W \) is irreducible; this is the **standard representation** of \( S_3 \).
+- **Non-example by minimal change.** Replace \( S_3 \) by the subgroup \( H = \{\id, (1\ 2)\} \subseteq S_3 \) and keep \( V = F^3 \). Then \( \Span(\cvec{e}_3) \) is \( H \)-invariant, though it is not \( S_3 \)-invariant. Invariance depends on the whole group, not on one element of it.
 
-Finally, the operation that puts representations together. If \( \rho_1, \rho_2 \) are representations of \( G \) on \( V_1, V_2 \), their **direct sum** is the representation \( \rho_1 \oplus \rho_2 \) on \( V_1 \oplus V_2 \) given by \( (\rho_1\oplus\rho_2)(g)(\v_1, \v_2) = (\rho_1(g)\v_1, \rho_2(g)\v_2) \). In a basis adapted to the decomposition its matrix is block diagonal, \( \rho_1(g) \oplus \rho_2(g) \). Conversely, if \( V = U \oplus W \) with both summands \( G \)-invariant, then the map \( U \oplus W \to V \), \( (\u, \w) \mapsto \u + \w \), is an isomorphism intertwining \( \rho|_U \oplus \rho|_W \) with \( \rho \), so \( \rho \cong \rho|_U \oplus \rho|_W \). So "decomposing a representation" and "finding an invariant complement" are the same task.
+Finally, the operation that puts representations together. If \( \rho_1, \rho_2 \) are representations of \( G \) on \( V_1, V_2 \), their **direct sum** is the representation \( \rho_1 \oplus \rho_2 \) on \( V_1 \oplus V_2 \) given by \( (\rho_1\oplus\rho_2)(g)(\elem{v}_1, \elem{v}_2) = (\rho_1(g)\elem{v}_1, \rho_2(g)\elem{v}_2) \). In a basis adapted to the decomposition its matrix is block diagonal, \( \rho_1(g) \oplus \rho_2(g) \). Conversely, if \( V = U \oplus W \) with both summands \( G \)-invariant, then the map \( U \oplus W \to V \), \( (\elem{u}, \elem{w}) \mapsto \elem{u} + \elem{w} \), is an isomorphism intertwining \( \rho|_U \oplus \rho|_W \) with \( \rho \), so \( \rho \cong \rho|_U \oplus \rho|_W \). So "decomposing a representation" and "finding an invariant complement" are the same task.
 
 ## Representations of \( G \) and representations of \( F[G] \)
 
@@ -123,7 +123,7 @@ where the third equality is the homomorphism property of \( \rho \). Hence \( \w
 
 Conversely, let \( \varphi \colon F[G] \to \End(V) \) be an algebra homomorphism, and set \( \rho(g) \coloneqq \varphi(\delta_g) \). Since \( \delta_1 \) is the identity of \( F[G] \) (@def-group-algebra) and \( \id_V \) is the identity of \( \End(V) \), the unital clause of @def-algebra-homomorphism gives \( \varphi(\delta_1) = \id_V \). Then \( \rho(g)\rho(h) = \varphi(\delta_g\delta_h) = \varphi(\delta_{gh}) = \rho(gh) \). In particular \( \rho(g)\rho(g^{-1}) = \varphi(\delta_1) = \id_V \) and likewise in the other order, so each \( \rho(g) \) is invertible and \( \rho \) maps into \( \GL(V) \). Thus \( \rho \) is a representation, and \( \widetilde\rho = \varphi \) because the two agree on the basis \( \{\delta_g\} \) and both are linear. Since also \( \widetilde\rho(\delta_g) = \rho(g) \), the two constructions are mutually inverse, and the assignment is a bijection.
 
-For the last sentence, suppose \( U \) is \( G \)-invariant. For \( a = \sum_g a_g\delta_g \) and \( \u \in U \), each \( \rho(g)\u \) lies in \( U \), and \( U \) is a subspace, so \( \widetilde\rho(a)\u = \sum_g a_g \rho(g)\u \in U \). Conversely, if \( \widetilde\rho(a)U \subseteq U \) for all \( a \), take \( a = \delta_g \). This proves the theorem.
+For the last sentence, suppose \( U \) is \( G \)-invariant. For \( a = \sum_g a_g\delta_g \) and \( \elem{u} \in U \), each \( \rho(g)\elem{u} \) lies in \( U \), and \( U \) is a subspace, so \( \widetilde\rho(a)\elem{u} = \sum_g a_g \rho(g)\elem{u} \in U \). Conversely, if \( \widetilde\rho(a)U \subseteq U \) for all \( a \), take \( a = \delta_g \). This proves the theorem.
 :::
 
 So the two languages are interchangeable, and we use whichever is shorter. A \( G \)-invariant subspace is an \( F[G] \)-invariant subspace; an irreducible representation of \( G \) on \( V \) is exactly a simple \( F[G] \)-space in the sense of @def-simple-module; and a map intertwining two representations of \( G \) is exactly an \( F[G] \)-map in the sense of @def-intertwining-map, since the condition \( S\rho(g) = \rho'(g)S \) for all \( g \) extends by linearity to all of \( F[G] \). In particular Schur's lemma (@thm-schurs-lemma) applies verbatim to irreducible representations of groups, and we use it that way in Section 08.
@@ -170,16 +170,16 @@ Pick **any** projection \( P \) of \( V \) onto \( U \); its kernel is a complem
 :::
 
 ::: {.proof}
-Write \( n = \lvert G\rvert \). By hypothesis and @lem-group-order-invertible, \( n \cdot 1_F \ne 0 \), so the scalar \( \tfrac{1}{n} \coloneqq (n\cdot 1_F)^{-1} \) exists in \( F \). By @thm-complement-exists there is a subspace \( W_0 \) with \( V = U \oplus W_0 \); let \( P \in \Lin{V} \) be the projection onto \( U \) along \( W_0 \) (@thm-projection-direct-sum (b)), so \( \im P = U \) and \( P\u = \u \) for all \( \u \in U \). Define
+Write \( n = \lvert G\rvert \). By hypothesis and @lem-group-order-invertible, \( n \cdot 1_F \ne 0 \), so the scalar \( \tfrac{1}{n} \coloneqq (n\cdot 1_F)^{-1} \) exists in \( F \). By @thm-complement-exists there is a subspace \( W_0 \) with \( V = U \oplus W_0 \); let \( P \in \Lin{V} \) be the projection onto \( U \) along \( W_0 \) (@thm-projection-direct-sum (b)), so \( \im P = U \) and \( P\elem{u} = \elem{u} \) for all \( \elem{u} \in U \). Define
 \[
   P_0 \coloneqq \frac{1}{n}\sum_{g \in G} \rho(g)\, P\, \rho(g)^{-1} \ \in \Lin{V}.
 \]
 
-**Step 1: \( \im P_0 \subseteq U \).** Let \( \v \in V \) and \( g \in G \). Then \( P\rho(g)^{-1}\v \in \im P = U \), and \( U \) is \( G \)-invariant, so \( \rho(g)P\rho(g)^{-1}\v \in U \). A subspace is closed under sums and scalar multiples, so \( P_0\v \in U \).
+**Step 1: \( \im P_0 \subseteq U \).** Let \( \elem{v} \in V \) and \( g \in G \). Then \( P\rho(g)^{-1}\elem{v} \in \im P = U \), and \( U \) is \( G \)-invariant, so \( \rho(g)P\rho(g)^{-1}\elem{v} \in U \). A subspace is closed under sums and scalar multiples, so \( P_0\elem{v} \in U \).
 
-**Step 2: \( P_0\u = \u \) for \( \u \in U \).** Let \( \u \in U \) and \( g \in G \). Since \( U \) is \( G \)-invariant and \( \rho(g)^{-1} = \rho(g^{-1}) \), we have \( \rho(g)^{-1}\u \in U \), so \( P\rho(g)^{-1}\u = \rho(g)^{-1}\u \) and hence \( \rho(g)P\rho(g)^{-1}\u = \u \). Summing over the \( n \) elements of \( G \) gives \( \sum_g \rho(g)P\rho(g)^{-1}\u = (n\cdot 1_F)\u \), and multiplying by \( \tfrac1n \) gives \( P_0\u = \u \).
+**Step 2: \( P_0\elem{u} = \elem{u} \) for \( \elem{u} \in U \).** Let \( \elem{u} \in U \) and \( g \in G \). Since \( U \) is \( G \)-invariant and \( \rho(g)^{-1} = \rho(g^{-1}) \), we have \( \rho(g)^{-1}\elem{u} \in U \), so \( P\rho(g)^{-1}\elem{u} = \rho(g)^{-1}\elem{u} \) and hence \( \rho(g)P\rho(g)^{-1}\elem{u} = \elem{u} \). Summing over the \( n \) elements of \( G \) gives \( \sum_g \rho(g)P\rho(g)^{-1}\elem{u} = (n\cdot 1_F)\elem{u} \), and multiplying by \( \tfrac1n \) gives \( P_0\elem{u} = \elem{u} \).
 
-By Steps 1 and 2, \( P_0\v \in U \) for every \( \v \), and \( P_0 \) fixes \( U \) pointwise; therefore \( P_0^2\v = P_0(P_0\v) = P_0\v \), so \( P_0 \) is a projection (@def-projection-operator) with \( \im P_0 = U \).
+By Steps 1 and 2, \( P_0\elem{v} \in U \) for every \( \elem{v} \), and \( P_0 \) fixes \( U \) pointwise; therefore \( P_0^2\elem{v} = P_0(P_0\elem{v}) = P_0\elem{v} \), so \( P_0 \) is a projection (@def-projection-operator) with \( \im P_0 = U \).
 
 **Step 3: \( P_0 \) commutes with every \( \rho(h) \).** Fix \( h \in G \). Then
 \[
@@ -187,10 +187,10 @@ By Steps 1 and 2, \( P_0\v \in U \) for every \( \v \), and \( P_0 \) fixes \( U
 \]
 using \( \rho(h)\rho(g) = \rho(hg) \) and \( \rho(g)^{-1}\rho(h)^{-1} = (\rho(h)\rho(g))^{-1} = \rho(hg)^{-1} \). The map \( g \mapsto hg \) is a bijection \( G \to G \), with inverse \( g \mapsto h^{-1}g \) by @thm-group-basic-properties, so as \( g \) runs over \( G \) so does \( hg \), and the sum is unchanged: \( \rho(h)P_0\rho(h)^{-1} = P_0 \). Multiplying on the right by \( \rho(h) \) gives \( \rho(h)P_0 = P_0\rho(h) \).
 
-**Step 4: conclusion.** Put \( W \coloneqq \ker P_0 \). By @thm-projection-direct-sum (a), \( V = \im P_0 \oplus \ker P_0 = U \oplus W \). And \( W \) is \( G \)-invariant: if \( P_0\w = \0 \) and \( h \in G \), then by Step 3, \( P_0\rho(h)\w = \rho(h)P_0\w = \0 \), so \( \rho(h)\w \in W \). This proves the theorem.
+**Step 4: conclusion.** Put \( W \coloneqq \ker P_0 \). By @thm-projection-direct-sum (a), \( V = \im P_0 \oplus \ker P_0 = U \oplus W \). And \( W \) is \( G \)-invariant: if \( P_0\elem{w} = \elem{0} \) and \( h \in G \), then by Step 3, \( P_0\rho(h)\elem{w} = \rho(h)P_0\elem{w} = \elem{0} \), so \( \rho(h)\elem{w} \in W \). This proves the theorem.
 :::
 
-Two hypotheses did real work, and it is worth naming where. **Finiteness** of \( G \) is what makes the sum \( \sum_{g} \) a finite sum, hence an operator at all. The condition on the **characteristic** is what makes \( \tfrac1n \) exist, and Step 2 is where it is spent: without the division, the computation in Step 2 gives \( \sum_g \rho(g)P\rho(g)^{-1}\u = (n\cdot 1_F)\u \), which is \( \0 \) for every \( \u \in U \) when \( \operatorname{char} F \) divides \( n \). The unnormalized sum then **annihilates** \( U \) instead of fixing it, and there is nothing to rescue. Both failures are real, not artifacts of the proof.
+Two hypotheses did real work, and it is worth naming where. **Finiteness** of \( G \) is what makes the sum \( \sum_{g} \) a finite sum, hence an operator at all. The condition on the **characteristic** is what makes \( \tfrac1n \) exist, and Step 2 is where it is spent: without the division, the computation in Step 2 gives \( \sum_g \rho(g)P\rho(g)^{-1}\elem{u} = (n\cdot 1_F)\elem{u} \), which is \( \elem{0} \) for every \( \elem{u} \in U \) when \( \operatorname{char} F \) divides \( n \). The unnormalized sum then **annihilates** \( U \) instead of fixing it, and there is nothing to rescue. Both failures are real, not artifacts of the proof.
 
 ::: {#exm-maschke-fails-char-p}
 [Maschke fails when the characteristic divides the order]
@@ -199,19 +199,19 @@ Let \( p \) be a prime, \( F = \nF_p \), \( G = \nZ/p\nZ \) and \( V = \nF_p^2 \
 \[
   \rho([k]) \coloneqq \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix} \in \GL_2(\nF_p).
 \]
-Show that \( \rho \) is a well-defined representation, that \( U = \Span(\e_1) \) is \( G \)-invariant, and that \( U \) has **no** \( G \)-invariant complement.
+Show that \( \rho \) is a well-defined representation, that \( U = \Span(\cvec{e}_1) \) is \( G \)-invariant, and that \( U \) has **no** \( G \)-invariant complement.
 :::
 
 ::: {.solution}
 *Well defined.* The entry \( k \) is read in \( \nF_p \), so the matrix depends only on \( k \) modulo \( p \); and \( \begin{psmallmatrix}1&k\\0&1\end{psmallmatrix}\begin{psmallmatrix}1&l\\0&1\end{psmallmatrix} = \begin{psmallmatrix}1&k+l\\0&1\end{psmallmatrix} \), so \( \rho([k])\rho([l]) = \rho([k]+[l]) \). Each matrix is invertible, with inverse \( \rho([-k]) \). So \( \rho \) is a representation of the additive group \( \nZ/p\nZ \). Here \( \lvert G\rvert = p = \operatorname{char}\nF_p \), so the characteristic **does** divide the order and the hypothesis of @thm-maschke fails.
 
-*The invariant line.* \( \rho([k])\e_1 = \e_1 \) for every \( k \), so \( U = \Span(\e_1) \) is \( G \)-invariant, and \( U \ne \{\0\}, V \).
+*The invariant line.* \( \rho([k])\cvec{e}_1 = \cvec{e}_1 \) for every \( k \), so \( U = \Span(\cvec{e}_1) \) is \( G \)-invariant, and \( U \ne \{\cvec{0}\}, V \).
 
-*No invariant complement.* If \( V = U \oplus W \), then \( \dim W = 2 - 1 = 1 \) by @thm-dimension-formula-subspace-dim, so \( W = \Span(\v) \) for some \( \v = (a, b) \ne \0 \); and \( b \ne 0 \), since \( b = 0 \) would force \( a \ne 0 \) and \( W = \Span(\e_1) = U \), which is not a complement of itself. Suppose \( W \) is \( G \)-invariant. Then \( \rho([1])\v = (a + b,\, b) \) must be a scalar multiple \( \lambda\v = (\lambda a, \lambda b) \). Comparing second coordinates and dividing by \( b \ne 0 \) gives \( \lambda = 1 \); comparing first coordinates then gives \( a + b = a \), so \( b = 0 \), a contradiction. Hence \( U \) has no \( G \)-invariant complement. In fact \( U \) is the **only** non-trivial invariant subspace, so \( V \) is neither irreducible nor a direct sum of irreducibles.
+*No invariant complement.* If \( V = U \oplus W \), then \( \dim W = 2 - 1 = 1 \) by @thm-dimension-formula-subspace-dim, so \( W = \Span(\cvec{v}) \) for some \( \cvec{v} = (a, b) \ne \cvec{0} \); and \( b \ne 0 \), since \( b = 0 \) would force \( a \ne 0 \) and \( W = \Span(\cvec{e}_1) = U \), which is not a complement of itself. Suppose \( W \) is \( G \)-invariant. Then \( \rho([1])\cvec{v} = (a + b,\, b) \) must be a scalar multiple \( \lambda\cvec{v} = (\lambda a, \lambda b) \). Comparing second coordinates and dividing by \( b \ne 0 \) gives \( \lambda = 1 \); comparing first coordinates then gives \( a + b = a \), so \( b = 0 \), a contradiction. Hence \( U \) has no \( G \)-invariant complement. In fact \( U \) is the **only** non-trivial invariant subspace, so \( V \) is neither irreducible nor a direct sum of irreducibles.
 :::
 
 ::: {.warning}
-**Do not drop finiteness either.** Let \( G = \nZ \) (infinite) act on \( \nQ^2 \) by \( \rho(k) = \begin{psmallmatrix}1&k\\0&1\end{psmallmatrix} \) — now well defined, since \( \nZ \) has no relations to respect. The computation just made, with \( b \ne 0 \) in \( \nQ \), again shows \( \Span(\e_1) \) is invariant with no invariant complement, and here the characteristic is \( 0 \). Averaging over \( \nZ \) is not an option: the sum has infinitely many terms.
+**Do not drop finiteness either.** Let \( G = \nZ \) (infinite) act on \( \nQ^2 \) by \( \rho(k) = \begin{psmallmatrix}1&k\\0&1\end{psmallmatrix} \) — now well defined, since \( \nZ \) has no relations to respect. The computation just made, with \( b \ne 0 \) in \( \nQ \), again shows \( \Span(\cvec{e}_1) \) is invariant with no invariant complement, and here the characteristic is \( 0 \). Averaging over \( \nZ \) is not an option: the sum has infinitely many terms.
 :::
 
 Once one invariant complement can always be found, the full decomposition follows by induction.
@@ -227,17 +227,17 @@ with each \( V_i \) a \( G \)-invariant subspace on which the subrepresentation 
 :::
 
 ::: {.proof}
-We argue by strong induction on \( \dim V \ge 1 \) (@thm-strong-induction). If \( \rho \) is irreducible, take \( r = 1 \) and \( V_1 = V \). Otherwise \( V \) has a \( G \)-invariant subspace \( U \) with \( U \ne \{\0\} \) and \( U \ne V \). By @thm-maschke there is a \( G \)-invariant \( W \) with \( V = U \oplus W \), and \( W \ne \{\0\} \) since \( U \ne V \). Both \( \dim U \) and \( \dim W \) are at least \( 1 \), and since \( U \cap W = \{\0\} \) (@thm-direct-sum-criteria) the dimension formula @thm-dimension-formula-subspace-dim gives \( \dim U + \dim W = \dim V \); hence both are smaller than \( \dim V \). The induction hypothesis decomposes \( U \) and \( W \) into irreducible invariant subspaces, and concatenating the two lists decomposes \( V \), because a subspace of \( U \) invariant under \( \rho|_U \) is invariant under \( \rho \). This proves the corollary.
+We argue by strong induction on \( \dim V \ge 1 \) (@thm-strong-induction). If \( \rho \) is irreducible, take \( r = 1 \) and \( V_1 = V \). Otherwise \( V \) has a \( G \)-invariant subspace \( U \) with \( U \ne \{\elem{0}\} \) and \( U \ne V \). By @thm-maschke there is a \( G \)-invariant \( W \) with \( V = U \oplus W \), and \( W \ne \{\elem{0}\} \) since \( U \ne V \). Both \( \dim U \) and \( \dim W \) are at least \( 1 \), and since \( U \cap W = \{\elem{0}\} \) (@thm-direct-sum-criteria) the dimension formula @thm-dimension-formula-subspace-dim gives \( \dim U + \dim W = \dim V \); hence both are smaller than \( \dim V \). The induction hypothesis decomposes \( U \) and \( W \) into irreducible invariant subspaces, and concatenating the two lists decomposes \( V \), because a subspace of \( U \) invariant under \( \rho|_U \) is invariant under \( \rho \). This proves the corollary.
 :::
 
 In the language of Section 03, the corollary says that \( F[G] \) acts semisimply on every representation (@def-semisimple-algebra, @thm-semisimple-iff-sum-of-simples); applied to the regular representation, it says \( F[G] \) is a semisimple algebra. Section 06's structure theorem then applies to \( \nC[G] \), and Section 08 cashes that in.
 
 ::: {.check}
-Where exactly does the proof of @cor-complete-reducibility use that \( V \ne \{\0\} \)?
+Where exactly does the proof of @cor-complete-reducibility use that \( V \ne \{\elem{0}\} \)?
 :::
 
 ::: {.solution}
-In the base of the induction and in the meaning of the conclusion. If \( V = \{\0\} \) it is not irreducible (@def-irreducible-representation excludes the zero space) and it has no non-zero invariant subspace to split off, so neither branch of the argument applies. The usual convention is that \( \{\0\} \) is the empty direct sum, \( r = 0 \); the corollary is stated with \( V \ne \{\0\} \) so that \( r \ge 1 \).
+In the base of the induction and in the meaning of the conclusion. If \( V = \{\elem{0}\} \) it is not irreducible (@def-irreducible-representation excludes the zero space) and it has no non-zero invariant subspace to split off, so neither branch of the argument applies. The usual convention is that \( \{\elem{0}\} \) is the empty direct sum, \( r = 0 \); the corollary is stated with \( V \ne \{\elem{0}\} \) so that \( r \ge 1 \).
 :::
 
 ## Two families worked out
@@ -251,7 +251,7 @@ Let \( G = \nZ/n\nZ \) and \( F = \nC \). Determine all irreducible representati
 :::
 
 ::: {.solution}
-*Every irreducible is one-dimensional.* Let \( \rho \) be a representation of \( G \) on \( V \ne \{\0\} \) over \( \nC \), and set \( A = \rho([1]) \). By @thm-complex-operator-has-eigenvalue, \( A \) has an eigenvector \( \v \ne \0 \), say \( A\v = \lambda\v \). The line \( L = \Span(\v) \) is invariant under \( A \), hence under every power \( A^k = \rho([k]) \), so \( L \) is \( G \)-invariant. If \( \rho \) is irreducible then \( L = V \), so \( \dim V = 1 \). (For abelian \( G \) the algebra \( \nC[G] \) is commutative, since \( \delta_g\delta_h = \delta_{gh} = \delta_{hg} = \delta_h\delta_g \) and multiplication is bilinear; so this is also @cor-abelian-irreducibles-are-lines read through @thm-representations-are-modules-over-the-group-algebra.)
+*Every irreducible is one-dimensional.* Let \( \rho \) be a representation of \( G \) on \( V \ne \{\elem{0}\} \) over \( \nC \), and set \( A = \rho([1]) \). By @thm-complex-operator-has-eigenvalue, \( A \) has an eigenvector \( \elem{v} \ne \elem{0} \), say \( A\elem{v} = \lambda\elem{v} \). The line \( L = \Span(\elem{v}) \) is invariant under \( A \), hence under every power \( A^k = \rho([k]) \), so \( L \) is \( G \)-invariant. If \( \rho \) is irreducible then \( L = V \), so \( \dim V = 1 \). (For abelian \( G \) the algebra \( \nC[G] \) is commutative, since \( \delta_g\delta_h = \delta_{gh} = \delta_{hg} = \delta_h\delta_g \) and multiplication is bilinear; so this is also @cor-abelian-irreducibles-are-lines read through @thm-representations-are-modules-over-the-group-algebra.)
 
 *Listing them.* A one-dimensional representation is a homomorphism \( \chi \colon \nZ/n\nZ \to \nC\setminus\{0\} \), determined by \( z = \chi([1]) \), which must satisfy \( z^n = \chi([n]) = \chi([0]) = 1 \). So \( z \) is an \( n \)-th root of unity, \( z = \omega^k \) with \( \omega = e^{2\pi i/n} \) and \( 0 \le k \le n-1 \) (@exm-roots-of-unity). Conversely each such \( z \) does define a homomorphism \( \chi_k([j]) = \omega^{jk} \): the recipe respects representatives because \( \omega^{n} = 1 \), and \( \omega^{(j+l)k} = \omega^{jk}\omega^{lk} \).
 
@@ -269,13 +269,13 @@ Write down three pairwise inequivalent irreducible complex representations of \(
 ::: {.solution}
 *Trivial and sign.* \( \rho_{\mathrm{triv}}(\sigma) = 1 \) and \( \rho_{\mathrm{sgn}}(\sigma) = \sgn(\sigma) \), both on \( \nC \), both irreducible because their degree is \( 1 \). They are inequivalent: \( \rho_{\mathrm{triv}}((1\ 2)) = 1 \ne -1 = \rho_{\mathrm{sgn}}((1\ 2)) \).
 
-*The standard representation.* Take the permutation representation on \( \nC^3 \) and restrict it to the invariant plane \( W = \{\x : x_1 + x_2 + x_3 = 0\} \). A basis of \( W \) is \( \cB = (\f_1, \f_2) \) with \( \f_1 = \e_1 - \e_2 \) and \( \f_2 = \e_2 - \e_3 \): they lie in \( W \), they are independent, and \( \dim W = 2 \) because \( W \) is the kernel of the surjective functional \( \x \mapsto x_1+x_2+x_3 \) on \( \nC^3 \) (@thm-rank-nullity). Since \( S_3 \) is generated by \( (1\ 2) \) and \( (1\ 2\ 3) \) — every element of \( S_3 \) is a product of transpositions (@thm-transpositions-generate), and \( (1\ 3) = (1\ 2\ 3)(1\ 2) \), \( (2\ 3) = (1\ 2)(1\ 2\ 3) \) — it is enough to record two matrices. With \( \rho(\sigma)\e_i = \e_{\sigma(i)} \):
+*The standard representation.* Take the permutation representation on \( \nC^3 \) and restrict it to the invariant plane \( W = \{\cvec{x} : x_1 + x_2 + x_3 = 0\} \). A basis of \( W \) is \( \cB = (\cvec{f}_1, \cvec{f}_2) \) with \( \cvec{f}_1 = \cvec{e}_1 - \cvec{e}_2 \) and \( \cvec{f}_2 = \cvec{e}_2 - \cvec{e}_3 \): they lie in \( W \), they are independent, and \( \dim W = 2 \) because \( W \) is the kernel of the surjective functional \( \cvec{x} \mapsto x_1+x_2+x_3 \) on \( \nC^3 \) (@thm-rank-nullity). Since \( S_3 \) is generated by \( (1\ 2) \) and \( (1\ 2\ 3) \) — every element of \( S_3 \) is a product of transpositions (@thm-transpositions-generate), and \( (1\ 3) = (1\ 2\ 3)(1\ 2) \), \( (2\ 3) = (1\ 2)(1\ 2\ 3) \) — it is enough to record two matrices. With \( \rho(\sigma)\cvec{e}_i = \cvec{e}_{\sigma(i)} \):
 \[
 \begin{aligned}
-  \rho((1\ 2))\f_1 &= \e_2 - \e_1 = -\f_1, \\
-  \rho((1\ 2))\f_2 &= \e_1 - \e_3 = \f_1 + \f_2, \\
-  \rho((1\ 2\ 3))\f_1 &= \e_2 - \e_3 = \f_2, \\
-  \rho((1\ 2\ 3))\f_2 &= \e_3 - \e_1 = -\f_1 - \f_2 .
+  \rho((1\ 2))\cvec{f}_1 &= \cvec{e}_2 - \cvec{e}_1 = -\cvec{f}_1, \\
+  \rho((1\ 2))\cvec{f}_2 &= \cvec{e}_1 - \cvec{e}_3 = \cvec{f}_1 + \cvec{f}_2, \\
+  \rho((1\ 2\ 3))\cvec{f}_1 &= \cvec{e}_2 - \cvec{e}_3 = \cvec{f}_2, \\
+  \rho((1\ 2\ 3))\cvec{f}_2 &= \cvec{e}_3 - \cvec{e}_1 = -\cvec{f}_1 - \cvec{f}_2 .
 \end{aligned}
 \]
 Writing \( R_\sigma \coloneqq \rho(\sigma)|_W \), the two matrices in the basis \( \cB \) are
@@ -286,7 +286,7 @@ Writing \( R_\sigma \coloneqq \rho(\sigma)|_W \), the two matrices in the basis 
 \]
 The remaining four matrices follow by multiplying: \( \I_2 \) for \( \id \), \( \begin{psmallmatrix}0&-1\\-1&0\end{psmallmatrix} \) for \( (1\ 3) \), \( \begin{psmallmatrix}1&0\\1&-1\end{psmallmatrix} \) for \( (2\ 3) \) and \( \begin{psmallmatrix}-1&1\\-1&0\end{psmallmatrix} \) for \( (1\ 3\ 2) \).
 
-*Irreducibility.* A proper non-zero invariant subspace of the plane \( W \) would be a line \( \Span(\v) \), and \( \v \) would be an eigenvector of **both** displayed matrices. The first has eigenvalues \( -1 \) and \( 1 \), with eigenvectors spanned by \( (1, 0) \) and \( (1, 2) \) respectively. The second has characteristic polynomial \( x^2 + x + 1 \), whose roots are the two primitive cube roots of unity; neither \( (1,0) \) nor \( (1,2) \) is an eigenvector of it, since \( \begin{psmallmatrix}0&-1\\1&-1\end{psmallmatrix}(1,0) = (0,1) \) and \( \begin{psmallmatrix}0&-1\\1&-1\end{psmallmatrix}(1,2) = (-2,-1) \) are not multiples of \( (1,0) \), \( (1,2) \). So there is no common eigenvector, and the standard representation is irreducible.
+*Irreducibility.* A proper non-zero invariant subspace of the plane \( W \) would be a line \( \Span(\cvec{v}) \), and \( \cvec{v} \) would be an eigenvector of **both** displayed matrices. The first has eigenvalues \( -1 \) and \( 1 \), with eigenvectors spanned by \( (1, 0) \) and \( (1, 2) \) respectively. The second has characteristic polynomial \( x^2 + x + 1 \), whose roots are the two primitive cube roots of unity; neither \( (1,0) \) nor \( (1,2) \) is an eigenvector of it, since \( \begin{psmallmatrix}0&-1\\1&-1\end{psmallmatrix}(1,0) = (0,1) \) and \( \begin{psmallmatrix}0&-1\\1&-1\end{psmallmatrix}(1,2) = (-2,-1) \) are not multiples of \( (1,0) \), \( (1,2) \). So there is no common eigenvector, and the standard representation is irreducible.
 
 *Inequivalent.* It has degree \( 2 \), the others degree \( 1 \), and equivalent representations act on spaces of the same dimension.
 
@@ -313,8 +313,8 @@ The degrees satisfy \( 1^2 + 1^2 + 2^2 = 6 = \lvert S_3\rvert \), which is the c
 ::: {.enumerate options="label=(\alph*)"}
 1. A representation is a group homomorphism \( \rho \colon G \to \GL(V) \) with \( V \) finite-dimensional over \( F \), that is, \( \rho(gh) = \rho(g)\rho(h) \) for all \( g, h \in G \) with each \( \rho(g) \) invertible (@def-representation). Free: \( \rho(1) = \id_V \) and \( \rho(g^{-1}) = \rho(g)^{-1} \), by @thm-homomorphism-basic-properties.
 2. If \( G \) is finite, \( F \) is a field with \( \operatorname{char} F \nmid \lvert G\rvert \), \( V \) is finite-dimensional over \( F \) and \( U \subseteq V \) is \( G \)-invariant, then \( U \) has a \( G \)-invariant complement \( W \), so \( V = U \oplus W \) (@thm-maschke).
-3. True. If \( \dim V = 1 \) then \( V \ne \{\0\} \) and the only subspaces of \( V \) are \( \{\0\} \) and \( V \), so in particular the only invariant ones are the trivial ones.
-4. The permutation representation of \( S_3 \) on \( \nC^3 \); the line \( \Span(\e_1+\e_2+\e_3) \) is invariant, as is the sum-zero plane.
+3. True. If \( \dim V = 1 \) then \( V \ne \{\elem{0}\} \) and the only subspaces of \( V \) are \( \{\elem{0}\} \) and \( V \), so in particular the only invariant ones are the trivial ones.
+4. The permutation representation of \( S_3 \) on \( \nC^3 \); the line \( \Span(\cvec{e}_1+\cvec{e}_2+\cvec{e}_3) \) is invariant, as is the sum-zero plane.
 5. It is not well defined: \( [0] = [2] \) in \( \nZ/2\nZ \), but \( 2^0 = 1 \ne 4 = 2^2 \). (Equivalently, a degree-\( 1 \) representation of \( \nZ/2\nZ \) needs \( \rho([1])^2 = 1 \), and the only rational solutions of \( z^2 = 1 \) are \( z = \pm 1 \).)
 :::
 :::
@@ -328,7 +328,7 @@ Determine which of the following are representations. Justify your answer in eac
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( G = \nZ/6\nZ \), \( F = \nC \), \( \rho([k]) = \begin{pmatrix} \omega^k & 0 \\ 0 & \omega^{-k}\end{pmatrix} \) with \( \omega = e^{\pi i/3} \).
-2. \( G = S_3 \), \( F = \nR \), \( \rho(\sigma) = \sgn(\sigma)\,\P_\sigma \), where \( \P_\sigma \) is the permutation matrix with \( \P_\sigma\e_i = \e_{\sigma(i)} \) (@def-permutation-matrix).
+2. \( G = S_3 \), \( F = \nR \), \( \rho(\sigma) = \sgn(\sigma)\,\P_\sigma \), where \( \P_\sigma \) is the permutation matrix with \( \P_\sigma\cvec{e}_i = \cvec{e}_{\sigma(i)} \) (@def-permutation-matrix).
 3. \( G = S_3 \), \( F = \nR \), \( \rho(\sigma) = \P_\sigma\tp \) with \( \P_\sigma \) as in (b).
 4. \( G = \nZ/4\nZ \), \( F = \nR \), \( \rho([k]) = \begin{pmatrix} 1 & 0 \\ 0 & k+1 \end{pmatrix} \).
 :::
@@ -348,43 +348,43 @@ Determine which of the following are representations. Justify your answer in eac
 
 Let \( G \) be a finite group and \( \rho \) a representation of \( G \) on a complex space \( V \) carrying an inner product \( \inner{\cdot}{\cdot} \) (@def-inner-product). Define
 \[
-  \inner{\u}{\v}_G \coloneqq \frac{1}{\lvert G\rvert}\sum_{g \in G} \inner{\rho(g)\u}{\rho(g)\v} .
+  \inner{\elem{u}}{\elem{v}}_G \coloneqq \frac{1}{\lvert G\rvert}\sum_{g \in G} \inner{\rho(g)\elem{u}}{\rho(g)\elem{v}} .
 \]
 Prove that \( \inner{\cdot}{\cdot}_G \) is an inner product on \( V \) and that every \( \rho(g) \) is an isometry for it. Hence give a second proof of @thm-maschke over \( \nC \).
 :::
 
 ::: {.solution}
-*(IP1).* For fixed \( \v \), the map \( \u \mapsto \inner{\rho(g)\u}{\rho(g)\v} \) is linear in \( \u \), being a composition of the linear map \( \rho(g) \) with a slot that is linear by (IP1) for \( \inner{\cdot}{\cdot} \). A sum of linear maps times a scalar is linear.
+*(IP1).* For fixed \( \elem{v} \), the map \( \elem{u} \mapsto \inner{\rho(g)\elem{u}}{\rho(g)\elem{v}} \) is linear in \( \elem{u} \), being a composition of the linear map \( \rho(g) \) with a slot that is linear by (IP1) for \( \inner{\cdot}{\cdot} \). A sum of linear maps times a scalar is linear.
 
-*(IP2).* \( \inner{\v}{\u}_G = \tfrac1{\lvert G\rvert}\sum_g \inner{\rho(g)\v}{\rho(g)\u} = \tfrac1{\lvert G\rvert}\sum_g \conj{\inner{\rho(g)\u}{\rho(g)\v}} = \conj{\inner{\u}{\v}_G} \), since conjugation is additive.
+*(IP2).* \( \inner{\elem{v}}{\elem{u}}_G = \tfrac1{\lvert G\rvert}\sum_g \inner{\rho(g)\elem{v}}{\rho(g)\elem{u}} = \tfrac1{\lvert G\rvert}\sum_g \conj{\inner{\rho(g)\elem{u}}{\rho(g)\elem{v}}} = \conj{\inner{\elem{u}}{\elem{v}}_G} \), since conjugation is additive.
 
-*(IP3).* For \( \v \ne \0 \), each \( \rho(g)\v \ne \0 \) because \( \rho(g) \) is invertible, so each term \( \inner{\rho(g)\v}{\rho(g)\v} \) is \( > 0 \), and \( \lvert G\rvert > 0 \) is a positive real. Hence \( \inner{\v}{\v}_G > 0 \).
+*(IP3).* For \( \elem{v} \ne \elem{0} \), each \( \rho(g)\elem{v} \ne \elem{0} \) because \( \rho(g) \) is invertible, so each term \( \inner{\rho(g)\elem{v}}{\rho(g)\elem{v}} \) is \( > 0 \), and \( \lvert G\rvert > 0 \) is a positive real. Hence \( \inner{\elem{v}}{\elem{v}}_G > 0 \).
 
-*Isometry.* For \( h \in G \), \( \inner{\rho(h)\u}{\rho(h)\v}_G = \tfrac1{\lvert G\rvert}\sum_g \inner{\rho(gh)\u}{\rho(gh)\v} = \inner{\u}{\v}_G \), because \( g \mapsto gh \) is a bijection of \( G \) (@thm-group-basic-properties).
+*Isometry.* For \( h \in G \), \( \inner{\rho(h)\elem{u}}{\rho(h)\elem{v}}_G = \tfrac1{\lvert G\rvert}\sum_g \inner{\rho(gh)\elem{u}}{\rho(gh)\elem{v}} = \inner{\elem{u}}{\elem{v}}_G \), because \( g \mapsto gh \) is a bijection of \( G \) (@thm-group-basic-properties).
 
-*Second proof of Maschke over \( \nC \).* Let \( U \) be \( G \)-invariant and let \( W = U^{\perp} \) be its orthogonal complement for \( \inner{\cdot}{\cdot}_G \). Then \( V = U \oplus W \) by @thm-orthogonal-decomposition. If \( \w \in W \), \( \u \in U \) and \( h \in G \), then, writing \( \u = \rho(h)\bigl(\rho(h)^{-1}\u\bigr) \) and using that \( \rho(h) \) preserves \( \inner{\cdot}{\cdot}_G \),
+*Second proof of Maschke over \( \nC \).* Let \( U \) be \( G \)-invariant and let \( W = U^{\perp} \) be its orthogonal complement for \( \inner{\cdot}{\cdot}_G \). Then \( V = U \oplus W \) by @thm-orthogonal-decomposition. If \( \elem{w} \in W \), \( \elem{u} \in U \) and \( h \in G \), then, writing \( \elem{u} = \rho(h)\bigl(\rho(h)^{-1}\elem{u}\bigr) \) and using that \( \rho(h) \) preserves \( \inner{\cdot}{\cdot}_G \),
 \[
-  \inner{\rho(h)\w}{\u}_G = \inner{\rho(h)\w}{\rho(h)\rho(h)^{-1}\u}_G = \inner{\w}{\rho(h)^{-1}\u}_G = 0,
+  \inner{\rho(h)\elem{w}}{\elem{u}}_G = \inner{\rho(h)\elem{w}}{\rho(h)\rho(h)^{-1}\elem{u}}_G = \inner{\elem{w}}{\rho(h)^{-1}\elem{u}}_G = 0,
 \]
-the last step because \( \rho(h)^{-1}\u = \rho(h^{-1})\u \in U \) and \( \w \in U^{\perp} \). So \( \rho(h)\w \in W \), and \( W \) is \( G \)-invariant. Note that this route needs \( F = \nR \) or \( \nC \), where inner products live, whereas @thm-maschke needs only a condition on the characteristic.
+the last step because \( \rho(h)^{-1}\elem{u} = \rho(h^{-1})\elem{u} \in U \) and \( \elem{w} \in U^{\perp} \). So \( \rho(h)\elem{w} \in W \), and \( W \) is \( G \)-invariant. Note that this route needs \( F = \nR \) or \( \nC \), where inner products live, whereas @thm-maschke needs only a condition on the characteristic.
 :::
 
 ::: {#exr-group-representations-b3}
 [B3: Decomposing a permutation representation]
 
-Number the coordinates of \( \nC^3 \) as \( 0, 1, 2 \), as in Chapter 12 §09, and let \( G = \nZ/3\nZ \) act by \( \rho([k]) = \S^k \), where \( \S \) is the cyclic shift, \( \S\x = (x_1, x_2, x_0) \). Check that \( \rho \) is a representation, decompose \( \nC^3 \) into one-dimensional invariant subspaces, and identify each with one of the \( \chi_k \) of @exm-cyclic-irreducibles.
+Number the coordinates of \( \nC^3 \) as \( 0, 1, 2 \), as in Chapter 12 §09, and let \( G = \nZ/3\nZ \) act by \( \rho([k]) = \S^k \), where \( \S \) is the cyclic shift, \( \S\cvec{x} = (x_1, x_2, x_0) \). Check that \( \rho \) is a representation, decompose \( \nC^3 \) into one-dimensional invariant subspaces, and identify each with one of the \( \chi_k \) of @exm-cyclic-irreducibles.
 :::
 
 ::: {.solution}
 *A representation.* Shifting three times restores every entry, so \( \S^3 = \I \), and therefore \( \S^k \) depends only on \( k \) modulo \( 3 \): the recipe is well defined on \( \nZ/3\nZ \). It is multiplicative because \( \S^k\S^l = \S^{k+l} \), and each \( \S^k \) is invertible with inverse \( \S^{3-k} \).
 
-*Decomposition.* Let \( \omega = e^{2\pi i/3} \). By @thm-shift-eigenvectors the vectors \( \f_j = \tfrac{1}{\sqrt3}(1, \omega^{j}, \omega^{2j}) \), \( j = 0, 1, 2 \), satisfy \( \S\f_j = \omega^{j}\f_j \). The three eigenvalues \( 1, \omega, \omega^2 \) are distinct, so the \( \f_j \) are independent (@thm-distinct-eigenvalues-independent), and three independent vectors in \( \nC^3 \) form a basis (@thm-right-size-basis). Hence
+*Decomposition.* Let \( \omega = e^{2\pi i/3} \). By @thm-shift-eigenvectors the vectors \( \cvec{f}_j = \tfrac{1}{\sqrt3}(1, \omega^{j}, \omega^{2j}) \), \( j = 0, 1, 2 \), satisfy \( \S\cvec{f}_j = \omega^{j}\cvec{f}_j \). The three eigenvalues \( 1, \omega, \omega^2 \) are distinct, so the \( \cvec{f}_j \) are independent (@thm-distinct-eigenvalues-independent), and three independent vectors in \( \nC^3 \) form a basis (@thm-right-size-basis). Hence
 \[
-  \nC^3 = \Span(\f_0)\oplus\Span(\f_1)\oplus\Span(\f_2),
+  \nC^3 = \Span(\cvec{f}_0)\oplus\Span(\cvec{f}_1)\oplus\Span(\cvec{f}_2),
 \]
 and each line is invariant under \( \S \), hence under every \( \rho([k]) = \S^k \).
 
-*Identification.* On \( \Span(\f_j) \) the element \( [k] \) acts by the scalar \( \omega^{jk} \), which is exactly \( \chi_j([k]) \) in the notation of @exm-cyclic-irreducibles. So the three summands realize \( \chi_0, \chi_1, \chi_2 \): every irreducible representation of \( \nZ/3\nZ \) occurs exactly once.
+*Identification.* On \( \Span(\cvec{f}_j) \) the element \( [k] \) acts by the scalar \( \omega^{jk} \), which is exactly \( \chi_j([k]) \) in the notation of @exm-cyclic-irreducibles. So the three summands realize \( \chi_0, \chi_1, \chi_2 \): every irreducible representation of \( \nZ/3\nZ \) occurs exactly once.
 :::
 
 ### C. Going deeper
@@ -419,11 +419,11 @@ Let \( G = \nZ/2\nZ \) and \( V = F^2 \), with \( \rho([1]) = \begin{pmatrix} 0 
 :::
 
 ::: {.solution}
-(a) \( \rho([1]) \) swaps the coordinates, so \( \u = (1,1) \) and \( \w = (1,-1) \) satisfy \( \rho([1])\u = \u \) and \( \rho([1])\w = -\w \). Both lines are invariant, since \( \rho([0]) = \I_2 \) as well. The two vectors are independent, because the matrix with columns \( \u, \w \) has determinant \( -2 \ne 0 \) in \( \nQ \); hence \( \Span(\u)\cap\Span(\w) = \{\0\} \) and the sum is direct (@thm-direct-sum-criteria). Its dimension is \( 2 = \dim V \), so \( V = \Span(\u)\oplus\Span(\w) \).
+(a) \( \rho([1]) \) swaps the coordinates, so \( \cvec{u} = (1,1) \) and \( \cvec{w} = (1,-1) \) satisfy \( \rho([1])\cvec{u} = \cvec{u} \) and \( \rho([1])\cvec{w} = -\cvec{w} \). Both lines are invariant, since \( \rho([0]) = \I_2 \) as well. The two vectors are independent, because the matrix with columns \( \cvec{u}, \cvec{w} \) has determinant \( -2 \ne 0 \) in \( \nQ \); hence \( \Span(\cvec{u})\cap\Span(\cvec{w}) = \{\cvec{0}\} \) and the sum is direct (@thm-direct-sum-criteria). Its dimension is \( 2 = \dim V \), so \( V = \Span(\cvec{u})\oplus\Span(\cvec{w}) \).
 
-(b) Over \( \nF_2 \) we have \( -1 = 1 \), so \( \w = \u = (1,1) \) and the two lines coincide. A non-trivial invariant subspace is a line \( \Span((a,b)) \) with \( (a,b) \ne (0,0) \), and invariance requires \( (b,a) = \lambda(a,b) \). Over \( \nF_2 \) the only non-zero scalar is \( \lambda = 1 \), forcing \( a = b \), so \( (a,b) = (1,1) \) and the only non-trivial invariant subspace is \( \Span((1,1)) \). A complement of a line in the plane \( V \) is again a line, and the only invariant line is \( \Span((1,1)) \) itself, which is not a complement of itself. So this invariant subspace has no invariant complement, and \( V \) is not a direct sum of irreducibles. The violated hypothesis is on the characteristic: \( \operatorname{char}\nF_2 = 2 = \lvert G\rvert \).
+(b) Over \( \nF_2 \) we have \( -1 = 1 \), so \( \cvec{w} = \cvec{u} = (1,1) \) and the two lines coincide. A non-trivial invariant subspace is a line \( \Span((a,b)) \) with \( (a,b) \ne (0,0) \), and invariance requires \( (b,a) = \lambda(a,b) \). Over \( \nF_2 \) the only non-zero scalar is \( \lambda = 1 \), forcing \( a = b \), so \( (a,b) = (1,1) \) and the only non-trivial invariant subspace is \( \Span((1,1)) \). A complement of a line in the plane \( V \) is again a line, and the only invariant line is \( \Span((1,1)) \) itself, which is not a complement of itself. So this invariant subspace has no invariant complement, and \( V \) is not a direct sum of irreducibles. The violated hypothesis is on the characteristic: \( \operatorname{char}\nF_2 = 2 = \lvert G\rvert \).
 
-(c) Over \( \nF_3 \), \( -1 = 2 \ne 1 \), so \( \u = (1,1) \) and \( \w = (1,2) \) are again independent, with \( \rho([1])\u = \u \) and \( \rho([1])\w = 2\w = -\w \). Hence \( V = \Span(\u)\oplus\Span(\w) \), each summand of dimension \( 1 \) and so irreducible. Here \( \operatorname{char}\nF_3 = 3 \nmid 2 = \lvert G\rvert \), and @thm-maschke applies.
+(c) Over \( \nF_3 \), \( -1 = 2 \ne 1 \), so \( \cvec{u} = (1,1) \) and \( \cvec{w} = (1,2) \) are again independent, with \( \rho([1])\cvec{u} = \cvec{u} \) and \( \rho([1])\cvec{w} = 2\cvec{w} = -\cvec{w} \). Hence \( V = \Span(\cvec{u})\oplus\Span(\cvec{w}) \), each summand of dimension \( 1 \) and so irreducible. Here \( \operatorname{char}\nF_3 = 3 \nmid 2 = \lvert G\rvert \), and @thm-maschke applies.
 :::
 
 ::: {#exr-group-representations-c3}
@@ -448,7 +448,7 @@ Let \( G \) be a finite group and \( \rho \) a representation of \( G \) on \( V
 \]
 where the fourth equality is @thm-group-basic-properties (3) applied in \( \GL(V) \). So \( \tau \) is a homomorphism into \( \GL(V^{*}) \).
 
-(b) Let \( \varphi \in U^{0} \), \( g \in G \) and \( \u \in U \). By @def-dual-map, \( \bigl(\tau(g)\varphi\bigr)(\u) = \varphi\bigl(\rho(g)^{-1}\u\bigr) \). Since \( \rho(g)^{-1} = \rho(g^{-1}) \) and \( U \) is \( G \)-invariant, \( \rho(g)^{-1}\u \in U \), so the value is \( 0 \). Hence \( \tau(g)\varphi \) annihilates \( U \), that is, \( \tau(g)\varphi \in U^{0} \).
+(b) Let \( \varphi \in U^{0} \), \( g \in G \) and \( \elem{u} \in U \). By @def-dual-map, \( \bigl(\tau(g)\varphi\bigr)(\elem{u}) = \varphi\bigl(\rho(g)^{-1}\elem{u}\bigr) \). Since \( \rho(g)^{-1} = \rho(g^{-1}) \) and \( U \) is \( G \)-invariant, \( \rho(g)^{-1}\elem{u} \in U \), so the value is \( 0 \). Hence \( \tau(g)\varphi \) annihilates \( U \), that is, \( \tau(g)\varphi \in U^{0} \).
 
-(c) Suppose \( \tau \) is irreducible. Then \( V^{*} \ne \{\0\} \), so \( V \ne \{\0\} \) by @cor-dimension-dual-space. Let \( U \) be a \( G \)-invariant subspace of \( V \) with \( U \ne \{\0\} \) and \( U \ne V \). By (b), \( U^{0} \) is \( G \)-invariant, and by @thm-dimension-annihilator, \( \dim U^{0} = \dim V - \dim U \). From \( 0 < \dim U < \dim V \) we get \( 0 < \dim U^{0} < \dim V = \dim V^{*} \), so \( U^{0} \) is a non-trivial invariant subspace of \( V^{*} \), contradicting irreducibility. Hence \( \rho \) has no such \( U \), and \( \rho \) is irreducible.
+(c) Suppose \( \tau \) is irreducible. Then \( V^{*} \ne \{\elem{0}\} \), so \( V \ne \{\elem{0}\} \) by @cor-dimension-dual-space. Let \( U \) be a \( G \)-invariant subspace of \( V \) with \( U \ne \{\elem{0}\} \) and \( U \ne V \). By (b), \( U^{0} \) is \( G \)-invariant, and by @thm-dimension-annihilator, \( \dim U^{0} = \dim V - \dim U \). From \( 0 < \dim U < \dim V \) we get \( 0 < \dim U^{0} < \dim V = \dim V^{*} \), so \( U^{0} \) is a non-trivial invariant subspace of \( V^{*} \), contradicting irreducibility. Hence \( \rho \) has no such \( U \), and \( \rho \) is irreducible.
 :::
