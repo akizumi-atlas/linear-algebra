@@ -21,7 +21,7 @@ This chapter leans on analysis harder than any before it, and the book's practic
 
 Alongside these, the **elementary algebra of limits** is used throughout without further comment: limits respect sums, products and quotients with non-vanishing denominator; sums, products and composites of continuous functions are continuous; and a non-strict inequality survives a limit, so that \( a_k \le M \) for every \( k \) forces \( \lim a_k \le M \). Chapter 10 §09 quoted the same package as its fact (A3). What the list above records is everything beyond that.
 
-Several of these speak of **continuity**, which the book has not needed until now, so fix the meaning here. A function \( f \) defined on a subset of a normed space is **continuous at** \( \x \) when \( \norm{\x_k - \x} \to 0 \) forces \( f(\x_k) \to f(\x) \) for every sequence \( (\x_k) \) in its domain, and **continuous** when it is continuous at every point of its domain. This is the sequential form, matching the way (A3) is stated. Every continuity claim in this chapter is established the same cheap way: by exhibiting a constant \( M \) with \( \lvert f(\x) - f(\y)\rvert \le M\norm{\x - \y} \), which gives the implication at once. §02 proves the first such bound.
+Several of these speak of **continuity**, which the book has not needed until now, so fix the meaning here. A function \( f \) defined on a subset of a normed space is **continuous at** \( \elem{x} \) when \( \norm{\elem{x}_k - \elem{x}} \to 0 \) forces \( f(\elem{x}_k) \to f(\elem{x}) \) for every sequence \( (\elem{x}_k) \) in its domain, and **continuous** when it is continuous at every point of its domain. This is the sequential form, matching the way (A3) is stated. Every continuity claim in this chapter is established the same cheap way: by exhibiting a constant \( M \) with \( \lvert f(\elem{x}) - f(\elem{y})\rvert \le M\norm{\elem{x} - \elem{y}} \), which gives the implication at once. §02 proves the first such bound.
 
 Nothing else analytic enters silently. Where a section needs a fact outside this list — the differentiability of the entries of a matrix-valued function, or the continuous dependence of the roots of a polynomial on its coefficients — it is recorded as an assumption in the same manner, with a counterexample proved where one is available, and never used as a step in a proof that pretends to be self-contained.
 
@@ -44,12 +44,12 @@ The chapter is built on results the book already has. Gathered by source, so tha
 
 - **Norms.** The three axioms, the \( 1 \)-, \( 2 \)- and \( \infty \)-norms with their unit balls drawn, and the test that decides which norms come from an inner product: the parallelogram law. This pays off a promise made in Chapter 11 §01.
 - **All norms agree.** On a finite-dimensional space any two norms are trapped between constant multiples of each other. Compactness enters the book here, and the payoff is that Chapter 10 §10's entrywise convergence is simply *the* convergence, whatever norm one prefers.
-- **Measuring a matrix.** Submultiplicativity, and the operator norm \( \norm{\A} = \max\{\norm{\A\x} : \norm{\x} = 1\} \) induced by a vector norm. Its formulas for \( p = 1, 2, \infty \), including \( \norm{\A}_2 = \sigma_1(\A) \), which is the name Chapter 13 §08 asked for.
+- **Measuring a matrix.** Submultiplicativity, and the operator norm \( \norm{\A} = \max\{\norm{\A\cvec{x}} : \norm{\cvec{x}} = 1\} \) induced by a vector norm. Its formulas for \( p = 1, 2, \infty \), including \( \norm{\A}_2 = \sigma_1(\A) \), which is the name Chapter 13 §08 asked for.
 - **The spectral radius.** \( \rho(\A) \le \norm{\A} \) for every matrix norm, a norm that comes within \( \varepsilon \) of \( \rho(\A) \), and Gelfand's formula \( \rho(\A) = \lim \norm{\A^{k}}^{1/k} \).
 - **Inverting a perturbation of the identity.** The Neumann series, the openness of the invertible matrices, and the first perturbation estimate.
 - **The exponential, with bounds; and derivatives.** \( \norm{e^{\A}} \le e^{\norm{\A}} \), decay when the spectrum sits in the left half plane, and the derivatives of the determinant and of the inverse.
 - **Eigenvalues move continuously.** Continuously as a multiset, and no better: a Jordan block's eigenvalues move like \( \varepsilon^{1/k} \).
-- **How wrong can the answer be?** The condition number \( \kappa(\A) = \norm{\A}\norm{\A^{-1}} \), what it predicts about solving \( \A\x = \b \), and why the normal equations square it.
+- **How wrong can the answer be?** The condition number \( \kappa(\A) = \norm{\A}\norm{\A^{-1}} \), what it predicts about solving \( \A\cvec{x} = \cvec{b} \), and why the normal equations square it.
 
 ## Named moves
 

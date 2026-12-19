@@ -62,9 +62,9 @@ For (a) there is nothing to do but write down the eigenvalue equation: an eigenv
 :::
 
 ::: {.proof}
-(a) Let \( \lambda \in \spec(\A) \) and let \( \x \ne \0 \) with \( \A\x = \lambda\x \). Then \( \norm{\A\x} = \lvert\lambda\rvert\,\norm{\x} \) by homogeneity, while \( \norm{\A\x} \le \norm{\A}\norm{\x} \) by @thm-operator-norm-properties (a). Since \( \x \ne \0 \) we have \( \norm{\x} > 0 \) and may divide, giving \( \lvert\lambda\rvert \le \norm{\A} \). This holds for every eigenvalue, so it holds for the largest modulus.
+(a) Let \( \lambda \in \spec(\A) \) and let \( \cvec{x} \ne \cvec{0} \) with \( \A\cvec{x} = \lambda\cvec{x} \). Then \( \norm{\A\cvec{x}} = \lvert\lambda\rvert\,\norm{\cvec{x}} \) by homogeneity, while \( \norm{\A\cvec{x}} \le \norm{\A}\norm{\cvec{x}} \) by @thm-operator-norm-properties (a). Since \( \cvec{x} \ne \cvec{0} \) we have \( \norm{\cvec{x}} > 0 \) and may divide, giving \( \lvert\lambda\rvert \le \norm{\A} \). This holds for every eigenvalue, so it holds for the largest modulus.
 
-(b) Let \( \lambda \) and \( \x \) be as above, and let \( \X \in M_n(\nC) \) be the matrix all of whose \( n \) columns equal \( \x \). Then \( \X \ne 0 \), so \( \norm{\X} > 0 \). Computing column by column, \( \A\X \) has every column equal to \( \A\x = \lambda\x \), that is,
+(b) Let \( \lambda \) and \( \cvec{x} \) be as above, and let \( \X \in M_n(\nC) \) be the matrix all of whose \( n \) columns equal \( \cvec{x} \). Then \( \X \ne 0 \), so \( \norm{\X} > 0 \). Computing column by column, \( \A\X \) has every column equal to \( \A\cvec{x} = \lambda\cvec{x} \), that is,
 
 \[
 \A\X = \lambda\X .
@@ -101,7 +101,7 @@ The first two are operator norms (@thm-operator-norm-formulas (a), (b)), so @thm
 :::
 
 ::: {.remark}
-The bound \( \rho(\A) \le \norm{\A}_2 = \sigma_1(\A) \) is the same crude inequality \( \lvert\lambda\rvert \le \sigma_1 \) that Chapter 13 §08 obtained directly from \( \A\x = \lambda\x \). It is now one instance of a general principle rather than an isolated computation, and @thm-spectral-radius-le-norm (a) is that computation with the norm left unnamed.
+The bound \( \rho(\A) \le \norm{\A}_2 = \sigma_1(\A) \) is the same crude inequality \( \lvert\lambda\rvert \le \sigma_1 \) that Chapter 13 §08 obtained directly from \( \A\cvec{x} = \lambda\cvec{x} \). It is now one instance of a general principle rather than an isolated computation, and @thm-spectral-radius-le-norm (a) is that computation with the norm left unnamed.
 :::
 
 ::: {#exm-cheap-spectral-bound}
@@ -113,7 +113,7 @@ Let \( \A = \tfrac{1}{10}\begin{pmatrix} 2 & 5 & 1 \\ 3 & 1 & 4 \\ 1 & 2 & 5 \en
 ::: {.solution}
 Every row of \( \A \) sums to \( \tfrac{8}{10} = \tfrac45 \), so \( \norm{\A}_{\infty} = \tfrac45 \) by @thm-operator-norm-formulas (b), and \( \rho(\A) \le \tfrac45 \) by @cor-spectral-radius-row-column-bound. Since \( \tfrac45 < 1 \), every eigenvalue has modulus less than \( 1 \) and \( \A^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero. No characteristic polynomial was computed.
 
-The column sums are \( \tfrac{6}{10} \), \( \tfrac{8}{10} \) and \( 1 \), so \( \norm{\A}_1 = 1 \) and the column bound gives nothing. It is worth computing both and keeping the smaller. In fact \( \rho(\A) = \tfrac45 \) exactly, because the constant row sums make \( \1 \) an eigenvector with eigenvalue \( \tfrac45 \), so the row bound here is attained.
+The column sums are \( \tfrac{6}{10} \), \( \tfrac{8}{10} \) and \( 1 \), so \( \norm{\A}_1 = 1 \) and the column bound gives nothing. It is worth computing both and keeping the smaller. In fact \( \rho(\A) = \tfrac45 \) exactly, because the constant row sums make \( \cvec{1} \) an eigenvector with eigenvalue \( \tfrac45 \), so the row bound here is attained.
 :::
 
 ::: {.check}
@@ -158,18 +158,18 @@ So \( \T_t \) is again upper triangular with the same diagonal \( \lambda_1, \do
 
 Choose \( t = \max\bigl(1,\ (n-1)M/\varepsilon\bigr) \). Then every absolute row sum of \( \T_t \) is at most \( \rho(\A) + \varepsilon \), so \( \norm{\T_t}_{\infty} \le \rho(\A) + \varepsilon \) by @thm-operator-norm-formulas (b).
 
-Now define, for \( \x \in \nC^n \),
+Now define, for \( \cvec{x} \in \nC^n \),
 
 \[
-\norm{\x}_t \coloneqq \norm{\D_t\U^{*}\x}_{\infty} .
+\norm{\cvec{x}}_t \coloneqq \norm{\D_t\U^{*}\cvec{x}}_{\infty} .
 \]
 
-This is a norm: it is non-negative, homogeneous and subadditive because \( \norm{\cdot}_{\infty} \) is and \( \x \mapsto \D_t\U^{*}\x \) is linear, and it vanishes only at \( \x = \0 \) because \( \D_t\U^{*} \) is invertible.
+This is a norm: it is non-negative, homogeneous and subadditive because \( \norm{\cdot}_{\infty} \) is and \( \cvec{x} \mapsto \D_t\U^{*}\cvec{x} \) is linear, and it vanishes only at \( \cvec{x} = \cvec{0} \) because \( \D_t\U^{*} \) is invertible.
 
-It remains to compute the induced operator norm. Put \( \Q = \D_t\U^{*} \), so \( \norm{\x}_t = \norm{\Q\x}_{\infty} \). As \( \x \) runs over \( \{\norm{\x}_t = 1\} \), the vector \( \y = \Q\x \) runs over \( \{\norm{\y}_{\infty} = 1\} \), since \( \Q \) is a bijection. Moreover \( \Q\A\Q^{-1} = \D_t\U^{*}\A\U\D_t^{-1} = \D_t\T\D_t^{-1} = \T_t \), so
+It remains to compute the induced operator norm. Put \( \Q = \D_t\U^{*} \), so \( \norm{\cvec{x}}_t = \norm{\Q\cvec{x}}_{\infty} \). As \( \cvec{x} \) runs over \( \{\norm{\cvec{x}}_t = 1\} \), the vector \( \cvec{y} = \Q\cvec{x} \) runs over \( \{\norm{\cvec{y}}_{\infty} = 1\} \), since \( \Q \) is a bijection. Moreover \( \Q\A\Q^{-1} = \D_t\U^{*}\A\U\D_t^{-1} = \D_t\T\D_t^{-1} = \T_t \), so
 
 \[
-\norm{\A\x}_t = \norm{\Q\A\x}_{\infty} = \norm{\T_t\,\y}_{\infty} .
+\norm{\A\cvec{x}}_t = \norm{\Q\A\cvec{x}}_{\infty} = \norm{\T_t\,\cvec{y}}_{\infty} .
 \]
 
 Taking maxima over the two matching sets gives \( \norm{\A}_t = \norm{\T_t}_{\infty} \le \rho(\A) + \varepsilon \). The lower bound \( \rho(\A) \le \norm{\A}_t \) is @thm-spectral-radius-le-norm (a). This proves the theorem.
@@ -441,7 +441,7 @@ Let \( \A \in M_n(\nC) \).
 ::: {.solution}
 (a) \( (\imp) \) If \( \rho(\A) = 0 \) then every eigenvalue is \( 0 \), so \( p_{\A}(x) = x^{n} \) because \( p_{\A} \) is monic of degree \( n \) and splits over \( \nC \) with all roots \( 0 \) (@thm-fundamental-theorem-of-algebra). By the Cayley–Hamilton theorem (@thm-cayley-hamilton), \( \A^{n} = p_{\A}(\A) = 0 \), so \( \A \) is nilpotent (@def-nilpotent).
 
-\( (\impby) \) If \( \A^{d} = 0 \) and \( \A\x = \lambda\x \) with \( \x \ne \0 \), then \( \0 = \A^{d}\x = \lambda^{d}\x \), so \( \lambda^{d} = 0 \) and \( \lambda = 0 \). Hence \( \spec(\A) = \{0\} \) and \( \rho(\A) = 0 \).
+\( (\impby) \) If \( \A^{d} = 0 \) and \( \A\cvec{x} = \lambda\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \), then \( \cvec{0} = \A^{d}\cvec{x} = \lambda^{d}\cvec{x} \), so \( \lambda^{d} = 0 \) and \( \lambda = 0 \). Hence \( \spec(\A) = \{0\} \) and \( \rho(\A) = 0 \).
 
 (b) By @thm-gelfand the limit is \( \rho(\A) = 0 \). Directly for \( \A = \J_n(0) \): \( \A^{k} = 0 \) for \( k \ge n \), so \( \norm{\A^{k}}^{1/k} = 0 \) for all \( k \ge n \), and the sequence is eventually constant at \( 0 \).
 
