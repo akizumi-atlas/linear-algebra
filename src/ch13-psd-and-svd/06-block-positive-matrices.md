@@ -23,9 +23,9 @@ with \( \A \) and \( \C \) Hermitian and \( \B \) unrestricted, and we write it 
 Two necessary conditions for positivity are immediate. The vectors of \( F^{k+l} \) whose last \( l \) coordinates vanish form a copy of \( F^k \), and on them the quadratic form of \( \M \) is the quadratic form of \( \A \):
 
 \[
-\begin{pmatrix} \x \\ \0 \end{pmatrix}^{*}\M\begin{pmatrix} \x \\ \0 \end{pmatrix} = \x^{*}\A\x ,
+\begin{pmatrix} \cvec{x} \\ \cvec{0} \end{pmatrix}^{*}\M\begin{pmatrix} \cvec{x} \\ \cvec{0} \end{pmatrix} = \cvec{x}^{*}\A\cvec{x} ,
 \qquad
-\begin{pmatrix} \0 \\ \y \end{pmatrix}^{*}\M\begin{pmatrix} \0 \\ \y \end{pmatrix} = \y^{*}\C\y .
+\begin{pmatrix} \cvec{0} \\ \cvec{y} \end{pmatrix}^{*}\M\begin{pmatrix} \cvec{0} \\ \cvec{y} \end{pmatrix} = \cvec{y}^{*}\C\cvec{y} .
 \]
 
 So \( \M \succeq 0 \) forces \( \A \succeq 0 \) and \( \C \succeq 0 \). This is the statement that a principal submatrix of a positive semidefinite matrix is positive semidefinite, used already in the proof of @thm-psd-characterizations, here for the two index blocks \( \{1, \dots, k\} \) and \( \{k+1, \dots, k+l\} \).
@@ -75,7 +75,7 @@ Everything is one congruence. Chapter 8's block elimination clears \( \B \) and 
 :::
 
 ::: {.proof}
-(a) Let \( \x \in F^k \) and put \( \v = (\x, \0) \in F^{k+l} \). By @thm-block-multiplication, \( \M\v = (\A\x, \B^{*}\x) \), and hence \( \v^{*}\M\v = \x^{*}\A\x \). If \( \M \succeq 0 \), the left side is \( \ge 0 \) for every \( \x \), so \( \A \succeq 0 \); if \( \M \succ 0 \), then \( \x \ne \0 \) forces \( \v \ne \0 \) and the left side is \( > 0 \), so \( \A \succ 0 \). The same argument with \( \v = (\0, \y) \) gives the statements for \( \C \).
+(a) Let \( \cvec{x} \in F^k \) and put \( \cvec{v} = (\cvec{x}, \cvec{0}) \in F^{k+l} \). By @thm-block-multiplication, \( \M\cvec{v} = (\A\cvec{x}, \B^{*}\cvec{x}) \), and hence \( \cvec{v}^{*}\M\cvec{v} = \cvec{x}^{*}\A\cvec{x} \). If \( \M \succeq 0 \), the left side is \( \ge 0 \) for every \( \cvec{x} \), so \( \A \succeq 0 \); if \( \M \succ 0 \), then \( \cvec{x} \ne \cvec{0} \) forces \( \cvec{v} \ne \cvec{0} \) and the left side is \( > 0 \), so \( \A \succ 0 \). The same argument with \( \cvec{v} = (\cvec{0}, \cvec{y}) \) gives the statements for \( \C \).
 
 (b) Since \( \A \succ 0 \), every eigenvalue of \( \A \) is positive (@thm-pd-characterizations (b)), so \( 0 \notin \spec(\A) \) and \( \A \) is invertible (@thm-invertible-tfae-eigen). Also \( (\A^{-1})^{*} = (\A^{*})^{-1} = \A^{-1} \), so
 
@@ -103,10 +103,10 @@ the second because \( \A^{-1} \) is Hermitian. By @thm-block-triangular-inverse,
 \tag{$\ast$}
 \]
 
-Write \( \N = \A \oplus (\M/\A) \) for that block diagonal matrix. For \( \y = (\y_1, \y_2) \in F^k \times F^l \),
+Write \( \N = \A \oplus (\M/\A) \) for that block diagonal matrix. For \( \cvec{y} = (\cvec{y}_1, \cvec{y}_2) \in F^k \times F^l \),
 
 \[
-\y^{*}\N\y = \y_1^{*}\A\y_1 + \y_2^{*}(\M/\A)\y_2 . \tag{$\dagger$}
+\cvec{y}^{*}\N\cvec{y} = \cvec{y}_1^{*}\A\cvec{y}_1 + \cvec{y}_2^{*}(\M/\A)\cvec{y}_2 . \tag{$\dagger$}
 \]
 
 ::: {.claim}
@@ -114,7 +114,7 @@ Given \( \A \succ 0 \): \( \N \succ 0 \) if and only if \( \M/\A \succ 0 \), and
 :::
 
 ::: {.proof}
-Taking \( \y_1 = \0 \) in \( (\dagger) \) shows that positivity of \( \N \), weak or strict, passes to \( \M/\A \), since \( \y_2 \ne \0 \) forces \( \y \ne \0 \). Conversely, suppose \( \M/\A \succeq 0 \); then both terms of \( (\dagger) \) are \( \ge 0 \), so \( \N \succeq 0 \). If moreover \( \M/\A \succ 0 \), then for \( \y \ne \0 \) at least one of \( \y_1 \), \( \y_2 \) is non-zero, so at least one term of \( (\dagger) \) is \( > 0 \) while the other is \( \ge 0 \); hence \( \N \succ 0 \).
+Taking \( \cvec{y}_1 = \cvec{0} \) in \( (\dagger) \) shows that positivity of \( \N \), weak or strict, passes to \( \M/\A \), since \( \cvec{y}_2 \ne \cvec{0} \) forces \( \cvec{y} \ne \cvec{0} \). Conversely, suppose \( \M/\A \succeq 0 \); then both terms of \( (\dagger) \) are \( \ge 0 \), so \( \N \succeq 0 \). If moreover \( \M/\A \succ 0 \), then for \( \cvec{y} \ne \cvec{0} \) at least one of \( \cvec{y}_1 \), \( \cvec{y}_2 \) is non-zero, so at least one term of \( (\dagger) \) is \( > 0 \) while the other is \( \ge 0 \); hence \( \N \succ 0 \).
 :::
 
 Finally \( \S \) is invertible, so @prp-congruence-positivity (b) gives \( \M \succ 0 \) if and only if \( \S^{*}\M\S = \N \succ 0 \). For the weak version, @prp-congruence-positivity (a) applied to \( \S \) turns \( \M \succeq 0 \) into \( \N \succeq 0 \), and applied to \( \S^{-1} \), together with \( (\S^{-1})^{*}\N\S^{-1} = \M \), turns \( \N \succeq 0 \) back into \( \M \succeq 0 \). Combining with the claim proves (b).
@@ -130,7 +130,7 @@ which is the form in which we use it below.
 
 Chapter 8 closed its treatment of Schur complements by observing that when \( \M \) is real symmetric the complement \( \M/\A \) is symmetric again, and promising that "Chapter 13 uses Schur complements to test whether \( \M \) is positive definite one block at a time". @thm-block-psd-schur is that test, and part (b) says exactly what the promise says: once the corner block \( \A \) is known to be positive definite, the whole of \( \M \) is positive definite precisely when the smaller matrix \( \M/\A \) is. A question about \( k + l \) coordinates has become a question about \( l \) of them.
 
-It also finishes what Section 1 started. There, in the induction proving Sylvester's criterion, the matrix was split with \( k = n-1 \) and \( l = 1 \); the shear \( \S \) was the matrix above with the column \( \b \) in place of \( \B \); and the congruence came out as \( \S^{*}\A\S = \A' \oplus (s) \) with the single number \( s = d - \b^{*}\A'^{-1}\b \) in the corner. That section promised that Section 6 would replace the scalar by a block. The scalar has become \( \M/\A \), and the argument is word for word the same one.
+It also finishes what Section 1 started. There, in the induction proving Sylvester's criterion, the matrix was split with \( k = n-1 \) and \( l = 1 \); the shear \( \S \) was the matrix above with the column \( \cvec{b} \) in place of \( \B \); and the congruence came out as \( \S^{*}\A\S = \A' \oplus (s) \) with the single number \( s = d - \cvec{b}^{*}\A'^{-1}\cvec{b} \) in the corner. That section promised that Section 6 would replace the scalar by a block. The scalar has become \( \M/\A \), and the argument is word for word the same one.
 
 ::: {#exm-block-test-four-by-four}
 [A \( 4 \times 4 \) Tested in \( 2 \times 2 \) Blocks]
@@ -179,7 +179,7 @@ For \( \M' \), with \( \C' = \begin{psmallmatrix} 2 & 0 \\ 0 & 2\end{psmallmatri
 
 whose determinant is \( -1 \). So \( \M'/\A \) is not even positive semidefinite, and \( \M' \) is not positive definite.
 
-*Step 4: the witness.* The congruence \( (\ast) \) turns a bad vector for \( \M'/\A \) into a bad vector for \( \M' \). Here \( \y_2 = (1, 1) \) gives \( \y_2\tp(\M'/\A)\y_2 = 1 - 1 - 1 + 0 = -1 \), so \( \y = (0, 0, 1, 1) \) satisfies \( \y\tp(\S\tp\M'\S)\y = -1 \), and \( \x = \S\y \) satisfies \( \x\tp\M'\x = -1 \). Since \( -\A^{-1}\B = \begin{psmallmatrix} 0 & 1 \\ -1 & -2\end{psmallmatrix} \), we get \( \x = (1, -3, 1, 1) \). Checking directly, \( \M'\x = (0, 0, 0, -1) \) and \( \x\tp(\M'\x) = 0 + 0 + 0 - 1 = -1 \).
+*Step 4: the witness.* The congruence \( (\ast) \) turns a bad vector for \( \M'/\A \) into a bad vector for \( \M' \). Here \( \cvec{y}_2 = (1, 1) \) gives \( \cvec{y}_2\tp(\M'/\A)\cvec{y}_2 = 1 - 1 - 1 + 0 = -1 \), so \( \cvec{y} = (0, 0, 1, 1) \) satisfies \( \cvec{y}\tp(\S\tp\M'\S)\cvec{y} = -1 \), and \( \cvec{x} = \S\cvec{y} \) satisfies \( \cvec{x}\tp\M'\cvec{x} = -1 \). Since \( -\A^{-1}\B = \begin{psmallmatrix} 0 & 1 \\ -1 & -2\end{psmallmatrix} \), we get \( \cvec{x} = (1, -3, 1, 1) \). Checking directly, \( \M'\cvec{x} = (0, 0, 0, -1) \) and \( \cvec{x}\tp(\M'\cvec{x}) = 0 + 0 + 0 - 1 = -1 \).
 :::
 
 One \( 2 \times 2 \) inverse and one \( 2 \times 2 \) product replaced four leading principal minors of a \( 4 \times 4 \) matrix. And when the answer is "no", the congruence hands back an explicit vector, which a determinant test never does.
@@ -285,9 +285,9 @@ The matrix \( \A^{-1} \) is positive definite. Indeed the eigenvalues of \( \A \
 
 with equality if and only if \( \B^{*}\A^{-1}\B = 0 \).
 
-It remains to see that \( \B^{*}\A^{-1}\B = 0 \) holds only for \( \B = 0 \). Let \( \R = (\A^{1/2})^{-1} \), a Hermitian matrix with \( \R^2 = \A^{-1} \), as in the proof of @lem-det-psd-increment. Then \( \B^{*}\A^{-1}\B = (\R\B)^{*}(\R\B) \), whose \( (j, j) \) entry is the squared norm of the \( j \)-th column of \( \R\B \). If the whole matrix is \( 0 \), every column of \( \R\B \) is \( \0 \), so \( \R\B = 0 \) and \( \B = \A^{1/2}(\R\B) = 0 \). The converse is clear.
+It remains to see that \( \B^{*}\A^{-1}\B = 0 \) holds only for \( \B = 0 \). Let \( \R = (\A^{1/2})^{-1} \), a Hermitian matrix with \( \R^2 = \A^{-1} \), as in the proof of @lem-det-psd-increment. Then \( \B^{*}\A^{-1}\B = (\R\B)^{*}(\R\B) \), whose \( (j, j) \) entry is the squared norm of the \( j \)-th column of \( \R\B \). If the whole matrix is \( 0 \), every column of \( \R\B \) is \( \cvec{0} \), so \( \R\B = 0 \) and \( \B = \A^{1/2}(\R\B) = 0 \). The converse is clear.
 
-*Case 2: \( \M \succeq 0 \).* For real \( t > 0 \) the matrix \( \M + t\I_{k+l} \) is Hermitian with \( \v^{*}(\M + t\I)\v = \v^{*}\M\v + t\norm{\v}^2 > 0 \) for \( \v \ne \0 \), so \( \M + t\I \succ 0 \). Its blocks are \( \A + t\I_k \), \( \B \) and \( \C + t\I_l \), so Case 1 gives
+*Case 2: \( \M \succeq 0 \).* For real \( t > 0 \) the matrix \( \M + t\I_{k+l} \) is Hermitian with \( \cvec{v}^{*}(\M + t\I)\cvec{v} = \cvec{v}^{*}\M\cvec{v} + t\norm{\cvec{v}}^2 > 0 \) for \( \cvec{v} \ne \cvec{0} \), so \( \M + t\I \succ 0 \). Its blocks are \( \A + t\I_k \), \( \B \) and \( \C + t\I_l \), so Case 1 gives
 
 \[
 \det(\M + t\I) \le \det(\A + t\I_k)\cdot\det(\C + t\I_l)
@@ -309,16 +309,16 @@ The inequality says that for a positive matrix the off-diagonal blocks are a lia
 \det \A \le a_{11}a_{22}\cdots a_{nn} ,
 \]
 with equality if and only if \( \A \) is diagonal or some \( a_{ii} = 0 \).
-2. Let \( \B \in M_n(F) \) have columns \( \b_1, \dots, \b_n \). Then
+2. Let \( \B \in M_n(F) \) have columns \( \cvec{b}_1, \dots, \cvec{b}_n \). Then
 \[
-\lvert\det \B\rvert \le \norm{\b_1}\,\norm{\b_2}\cdots\norm{\b_n} ,
+\lvert\det \B\rvert \le \norm{\cvec{b}_1}\,\norm{\cvec{b}_2}\cdots\norm{\cvec{b}_n} ,
 \]
-with equality if and only if the columns are pairwise orthogonal or some column is \( \0 \).
+with equality if and only if the columns are pairwise orthogonal or some column is \( \cvec{0} \).
 :::
 :::
 
 ::: {.idea}
-Part (a) is Fischer's inequality with \( k = 1 \), applied again and again: peel off the first row and column, bound \( \det \A \) by \( a_{11}\det \A' \), and induct on the size. Part (b) is part (a) for the Gram matrix \( \A = \B^{*}\B \), whose diagonal entries are the squared lengths \( \norm{\b_j}^2 \) and whose determinant is \( \lvert\det \B\rvert^2 \). The equality conditions transfer along the same dictionary: \( \A \) diagonal says the columns of \( \B \) are orthogonal, and \( a_{jj} = 0 \) says \( \b_j = \0 \).
+Part (a) is Fischer's inequality with \( k = 1 \), applied again and again: peel off the first row and column, bound \( \det \A \) by \( a_{11}\det \A' \), and induct on the size. Part (b) is part (a) for the Gram matrix \( \A = \B^{*}\B \), whose diagonal entries are the squared lengths \( \norm{\cvec{b}_j}^2 \) and whose determinant is \( \lvert\det \B\rvert^2 \). The equality conditions transfer along the same dictionary: \( \A \) diagonal says the columns of \( \B \) are orthogonal, and \( a_{jj} = 0 \) says \( \cvec{b}_j = \cvec{0} \).
 :::
 
 ::: {.proof}
@@ -327,8 +327,8 @@ Part (a) is Fischer's inequality with \( k = 1 \), applied again and again: peel
 Let \( n \ge 2 \) and split \( \A \) with \( k = 1 \):
 
 \[
-\A = \begin{pmatrix} a_{11} & \b^{*} \\ \b & \A' \end{pmatrix},
-\qquad \b \in F^{n-1},\quad \A' \in M_{n-1}(F) ,
+\A = \begin{pmatrix} a_{11} & \cvec{b}^{*} \\ \cvec{b} & \A' \end{pmatrix},
+\qquad \cvec{b} \in F^{n-1},\quad \A' \in M_{n-1}(F) ,
 \]
 
 so that \( \A' \) is the submatrix on rows and columns \( 2, \dots, n \). By @thm-block-psd-schur (a), \( \A' \succeq 0 \), and by @cor-fischer-inequality,
@@ -343,21 +343,21 @@ For equality, suppose first that some \( a_{ii} = 0 \). Fix \( j \ne i \) and pu
 \[
 0 \le \det \A_{I,I} = a_{ii}a_{jj} - \lvert a_{ij}\rvert^2 = -\lvert a_{ij}\rvert^2 ,
 \]
-forcing \( a_{ij} = 0 \); and \( a_{ji} = \conj{a_{ij}} = 0 \) because \( \A \) is Hermitian. As \( j \ne i \) was arbitrary, row \( i \) and column \( i \) of \( \A \) are zero (which is @exr-positive-definite-matrices-c3 (b)) and \( \det \A = 0 \); the right-hand side is \( 0 \) too, so equality holds. If \( \A \) is diagonal, both sides are the product of the diagonal entries. Conversely, suppose equality holds and every \( a_{ii} > 0 \). Then \( \det \A = a_{11}\cdots a_{nn} > 0 \), so \( \A \) is invertible, and a positive semidefinite matrix with no zero eigenvalue is positive definite (@thm-pd-characterizations (b)). Both inequalities in the display are therefore equalities. The first is the equality case of @cor-fischer-inequality for the positive definite \( \A \), so \( \b = \0 \): the first row and column vanish off the diagonal. The second is the equality case of the inductive hypothesis for \( \A' \), whose diagonal entries are positive, so \( \A' \) is diagonal. Hence \( \A \) is diagonal, and the induction is complete.
+forcing \( a_{ij} = 0 \); and \( a_{ji} = \conj{a_{ij}} = 0 \) because \( \A \) is Hermitian. As \( j \ne i \) was arbitrary, row \( i \) and column \( i \) of \( \A \) are zero (which is @exr-positive-definite-matrices-c3 (b)) and \( \det \A = 0 \); the right-hand side is \( 0 \) too, so equality holds. If \( \A \) is diagonal, both sides are the product of the diagonal entries. Conversely, suppose equality holds and every \( a_{ii} > 0 \). Then \( \det \A = a_{11}\cdots a_{nn} > 0 \), so \( \A \) is invertible, and a positive semidefinite matrix with no zero eigenvalue is positive definite (@thm-pd-characterizations (b)). Both inequalities in the display are therefore equalities. The first is the equality case of @cor-fischer-inequality for the positive definite \( \A \), so \( \cvec{b} = \cvec{0} \): the first row and column vanish off the diagonal. The second is the equality case of the inductive hypothesis for \( \A' \), whose diagonal entries are positive, so \( \A' \) is diagonal. Hence \( \A \) is diagonal, and the induction is complete.
 
-(b) Put \( \A = \B^{*}\B \), which is positive semidefinite by @thm-psd-characterizations (c). Its \( (j, j) \) entry is \( \b_j^{*}\b_j = \norm{\b_j}^2 \). By @thm-det-multiplicative, and because \( \det(\B^{*}) = \conj{\det \B} \) — the star transposes, which does not change the determinant (@thm-det-transpose), and conjugates every entry, which conjugates the determinant —
+(b) Put \( \A = \B^{*}\B \), which is positive semidefinite by @thm-psd-characterizations (c). Its \( (j, j) \) entry is \( \cvec{b}_j^{*}\cvec{b}_j = \norm{\cvec{b}_j}^2 \). By @thm-det-multiplicative, and because \( \det(\B^{*}) = \conj{\det \B} \) — the star transposes, which does not change the determinant (@thm-det-transpose), and conjugates every entry, which conjugates the determinant —
 
 \[
 \det \A = \conj{\det \B}\,\det \B = \lvert\det \B\rvert^2 .
 \]
 
-Part (a) now reads \( \lvert\det \B\rvert^2 \le \norm{\b_1}^2\cdots\norm{\b_n}^2 \), and taking non-negative square roots gives the inequality.
+Part (a) now reads \( \lvert\det \B\rvert^2 \le \norm{\cvec{b}_1}^2\cdots\norm{\cvec{b}_n}^2 \), and taking non-negative square roots gives the inequality.
 
-For equality, note that \( a_{jj} = 0 \) says \( \b_j = \0 \), and that \( \A \) is diagonal exactly when \( \inner{\b_j}{\b_i} = a_{ij} = 0 \) for all \( i \ne j \), that is, exactly when the columns are pairwise orthogonal. So the equality condition of (a) translates into the stated one. This proves the theorem.
+For equality, note that \( a_{jj} = 0 \) says \( \cvec{b}_j = \cvec{0} \), and that \( \A \) is diagonal exactly when \( \inner{\cvec{b}_j}{\cvec{b}_i} = a_{ij} = 0 \) for all \( i \ne j \), that is, exactly when the columns are pairwise orthogonal. So the equality condition of (a) translates into the stated one. This proves the theorem.
 :::
 
 ::: {.remark}
-Part (b) has a geometric reading, and it is the reason the inequality is remembered. Over \( \nR \), \( \lvert\det \B\rvert \) is the volume of the parallelepiped with edges \( \b_1, \dots, \b_n \) (@def-parallelepiped-volume), and the right-hand side is the volume of the box with the same edge lengths. So among all parallelepipeds with prescribed edge lengths, the rectangular one has the largest volume, and up to degenerate cases it is the only one. Tilting an edge costs volume.
+Part (b) has a geometric reading, and it is the reason the inequality is remembered. Over \( \nR \), \( \lvert\det \B\rvert \) is the volume of the parallelepiped with edges \( \cvec{b}_1, \dots, \cvec{b}_n \) (@def-parallelepiped-volume), and the right-hand side is the volume of the box with the same edge lengths. So among all parallelepipeds with prescribed edge lengths, the rectangular one has the largest volume, and up to degenerate cases it is the only one. Tilting an edge costs volume.
 :::
 
 \begin{center}
@@ -366,10 +366,10 @@ Part (b) has a geometric reading, and it is the reason the inequality is remembe
     \filldraw[fill=black!10, draw=black, thick] (0,0) -- (2,0) -- (3.5,1) -- (1.5,1) -- cycle;
     \draw[->, very thick] (0,0) -- (2,0);
     \draw[->, very thick] (0,0) -- (1.5,1);
-    \node[lab, below] at (1.0,-0.04) {$\b_1$};
-    \node[lab, above left] at (0.8,0.52) {$\b_2$};
+    \node[lab, below] at (1.0,-0.04) {$\cvec{b}_1$};
+    \node[lab, above left] at (0.8,0.52) {$\cvec{b}_2$};
     \node[lab] at (2.6,0.52) {area $\lvert\det\B\rvert$};
-    \node[lab, right] at (2.05,1.6) {area $\norm{\b_1}\,\norm{\b_2}$};
+    \node[lab, right] at (2.05,1.6) {area $\norm{\cvec{b}_1}\,\norm{\cvec{b}_2}$};
     \node[lab, align=center] at (1.5,-0.66)
       {the shaded parallelogram and the dashed rectangle\\ have the same two edge lengths};
 \end{tikzpicture}
@@ -428,7 +428,7 @@ has \( \det \A = 3 \), while \( a_{11}a_{22}a_{33} = 1\cdot(-1)\cdot(-1) = 1 \).
 
 (c) False. Take \( \A = (0) \), \( \B = (1) \) and \( \C = (1) \), so \( \M = \begin{psmallmatrix} 0 & 1 \\ 1 & 1\end{psmallmatrix} \). Both diagonal blocks are positive semidefinite, but \( \det \M = -1 < 0 \), so \( \M \not\succeq 0 \) by @thm-psd-characterizations (e).
 
-(d) By @thm-hadamard-inequality: for \( \A \succeq 0 \), \( \det \A \le a_{11}\cdots a_{nn} \), and the hypothesis is positive semidefiniteness. For any square \( \B \): \( \lvert\det \B\rvert \le \norm{\b_1}\cdots\norm{\b_n} \) over the columns, with no hypothesis.
+(d) By @thm-hadamard-inequality: for \( \A \succeq 0 \), \( \det \A \le a_{11}\cdots a_{nn} \), and the hypothesis is positive semidefiniteness. For any square \( \B \): \( \lvert\det \B\rvert \le \norm{\cvec{b}_1}\cdots\norm{\cvec{b}_n} \) over the columns, with no hypothesis.
 
 (e) In @cor-fischer-inequality, \( \P = \M/\A \) and \( \Q = \B^{*}\A^{-1}\B \), so that \( \P + \Q = \C \).
 :::
@@ -438,7 +438,7 @@ has \( \det \A = 3 \), while \( a_{11}a_{22}a_{33} = 1\cdot(-1)\cdot(-1) = 1 \).
 :::: {#exr-block-positive-matrices-b1}
 [B1: Definiteness by blocks]
 
-Each matrix below is real symmetric and is displayed with a \( 2, 2 \) partition. Determine whether it is positive definite. Justify your answer, and for any that is not, give a vector \( \x \) with \( \x\tp\M\x < 0 \).
+Each matrix below is real symmetric and is displayed with a \( 2, 2 \) partition. Determine whether it is positive definite. Justify your answer, and for any that is not, give a vector \( \cvec{x} \) with \( \cvec{x}\tp\M\cvec{x} < 0 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \[ \M_1 = \left(\begin{array}{cc|cc} 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & -1 \\ \hline 1 & 1 & 3 & 0 \\ 1 & -1 & 0 & 3\end{array}\right) \]
@@ -457,7 +457,7 @@ In both cases \( \A = \I_2 \succ 0 \) and \( \B = \begin{psmallmatrix} 1 & 1 \\ 
 
 (b) \( \M_2/\A = \begin{psmallmatrix} 2 & 0 \\ 0 & 1\end{psmallmatrix} - \begin{psmallmatrix} 2 & 0 \\ 0 & 2\end{psmallmatrix} = \begin{psmallmatrix} 0 & 0 \\ 0 & -1\end{psmallmatrix} \). This is the matrix of Section 1's warning: its leading principal minors are \( 0 \) and \( 0 \), and yet it is not positive semidefinite. So \( \M_2 \) is not positive definite, and not even positive semidefinite.
 
-For the witness, \( \y_2 = (0, 1) \) gives \( \y_2\tp(\M_2/\A)\y_2 = -1 \). With \( \S = \begin{psmallmatrix} \I_2 & -\B \\ 0 & \I_2\end{psmallmatrix} \) and \( \y = (0, 0, 0, 1) \), the vector \( \x = \S\y = (-1, 1, 0, 1) \) satisfies \( \x\tp\M_2\x = -1 \).
+For the witness, \( \cvec{y}_2 = (0, 1) \) gives \( \cvec{y}_2\tp(\M_2/\A)\cvec{y}_2 = -1 \). With \( \S = \begin{psmallmatrix} \I_2 & -\B \\ 0 & \I_2\end{psmallmatrix} \) and \( \cvec{y} = (0, 0, 0, 1) \), the vector \( \cvec{x} = \S\cvec{y} = (-1, 1, 0, 1) \) satisfies \( \cvec{x}\tp\M_2\cvec{x} = -1 \).
 :::
 
 :::: {#exr-block-positive-matrices-b2}
@@ -505,7 +505,7 @@ Compute \( \H\tp\H \), and deduce \( \lvert\det \H\rvert \) without expanding th
 ::: {.solution}
 (a) The columns are \( (1, 3) \) and \( (2, 4) \), with norms \( \sqrt{10} \) and \( \sqrt{20} \), so the bound is \( \sqrt{200} = 10\sqrt2 \approx 14.14 \). The determinant is \( 4 - 6 = -2 \), so \( \lvert\det \B\rvert = 2 \). The bound is true and very weak, because the columns are far from orthogonal.
 
-(b) Every column of \( \H \) has norm \( 2 \), and any two distinct columns are orthogonal: each of the six pairs agrees in two positions and disagrees in the other two, so the dot product is \( 1 + 1 - 1 - 1 = 0 \). Hence \( \H\tp\H = 4\I_4 \). Taking determinants with @thm-det-multiplicative and @thm-det-transpose, \( (\det \H)^2 = 4^4 = 256 \), so \( \lvert\det \H\rvert = 16 \). This is exactly the Hadamard bound \( \norm{\h_1}\cdots\norm{\h_4} = 2^4 = 16 \), as the equality case of @thm-hadamard-inequality (b) predicts for orthogonal columns.
+(b) Every column of \( \H \) has norm \( 2 \), and any two distinct columns are orthogonal: each of the six pairs agrees in two positions and disagrees in the other two, so the dot product is \( 1 + 1 - 1 - 1 = 0 \). Hence \( \H\tp\H = 4\I_4 \). Taking determinants with @thm-det-multiplicative and @thm-det-transpose, \( (\det \H)^2 = 4^4 = 256 \), so \( \lvert\det \H\rvert = 16 \). This is exactly the Hadamard bound \( \norm{\cvec{h}_1}\cdots\norm{\cvec{h}_4} = 2^4 = 16 \), as the equality case of @thm-hadamard-inequality (b) predicts for orthogonal columns.
 :::
 
 ### C. Going deeper
@@ -514,7 +514,7 @@ Compute \( \H\tp\H \), and deduce \( \lvert\det \H\rvert \) without expanding th
 [C1: A zero corner kills its border]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that if \( \P \succeq 0 \) and \( \x^{*}\P\x = 0 \), then \( \P\x = \0 \).
+1. Prove that if \( \P \succeq 0 \) and \( \cvec{x}^{*}\P\cvec{x} = 0 \), then \( \P\cvec{x} = \cvec{0} \).
 2. Deduce that if \( \M = \begin{psmallmatrix} \A & \B \\ \B^{*} & \C\end{psmallmatrix} \succeq 0 \) and \( \A = 0 \), then \( \B = 0 \).
 3. Deduce that if \( \M \succeq 0 \) and \( \A \) is singular, then \( \M \) is singular. What does Fischer's inequality say in that case?
 :::
@@ -523,11 +523,11 @@ Compute \( \H\tp\H \), and deduce \( \lvert\det \H\rvert \) without expanding th
 ::::
 
 ::: {.solution}
-(a) By @thm-psd-characterizations (c), \( \P = \N^{*}\N \) for some \( \N \). Then \( 0 = \x^{*}\P\x = \norm{\N\x}^2 \), so \( \N\x = \0 \) and \( \P\x = \N^{*}(\N\x) = \0 \).
+(a) By @thm-psd-characterizations (c), \( \P = \N^{*}\N \) for some \( \N \). Then \( 0 = \cvec{x}^{*}\P\cvec{x} = \norm{\N\cvec{x}}^2 \), so \( \N\cvec{x} = \cvec{0} \) and \( \P\cvec{x} = \N^{*}(\N\cvec{x}) = \cvec{0} \).
 
-(b) Let \( \x \in F^k \) and put \( \v = (\x, \0) \). As computed in the proof of @thm-block-psd-schur (a), \( \v^{*}\M\v = \x^{*}\A\x = 0 \). By (a), \( \M\v = \0 \). But \( \M\v = (\A\x, \B^{*}\x) = (\0, \B^{*}\x) \), so \( \B^{*}\x = \0 \) for every \( \x \in F^k \), that is \( \B^{*} = 0 \) and \( \B = 0 \).
+(b) Let \( \cvec{x} \in F^k \) and put \( \cvec{v} = (\cvec{x}, \cvec{0}) \). As computed in the proof of @thm-block-psd-schur (a), \( \cvec{v}^{*}\M\cvec{v} = \cvec{x}^{*}\A\cvec{x} = 0 \). By (a), \( \M\cvec{v} = \cvec{0} \). But \( \M\cvec{v} = (\A\cvec{x}, \B^{*}\cvec{x}) = (\cvec{0}, \B^{*}\cvec{x}) \), so \( \B^{*}\cvec{x} = \cvec{0} \) for every \( \cvec{x} \in F^k \), that is \( \B^{*} = 0 \) and \( \B = 0 \).
 
-(c) Choose \( \x \ne \0 \) with \( \A\x = \0 \), which is possible since \( \A \) is singular (@thm-invertible-tfae), and put \( \v = (\x, \0) \ne \0 \). Then \( \v^{*}\M\v = \x^{*}\A\x = 0 \), so \( \M\v = \0 \) by (a), and \( \M \) is singular. Hence \( \det \M = 0 \), while \( \det \A\det \C = 0 \) as well, so @cor-fischer-inequality holds with both sides equal to \( 0 \). It is true, and it says nothing; the informative case is \( \A \succ 0 \).
+(c) Choose \( \cvec{x} \ne \cvec{0} \) with \( \A\cvec{x} = \cvec{0} \), which is possible since \( \A \) is singular (@thm-invertible-tfae), and put \( \cvec{v} = (\cvec{x}, \cvec{0}) \ne \cvec{0} \). Then \( \cvec{v}^{*}\M\cvec{v} = \cvec{x}^{*}\A\cvec{x} = 0 \), so \( \M\cvec{v} = \cvec{0} \) by (a), and \( \M \) is singular. Hence \( \det \M = 0 \), while \( \det \A\det \C = 0 \) as well, so @cor-fischer-inequality holds with both sides equal to \( 0 \). It is true, and it says nothing; the informative case is \( \A \succ 0 \).
 :::
 
 :::: {#exr-block-positive-matrices-c2}
@@ -536,21 +536,21 @@ Compute \( \H\tp\H \), and deduce \( \lvert\det \H\rvert \) without expanding th
 Let \( \M = \begin{psmallmatrix} \A & \B \\ \B^{*} & \C\end{psmallmatrix} \succeq 0 \) with \( \A \in M_k(F) \) and \( \C \in M_l(F) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that for all \( \x \in F^k \) and \( \y \in F^l \),
+1. Prove that for all \( \cvec{x} \in F^k \) and \( \cvec{y} \in F^l \),
 \[
-\lvert\x^{*}\B\y\rvert^2 \le (\x^{*}\A\x)\,(\y^{*}\C\y) .
+\lvert\cvec{x}^{*}\B\cvec{y}\rvert^2 \le (\cvec{x}^{*}\A\cvec{x})\,(\cvec{y}^{*}\C\cvec{y}) .
 \]
-2. Deduce the Cauchy–Schwarz inequality \( \lvert\inner{\y}{\x}\rvert \le \norm{\x}\,\norm{\y} \) in \( F^n \).
+2. Deduce the Cauchy–Schwarz inequality \( \lvert\inner{\cvec{y}}{\cvec{x}}\rvert \le \norm{\cvec{x}}\,\norm{\cvec{y}} \) in \( F^n \).
 :::
 
-*Hint for (a): apply the definition of \( \M \succeq 0 \) to the vector \( (\x, t\y) \), and choose the scalar \( t \) well.*
+*Hint for (a): apply the definition of \( \M \succeq 0 \) to the vector \( (\cvec{x}, t\cvec{y}) \), and choose the scalar \( t \) well.*
 ::::
 
 ::: {.solution}
-(a) Write \( p = \x^{*}\A\x \ge 0 \), \( q = \y^{*}\C\y \ge 0 \) and \( z = \x^{*}\B\y \). For a scalar \( t \in F \), block multiplication (@thm-block-multiplication) gives, for \( \v = (\x, t\y) \),
+(a) Write \( p = \cvec{x}^{*}\A\cvec{x} \ge 0 \), \( q = \cvec{y}^{*}\C\cvec{y} \ge 0 \) and \( z = \cvec{x}^{*}\B\cvec{y} \). For a scalar \( t \in F \), block multiplication (@thm-block-multiplication) gives, for \( \cvec{v} = (\cvec{x}, t\cvec{y}) \),
 
 \[
-\v^{*}\M\v = p + \conj{t}\,\conj{z} + tz + \lvert t\rvert^2 q = p + 2\operatorname{Re}(tz) + \lvert t\rvert^2 q \ge 0 ,
+\cvec{v}^{*}\M\cvec{v} = p + \conj{t}\,\conj{z} + tz + \lvert t\rvert^2 q = p + 2\operatorname{Re}(tz) + \lvert t\rvert^2 q \ge 0 ,
 \]
 
 where the middle step uses \( \conj{t}\,\conj{z} = \conj{tz} \) and \( w + \conj w = 2\operatorname{Re}(w) \). Now take \( t = r\omega \) with \( r \ge 0 \) real and \( \omega \) a scalar of modulus \( 1 \) chosen so that \( \omega z = -\lvert z\rvert \) (over \( \nR \), \( \omega = \pm1 \)). Then
@@ -567,7 +567,7 @@ p - \frac{2\lvert z\rvert^2}{q} + \frac{\lvert z\rvert^2}{q} = p - \frac{\lvert 
 
 so \( \lvert z\rvert^2 \le pq \), as claimed.
 
-(b) Take \( k = l = n \) and \( \A = \B = \C = \I_n \), so that \( \M = \begin{psmallmatrix} \I_n & \I_n \\ \I_n & \I_n\end{psmallmatrix} \). This \( \M \) is positive semidefinite, since \( \M = \W^{*}\W \) for \( \W = \begin{psmallmatrix} \I_n & \I_n \\ 0 & 0\end{psmallmatrix} \) (@thm-psd-characterizations (c)). Part (a) then reads \( \lvert\x^{*}\y\rvert^2 \le \norm{\x}^2\norm{\y}^2 \), and \( \x^{*}\y = \inner{\y}{\x} \) by the definition of the standard inner product. This is @thm-cauchy-schwarz for \( F^n \).
+(b) Take \( k = l = n \) and \( \A = \B = \C = \I_n \), so that \( \M = \begin{psmallmatrix} \I_n & \I_n \\ \I_n & \I_n\end{psmallmatrix} \). This \( \M \) is positive semidefinite, since \( \M = \W^{*}\W \) for \( \W = \begin{psmallmatrix} \I_n & \I_n \\ 0 & 0\end{psmallmatrix} \) (@thm-psd-characterizations (c)). Part (a) then reads \( \lvert\cvec{x}^{*}\cvec{y}\rvert^2 \le \norm{\cvec{x}}^2\norm{\cvec{y}}^2 \), and \( \cvec{x}^{*}\cvec{y} = \inner{\cvec{y}}{\cvec{x}} \) by the definition of the standard inner product. This is @thm-cauchy-schwarz for \( F^n \).
 :::
 
 :::: {#exr-block-positive-matrices-c3}
@@ -583,9 +583,9 @@ so \( \lvert z\rvert^2 \le pq \), as claimed.
 ::::
 
 ::: {.solution}
-(a) Each column \( \b_j \) has \( n \) entries of modulus \( \le 1 \), so \( \norm{\b_j}^2 = \sum_i\lvert b_{ij}\rvert^2 \le n \) and \( \norm{\b_j} \le \sqrt n \). By @thm-hadamard-inequality (b), \( \lvert\det \B\rvert \le (\sqrt n)^n = n^{n/2} \).
+(a) Each column \( \cvec{b}_j \) has \( n \) entries of modulus \( \le 1 \), so \( \norm{\cvec{b}_j}^2 = \sum_i\lvert b_{ij}\rvert^2 \le n \) and \( \norm{\cvec{b}_j} \le \sqrt n \). By @thm-hadamard-inequality (b), \( \lvert\det \B\rvert \le (\sqrt n)^n = n^{n/2} \).
 
-(b) For \( n = 1 \), \( \B = (1) \) gives \( 1 = 1^{1/2} \). For \( n = 2 \), \( \B = \begin{psmallmatrix} 1 & 1 \\ 1 & -1\end{psmallmatrix} \) has \( \lvert\det \B\rvert = 2 = 2^{2/2} \). For \( n = 4 \), the matrix \( \H \) of @exr-block-positive-matrices-b3 (b) has \( \lvert\det \H\rvert = 16 = 4^{4/2} \). In each case all entries have modulus \( 1 \) and the columns are orthogonal, which is exactly what is needed for equality both in \( \norm{\b_j} \le \sqrt n \) and in @thm-hadamard-inequality (b).
+(b) For \( n = 1 \), \( \B = (1) \) gives \( 1 = 1^{1/2} \). For \( n = 2 \), \( \B = \begin{psmallmatrix} 1 & 1 \\ 1 & -1\end{psmallmatrix} \) has \( \lvert\det \B\rvert = 2 = 2^{2/2} \). For \( n = 4 \), the matrix \( \H \) of @exr-block-positive-matrices-b3 (b) has \( \lvert\det \H\rvert = 16 = 4^{4/2} \). In each case all entries have modulus \( 1 \) and the columns are orthogonal, which is exactly what is needed for equality both in \( \norm{\cvec{b}_j} \le \sqrt n \) and in @thm-hadamard-inequality (b).
 
 (c) Multiplying a row or a column by \( -1 \) multiplies \( \det \B \) by \( -1 \) (@thm-det-row-operations (b) and (d)) and keeps all entries \( \pm 1 \), so we may assume that the first row **and** the first column both consist of \( 1 \)s: first scale the three columns to make the first row \( (1, 1, 1) \), then scale rows \( 2 \) and \( 3 \) to make the first column \( (1, 1, 1) \), which leaves the first row alone. Subtracting column \( 1 \) from columns \( 2 \) and \( 3 \) leaves the determinant unchanged (@thm-det-row-operations (c) and (d)) and gives a matrix whose first row is \( (1, 0, 0) \) and whose remaining entries are \( c_{ij} = b_{ij} - 1 \) for \( i, j \in \{2, 3\} \); each lies in \( \{0, -2\} \), since \( b_{ij} \in \{1, -1\} \). Expanding along the first row (@thm-laplace-expansion),
 

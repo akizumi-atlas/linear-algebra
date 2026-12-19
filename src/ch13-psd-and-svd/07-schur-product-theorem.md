@@ -28,7 +28,7 @@ Both factors must have **the same shape**, and the result has that shape too; th
 - \( \A \circ \I = \diag(a_{11}, \dots, a_{nn}) \): multiplying entrywise by the identity **erases** everything off the diagonal, where ordinary multiplication by \( \I \) changes nothing.
 - \( \A \circ \J = \A \), so \( \J \) is the identity for \( \circ \).
 - For two diagonal matrices, \( \D \circ \D' = \D\D' \): both products are \( \diag(d_1d_1', \dots, d_nd_n') \). For matrices in general the two have nothing to do with each other, though they can coincide by accident: \( \begin{psmallmatrix}1&1\\0&0\end{psmallmatrix} \) and \( \begin{psmallmatrix}1&0\\0&0\end{psmallmatrix} \) have equal Hadamard and matrix products without either being diagonal.
-- For column vectors \( \u, \w \in F^n \), regarded as \( n \times 1 \) matrices, \( \u \circ \w = (u_1w_1, \dots, u_nw_n) \).
+- For column vectors \( \cvec{u}, \cvec{w} \in F^n \), regarded as \( n \times 1 \) matrices, \( \cvec{u} \circ \cvec{w} = (u_1w_1, \dots, u_nw_n) \).
 
 **Non-example by minimal change.** Take \( \A = \begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \) and \( \B = \A \). Then \( \A\B = \I \), but \( \A \circ \B = \begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \circ \begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} = \begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \). The two products differ, and they differ in the most basic way: \( \A \) is its own inverse and its own Hadamard square.
 
@@ -46,26 +46,26 @@ The name is the same one that Section 6 attached to a determinant inequality. Th
 
 ## The Schur product theorem
 
-Positivity is a statement about the quadratic form \( \x^{*}\A\x \), and the quadratic form of \( \A \circ \B \) has no visible relation to those of \( \A \) and \( \B \). So the following theorem cannot be proved by staring at the form. What works is to break both matrices into the simplest positive pieces there are — rank-one matrices \( \u\u^{*} \) — and to notice that the entrywise product of two such pieces is again one.
+Positivity is a statement about the quadratic form \( \cvec{x}^{*}\A\cvec{x} \), and the quadratic form of \( \A \circ \B \) has no visible relation to those of \( \A \) and \( \B \). So the following theorem cannot be proved by staring at the form. What works is to break both matrices into the simplest positive pieces there are — rank-one matrices \( \cvec{u}\cvec{u}^{*} \) — and to notice that the entrywise product of two such pieces is again one.
 
 ::: {#lem-hadamard-rank-one}
 [Entrywise product of two rank-one positive matrices]
 
-Let \( \u, \w \in F^n \). Then
+Let \( \cvec{u}, \cvec{w} \in F^n \). Then
 
 \[
-(\u\u^{*}) \circ (\w\w^{*}) = (\u \circ \w)(\u \circ \w)^{*} .
+(\cvec{u}\cvec{u}^{*}) \circ (\cvec{w}\cvec{w}^{*}) = (\cvec{u} \circ \cvec{w})(\cvec{u} \circ \cvec{w})^{*} .
 \]
 :::
 
 ::: {.proof}
-Compare the \( (i, j) \) entries. The \( (i, j) \) entry of \( \u\u^{*} \) is \( u_i\conj{u_j} \) and that of \( \w\w^{*} \) is \( w_i\conj{w_j} \), so the left-hand side has \( (i, j) \) entry
+Compare the \( (i, j) \) entries. The \( (i, j) \) entry of \( \cvec{u}\cvec{u}^{*} \) is \( u_i\conj{u_j} \) and that of \( \cvec{w}\cvec{w}^{*} \) is \( w_i\conj{w_j} \), so the left-hand side has \( (i, j) \) entry
 
 \[
 u_i\conj{u_j}\,w_i\conj{w_j} = (u_iw_i)\,\conj{(u_jw_j)} ,
 \]
 
-the rearrangement using commutativity of \( F \) and \( \conj{u_j}\,\conj{w_j} = \conj{u_jw_j} \). The vector \( \u \circ \w \) has \( i \)-th entry \( u_iw_i \), so the right-hand side has \( (i, j) \) entry \( (u_iw_i)\conj{(u_jw_j)} \) as well. The two matrices agree entry by entry.
+the rearrangement using commutativity of \( F \) and \( \conj{u_j}\,\conj{w_j} = \conj{u_jw_j} \). The vector \( \cvec{u} \circ \cvec{w} \) has \( i \)-th entry \( u_iw_i \), so the right-hand side has \( (i, j) \) entry \( (u_iw_i)\conj{(u_jw_j)} \) as well. The two matrices agree entry by entry.
 :::
 
 That one line is the whole theorem; everything else is bookkeeping over the spectral decompositions.
@@ -82,9 +82,9 @@ Let \( \A, \B \in M_n(F) \).
 :::
 
 ::: {.idea}
-For (a): the spectral theorem writes \( \A = \sum_i\lambda_i\u_i\u_i^{*} \) and \( \B = \sum_j\mu_j\w_j\w_j^{*} \) with all \( \lambda_i, \mu_j \ge 0 \). Expand \( \A \circ \B \) by bilinearity into \( n^2 \) terms; by @lem-hadamard-rank-one each term is a non-negative multiple of a matrix \( \z\z^{*} \), and those are positive semidefinite. A sum of positive semidefinite matrices is positive semidefinite, so we are done.
+For (a): the spectral theorem writes \( \A = \sum_i\lambda_i\cvec{u}_i\cvec{u}_i^{*} \) and \( \B = \sum_j\mu_j\cvec{w}_j\cvec{w}_j^{*} \) with all \( \lambda_i, \mu_j \ge 0 \). Expand \( \A \circ \B \) by bilinearity into \( n^2 \) terms; by @lem-hadamard-rank-one each term is a non-negative multiple of a matrix \( \cvec{z}\cvec{z}^{*} \), and those are positive semidefinite. A sum of positive semidefinite matrices is positive semidefinite, so we are done.
 
-For (b), do not redo the argument with strict inequalities: the vectors \( \u_i \circ \w_j \) need not span, and the bookkeeping becomes unpleasant. Instead peel a multiple of the identity off \( \B \). If \( \varepsilon > 0 \) is the smallest eigenvalue of \( \B \), then \( \B = (\B - \varepsilon\I) + \varepsilon\I \) with \( \B - \varepsilon\I \succeq 0 \), so
+For (b), do not redo the argument with strict inequalities: the vectors \( \cvec{u}_i \circ \cvec{w}_j \) need not span, and the bookkeeping becomes unpleasant. Instead peel a multiple of the identity off \( \B \). If \( \varepsilon > 0 \) is the smallest eigenvalue of \( \B \), then \( \B = (\B - \varepsilon\I) + \varepsilon\I \) with \( \B - \varepsilon\I \succeq 0 \), so
 \[
 \A \circ \B = \A \circ (\B - \varepsilon\I) + \varepsilon\,(\A \circ \I) ,
 \]
@@ -92,25 +92,25 @@ and \( \A \circ \I \) is the diagonal matrix of the \( a_{ii} \), which are stri
 :::
 
 ::: {.proof}
-(a) Both \( \A \) and \( \B \) are Hermitian, so each has an orthonormal basis of eigenvectors. Let \( (\u_1, \dots, \u_n) \) be one for \( \A \), with \( \A\u_i = \lambda_i\u_i \), and let \( \U \) be the unitary matrix with these columns, so that \( \A = \U\D\U^{*} \) with \( \D = \diag(\lambda_1, \dots, \lambda_n) \) by @cor-spectral-complex-matrix over \( \nC \) and @cor-spectral-real-matrix over \( \nR \). The columns of \( \U\D \) are \( \lambda_i\u_i \) and the rows of \( \U^{*} \) are \( \u_i^{*} \), so @cor-outer-product-expansion gives
+(a) Both \( \A \) and \( \B \) are Hermitian, so each has an orthonormal basis of eigenvectors. Let \( (\cvec{u}_1, \dots, \cvec{u}_n) \) be one for \( \A \), with \( \A\cvec{u}_i = \lambda_i\cvec{u}_i \), and let \( \U \) be the unitary matrix with these columns, so that \( \A = \U\D\U^{*} \) with \( \D = \diag(\lambda_1, \dots, \lambda_n) \) by @cor-spectral-complex-matrix over \( \nC \) and @cor-spectral-real-matrix over \( \nR \). The columns of \( \U\D \) are \( \lambda_i\cvec{u}_i \) and the rows of \( \U^{*} \) are \( \cvec{u}_i^{*} \), so @cor-outer-product-expansion gives
 
 \[
-\A = \sum_{i=1}^{n}\lambda_i\,\u_i\u_i^{*} ,
+\A = \sum_{i=1}^{n}\lambda_i\,\cvec{u}_i\cvec{u}_i^{*} ,
 \]
 
-which over \( \nR \) is @cor-symmetric-rank-one-sum. In the same way \( \B = \sum_{j}\mu_j\w_j\w_j^{*} \). Every \( \lambda_i \ge 0 \) and every \( \mu_j \ge 0 \), by @thm-psd-characterizations (b).
+which over \( \nR \) is @cor-symmetric-rank-one-sum. In the same way \( \B = \sum_{j}\mu_j\cvec{w}_j\cvec{w}_j^{*} \). Every \( \lambda_i \ge 0 \) and every \( \mu_j \ge 0 \), by @thm-psd-characterizations (b).
 
 The Hadamard product is bilinear, so expanding both sums,
 
 \[
-\A \circ \B = \sum_{i=1}^{n}\sum_{j=1}^{n} \lambda_i\mu_j\,\bigl[(\u_i\u_i^{*}) \circ (\w_j\w_j^{*})\bigr]
-= \sum_{i,j} \lambda_i\mu_j\,\z_{ij}\z_{ij}^{*} ,
+\A \circ \B = \sum_{i=1}^{n}\sum_{j=1}^{n} \lambda_i\mu_j\,\bigl[(\cvec{u}_i\cvec{u}_i^{*}) \circ (\cvec{w}_j\cvec{w}_j^{*})\bigr]
+= \sum_{i,j} \lambda_i\mu_j\,\cvec{z}_{ij}\cvec{z}_{ij}^{*} ,
 \]
 
-where \( \z_{ij} = \u_i \circ \w_j \) and the second equality is @lem-hadamard-rank-one. Each \( \z_{ij}\z_{ij}^{*} \) is positive semidefinite by @exm-psd-first-examples (b), and each coefficient \( \lambda_i\mu_j \) is a non-negative real number. A non-negative combination of positive semidefinite matrices is positive semidefinite (@exr-positive-definite-matrices-c2 (a)): the combination is Hermitian, being a real combination of Hermitian matrices, and for every \( \x \),
+where \( \cvec{z}_{ij} = \cvec{u}_i \circ \cvec{w}_j \) and the second equality is @lem-hadamard-rank-one. Each \( \cvec{z}_{ij}\cvec{z}_{ij}^{*} \) is positive semidefinite by @exm-psd-first-examples (b), and each coefficient \( \lambda_i\mu_j \) is a non-negative real number. A non-negative combination of positive semidefinite matrices is positive semidefinite (@exr-positive-definite-matrices-c2 (a)): the combination is Hermitian, being a real combination of Hermitian matrices, and for every \( \cvec{x} \),
 \[
-\inner{\Bigl(\textstyle\sum_{i,j}\lambda_i\mu_j\z_{ij}\z_{ij}^{*}\Bigr)\x}{\x}
-= \sum_{i,j}\lambda_i\mu_j\inner{\z_{ij}\z_{ij}^{*}\x}{\x} \ \ge\ 0 ,
+\inner{\Bigl(\textstyle\sum_{i,j}\lambda_i\mu_j\cvec{z}_{ij}\cvec{z}_{ij}^{*}\Bigr)\cvec{x}}{\cvec{x}}
+= \sum_{i,j}\lambda_i\mu_j\inner{\cvec{z}_{ij}\cvec{z}_{ij}^{*}\cvec{x}}{\cvec{x}} \ \ge\ 0 ,
 \]
 every term being a product of non-negative reals. So \( \A \circ \B \succeq 0 \).
 
@@ -120,7 +120,7 @@ every term being a product of non-negative reals. So \( \A \circ \B \succeq 0 \)
 \A \circ \B = \A \circ (\B - \varepsilon\I) \;+\; \varepsilon\,\diag(a_{11}, \dots, a_{nn}) .
 \]
 
-The first term is positive semidefinite by (a). In the second, \( a_{ii} = \inner{\A\e_i}{\e_i} > 0 \) because \( \A \succ 0 \) and \( \e_i \ne \0 \), so \( \varepsilon\diag(a_{11}, \dots, a_{nn}) \succ 0 \) by @exm-psd-first-examples (a). For \( \x \ne \0 \), the quadratic form of the sum is \( \ge 0 \) plus \( > 0 \), hence \( > 0 \). So \( \A \circ \B \succ 0 \), and the theorem is proved.
+The first term is positive semidefinite by (a). In the second, \( a_{ii} = \inner{\A\cvec{e}_i}{\cvec{e}_i} > 0 \) because \( \A \succ 0 \) and \( \cvec{e}_i \ne \cvec{0} \), so \( \varepsilon\diag(a_{11}, \dots, a_{nn}) \succ 0 \) by @exm-psd-first-examples (a). For \( \cvec{x} \ne \cvec{0} \), the quadratic form of the sum is \( \ge 0 \) plus \( > 0 \), hence \( > 0 \). So \( \A \circ \B \succ 0 \), and the theorem is proved.
 :::
 
 The theorem is a genuine addition to the list of operations that preserve positivity. Sums and non-negative multiples were easy (@exr-positive-definite-matrices-c2), congruence was easy (@prp-congruence-positivity), and the ordinary product is not on the list at all, since \( \A\B \) need not even be Hermitian. The entrywise product is on the list, and nothing in the definition of positivity suggests it should be.
@@ -158,7 +158,7 @@ Let \( \A = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \) and \( \B =
 :::
 
 ::: {.solution}
-\( \A \circ \B = \begin{psmallmatrix} 2 & -1 \\ -1 & 2\end{psmallmatrix} \), with leading principal minors \( 2 \) and \( 3 \), so it is positive definite. There is no contradiction: @thm-schur-product (b) is an implication, not an equivalence. Here \( \A \) is only positive semidefinite (\( \A = \1\1\tp \), so \( \det \A = 0 \)), and the theorem's hypothesis fails — but the conclusion happens to hold anyway. Part (a) is what applies, and it correctly predicts \( \A \circ \B \succeq 0 \).
+\( \A \circ \B = \begin{psmallmatrix} 2 & -1 \\ -1 & 2\end{psmallmatrix} \), with leading principal minors \( 2 \) and \( 3 \), so it is positive definite. There is no contradiction: @thm-schur-product (b) is an implication, not an equivalence. Here \( \A \) is only positive semidefinite (\( \A = \cvec{1}\cvec{1}\tp \), so \( \det \A = 0 \)), and the theorem's hypothesis fails — but the conclusion happens to hold anyway. Part (a) is what applies, and it correctly predicts \( \A \circ \B \succeq 0 \).
 :::
 
 ## Oppenheim's inequality
@@ -179,7 +179,7 @@ Let \( \A, \B \in M_n(F) \) with \( \A \succeq 0 \) and \( \B \succeq 0 \). Then
 Induct on \( n \), taking both matrices positive definite first. Split off the \( (1,1) \) entry of each: the Schur complements \( \A/\alpha \) and \( \B/\beta \) are positive definite of size \( n - 1 \), and a short computation, whose only real step is @lem-hadamard-rank-one again, shows that the Schur complement of the corner in \( \A \circ \B \) is
 
 \[
-(\A \circ \B)/(\alpha\beta) = (\A/\alpha) \circ \B' + \tfrac1\alpha\,(\a\a^{*}) \circ (\B/\beta) ,
+(\A \circ \B)/(\alpha\beta) = (\A/\alpha) \circ \B' + \tfrac1\alpha\,(\cvec{a}\cvec{a}^{*}) \circ (\B/\beta) ,
 \]
 
 a positive definite matrix plus a positive semidefinite one. So its determinant is at least that of the first term, by @lem-det-psd-increment, and the inductive hypothesis handles that. The semidefinite case follows by replacing \( \A \) and \( \B \) with \( \A + t\I \) and \( \B + t\I \) and letting \( t \) shrink to \( 0 \).
@@ -191,45 +191,45 @@ a positive definite matrix plus a positive semidefinite one. So its determinant 
 Let \( n \ge 2 \), and split both matrices with a \( 1 \times (n-1) \) partition:
 
 \[
-\A = \begin{pmatrix} \alpha & \a^{*} \\ \a & \A' \end{pmatrix},
+\A = \begin{pmatrix} \alpha & \cvec{a}^{*} \\ \cvec{a} & \A' \end{pmatrix},
 \qquad
-\B = \begin{pmatrix} \beta & \b^{*} \\ \b & \B' \end{pmatrix},
+\B = \begin{pmatrix} \beta & \cvec{b}^{*} \\ \cvec{b} & \B' \end{pmatrix},
 \]
 
-with \( \alpha = a_{11} > 0 \), \( \beta = b_{11} > 0 \) and \( \a, \b \in F^{n-1} \). The Schur complements are
+with \( \alpha = a_{11} > 0 \), \( \beta = b_{11} > 0 \) and \( \cvec{a}, \cvec{b} \in F^{n-1} \). The Schur complements are
 
 \[
-\A/\alpha = \A' - \tfrac1\alpha\,\a\a^{*}, \qquad \B/\beta = \B' - \tfrac1\beta\,\b\b^{*} ,
+\A/\alpha = \A' - \tfrac1\alpha\,\cvec{a}\cvec{a}^{*}, \qquad \B/\beta = \B' - \tfrac1\beta\,\cvec{b}\cvec{b}^{*} ,
 \]
 
-and both are positive definite by @thm-block-psd-schur (b). Since conjugation acts entrywise, \( \a^{*} \circ \b^{*} = (\a \circ \b)^{*} \), so
+and both are positive definite by @thm-block-psd-schur (b). Since conjugation acts entrywise, \( \cvec{a}^{*} \circ \cvec{b}^{*} = (\cvec{a} \circ \cvec{b})^{*} \), so
 
 \[
-\A \circ \B = \begin{pmatrix} \alpha\beta & (\a \circ \b)^{*} \\ \a \circ \b & \A' \circ \B' \end{pmatrix} ,
+\A \circ \B = \begin{pmatrix} \alpha\beta & (\cvec{a} \circ \cvec{b})^{*} \\ \cvec{a} \circ \cvec{b} & \A' \circ \B' \end{pmatrix} ,
 \]
 
 and \( \alpha\beta > 0 \), so this matrix too has a Schur complement at its corner:
 
 \[
-(\A \circ \B)/(\alpha\beta) = \A' \circ \B' - \tfrac1{\alpha\beta}\,(\a \circ \b)(\a \circ \b)^{*} .
+(\A \circ \B)/(\alpha\beta) = \A' \circ \B' - \tfrac1{\alpha\beta}\,(\cvec{a} \circ \cvec{b})(\cvec{a} \circ \cvec{b})^{*} .
 \]
 
-By @lem-hadamard-rank-one the subtracted term is \( \tfrac1{\alpha\beta}(\a\a^{*}) \circ (\b\b^{*}) \). Substituting \( \A' = \A/\alpha + \tfrac1\alpha\a\a^{*} \) and expanding by bilinearity,
+By @lem-hadamard-rank-one the subtracted term is \( \tfrac1{\alpha\beta}(\cvec{a}\cvec{a}^{*}) \circ (\cvec{b}\cvec{b}^{*}) \). Substituting \( \A' = \A/\alpha + \tfrac1\alpha\cvec{a}\cvec{a}^{*} \) and expanding by bilinearity,
 
 \[
 \begin{aligned}
-\A' \circ \B' &= (\A/\alpha) \circ \B' + \tfrac1\alpha\,(\a\a^{*}) \circ \B' \\
- &= (\A/\alpha) \circ \B' + \tfrac1\alpha\,(\a\a^{*}) \circ \Bigl(\B/\beta + \tfrac1\beta\b\b^{*}\Bigr) ,
+\A' \circ \B' &= (\A/\alpha) \circ \B' + \tfrac1\alpha\,(\cvec{a}\cvec{a}^{*}) \circ \B' \\
+ &= (\A/\alpha) \circ \B' + \tfrac1\alpha\,(\cvec{a}\cvec{a}^{*}) \circ \Bigl(\B/\beta + \tfrac1\beta\cvec{b}\cvec{b}^{*}\Bigr) ,
 \end{aligned}
 \]
 
-and the last term of this is exactly \( \tfrac1{\alpha\beta}(\a\a^{*}) \circ (\b\b^{*}) \). It therefore cancels, leaving
+and the last term of this is exactly \( \tfrac1{\alpha\beta}(\cvec{a}\cvec{a}^{*}) \circ (\cvec{b}\cvec{b}^{*}) \). It therefore cancels, leaving
 
 \[
-(\A \circ \B)/(\alpha\beta) = \underbrace{(\A/\alpha) \circ \B'}_{\textstyle \succ 0} \;+\; \underbrace{\tfrac1\alpha\,(\a\a^{*}) \circ (\B/\beta)}_{\textstyle \succeq 0} . \tag{$\ast$}
+(\A \circ \B)/(\alpha\beta) = \underbrace{(\A/\alpha) \circ \B'}_{\textstyle \succ 0} \;+\; \underbrace{\tfrac1\alpha\,(\cvec{a}\cvec{a}^{*}) \circ (\B/\beta)}_{\textstyle \succeq 0} . \tag{$\ast$}
 \]
 
-The first term is positive definite by @thm-schur-product (b), since \( \A/\alpha \succ 0 \) and \( \B' \succ 0 \) (the latter by @thm-block-psd-schur (a) applied to \( \B \)). The second is positive semidefinite by @thm-schur-product (a), since \( \a\a^{*} \succeq 0 \) by @exm-psd-first-examples (b) and \( \B/\beta \succ 0 \), and \( 1/\alpha > 0 \).
+The first term is positive definite by @thm-schur-product (b), since \( \A/\alpha \succ 0 \) and \( \B' \succ 0 \) (the latter by @thm-block-psd-schur (a) applied to \( \B \)). The second is positive semidefinite by @thm-schur-product (a), since \( \cvec{a}\cvec{a}^{*} \succeq 0 \) by @exm-psd-first-examples (b) and \( \B/\beta \succ 0 \), and \( 1/\alpha > 0 \).
 
 Now compute. By @thm-schur-determinant applied to \( \A \circ \B \), then \( (\ast) \) with @lem-det-psd-increment, then the inductive hypothesis applied to the pair \( \A/\alpha \) and \( \B' \):
 
@@ -313,7 +313,7 @@ For each pair below, compute \( \A \circ \B \) and determine whether it is posit
 ::::
 
 ::: {.solution}
-(a) \( \A \circ \B = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \). Both factors are \( \1\1\tp \succeq 0 \) (@exm-psd-first-examples (b)), so @thm-schur-product (a) applies and predicts \( \succeq 0 \). The product has determinant \( 0 \), so it is positive semidefinite but not definite.
+(a) \( \A \circ \B = \begin{psmallmatrix} 1 & 1 \\ 1 & 1\end{psmallmatrix} \). Both factors are \( \cvec{1}\cvec{1}\tp \succeq 0 \) (@exm-psd-first-examples (b)), so @thm-schur-product (a) applies and predicts \( \succeq 0 \). The product has determinant \( 0 \), so it is positive semidefinite but not definite.
 
 (b) \( \A \circ \B = \begin{psmallmatrix} 1 & 2 \\ 2 & 1\end{psmallmatrix} \), whose determinant is \( 1 - 4 = -3 < 0 \): neither. The theorem does not apply, since \( \B \) is not positive semidefinite (its determinant is \( -3 \)). This is what the hypothesis is for.
 
@@ -357,9 +357,9 @@ Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
 ::: {.solution}
 (a) Induct on \( m \). For \( m = 1 \) the claim is the hypothesis. If \( \A^{\circ m} \succeq 0 \), then \( \A^{\circ(m+1)} = \A^{\circ m} \circ \A \succeq 0 \) by @thm-schur-product (a).
 
-(b) By definition of the entries, \( p^{\circ}(\A) = c_0\J + c_1\A + c_2\A^{\circ 2} + \dots + c_d\A^{\circ d} \), since each side has \( (i, j) \) entry \( \sum_k c_ka_{ij}^{\,k} \) (with \( a_{ij}^0 = 1 \), which is the \( (i,j) \) entry of \( \J \)). Now \( \J = \1\1\tp \succeq 0 \) by @exm-psd-first-examples (b), each \( \A^{\circ k} \succeq 0 \) by (a), and each \( c_k \ge 0 \). A non-negative combination of positive semidefinite matrices is positive semidefinite (@exr-positive-definite-matrices-c2 (a)).
+(b) By definition of the entries, \( p^{\circ}(\A) = c_0\J + c_1\A + c_2\A^{\circ 2} + \dots + c_d\A^{\circ d} \), since each side has \( (i, j) \) entry \( \sum_k c_ka_{ij}^{\,k} \) (with \( a_{ij}^0 = 1 \), which is the \( (i,j) \) entry of \( \J \)). Now \( \J = \cvec{1}\cvec{1}\tp \succeq 0 \) by @exm-psd-first-examples (b), each \( \A^{\circ k} \succeq 0 \) by (a), and each \( c_k \ge 0 \). A non-negative combination of positive semidefinite matrices is positive semidefinite (@exr-positive-definite-matrices-c2 (a)).
 
-(c) Take \( \A = \J \in M_2(\nR) \), which is positive semidefinite, and \( p(x) = x - 2 \). Then \( p^{\circ}(\A) \) has every entry \( -1 \), that is \( p^{\circ}(\A) = -\J \), and \( \inner{-\J\e_1}{\e_1} = -1 < 0 \). So the hypothesis on the coefficients cannot be dropped.
+(c) Take \( \A = \J \in M_2(\nR) \), which is positive semidefinite, and \( p(x) = x - 2 \). Then \( p^{\circ}(\A) \) has every entry \( -1 \), that is \( p^{\circ}(\A) = -\J \), and \( \inner{-\J\cvec{e}_1}{\cvec{e}_1} = -1 < 0 \). So the hypothesis on the coefficients cannot be dropped.
 :::
 
 :::: {#exr-schur-product-theorem-c2}
@@ -397,11 +397,11 @@ Let \( \A, \B \in M_n(F) \) with \( \A \succeq 0 \) and \( \B \succeq 0 \), of r
 ::::
 
 ::: {.solution}
-Write \( \A = \sum_i\lambda_i\u_i\u_i^{*} \) and \( \B = \sum_j\mu_j\w_j\w_j^{*} \) as in the proof of @thm-schur-product (a). The number of non-zero eigenvalues of \( \A \) is \( \rank \A = r \): diagonalizing, \( \A = \U\D\U^{*} \) with \( \U \) invertible, so \( \rank \A = \rank \D \) by @thm-rank-product-inequality, and \( \rank \D \) counts the non-zero \( \lambda_i \). Likewise exactly \( s \) of the \( \mu_j \) are non-zero. Dropping the vanishing terms,
+Write \( \A = \sum_i\lambda_i\cvec{u}_i\cvec{u}_i^{*} \) and \( \B = \sum_j\mu_j\cvec{w}_j\cvec{w}_j^{*} \) as in the proof of @thm-schur-product (a). The number of non-zero eigenvalues of \( \A \) is \( \rank \A = r \): diagonalizing, \( \A = \U\D\U^{*} \) with \( \U \) invertible, so \( \rank \A = \rank \D \) by @thm-rank-product-inequality, and \( \rank \D \) counts the non-zero \( \lambda_i \). Likewise exactly \( s \) of the \( \mu_j \) are non-zero. Dropping the vanishing terms,
 
 \[
-\A \circ \B = \sum_{\lambda_i \ne 0}\ \sum_{\mu_j \ne 0} \lambda_i\mu_j\,\z_{ij}\z_{ij}^{*}, \qquad \z_{ij} = \u_i \circ \w_j ,
+\A \circ \B = \sum_{\lambda_i \ne 0}\ \sum_{\mu_j \ne 0} \lambda_i\mu_j\,\cvec{z}_{ij}\cvec{z}_{ij}^{*}, \qquad \cvec{z}_{ij} = \cvec{u}_i \circ \cvec{w}_j ,
 \]
 
-a sum of \( rs \) matrices, each of rank at most \( 1 \), since every column of \( \z_{ij}\z_{ij}^{*} \) lies in \( \Span(\z_{ij}) \). The rank of a sum of two matrices is at most the sum of their ranks (@exr-rank-c1); applying that repeatedly to the \( rs \) summands gives \( \rank(\A \circ \B) \le rs \).
+a sum of \( rs \) matrices, each of rank at most \( 1 \), since every column of \( \cvec{z}_{ij}\cvec{z}_{ij}^{*} \) lies in \( \Span(\cvec{z}_{ij}) \). The rank of a sum of two matrices is at most the sum of their ranks (@exr-rank-c1); applying that repeatedly to the \( rs \) summands gives \( \rank(\A \circ \B) \le rs \).
 :::

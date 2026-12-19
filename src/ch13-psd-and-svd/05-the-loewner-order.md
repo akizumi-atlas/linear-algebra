@@ -20,7 +20,7 @@ Let \( \A, \B \in M_n(F) \) be Hermitian. Write
 and \( \A \succ \B \) to mean \( \A - \B \succ 0 \). This relation on the set of Hermitian matrices is the **Loewner order**.
 :::
 
-In words: \( \A \succeq \B \) says that \( \inner{\A\x}{\x} \ge \inner{\B\x}{\x} \) for **every** \( \x \in F^n \), since \( \inner{(\A - \B)\x}{\x} = \inner{\A\x}{\x} - \inner{\B\x}{\x} \). So the order compares the two quadratic forms pointwise, and it is exactly as strong as that comparison. Note also that the difference of two Hermitian matrices is Hermitian, so clause (P1) of @def-positive-semidefinite is automatic here and only (P2) has to be checked. Taking \( \B = \0 \) recovers \( \A \succeq 0 \), so the notation is consistent.
+In words: \( \A \succeq \B \) says that \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} \) for **every** \( \cvec{x} \in F^n \), since \( \inner{(\A - \B)\cvec{x}}{\cvec{x}} = \inner{\A\cvec{x}}{\cvec{x}} - \inner{\B\cvec{x}}{\cvec{x}} \). So the order compares the two quadratic forms pointwise, and it is exactly as strong as that comparison. Note also that the difference of two Hermitian matrices is Hermitian, so clause (P1) of @def-positive-semidefinite is automatic here and only (P2) has to be checked. Taking \( \B = \O \) recovers \( \A \succeq 0 \), so the notation is consistent.
 
 Three examples, each of which will be used later.
 
@@ -37,18 +37,18 @@ On the set of Hermitian matrices in \( M_n(F) \), the relation \( \succeq \) is 
 :::
 
 ::: {.proof}
-Reflexivity: \( \A - \A = \0 \), and \( \inner{\0\x}{\x} = 0 \ge 0 \).
+Reflexivity: \( \A - \A = \O \), and \( \inner{\O\cvec{x}}{\cvec{x}} = 0 \ge 0 \).
 
-Transitivity: \( \A - \C = (\A - \B) + (\B - \C) \), and for every \( \x \),
+Transitivity: \( \A - \C = (\A - \B) + (\B - \C) \), and for every \( \cvec{x} \),
 \[
-\inner{(\A - \C)\x}{\x} = \inner{(\A - \B)\x}{\x} + \inner{(\B - \C)\x}{\x} \ \ge\ 0 ,
+\inner{(\A - \C)\cvec{x}}{\cvec{x}} = \inner{(\A - \B)\cvec{x}}{\cvec{x}} + \inner{(\B - \C)\cvec{x}}{\cvec{x}} \ \ge\ 0 ,
 \]
 both summands being \( \ge 0 \) by hypothesis.
 
-Antisymmetry: put \( \S = \A - \B \), which is Hermitian. From \( \A \succeq \B \) we get \( \inner{\S\x}{\x} \ge 0 \) for every \( \x \), and from \( \B \succeq \A \) we get \( \inner{-\S\x}{\x} \ge 0 \), that is \( \inner{\S\x}{\x} \le 0 \). Hence \( \inner{\S\x}{\x} = 0 \) for every \( \x \in F^n \), and \( \S \) is self-adjoint, so \( \S = \0 \) by @thm-self-adjoint-zero-test. Thus \( \A = \B \).
+Antisymmetry: put \( \S = \A - \B \), which is Hermitian. From \( \A \succeq \B \) we get \( \inner{\S\cvec{x}}{\cvec{x}} \ge 0 \) for every \( \cvec{x} \), and from \( \B \succeq \A \) we get \( \inner{-\S\cvec{x}}{\cvec{x}} \ge 0 \), that is \( \inner{\S\cvec{x}}{\cvec{x}} \le 0 \). Hence \( \inner{\S\cvec{x}}{\cvec{x}} = 0 \) for every \( \cvec{x} \in F^n \), and \( \S \) is self-adjoint, so \( \S = \O \) by @thm-self-adjoint-zero-test. Thus \( \A = \B \).
 :::
 
-Antisymmetry is the clause that needed an argument, and the argument is the one the chapter keeps reusing: a self-adjoint matrix is determined by its quadratic form. Over \( \nR \) this is genuinely a theorem — the quarter turn of @def-positive-semidefinite's warning has vanishing quadratic form and is not \( \0 \) — and it is self-adjointness that rules that out.
+Antisymmetry is the clause that needed an argument, and the argument is the one the chapter keeps reusing: a self-adjoint matrix is determined by its quadratic form. Over \( \nR \) this is genuinely a theorem — the quarter turn of @def-positive-semidefinite's warning has vanishing quadratic form and is not \( \O \) — and it is self-adjointness that rules that out.
 
 ::: {.warning}
 **The Loewner order is partial, and it is not the entrywise order.** Two things go wrong if one forgets this. First, most pairs are incomparable: \( \A = \diag(1, 0) \) and \( \B = \diag(0, 1) \) satisfy neither \( \A \succeq \B \) nor \( \B \succeq \A \), so an argument that splits into "either \( \A \succeq \B \) or \( \B \succeq \A \)" is not an argument. Second, \( \A \succeq \B \) says nothing entrywise, in either direction:
@@ -74,19 +74,19 @@ One small fact is needed first, and it is worth stating on its own because it is
 ::: {#lem-extreme-eigenvalues-quadratic-form}
 [The extreme eigenvalues as extreme values]
 
-Let \( \A \in M_n(F) \) be Hermitian. Then for every \( \x \in F^n \) with \( \norm{\x} = 1 \),
+Let \( \A \in M_n(F) \) be Hermitian. Then for every \( \cvec{x} \in F^n \) with \( \norm{\cvec{x}} = 1 \),
 \[
-\lambda_n(\A) \ \le\ \inner{\A\x}{\x} \ \le\ \lambda_1(\A) ,
+\lambda_n(\A) \ \le\ \inner{\A\cvec{x}}{\cvec{x}} \ \le\ \lambda_1(\A) ,
 \]
 and both bounds are attained, at unit eigenvectors for \( \lambda_n(\A) \) and \( \lambda_1(\A) \) respectively.
 :::
 
 ::: {.proof}
-By @cor-spectral-complex-matrix (over \( \nC \)) or @cor-spectral-real-matrix (over \( \nR \)), \( F^n \) has an orthonormal basis \( (\q_1, \dots, \q_n) \) with \( \A\q_i = \lambda_i(\A)\q_i \). Write \( \x = \sum_i c_i\q_i \); then \( \sum_i\lvert c_i\rvert^2 = \norm{\x}^2 = 1 \) by @thm-orthonormal-coordinates, and
+By @cor-spectral-complex-matrix (over \( \nC \)) or @cor-spectral-real-matrix (over \( \nR \)), \( F^n \) has an orthonormal basis \( (\cvec{q}_1, \dots, \cvec{q}_n) \) with \( \A\cvec{q}_i = \lambda_i(\A)\cvec{q}_i \). Write \( \cvec{x} = \sum_i c_i\cvec{q}_i \); then \( \sum_i\lvert c_i\rvert^2 = \norm{\cvec{x}}^2 = 1 \) by @thm-orthonormal-coordinates, and
 \[
-\inner{\A\x}{\x} = \Big\langle \sum_i \lambda_i(\A)c_i\q_i, \sum_j c_j\q_j\Big\rangle = \sum_{i} \lambda_i(\A)\lvert c_i\rvert^2 ,
+\inner{\A\cvec{x}}{\cvec{x}} = \Big\langle \sum_i \lambda_i(\A)c_i\cvec{q}_i, \sum_j c_j\cvec{q}_j\Big\rangle = \sum_{i} \lambda_i(\A)\lvert c_i\rvert^2 ,
 \]
-the cross terms vanishing by orthonormality. The right-hand side is a weighted average of the \( \lambda_i(\A) \) with non-negative weights summing to \( 1 \), hence lies between the smallest and the largest. Taking \( \x = \q_1 \) gives \( \lambda_1(\A) \) and \( \x = \q_n \) gives \( \lambda_n(\A) \).
+the cross terms vanishing by orthonormality. The right-hand side is a weighted average of the \( \lambda_i(\A) \) with non-negative weights summing to \( 1 \), hence lies between the smallest and the largest. Taking \( \cvec{x} = \cvec{q}_1 \) gives \( \lambda_1(\A) \) and \( \cvec{x} = \cvec{q}_n \) gives \( \lambda_n(\A) \).
 :::
 
 :::: {#thm-loewner-basic}
@@ -103,19 +103,19 @@ Let \( \A, \B \in M_n(F) \) be Hermitian with \( \A \succeq \B \). Then:
 ::::
 
 ::: {.idea}
-Each clause has a one-line mechanism. (a) is the substitution \( \x = \S\y \). (b) evaluates the quadratic form at the vector that is extremal for the *other* matrix. (c) splits: the trace is a sum of eigenvalues, and for the determinant we whiten by \( \B^{-1/2} \) so that the comparison becomes "\( \succeq \I \)", where the determinant is visibly \( \ge 1 \). (d) is the same whitening, plus the observation that inverting reverses the order for *numbers* \( \ge 1 \).
+Each clause has a one-line mechanism. (a) is the substitution \( \cvec{x} = \S\cvec{y} \). (b) evaluates the quadratic form at the vector that is extremal for the *other* matrix. (c) splits: the trace is a sum of eigenvalues, and for the determinant we whiten by \( \B^{-1/2} \) so that the comparison becomes "\( \succeq \I \)", where the determinant is visibly \( \ge 1 \). (d) is the same whitening, plus the observation that inverting reverses the order for *numbers* \( \ge 1 \).
 :::
 
 ::: {.proof}
 (a) This is @prp-congruence-positivity (a) applied to the Hermitian matrix \( \A - \B \succeq 0 \), together with \( \S^{*}\A\S - \S^{*}\B\S = \S^{*}(\A - \B)\S \).
 
-(b) Let \( \x \) be a unit eigenvector of \( \B \) for \( \lambda_1(\B) \). By @lem-extreme-eigenvalues-quadratic-form applied twice, and \( \A \succeq \B \) in between,
+(b) Let \( \cvec{x} \) be a unit eigenvector of \( \B \) for \( \lambda_1(\B) \). By @lem-extreme-eigenvalues-quadratic-form applied twice, and \( \A \succeq \B \) in between,
 \[
-\lambda_1(\B) = \inner{\B\x}{\x} \le \inner{\A\x}{\x} \le \lambda_1(\A) .
+\lambda_1(\B) = \inner{\B\cvec{x}}{\cvec{x}} \le \inner{\A\cvec{x}}{\cvec{x}} \le \lambda_1(\A) .
 \]
-Now let \( \y \) be a unit eigenvector of \( \A \) for \( \lambda_n(\A) \). Then
+Now let \( \cvec{y} \) be a unit eigenvector of \( \A \) for \( \lambda_n(\A) \). Then
 \[
-\lambda_n(\A) = \inner{\A\y}{\y} \ge \inner{\B\y}{\y} \ge \lambda_n(\B) .
+\lambda_n(\A) = \inner{\A\cvec{y}}{\cvec{y}} \ge \inner{\B\cvec{y}}{\cvec{y}} \ge \lambda_n(\B) .
 \]
 
 (c) The matrix \( \A - \B \) is Hermitian and \( \succeq 0 \), so all its eigenvalues are \( \ge 0 \) by @thm-psd-characterizations, and \( \tr(\A - \B) \), being their sum (@thm-trace-det-eigenvalues), is \( \ge 0 \). Hence \( \tr\A \ge \tr\B \).
@@ -129,7 +129,7 @@ so \( \C - \I \succeq 0 \) and every eigenvalue of \( \C \) is \( \ge 1 \). Henc
 \det\A = \det(\B^{1/2})^2\det\C = \det\B\cdot\det\C \ \ge\ \det\B .
 \]
 
-(d) Suppose \( \B \succ 0 \). For \( \x \ne \0 \), \( \inner{\A\x}{\x} \ge \inner{\B\x}{\x} > 0 \), so \( \A \succ 0 \) and in particular \( \A \) is invertible (@thm-pd-characterizations). Let \( \C = \B^{-1/2}\A\B^{-1/2} \succeq \I \) as in (c). Then \( \C \succ 0 \), so \( \C \) is invertible, and \( \C^{-1} \) is Hermitian with eigenvalues the reciprocals of those of \( \C \), all lying in \( (0, 1] \). Therefore \( \I - \C^{-1} \) is Hermitian with non-negative eigenvalues, that is \( \I \succeq \C^{-1} \) (@thm-psd-characterizations). Applying (a) with \( \S = \B^{-1/2} \) to this inequality,
+(d) Suppose \( \B \succ 0 \). For \( \cvec{x} \ne \cvec{0} \), \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} > 0 \), so \( \A \succ 0 \) and in particular \( \A \) is invertible (@thm-pd-characterizations). Let \( \C = \B^{-1/2}\A\B^{-1/2} \succeq \I \) as in (c). Then \( \C \succ 0 \), so \( \C \) is invertible, and \( \C^{-1} \) is Hermitian with eigenvalues the reciprocals of those of \( \C \), all lying in \( (0, 1] \). Therefore \( \I - \C^{-1} \) is Hermitian with non-negative eigenvalues, that is \( \I \succeq \C^{-1} \) (@thm-psd-characterizations). Applying (a) with \( \S = \B^{-1/2} \) to this inequality,
 \[
 \B^{-1} = \B^{-1/2}\I\B^{-1/2} \ \succeq\ \B^{-1/2}\C^{-1}\B^{-1/2} = \B^{-1/2}\B^{1/2}\A^{-1}\B^{1/2}\B^{-1/2} = \A^{-1} ,
 \]
@@ -158,7 +158,7 @@ Show that \( \A \succeq \B \succeq 0 \) and that \( \A^2 \succeq \B^2 \) is fals
 ::::
 
 ::: {.solution}
-*The hypotheses.* Both matrices are real symmetric. \( \B \succeq 0 \): its leading principal minors are \( 1 \) and \( 0 \), and directly \( \x\tp\B\x = (x_1 + x_2)^2 \ge 0 \). Its eigenvalues are \( 0 \) and \( 2 \). Next,
+*The hypotheses.* Both matrices are real symmetric. \( \B \succeq 0 \): its leading principal minors are \( 1 \) and \( 0 \), and directly \( \cvec{x}\tp\B\cvec{x} = (x_1 + x_2)^2 \ge 0 \). Its eigenvalues are \( 0 \) and \( 2 \). Next,
 \[
 \A - \B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \succeq 0 ,
 \]
@@ -170,9 +170,9 @@ so \( \A \succeq \B \). (In fact \( \A \succ 0 \): \( \det\A = 1 > 0 \) and \( a
 \B^2 = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}, \qquad
 \A^2 - \B^2 = \begin{pmatrix} 3 & 1 \\ 1 & 0 \end{pmatrix} .
 \]
-Its determinant is \( 0 - 1 = -1 < 0 \), so its two eigenvalues have opposite signs and it is not positive semidefinite (@thm-psd-characterizations). A witness is available without computing eigenvalues: with \( \x = (1, -2) \),
+Its determinant is \( 0 - 1 = -1 < 0 \), so its two eigenvalues have opposite signs and it is not positive semidefinite (@thm-psd-characterizations). A witness is available without computing eigenvalues: with \( \cvec{x} = (1, -2) \),
 \[
-\x\tp(\A^2 - \B^2)\x = 3 - 4 + 0 = -1 < 0 .
+\cvec{x}\tp(\A^2 - \B^2)\cvec{x} = 3 - 4 + 0 = -1 < 0 .
 \]
 So \( \A^2 \not\succeq \B^2 \).
 :::
@@ -188,35 +188,35 @@ Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq 0 \). Then \( \A^{1/2}
 :::
 
 ::: {.idea}
-Suppose not. Then \( \X - \Y \), with \( \X = \A^{1/2} \) and \( \Y = \B^{1/2} \), has a negative eigenvalue \( \mu \), with unit eigenvector \( \u \). Two different consequences of \( \X\u = \Y\u + \mu\u \) then collide. Pairing with \( \u \) says \( \inner{\Y\u}{\u} \ge \lvert\mu\rvert \), because \( \inner{\X\u}{\u} \ge 0 \). Taking norms and using \( \norm{\X\u}^2 \ge \norm{\Y\u}^2 \), which is exactly the hypothesis \( \A \succeq \B \), says \( \lvert\mu\rvert \ge 2\inner{\Y\u}{\u} \). Together: \( \lvert\mu\rvert \ge 2\lvert\mu\rvert \).
+Suppose not. Then \( \X - \Y \), with \( \X = \A^{1/2} \) and \( \Y = \B^{1/2} \), has a negative eigenvalue \( \mu \), with unit eigenvector \( \cvec{u} \). Two different consequences of \( \X\cvec{u} = \Y\cvec{u} + \mu\cvec{u} \) then collide. Pairing with \( \cvec{u} \) says \( \inner{\Y\cvec{u}}{\cvec{u}} \ge \lvert\mu\rvert \), because \( \inner{\X\cvec{u}}{\cvec{u}} \ge 0 \). Taking norms and using \( \norm{\X\cvec{u}}^2 \ge \norm{\Y\cvec{u}}^2 \), which is exactly the hypothesis \( \A \succeq \B \), says \( \lvert\mu\rvert \ge 2\inner{\Y\cvec{u}}{\cvec{u}} \). Together: \( \lvert\mu\rvert \ge 2\lvert\mu\rvert \).
 :::
 
 ::: {.proof}
-Write \( \X = \A^{1/2} \) and \( \Y = \B^{1/2} \), both Hermitian and \( \succeq 0 \) with \( \X^2 = \A \) and \( \Y^2 = \B \) (@thm-psd-square-root). Then \( \X - \Y \) is Hermitian. Suppose, for a contradiction, that \( \X - \Y \not\succeq 0 \). By @thm-psd-characterizations it has a negative eigenvalue \( \mu < 0 \); choose a unit eigenvector \( \u \), so that
+Write \( \X = \A^{1/2} \) and \( \Y = \B^{1/2} \), both Hermitian and \( \succeq 0 \) with \( \X^2 = \A \) and \( \Y^2 = \B \) (@thm-psd-square-root). Then \( \X - \Y \) is Hermitian. Suppose, for a contradiction, that \( \X - \Y \not\succeq 0 \). By @thm-psd-characterizations it has a negative eigenvalue \( \mu < 0 \); choose a unit eigenvector \( \cvec{u} \), so that
 \[
-\X\u = \Y\u + \mu\u .
+\X\cvec{u} = \Y\cvec{u} + \mu\cvec{u} .
 \]
 
-Pairing this with \( \u \) and using \( \norm{\u} = 1 \),
+Pairing this with \( \cvec{u} \) and using \( \norm{\cvec{u}} = 1 \),
 \[
-\inner{\X\u}{\u} = \inner{\Y\u}{\u} + \mu .
+\inner{\X\cvec{u}}{\cvec{u}} = \inner{\Y\cvec{u}}{\cvec{u}} + \mu .
 \]
-All three numbers are real (@prp-self-adjoint-immediate), and \( \inner{\X\u}{\u} \ge 0 \) because \( \X \succeq 0 \). Therefore
+All three numbers are real (@prp-self-adjoint-immediate), and \( \inner{\X\cvec{u}}{\cvec{u}} \ge 0 \) because \( \X \succeq 0 \). Therefore
 \[
-\inner{\Y\u}{\u} \ \ge\ -\mu = \lvert\mu\rvert . \tag{$\ast$}
+\inner{\Y\cvec{u}}{\cvec{u}} \ \ge\ -\mu = \lvert\mu\rvert . \tag{$\ast$}
 \]
 
-Now take squared norms. Since \( \X \) is Hermitian, \( \norm{\X\u}^2 = \inner{\X^2\u}{\u} = \inner{\A\u}{\u} \), and likewise \( \norm{\Y\u}^2 = \inner{\B\u}{\u} \); so \( \A \succeq \B \) gives \( \norm{\X\u}^2 \ge \norm{\Y\u}^2 \). On the other hand, expanding \( \X\u = \Y\u + \mu\u \),
+Now take squared norms. Since \( \X \) is Hermitian, \( \norm{\X\cvec{u}}^2 = \inner{\X^2\cvec{u}}{\cvec{u}} = \inner{\A\cvec{u}}{\cvec{u}} \), and likewise \( \norm{\Y\cvec{u}}^2 = \inner{\B\cvec{u}}{\cvec{u}} \); so \( \A \succeq \B \) gives \( \norm{\X\cvec{u}}^2 \ge \norm{\Y\cvec{u}}^2 \). On the other hand, expanding \( \X\cvec{u} = \Y\cvec{u} + \mu\cvec{u} \),
 \[
-\norm{\X\u}^2 = \norm{\Y\u}^2 + 2\mu\inner{\Y\u}{\u} + \mu^2 ,
+\norm{\X\cvec{u}}^2 = \norm{\Y\cvec{u}}^2 + 2\mu\inner{\Y\cvec{u}}{\cvec{u}} + \mu^2 ,
 \]
-where the cross term is \( 2\mu\inner{\Y\u}{\u} \) because \( \mu \) and \( \inner{\Y\u}{\u} \) are real. Comparing the two,
+where the cross term is \( 2\mu\inner{\Y\cvec{u}}{\cvec{u}} \) because \( \mu \) and \( \inner{\Y\cvec{u}}{\cvec{u}} \) are real. Comparing the two,
 \[
-2\mu\inner{\Y\u}{\u} + \mu^2 \ \ge\ 0 .
+2\mu\inner{\Y\cvec{u}}{\cvec{u}} + \mu^2 \ \ge\ 0 .
 \]
-Substituting \( \mu = -\lvert\mu\rvert \) turns this into \( \lvert\mu\rvert^2 \ge 2\lvert\mu\rvert\inner{\Y\u}{\u} \), and dividing by \( \lvert\mu\rvert > 0 \) gives
+Substituting \( \mu = -\lvert\mu\rvert \) turns this into \( \lvert\mu\rvert^2 \ge 2\lvert\mu\rvert\inner{\Y\cvec{u}}{\cvec{u}} \), and dividing by \( \lvert\mu\rvert > 0 \) gives
 \[
-\lvert\mu\rvert \ \ge\ 2\inner{\Y\u}{\u} . \tag{$\ast\ast$}
+\lvert\mu\rvert \ \ge\ 2\inner{\Y\cvec{u}}{\cvec{u}} . \tag{$\ast\ast$}
 \]
 Combining \( (\ast) \) and \( (\ast\ast) \), \( \lvert\mu\rvert \ge 2\lvert\mu\rvert \), so \( \lvert\mu\rvert \le 0 \) and \( \mu = 0 \), contradicting \( \mu < 0 \). Hence \( \X - \Y \succeq 0 \), which is the assertion.
 :::
@@ -240,7 +240,7 @@ So among the powers \( t \mapsto t^{s} \), the exponent \( s = 1/2 \) preserves 
 ::::
 
 ::: {.solution}
-(a) For Hermitian \( \A, \B \in M_n(F) \), \( \A \succeq \B \) means \( \A - \B \succeq 0 \), equivalently \( \inner{\A\x}{\x} \ge \inner{\B\x}{\x} \) for every \( \x \in F^n \) (@def-loewner-order). It is defined on the Hermitian matrices of a fixed size.
+(a) For Hermitian \( \A, \B \in M_n(F) \), \( \A \succeq \B \) means \( \A - \B \succeq 0 \), equivalently \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} \) for every \( \cvec{x} \in F^n \) (@def-loewner-order). It is defined on the Hermitian matrices of a fixed size.
 
 (b) Incorrect: the order is partial. \( \diag(1,0) \) and \( \diag(0,1) \) are incomparable, since \( \diag(1,-1) \) and \( \diag(-1,1) \) are both indefinite.
 
@@ -296,21 +296,21 @@ Its leading principal minors are \( 7/24 > 0 \) and \( (49 - 25)/576 = 1/24 > 0 
 :::: {#exr-the-loewner-order-b3}
 [B3: Another failure of squaring]
 
-Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 1\end{pmatrix} \) and \( \B = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \). Verify that \( \A \succeq \B \succeq 0 \), and exhibit a vector \( \x \) with \( \x\tp(\A^2 - \B^2)\x < 0 \).
+Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 1\end{pmatrix} \) and \( \B = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \). Verify that \( \A \succeq \B \succeq 0 \), and exhibit a vector \( \cvec{x} \) with \( \cvec{x}\tp(\A^2 - \B^2)\cvec{x} < 0 \).
 ::::
 
 ::: {.solution}
-\( \A - \B = \diag(2, 0) \succeq 0 \), so \( \A \succeq \B \); and \( \x\tp\B\x = (x_1 + x_2)^2 \ge 0 \), so \( \B \succeq 0 \). Squaring,
+\( \A - \B = \diag(2, 0) \succeq 0 \), so \( \A \succeq \B \); and \( \cvec{x}\tp\B\cvec{x} = (x_1 + x_2)^2 \ge 0 \), so \( \B \succeq 0 \). Squaring,
 \[
 \A^2 = \begin{pmatrix} 10 & 4 \\ 4 & 2 \end{pmatrix}, \qquad
 \B^2 = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}, \qquad
 \A^2 - \B^2 = \begin{pmatrix} 8 & 2 \\ 2 & 0 \end{pmatrix},
 \]
-whose determinant is \( -4 < 0 \). With \( \x = (1, -3) \),
+whose determinant is \( -4 < 0 \). With \( \cvec{x} = (1, -3) \),
 \[
-\x\tp(\A^2 - \B^2)\x = 8 - 12 + 0 = -4 < 0 .
+\cvec{x}\tp(\A^2 - \B^2)\cvec{x} = 8 - 12 + 0 = -4 < 0 .
 \]
-So \( \A^2 \not\succeq \B^2 \). (Any \( \x = (1, t) \) with \( t < -2 \) works, since the value is \( 8 + 4t \).)
+So \( \A^2 \not\succeq \B^2 \). (Any \( \cvec{x} = (1, t) \) with \( t < -2 \) works, since the value is \( 8 + 4t \).)
 :::
 
 ### C. Going deeper
@@ -356,15 +356,15 @@ Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq 0 \).
 3. Give an example with \( \A \succeq \B \succeq 0 \) and \( \rank\A = \rank\B \) but \( \A \ne \B \).
 :::
 
-*Hint for (a): pair \( \A\x = \0 \) with \( \x \), then use \( \B^{1/2} \).*
+*Hint for (a): pair \( \A\cvec{x} = \cvec{0} \) with \( \cvec{x} \), then use \( \B^{1/2} \).*
 ::::
 
 ::: {.solution}
-(a) Let \( \x \in \nul(\A) \). Then \( \inner{\A\x}{\x} = 0 \), and \( 0 \le \inner{\B\x}{\x} \le \inner{\A\x}{\x} = 0 \), so \( \inner{\B\x}{\x} = 0 \). Writing \( \B = \B^{1/2}\B^{1/2} \) with \( \B^{1/2} \) Hermitian (@thm-psd-square-root),
+(a) Let \( \cvec{x} \in \nul(\A) \). Then \( \inner{\A\cvec{x}}{\cvec{x}} = 0 \), and \( 0 \le \inner{\B\cvec{x}}{\cvec{x}} \le \inner{\A\cvec{x}}{\cvec{x}} = 0 \), so \( \inner{\B\cvec{x}}{\cvec{x}} = 0 \). Writing \( \B = \B^{1/2}\B^{1/2} \) with \( \B^{1/2} \) Hermitian (@thm-psd-square-root),
 \[
-0 = \inner{\B\x}{\x} = \inner{\B^{1/2}\x}{\B^{1/2}\x} = \norm{\B^{1/2}\x}^2 ,
+0 = \inner{\B\cvec{x}}{\cvec{x}} = \inner{\B^{1/2}\cvec{x}}{\B^{1/2}\cvec{x}} = \norm{\B^{1/2}\cvec{x}}^2 ,
 \]
-so \( \B^{1/2}\x = \0 \) and hence \( \B\x = \B^{1/2}(\B^{1/2}\x) = \0 \).
+so \( \B^{1/2}\cvec{x} = \cvec{0} \) and hence \( \B\cvec{x} = \B^{1/2}(\B^{1/2}\cvec{x}) = \cvec{0} \).
 
 (b) By (a), \( \nullity\A \le \nullity\B \), and by Rank–Nullity (@thm-rank-nullity) applied to both matrices on \( F^n \), \( \rank\A = n - \nullity\A \ge n - \nullity\B = \rank\B \).
 
