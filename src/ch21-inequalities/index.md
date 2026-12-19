@@ -2,19 +2,19 @@
 
 Five chapters have left inequalities unpaid, and they turn out to be one inequality seen from five sides. Chapter 13 §09 and §10 said that the truncated singular value decomposition and the unitary polar factor are nearest in "every unitarily invariant norm", a phrase it could not define. Chapter 16 §08 admitted that it had never said which norms those are. Chapter 17 §06 found a family of functionals that fail to be norms on Hermitian matrices and guessed the repair; §07 proved a majorization and left its consequences open; §11 stated Loewner's theorem once, promised this chapter's proof four times, and proved none of it. Chapter 18 §10 and §11 deferred the convexity of \( \A \mapsto \tr f(\A) \). Chapter 19 §07 and §09 deferred the theorem of Hardy, Littlewood and Pólya. Chapter 20 §05, §10 and §11 wanted Weyl's, Mirsky's and Hoffman–Wielandt's bounds inside one statement.
 
-The organizing fact behind all of them is **majorization**, the order \( \x \prec \y \) that Chapter 17 §08 defined. This chapter closes the circle in four movements.
+The organizing fact behind all of them is **majorization**, the order \( \cvec{x} \prec \cvec{y} \) that Chapter 17 §08 defined. This chapter closes the circle in four movements.
 
-- **Majorization is a doubly stochastic map.** \( \x \prec \y \) exactly when \( \x = \D\y \) for a doubly stochastic \( \D \), and with Birkhoff's theorem, exactly when \( \x \) lies in the convex hull of the permutations of \( \y \). Convexity then acts one row at a time, and every convex function respects the order.
+- **Majorization is a doubly stochastic map.** \( \cvec{x} \prec \cvec{y} \) exactly when \( \cvec{x} = \D\cvec{y} \) for a doubly stochastic \( \D \), and with Birkhoff's theorem, exactly when \( \cvec{x} \) lies in the convex hull of the permutations of \( \cvec{y} \). Convexity then acts one row at a time, and every convex function respects the order.
 - **A majorization becomes a norm inequality.** The norms that cannot tell coordinates apart are the symmetric gauge functions; composing one with the singular values gives a unitarily invariant norm, and every unitarily invariant norm arises this way exactly once. Ky Fan dominance then says that "\( \uinorm{\A} \le \uinorm{\B} \) for every unitarily invariant norm" and "\( \sigma(\A) \prec_w \sigma(\B) \)" are the same statement.
 - **The deferred theorems fall out.** Eckart–Young, the nearest unitary matrix, Lidskii and Mirsky, each in every unitarily invariant norm at once.
 - **The order-theoretic side.** Which functions preserve the Loewner order \( \A \succeq \B \)? Very few: Loewner's theorem says they are exactly the functions with a particular integral representation, and the powers \( t^{p} \) qualify only for \( 0 \le p \le 1 \). The chapter ends with the exponential, where Golden and Thompson's trace inequality replaces the identity \( e^{a+b} = e^{a}e^{b} \) that matrices cannot have.
 
 **Matrices are complex** unless a statement says otherwise, and \( f \) applied to a Hermitian matrix always means the spectral functional calculus of Chapter 12 §08 (@def-function-of-normal-operator). Four notational conventions hold throughout.
 
-- **\( \vlambda(\A) \) is the decreasing eigenvalue list** of a Hermitian \( \A \), \( \sigma(\A) \) the decreasing singular value list, and \( \x^{\downarrow} \) the decreasing rearrangement of a real vector, as in Chapter 17.
+- **\( \cvec{\lambda}(\A) \) is the decreasing eigenvalue list** of a Hermitian \( \A \), \( \sigma(\A) \) the decreasing singular value list, and \( \cvec{x}^{\downarrow} \) the decreasing rearrangement of a real vector, as in Chapter 17.
 - **Majorization is Chapter 17 §08's** (@def-majorization), with \( \prec_w \) the top-sums version.
 - **A unitarily invariant norm is written \( \uinorm{\A} \)**, with triple bars, to keep it apart from any particular norm. **Symmetric gauge functions are \( \Phi \)**; Chapter 18 §04's gauge \( p_K \) of a convex set is a different object with the same word, and §03 says so once.
-- **The order on matrices is always the Loewner order** \( \A \succeq \B \) of Chapter 13 §05 (@def-loewner-order). No matrix is ever compared entrywise: the order of Chapters 18 and 19 is used here only on **vectors**, as \( \x \le \y \) in §03, which says so at its head.
+- **The order on matrices is always the Loewner order** \( \A \succeq \B \) of Chapter 13 §05 (@def-loewner-order). No matrix is ever compared entrywise: the order of Chapters 18 and 19 is used here only on **vectors**, as \( \cvec{x} \le \cvec{y} \) in §03, which says so at its head.
 
 ## The analysis this chapter imports
 
@@ -54,7 +54,7 @@ Section 10 also integrates a continuous matrix-valued function over a compact in
 
 ## Roadmap
 
-- **Doubly stochastic maps.** T-transforms average two coordinates, and finitely many of them turn \( \y \) into any \( \x \prec \y \). That is the theorem of Hardy, Littlewood and Pólya, and with Birkhoff's theorem it says that the majorization order is containment of permutation polytopes.
+- **Doubly stochastic maps.** T-transforms average two coordinates, and finitely many of them turn \( \cvec{y} \) into any \( \cvec{x} \prec \cvec{y} \). That is the theorem of Hardy, Littlewood and Pólya, and with Birkhoff's theorem it says that the majorization order is containment of permutation polytopes.
 - **Convex functions of a majorization.** Karamata's inequality, its converse, Schur-convex and Schur-concave functions, and the convexity of \( \A \mapsto \tr f(\A) \) for every convex \( f \).
 - **Symmetric gauge functions.** Norms on \( \nR^{n} \) blind to the order and the signs of the coordinates. They are monotone under weak majorization, and they have a duality theory of their own.
 - **Unitarily invariant norms.** The norms unchanged by unitary factors on either side: the Frobenius and spectral norms, the Ky Fan \( k \)-norms and the Schatten \( p \)-norms. Von Neumann's correspondence matches them exactly with the symmetric gauges, through \( \uinorm{\A} = \Phi(\sigma(\A)) \).

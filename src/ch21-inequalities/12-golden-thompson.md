@@ -251,12 +251,12 @@ Put \( \A = t\P_1 \), \( \B = t\P_2 \), \( \C = t\P_3 \), all symmetric. Compute
 :::
 
 ::: {.solution}
-Each \( \P_i \) is \( \u_i\u_i\tp \) for a unit vector \( \u_i \), with \( \u_1 = (1,0) \), \( \u_2 = (-\tfrac12, \tfrac{\sqrt3}{2}) \), \( \u_3 = (-\tfrac12, -\tfrac{\sqrt3}{2}) \); each is symmetric with \( \P_i^{2} = \P_i \). Adding the three matrices gives \( \P_1 + \P_2 + \P_3 = \tfrac32\I \), so \( \A+\B+\C = \tfrac{3t}{2}\I \) and
+Each \( \P_i \) is \( \cvec{u}_i\cvec{u}_i\tp \) for a unit vector \( \cvec{u}_i \), with \( \cvec{u}_1 = (1,0) \), \( \cvec{u}_2 = (-\tfrac12, \tfrac{\sqrt3}{2}) \), \( \cvec{u}_3 = (-\tfrac12, -\tfrac{\sqrt3}{2}) \); each is symmetric with \( \P_i^{2} = \P_i \). Adding the three matrices gives \( \P_1 + \P_2 + \P_3 = \tfrac32\I \), so \( \A+\B+\C = \tfrac{3t}{2}\I \) and
 \[
 \tr e^{\A+\B+\C} = 2e^{3t/2} .
 \]
 
-For the right side, \( \P_i^{2} = \P_i \) makes the exponential series collapse: \( e^{t\P} = \I + \alpha\P \) with \( \alpha = e^{t}-1 \), because \( \sum_{j \ge 1}t^{j}\P^{j}/j! = \bigl(\sum_{j\ge1}t^{j}/j!\bigr)\P \). Expanding the product of three such factors and using \( \tr\I = 2 \), \( \tr\P_i = 1 \), \( \tr(\P_i\P_j) = (\u_i\cdot\u_j)^{2} \) and \( \tr(\P_1\P_2\P_3) = (\u_1\cdot\u_2)(\u_2\cdot\u_3)(\u_3\cdot\u_1) \),
+For the right side, \( \P_i^{2} = \P_i \) makes the exponential series collapse: \( e^{t\P} = \I + \alpha\P \) with \( \alpha = e^{t}-1 \), because \( \sum_{j \ge 1}t^{j}\P^{j}/j! = \bigl(\sum_{j\ge1}t^{j}/j!\bigr)\P \). Expanding the product of three such factors and using \( \tr\I = 2 \), \( \tr\P_i = 1 \), \( \tr(\P_i\P_j) = (\cvec{u}_i\cdot\cvec{u}_j)^{2} \) and \( \tr(\P_1\P_2\P_3) = (\cvec{u}_1\cdot\cvec{u}_2)(\cvec{u}_2\cdot\cvec{u}_3)(\cvec{u}_3\cdot\cvec{u}_1) \),
 \[
 \tr\bigl(e^{\A}e^{\B}e^{\C}\bigr) = 2 + 3\alpha + \tfrac34\alpha^{2} - \tfrac18\alpha^{3} ,
 \]
@@ -326,22 +326,22 @@ where \( f(\A) \), \( f(\B) \) and \( f'(\B) \) are the functional calculus of @
 :::
 
 ::: {.idea}
-Compute the trace in an orthonormal eigenbasis of \( \B \). Each diagonal entry then involves \( \B \) only through one eigenvalue \( \mu_j \), and involves \( \A \) only through the numbers \( c_{ij} = \lvert\inner{\v_j}{\u_i}\rvert^{2} \), the overlaps between the two eigenbases. Those numbers are non-negative and each column of the array sums to \( 1 \), which is exactly what is needed to write the whole trace as a weighted average of the scalar quantities \( f(\lambda_i) - f(\mu_j) - f'(\mu_j)(\lambda_i - \mu_j) \). Every one of those is \( \ge 0 \) by @lem-convex-gradient-inequality.
+Compute the trace in an orthonormal eigenbasis of \( \B \). Each diagonal entry then involves \( \B \) only through one eigenvalue \( \mu_j \), and involves \( \A \) only through the numbers \( c_{ij} = \lvert\inner{\cvec{v}_j}{\cvec{u}_i}\rvert^{2} \), the overlaps between the two eigenbases. Those numbers are non-negative and each column of the array sums to \( 1 \), which is exactly what is needed to write the whole trace as a weighted average of the scalar quantities \( f(\lambda_i) - f(\mu_j) - f'(\mu_j)(\lambda_i - \mu_j) \). Every one of those is \( \ge 0 \) by @lem-convex-gradient-inequality.
 :::
 
 ::: {.proof}
-By @cor-spectral-complex-matrix there are orthonormal bases \( (\u_1, \dots, \u_n) \) and \( (\v_1, \dots, \v_n) \) of \( \nC^{n} \) with \( \A\u_i = \lambda_i\u_i \) and \( \B\v_j = \mu_j\v_j \); all \( \lambda_i \) and \( \mu_j \) lie in \( I \). Put \( c_{ij} = \lvert\inner{\v_j}{\u_i}\rvert^{2} \ge 0 \). Expanding \( \v_j \) in the orthonormal basis \( (\u_i) \) gives \( \sum_i c_{ij} = \norm{\v_j}^{2} = 1 \) for each \( j \).
+By @cor-spectral-complex-matrix there are orthonormal bases \( (\cvec{u}_1, \dots, \cvec{u}_n) \) and \( (\cvec{v}_1, \dots, \cvec{v}_n) \) of \( \nC^{n} \) with \( \A\cvec{u}_i = \lambda_i\cvec{u}_i \) and \( \B\cvec{v}_j = \mu_j\cvec{v}_j \); all \( \lambda_i \) and \( \mu_j \) lie in \( I \). Put \( c_{ij} = \lvert\inner{\cvec{v}_j}{\cvec{u}_i}\rvert^{2} \ge 0 \). Expanding \( \cvec{v}_j \) in the orthonormal basis \( (\cvec{u}_i) \) gives \( \sum_i c_{ij} = \norm{\cvec{v}_j}^{2} = 1 \) for each \( j \).
 
-For any \( \M \in M_n(\nC) \) we have \( \tr\M = \sum_j\inner{\M\v_j}{\v_j} \): with \( \V \) the unitary matrix whose columns are the \( \v_j \), the sum is \( \tr(\V^{*}\M\V) = \tr(\M\V\V^{*}) = \tr\M \) by @thm-trace-properties (3). We evaluate the three terms at \( \v_j \).
+For any \( \M \in M_n(\nC) \) we have \( \tr\M = \sum_j\inner{\M\cvec{v}_j}{\cvec{v}_j} \): with \( \V \) the unitary matrix whose columns are the \( \cvec{v}_j \), the sum is \( \tr(\V^{*}\M\V) = \tr(\M\V\V^{*}) = \tr\M \) by @thm-trace-properties (3). We evaluate the three terms at \( \cvec{v}_j \).
 
-By @def-function-of-normal-operator, \( f(\A)\u_i = f(\lambda_i)\u_i \), so expanding \( \v_j = \sum_i\inner{\v_j}{\u_i}\u_i \) and using orthonormality,
+By @def-function-of-normal-operator, \( f(\A)\cvec{u}_i = f(\lambda_i)\cvec{u}_i \), so expanding \( \cvec{v}_j = \sum_i\inner{\cvec{v}_j}{\cvec{u}_i}\cvec{u}_i \) and using orthonormality,
 \[
-\inner{f(\A)\v_j}{\v_j} = \sum_{i}f(\lambda_i)\,c_{ij}, \qquad
-\inner{\A\v_j}{\v_j} = \sum_{i}\lambda_i\,c_{ij} .
+\inner{f(\A)\cvec{v}_j}{\cvec{v}_j} = \sum_{i}f(\lambda_i)\,c_{ij}, \qquad
+\inner{\A\cvec{v}_j}{\cvec{v}_j} = \sum_{i}\lambda_i\,c_{ij} .
 \]
-Also \( f(\B)\v_j = f(\mu_j)\v_j \) and \( f'(\B)\v_j = f'(\mu_j)\v_j \), so \( \inner{f(\B)\v_j}{\v_j} = f(\mu_j) \) and
+Also \( f(\B)\cvec{v}_j = f(\mu_j)\cvec{v}_j \) and \( f'(\B)\cvec{v}_j = f'(\mu_j)\cvec{v}_j \), so \( \inner{f(\B)\cvec{v}_j}{\cvec{v}_j} = f(\mu_j) \) and
 \[
-\inner{(\A-\B)f'(\B)\v_j}{\v_j} = f'(\mu_j)\Bigl(\sum_i\lambda_ic_{ij} - \mu_j\Bigr) .
+\inner{(\A-\B)f'(\B)\cvec{v}_j}{\cvec{v}_j} = f'(\mu_j)\Bigl(\sum_i\lambda_ic_{ij} - \mu_j\Bigr) .
 \]
 Summing over \( j \), and using \( \sum_ic_{ij} = 1 \) to write \( f(\mu_j) = \sum_ic_{ij}f(\mu_j) \) and \( \mu_j = \sum_ic_{ij}\mu_j \),
 \[
@@ -418,7 +418,7 @@ One theorem belongs in this section by subject and is beyond its means.
 
 Five earlier chapters left inequalities unproved, each of them an inequality that was supposed to hold for **every** unitarily invariant norm, or for **every** convex function. This chapter proved them, and the reason they could all be proved at once is that they are all the same statement about vectors: a majorization.
 
-- **Majorization is a doubly stochastic map.** §01 proved the theorem of Hardy, Littlewood and Pólya, @thm-hardy-littlewood-polya, that \( \x \prec \y \) exactly when \( \x = \D\y \) for a doubly stochastic \( \D \), and with Birkhoff's theorem from Chapter 19, exactly when \( \x \) lies in the convex hull of the permutations of \( \y \) (@cor-majorization-convex-hull).
+- **Majorization is a doubly stochastic map.** §01 proved the theorem of Hardy, Littlewood and Pólya, @thm-hardy-littlewood-polya, that \( \cvec{x} \prec \cvec{y} \) exactly when \( \cvec{x} = \D\cvec{y} \) for a doubly stochastic \( \D \), and with Birkhoff's theorem from Chapter 19, exactly when \( \cvec{x} \) lies in the convex hull of the permutations of \( \cvec{y} \) (@cor-majorization-convex-hull).
 - **Hence every convex function.** §02's @thm-karamata turned that into \( \sum_i\phi(x_i) \le \sum_i\phi(y_i) \), and @thm-trace-convex turned it into the convexity of \( \A \mapsto \tr f(\A) \).
 - **Hence every unitarily invariant norm.** §03 identified the symmetric gauge functions and showed that they are monotone under weak majorization (@thm-gauge-monotone-under-majorization); §04's @thm-von-neumann-correspondence matched them one for one with the unitarily invariant norms of @def-unitarily-invariant-norm, through \( \uinorm{\A} = \Phi(\sigma(\A)) \); §05 proved von Neumann's trace inequality; and §06's @thm-ky-fan-dominance closed the circle, making \( \sigma(\A) \prec_w \sigma(\B) \) *equivalent* to \( \uinorm{\A} \le \uinorm{\B} \) for every such norm.
 - **The applications.** §06 deduced Eckart–Young (@cor-eckart-young-ui) and the nearest-unitary theorem (@cor-polar-nearest-ui) in every unitarily invariant norm; §07 did the same for Lidskii (@thm-lidskii-ui) and Mirsky (@thm-mirsky-ui).
@@ -427,7 +427,7 @@ Five earlier chapters left inequalities unproved, each of them an inequality tha
 
 Six moves did the work of the chapter.
 
-- **A majorization is a doubly stochastic map.** To prove something for all \( \x \prec \y \), write \( \x = \D\y \) and let convexity act one row at a time (§01, §02). *Transfer:* when a hypothesis is a family of inequalities between partial sums, look for the linear map that realizes it; the inequalities are usually the vertices of a polytope in disguise.
+- **A majorization is a doubly stochastic map.** To prove something for all \( \cvec{x} \prec \cvec{y} \), write \( \cvec{x} = \D\cvec{y} \) and let convexity act one row at a time (§01, §02). *Transfer:* when a hypothesis is a family of inequalities between partial sums, look for the linear map that realizes it; the inequalities are usually the vertices of a polytope in disguise.
 - **A symmetric gauge turns a weak majorization into a norm inequality.** A norm that cannot tell coordinates apart, and cannot see their signs, is monotone along \( \prec_w \) (§03, §04). *Transfer:* to prove one inequality for a whole family of norms, find the single combinatorial statement about the underlying numbers that all of them respect.
 - **A Hermitian dilation turns singular values into eigenvalues.** Chapter 17 §09's \( \cH(\A) \) has eigenvalues \( \pm\sigma_i(\A) \), so every theorem about eigenvalues of Hermitian matrices has a singular-value twin (§04, §07). *Transfer:* when a result is known for Hermitian matrices and wanted for all matrices, look for the Hermitian matrix whose spectrum encodes the data.
 - **The Schur product theorem turns a Loewner matrix into monotonicity.** The derivative of \( f \) at a diagonal matrix is a Hadamard product with the Loewner matrix, and Chapter 13 §07 says that a Hadamard product of positive semidefinite matrices is positive semidefinite (§09). *Transfer:* to show that a matrix-valued function is increasing, differentiate it and recognize the derivative as an entrywise product.
@@ -438,8 +438,8 @@ The chapter paid the following promises, in the words in which they were made.
 
 | The promise | Made in | Paid by |
 |---|---|---|
-| Hardy–Littlewood–Pólya, "\( \x \prec \y \) exactly when \( \x = \D\y \) for a doubly stochastic \( \D \)" | Chapter 19 §09 | §01 |
-| "the general consequences of a majorization \( \x \prec \y \), namely \( \sum_i\phi(x_i) \le \sum_i\phi(y_i) \) for every convex \( \phi \)" | Chapter 17 §07 | §02 and §07 |
+| Hardy–Littlewood–Pólya, "\( \cvec{x} \prec \cvec{y} \) exactly when \( \cvec{x} = \D\cvec{y} \) for a doubly stochastic \( \D \)" | Chapter 19 §09 | §01 |
+| "the general consequences of a majorization \( \cvec{x} \prec \cvec{y} \), namely \( \sum_i\phi(x_i) \le \sum_i\phi(y_i) \) for every convex \( \phi \)" | Chapter 17 §07 | §02 and §07 |
 | "for the whole class of functions that reverse majorization" (the product is Schur-concave) | Chapter 17 §08 | §02 |
 | "\( \A \mapsto \tr f(\A) \) … is proved in Chapter 21" | Chapter 18 §10 | §02 |
 | "It has not said which norms are invariant under unitary multiplication, which is Chapter 21" | Chapter 16 §08 | §04 |
@@ -554,7 +554,7 @@ Let \( \A, \B \in M_n(\nC) \) be Hermitian. Use @thm-klein with \( f(t) = e^{t} 
 \[
 \tr e^{\A} \ \ge\ \tr e^{\B} + \tr\bigl((\A - \B)e^{\B}\bigr) ,
 \]
-and check the inequality for \( \A = \diag(1, 0) \), \( \B = \0 \).
+and check the inequality for \( \A = \diag(1, 0) \), \( \B = \O \).
 ::::
 
 ::: {.solution}
@@ -564,7 +564,7 @@ The function \( f(t) = e^{t} \) is differentiable on \( I = \nR \) with \( f' = 
 \]
 and the trace is linear (@thm-trace-properties (1)), so this rearranges to the stated inequality.
 
-For \( \A = \diag(1,0) \) and \( \B = \0 \): \( \tr e^{\A} = e + 1 \approx 3.71828 \), \( \tr e^{\B} = \tr\I = 2 \), and \( \tr(\A e^{\0}) = \tr\A = 1 \). So the inequality reads \( 3.71828 \ge 3 \), and it is strict.
+For \( \A = \diag(1,0) \) and \( \B = \O \): \( \tr e^{\A} = e + 1 \approx 3.71828 \), \( \tr e^{\B} = \tr\I = 2 \), and \( \tr(\A e^{\O}) = \tr\A = 1 \). So the inequality reads \( 3.71828 \ge 3 \), and it is strict.
 :::
 
 ### C. Going deeper
@@ -588,7 +588,7 @@ holds whenever **some two** of the three matrices commute, treating the three ca
 
 *Case 3: \( \A\C = \C\A \).* By @thm-trace-properties (3), \( \tr(e^{\A}e^{\B}e^{\C}) = \tr(e^{\C}e^{\A}e^{\B}) = \tr(e^{\A+\C}e^{\B}) \), the last step because \( \A \) and \( \C \) commute. Now @thm-golden-thompson applied to \( \A+\C \) and \( \B \) gives \( \tr e^{\A+\B+\C} \le \tr(e^{\A+\C}e^{\B}) \).
 
-There is no contradiction: in @exm-three-matrices-fails no two of \( \P_1, \P_2, \P_3 \) commute. Indeed, suppose two orthogonal projections \( \P, \Q \) onto distinct lines commute. Then \( \P\Q \) is Hermitian, since \( (\P\Q)^{*} = \Q\P = \P\Q \), and idempotent, since \( \P\Q\P\Q = \P^{2}\Q^{2} = \P\Q \); so it is an orthogonal projection, and its image lies in the image of \( \P \) and in that of \( \Q \), which meet only in \( \0 \). Hence \( \P\Q = \0 \), which for \( \P = \u\u\tp \) and \( \Q = \w\w\tp \) says \( \u\cdot\w = 0 \). But the three unit vectors above pair to \( -\tfrac12 \), never \( 0 \). For instance \( \P_1\P_2 = \tfrac14\begin{psmallmatrix} 1 & -\sqrt3 \\ 0 & 0\end{psmallmatrix} \ne \0 \).
+There is no contradiction: in @exm-three-matrices-fails no two of \( \P_1, \P_2, \P_3 \) commute. Indeed, suppose two orthogonal projections \( \P, \Q \) onto distinct lines commute. Then \( \P\Q \) is Hermitian, since \( (\P\Q)^{*} = \Q\P = \P\Q \), and idempotent, since \( \P\Q\P\Q = \P^{2}\Q^{2} = \P\Q \); so it is an orthogonal projection, and its image lies in the image of \( \P \) and in that of \( \Q \), which meet only in \( \cvec{0} \). Hence \( \P\Q = \O \), which for \( \P = \cvec{u}\cvec{u}\tp \) and \( \Q = \cvec{w}\cvec{w}\tp \) says \( \cvec{u}\cdot\cvec{w} = 0 \). But the three unit vectors above pair to \( -\tfrac12 \), never \( 0 \). For instance \( \P_1\P_2 = \tfrac14\begin{psmallmatrix} 1 & -\sqrt3 \\ 0 & 0\end{psmallmatrix} \ne \O \).
 :::
 
 :::: {#exr-golden-thompson-c2}
@@ -636,5 +636,5 @@ Combining and multiplying by \( 2 \), \( 2f(t) + f'(t)(s-t) < f(t) + f(s) \), th
 
 (b) In the proof of @thm-klein with \( f(t) = t\log t \), the total is \( \sum_{i,j}c_{ij}\bigl[f(\lambda_i) - f(\mu_j) - f'(\mu_j)(\lambda_i-\mu_j)\bigr] \), with all \( c_{ij} \ge 0 \) and every bracket \( \ge 0 \). The computation in @cor-relative-entropy shows that this total equals \( \tr\bigl(\A(\log\A - \log\B)\bigr) \) when \( \tr\A = \tr\B \). If it is \( 0 \), then \( c_{ij} = 0 \) whenever the bracket is non-zero, that is, by (a), whenever \( \lambda_i \ne \mu_j \).
 
-So \( \inner{\v_j}{\u_i} = 0 \) whenever \( \lambda_i \ne \mu_j \). Fix \( j \) and expand \( \v_j = \sum_i\inner{\v_j}{\u_i}\u_i \): only indices \( i \) with \( \lambda_i = \mu_j \) contribute, so \( \v_j \) lies in the eigenspace of \( \A \) for the eigenvalue \( \mu_j \), giving \( \A\v_j = \mu_j\v_j = \B\v_j \). This holds for every \( j \), and the \( \v_j \) form a basis, so \( \A = \B \).
+So \( \inner{\cvec{v}_j}{\cvec{u}_i} = 0 \) whenever \( \lambda_i \ne \mu_j \). Fix \( j \) and expand \( \cvec{v}_j = \sum_i\inner{\cvec{v}_j}{\cvec{u}_i}\cvec{u}_i \): only indices \( i \) with \( \lambda_i = \mu_j \) contribute, so \( \cvec{v}_j \) lies in the eigenspace of \( \A \) for the eigenvalue \( \mu_j \), giving \( \A\cvec{v}_j = \mu_j\cvec{v}_j = \B\cvec{v}_j \). This holds for every \( j \), and the \( \cvec{v}_j \) form a basis, so \( \A = \B \).
 :::

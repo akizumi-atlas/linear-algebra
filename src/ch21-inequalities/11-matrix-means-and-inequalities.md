@@ -29,7 +29,7 @@ Put \( \S = \I_k \oplus (-\I_l) \), which is Hermitian and unitary. By @thm-bloc
 \]
 and \( \S^{*}\M\S \succeq 0 \) because a congruence by an invertible matrix preserves positive semidefiniteness (@prp-congruence-positivity (a)). Subtracting,
 \[
-\tfrac12\bigl(\M - \S^{*}\M\S\bigr) = \begin{pmatrix} \0 & \X \\ \X^{*} & \0\end{pmatrix} = \cH(\X) ,
+\tfrac12\bigl(\M - \S^{*}\M\S\bigr) = \begin{pmatrix} \O & \X \\ \X^{*} & \O\end{pmatrix} = \cH(\X) ,
 \]
 the Hermitian dilation of \( \X \) (@prp-hermitian-dilation). Since \( \tfrac12\S^{*}\M\S \succeq 0 \), this says
 \[
@@ -68,7 +68,7 @@ Let \( \D = (\A \ \ \B) \in M_{n \times 2n}(F) \), the block row with \( \A \) t
 \qquad
 \D\D^{*} = \A\A^{*} + \B\B^{*} .
 \]
-The matrix \( \D^{*}\D \) is Hermitian and satisfies \( \x^{*}\D^{*}\D\x = \norm{\D\x}^2 \ge 0 \) for every \( \x \in F^{2n} \), so \( \D^{*}\D \succeq 0 \) (@def-positive-semidefinite). Its off-diagonal block is \( \A^{*}\B \), so @lem-off-diagonal-block-bound with \( k = l = n \) gives
+The matrix \( \D^{*}\D \) is Hermitian and satisfies \( \cvec{x}^{*}\D^{*}\D\cvec{x} = \norm{\D\cvec{x}}^2 \ge 0 \) for every \( \cvec{x} \in F^{2n} \), so \( \D^{*}\D \succeq 0 \) (@def-positive-semidefinite). Its off-diagonal block is \( \A^{*}\B \), so @lem-off-diagonal-block-bound with \( k = l = n \) gives
 \[
 2\sigma_j(\A^{*}\B) \ \le\ \lambda_j(\D^{*}\D) \qquad (j = 1, \dots, n) .
 \]
@@ -103,7 +103,7 @@ The scalar inequality \( 2\lvert\conj ab\rvert \le \lvert a\rvert^2 + \lvert b\r
 :::
 
 ::: {.proof}
-Put \( a = \uinorm{\A^{*}\A} \) and \( b = \uinorm{\B^{*}\B} \). If \( a = 0 \), then \( \A^{*}\A = \0 \) by the positivity clause of @def-norm, so \( \norm{\A\x}^2 = \x^{*}\A^{*}\A\x = 0 \) for every \( \x \) and \( \A = \0 \); then both sides of the asserted inequality are \( 0 \). Likewise if \( b = 0 \). So assume \( a > 0 \) and \( b > 0 \).
+Put \( a = \uinorm{\A^{*}\A} \) and \( b = \uinorm{\B^{*}\B} \). If \( a = 0 \), then \( \A^{*}\A = \O \) by the positivity clause of @def-norm, so \( \norm{\A\cvec{x}}^2 = \cvec{x}^{*}\A^{*}\A\cvec{x} = 0 \) for every \( \cvec{x} \) and \( \A = \O \); then both sides of the asserted inequality are \( 0 \). Likewise if \( b = 0 \). So assume \( a > 0 \) and \( b > 0 \).
 
 First, \( \uinorm{\A\A^{*}} = \uinorm{\A^{*}\A} \). Indeed \( \A\A^{*} \) and \( \A^{*}\A \) are positive semidefinite with the same eigenvalues, namely \( \sigma_i(\A)^2 \) (@def-singular-values and @thm-ab-ba-eigenvalues (b), the two matrices being of equal size \( n \)), hence the same singular values; and a unitarily invariant norm depends only on the singular values (@lem-ui-norm-of-diagonal).
 
@@ -248,12 +248,12 @@ Let \( \Y = \sum_j\mu_j\P_j \) be the spectral resolution (@thm-spectral-resolut
 \[
 (\Y^2)^{1/2} - \Y = \sum_j\bigl(\lvert\mu_j\rvert - \mu_j\bigr)\P_j \ \succeq\ 0 ,
 \]
-because \( \x^{*}\P_j\x = \norm{\P_j\x}^2 \ge 0 \) and every coefficient is \( \ge 0 \). So \( \Y \preceq (\Y^2)^{1/2} \). Also \( \Y^2 \preceq \C \) with \( \Y^2 \succeq 0 \), so @prp-square-root-monotone gives \( (\Y^2)^{1/2} \preceq \C^{1/2} \). Chaining the two (@prp-loewner-partial-order) gives \( \Y \preceq \C^{1/2} \).
+because \( \cvec{x}^{*}\P_j\cvec{x} = \norm{\P_j\cvec{x}}^2 \ge 0 \) and every coefficient is \( \ge 0 \). So \( \Y \preceq (\Y^2)^{1/2} \). Also \( \Y^2 \preceq \C \) with \( \Y^2 \succeq 0 \), so @prp-square-root-monotone gives \( (\Y^2)^{1/2} \preceq \C^{1/2} \). Chaining the two (@prp-loewner-partial-order) gives \( \Y \preceq \C^{1/2} \).
 :::
 
-The choice \( \Y = \C^{1/2} \) itself satisfies \( \C - \Y^2 = \0 \succeq 0 \). So among the Hermitian \( \Y \) with \( \C - \Y^2 \succeq 0 \) the largest is \( \C^{1/2} \). Translating back by the order-preserving bijection \( \Y \mapsto \A^{1/2}\Y\A^{1/2} \) (again @prp-congruence-positivity (a), in both directions), the largest admissible \( \X \) is \( \A^{1/2}\C^{1/2}\A^{1/2} = \A\#\B \).
+The choice \( \Y = \C^{1/2} \) itself satisfies \( \C - \Y^2 = \O \succeq 0 \). So among the Hermitian \( \Y \) with \( \C - \Y^2 \succeq 0 \) the largest is \( \C^{1/2} \). Translating back by the order-preserving bijection \( \Y \mapsto \A^{1/2}\Y\A^{1/2} \) (again @prp-congruence-positivity (a), in both directions), the largest admissible \( \X \) is \( \A^{1/2}\C^{1/2}\A^{1/2} = \A\#\B \).
 
-**(b).** Let \( \W = \begin{psmallmatrix} \0 & \I \\ \I & \0\end{psmallmatrix} \), which is Hermitian and unitary, hence invertible. By @thm-block-multiplication,
+**(b).** Let \( \W = \begin{psmallmatrix} \O & \I \\ \I & \O\end{psmallmatrix} \), which is Hermitian and unitary, hence invertible. By @thm-block-multiplication,
 \[
 \W^{*}\begin{pmatrix} \A & \X \\ \X & \B\end{pmatrix}\W = \begin{pmatrix} \B & \X \\ \X & \A\end{pmatrix} ,
 \]
@@ -269,9 +269,9 @@ and \( \T \) is invertible, so \( \X \) is admissible for \( (\A, \B) \) exactly
 \[
 \begin{pmatrix} \A & \X \\ \X & \B\end{pmatrix}
 = \begin{pmatrix} \A' & \X \\ \X & \B'\end{pmatrix} +
-\begin{pmatrix} \A - \A' & \0 \\ \0 & \B - \B'\end{pmatrix} ,
+\begin{pmatrix} \A - \A' & \O \\ \O & \B - \B'\end{pmatrix} ,
 \]
-a sum of two positive semidefinite matrices — the second because its quadratic form is \( \y_1^{*}(\A - \A')\y_1 + \y_2^{*}(\B - \B')\y_2 \ge 0 \). So \( \X \) is admissible for \( (\A, \B) \). Taking \( \X = \A'\#\B' \), which is admissible for \( (\A', \B') \) by (a), gives \( \A'\#\B' \preceq \A\#\B \) by the maximality in (a).
+a sum of two positive semidefinite matrices — the second because its quadratic form is \( \cvec{y}_1^{*}(\A - \A')\cvec{y}_1 + \cvec{y}_2^{*}(\B - \B')\cvec{y}_2 \ge 0 \). So \( \X \) is admissible for \( (\A, \B) \). Taking \( \X = \A'\#\B' \), which is admissible for \( (\A', \B') \) by (a), gives \( \A'\#\B' \preceq \A\#\B \) by the maximality in (a).
 
 **(e).** Since \( \C^{1/2} \) is Hermitian, \( (\I - \C^{1/2})^2 \succeq 0 \) by @thm-psd-characterizations (c), and \( (\C^{1/2})^2 = \C \) gives
 \[
@@ -295,11 +295,11 @@ Take \( \B = \A \). Part (a) then says that \( \A \) is the largest Hermitian \(
 :::
 
 ::: {.solution}
-For \( \X = \A \) the quadratic form at \( (\y_1, \y_2) \) is
+For \( \X = \A \) the quadratic form at \( (\cvec{y}_1, \cvec{y}_2) \) is
 \[
-\y_1^{*}\A\y_1 + \y_1^{*}\A\y_2 + \y_2^{*}\A\y_1 + \y_2^{*}\A\y_2 = (\y_1 + \y_2)^{*}\A(\y_1 + \y_2) \ \ge\ 0 ,
+\cvec{y}_1^{*}\A\cvec{y}_1 + \cvec{y}_1^{*}\A\cvec{y}_2 + \cvec{y}_2^{*}\A\cvec{y}_1 + \cvec{y}_2^{*}\A\cvec{y}_2 = (\cvec{y}_1 + \cvec{y}_2)^{*}\A(\cvec{y}_1 + \cvec{y}_2) \ \ge\ 0 ,
 \]
-so \( \X = \A \) is admissible — as it must be, since \( \A\#\A = \A \) by the second example after @def-geometric-mean. For \( \X = 2\A \) take \( \y_2 = -\y_1 \): the four terms give \( \y_1^{*}\A\y_1 - 4\y_1^{*}\A\y_1 + \y_1^{*}\A\y_1 = -2\y_1^{*}\A\y_1 \), which is \( < 0 \) for \( \y_1 \ne \0 \) because \( \A \succ 0 \). So \( 2\A \) is not admissible.
+so \( \X = \A \) is admissible — as it must be, since \( \A\#\A = \A \) by the second example after @def-geometric-mean. For \( \X = 2\A \) take \( \cvec{y}_2 = -\cvec{y}_1 \): the four terms give \( \cvec{y}_1^{*}\A\cvec{y}_1 - 4\cvec{y}_1^{*}\A\cvec{y}_1 + \cvec{y}_1^{*}\A\cvec{y}_1 = -2\cvec{y}_1^{*}\A\cvec{y}_1 \), which is \( < 0 \) for \( \cvec{y}_1 \ne \cvec{0} \) because \( \A \succ 0 \). So \( 2\A \) is not admissible.
 :::
 
 ## The chain of three means
@@ -364,7 +364,7 @@ The geometric mean is the first genuinely non-commutative *average* in the book,
 ::: {.solution}
 (a) \( \A\#\B = \A^{1/2}(\A^{-1/2}\B\A^{-1/2})^{1/2}\A^{1/2} \) (@def-geometric-mean). The outer square root exists because \( \A \succ 0 \) (@thm-psd-square-root), and \( \A^{1/2} \succ 0 \) is invertible; the inner one because \( \A^{-1/2}\B\A^{-1/2} \) is a congruence of \( \B \succ 0 \) by an invertible matrix, hence \( \succ 0 \) (@prp-congruence-positivity (b)).
 
-(b) It is the largest Hermitian \( \X \) with \( \begin{psmallmatrix}\A&\X\\\X&\B\end{psmallmatrix} \succeq 0 \) (@thm-geometric-mean-properties (a)). Swapping the two diagonal blocks is a congruence by the unitary \( \begin{psmallmatrix}\0&\I\\\I&\0\end{psmallmatrix} \), which changes neither the condition nor \( \X \), so \( (\A,\B) \) and \( (\B,\A) \) have the same admissible set and therefore the same largest element.
+(b) It is the largest Hermitian \( \X \) with \( \begin{psmallmatrix}\A&\X\\\X&\B\end{psmallmatrix} \succeq 0 \) (@thm-geometric-mean-properties (a)). Swapping the two diagonal blocks is a congruence by the unitary \( \begin{psmallmatrix}\O&\I\\\I&\O\end{psmallmatrix} \), which changes neither the condition nor \( \X \), so \( (\A,\B) \) and \( (\B,\A) \) have the same admissible set and therefore the same largest element.
 
 (c) Incorrect. It need not even be Hermitian: with \( \A = \diag(4,1) \) and \( \B = \begin{psmallmatrix}5&4\\4&5\end{psmallmatrix} \), \( \A^{1/2}\B^{1/2} = \begin{psmallmatrix}4&2\\1&2\end{psmallmatrix} \). It is Hermitian exactly when \( \A\B = \B\A \).
 
@@ -412,7 +412,7 @@ of trace \( 10 \) and determinant \( 16 - 16 = 0 \), so its eigenvalues are \( 1
 \[
 \X\A^{-1} = \tfrac19\begin{pmatrix}3&12\\-12&33\end{pmatrix} = \tfrac13\begin{pmatrix}1&4\\-4&11\end{pmatrix},
 \]
-and \( \X\A^{-1}\X = \tfrac13\begin{psmallmatrix}39&60\\60&111\end{psmallmatrix} = \begin{psmallmatrix}13&20\\20&37\end{psmallmatrix} = \B \). So the Schur complement is \( \0 \), which is \( \succeq 0 \): \( \X \) is admissible, and the block matrix is singular, as it must be at the largest admissible \( \X \).
+and \( \X\A^{-1}\X = \tfrac13\begin{psmallmatrix}39&60\\60&111\end{psmallmatrix} = \begin{psmallmatrix}13&20\\20&37\end{psmallmatrix} = \B \). So the Schur complement is \( \O \), which is \( \succeq 0 \): \( \X \) is admissible, and the block matrix is singular, as it must be at the largest admissible \( \X \).
 :::
 
 :::: {#exr-matrix-means-and-inequalities-b2}
@@ -512,7 +512,7 @@ Let \( \A, \B \in M_n(F) \) and \( 1 \le k \le n \).
 ::::
 
 ::: {.solution}
-(a) The columns of \( \W \) and \( \Z \) are orthonormal, so \( \U_k^{*}\W = (\I_k \ \ \0) \) and \( \Z^{*}\V_k = \begin{psmallmatrix}\I_k\\\0\end{psmallmatrix} \). Hence
+(a) The columns of \( \W \) and \( \Z \) are orthonormal, so \( \U_k^{*}\W = (\I_k \ \ \O) \) and \( \Z^{*}\V_k = \begin{psmallmatrix}\I_k\\\O\end{psmallmatrix} \). Hence
 \[
 \U_k^{*}\A^{*}\B\V_k = \U_k^{*}\W\vSigma\Z^{*}\V_k = \diag\bigl(\sigma_1, \dots, \sigma_k\bigr) ,
 \]
