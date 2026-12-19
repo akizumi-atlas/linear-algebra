@@ -23,12 +23,12 @@ Not every move that looks harmless is safe. Multiplying an equation by \( 0 \) t
 ::: {#def-elementary-row-operations}
 [Elementary row operations]
 
-Let \( F \) be a field and let \( \M \in M_{m \times k}(F) \) have rows \( \r_1, \dots, \r_m \). An **elementary row operation** on \( \M \) is one of the following.
+Let \( F \) be a field and let \( \M \in M_{m \times k}(F) \) have rows \( \cvec{r}_1, \dots, \cvec{r}_m \). An **elementary row operation** on \( \M \) is one of the following.
 
 ::: {.enumerate options="label=(\arabic*)"}
-1. **Swap** two rows: for \( i \neq j \), exchange \( \r_i \) and \( \r_j \). Notation: \( R_i \leftrightarrow R_j \).
-2. **Scale** a row: for an index \( i \) and a scalar \( c \in F \) with \( c \neq 0 \), replace \( \r_i \) by \( c\r_i \). Notation: \( R_i \to cR_i \).
-3. **Replace** a row by adding a multiple of **another** row: for indices \( i \neq j \) and any \( c \in F \), replace \( \r_i \) by \( \r_i + c\r_j \). Notation: \( R_i \to R_i + cR_j \).
+1. **Swap** two rows: for \( i \neq j \), exchange \( \cvec{r}_i \) and \( \cvec{r}_j \). Notation: \( R_i \leftrightarrow R_j \).
+2. **Scale** a row: for an index \( i \) and a scalar \( c \in F \) with \( c \neq 0 \), replace \( \cvec{r}_i \) by \( c\cvec{r}_i \). Notation: \( R_i \to cR_i \).
+3. **Replace** a row by adding a multiple of **another** row: for indices \( i \neq j \) and any \( c \in F \), replace \( \cvec{r}_i \) by \( \cvec{r}_i + c\cvec{r}_j \). Notation: \( R_i \to R_i + cR_j \).
 :::
 
 In each case the rows not mentioned are left unchanged.
@@ -58,7 +58,7 @@ Let \( \M = [\, \M_1 \mid \M_2 \,] \in M_{m \times k}(F) \) be split into its fi
 Let \( m_{hl} \) be the entries of \( \M \) and \( m'_{hl} \) those of \( \M' \). For a swap \( R_i \leftrightarrow R_j \): \( m'_{il} = m_{jl} \), \( m'_{jl} = m_{il} \), and \( m'_{hl} = m_{hl} \) for \( h \neq i, j \). For a scaling \( R_i \to cR_i \): \( m'_{il} = c\,m_{il} \), and other rows are unchanged. For a replacement \( R_i \to R_i + cR_j \): \( m'_{il} = m_{il} + c\,m_{jl} \), and other rows are unchanged. In each case, every entry of column \( l \) of \( \M' \) is computed from column \( l \) of \( \M \) alone, by the same rule for every \( l \). Hence applying the operation to \( \M_1 \) or to \( \M_2 \) separately gives \( \M'_1 \) and \( \M'_2 \). If column \( l \) of \( \M \) is zero, each formula gives \( 0 \), since \( c \cdot 0 = 0 \) and \( 0 + c \cdot 0 = 0 \) (@thm-field-basic-properties).
 :::
 
-For an augmented matrix, the lemma says: operating on \( [\, \A \mid \b \,] \) is the same as operating on \( \A \) and on \( \b \) with the same moves. Now we name what sequences of moves produce.
+For an augmented matrix, the lemma says: operating on \( [\, \A \mid \cvec{b} \,] \) is the same as operating on \( \A \) and on \( \cvec{b} \) with the same moves. Now we name what sequences of moves produce.
 
 ::: {#def-row-equivalent}
 [Row equivalence]
@@ -80,7 +80,7 @@ Let \( F \) be a field.
 ::: {.enumerate options="label=(\alph*)"}
 1. **(Reversibility)** If an elementary row operation turns \( \M \) into \( \M' \), then an elementary row operation **of the same type** turns \( \M' \) back into \( \M \).
 2. Row equivalence is an equivalence relation on \( M_{m \times k}(F) \).
-3. If \( [\, \A \mid \b \,] \) and \( [\, \A' \mid \b' \,] \) in \( M_{m \times (n + 1)}(F) \) are row equivalent, then the systems \( \A\x = \b \) and \( \A'\x = \b' \) have the **same** solution set.
+3. If \( [\, \A \mid \cvec{b} \,] \) and \( [\, \A' \mid \cvec{b}' \,] \) in \( M_{m \times (n + 1)}(F) \) are row equivalent, then the systems \( \A\cvec{x} = \cvec{b} \) and \( \A'\cvec{x} = \cvec{b}' \) have the **same** solution set.
 :::
 :::
 
@@ -89,17 +89,17 @@ Reversibility is checked type by type, and the check for scaling is the only pla
 :::
 
 ::: {.proof}
-(a) A swap \( R_i \leftrightarrow R_j \) is undone by the same swap. A scaling \( R_i \to cR_i \) is undone by \( R_i \to c^{-1}R_i \), which is a legal scaling because \( c \neq 0 \) has an inverse \( c^{-1} \neq 0 \) in \( F \) (@def-field): the row becomes \( c^{-1}(c\r_i) = \r_i \). A replacement \( R_i \to R_i + cR_j \) is undone by \( R_i \to R_i - cR_j \). Here we use \( i \neq j \): row \( j \) was not changed by the first operation, so the second one gives \( (\r_i + c\r_j) - c\r_j = \r_i \).
+(a) A swap \( R_i \leftrightarrow R_j \) is undone by the same swap. A scaling \( R_i \to cR_i \) is undone by \( R_i \to c^{-1}R_i \), which is a legal scaling because \( c \neq 0 \) has an inverse \( c^{-1} \neq 0 \) in \( F \) (@def-field): the row becomes \( c^{-1}(c\cvec{r}_i) = \cvec{r}_i \). A replacement \( R_i \to R_i + cR_j \) is undone by \( R_i \to R_i - cR_j \). Here we use \( i \neq j \): row \( j \) was not changed by the first operation, so the second one gives \( (\cvec{r}_i + c\cvec{r}_j) - c\cvec{r}_j = \cvec{r}_i \).
 
 (b) Reflexivity holds via the empty sequence. For symmetry, suppose operations \( O_1, \dots, O_s \), in this order, turn \( \A \) into \( \B \). By (a), each \( O_t \) has an undoing operation \( O'_t \). Then \( O'_s, O'_{s-1}, \dots, O'_1 \), in this order, turn \( \B \) back into \( \A \). For transitivity, if a sequence turns \( \A \) into \( \B \) and another turns \( \B \) into \( \C \), performing the first and then the second turns \( \A \) into \( \C \), and this is still a finite sequence.
 
-(c) First suppose a **single** operation turns \( [\, \A \mid \b \,] \) into \( [\, \A' \mid \b' \,] \). Let \( S \) and \( S' \) be the two solution sets. Write \( \r_h \) for row \( h \) of \( \A \), so that equation \( h \) says \( \r_h\x = b_h \), where \( \r_h\x \) is a \( 1 \times 1 \) product. Let \( \s \in S \), so \( \r_h\s = b_h \) for every \( h \). Each equation of the new system holds at \( \s \):
+(c) First suppose a **single** operation turns \( [\, \A \mid \cvec{b} \,] \) into \( [\, \A' \mid \cvec{b}' \,] \). Let \( S \) and \( S' \) be the two solution sets. Write \( \cvec{r}_h \) for row \( h \) of \( \A \), so that equation \( h \) says \( \cvec{r}_h\cvec{x} = b_h \), where \( \cvec{r}_h\cvec{x} \) is a \( 1 \times 1 \) product. Let \( \cvec{s} \in S \), so \( \cvec{r}_h\cvec{s} = b_h \) for every \( h \). Each equation of the new system holds at \( \cvec{s} \):
 
 - after \( R_i \leftrightarrow R_j \), the new equations are the old ones in another order;
-- after \( R_i \to cR_i \), the new equation \( i \) is \( (c\r_i)\x = cb_i \), and \( (c\r_i)\s = c(\r_i\s) = cb_i \);
-- after \( R_i \to R_i + cR_j \), the new equation \( i \) is \( (\r_i + c\r_j)\x = b_i + cb_j \), and \( (\r_i + c\r_j)\s = \r_i\s + c(\r_j\s) = b_i + cb_j \), by @thm-matrix-multiplication-properties.
+- after \( R_i \to cR_i \), the new equation \( i \) is \( (c\cvec{r}_i)\cvec{x} = cb_i \), and \( (c\cvec{r}_i)\cvec{s} = c(\cvec{r}_i\cvec{s}) = cb_i \);
+- after \( R_i \to R_i + cR_j \), the new equation \( i \) is \( (\cvec{r}_i + c\cvec{r}_j)\cvec{x} = b_i + cb_j \), and \( (\cvec{r}_i + c\cvec{r}_j)\cvec{s} = \cvec{r}_i\cvec{s} + c(\cvec{r}_j\cvec{s}) = b_i + cb_j \), by @thm-matrix-multiplication-properties.
 
-The other equations are unchanged. Hence \( \s \in S' \), and \( S \subseteq S' \). By (a), a single operation turns \( [\, \A' \mid \b' \,] \) back into \( [\, \A \mid \b \,] \), so the same argument gives \( S' \subseteq S \). Therefore \( S = S' \).
+The other equations are unchanged. Hence \( \cvec{s} \in S' \), and \( S \subseteq S' \). By (a), a single operation turns \( [\, \A' \mid \cvec{b}' \,] \) back into \( [\, \A \mid \cvec{b} \,] \), so the same argument gives \( S' \subseteq S \). Therefore \( S = S' \).
 
 For a sequence of \( s \) operations, the intermediate augmented matrices all have the same solution set, by the single-operation case applied \( s \) times (formally, by induction on \( s \)). This proves (c).
 :::
@@ -111,7 +111,7 @@ This theorem is the license for everything that follows: we may transform a syst
 :::
 
 ::: {.warning}
-**Column operations are not allowed.** Operations on the columns of \( [\, \A \mid \b \,] \) mix up the unknowns. The system \( x + y = 3 \), \( x - y = 1 \) has the unique solution \( (2, 1) \). Adding column 1 to column 2 of its augmented matrix gives \( \left[ \begin{array}{cc|c} 1 & 2 & 3 \\ 1 & 0 & 1 \end{array} \right] \), the system \( x + 2y = 3 \), \( x = 1 \), whose only solution is \( (1, 1) \). Even swapping two columns of \( \A \) swaps the corresponding entries of every solution.
+**Column operations are not allowed.** Operations on the columns of \( [\, \A \mid \cvec{b} \,] \) mix up the unknowns. The system \( x + y = 3 \), \( x - y = 1 \) has the unique solution \( (2, 1) \). Adding column 1 to column 2 of its augmented matrix gives \( \left[ \begin{array}{cc|c} 1 & 2 & 3 \\ 1 & 0 & 1 \end{array} \right] \), the system \( x + 2y = 3 \), \( x = 1 \), whose only solution is \( (1, 1) \). Even swapping two columns of \( \A \) swaps the corresponding entries of every solution.
 :::
 
 ## Echelon forms
@@ -152,7 +152,7 @@ A matrix \( \R \in M_{m \times k}(F) \) is in **reduced row echelon form** (**RR
 :::
 :::
 
-In words: (E3) normalizes the pivots, and (E4) clears the entries **above** each pivot as well as below. Together they say that the pivot column \( j_i \) is the standard basis vector \( \e_i \in F^m \).
+In words: (E3) normalizes the pivots, and (E4) clears the entries **above** each pivot as well as below. Together they say that the pivot column \( j_i \) is the standard basis vector \( \cvec{e}_i \in F^m \).
 
 ::: {#exm-echelon-forms}
 [Echelon or not?]
@@ -169,7 +169,7 @@ Decide which of the following real matrices are in row echelon form, and which a
 ::: {.solution}
 \( \P \) is in row echelon form: rows 1 and 2 are non-zero, row 3 is zero, and the leading entries lie in columns \( 1 < 3 \). The pivot columns are 1 and 3. It is **not** reduced: the pivot \( 2 \) is not \( 1 \), failing (E3), and column 3 has the non-zero entry \( 3 \) above the pivot \( -1 \), failing (E4).
 
-\( \Q \) is in reduced row echelon form, with pivot columns 1 and 3. Both pivots are \( 1 \), and columns 1 and 3 are \( \e_1 \) and \( \e_2 \). The entries \( 5, 2, 3 \) in the non-pivot columns 2 and 4 are allowed to be anything.
+\( \Q \) is in reduced row echelon form, with pivot columns 1 and 3. Both pivots are \( 1 \), and columns 1 and 3 are \( \cvec{e}_1 \) and \( \cvec{e}_2 \). The entries \( 5, 2, 3 \) in the non-pivot columns 2 and 4 are allowed to be anything.
 
 \( \T \) is **not** in row echelon form. Its leading entries lie in columns \( 1, 3, 2 \), and \( 3 < 2 \) fails, so (E2) fails. Swapping rows 2 and 3 would repair it.
 
@@ -185,7 +185,7 @@ Is \( \begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{pmat
 :::
 
 ::: {.solution}
-Yes. Row 3 is the only zero row and it is last; the leading entries lie in columns \( 1 < 3 \); both are \( 1 \); and columns 1 and 3 are \( \e_1 \) and \( \e_2 \). The pivot columns are 1 and 3, so the unknowns \( x_1 \) and \( x_3 \) correspond to pivots, and \( x_2, x_4 \) do not.
+Yes. Row 3 is the only zero row and it is last; the leading entries lie in columns \( 1 < 3 \); both are \( 1 \); and columns 1 and 3 are \( \cvec{e}_1 \) and \( \cvec{e}_2 \). The pivot columns are 1 and 3, so the unknowns \( x_1 \) and \( x_3 \) correspond to pivots, and \( x_2, x_4 \) do not.
 :::
 
 ## Gauss–Jordan elimination
@@ -225,9 +225,9 @@ Suppose \( P(l) \) holds for some \( l < k \), with \( \M_l \), \( \L \) and \( 
 
 *Case 2: some row \( h > r \) has a non-zero entry in column \( l + 1 \).* Then \( r + 1 \le h \le m \). Perform steps 2, 3 and 4 of the algorithm with this \( h \) and with column \( l + 1 \); call the result \( \M_{l+1} \). It is row equivalent to \( \M_l \), hence to \( \M \), by @thm-row-ops-preserve-solutions (b).
 
-These operations do not change columns \( 1, \dots, l \). Indeed, the swap in step 2 and the scaling in step 3 only move or rescale rows \( h \) and \( r + 1 \), which are both zero in those columns. Each replacement \( R_g \to R_g - cR_{r+1} \) in step 4 adds a multiple of row \( r + 1 \), which is still zero in columns \( 1, \dots, l \). So the first \( l \) columns of \( \M_{l+1} \) form the matrix \( \L \). In column \( l + 1 \), step 3 makes the entry in row \( r + 1 \) equal to \( 1 \), and each replacement in step 4 makes the entry of row \( g \) equal to \( c - c \cdot 1 = 0 \) without changing any other row. So column \( l + 1 \) of \( \M_{l+1} \) is \( \e_{r+1} \).
+These operations do not change columns \( 1, \dots, l \). Indeed, the swap in step 2 and the scaling in step 3 only move or rescale rows \( h \) and \( r + 1 \), which are both zero in those columns. Each replacement \( R_g \to R_g - cR_{r+1} \) in step 4 adds a multiple of row \( r + 1 \), which is still zero in columns \( 1, \dots, l \). So the first \( l \) columns of \( \M_{l+1} \) form the matrix \( \L \). In column \( l + 1 \), step 3 makes the entry in row \( r + 1 \) equal to \( 1 \), and each replacement in step 4 makes the entry of row \( g \) equal to \( c - c \cdot 1 = 0 \) without changing any other row. So column \( l + 1 \) of \( \M_{l+1} \) is \( \cvec{e}_{r+1} \).
 
-We check that \( \L' \) is in RREF with \( r + 1 \) non-zero rows. Rows \( 1, \dots, r \) of \( \L' \) have the same leading entries as in \( \L \), in columns \( j_1 < \dots < j_r \le l \). Row \( r + 1 \) is zero in columns \( 1, \dots, l \) and has a \( 1 \) in column \( l + 1 \), so its leading entry is in column \( j_{r+1} \coloneqq l + 1 > j_r \). Rows \( r + 2, \dots, m \) are zero in columns \( 1, \dots, l \) and in column \( l + 1 \), so they are zero. This gives (E1) and (E2). The pivots are \( 1 \), by (E3) for \( \L \) and the construction, so (E3) holds. For (E4), the columns \( j_1, \dots, j_r \) are unchanged from \( \L \), and column \( l + 1 \) is \( \e_{r+1} \). Hence \( P(l + 1) \) holds.
+We check that \( \L' \) is in RREF with \( r + 1 \) non-zero rows. Rows \( 1, \dots, r \) of \( \L' \) have the same leading entries as in \( \L \), in columns \( j_1 < \dots < j_r \le l \). Row \( r + 1 \) is zero in columns \( 1, \dots, l \) and has a \( 1 \) in column \( l + 1 \), so its leading entry is in column \( j_{r+1} \coloneqq l + 1 > j_r \). Rows \( r + 2, \dots, m \) are zero in columns \( 1, \dots, l \) and in column \( l + 1 \), so they are zero. This gives (E1) and (E2). The pivots are \( 1 \), by (E3) for \( \L \) and the construction, so (E3) holds. For (E4), the columns \( j_1, \dots, j_r \) are unchanged from \( \L \), and column \( l + 1 \) is \( \cvec{e}_{r+1} \). Hence \( P(l + 1) \) holds.
 
 By induction \( P(k) \) holds: \( \M_k \) is row equivalent to \( \M \), and its first \( k \) columns, which are all of \( \M_k \), form a matrix in reduced row echelon form. This proves the theorem.
 :::
@@ -315,43 +315,43 @@ print("pivot columns:", [j + 1 for j in pivots])
 
 ## Reading off the solutions
 
-Once \( [\, \A \mid \b \,] \) is in reduced row echelon form, the example shows what to do: a pivot in the last column signals a contradiction, and otherwise the unknowns without pivots can be chosen freely. We name the two kinds of unknowns.
+Once \( [\, \A \mid \cvec{b} \,] \) is in reduced row echelon form, the example shows what to do: a pivot in the last column signals a contradiction, and otherwise the unknowns without pivots can be chosen freely. We name the two kinds of unknowns.
 
-Suppose \( [\, \A \mid \b \,] \), with \( \A \in M_{m \times n}(F) \), is row equivalent to a matrix \( [\, \R \mid \c \,] \) in reduced row echelon form, where \( \R \) is \( m \times n \). For \( l \le n \), the unknown \( x_l \) is a **pivot variable** if \( l \) is a pivot column of \( [\, \R \mid \c \,] \), and a **free variable** otherwise. (By the uniqueness theorem of the next section, this does not depend on which sequence of operations was used.)
+Suppose \( [\, \A \mid \cvec{b} \,] \), with \( \A \in M_{m \times n}(F) \), is row equivalent to a matrix \( [\, \R \mid \cvec{c} \,] \) in reduced row echelon form, where \( \R \) is \( m \times n \). For \( l \le n \), the unknown \( x_l \) is a **pivot variable** if \( l \) is a pivot column of \( [\, \R \mid \cvec{c} \,] \), and a **free variable** otherwise. (By the uniqueness theorem of the next section, this does not depend on which sequence of operations was used.)
 
 ::: {#thm-reading-rref}
 [Reading solutions from the RREF]
 
-Let \( \A \in M_{m \times n}(F) \) and \( \b \in F^m \), and suppose \( [\, \A \mid \b \,] \) is row equivalent to a matrix \( [\, \R \mid \c \,] \) in reduced row echelon form. Let \( r_{il} \) be the entries of \( \R \) and \( \c = (c_1, \dots, c_m) \).
+Let \( \A \in M_{m \times n}(F) \) and \( \cvec{b} \in F^m \), and suppose \( [\, \A \mid \cvec{b} \,] \) is row equivalent to a matrix \( [\, \R \mid \cvec{c} \,] \) in reduced row echelon form. Let \( r_{il} \) be the entries of \( \R \) and \( \cvec{c} = (c_1, \dots, c_m) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A\x = \b \) is inconsistent **if and only if** the last column, column \( n + 1 \), is a pivot column of \( [\, \R \mid \c \,] \), that is, some row of \( [\, \R \mid \c \,] \) is \( (0 \ \cdots \ 0 \mid 1) \).
+1. \( \A\cvec{x} = \cvec{b} \) is inconsistent **if and only if** the last column, column \( n + 1 \), is a pivot column of \( [\, \R \mid \cvec{c} \,] \), that is, some row of \( [\, \R \mid \cvec{c} \,] \) is \( (0 \ \cdots \ 0 \mid 1) \).
 2. Suppose there is no pivot in the last column. Let \( j_1 < \dots < j_r \) be the pivot columns. Then for **every** choice of scalars \( t_l \in F \), one for each free variable \( x_l \), there is **exactly one** solution with \( x_l = t_l \) for all free \( l \), namely the one with
 \[
 x_{j_i} = c_i - \sum_{l \text{ free}} r_{il}\, t_l \qquad (i = 1, \dots, r).
 \]
-In particular, setting every free variable to \( 0 \) gives the solution \( \p \) with \( p_{j_i} = c_i \) and all other entries \( 0 \).
-3. A consistent system \( \A\x = \b \) has exactly one solution **if and only if** it has no free variables, that is, each of the columns \( 1, \dots, n \) is a pivot column.
+In particular, setting every free variable to \( 0 \) gives the solution \( \cvec{p} \) with \( p_{j_i} = c_i \) and all other entries \( 0 \).
+3. A consistent system \( \A\cvec{x} = \cvec{b} \) has exactly one solution **if and only if** it has no free variables, that is, each of the columns \( 1, \dots, n \) is a pivot column.
 :::
 :::
 
 ::: {.proof}
-By @thm-row-ops-preserve-solutions (c), \( \A\x = \b \) has the same solution set as \( \R\x = \c \), so we work with the latter.
+By @thm-row-ops-preserve-solutions (c), \( \A\cvec{x} = \cvec{b} \) has the same solution set as \( \R\cvec{x} = \cvec{c} \), so we work with the latter.
 
-(a, \( \impby \)) If row \( i \) of \( [\, \R \mid \c \,] \) has its pivot in column \( n + 1 \), then its first \( n \) entries are \( 0 \) and \( c_i = 1 \) by (E3). Equation \( i \) reads \( 0 = 1 \), which is false in any field (@def-field). So there is no solution.
+(a, \( \impby \)) If row \( i \) of \( [\, \R \mid \cvec{c} \,] \) has its pivot in column \( n + 1 \), then its first \( n \) entries are \( 0 \) and \( c_i = 1 \) by (E3). Equation \( i \) reads \( 0 = 1 \), which is false in any field (@def-field). So there is no solution.
 
-(b) Suppose no pivot lies in column \( n + 1 \). Then all pivots of \( [\, \R \mid \c \,] \) lie in columns \( j_1, \dots, j_r \le n \). By (E1), rows \( r + 1, \dots, m \) of \( [\, \R \mid \c \,] \) are zero, so the corresponding equations read \( 0 = 0 \) and hold for every \( \x \). For \( i \le r \), row \( i \) of \( \R \) has \( r_{i j_i} = 1 \) by (E3) and \( r_{i j_h} = 0 \) for \( h \neq i \) by (E4). So equation \( i \) reads
+(b) Suppose no pivot lies in column \( n + 1 \). Then all pivots of \( [\, \R \mid \cvec{c} \,] \) lie in columns \( j_1, \dots, j_r \le n \). By (E1), rows \( r + 1, \dots, m \) of \( [\, \R \mid \cvec{c} \,] \) are zero, so the corresponding equations read \( 0 = 0 \) and hold for every \( \cvec{x} \). For \( i \le r \), row \( i \) of \( \R \) has \( r_{i j_i} = 1 \) by (E3) and \( r_{i j_h} = 0 \) for \( h \neq i \) by (E4). So equation \( i \) reads
 \[
 x_{j_i} + \sum_{l \text{ free}} r_{il}\, x_l = c_i .
 \]
-Hence \( \x \) is a solution if and only if \( x_{j_i} = c_i - \sum_{l \text{ free}} r_{il} x_l \) for \( i = 1, \dots, r \). Each unknown is either a pivot variable or a free variable, not both. So once the free variables are given the values \( t_l \), these equations determine every pivot variable uniquely, and the resulting vector is a solution. This proves (b).
+Hence \( \cvec{x} \) is a solution if and only if \( x_{j_i} = c_i - \sum_{l \text{ free}} r_{il} x_l \) for \( i = 1, \dots, r \). Each unknown is either a pivot variable or a free variable, not both. So once the free variables are given the values \( t_l \), these equations determine every pivot variable uniquely, and the resulting vector is a solution. This proves (b).
 
 (a, \( \imp \)) This is the contrapositive of what (b) just showed: if there is no pivot in the last column, then choosing all \( t_l = 0 \) produces a solution, so the system is consistent.
 
 (c) By (a), a consistent system has no pivot in the last column, so (b) applies. If there are no free variables, (b) gives exactly one solution. If \( x_l \) is free, the choices \( t_l = 0 \) and \( t_l = 1 \), with all other free variables \( 0 \), give two solutions whose \( l \)-th entries differ, since \( 0 \neq 1 \). This proves (c).
 :::
 
-In @exm-gauss-jordan-3x4 the pivot columns were 1, 2, 4, the free variable was \( x_3 \), and (b) gave \( x_1 = 1 - 2t \), \( x_2 = 2 + t \), \( x_4 = -1 \), with \( \p = (1, 2, 0, -1) \). The same recipe works over any field, and over a finite field the free variables can take only finitely many values.
+In @exm-gauss-jordan-3x4 the pivot columns were 1, 2, 4, the free variable was \( x_3 \), and (b) gave \( x_1 = 1 - 2t \), \( x_2 = 2 + t \), \( x_4 = -1 \), with \( \cvec{p} = (1, 2, 0, -1) \). The same recipe works over any field, and over a finite field the free variables can take only finitely many values.
 
 ::: {#exm-elimination-f2}
 [Elimination over \( \nF_2 \)]
@@ -407,7 +407,7 @@ The entry in position \( (1, 1) \) is \( 1 \) for every \( k \), so it is a pivo
 \]
 (For \( k = 0 \) this operation changes nothing, which is allowed.) Column 2 gets a pivot in row 2 exactly when \( 1 - k^2 = (1 - k)(1 + k) \) is non-zero, and only then may we scale by its inverse. So we split into cases.
 
-*Case \( k \neq \pm 1 \).* Then \( 1 - k^2 \neq 0 \), and \( R_2 \to (1 - k^2)^{-1}R_2 \) turns row 2 into \( (0, 1 \mid \tfrac{1}{1 + k}) \), since \( \tfrac{1 - k}{(1 - k)(1 + k)} = \tfrac{1}{1 + k} \). Then \( R_1 \to R_1 - kR_2 \) turns row 1 into \( (1, 0 \mid 1 - \tfrac{k}{1 + k}) = (1, 0 \mid \tfrac{1}{1 + k}) \). The RREF is \( [\, \I_2 \mid \c \,] \) with \( \c = (\tfrac{1}{1 + k}, \tfrac{1}{1 + k}) \), and by @thm-reading-rref (c) this is the only solution. Check: \( \tfrac{1}{1 + k} + \tfrac{k}{1 + k} = 1 \) for both equations.
+*Case \( k \neq \pm 1 \).* Then \( 1 - k^2 \neq 0 \), and \( R_2 \to (1 - k^2)^{-1}R_2 \) turns row 2 into \( (0, 1 \mid \tfrac{1}{1 + k}) \), since \( \tfrac{1 - k}{(1 - k)(1 + k)} = \tfrac{1}{1 + k} \). Then \( R_1 \to R_1 - kR_2 \) turns row 1 into \( (1, 0 \mid 1 - \tfrac{k}{1 + k}) = (1, 0 \mid \tfrac{1}{1 + k}) \). The RREF is \( [\, \I_2 \mid \cvec{c} \,] \) with \( \cvec{c} = (\tfrac{1}{1 + k}, \tfrac{1}{1 + k}) \), and by @thm-reading-rref (c) this is the only solution. Check: \( \tfrac{1}{1 + k} + \tfrac{k}{1 + k} = 1 \) for both equations.
 
 *Case \( k = 1 \).* Row 2 is \( (0, 0 \mid 0) \), and \( \left[ \begin{array}{cc|c} 1 & 1 & 1 \\ 0 & 0 & 0 \end{array} \right] \) is in RREF with pivot column 1. The free variable is \( y = t \), and @thm-reading-rref (b) gives the solutions \( (1 - t, t) \), \( t \in \nR \): infinitely many.
 
@@ -426,15 +426,15 @@ Counting pivots gives a first general theorem. A matrix with \( m \) rows has at
 Let \( \A \in M_{m \times n}(F) \) with \( n > m \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. The homogeneous system \( \A\x = \0 \) has a **non-trivial** solution.
+1. The homogeneous system \( \A\cvec{x} = \cvec{0} \) has a **non-trivial** solution.
 2. Consequently, every list of \( n \) vectors in \( F^m \) with \( n > m \) is linearly dependent.
 :::
 :::
 
 ::: {.proof}
-(a) By @thm-rref-exists, \( [\, \A \mid \0 \,] \) is row equivalent to a matrix \( [\, \R \mid \c \,] \) in RREF. By @lem-row-ops-act-on-columns, each operation keeps the last column zero, so \( \c = \0 \), and the last column is not a pivot column. Each pivot is the leading entry of a different row, so there are at most \( m \) pivots, hence at most \( m < n \) pivot columns among the first \( n \) columns. So some \( x_l \) is a free variable. By @thm-reading-rref (b), with \( t_l = 1 \) and every other free variable \( 0 \), there is a solution whose \( l \)-th entry is \( 1 \neq 0 \). This solution is non-trivial.
+(a) By @thm-rref-exists, \( [\, \A \mid \cvec{0} \,] \) is row equivalent to a matrix \( [\, \R \mid \cvec{c} \,] \) in RREF. By @lem-row-ops-act-on-columns, each operation keeps the last column zero, so \( \cvec{c} = \cvec{0} \), and the last column is not a pivot column. Each pivot is the leading entry of a different row, so there are at most \( m \) pivots, hence at most \( m < n \) pivot columns among the first \( n \) columns. So some \( x_l \) is a free variable. By @thm-reading-rref (b), with \( t_l = 1 \) and every other free variable \( 0 \), there is a solution whose \( l \)-th entry is \( 1 \neq 0 \). This solution is non-trivial.
 
-(b) Let \( \v_1, \dots, \v_n \in F^m \) and let \( \A \in M_{m \times n}(F) \) have these columns. By (a) there is \( \x \neq \0 \) with \( \A\x = \0 \), and by @thm-matrix-times-vector-columns this says \( x_1\v_1 + \dots + x_n\v_n = \0 \) with \( x_1, \dots, x_n \) not all zero. So the list is linearly dependent.
+(b) Let \( \cvec{v}_1, \dots, \cvec{v}_n \in F^m \) and let \( \A \in M_{m \times n}(F) \) have these columns. By (a) there is \( \cvec{x} \neq \cvec{0} \) with \( \A\cvec{x} = \cvec{0} \), and by @thm-matrix-times-vector-columns this says \( x_1\cvec{v}_1 + \dots + x_n\cvec{v}_n = \cvec{0} \) with \( x_1, \dots, x_n \) not all zero. So the list is linearly dependent.
 :::
 
 Part (b) is not new: since \( \dim F^m = m \), it is also a case of @thm-size-bounds, which rests on the Steinitz Exchange Theorem (@thm-steinitz). The proof here is independent of that one. It uses nothing from Chapter 1 beyond the definition of independence, only elimination and a count of pivots. Two proofs by different routes give some confidence that the dimension theory of Chapter 1 and the computations of this chapter will fit together, and the rest of the chapter makes that fit exact.
@@ -449,9 +449,9 @@ Part (b) is not new: since \( \dim F^m = m \), it is also a case of @thm-size-bo
 ::: {.enumerate options="label=(\alph*)"}
 1. List the three types of elementary row operation, including the conditions on the scalar and on the indices.
 2. Determine whether the following statement is true: "every matrix in row echelon form is in reduced row echelon form." Justify your answer.
-3. Determine whether the following statement is true: "if the RREF of \( [\, \A \mid \b \,] \) has a zero row, then \( \A\x = \b \) is inconsistent." Justify your answer.
+3. Determine whether the following statement is true: "if the RREF of \( [\, \A \mid \cvec{b} \,] \) has a zero row, then \( \A\cvec{x} = \cvec{b} \) is inconsistent." Justify your answer.
 4. Determine whether the following statement is true: "a homogeneous system of 3 equations in 5 unknowns over \( \nR \) has infinitely many solutions." Justify your answer.
-5. Explain why swapping two columns of \( \A \) in \( [\, \A \mid \b \,] \) is **not** a safe step when solving \( \A\x = \b \).
+5. Explain why swapping two columns of \( \A \) in \( [\, \A \mid \cvec{b} \,] \) is **not** a safe step when solving \( \A\cvec{x} = \cvec{b} \).
 :::
 :::
 
@@ -460,8 +460,8 @@ Part (b) is not new: since \( \dim F^m = m \), it is also a case of @thm-size-bo
 1. \( R_i \leftrightarrow R_j \) with \( i \neq j \); \( R_i \to cR_i \) with \( c \neq 0 \); \( R_i \to R_i + cR_j \) with \( i \neq j \) and any \( c \in F \).
 2. False. \( \begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix} \) is in row echelon form, but its first pivot is \( 2 \neq 1 \), so (E3) fails; its second column also has a non-zero entry above the pivot, so (E4) fails.
 3. False. A zero row is the equation \( 0 = 0 \), which every vector satisfies. Inconsistency means a row \( (0 \ \cdots \ 0 \mid 1) \) (@thm-reading-rref (a)). For example \( \left[ \begin{array}{c|c} 1 & 1 \\ 0 & 0 \end{array} \right] \) is the consistent system \( x = 1 \), \( 0 = 0 \).
-4. True. By @cor-more-unknowns-than-equations (\( 5 > 3 \)) there is a non-trivial solution \( \h \), and since \( \nR \) is infinite, the multiples \( c\h \) (\( c \in \nR \)) are infinitely many distinct solutions, as in @exr-linear-systems-c1.
-5. It swaps the roles of two unknowns: \( \s \) solves the new system exactly when the vector obtained from \( \s \) by swapping those two entries solves the old one. So the solution set changes, unless the swap happens to fix it. For instance \( x = 1 \), \( y = 2 \) becomes \( y = 1 \), \( x = 2 \).
+4. True. By @cor-more-unknowns-than-equations (\( 5 > 3 \)) there is a non-trivial solution \( \cvec{h} \), and since \( \nR \) is infinite, the multiples \( c\cvec{h} \) (\( c \in \nR \)) are infinitely many distinct solutions, as in @exr-linear-systems-c1.
+5. It swaps the roles of two unknowns: \( \cvec{s} \) solves the new system exactly when the vector obtained from \( \cvec{s} \) by swapping those two entries solves the old one. So the solution set changes, unless the swap happens to fix it. For instance \( x = 1 \), \( y = 2 \) becomes \( y = 1 \), \( x = 2 \).
 :::
 :::
 
@@ -569,11 +569,11 @@ inconsistent, which give exactly one solution, and which give infinitely many? J
 \]
 Whether column 3 gets a pivot depends on whether \( k^2 - 4 = (k - 2)(k + 2) \) is zero.
 
-*Case \( k \neq \pm 2 \).* Then \( k^2 - 4 \neq 0 \), and \( R_3 \to (k^2 - 4)^{-1}R_3 \) turns row 3 into \( (0, 0, 1 \mid \tfrac{1}{k + 2}) \), since \( \tfrac{k - 2}{(k - 2)(k + 2)} = \tfrac{1}{k + 2} \). Then \( R_1 \to R_1 + 3R_3 \) and \( R_2 \to R_2 - 2R_3 \) give the RREF \( [\, \I_3 \mid \c \,] \) with
+*Case \( k \neq \pm 2 \).* Then \( k^2 - 4 \neq 0 \), and \( R_3 \to (k^2 - 4)^{-1}R_3 \) turns row 3 into \( (0, 0, 1 \mid \tfrac{1}{k + 2}) \), since \( \tfrac{k - 2}{(k - 2)(k + 2)} = \tfrac{1}{k + 2} \). Then \( R_1 \to R_1 + 3R_3 \) and \( R_2 \to R_2 - 2R_3 \) give the RREF \( [\, \I_3 \mid \cvec{c} \,] \) with
 \[
-\c = \left( \frac{k + 5}{k + 2},\ \frac{k}{k + 2},\ \frac{1}{k + 2} \right),
+\cvec{c} = \left( \frac{k + 5}{k + 2},\ \frac{k}{k + 2},\ \frac{1}{k + 2} \right),
 \]
-using \( 1 + \tfrac{3}{k + 2} = \tfrac{k + 5}{k + 2} \) and \( 1 - \tfrac{2}{k + 2} = \tfrac{k}{k + 2} \). By @thm-reading-rref (c) there is exactly one solution, \( \c \).
+using \( 1 + \tfrac{3}{k + 2} = \tfrac{k + 5}{k + 2} \) and \( 1 - \tfrac{2}{k + 2} = \tfrac{k}{k + 2} \). By @thm-reading-rref (c) there is exactly one solution, \( \cvec{c} \).
 
 *Case \( k = 2 \).* Row 3 is zero, and the matrix is in RREF with pivot columns 1, 2 and free variable \( z = t \). The solutions are \( (1 + 3t, 1 - 2t, t) \), \( t \in \nR \): infinitely many.
 
@@ -644,15 +644,15 @@ Consider the move "\( R_i \to R_i + cR_i \)", which the definition does **not** 
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. The move replaces \( \r_i \) by \( \r_i + (-1)\r_i = \0 \). Apply it to the \( 1 \times 2 \) augmented matrix \( [\, 1 \mid 1 \,] \) of the equation \( x = 1 \) over any field \( F \): the result is \( [\, 0 \mid 0 \,] \), the equation \( 0 = 0 \). The solution set changes from \( \{ 1 \} \) to all of \( F \). No sequence of moves can return to \( [\, 1 \mid 1 \,] \): every elementary row operation, and every move "\( R_i \to R_i + cR_i \)", sends a zero matrix to a zero matrix, by the formulas in the proof of @lem-row-ops-act-on-columns and \( c \cdot 0 = 0 \).
-2. The move replaces \( \r_i \) by \( (1 + c)\r_i \). If \( c \neq -1 \), then \( 1 + c \neq 0 \), and this is the scaling \( R_i \to (1 + c)R_i \), an operation of type (2). So allowing \( i = j \) in type (3) would add only moves that are already available (when \( c \neq -1 \)) and one move that destroys information (\( c = -1 \)). Requiring \( i \neq j \) excludes exactly the bad case.
+1. The move replaces \( \cvec{r}_i \) by \( \cvec{r}_i + (-1)\cvec{r}_i = \cvec{0} \). Apply it to the \( 1 \times 2 \) augmented matrix \( [\, 1 \mid 1 \,] \) of the equation \( x = 1 \) over any field \( F \): the result is \( [\, 0 \mid 0 \,] \), the equation \( 0 = 0 \). The solution set changes from \( \{ 1 \} \) to all of \( F \). No sequence of moves can return to \( [\, 1 \mid 1 \,] \): every elementary row operation, and every move "\( R_i \to R_i + cR_i \)", sends a zero matrix to a zero matrix, by the formulas in the proof of @lem-row-ops-act-on-columns and \( c \cdot 0 = 0 \).
+2. The move replaces \( \cvec{r}_i \) by \( (1 + c)\cvec{r}_i \). If \( c \neq -1 \), then \( 1 + c \neq 0 \), and this is the scaling \( R_i \to (1 + c)R_i \), an operation of type (2). So allowing \( i = j \) in type (3) would add only moves that are already available (when \( c \neq -1 \)) and one move that destroys information (\( c = -1 \)). Requiring \( i \neq j \) excludes exactly the bad case.
 :::
 :::
 
 ::: {#exr-gaussian-elimination-c2}
 [C2: The cost of elimination]
 
-Let \( \A \in M_n(F) \) and \( \b \in F^n \), and suppose that Gauss–Jordan elimination on \( [\, \A \mid \b \,] \) finds, for each \( l = 1, \dots, n \), a non-zero entry in position \( (l, l) \) and so never swaps. Count as one **operation** each multiplication or division of two scalars, under these conventions: scaling row \( l \) costs one division for each entry in columns \( l + 1, \dots, n + 1 \) (the pivot is simply set to \( 1 \)), and each replacement \( R_g \to R_g - cR_l \) costs one multiplication for each entry in columns \( l + 1, \dots, n + 1 \) (the entry in column \( l \) is simply set to \( 0 \)).
+Let \( \A \in M_n(F) \) and \( \cvec{b} \in F^n \), and suppose that Gauss–Jordan elimination on \( [\, \A \mid \cvec{b} \,] \) finds, for each \( l = 1, \dots, n \), a non-zero entry in position \( (l, l) \) and so never swaps. Count as one **operation** each multiplication or division of two scalars, under these conventions: scaling row \( l \) costs one division for each entry in columns \( l + 1, \dots, n + 1 \) (the pivot is simply set to \( 1 \)), and each replacement \( R_g \to R_g - cR_l \) costs one multiplication for each entry in columns \( l + 1, \dots, n + 1 \) (the entry in column \( l \) is simply set to \( 0 \)).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that processing column \( l \) costs at most \( n(n + 1 - l) \) operations.
@@ -676,13 +676,13 @@ using the formula for \( 1 + \dots + n \) (@prp-sum-first-n).
 ::: {#exr-gaussian-elimination-c3}
 [C3: Solvable for every right-hand side]
 
-Let \( \A \in M_{m \times n}(F) \), and suppose that \( \A\x = \b \) is consistent for **every** \( \b \in F^m \). Prove that \( m \le n \).
+Let \( \A \in M_{m \times n}(F) \), and suppose that \( \A\cvec{x} = \cvec{b} \) is consistent for **every** \( \cvec{b} \in F^m \). Prove that \( m \le n \).
 
-*Hint: suppose \( m > n \), reduce \( \A \) to its RREF \( \R \), and run the operations backwards on \( [\, \R \mid \e_m \,] \).*
+*Hint: suppose \( m > n \), reduce \( \A \) to its RREF \( \R \), and run the operations backwards on \( [\, \R \mid \cvec{e}_m \,] \).*
 :::
 
 ::: {.solution}
-Suppose, for a contradiction, that \( m > n \). By @thm-rref-exists, some sequence of operations \( O_1, \dots, O_s \) turns \( \A \) into a matrix \( \R \) in RREF. By (E2), \( \R \) has at most \( n \) pivots, one in each pivot column, so at most \( n < m \) non-zero rows, and by (E1) its last row is zero. Therefore the last row of \( [\, \R \mid \e_m \,] \) is \( (0 \ \cdots \ 0 \mid 1) \), so the system \( \R\x = \e_m \) has no solution.
+Suppose, for a contradiction, that \( m > n \). By @thm-rref-exists, some sequence of operations \( O_1, \dots, O_s \) turns \( \A \) into a matrix \( \R \) in RREF. By (E2), \( \R \) has at most \( n \) pivots, one in each pivot column, so at most \( n < m \) non-zero rows, and by (E1) its last row is zero. Therefore the last row of \( [\, \R \mid \cvec{e}_m \,] \) is \( (0 \ \cdots \ 0 \mid 1) \), so the system \( \R\cvec{x} = \cvec{e}_m \) has no solution.
 
-By @thm-row-ops-preserve-solutions (a), each \( O_t \) is undone by an operation \( O'_t \), and \( O'_s, \dots, O'_1 \) turn \( \R \) back into \( \A \). Apply them to \( [\, \R \mid \e_m \,] \). By @lem-row-ops-act-on-columns they act on the two blocks separately, so the result is \( [\, \A \mid \b \,] \) for some \( \b \in F^m \). By @thm-row-ops-preserve-solutions (c), \( \A\x = \b \) has the same solutions as \( \R\x = \e_m \), namely none. This contradicts the hypothesis, so \( m \le n \).
+By @thm-row-ops-preserve-solutions (a), each \( O_t \) is undone by an operation \( O'_t \), and \( O'_s, \dots, O'_1 \) turn \( \R \) back into \( \A \). Apply them to \( [\, \R \mid \cvec{e}_m \,] \). By @lem-row-ops-act-on-columns they act on the two blocks separately, so the result is \( [\, \A \mid \cvec{b} \,] \) for some \( \cvec{b} \in F^m \). By @thm-row-ops-preserve-solutions (c), \( \A\cvec{x} = \cvec{b} \) has the same solutions as \( \R\cvec{x} = \cvec{e}_m \), namely none. This contradicts the hypothesis, so \( m \le n \).
 :::

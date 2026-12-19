@@ -1,6 +1,6 @@
 # Applications of Linear Systems
 
-We now have a complete engine: elimination decides whether \( \A\x = \b \) is consistent, rank–nullity counts the free parameters, and the null space describes the freedom. This section runs the engine on four problems from outside linear algebra. In each one the modeling step is where the thinking happens: which quantities are unknown, why the constraints are linear, and over which field. Each model is also honest about what it leaves out.
+We now have a complete engine: elimination decides whether \( \A\cvec{x} = \cvec{b} \) is consistent, rank–nullity counts the free parameters, and the null space describes the freedom. This section runs the engine on four problems from outside linear algebra. In each one the modeling step is where the thinking happens: which quantities are unknown, why the constraints are linear, and over which field. Each model is also honest about what it leaves out.
 
 ## Polynomial interpolation
 
@@ -12,9 +12,9 @@ and is it unique?
 
 The unknowns are the coefficients. Writing \( p = c_0 + c_1 x + \dots + c_n x^n \), the condition \( p(x_i) = y_i \) reads \( c_0 + c_1 x_i + \dots + c_n x_i^n = y_i \), by @def-polynomial-evaluation. The \( x_i \) and \( y_i \) are known numbers, so this is a **linear** equation in \( c_0, \dots, c_n \), even though \( p \) itself is not linear. The \( n + 1 \) conditions form a square system
 \[
-\V\c = \y, \qquad \V = \begin{pmatrix} 1 & x_0 & x_0^2 & \cdots & x_0^n \\ 1 & x_1 & x_1^2 & \cdots & x_1^n \\ \vdots & \vdots & \vdots & & \vdots \\ 1 & x_n & x_n^2 & \cdots & x_n^n \end{pmatrix}, \quad \c = \begin{pmatrix} c_0 \\ \vdots \\ c_n \end{pmatrix}, \quad \y = \begin{pmatrix} y_0 \\ \vdots \\ y_n \end{pmatrix}.
+\V\cvec{c} = \cvec{y}, \qquad \V = \begin{pmatrix} 1 & x_0 & x_0^2 & \cdots & x_0^n \\ 1 & x_1 & x_1^2 & \cdots & x_1^n \\ \vdots & \vdots & \vdots & & \vdots \\ 1 & x_n & x_n^2 & \cdots & x_n^n \end{pmatrix}, \quad \cvec{c} = \begin{pmatrix} c_0 \\ \vdots \\ c_n \end{pmatrix}, \quad \cvec{y} = \begin{pmatrix} y_0 \\ \vdots \\ y_n \end{pmatrix}.
 \]
-By @thm-invertible-tfae, this has exactly one solution for **every** \( \y \) as soon as \( \V\c = \0 \) has only the trivial solution. And \( \V\c = \0 \) says that the polynomial with coefficients \( \c \) has the \( n + 1 \) roots \( x_0, \dots, x_n \). So everything hinges on a fact about polynomials: a non-zero polynomial of degree at most \( n \) cannot have \( n + 1 \) distinct roots. Chapter 0 proved this only for degree at most \( 2 \), in @exr-polynomials-c1, so we prove it now in general. It takes two lemmas.
+By @thm-invertible-tfae, this has exactly one solution for **every** \( \cvec{y} \) as soon as \( \V\cvec{c} = \cvec{0} \) has only the trivial solution. And \( \V\cvec{c} = \cvec{0} \) says that the polynomial with coefficients \( \cvec{c} \) has the \( n + 1 \) roots \( x_0, \dots, x_n \). So everything hinges on a fact about polynomials: a non-zero polynomial of degree at most \( n \) cannot have \( n + 1 \) distinct roots. Chapter 0 proved this only for degree at most \( 2 \), in @exr-polynomials-c1, so we prove it now in general. It takes two lemmas.
 
 The first is long division by \( x - c \), carried out one leading term at a time.
 
@@ -73,9 +73,9 @@ Let \( x_0, x_1, \dots, x_n \in F \) be **distinct**, and let \( y_0, y_1, \dots
 :::
 
 ::: {.proof}
-A polynomial \( p \in F[x]_{\le n} \) is the same thing as its coefficient vector \( \c = (c_0, \dots, c_n) \in F^{n+1} \), since two polynomials are equal exactly when their coefficients agree (@def-polynomial). As computed above, \( p(x_i) = y_i \) for all \( i \) if and only if \( \V\c = \y \), where \( \V \in M_{n+1}(F) \) has \( (i, j) \)-entry \( x_i^j \) (rows and columns numbered from \( 0 \) to \( n \)).
+A polynomial \( p \in F[x]_{\le n} \) is the same thing as its coefficient vector \( \cvec{c} = (c_0, \dots, c_n) \in F^{n+1} \), since two polynomials are equal exactly when their coefficients agree (@def-polynomial). As computed above, \( p(x_i) = y_i \) for all \( i \) if and only if \( \V\cvec{c} = \cvec{y} \), where \( \V \in M_{n+1}(F) \) has \( (i, j) \)-entry \( x_i^j \) (rows and columns numbered from \( 0 \) to \( n \)).
 
-Let \( \V\c = \0 \), and let \( q = c_0 + c_1 x + \dots + c_n x^n \). Then \( q(x_i) = 0 \) for every \( i \), so \( q \) has the \( n + 1 \) distinct roots \( x_0, \dots, x_n \), while \( \deg q \le n \). By @lem-root-bound, \( q \) cannot be non-zero, so \( q = 0 \) and \( \c = \0 \). Hence \( \V\c = \0 \) has only the trivial solution, and \( \V \) is invertible by @thm-invertible-tfae. By @thm-inverse-matrix-properties (7), \( \V\c = \y \) has exactly one solution \( \c = \V^{-1}\y \). The polynomial with these coefficients is the unique \( p \) required. This proves the theorem.
+Let \( \V\cvec{c} = \cvec{0} \), and let \( q = c_0 + c_1 x + \dots + c_n x^n \). Then \( q(x_i) = 0 \) for every \( i \), so \( q \) has the \( n + 1 \) distinct roots \( x_0, \dots, x_n \), while \( \deg q \le n \). By @lem-root-bound, \( q \) cannot be non-zero, so \( q = 0 \) and \( \cvec{c} = \cvec{0} \). Hence \( \V\cvec{c} = \cvec{0} \) has only the trivial solution, and \( \V \) is invertible by @thm-invertible-tfae. By @thm-inverse-matrix-properties (7), \( \V\cvec{c} = \cvec{y} \) has exactly one solution \( \cvec{c} = \V^{-1}\cvec{y} \). The polynomial with these coefficients is the unique \( p \) required. This proves the theorem.
 :::
 
 The proof is a model of how this chapter turns questions into systems. Existence for every right-hand side and uniqueness are both properties of the square matrix \( \V \), and for a square matrix they come together. So we only had to prove uniqueness for the zero data, and that was a statement about roots. Chapter 6 gives an explicit formula for \( p \), the Lagrange interpolation formula. Here is the computation by elimination.
@@ -112,7 +112,7 @@ Check: \( p(-1) = 1 + 1 + 1 - 1 = 2 \), \( p(0) = 1 \), \( p(1) = 1 - 1 + 1 + 1 
 :::
 
 ::: {.warning}
-**The \( x \)-values must be distinct as elements of \( F \).** If \( x_0 = x_1 \), the first two equations of \( \V\c = \y \) have the same left-hand side, so the system is inconsistent for any data with \( y_0 \neq y_1 \). This depends on the field: over \( \nF_3 \) the numbers \( -1 \) and \( 2 \) are the **same** element, so the four points of @exm-interpolation-cubic do not have distinct \( x \)-values there. Note also that the theorem promises degree **at most** \( n \): the three points \( (0, 0), (1, 1), (2, 2) \) are interpolated by \( p = x \), of degree \( 1 \).
+**The \( x \)-values must be distinct as elements of \( F \).** If \( x_0 = x_1 \), the first two equations of \( \V\cvec{c} = \cvec{y} \) have the same left-hand side, so the system is inconsistent for any data with \( y_0 \neq y_1 \). This depends on the field: over \( \nF_3 \) the numbers \( -1 \) and \( 2 \) are the **same** element, so the four points of @exm-interpolation-cubic do not have distinct \( x \)-values there. Note also that the theorem promises degree **at most** \( n \): the three points \( (0, 0), (1, 1), (2, 2) \) are interpolated by \( p = x \), of degree \( 1 \).
 :::
 
 ::: {.check}
@@ -138,7 +138,7 @@ Let \( x_0, \dots, x_n \in F \) be distinct, and define \( E \colon F[x]_{\le n}
 ::: {.solution}
 *Linear.* For \( p, q \in F[x]_{\le n} \) and \( c \in F \), @thm-evaluation-respects-operations gives \( (cp + q)(x_i) = c\,p(x_i) + q(x_i) \) in each entry, so \( E(cp + q) = cE(p) + E(q) \), and \( E \) is linear by @thm-equivalent-condition.
 
-*Check the kernel.* If \( E(p) = \0 \), then \( p \) has the \( n + 1 \) distinct roots \( x_0, \dots, x_n \) while \( \deg p \le n \). A non-zero polynomial of degree at most \( n \) has at most \( n \) distinct roots (@lem-root-bound), so \( p = 0 \). Hence \( \ker E = \{0\} \), and \( E \) is injective (@thm-injective-iff-trivial-kernel).
+*Check the kernel.* If \( E(p) = \cvec{0} \), then \( p \) has the \( n + 1 \) distinct roots \( x_0, \dots, x_n \) while \( \deg p \le n \). A non-zero polynomial of degree at most \( n \) has at most \( n \) distinct roots (@lem-root-bound), so \( p = 0 \). Hence \( \ker E = \{0\} \), and \( E \) is injective (@thm-injective-iff-trivial-kernel).
 
 *Count.* \( \dim F[x]_{\le n} = n + 1 \), since \( (1, x, \dots, x^n) \) is a basis (@exm-standard-bases), and \( \dim F^{n+1} = n + 1 \). By @cor-rank-nullity-consequences (e), \( E \) is bijective.
 
@@ -222,7 +222,7 @@ The **incidence matrix** of a network with vertices \( 1, \dots, m \) and edges 
 \]
 :::
 
-Row \( v \) of \( \N\mathbf{f} \) is \( \sum_e \N_{ve} f_e \), the flow out of \( v \) minus the flow into \( v \). So conservation at every vertex is the single matrix equation \( \N\mathbf{f} = \s \). Column \( e \) of \( \N \) has exactly one \( 1 \) and one \( -1 \), so its entries sum to \( 0 \). Adding up all the conservation equations therefore gives \( 0 = s_1 + \dots + s_m \): **total inflow equals total outflow**. This is necessary for a solution. The next result shows that, for a network in one piece, it is also sufficient.
+Row \( v \) of \( \N\cvec{f} \) is \( \sum_e \N_{ve} f_e \), the flow out of \( v \) minus the flow into \( v \). So conservation at every vertex is the single matrix equation \( \N\cvec{f} = \cvec{s} \). Column \( e \) of \( \N \) has exactly one \( 1 \) and one \( -1 \), so its entries sum to \( 0 \). Adding up all the conservation equations therefore gives \( 0 = s_1 + \dots + s_m \): **total inflow equals total outflow**. This is necessary for a solution. The next result shows that, for a network in one piece, it is also sufficient.
 
 A network is **connected** if for any two vertices \( v, w \) there is a sequence of vertices \( v = w_0, w_1, \dots, w_t = w \) in which each consecutive pair is joined by an edge, in either direction.
 
@@ -233,13 +233,13 @@ Let \( \N \in M_{m \times k}(\nR) \) be the incidence matrix of a **connected** 
 :::
 
 ::: {.idea}
-Rank is easier to see through the transpose. A vector \( \y \in \nR^m \) assigns a number to each vertex, and \( \N\tp\y \) records, for each edge, the difference of the numbers at its two ends. So \( \N\tp\y = \0 \) says that the numbers agree across every edge. Along a chain of edges they then agree everywhere, so the null space of \( \N\tp \) is the line of constant vectors. Rank–nullity and "row rank equals column rank" finish.
+Rank is easier to see through the transpose. A vector \( \cvec{y} \in \nR^m \) assigns a number to each vertex, and \( \N\tp\cvec{y} \) records, for each edge, the difference of the numbers at its two ends. So \( \N\tp\cvec{y} = \cvec{0} \) says that the numbers agree across every edge. Along a chain of edges they then agree everywhere, so the null space of \( \N\tp \) is the line of constant vectors. Rank–nullity and "row rank equals column rank" finish.
 :::
 
 ::: {.proof}
-Let \( \y \in \nR^m \). For each edge \( e \), entry \( e \) of \( \N\tp\y \) is \( \sum_{v} \N_{ve} y_v = y_{\operatorname{tail}(e)} - y_{\operatorname{head}(e)} \), by @def-transpose and @def-incidence-matrix. Hence \( \N\tp\y = \0 \) if and only if \( y_u = y_w \) whenever \( u \) and \( w \) are joined by an edge.
+Let \( \cvec{y} \in \nR^m \). For each edge \( e \), entry \( e \) of \( \N\tp\cvec{y} \) is \( \sum_{v} \N_{ve} y_v = y_{\operatorname{tail}(e)} - y_{\operatorname{head}(e)} \), by @def-transpose and @def-incidence-matrix. Hence \( \N\tp\cvec{y} = \cvec{0} \) if and only if \( y_u = y_w \) whenever \( u \) and \( w \) are joined by an edge.
 
-Suppose \( \N\tp\y = \0 \). Given any vertex \( w \), connectedness gives a sequence \( 1 = w_0, w_1, \dots, w_t = w \) with consecutive vertices joined by edges, so \( y_1 = y_{w_1} = \dots = y_w \). Hence \( \y = y_1 \mathbf{1} \), where \( \mathbf{1} = (1, \dots, 1) \in \nR^m \). Conversely \( \N\tp \mathbf{1} = \0 \), since all differences vanish. So \( \nul(\N\tp) = \Span(\mathbf{1}) \), and since \( \mathbf{1} \neq \0 \), its dimension is \( 1 \).
+Suppose \( \N\tp\cvec{y} = \cvec{0} \). Given any vertex \( w \), connectedness gives a sequence \( 1 = w_0, w_1, \dots, w_t = w \) with consecutive vertices joined by edges, so \( y_1 = y_{w_1} = \dots = y_w \). Hence \( \cvec{y} = y_1 \cvec{1} \), where \( \cvec{1} = (1, \dots, 1) \in \nR^m \). Conversely \( \N\tp \cvec{1} = \cvec{0} \), since all differences vanish. So \( \nul(\N\tp) = \Span(\cvec{1}) \), and since \( \cvec{1} \neq \cvec{0} \), its dimension is \( 1 \).
 
 The matrix \( \N\tp \) has \( m \) columns, so @thm-rank-nullity-matrix gives \( \rank \N\tp = m - 1 \). By @thm-row-rank-equals-column-rank, \( \rank \N = \rank \N\tp = m - 1 \). This proves the proposition.
 :::
@@ -247,13 +247,13 @@ The matrix \( \N\tp \) has \( m \) columns, so @thm-rank-nullity-matrix gives \(
 ::: {#cor-flow-solvable}
 [Solvable flow problems]
 
-Let \( \N \in M_{m \times k}(\nR) \) be the incidence matrix of a connected network, and let \( \s \in \nR^m \). Then \( \N\mathbf{f} = \s \) has a solution if and only if \( s_1 + \dots + s_m = 0 \). In that case the solutions form \( \mathbf{f}_0 + \nul(\N) \) for any one solution \( \mathbf{f}_0 \), and \( \dim \nul(\N) = k - m + 1 \).
+Let \( \N \in M_{m \times k}(\nR) \) be the incidence matrix of a connected network, and let \( \cvec{s} \in \nR^m \). Then \( \N\cvec{f} = \cvec{s} \) has a solution if and only if \( s_1 + \dots + s_m = 0 \). In that case the solutions form \( \cvec{f}_0 + \nul(\N) \) for any one solution \( \cvec{f}_0 \), and \( \dim \nul(\N) = k - m + 1 \).
 :::
 
 ::: {.proof}
-Let \( W = \{ \z \in \nR^m : z_1 + \dots + z_m = 0 \} \). It is the solution set of the homogeneous system with the \( 1 \times m \) coefficient matrix \( \begin{pmatrix} 1 & \cdots & 1 \end{pmatrix} \), so it is a subspace by @thm-homogeneous-solutions-subspace. That matrix has rank \( 1 \), since its column space is spanned by the non-zero column \( (1) \) and so equals \( \nR^1 \). By @thm-rank-nullity-matrix, \( \dim W = m - 1 \).
+Let \( W = \{ \cvec{z} \in \nR^m : z_1 + \dots + z_m = 0 \} \). It is the solution set of the homogeneous system with the \( 1 \times m \) coefficient matrix \( \begin{pmatrix} 1 & \cdots & 1 \end{pmatrix} \), so it is a subspace by @thm-homogeneous-solutions-subspace. That matrix has rank \( 1 \), since its column space is spanned by the non-zero column \( (1) \) and so equals \( \nR^1 \). By @thm-rank-nullity-matrix, \( \dim W = m - 1 \).
 
-Each column of \( \N \) has entries summing to \( 0 \), so it lies in \( W \), and since \( W \) is a subspace, \( \col(\N) \subseteq W \) by @thm-span-subspace. Also \( \dim \col(\N) = \rank \N = m - 1 = \dim W \), by @def-rank-matrix and @prp-incidence-rank-connected. Hence \( \col(\N) = W \) by @thm-dim-impl-eq. By @thm-consistent-iff-column-span, \( \N\mathbf{f} = \s \) is consistent if and only if \( \s \in \col(\N) = W \), which is the first claim. The description of all solutions is @thm-general-solution-structure, and \( \dim \nul(\N) = k - (m - 1) \) by @thm-rank-nullity-matrix, since \( \N \) has \( k \) columns.
+Each column of \( \N \) has entries summing to \( 0 \), so it lies in \( W \), and since \( W \) is a subspace, \( \col(\N) \subseteq W \) by @thm-span-subspace. Also \( \dim \col(\N) = \rank \N = m - 1 = \dim W \), by @def-rank-matrix and @prp-incidence-rank-connected. Hence \( \col(\N) = W \) by @thm-dim-impl-eq. By @thm-consistent-iff-column-span, \( \N\cvec{f} = \cvec{s} \) is consistent if and only if \( \cvec{s} \in \col(\N) = W \), which is the first claim. The description of all solutions is @thm-general-solution-structure, and \( \dim \nul(\N) = k - (m - 1) \) by @thm-rank-nullity-matrix, since \( \N \) has \( k \) columns.
 :::
 
 The \( k - m + 1 \) free parameters have a clear meaning: they are flows around **loops**. Adding the same amount of traffic all the way around a closed circuit of streets changes no intersection's balance.
@@ -285,7 +285,7 @@ Find all flows that satisfy conservation. If street \( 4 \to 1 \) is closed for 
 :::
 
 ::: {.solution}
-The network is connected, and \( \s = (40, 20, -35, -25) \) sums to \( 0 \), so by @cor-flow-solvable a solution exists and the solutions have \( 5 - 4 + 1 = 2 \) free parameters. We row reduce \( [\N \mid \s] \), with rows for vertices \( 1, 2, 3, 4 \) and columns for \( f_1, \dots, f_5 \):
+The network is connected, and \( \cvec{s} = (40, 20, -35, -25) \) sums to \( 0 \), so by @cor-flow-solvable a solution exists and the solutions have \( 5 - 4 + 1 = 2 \) free parameters. We row reduce \( [\N \mid \cvec{s}] \), with rows for vertices \( 1, 2, 3, 4 \) and columns for \( f_1, \dots, f_5 \):
 \[
 \left(\begin{array}{ccccc|c} 1 & 0 & 0 & -1 & 1 & 40 \\ -1 & 1 & 0 & 0 & 0 & 20 \\ 0 & -1 & 1 & 0 & -1 & -35 \\ 0 & 0 & -1 & 1 & 0 & -25 \end{array}\right)
 \xrightarrow{R_2 \to R_2 + R_1}
@@ -299,11 +299,11 @@ The network is connected, and \( \s = (40, 20, -35, -25) \) sums to \( 0 \), so 
 \]
 This is the RREF, with pivots in columns 1, 2, 3, so \( \rank \N = 3 = m - 1 \), as @prp-incidence-rank-connected predicts. The free variables are \( f_4 = \alpha \) and \( f_5 = \beta \), and by @thm-reading-rref,
 \[
-\mathbf{f} = \begin{pmatrix} 40 \\ 60 \\ 25 \\ 0 \\ 0 \end{pmatrix} + \alpha \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \\ 0 \end{pmatrix} + \beta \begin{pmatrix} -1 \\ -1 \\ 0 \\ 0 \\ 1 \end{pmatrix}, \qquad \alpha, \beta \in \nR .
+\cvec{f} = \begin{pmatrix} 40 \\ 60 \\ 25 \\ 0 \\ 0 \end{pmatrix} + \alpha \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \\ 0 \end{pmatrix} + \beta \begin{pmatrix} -1 \\ -1 \\ 0 \\ 0 \\ 1 \end{pmatrix}, \qquad \alpha, \beta \in \nR .
 \]
 The two null space vectors are the loops: \( \alpha \) sends extra cars around \( 1 \to 2 \to 3 \to 4 \to 1 \), and \( \beta \) moves cars from the route \( 1 \to 2 \to 3 \) onto the diagonal \( 1 \to 3 \).
 
-With street \( 4 \to 1 \) closed, \( \alpha = f_4 = 0 \) and \( \mathbf{f} = (40 - \beta, \; 60 - \beta, \; 25, \; 0, \; \beta) \). Non-negativity requires \( \beta \ge 0 \), \( 40 - \beta \ge 0 \) and \( 60 - \beta \ge 0 \), that is, \( 0 \le \beta \le 40 \). So the diagonal may carry up to \( 40 \) cars per minute, which happens when street \( 1 \to 2 \) is empty. Check, for \( \mathbf{f} = (0, 20, 25, 0, 40) \): at vertex 1, out \( 0 + 40 \) minus in \( 0 \) is \( 40 \); at 2, out \( 20 \) minus in \( 0 \) is \( 20 \); at 3, out \( 25 \) minus in \( 20 + 40 \) is \( -35 \); at 4, out \( 0 \) minus in \( 25 \) is \( -25 \).
+With street \( 4 \to 1 \) closed, \( \alpha = f_4 = 0 \) and \( \cvec{f} = (40 - \beta, \; 60 - \beta, \; 25, \; 0, \; \beta) \). Non-negativity requires \( \beta \ge 0 \), \( 40 - \beta \ge 0 \) and \( 60 - \beta \ge 0 \), that is, \( 0 \le \beta \le 40 \). So the diagonal may carry up to \( 40 \) cars per minute, which happens when street \( 1 \to 2 \) is empty. Check, for \( \cvec{f} = (0, 20, 25, 0, 40) \): at vertex 1, out \( 0 + 40 \) minus in \( 0 \) is \( 40 \); at 2, out \( 20 \) minus in \( 0 \) is \( 20 \); at 3, out \( 25 \) minus in \( 20 + 40 \) is \( -35 \); at 4, out \( 0 \) minus in \( 25 \) is \( -25 \).
 :::
 
 **What the model leaves out.** Linear algebra finds every flow that conserves cars, including physically meaningless ones with negative entries, and it cannot say which of the many valid flows drivers actually choose. Non-negativity and street capacities turn the problem into one about inequalities, which is the subject of linear programming. The matrix \( \N\N\tp \) of this model, the graph Laplacian, returns in Chapter 24.
@@ -315,11 +315,11 @@ A puzzle has a \( 3 \times 3 \) grid of lights, each on or off. Pressing a light
 The model rests on two observations about the puzzle, and together they say that the right field is \( \nF_2 = \{0, 1\} \).
 
 1. Encode "on" as \( 1 \) and "off" as \( 0 \). Toggling a light is adding \( 1 \) in \( \nF_2 \), because \( 0 + 1 = 1 \) and \( 1 + 1 = 0 \). The effect of several presses on a light is the sum of their effects, and since addition is commutative, **the order of presses does not matter**.
-2. Pressing a button twice toggles each affected light twice, which is \( 1 + 1 = 0 \): nothing. So a strategy is just the **set** of buttons pressed once, a vector \( \x \in \nF_2^9 \).
+2. Pressing a button twice toggles each affected light twice, which is \( 1 + 1 = 0 \): nothing. So a strategy is just the **set** of buttons pressed once, a vector \( \cvec{x} \in \nF_2^9 \).
 
-Number the cells \( (i, j) \), row \( i \), column \( j \), and list them row by row. Pressing button \( (i, j) \) adds to the pattern a fixed vector \( \a_{ij} \in \nF_2^9 \), with \( 1 \)'s at \( (i, j) \) and its neighbors. Let \( \A \in M_9(\nF_2) \) be the matrix with these columns. Starting from pattern \( \b \) and pressing the buttons in \( \x \), the final pattern is \( \b + \A\x \) by @thm-matrix-times-vector-columns, and we want it to be \( \0 \). Since \( -\b = \b \) in \( \nF_2^9 \), the puzzle is the linear system
+Number the cells \( (i, j) \), row \( i \), column \( j \), and list them row by row. Pressing button \( (i, j) \) adds to the pattern a fixed vector \( \cvec{a}_{ij} \in \nF_2^9 \), with \( 1 \)'s at \( (i, j) \) and its neighbors. Let \( \A \in M_9(\nF_2) \) be the matrix with these columns. Starting from pattern \( \cvec{b} \) and pressing the buttons in \( \cvec{x} \), the final pattern is \( \cvec{b} + \A\cvec{x} \) by @thm-matrix-times-vector-columns, and we want it to be \( \cvec{0} \). Since \( -\cvec{b} = \cvec{b} \) in \( \nF_2^9 \), the puzzle is the linear system
 \[
-\A\x = \b \quad\text{over } \nF_2, \qquad
+\A\cvec{x} = \cvec{b} \quad\text{over } \nF_2, \qquad
 \A = \begin{pmatrix}
 1&1&0&1&0&0&0&0&0\\
 1&1&1&0&1&0&0&0&0\\
@@ -332,7 +332,7 @@ Number the cells \( (i, j) \), row \( i \), column \( j \), and list them row by
 0&0&0&0&0&1&0&1&1
 \end{pmatrix}.
 \]
-By @thm-consistent-iff-column-span, pattern \( \b \) is solvable exactly when \( \b \in \col(\A) \). So "is every pattern solvable?" asks whether \( \rank \A = 9 \).
+By @thm-consistent-iff-column-span, pattern \( \cvec{b} \) is solvable exactly when \( \cvec{b} \in \col(\A) \). So "is every pattern solvable?" asks whether \( \rank \A = 9 \).
 
 ::: {#exm-lights-out-3x3}
 [Every pattern of the 3 × 3 puzzle is solvable]
@@ -341,7 +341,7 @@ Show that \( \rank \A = 9 \). Deduce that every one of the \( 2^9 = 512 \) start
 :::
 
 ::: {.solution}
-We show that \( \A\x = \0 \) has only the trivial solution. Write the presses as a grid \( x_{ij} \), and suppose \( \A\x = \0 \): the presses change no light. The equation for light \( (i, j) \) says that the presses at \( (i, j) \) and its neighbors add up to \( 0 \). We solve these equations row by row, remembering that \( -u = u \) in \( \nF_2 \). Name the top row \( x_{11} = p \), \( x_{12} = q \), \( x_{13} = r \).
+We show that \( \A\cvec{x} = \cvec{0} \) has only the trivial solution. Write the presses as a grid \( x_{ij} \), and suppose \( \A\cvec{x} = \cvec{0} \): the presses change no light. The equation for light \( (i, j) \) says that the presses at \( (i, j) \) and its neighbors add up to \( 0 \). We solve these equations row by row, remembering that \( -u = u \) in \( \nF_2 \). Name the top row \( x_{11} = p \), \( x_{12} = q \), \( x_{13} = r \).
 
 *Lights of row 1 determine the presses of row 2.* Light \( (1, 1) \) gives \( x_{11} + x_{12} + x_{21} = 0 \), so \( x_{21} = p + q \). Likewise lights \( (1, 2) \) and \( (1, 3) \) give
 \[
@@ -360,10 +360,10 @@ x_{22} = x_{11} + x_{12} + x_{13} = p + q + r, \qquad x_{23} = x_{12} + x_{13} =
 \]
 The first and third give \( r = q \) and \( p = q \), and then the second gives \( 3q = q = 0 \). So \( p = q = r = 0 \), and the formulas above make every \( x_{ij} = 0 \).
 
-Hence the null space of \( \A \) is \( \{\0\} \), and \( \rank \A = 9 - 0 = 9 \) by @thm-rank-nullity-matrix. So \( \col(\A) \) is a subspace of \( \nF_2^9 \) of dimension \( 9 \), and \( \col(\A) = \nF_2^9 \) by @thm-dim-impl-eq. Every pattern \( \b \) lies in \( \col(\A) \), so every pattern is solvable. The solution is unique by @cor-unique-solution-iff-trivial-kernel, since \( \A\x = \0 \) has only the trivial solution. In particular exactly one of the \( 512 \) press sets solves each of the \( 512 \) patterns.
+Hence the null space of \( \A \) is \( \{\cvec{0}\} \), and \( \rank \A = 9 - 0 = 9 \) by @thm-rank-nullity-matrix. So \( \col(\A) \) is a subspace of \( \nF_2^9 \) of dimension \( 9 \), and \( \col(\A) = \nF_2^9 \) by @thm-dim-impl-eq. Every pattern \( \cvec{b} \) lies in \( \col(\A) \), so every pattern is solvable. The solution is unique by @cor-unique-solution-iff-trivial-kernel, since \( \A\cvec{x} = \cvec{0} \) has only the trivial solution. In particular exactly one of the \( 512 \) press sets solves each of the \( 512 \) patterns.
 :::
 
-The same chase finds an actual solution: the constants from \( \b \) simply ride along.
+The same chase finds an actual solution: the constants from \( \cvec{b} \) simply ride along.
 
 ::: {#exm-lights-out-center}
 [Switching off the center]
@@ -372,7 +372,7 @@ Only the center light is on. Which buttons should be pressed?
 :::
 
 ::: {.solution}
-Now \( \b \) has a \( 1 \) at \( (2, 2) \) only, so the equation for light \( (2, 2) \) has right-hand side \( 1 \) and all others \( 0 \). Rows 1 and 2 of lights give, as before, \( x_{21} = p + q \), \( x_{22} = p + q + r \), \( x_{23} = q + r \), \( x_{31} = p + r \), \( x_{33} = p + r \), and now
+Now \( \cvec{b} \) has a \( 1 \) at \( (2, 2) \) only, so the equation for light \( (2, 2) \) has right-hand side \( 1 \) and all others \( 0 \). Rows 1 and 2 of lights give, as before, \( x_{21} = p + q \), \( x_{22} = p + q + r \), \( x_{23} = q + r \), \( x_{31} = p + r \), \( x_{33} = p + r \), and now
 \[
 x_{32} = 1 + x_{12} + x_{21} + x_{22} + x_{23} = 1 .
 \]
@@ -397,7 +397,7 @@ Starting from all lights **off**, which set of presses produces the pattern with
 :::
 
 ::: {.solution}
-The same plus sign. Starting from \( \0 \), presses \( \x \) produce the pattern \( \A\x \), so we need \( \A\x = \b \) with \( \b \) the center pattern, which is exactly the system just solved. Over \( \nF_2 \), turning a pattern on and turning it off are the same problem.
+The same plus sign. Starting from \( \cvec{0} \), presses \( \cvec{x} \) produce the pattern \( \A\cvec{x} \), so we need \( \A\cvec{x} = \cvec{b} \) with \( \cvec{b} \) the center pattern, which is exactly the system just solved. Over \( \nF_2 \), turning a pattern on and turning it off are the same problem.
 :::
 
 ::: {.remark}
@@ -490,7 +490,7 @@ Check: K \( 2 = 2 \); Mn \( 2 = 2 \); O \( 8 = 8 \); H \( 16 = 16 \); Cl \( 16 =
 Four intersections lie on a ring of one-way streets \( 1 \to 2 \), \( 2 \to 3 \), \( 3 \to 4 \), \( 4 \to 1 \), with flows \( f_1, f_2, f_3, f_4 \) in that order. From outside, \( 30 \) cars per minute enter at intersection 1 and \( 10 \) at intersection 3, while \( 15 \) leave at intersection 2 and \( 25 \) at intersection 4.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Write down the incidence matrix \( \N \) and the supply vector \( \s \), and explain without computation why the system \( \N\mathbf{f} = \s \) is consistent.
+1. Write down the incidence matrix \( \N \) and the supply vector \( \cvec{s} \), and explain without computation why the system \( \N\cvec{f} = \cvec{s} \) is consistent.
 2. Find all solutions.
 3. If all flows must be non-negative, what is the smallest possible flow on each street?
 :::
@@ -500,12 +500,12 @@ Four intersections lie on a ring of one-way streets \( 1 \to 2 \), \( 2 \to 3 \)
 ::: {.enumerate options="label=(\alph*)"}
 1. With rows for the vertices and columns for the edges,
 \[
-\N = \begin{pmatrix} 1 & 0 & 0 & -1 \\ -1 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 \\ 0 & 0 & -1 & 1 \end{pmatrix}, \qquad \s = \begin{pmatrix} 30 \\ -15 \\ 10 \\ -25 \end{pmatrix}.
+\N = \begin{pmatrix} 1 & 0 & 0 & -1 \\ -1 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 \\ 0 & 0 & -1 & 1 \end{pmatrix}, \qquad \cvec{s} = \begin{pmatrix} 30 \\ -15 \\ 10 \\ -25 \end{pmatrix}.
 \]
 The ring is connected, and \( 30 - 15 + 10 - 25 = 0 \), so the system is consistent by @cor-flow-solvable.
-2. Row reducing \( [\N \mid \s] \): \( R_2 + R_1 \) gives \( (0, 1, 0, -1 \mid 15) \); then \( R_3 + R_2 \) gives \( (0, 0, 1, -1 \mid 25) \); then \( R_4 + R_3 \) gives the zero row. The pivots are in columns 1, 2, 3, and \( f_4 = t \) is free, so
+2. Row reducing \( [\N \mid \cvec{s}] \): \( R_2 + R_1 \) gives \( (0, 1, 0, -1 \mid 15) \); then \( R_3 + R_2 \) gives \( (0, 0, 1, -1 \mid 25) \); then \( R_4 + R_3 \) gives the zero row. The pivots are in columns 1, 2, 3, and \( f_4 = t \) is free, so
 \[
-\mathbf{f} = (30 + t, \; 15 + t, \; 25 + t, \; t), \qquad t \in \nR .
+\cvec{f} = (30 + t, \; 15 + t, \; 25 + t, \; t), \qquad t \in \nR .
 \]
 There is \( 4 - 4 + 1 = 1 \) parameter, the flow around the ring. Check at \( t = 0 \): vertex 1, \( 30 - 0 = 30 \); vertex 2, \( 15 - 30 = -15 \); vertex 3, \( 25 - 15 = 10 \); vertex 4, \( 0 - 25 = -25 \).
 3. All flows are non-negative exactly when \( t \ge 0 \), since then \( 30 + t, 15 + t, 25 + t \ge 0 \) too. Each flow increases with \( t \), so all are smallest at \( t = 0 \): \( f = (30, 15, 25, 0) \). No car needs to use street \( 4 \to 1 \).
@@ -537,7 +537,7 @@ Consider lights out on a \( 2 \times 2 \) grid, where pressing a light toggles i
 \A^2 = \J^2 + \J\Q + \Q\J + \Q^2 = 0 + \J + \J + \I = \I,
 \]
 because \( \J + \J = 2\J = 0 \) over \( \nF_2 \).
-3. By (b), \( \A \) is invertible with \( \A^{-1} = \A \). By @thm-inverse-matrix-properties (7), \( \A\x = \b \) has exactly one solution \( \x = \A\b \) for every \( \b \in \nF_2^4 \). For \( \b = \e_1 \), \( \x = \A\e_1 = (1, 1, 1, 0) \): press lights \( 1, 2, 3 \). Check: light 1 is toggled by presses 1, 2, 3, three times, so it goes off; light 2 by presses 1 and 2; light 3 by presses 1 and 3; light 4 by presses 2 and 3; each of these is toggled twice and stays off.
+3. By (b), \( \A \) is invertible with \( \A^{-1} = \A \). By @thm-inverse-matrix-properties (7), \( \A\cvec{x} = \cvec{b} \) has exactly one solution \( \cvec{x} = \A\cvec{b} \) for every \( \cvec{b} \in \nF_2^4 \). For \( \cvec{b} = \cvec{e}_1 \), \( \cvec{x} = \A\cvec{e}_1 = (1, 1, 1, 0) \): press lights \( 1, 2, 3 \). Check: light 1 is toggled by presses 1, 2, 3, three times, so it goes off; light 2 by presses 1 and 2; light 3 by presses 1 and 3; light 4 by presses 2 and 3; each of these is toggled twice and stays off.
 :::
 :::
 
@@ -596,6 +596,6 @@ Let \( \N \in M_{m \times k}(\nR) \) be the incidence matrix of a network with \
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
 1. *Reflexive:* by the sequence of length zero. *Symmetric:* reversing a sequence from \( v \) to \( w \) gives one from \( w \) to \( v \), and consecutive vertices still share an edge. *Transitive:* following a sequence from \( u \) to \( v \) by one from \( v \) to \( w \) gives a sequence from \( u \) to \( w \). So "linked" is an equivalence relation (@def-equivalence-relation).
-2. Let \( C_1, \dots, C_c \) be the components, and let \( \mathbf{1}_{C_r} \in \nR^m \) have entry \( 1 \) at the vertices of \( C_r \) and \( 0 \) elsewhere. As in the proof of @prp-incidence-rank-connected, \( \N\tp\y = \0 \) if and only if \( y_u = y_w \) for every edge joining \( u \) and \( w \). Following sequences of edges, this holds if and only if \( \y \) is constant on each component, that is, \( \y = \sum_r \lambda_r \mathbf{1}_{C_r} \) with \( \lambda_r \) the common value on \( C_r \). (Conversely each \( \mathbf{1}_{C_r} \) is in the null space, since both ends of an edge lie in the same component.) So \( (\mathbf{1}_{C_1}, \dots, \mathbf{1}_{C_c}) \) spans \( \nul(\N\tp) \). It is independent: if \( \sum_r \lambda_r \mathbf{1}_{C_r} = \0 \), then reading the entry at any vertex of \( C_r \), where only the \( r \)-th vector is non-zero because the components are disjoint (@thm-partition), gives \( \lambda_r = 0 \). Hence \( \dim \nul(\N\tp) = c \). Since \( \N\tp \) has \( m \) columns, @thm-rank-nullity-matrix gives \( \rank \N\tp = m - c \), and @thm-row-rank-equals-column-rank gives \( \rank \N = m - c \), as claimed.
+2. Let \( C_1, \dots, C_c \) be the components, and let \( \cvec{1}_{C_r} \in \nR^m \) have entry \( 1 \) at the vertices of \( C_r \) and \( 0 \) elsewhere. As in the proof of @prp-incidence-rank-connected, \( \N\tp\cvec{y} = \cvec{0} \) if and only if \( y_u = y_w \) for every edge joining \( u \) and \( w \). Following sequences of edges, this holds if and only if \( \cvec{y} \) is constant on each component, that is, \( \cvec{y} = \sum_r \lambda_r \cvec{1}_{C_r} \) with \( \lambda_r \) the common value on \( C_r \). (Conversely each \( \cvec{1}_{C_r} \) is in the null space, since both ends of an edge lie in the same component.) So \( (\cvec{1}_{C_1}, \dots, \cvec{1}_{C_c}) \) spans \( \nul(\N\tp) \). It is independent: if \( \sum_r \lambda_r \cvec{1}_{C_r} = \cvec{0} \), then reading the entry at any vertex of \( C_r \), where only the \( r \)-th vector is non-zero because the components are disjoint (@thm-partition), gives \( \lambda_r = 0 \). Hence \( \dim \nul(\N\tp) = c \). Since \( \N\tp \) has \( m \) columns, @thm-rank-nullity-matrix gives \( \rank \N\tp = m - c \), and @thm-row-rank-equals-column-rank gives \( \rank \N = m - c \), as claimed.
 :::
 :::

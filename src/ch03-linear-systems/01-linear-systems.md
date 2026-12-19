@@ -31,29 +31,29 @@ Adding the equations gives \( 3x = 6 \), so \( x = 2 \), and then \( y = 5 - x =
 \[
 x \begin{pmatrix} 2 \\ 1 \end{pmatrix} + y \begin{pmatrix} -1 \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} .
 \]
-Now the unknowns are **weights**. We are asked how much of the vector \( \a_1 = (2, 1) \) and how much of \( \a_2 = (-1, 1) \) to combine to reach \( \b = (1, 5) \). The answer \( x = 2 \), \( y = 3 \) says: walk twice along \( \a_1 \), then three times along \( \a_2 \).
+Now the unknowns are **weights**. We are asked how much of the vector \( \cvec{a}_1 = (2, 1) \) and how much of \( \cvec{a}_2 = (-1, 1) \) to combine to reach \( \cvec{b} = (1, 5) \). The answer \( x = 2 \), \( y = 3 \) says: walk twice along \( \cvec{a}_1 \), then three times along \( \cvec{a}_2 \).
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
   \draw[->] (-1.8,0) -- (4.8,0);
   \draw[->] (0,-0.5) -- (0,5.6);
-  \draw[very thick, ->] (0,0) -- (2,1) node[below right] {$\mathbf{a}_1$};
-  \draw[very thick, ->] (0,0) -- (-1,1) node[left] {$\mathbf{a}_2$};
-  \draw[dashed, ->] (0,0) -- (4,2) node[right] {$2\mathbf{a}_1$};
-  \draw[dashed, ->] (4,2) -- (1,5) node[midway, above right] {$3\mathbf{a}_2$};
-  \draw[very thick, ->] (0,0) -- (1,5) node[above right] {$\mathbf{b} = 2\mathbf{a}_1 + 3\mathbf{a}_2$};
+  \draw[very thick, ->] (0,0) -- (2,1) node[below right] {$\cvec{a}_1$};
+  \draw[very thick, ->] (0,0) -- (-1,1) node[left] {$\cvec{a}_2$};
+  \draw[dashed, ->] (0,0) -- (4,2) node[right] {$2\cvec{a}_1$};
+  \draw[dashed, ->] (4,2) -- (1,5) node[midway, above right] {$3\cvec{a}_2$};
+  \draw[very thick, ->] (0,0) -- (1,5) node[above right] {$\cvec{b} = 2\cvec{a}_1 + 3\cvec{a}_2$};
 \end{tikzpicture}
 \end{center}
 
 **The matrix picture.** Collect the coefficients into a matrix and the unknowns into a column. By the definition of matrix multiplication (@def-matrix-multiplication), the system is the single equation
 \[
-\begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix}, \qquad \text{that is,} \qquad \A\x = \b .
+\begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix}, \qquad \text{that is,} \qquad \A\cvec{x} = \cvec{b} .
 \]
 
-The three pictures say the same thing, and they are tied together by one fact from Chapter 0: \( \A\x = x_1\a_1 + \dots + x_n\a_n \), a combination of the columns of \( \A \) weighted by the entries of \( \x \) (@thm-matrix-times-vector-columns). The row picture is the one we draw. The column picture connects to Chapter 1, since it asks whether \( \b \) lies in a span. The matrix picture is the one we compute and prove things with.
+The three pictures say the same thing, and they are tied together by one fact from Chapter 0: \( \A\cvec{x} = x_1\cvec{a}_1 + \dots + x_n\cvec{a}_n \), a combination of the columns of \( \A \) weighted by the entries of \( \cvec{x} \) (@thm-matrix-times-vector-columns). The row picture is the one we draw. The column picture connects to Chapter 1, since it asks whether \( \cvec{b} \) lies in a span. The matrix picture is the one we compute and prove things with.
 
 ::: {.remark}
-With more unknowns the pictures can no longer be drawn, but they do not change. An equation in three unknowns whose coefficients are not all zero describes a plane in \( \nR^3 \), and a system asks where several planes meet. In the column picture, three unknowns mean three columns, and we ask whether a combination of them hits \( \b \).
+With more unknowns the pictures can no longer be drawn, but they do not change. An equation in three unknowns whose coefficients are not all zero describes a plane in \( \nR^3 \), and a system asks where several planes meet. In the column picture, three unknowns mean three columns, and we ask whether a combination of them hits \( \cvec{b} \).
 :::
 
 ## Linear systems
@@ -76,13 +76,13 @@ a_{m1}x_1 + a_{m2}x_2 + \dots + a_{mn}x_n &= b_m,
 \]
 where all \( a_{ij} \) and \( b_i \) lie in \( F \).
 
-- The **coefficient matrix** is \( \A = (a_{ij}) \in M_{m \times n}(F) \), the **right-hand side** is \( \b = (b_1, \dots, b_m) \in F^m \), and the system is written \( \A\x = \b \).
-- The **augmented matrix** is the \( m \times (n + 1) \) matrix \( [\, \A \mid \b \,] \) obtained by appending \( \b \) to \( \A \) as a last column.
-- A **solution** is a vector \( \s = (s_1, \dots, s_n) \in F^n \) such that **every** equation holds when \( x_j = s_j \) for all \( j \); equivalently, \( \A\s = \b \). The **solution set** is the set of all solutions, a subset of \( F^n \).
+- The **coefficient matrix** is \( \A = (a_{ij}) \in M_{m \times n}(F) \), the **right-hand side** is \( \cvec{b} = (b_1, \dots, b_m) \in F^m \), and the system is written \( \A\cvec{x} = \cvec{b} \).
+- The **augmented matrix** is the \( m \times (n + 1) \) matrix \( [\, \A \mid \cvec{b} \,] \) obtained by appending \( \cvec{b} \) to \( \A \) as a last column.
+- A **solution** is a vector \( \cvec{s} = (s_1, \dots, s_n) \in F^n \) such that **every** equation holds when \( x_j = s_j \) for all \( j \); equivalently, \( \A\cvec{s} = \cvec{b} \). The **solution set** is the set of all solutions, a subset of \( F^n \).
 - The system is **consistent** if it has **at least one** solution, and **inconsistent** if its solution set is empty.
 :::
 
-In words: the coefficient matrix records the left-hand sides, row \( i \) for equation \( i \) and column \( j \) for unknown \( x_j \). The augmented matrix records the whole system, and it is the object we will manipulate in the next section. A solution is a single vector of \( F^n \), and it must satisfy all \( m \) equations at once, not just some of them. "Equivalently, \( \A\s = \b \)" holds because the \( i \)-th entry of \( \A\s \) is \( a_{i1}s_1 + \dots + a_{in}s_n \) by @def-matrix-multiplication, and two columns are equal exactly when all their entries agree.
+In words: the coefficient matrix records the left-hand sides, row \( i \) for equation \( i \) and column \( j \) for unknown \( x_j \). The augmented matrix records the whole system, and it is the object we will manipulate in the next section. A solution is a single vector of \( F^n \), and it must satisfy all \( m \) equations at once, not just some of them. "Equivalently, \( \A\cvec{s} = \cvec{b} \)" holds because the \( i \)-th entry of \( \A\cvec{s} \) is \( a_{i1}s_1 + \dots + a_{in}s_n \) by @def-matrix-multiplication, and two columns are equal exactly when all their entries agree.
 
 Two small words deserve attention. A solution lives in \( F^n \), with entries in **the field \( F \)**: the equation \( 2x = 1 \) has the solution \( \tfrac12 \) over \( \nQ \), but over \( \nF_2 \) it reads \( 0 = 1 \) and has none. And "consistent" means **at least one** solution, not exactly one.
 
@@ -130,26 +130,26 @@ Now a non-example, by a minimal change. The equation \( x + y^2 = 1 \) looks lik
 **"Consistent" does not mean "has exactly one solution".** The system \( x + 2y = 1 \), \( 2x + 4y = 2 \) of @exm-three-kinds-of-solution-sets (c) is consistent, and it has infinitely many solutions. Consistency only rules out the empty solution set. Whether the solution is unique is a separate question, answered by @cor-unique-solution-iff-trivial-kernel below.
 :::
 
-Why record the augmented matrix at all, when \( \A\x = \b \) is shorter? Because solving a system never touches the names of the unknowns. Adding two equations adds their coefficients and their right-hand sides, and nothing else. The augmented matrix keeps exactly this data and throws away the symbols \( x_1, \dots, x_n \) and the plus signs. In the next section every manipulation is performed on it.
+Why record the augmented matrix at all, when \( \A\cvec{x} = \cvec{b} \) is shorter? Because solving a system never touches the names of the unknowns. Adding two equations adds their coefficients and their right-hand sides, and nothing else. The augmented matrix keeps exactly this data and throws away the symbols \( x_1, \dots, x_n \) and the plus signs. In the next section every manipulation is performed on it.
 
 One kind of system is always consistent, because it has an obvious solution.
 
 ::: {#def-homogeneous-system}
 [Homogeneous system]
 
-A linear system \( \A\x = \b \) over \( F \) is **homogeneous** if \( \b = \0 \). The vector \( \0 \in F^n \) is a solution of every homogeneous system \( \A\x = \0 \), called the **trivial solution**. For any system \( \A\x = \b \), the system \( \A\x = \0 \), with the same coefficient matrix, is its **associated homogeneous system**.
+A linear system \( \A\cvec{x} = \cvec{b} \) over \( F \) is **homogeneous** if \( \cvec{b} = \cvec{0} \). The vector \( \cvec{0} \in F^n \) is a solution of every homogeneous system \( \A\cvec{x} = \cvec{0} \), called the **trivial solution**. For any system \( \A\cvec{x} = \cvec{b} \), the system \( \A\cvec{x} = \cvec{0} \), with the same coefficient matrix, is its **associated homogeneous system**.
 :::
 
-The trivial solution exists by the zero rule of @thm-matrix-multiplication-properties: \( \A\0 = \0 \). So for a homogeneous system the interesting question is never "is there a solution?" but "is there a **non-trivial** one?". For example, \( x + 2y = 0 \), \( 2x + 4y = 0 \) has the non-trivial solution \( (-2, 1) \), while \( 2x - y = 0 \), \( x + y = 0 \) has only the trivial one: adding the equations gives \( 3x = 0 \), so \( x = 0 \), and then \( y = -x = 0 \).
+The trivial solution exists by the zero rule of @thm-matrix-multiplication-properties: \( \A\cvec{0} = \cvec{0} \). So for a homogeneous system the interesting question is never "is there a solution?" but "is there a **non-trivial** one?". For example, \( x + 2y = 0 \), \( 2x + 4y = 0 \) has the non-trivial solution \( (-2, 1) \), while \( 2x - y = 0 \), \( x + y = 0 \) has only the trivial one: adding the equations gives \( 3x = 0 \), so \( x = 0 \), and then \( y = -x = 0 \).
 
 ::: {.check}
 Over \( \nR \), write the system \( x_1 - x_2 + 3x_3 = 4 \), \( 2x_2 + x_3 = 0 \) in the matrix picture and the column picture, and give its augmented matrix. Is \( (4, 0, 0) \) a solution? Is \( (1, 0, 1) \)?
 :::
 
 ::: {.solution}
-With \( \A = \begin{pmatrix} 1 & -1 & 3 \\ 0 & 2 & 1 \end{pmatrix} \) and \( \b = (4, 0) \), the system is \( \A\x = \b \). In the column picture it reads \( x_1(1, 0) + x_2(-1, 2) + x_3(3, 1) = (4, 0) \). The augmented matrix is
+With \( \A = \begin{pmatrix} 1 & -1 & 3 \\ 0 & 2 & 1 \end{pmatrix} \) and \( \cvec{b} = (4, 0) \), the system is \( \A\cvec{x} = \cvec{b} \). In the column picture it reads \( x_1(1, 0) + x_2(-1, 2) + x_3(3, 1) = (4, 0) \). The augmented matrix is
 \[
-[\, \A \mid \b \,] = \left[ \begin{array}{ccc|c} 1 & -1 & 3 & 4 \\ 0 & 2 & 1 & 0 \end{array} \right].
+[\, \A \mid \cvec{b} \,] = \left[ \begin{array}{ccc|c} 1 & -1 & 3 & 4 \\ 0 & 2 & 1 & 0 \end{array} \right].
 \]
 For \( (4, 0, 0) \): \( 4 - 0 + 0 = 4 \) and \( 0 + 0 = 0 \), so it is a solution. For \( (1, 0, 1) \): the first equation gives \( 1 - 0 + 3 = 4 \), but the second gives \( 0 + 1 = 1 \neq 0 \). One failing equation is enough, so it is not a solution.
 :::
@@ -161,95 +161,95 @@ The column picture turns "does this system have a solution?" into a question fro
 ::: {#thm-consistent-iff-column-span}
 [Consistency and the span of the columns]
 
-Let \( \A \in M_{m \times n}(F) \) have columns \( \a_1, \dots, \a_n \in F^m \), and let \( \b \in F^m \). Then the system \( \A\x = \b \) is consistent **if and only if** \( \b \in \Span(\a_1, \dots, \a_n) \). More precisely, \( \s = (s_1, \dots, s_n) \) is a solution exactly when \( \b = s_1\a_1 + \dots + s_n\a_n \).
+Let \( \A \in M_{m \times n}(F) \) have columns \( \cvec{a}_1, \dots, \cvec{a}_n \in F^m \), and let \( \cvec{b} \in F^m \). Then the system \( \A\cvec{x} = \cvec{b} \) is consistent **if and only if** \( \cvec{b} \in \Span(\cvec{a}_1, \dots, \cvec{a}_n) \). More precisely, \( \cvec{s} = (s_1, \dots, s_n) \) is a solution exactly when \( \cvec{b} = s_1\cvec{a}_1 + \dots + s_n\cvec{a}_n \).
 :::
 
 ::: {.proof}
-By @thm-matrix-times-vector-columns, \( \A\s = s_1\a_1 + \dots + s_n\a_n \) for every \( \s \in F^n \). Hence \( \s \) is a solution, that is \( \A\s = \b \), exactly when \( \b = s_1\a_1 + \dots + s_n\a_n \). This proves the second statement.
+By @thm-matrix-times-vector-columns, \( \A\cvec{s} = s_1\cvec{a}_1 + \dots + s_n\cvec{a}_n \) for every \( \cvec{s} \in F^n \). Hence \( \cvec{s} \) is a solution, that is \( \A\cvec{s} = \cvec{b} \), exactly when \( \cvec{b} = s_1\cvec{a}_1 + \dots + s_n\cvec{a}_n \). This proves the second statement.
 
-\( (\imp) \) If the system is consistent, it has a solution \( \s \), and then \( \b = s_1\a_1 + \dots + s_n\a_n \) is a linear combination of the columns. By @def-span, \( \b \in \Span(\a_1, \dots, \a_n) \).
+\( (\imp) \) If the system is consistent, it has a solution \( \cvec{s} \), and then \( \cvec{b} = s_1\cvec{a}_1 + \dots + s_n\cvec{a}_n \) is a linear combination of the columns. By @def-span, \( \cvec{b} \in \Span(\cvec{a}_1, \dots, \cvec{a}_n) \).
 
-\( (\impby) \) If \( \b \in \Span(\a_1, \dots, \a_n) \), then \( \b = s_1\a_1 + \dots + s_n\a_n \) for some \( s_1, \dots, s_n \in F \), and \( \s = (s_1, \dots, s_n) \) is a solution by the first paragraph. Hence the system is consistent.
+\( (\impby) \) If \( \cvec{b} \in \Span(\cvec{a}_1, \dots, \cvec{a}_n) \), then \( \cvec{b} = s_1\cvec{a}_1 + \dots + s_n\cvec{a}_n \) for some \( s_1, \dots, s_n \in F \), and \( \cvec{s} = (s_1, \dots, s_n) \) is a solution by the first paragraph. Hence the system is consistent.
 :::
 
-Read backwards, the theorem is a recipe for Chapter 1 questions: to decide whether \( \b \) lies in the span of some vectors of \( F^m \), put the vectors as the columns of a matrix and ask whether the system is consistent.
+Read backwards, the theorem is a recipe for Chapter 1 questions: to decide whether \( \cvec{b} \) lies in the span of some vectors of \( F^m \), put the vectors as the columns of a matrix and ask whether the system is consistent.
 
 ::: {#exm-span-membership-by-system}
 [Span membership as a system]
 
-In \( \nR^3 \), let \( \v_1 = (1, 2, 3) \) and \( \v_2 = (0, 1, 2) \). Decide whether \( (1, 4, 7) \) and \( (1, 4, 8) \) lie in \( \Span(\v_1, \v_2) \).
+In \( \nR^3 \), let \( \cvec{v}_1 = (1, 2, 3) \) and \( \cvec{v}_2 = (0, 1, 2) \). Decide whether \( (1, 4, 7) \) and \( (1, 4, 8) \) lie in \( \Span(\cvec{v}_1, \cvec{v}_2) \).
 :::
 
 ::: {.solution}
-Let \( \A \) be the \( 3 \times 2 \) matrix with columns \( \v_1, \v_2 \). By @thm-consistent-iff-column-span, \( (1, 4, 7) \in \Span(\v_1, \v_2) \) if and only if the system
+Let \( \A \) be the \( 3 \times 2 \) matrix with columns \( \cvec{v}_1, \cvec{v}_2 \). By @thm-consistent-iff-column-span, \( (1, 4, 7) \in \Span(\cvec{v}_1, \cvec{v}_2) \) if and only if the system
 \[
 a = 1, \qquad 2a + b = 4, \qquad 3a + 2b = 7
 \]
-in the unknowns \( a, b \) is consistent. The first equation gives \( a = 1 \), and then the second gives \( b = 2 \). The third equation must also hold, and it does: \( 3 + 4 = 7 \). Hence \( (1, 4, 7) = \v_1 + 2\v_2 \) lies in the span.
+in the unknowns \( a, b \) is consistent. The first equation gives \( a = 1 \), and then the second gives \( b = 2 \). The third equation must also hold, and it does: \( 3 + 4 = 7 \). Hence \( (1, 4, 7) = \cvec{v}_1 + 2\cvec{v}_2 \) lies in the span.
 
-For \( (1, 4, 8) \), the first two equations are the same, so any solution has \( a = 1 \) and \( b = 2 \). The third equation now demands \( 3 + 4 = 8 \), which is false. The system is inconsistent, so \( (1, 4, 8) \notin \Span(\v_1, \v_2) \).
+For \( (1, 4, 8) \), the first two equations are the same, so any solution has \( a = 1 \) and \( b = 2 \). The third equation now demands \( 3 + 4 = 8 \), which is false. The system is inconsistent, so \( (1, 4, 8) \notin \Span(\cvec{v}_1, \cvec{v}_2) \).
 :::
 
-Geometrically, \( \Span(\v_1, \v_2) \) is a plane through \( \0 \) in \( \nR^3 \). The first right-hand side lies on that plane and the second does not.
+Geometrically, \( \Span(\cvec{v}_1, \cvec{v}_2) \) is a plane through \( \cvec{0} \) in \( \nR^3 \). The first right-hand side lies on that plane and the second does not.
 
 ## The shape of the solution set
 
-We now describe the solution set of an arbitrary system, starting with the homogeneous case. Chapter 1 already did the work there: in @exm-null-space-subspace we checked, with the three conditions of the subspace test, that the solutions of \( \A\x = \0 \) form a subspace.
+We now describe the solution set of an arbitrary system, starting with the homogeneous case. Chapter 1 already did the work there: in @exm-null-space-subspace we checked, with the three conditions of the subspace test, that the solutions of \( \A\cvec{x} = \cvec{0} \) form a subspace.
 
 ::: {#thm-homogeneous-solutions-subspace}
 [Homogeneous solutions form a subspace]
 
-Let \( \A \in M_{m \times n}(F) \). The solution set \( N = \{ \x \in F^n : \A\x = \0 \} \) of the homogeneous system \( \A\x = \0 \) is a subspace of \( F^n \).
+Let \( \A \in M_{m \times n}(F) \). The solution set \( N = \{ \cvec{x} \in F^n : \A\cvec{x} = \cvec{0} \} \) of the homogeneous system \( \A\cvec{x} = \cvec{0} \) is a subspace of \( F^n \).
 :::
 
 ::: {.proof}
-This is @exm-null-space-subspace: \( \A\0 = \0 \), and for \( \x, \y \in N \) and \( c \in F \), the rules of @thm-matrix-multiplication-properties give \( \A(\x + \y) = \A\x + \A\y = \0 \) and \( \A(c\x) = c(\A\x) = \0 \). By the subspace test (@thm-subspace-test), \( N \) is a subspace of \( F^n \).
+This is @exm-null-space-subspace: \( \A\cvec{0} = \cvec{0} \), and for \( \cvec{x}, \cvec{y} \in N \) and \( c \in F \), the rules of @thm-matrix-multiplication-properties give \( \A(\cvec{x} + \cvec{y}) = \A\cvec{x} + \A\cvec{y} = \cvec{0} \) and \( \A(c\cvec{x}) = c(\A\cvec{x}) = \cvec{0} \). By the subspace test (@thm-subspace-test), \( N \) is a subspace of \( F^n \).
 :::
 
-The solutions of \( \A\x = \b \) with \( \b \neq \0 \) behave differently.
+The solutions of \( \A\cvec{x} = \cvec{b} \) with \( \cvec{b} \neq \cvec{0} \) behave differently.
 
 ::: {.warning}
-**The solution set of \( \A\x = \b \) with \( \b \neq \0 \) is never a subspace.** A subspace must contain \( \0 \), but \( \A\0 = \0 \neq \b \), so \( \0 \) is not a solution. For example, the solutions of \( x - y = 1 \) in \( \nR^2 \) form a line that misses the origin. The sum of the solutions \( (1, 0) \) and \( (2, 1) \) is \( (3, 1) \), and \( 3 - 1 = 2 \neq 1 \): adding two solutions does not give a solution.
+**The solution set of \( \A\cvec{x} = \cvec{b} \) with \( \cvec{b} \neq \cvec{0} \) is never a subspace.** A subspace must contain \( \cvec{0} \), but \( \A\cvec{0} = \cvec{0} \neq \cvec{b} \), so \( \cvec{0} \) is not a solution. For example, the solutions of \( x - y = 1 \) in \( \nR^2 \) form a line that misses the origin. The sum of the solutions \( (1, 0) \) and \( (2, 1) \) is \( (3, 1) \), and \( 3 - 1 = 2 \neq 1 \): adding two solutions does not give a solution.
 :::
 
-What does survive is this: the **difference** of two solutions of \( \A\x = \b \) solves the homogeneous system, since \( \A(\s - \s') = \b - \b = \0 \). So once one solution is known, every other one differs from it by a homogeneous solution. That is the whole structure.
+What does survive is this: the **difference** of two solutions of \( \A\cvec{x} = \cvec{b} \) solves the homogeneous system, since \( \A(\cvec{s} - \cvec{s}') = \cvec{b} - \cvec{b} = \cvec{0} \). So once one solution is known, every other one differs from it by a homogeneous solution. That is the whole structure.
 
 ::: {#thm-general-solution-structure}
 [Structure of the solution set]
 
-Let \( \A \in M_{m \times n}(F) \) and \( \b \in F^m \), let \( N \) be the solution set of \( \A\x = \0 \), and suppose \( \p \in F^n \) is **one** solution of \( \A\x = \b \). Then the solution set of \( \A\x = \b \) is
+Let \( \A \in M_{m \times n}(F) \) and \( \cvec{b} \in F^m \), let \( N \) be the solution set of \( \A\cvec{x} = \cvec{0} \), and suppose \( \cvec{p} \in F^n \) is **one** solution of \( \A\cvec{x} = \cvec{b} \). Then the solution set of \( \A\cvec{x} = \cvec{b} \) is
 \[
-\p + N = \{ \p + \h : \h \in N \}.
+\cvec{p} + N = \{ \cvec{p} + \cvec{h} : \cvec{h} \in N \}.
 \]
 :::
 
 ::: {.idea}
-The theorem is "particular plus homogeneous". To prove equality of two sets, prove both inclusions. Going from a solution \( \s \) to \( \p + N \) uses the difference \( \s - \p \), as observed above; going back uses the sum \( \A(\p + \h) = \A\p + \A\h \).
+The theorem is "particular plus homogeneous". To prove equality of two sets, prove both inclusions. Going from a solution \( \cvec{s} \) to \( \cvec{p} + N \) uses the difference \( \cvec{s} - \cvec{p} \), as observed above; going back uses the sum \( \A(\cvec{p} + \cvec{h}) = \A\cvec{p} + \A\cvec{h} \).
 :::
 
 ::: {.proof}
-Let \( S \) be the solution set of \( \A\x = \b \). We use @thm-double-inclusion.
+Let \( S \) be the solution set of \( \A\cvec{x} = \cvec{b} \). We use @thm-double-inclusion.
 
-\( (\subseteq) \) Let \( \s \in S \), and put \( \h = \s - \p \). By distributivity (@thm-matrix-multiplication-properties), \( \A\h = \A\s - \A\p = \b - \b = \0 \), so \( \h \in N \). Hence \( \s = \p + \h \in \p + N \).
+\( (\subseteq) \) Let \( \cvec{s} \in S \), and put \( \cvec{h} = \cvec{s} - \cvec{p} \). By distributivity (@thm-matrix-multiplication-properties), \( \A\cvec{h} = \A\cvec{s} - \A\cvec{p} = \cvec{b} - \cvec{b} = \cvec{0} \), so \( \cvec{h} \in N \). Hence \( \cvec{s} = \cvec{p} + \cvec{h} \in \cvec{p} + N \).
 
-\( (\supseteq) \) Let \( \h \in N \). Then \( \A(\p + \h) = \A\p + \A\h = \b + \0 = \b \), again by distributivity, so \( \p + \h \in S \).
+\( (\supseteq) \) Let \( \cvec{h} \in N \). Then \( \A(\cvec{p} + \cvec{h}) = \A\cvec{p} + \A\cvec{h} = \cvec{b} + \cvec{0} = \cvec{b} \), again by distributivity, so \( \cvec{p} + \cvec{h} \in S \).
 
-Therefore \( S = \p + N \), as claimed.
+Therefore \( S = \cvec{p} + N \), as claimed.
 :::
 
-The theorem splits solving \( \A\x = \b \) into two independent jobs: find **one** solution, and find **all** solutions of the homogeneous system. The set \( \p + N \) is a translate of the subspace \( N \) by the vector \( \p \), the kind of set that the picture in @exm-line-not-subspace showed. For \( x - y = 1 \) in \( \nR^2 \), the homogeneous solutions form the line \( N = \Span((1, 1)) \) through \( \0 \), one solution is \( \p = (1, 0) \), and the solution set is the parallel line through \( \p \).
+The theorem splits solving \( \A\cvec{x} = \cvec{b} \) into two independent jobs: find **one** solution, and find **all** solutions of the homogeneous system. The set \( \cvec{p} + N \) is a translate of the subspace \( N \) by the vector \( \cvec{p} \), the kind of set that the picture in @exm-line-not-subspace showed. For \( x - y = 1 \) in \( \nR^2 \), the homogeneous solutions form the line \( N = \Span((1, 1)) \) through \( \cvec{0} \), one solution is \( \cvec{p} = (1, 0) \), and the solution set is the parallel line through \( \cvec{p} \).
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
   \draw[->] (-2.4,0) -- (3.6,0) node[right] {$x$};
   \draw[->] (0,-2.4) -- (0,3) node[above] {$y$};
   \draw[very thick] (-2.2,-2.2) -- (2.8,2.8) node[above] {$N$: $x - y = 0$};
-  \draw[very thick, dashed] (-1.2,-2.2) -- (3.4,2.4) node[below right] {$\mathbf{p} + N$: $x - y = 1$};
-  \fill (0,0) circle (2pt) node[above left] {$\mathbf{0}$};
-  \draw[->, thick] (0,0) -- (1,0) node[below] {$\mathbf{p}$};
-  \draw[->, thick] (0,0) -- (1.5,1.5) node[above left] {$\mathbf{h}$};
+  \draw[very thick, dashed] (-1.2,-2.2) -- (3.4,2.4) node[below right] {$\cvec{p} + N$: $x - y = 1$};
+  \fill (0,0) circle (2pt) node[above left] {$\cvec{0}$};
+  \draw[->, thick] (0,0) -- (1,0) node[below] {$\cvec{p}$};
+  \draw[->, thick] (0,0) -- (1.5,1.5) node[above left] {$\cvec{h}$};
   \draw[dotted, thick] (1.5,1.5) -- (2.5,1.5);
-  \fill (2.5,1.5) circle (2pt) node[below right] {$\mathbf{p} + \mathbf{h}$};
+  \fill (2.5,1.5) circle (2pt) node[below right] {$\cvec{p} + \cvec{h}$};
 \end{tikzpicture}
 \end{center}
 
@@ -258,15 +258,15 @@ A system solved by substitution fits the same pattern once we collect the free p
 ::: {#exm-solution-set-p-plus-span}
 [Particular plus homogeneous]
 
-Solve \( x_1 + 2x_2 - x_3 = 4 \), \( x_2 + x_3 = 1 \) over \( \nR \), and write the solution set in the form \( \p + \Span(\h) \).
+Solve \( x_1 + 2x_2 - x_3 = 4 \), \( x_2 + x_3 = 1 \) over \( \nR \), and write the solution set in the form \( \cvec{p} + \Span(\cvec{h}) \).
 :::
 
 ::: {.solution}
 The second equation gives \( x_2 = 1 - x_3 \). Substituting into the first, \( x_1 = 4 - 2(1 - x_3) + x_3 = 2 + 3x_3 \). The value of \( x_3 \) is not constrained, so write \( x_3 = t \). Conversely, for every \( t \in \nR \) the vector \( (2 + 3t, 1 - t, t) \) satisfies both equations, since \( (2 + 3t) + 2(1 - t) - t = 4 \) and \( (1 - t) + t = 1 \). Hence the solution set is
 \[
-\{ (2 + 3t, 1 - t, t) : t \in \nR \} = \{ (2, 1, 0) + t(3, -1, 1) : t \in \nR \} = \p + \Span(\h),
+\{ (2 + 3t, 1 - t, t) : t \in \nR \} = \{ (2, 1, 0) + t(3, -1, 1) : t \in \nR \} = \cvec{p} + \Span(\cvec{h}),
 \]
-with \( \p = (2, 1, 0) \) and \( \h = (3, -1, 1) \). As @thm-general-solution-structure predicts, \( \p \) is a solution (take \( t = 0 \)), and \( \h \) solves the homogeneous system: \( 3 - 2 - 1 = 0 \) and \( -1 + 1 = 0 \). In the row picture, two planes in \( \nR^3 \) meet in a line, and this line does not pass through \( \0 \).
+with \( \cvec{p} = (2, 1, 0) \) and \( \cvec{h} = (3, -1, 1) \). As @thm-general-solution-structure predicts, \( \cvec{p} \) is a solution (take \( t = 0 \)), and \( \cvec{h} \) solves the homogeneous system: \( 3 - 2 - 1 = 0 \) and \( -1 + 1 = 0 \). In the row picture, two planes in \( \nR^3 \) meet in a line, and this line does not pass through \( \cvec{0} \).
 :::
 
 ## When is the solution unique?
@@ -276,26 +276,26 @@ A consistent system has a unique solution exactly when there is nothing to add t
 ::: {#cor-unique-solution-iff-trivial-kernel}
 [Uniqueness of solutions]
 
-Let \( \A \in M_{m \times n}(F) \) have columns \( \a_1, \dots, \a_n \), and let \( \b \in F^m \) be such that \( \A\x = \b \) is **consistent**. The following are equivalent:
+Let \( \A \in M_{m \times n}(F) \) have columns \( \cvec{a}_1, \dots, \cvec{a}_n \), and let \( \cvec{b} \in F^m \) be such that \( \A\cvec{x} = \cvec{b} \) is **consistent**. The following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A\x = \b \) has exactly one solution;
-2. \( \A\x = \0 \) has only the trivial solution;
-3. the list \( (\a_1, \dots, \a_n) \) is linearly independent.
+1. \( \A\cvec{x} = \cvec{b} \) has exactly one solution;
+2. \( \A\cvec{x} = \cvec{0} \) has only the trivial solution;
+3. the list \( (\cvec{a}_1, \dots, \cvec{a}_n) \) is linearly independent.
 :::
 :::
 
 ::: {.proof}
-Let \( N \) be the solution set of \( \A\x = \0 \). Since the system is consistent, it has a solution \( \p \), and by @thm-general-solution-structure its solution set is \( \p + N \).
+Let \( N \) be the solution set of \( \A\cvec{x} = \cvec{0} \). Since the system is consistent, it has a solution \( \cvec{p} \), and by @thm-general-solution-structure its solution set is \( \cvec{p} + N \).
 
-(a \( \eqv \) b) The function \( N \to \p + N \), \( \h \mapsto \p + \h \), is surjective by definition of \( \p + N \), and injective because \( \p + \h = \p + \h' \) implies \( \h = \h' \) by adding \( -\p \) to both sides. So it is a bijection, and \( \p + N \) has exactly one element if and only if \( N \) does. Since \( \0 \in N \) always, \( N \) has exactly one element if and only if \( N = \{ \0 \} \), which is (b).
+(a \( \eqv \) b) The function \( N \to \cvec{p} + N \), \( \cvec{h} \mapsto \cvec{p} + \cvec{h} \), is surjective by definition of \( \cvec{p} + N \), and injective because \( \cvec{p} + \cvec{h} = \cvec{p} + \cvec{h}' \) implies \( \cvec{h} = \cvec{h}' \) by adding \( -\cvec{p} \) to both sides. So it is a bijection, and \( \cvec{p} + N \) has exactly one element if and only if \( N \) does. Since \( \cvec{0} \in N \) always, \( N \) has exactly one element if and only if \( N = \{ \cvec{0} \} \), which is (b).
 
-(b \( \eqv \) c) By @thm-matrix-times-vector-columns, \( \A\x = x_1\a_1 + \dots + x_n\a_n \) for every \( \x \in F^n \). So (b) says: for all \( x_1, \dots, x_n \in F \), \( x_1\a_1 + \dots + x_n\a_n = \0 \) implies \( x_1 = \dots = x_n = 0 \). This is word for word @def-linear-independence for the list \( (\a_1, \dots, \a_n) \).
+(b \( \eqv \) c) By @thm-matrix-times-vector-columns, \( \A\cvec{x} = x_1\cvec{a}_1 + \dots + x_n\cvec{a}_n \) for every \( \cvec{x} \in F^n \). So (b) says: for all \( x_1, \dots, x_n \in F \), \( x_1\cvec{a}_1 + \dots + x_n\cvec{a}_n = \cvec{0} \) implies \( x_1 = \dots = x_n = 0 \). This is word for word @def-linear-independence for the list \( (\cvec{a}_1, \dots, \cvec{a}_n) \).
 :::
 
 Two remarks on the hypotheses. The equivalence of (b) and (c) does not need consistency; only (a) does. And consistency cannot be dropped from (a \( \eqv \) b): the system \( x = 0 \), \( x = 1 \) in one unknown has only the trivial solution in its homogeneous version (\( x = 0 \), \( x = 0 \)), but it has no solution at all, so it certainly does not have exactly one.
 
-So the three pictures answer the two basic questions about \( \A\x = \b \) in the language of Chapter 1: a solution **exists** when \( \b \) is in the span of the columns, and it is **unique** when the columns are independent. What we still lack is a reliable way to decide either question for a given matrix. That is the job of Gaussian elimination, in the next section.
+So the three pictures answer the two basic questions about \( \A\cvec{x} = \cvec{b} \) in the language of Chapter 1: a solution **exists** when \( \cvec{b} \) is in the span of the columns, and it is **unique** when the columns are independent. What we still lack is a reliable way to decide either question for a given matrix. That is the job of Gaussian elimination, in the next section.
 
 ## Exercises
 
@@ -305,21 +305,21 @@ So the three pictures answer the two basic questions about \( \A\x = \b \) in th
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define what it means for a linear system \( \A\x = \b \) over \( F \) to be consistent, and what its augmented matrix is. What is the size of the augmented matrix of a system of \( m \) equations in \( n \) unknowns?
-2. Determine whether the following statement is true: "the solution set of \( \A\x = \b \) is a subspace of \( F^n \)." Justify your answer.
-3. Determine whether the following statement is true: "if \( \A\x = \b \) has two different solutions, then \( \A\x = \0 \) has a non-trivial solution." Justify your answer.
-4. Let \( \A \in M_{3 \times 5}(\nR) \). In which spaces do the unknown vector \( \x \) and the right-hand side \( \b \) of \( \A\x = \b \) live?
-5. Name the theorem that turns "is \( \b \) in the span of \( \a_1, \dots, \a_n \)?" into a question about a linear system, and state which system.
+1. Define what it means for a linear system \( \A\cvec{x} = \cvec{b} \) over \( F \) to be consistent, and what its augmented matrix is. What is the size of the augmented matrix of a system of \( m \) equations in \( n \) unknowns?
+2. Determine whether the following statement is true: "the solution set of \( \A\cvec{x} = \cvec{b} \) is a subspace of \( F^n \)." Justify your answer.
+3. Determine whether the following statement is true: "if \( \A\cvec{x} = \cvec{b} \) has two different solutions, then \( \A\cvec{x} = \cvec{0} \) has a non-trivial solution." Justify your answer.
+4. Let \( \A \in M_{3 \times 5}(\nR) \). In which spaces do the unknown vector \( \cvec{x} \) and the right-hand side \( \cvec{b} \) of \( \A\cvec{x} = \cvec{b} \) live?
+5. Name the theorem that turns "is \( \cvec{b} \) in the span of \( \cvec{a}_1, \dots, \cvec{a}_n \)?" into a question about a linear system, and state which system.
 :::
 :::
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. It is consistent if it has at least one solution \( \s \in F^n \), that is, some \( \s \) with \( \A\s = \b \). The augmented matrix is \( [\, \A \mid \b \,] \), the matrix \( \A \) with \( \b \) appended as an extra last column. It has size \( m \times (n + 1) \).
-2. False in general. If \( \b \neq \0 \), then \( \A\0 = \0 \neq \b \), so \( \0 \) is not a solution and the solution set is not a subspace. (If \( \b = \0 \), it is a subspace, by @thm-homogeneous-solutions-subspace.)
-3. True. If \( \s \neq \s' \) are solutions, then \( \A(\s - \s') = \b - \b = \0 \) by distributivity, and \( \s - \s' \neq \0 \).
-4. \( \x \in \nR^5 \), one entry per column of \( \A \), and \( \b \in \nR^3 \), one entry per row.
-5. @thm-consistent-iff-column-span: \( \b \in \Span(\a_1, \dots, \a_n) \) if and only if \( \A\x = \b \) is consistent, where \( \A \) is the matrix with columns \( \a_1, \dots, \a_n \).
+1. It is consistent if it has at least one solution \( \cvec{s} \in F^n \), that is, some \( \cvec{s} \) with \( \A\cvec{s} = \cvec{b} \). The augmented matrix is \( [\, \A \mid \cvec{b} \,] \), the matrix \( \A \) with \( \cvec{b} \) appended as an extra last column. It has size \( m \times (n + 1) \).
+2. False in general. If \( \cvec{b} \neq \cvec{0} \), then \( \A\cvec{0} = \cvec{0} \neq \cvec{b} \), so \( \cvec{0} \) is not a solution and the solution set is not a subspace. (If \( \cvec{b} = \cvec{0} \), it is a subspace, by @thm-homogeneous-solutions-subspace.)
+3. True. If \( \cvec{s} \neq \cvec{s}' \) are solutions, then \( \A(\cvec{s} - \cvec{s}') = \cvec{b} - \cvec{b} = \cvec{0} \) by distributivity, and \( \cvec{s} - \cvec{s}' \neq \cvec{0} \).
+4. \( \cvec{x} \in \nR^5 \), one entry per column of \( \A \), and \( \cvec{b} \in \nR^3 \), one entry per row.
+5. @thm-consistent-iff-column-span: \( \cvec{b} \in \Span(\cvec{a}_1, \dots, \cvec{a}_n) \) if and only if \( \A\cvec{x} = \cvec{b} \) is consistent, where \( \A \) is the matrix with columns \( \cvec{a}_1, \dots, \cvec{a}_n \).
 :::
 :::
 
@@ -348,29 +348,29 @@ The column picture is \( x_1(1, 2) + x_2(-1, 0) + x_3(2, 1) = (3, 1) \). The aug
 ::: {#exr-linear-systems-b2}
 [B2: In the span or not?]
 
-Determine whether the vector \( \b \) lies in the span of the given vectors. Justify your answer, and when it does, write \( \b \) as a linear combination of them.
+Determine whether the vector \( \cvec{b} \) lies in the span of the given vectors. Justify your answer, and when it does, write \( \cvec{b} \) as a linear combination of them.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \b = (2, 1, 4) \) and \( (1, 0, 1), (0, 1, 2) \) in \( \nR^3 \).
-2. \( \b = (1, 1, 1) \) and \( (1, 2, 0), (2, 4, 1) \) in \( \nR^3 \).
-3. \( \b = (1, 1, 0) \) and \( (1, 0, 1), (0, 1, 1) \) in \( \nF_2^3 \). Is the answer the same in \( \nR^3 \)?
+1. \( \cvec{b} = (2, 1, 4) \) and \( (1, 0, 1), (0, 1, 2) \) in \( \nR^3 \).
+2. \( \cvec{b} = (1, 1, 1) \) and \( (1, 2, 0), (2, 4, 1) \) in \( \nR^3 \).
+3. \( \cvec{b} = (1, 1, 0) \) and \( (1, 0, 1), (0, 1, 1) \) in \( \nF_2^3 \). Is the answer the same in \( \nR^3 \)?
 :::
 :::
 
 ::: {.solution}
-By @thm-consistent-iff-column-span, in each case we decide whether the system \( a\v_1 + b\v_2 = \b \) in the unknowns \( a, b \) is consistent.
+By @thm-consistent-iff-column-span, in each case we decide whether the system \( a\cvec{v}_1 + b\cvec{v}_2 = \cvec{b} \) in the unknowns \( a, b \) is consistent.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. The system is \( a = 2 \), \( b = 1 \), \( a + 2b = 4 \). The first two equations force \( a = 2 \), \( b = 1 \), and then \( a + 2b = 4 \) holds. Hence \( (2, 1, 4) = 2(1, 0, 1) + (0, 1, 2) \) is in the span.
 2. The system is \( a + 2b = 1 \), \( 2a + 4b = 1 \), \( b = 1 \). Doubling the first equation gives \( 2a + 4b = 2 \), contradicting the second, since \( 2 \neq 1 \). Hence the system is inconsistent and \( (1, 1, 1) \) is not in the span.
-3. The system is \( a = 1 \), \( b = 1 \), \( a + b = 0 \). The first two force \( a = b = 1 \), and then \( a + b = 1 + 1 = 0 \) in \( \nF_2 \). Hence \( (1, 1, 0) = (1, 0, 1) + (0, 1, 1) \) is in the span over \( \nF_2 \). In \( \nR^3 \) the same first two equations force \( a = b = 1 \), but \( 1 + 1 = 2 \neq 0 \), so the system is inconsistent and \( \b \) is **not** in the span. The answer depends on the field.
+3. The system is \( a = 1 \), \( b = 1 \), \( a + b = 0 \). The first two force \( a = b = 1 \), and then \( a + b = 1 + 1 = 0 \) in \( \nF_2 \). Hence \( (1, 1, 0) = (1, 0, 1) + (0, 1, 1) \) is in the span over \( \nF_2 \). In \( \nR^3 \) the same first two equations force \( a = b = 1 \), but \( 1 + 1 = 2 \neq 0 \), so the system is inconsistent and \( \cvec{b} \) is **not** in the span. The answer depends on the field.
 :::
 :::
 
 ::: {#exr-linear-systems-b3}
 [B3: Solve and describe]
 
-Solve each system over \( \nR \) by substitution, and write its solution set in the form \( \p + \Span(\dots) \). Check that your \( \p \) is a solution and that your spanning vectors solve the associated homogeneous system.
+Solve each system over \( \nR \) by substitution, and write its solution set in the form \( \cvec{p} + \Span(\dots) \). Check that your \( \cvec{p} \) is a solution and that your spanning vectors solve the associated homogeneous system.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( x_1 + x_2 + x_3 = 2 \), \( x_2 - x_3 = 1 \).
@@ -394,21 +394,21 @@ and conversely each such vector is a solution. So the solution set is \( (-2, 0,
 ::: {#exr-linear-systems-c1}
 [C1: How many solutions?]
 
-Let \( \A \in M_{m \times n}(F) \) and \( \b \in F^m \), and let \( N \) be the solution set of \( \A\x = \0 \).
+Let \( \A \in M_{m \times n}(F) \) and \( \cvec{b} \in F^m \), and let \( N \) be the solution set of \( \A\cvec{x} = \cvec{0} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Suppose \( F \) is **infinite**. Prove that \( \A\x = \b \) has either no solution, exactly one solution, or infinitely many solutions.
-2. Suppose \( F \) is **finite**. Prove that \( \A\x = \b \) has either no solution or exactly \( \lvert N \rvert \) solutions.
+1. Suppose \( F \) is **infinite**. Prove that \( \A\cvec{x} = \cvec{b} \) has either no solution, exactly one solution, or infinitely many solutions.
+2. Suppose \( F \) is **finite**. Prove that \( \A\cvec{x} = \cvec{b} \) has either no solution or exactly \( \lvert N \rvert \) solutions.
 3. Give a system over \( \nF_3 \) with exactly three solutions.
 :::
 
-*Hint: for (a), if \( N \) contains a non-zero vector \( \h \), look at its multiples.*
+*Hint: for (a), if \( N \) contains a non-zero vector \( \cvec{h} \), look at its multiples.*
 :::
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. Suppose the system is consistent, with a solution \( \p \). By @thm-general-solution-structure its solution set is \( \p + N \), and as in the proof of @cor-unique-solution-iff-trivial-kernel the map \( \h \mapsto \p + \h \) is a bijection \( N \to \p + N \). If \( N = \{ \0 \} \), there is exactly one solution. Otherwise, let \( \h \in N \) with \( \h \neq \0 \). Since \( N \) is a subspace (@thm-homogeneous-solutions-subspace), \( c\h \in N \) for every \( c \in F \). If \( c\h = c'\h \), then \( (c - c')\h = \0 \), and since \( \h \neq \0 \), @thm-zero-product gives \( c = c' \). So \( c \mapsto c\h \) is injective, and \( N \) contains infinitely many vectors because \( F \) is infinite. Hence \( \p + N \) is infinite.
-2. If the system is consistent with solution \( \p \), the bijection \( N \to \p + N \) from (a) shows that the solution set has exactly \( \lvert N \rvert \) elements. Otherwise it has none.
+1. Suppose the system is consistent, with a solution \( \cvec{p} \). By @thm-general-solution-structure its solution set is \( \cvec{p} + N \), and as in the proof of @cor-unique-solution-iff-trivial-kernel the map \( \cvec{h} \mapsto \cvec{p} + \cvec{h} \) is a bijection \( N \to \cvec{p} + N \). If \( N = \{ \cvec{0} \} \), there is exactly one solution. Otherwise, let \( \cvec{h} \in N \) with \( \cvec{h} \neq \cvec{0} \). Since \( N \) is a subspace (@thm-homogeneous-solutions-subspace), \( c\cvec{h} \in N \) for every \( c \in F \). If \( c\cvec{h} = c'\cvec{h} \), then \( (c - c')\cvec{h} = \cvec{0} \), and since \( \cvec{h} \neq \cvec{0} \), @thm-zero-product gives \( c = c' \). So \( c \mapsto c\cvec{h} \) is injective, and \( N \) contains infinitely many vectors because \( F \) is infinite. Hence \( \cvec{p} + N \) is infinite.
+2. If the system is consistent with solution \( \cvec{p} \), the bijection \( N \to \cvec{p} + N \) from (a) shows that the solution set has exactly \( \lvert N \rvert \) elements. Otherwise it has none.
 3. The single equation \( x + y = 1 \) over \( \nF_3 \) (a system with \( m = 1 \), \( n = 2 \)). For each of the three values of \( y \in \nF_3 \) there is exactly one \( x = 1 - y \), so the solutions are \( (1, 0), (0, 1), (2, 2) \). Consistently with (b), the homogeneous equation \( x + y = 0 \) has the three solutions \( (0, 0), (2, 1), (1, 2) \).
 :::
 :::
@@ -416,19 +416,19 @@ Let \( \A \in M_{m \times n}(F) \) and \( \b \in F^m \), and let \( N \) be the 
 ::: {#exr-linear-systems-c2}
 [C2: The right-hand sides that work]
 
-Let \( \A \in M_{m \times n}(F) \) have columns \( \a_1, \dots, \a_n \).
+Let \( \A \in M_{m \times n}(F) \) have columns \( \cvec{a}_1, \dots, \cvec{a}_n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that the set \( C = \{ \b \in F^m : \A\x = \b \text{ is consistent} \} \) is a subspace of \( F^m \).
-2. Deduce that if \( n < m \), then there is some \( \b \in F^m \) for which \( \A\x = \b \) is inconsistent.
-3. For \( \A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 0 & 1 \end{pmatrix} \) over \( \nR \), find one such \( \b \).
+1. Prove that the set \( C = \{ \cvec{b} \in F^m : \A\cvec{x} = \cvec{b} \text{ is consistent} \} \) is a subspace of \( F^m \).
+2. Deduce that if \( n < m \), then there is some \( \cvec{b} \in F^m \) for which \( \A\cvec{x} = \cvec{b} \) is inconsistent.
+3. For \( \A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 0 & 1 \end{pmatrix} \) over \( \nR \), find one such \( \cvec{b} \).
 :::
 :::
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. By @thm-consistent-iff-column-span, \( \b \in C \) if and only if \( \b \in \Span(\a_1, \dots, \a_n) \). So \( C = \Span(\a_1, \dots, \a_n) \), which is a subspace of \( F^m \) by @thm-span-subspace.
-2. By (a), \( C \) is spanned by the \( n \) vectors \( \a_1, \dots, \a_n \). Since \( \dim F^m = m \) (@exm-dimensions), @thm-size-bounds says no list of fewer than \( m \) vectors spans \( F^m \). As \( n < m \), \( C \neq F^m \), so some \( \b \in F^m \) is not in \( C \), and for that \( \b \) the system is inconsistent.
-3. Take \( \b = (1, 0, 0) \). A solution would satisfy \( x + 2y = 1 \) and \( 2x + 4y = 0 \). Doubling the first gives \( 2x + 4y = 2 \neq 0 \), a contradiction. So \( \A\x = (1, 0, 0) \) is inconsistent.
+1. By @thm-consistent-iff-column-span, \( \cvec{b} \in C \) if and only if \( \cvec{b} \in \Span(\cvec{a}_1, \dots, \cvec{a}_n) \). So \( C = \Span(\cvec{a}_1, \dots, \cvec{a}_n) \), which is a subspace of \( F^m \) by @thm-span-subspace.
+2. By (a), \( C \) is spanned by the \( n \) vectors \( \cvec{a}_1, \dots, \cvec{a}_n \). Since \( \dim F^m = m \) (@exm-dimensions), @thm-size-bounds says no list of fewer than \( m \) vectors spans \( F^m \). As \( n < m \), \( C \neq F^m \), so some \( \cvec{b} \in F^m \) is not in \( C \), and for that \( \cvec{b} \) the system is inconsistent.
+3. Take \( \cvec{b} = (1, 0, 0) \). A solution would satisfy \( x + 2y = 1 \) and \( 2x + 4y = 0 \). Doubling the first gives \( 2x + 4y = 2 \neq 0 \), a contradiction. So \( \A\cvec{x} = (1, 0, 0) \) is inconsistent.
 :::
 :::
