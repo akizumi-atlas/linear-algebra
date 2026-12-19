@@ -136,7 +136,7 @@ Add a line when a section promises something later ("proved in Chapter 6"); tick
 - [ ] **Still open:** Ch 12 §10 → Ch 13, positive definite solutions of the Lyapunov equation. Chapter 13 never mentions Lyapunov — the word does not occur anywhere in `src/ch13-psd-and-svd/`. The promise is real and nothing pays it. **Ch 12 §10’s wording is not to be changed** (that edit was proposed and declined), so this is paid by adding the result to Chapter 13 or not at all
 - [x] Ch 12 §05 → Ch 14: congruence versus similarity, and Sylvester's law of inertia (promised twice in §05)
 - [x] Ch 12 §11 → Ch 20: Bauer–Fike and eigenvalue perturbation (`thm-bauer-fike`; the "κ = 1 exactly in the normal case" half is `cor-bauer-fike-normal` (b), proved with an infimum over diagonalizing X)
-- [x] Ch 12 §10 → Ch 16: Lyapunov stability of \( \dot{\x} = \A\x \)
+- [x] Ch 12 §10 → Ch 16: Lyapunov stability of \( \dot{\cvec{x}} = \A\cvec{x} \)
 - [x] Ch 12 §10 → Ch 20: conditioning of the Sylvester equation (Ch 20 §07, `def-sep` and `prp-sep-properties`)
 - [x] Ch 12 §09 → Ch 24: the FFT (§12), with the exact cost (3/2)n log₂ n − n + 1
 - Stated but deliberately not proved in Ch 12, each flagged in the text: Roth's removal rule (§10, route via Ch 10 §07's characteristic-matrix equivalence), the general Fuglede theorem (§07), general Cartan–Dieudonné (§06), and the connectedness of the unitary group (§08). Nothing later depends on any of them.
@@ -150,7 +150,7 @@ Add a line when a section promises something later ("proved in Chapter 6"); tick
 - [x] Ch 7 §09 → Ch 13 §03: the area of a parallelogram in \( \nR^3 \) as \( \sqrt{\det(\A\tp\A)} \). Ch 7 said "Chapter 11 justifies this"; Chapter 11 never did, and the Ch 7 sentence now points at Chapter 13, which does
 - [x] Ch 11 §02 → Ch 13 §03: the converse — a positive semidefinite matrix *is* a Gram matrix, with the list unique up to isometry
 - [x] Ch 8 §03 → Ch 13 §06: positive definiteness tested one block at a time by Schur complements
-- [x] Ch 11 §04 → Ch 13 §11: the pseudoinverse packages least squares and minimum norm; the notation is settled, \( \x_{\min} = \A^{+}\b \)
+- [x] Ch 11 §04 → Ch 13 §11: the pseudoinverse packages least squares and minimum norm; the notation is settled, \( \cvec{x}_{\min} = \A^{+}\cvec{b} \)
 - [x] Ch 13 §06 → Ch 13 §11: the semidefinite block criterion with a singular corner (`prp-block-psd-general`). §06 promised it and §11 had not delivered; added by hand
 - [x] Ch 13 §01 → Ch 14: congruence studied for its own sake
 - [x] Ch 13 §02 → Ch 24: Cholesky's half cost and no pivoting (§02 `prp-lu-cost`, `thm-cholesky-stability`)
@@ -329,7 +329,7 @@ Created:
 - [x] Ch 17 §11 → Ch 21: t^p operator monotone exactly for 0 ≤ p ≤ 1 (Ch 21 §10 `cor-power-operator-monotone`), log operator monotone (`cor-log-operator-monotone`), e^t not (`exm-exp-not-monotone`). **None of the three uses (A7)**; Ch 17 §11 predicted they would need Loewner's theorem and they do not
 
 Deferred polish (M7), from the Chapter 17 referees; none affects correctness:
-- §04: the letter m means three things (deleted index, number of deleted rows, eigenspace dimension, where NOTATION's g_B(ν) should be used), and Step 3's p collides with p_A. §03/§04 write the eigenvalue list as plain λ(A) where NOTATION now registers bold `\vlambda(\A)`. §03 uses bold E both for the perturbation and for matrix units (Ch 16's precedent)
+- §04: the letter m means three things (deleted index, number of deleted rows, eigenspace dimension, where NOTATION's g_B(ν) should be used), and Step 3's p collides with p_A. §03/§04 write the eigenvalue list as plain λ(A) where NOTATION now registers bold `\cvec{\lambda}(\A)`. §03 uses bold E both for the perturbation and for matrix units (Ch 16's precedent)
 - §04 is ~5,300 words; the referee suggested ~400 words of trims (permutation paragraph, the I = {2,3} discussion, the B2 solution tail). §03's `lem-rayleigh-on-eigenspan` (b) is used nowhere
 - **Deployed Ch 11 §10 (~line 111)** says "the node inner product on n nodes"; the section's own setup has n+1 nodes c₀…cₙ on ℝ[x]_{≤n}. Not edited, since it is outside this chapter
 
