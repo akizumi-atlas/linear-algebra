@@ -8,11 +8,11 @@ Everything so far in this chapter has been about Hermitian matrices, and it had 
 \[
 \sigma_i(\A) \coloneqq 0 \qquad \text{for } p < i \le n .
 \]
-This is not new: @thm-singular-values-unique (a) already makes it, and records what it buys. With it in force, if \( \A = \U\vSigma\V^{*} \) is a singular value decomposition (@thm-svd) with columns \( \v_1, \dots, \v_n \) of \( \V \), then
+This is not new: @thm-singular-values-unique (a) already makes it, and records what it buys. With it in force, if \( \A = \U\vSigma\V^{*} \) is a singular value decomposition (@thm-svd) with columns \( \cvec{v}_1, \dots, \cvec{v}_n \) of \( \V \), then
 \[
-\A^{*}\A\,\v_i = \sigma_i(\A)^2\,\v_i \qquad (1 \le i \le n),
+\A^{*}\A\,\cvec{v}_i = \sigma_i(\A)^2\,\cvec{v}_i \qquad (1 \le i \le n),
 \]{#eq-sv-eigen}
-so that \( \v_1, \dots, \v_n \) is an orthonormal eigenbasis of \( \A^{*}\A \) whose eigenvalues \( \sigma_1^2 \ge \dots \ge \sigma_n^2 \ge 0 \) are already sorted. In the notation of this chapter,
+so that \( \cvec{v}_1, \dots, \cvec{v}_n \) is an orthonormal eigenbasis of \( \A^{*}\A \) whose eigenvalues \( \sigma_1^2 \ge \dots \ge \sigma_n^2 \ge 0 \) are already sorted. In the notation of this chapter,
 \[
 \lambda_i(\A^{*}\A) = \sigma_i(\A)^2 \qquad (1 \le i \le n) .
 \]
@@ -20,64 +20,64 @@ Every statement in this section is that identity, pushed through a theorem about
 
 ## The stretch ratio is a Rayleigh quotient
 
-Chapter 13 introduced the singular values by an algebraic route — take \( \A^{*}\A \), diagonalize it, take square roots. Their geometric meaning is stretching: how much longer \( \A\x \) is than \( \x \). The bridge between the two descriptions is one line of algebra, and it is the only computation this section needs before the theorems start.
+Chapter 13 introduced the singular values by an algebraic route — take \( \A^{*}\A \), diagonalize it, take square roots. Their geometric meaning is stretching: how much longer \( \A\cvec{x} \) is than \( \cvec{x} \). The bridge between the two descriptions is one line of algebra, and it is the only computation this section needs before the theorems start.
 
-For \( \x \ne \0 \) in \( F^n \), the matrix \( \A^{*}\A \) is Hermitian, so its Rayleigh quotient (@def-rayleigh-quotient) is defined, and
+For \( \cvec{x} \ne \cvec{0} \) in \( F^n \), the matrix \( \A^{*}\A \) is Hermitian, so its Rayleigh quotient (@def-rayleigh-quotient) is defined, and
 
 \[
-R_{\A^{*}\A}(\x)
-= \frac{\inner{\A^{*}\A\x}{\x}}{\inner{\x}{\x}}
-= \frac{\x^{*}\A^{*}\A\x}{\x^{*}\x}
-= \frac{(\A\x)^{*}(\A\x)}{\x^{*}\x}
-= \frac{\norm{\A\x}^2}{\norm{\x}^2} .
+R_{\A^{*}\A}(\cvec{x})
+= \frac{\inner{\A^{*}\A\cvec{x}}{\cvec{x}}}{\inner{\cvec{x}}{\cvec{x}}}
+= \frac{\cvec{x}^{*}\A^{*}\A\cvec{x}}{\cvec{x}^{*}\cvec{x}}
+= \frac{(\A\cvec{x})^{*}(\A\cvec{x})}{\cvec{x}^{*}\cvec{x}}
+= \frac{\norm{\A\cvec{x}}^2}{\norm{\cvec{x}}^2} .
 \]{#eq-stretch-is-rayleigh}
 
 *The Rayleigh quotient of \( \A^{*}\A \) is the squared stretching factor of \( \A \).*
 
-So a statement about the Rayleigh quotient of \( \A^{*}\A \) is a statement about the function \( \x \mapsto \norm{\A\x}/\norm{\x} \), and conversely. Nothing is lost in passing between them, because \( t \mapsto \sqrt t \) is a strictly increasing bijection of \( [0, \infty) \) onto itself: it carries maxima to maxima and minima to minima, over any set whatever.
+So a statement about the Rayleigh quotient of \( \A^{*}\A \) is a statement about the function \( \cvec{x} \mapsto \norm{\A\cvec{x}}/\norm{\cvec{x}} \), and conversely. Nothing is lost in passing between them, because \( t \mapsto \sqrt t \) is a strictly increasing bijection of \( [0, \infty) \) onto itself: it carries maxima to maxima and minima to minima, over any set whatever.
 
 Before the min–max theorem, it is worth writing down what the singular value decomposition says about this function in coordinates. The computation is three lines, and it is used four times below — for the witness subspaces in every proof of the section — so it gets a label.
 
 ::: {#lem-stretch-in-singular-coordinates}
 [Stretching in the Right Singular Basis]
 
-Let \( \A \in M_{m \times n}(F) \) have a singular value decomposition \( \A = \U\vSigma\V^{*} \) (@thm-svd), with \( \v_1, \dots, \v_n \) the columns of \( \V \), and write \( \sigma_i = \sigma_i(\A) \) with the convention above. Then for \( \x = \sum_{i=1}^{n} c_i\v_i \),
+Let \( \A \in M_{m \times n}(F) \) have a singular value decomposition \( \A = \U\vSigma\V^{*} \) (@thm-svd), with \( \cvec{v}_1, \dots, \cvec{v}_n \) the columns of \( \V \), and write \( \sigma_i = \sigma_i(\A) \) with the convention above. Then for \( \cvec{x} = \sum_{i=1}^{n} c_i\cvec{v}_i \),
 \[
-\norm{\A\x}^2 = \sum_{i=1}^{n}\sigma_i^2\,\lvert c_i\rvert^2 ,
+\norm{\A\cvec{x}}^2 = \sum_{i=1}^{n}\sigma_i^2\,\lvert c_i\rvert^2 ,
 \qquad
-\norm{\x}^2 = \sum_{i=1}^{n}\lvert c_i\rvert^2 .
+\norm{\cvec{x}}^2 = \sum_{i=1}^{n}\lvert c_i\rvert^2 .
 \]
 Consequently, for each \( 1 \le k \le n \):
 
 ::: {.enumerate options="label=(\alph*)"}
-1. on the **tail** subspace \( T_k = \Span(\v_k, \dots, \v_n) \), of dimension \( n - k + 1 \),
+1. on the **tail** subspace \( T_k = \Span(\cvec{v}_k, \dots, \cvec{v}_n) \), of dimension \( n - k + 1 \),
    \[
-   \max\Bigl\{\tfrac{\norm{\A\x}}{\norm{\x}} : \0 \ne \x \in T_k\Bigr\} = \sigma_k ,
+   \max\Bigl\{\tfrac{\norm{\A\cvec{x}}}{\norm{\cvec{x}}} : \cvec{0} \ne \cvec{x} \in T_k\Bigr\} = \sigma_k ,
    \]
-   attained at \( \x = \v_k \);
-2. on the **head** subspace \( H_k = \Span(\v_1, \dots, \v_k) \), of dimension \( k \),
+   attained at \( \cvec{x} = \cvec{v}_k \);
+2. on the **head** subspace \( H_k = \Span(\cvec{v}_1, \dots, \cvec{v}_k) \), of dimension \( k \),
    \[
-   \min\Bigl\{\tfrac{\norm{\A\x}}{\norm{\x}} : \0 \ne \x \in H_k\Bigr\} = \sigma_k ,
+   \min\Bigl\{\tfrac{\norm{\A\cvec{x}}}{\norm{\cvec{x}}} : \cvec{0} \ne \cvec{x} \in H_k\Bigr\} = \sigma_k ,
    \]
-   attained at \( \x = \v_k \).
+   attained at \( \cvec{x} = \cvec{v}_k \).
 :::
 :::
 
 
 ::: {.idea}
-In the right singular basis \( \A \) does nothing but scale: it sends \( \v_i \) to \( \sigma_i\u_i \), and the \( \u_i \) are orthonormal. So measuring \( \A\x \) is Pythagoras applied to the scaled coordinates, and every claim about how much \( \A \) can stretch a subspace becomes a claim about a weighted sum of \( \lvert c_i\rvert^2 \).
+In the right singular basis \( \A \) does nothing but scale: it sends \( \cvec{v}_i \) to \( \sigma_i\cvec{u}_i \), and the \( \cvec{u}_i \) are orthonormal. So measuring \( \A\cvec{x} \) is Pythagoras applied to the scaled coordinates, and every claim about how much \( \A \) can stretch a subspace becomes a claim about a weighted sum of \( \lvert c_i\rvert^2 \).
 :::
 
 ::: {.proof}
-By @eq-sv-eigen the list \( (\v_1, \dots, \v_n) \) is an orthonormal basis of \( F^n \) consisting of eigenvectors of \( \A^{*}\A \), with \( \A^{*}\A\v_i = \sigma_i^2\v_i \). Hence, for \( \x = \sum_i c_i\v_i \), using @eq-stretch-is-rayleigh in the form \( \norm{\A\x}^2 = \x^{*}\A^{*}\A\x \) and expanding with orthonormality,
+By @eq-sv-eigen the list \( (\cvec{v}_1, \dots, \cvec{v}_n) \) is an orthonormal basis of \( F^n \) consisting of eigenvectors of \( \A^{*}\A \), with \( \A^{*}\A\cvec{v}_i = \sigma_i^2\cvec{v}_i \). Hence, for \( \cvec{x} = \sum_i c_i\cvec{v}_i \), using @eq-stretch-is-rayleigh in the form \( \norm{\A\cvec{x}}^2 = \cvec{x}^{*}\A^{*}\A\cvec{x} \) and expanding with orthonormality,
 \[
-\norm{\A\x}^2 = \Bigl(\sum_i c_i\v_i\Bigr)^{*}\Bigl(\sum_j c_j\sigma_j^2\v_j\Bigr) = \sum_{i=1}^{n}\sigma_i^2\lvert c_i\rvert^2 ,
+\norm{\A\cvec{x}}^2 = \Bigl(\sum_i c_i\cvec{v}_i\Bigr)^{*}\Bigl(\sum_j c_j\sigma_j^2\cvec{v}_j\Bigr) = \sum_{i=1}^{n}\sigma_i^2\lvert c_i\rvert^2 ,
 \]
-the cross terms vanishing because \( \v_i^{*}\v_j = \delta_{ij} \). The second identity is the same expansion with \( \A \) removed.
+the cross terms vanishing because \( \cvec{v}_i^{*}\cvec{v}_j = \delta_{ij} \). The second identity is the same expansion with \( \A \) removed.
 
-(a) For \( \0 \ne \x \in T_k \) we have \( c_i = 0 \) for \( i < k \), so \( \norm{\A\x}^2 = \sum_{i \ge k}\sigma_i^2\lvert c_i\rvert^2 \le \sigma_k^2\sum_{i\ge k}\lvert c_i\rvert^2 = \sigma_k^2\norm{\x}^2 \), since \( \sigma_i \le \sigma_k \) for \( i \ge k \) and the singular values are non-negative. Taking square roots gives \( \norm{\A\x}/\norm{\x} \le \sigma_k \), and \( \x = \v_k \) gives \( \norm{\A\v_k} = \sigma_k = \sigma_k\norm{\v_k} \), so the bound is attained.
+(a) For \( \cvec{0} \ne \cvec{x} \in T_k \) we have \( c_i = 0 \) for \( i < k \), so \( \norm{\A\cvec{x}}^2 = \sum_{i \ge k}\sigma_i^2\lvert c_i\rvert^2 \le \sigma_k^2\sum_{i\ge k}\lvert c_i\rvert^2 = \sigma_k^2\norm{\cvec{x}}^2 \), since \( \sigma_i \le \sigma_k \) for \( i \ge k \) and the singular values are non-negative. Taking square roots gives \( \norm{\A\cvec{x}}/\norm{\cvec{x}} \le \sigma_k \), and \( \cvec{x} = \cvec{v}_k \) gives \( \norm{\A\cvec{v}_k} = \sigma_k = \sigma_k\norm{\cvec{v}_k} \), so the bound is attained.
 
-(b) For \( \0 \ne \x \in H_k \) we have \( c_i = 0 \) for \( i > k \), so \( \norm{\A\x}^2 = \sum_{i \le k}\sigma_i^2\lvert c_i\rvert^2 \ge \sigma_k^2\norm{\x}^2 \), since now \( \sigma_i \ge \sigma_k \) for \( i \le k \); and \( \x = \v_k \) attains equality. This proves the lemma.
+(b) For \( \cvec{0} \ne \cvec{x} \in H_k \) we have \( c_i = 0 \) for \( i > k \), so \( \norm{\A\cvec{x}}^2 = \sum_{i \le k}\sigma_i^2\lvert c_i\rvert^2 \ge \sigma_k^2\norm{\cvec{x}}^2 \), since now \( \sigma_i \ge \sigma_k \) for \( i \le k \); and \( \cvec{x} = \cvec{v}_k \) attains equality. This proves the lemma.
 :::
 
 In words: the tail subspace is a place where \( \A \) stretches **no more** than \( \sigma_k \), and the head subspace is a place where it stretches **no less**. The min–max theorem says that these two subspaces are optimal.
@@ -91,11 +91,11 @@ Let \( \A \in M_{m \times n}(F) \) and let \( 1 \le k \le n \), with \( \sigma_k
 \[
 \begin{aligned}
 \sigma_k(\A)
-&= \min_{\substack{W \le F^n \\ \dim W = n-k+1}}\ \max_{\0 \ne \x \in W}\ \frac{\norm{\A\x}}{\norm{\x}} \\
-&= \max_{\substack{W \le F^n \\ \dim W = k}}\ \min_{\0 \ne \x \in W}\ \frac{\norm{\A\x}}{\norm{\x}} .
+&= \min_{\substack{W \le F^n \\ \dim W = n-k+1}}\ \max_{\cvec{0} \ne \cvec{x} \in W}\ \frac{\norm{\A\cvec{x}}}{\norm{\cvec{x}}} \\
+&= \max_{\substack{W \le F^n \\ \dim W = k}}\ \min_{\cvec{0} \ne \cvec{x} \in W}\ \frac{\norm{\A\cvec{x}}}{\norm{\cvec{x}}} .
 \end{aligned}
 \]
-The outer minimum is attained at \( W = \Span(\v_k, \dots, \v_n) \) and the outer maximum at \( W = \Span(\v_1, \dots, \v_k) \), for the right singular vectors of any singular value decomposition of \( \A \) (@thm-svd).
+The outer minimum is attained at \( W = \Span(\cvec{v}_k, \dots, \cvec{v}_n) \) and the outer maximum at \( W = \Span(\cvec{v}_1, \dots, \cvec{v}_k) \), for the right singular vectors of any singular value decomposition of \( \A \) (@thm-svd).
 :::
 
 ::: {.idea}
@@ -105,17 +105,17 @@ There is nothing to discover: @eq-stretch-is-rayleigh turns the objective functi
 ::: {.proof}
 Put \( \B = \A^{*}\A \in M_n(F) \), which is Hermitian, and fix \( 1 \le k \le n \). By @eq-sv-eigen, \( \lambda_k(\B) = \sigma_k(\A)^2 \). By @thm-courant-fischer applied to \( \B \),
 \[
-\sigma_k(\A)^2 = \lambda_k(\B) = \min_{\dim W = n-k+1}\ \max_{\0 \ne \x \in W} R_{\B}(\x) ,
+\sigma_k(\A)^2 = \lambda_k(\B) = \min_{\dim W = n-k+1}\ \max_{\cvec{0} \ne \cvec{x} \in W} R_{\B}(\cvec{x}) ,
 \]
-and by @eq-stretch-is-rayleigh, \( R_{\B}(\x) = \bigl(\norm{\A\x}/\norm{\x}\bigr)^2 \) for every \( \x \ne \0 \).
+and by @eq-stretch-is-rayleigh, \( R_{\B}(\cvec{x}) = \bigl(\norm{\A\cvec{x}}/\norm{\cvec{x}}\bigr)^2 \) for every \( \cvec{x} \ne \cvec{0} \).
 
-Fix a subspace \( W \). The function \( \x \mapsto \norm{\A\x}/\norm{\x} \) takes only non-negative values, and \( t \mapsto t^2 \) is strictly increasing on \( [0, \infty) \); so a vector of \( W \) maximizes \( R_{\B} \) over \( W \) exactly when it maximizes \( \norm{\A\x}/\norm{\x} \), and
+Fix a subspace \( W \). The function \( \cvec{x} \mapsto \norm{\A\cvec{x}}/\norm{\cvec{x}} \) takes only non-negative values, and \( t \mapsto t^2 \) is strictly increasing on \( [0, \infty) \); so a vector of \( W \) maximizes \( R_{\B} \) over \( W \) exactly when it maximizes \( \norm{\A\cvec{x}}/\norm{\cvec{x}} \), and
 \[
-\max_{\0 \ne \x \in W} R_{\B}(\x) = \Bigl(\max_{\0 \ne \x \in W}\frac{\norm{\A\x}}{\norm{\x}}\Bigr)^{2} .
+\max_{\cvec{0} \ne \cvec{x} \in W} R_{\B}(\cvec{x}) = \Bigl(\max_{\cvec{0} \ne \cvec{x} \in W}\frac{\norm{\A\cvec{x}}}{\norm{\cvec{x}}}\Bigr)^{2} .
 \]
 (Both maxima exist: by homogeneity the quotient may be taken over the unit sphere of \( W \), which is compact by fact (A3) of Chapter 16's introduction, and the function is continuous, so the extreme value theorem — fact (A4) of Chapter 16's introduction — applies. This is the same appeal @thm-courant-fischer makes.) Taking square roots, and using once more that \( t \mapsto \sqrt t \) is increasing, so that it commutes with a minimum over the family of subspaces,
 \[
-\sigma_k(\A) = \sqrt{\lambda_k(\B)} = \min_{\dim W = n-k+1}\ \max_{\0 \ne \x \in W}\frac{\norm{\A\x}}{\norm{\x}} .
+\sigma_k(\A) = \sqrt{\lambda_k(\B)} = \min_{\dim W = n-k+1}\ \max_{\cvec{0} \ne \cvec{x} \in W}\frac{\norm{\A\cvec{x}}}{\norm{\cvec{x}}} .
 \]
 The max–min form follows from the second equality of @thm-courant-fischer by the same two steps.
 
@@ -131,7 +131,7 @@ There is a second route to the same theorem, and it is worth recording because i
 
 Let \( \A \in M_{m \times n}(F) \) and put
 \[
-\cH(\A) \coloneqq \begin{pmatrix} \0 & \A \\ \A^{*} & \0\end{pmatrix} \in M_{m+n}(F) .
+\cH(\A) \coloneqq \begin{pmatrix} \O & \A \\ \A^{*} & \O\end{pmatrix} \in M_{m+n}(F) .
 \]
 Then \( \cH(\A) \) is Hermitian, and its eigenvalues, with multiplicity, are
 \[
@@ -141,25 +141,25 @@ Then \( \cH(\A) \) is Hermitian, and its eigenvalues, with multiplicity, are
 
 
 ::: {.idea}
-Guess the eigenvectors from the SVD. The pair \( (\u_i, \v_i) \), stacked, is sent by \( \cH(\A) \) to \( (\A\v_i, \A^{*}\u_i) = \sigma_i(\u_i, \v_i) \); flipping the sign of the second half flips the sign of the eigenvalue. That accounts for \( 2p \) orthonormal eigenvectors, and what is left over is a kernel whose dimension is a count.
+Guess the eigenvectors from the SVD. The pair \( (\cvec{u}_i, \cvec{v}_i) \), stacked, is sent by \( \cH(\A) \) to \( (\A\cvec{v}_i, \A^{*}\cvec{u}_i) = \sigma_i(\cvec{u}_i, \cvec{v}_i) \); flipping the sign of the second half flips the sign of the eigenvalue. That accounts for \( 2p \) orthonormal eigenvectors, and what is left over is a kernel whose dimension is a count.
 :::
 
 ::: {.proof}
-Writing out the conjugate transpose block by block, \( \cH(\A)^{*} = \begin{psmallmatrix} \0 & (\A^{*})^{*} \\ \A^{*} & \0\end{psmallmatrix} = \cH(\A) \), so \( \cH(\A) \) is Hermitian.
+Writing out the conjugate transpose block by block, \( \cH(\A)^{*} = \begin{psmallmatrix} \O & (\A^{*})^{*} \\ \A^{*} & \O\end{psmallmatrix} = \cH(\A) \), so \( \cH(\A) \) is Hermitian.
 
-Fix a singular value decomposition \( \A = \U\vSigma\V^{*} \) (@thm-svd), with columns \( \u_1, \dots, \u_m \) of \( \U \) and \( \v_1, \dots, \v_n \) of \( \V \). Since \( \V^{*}\v_i = \e_i \) and \( \vSigma\e_i = \sigma_i\e_i \) for \( i \le p \) while \( \vSigma\e_j = \0 \) for \( p < j \le n \), and symmetrically for \( \A^{*} = \V\vSigma^{*}\U^{*} \),
+Fix a singular value decomposition \( \A = \U\vSigma\V^{*} \) (@thm-svd), with columns \( \cvec{u}_1, \dots, \cvec{u}_m \) of \( \U \) and \( \cvec{v}_1, \dots, \cvec{v}_n \) of \( \V \). Since \( \V^{*}\cvec{v}_i = \cvec{e}_i \) and \( \vSigma\cvec{e}_i = \sigma_i\cvec{e}_i \) for \( i \le p \) while \( \vSigma\cvec{e}_j = \cvec{0} \) for \( p < j \le n \), and symmetrically for \( \A^{*} = \V\vSigma^{*}\U^{*} \),
 \[
-\A\v_i = \sigma_i\u_i, \quad \A^{*}\u_i = \sigma_i\v_i \ \ (i \le p),
+\A\cvec{v}_i = \sigma_i\cvec{u}_i, \quad \A^{*}\cvec{u}_i = \sigma_i\cvec{v}_i \ \ (i \le p),
 \qquad
-\A\v_j = \0, \quad \A^{*}\u_j = \0 \ \ (j > p) .
+\A\cvec{v}_j = \cvec{0}, \quad \A^{*}\cvec{u}_j = \cvec{0} \ \ (j > p) .
 \]
 For \( i \le p \) put
 \[
-\w_i^{\pm} = \tfrac{1}{\sqrt2}\begin{pmatrix} \u_i \\ \pm\v_i\end{pmatrix} \in F^{m+n} .
+\cvec{w}_i^{\pm} = \tfrac{1}{\sqrt2}\begin{pmatrix} \cvec{u}_i \\ \pm\cvec{v}_i\end{pmatrix} \in F^{m+n} .
 \]
-Then \( \cH(\A)\w_i^{\pm} = \tfrac{1}{\sqrt2}\bigl(\pm\A\v_i,\ \A^{*}\u_i\bigr) = \tfrac{1}{\sqrt2}\bigl(\pm\sigma_i\u_i,\ \sigma_i\v_i\bigr) = \pm\sigma_i\,\w_i^{\pm} \). Likewise \( \cH(\A)(\u_j, \0) = (\0, \A^{*}\u_j) = \0 \) for \( j > p \), and \( \cH(\A)(\0, \v_j) = (\A\v_j, \0) = \0 \) for \( j > p \).
+Then \( \cH(\A)\cvec{w}_i^{\pm} = \tfrac{1}{\sqrt2}\bigl(\pm\A\cvec{v}_i,\ \A^{*}\cvec{u}_i\bigr) = \tfrac{1}{\sqrt2}\bigl(\pm\sigma_i\cvec{u}_i,\ \sigma_i\cvec{v}_i\bigr) = \pm\sigma_i\,\cvec{w}_i^{\pm} \). Likewise \( \cH(\A)(\cvec{u}_j, \cvec{0}) = (\cvec{0}, \A^{*}\cvec{u}_j) = \cvec{0} \) for \( j > p \), and \( \cH(\A)(\cvec{0}, \cvec{v}_j) = (\A\cvec{v}_j, \cvec{0}) = \cvec{0} \) for \( j > p \).
 
-These \( 2p + (m - p) + (n - p) = m + n \) vectors are orthonormal: the \( \w_i^{\pm} \) are unit vectors because \( \u_i \) and \( \v_i \) are, and any two distinct vectors in the list pair to \( 0 \), since \( (\w_i^{+})^{*}\w_i^{-} = \tfrac12(1 - 1) = 0 \) and all other pairs have orthogonal \( \u \)-parts or orthogonal \( \v \)-parts. So they form an orthonormal eigenbasis of \( F^{m+n} \) with the stated eigenvalues, which are therefore the eigenvalue list of \( \cH(\A) \) with multiplicity. This proves the proposition.
+These \( 2p + (m - p) + (n - p) = m + n \) vectors are orthonormal: the \( \cvec{w}_i^{\pm} \) are unit vectors because \( \cvec{u}_i \) and \( \cvec{v}_i \) are, and any two distinct vectors in the list pair to \( 0 \), since \( (\cvec{w}_i^{+})^{*}\cvec{w}_i^{-} = \tfrac12(1 - 1) = 0 \) and all other pairs have orthogonal \( \cvec{u} \)-parts or orthogonal \( \cvec{v} \)-parts. So they form an orthonormal eigenbasis of \( F^{m+n} \) with the stated eigenvalues, which are therefore the eigenvalue list of \( \cH(\A) \) with multiplicity. This proves the proposition.
 :::
 
 Applying @thm-courant-fischer to \( \cH(\A) \) instead of \( \A^{*}\A \) gives @thm-singular-value-minmax again, with subspaces of \( F^{m+n} \) in place of \( F^{n} \). We took the shorter road; the dilation is recorded because it turns *any* theorem about Hermitian eigenvalues into one about singular values, which Section 10's exercises and Chapter 20 both exploit.
@@ -182,11 +182,11 @@ Put \( k = i + j - 1 \). The min–max form of @thm-singular-value-minmax bounds
 :::
 
 ::: {.proof}
-Put \( k = i + j - 1 \le n \). Let \( T = \Span(\v_i, \dots, \v_n) \) for the right singular vectors of \( \A \) and \( T' = \Span(\v_j', \dots, \v_n') \) for those of \( \B \), so that \( \dim T = n - i + 1 \), \( \dim T' = n - j + 1 \), and by @lem-stretch-in-singular-coordinates (a),
+Put \( k = i + j - 1 \le n \). Let \( T = \Span(\cvec{v}_i, \dots, \cvec{v}_n) \) for the right singular vectors of \( \A \) and \( T' = \Span(\cvec{v}_j', \dots, \cvec{v}_n') \) for those of \( \B \), so that \( \dim T = n - i + 1 \), \( \dim T' = n - j + 1 \), and by @lem-stretch-in-singular-coordinates (a),
 \[
-\norm{\A\x} \le \sigma_i(\A)\norm{\x} \ \ (\x \in T),
+\norm{\A\cvec{x}} \le \sigma_i(\A)\norm{\cvec{x}} \ \ (\cvec{x} \in T),
 \qquad
-\norm{\B\x} \le \sigma_j(\B)\norm{\x} \ \ (\x \in T') .
+\norm{\B\cvec{x}} \le \sigma_j(\B)\norm{\cvec{x}} \ \ (\cvec{x} \in T') .
 \]
 By the dimension formula (@thm-dimension-formula-subspace-dim) and \( \dim(T + T') \le n \),
 \[
@@ -195,9 +195,9 @@ By the dimension formula (@thm-dimension-formula-subspace-dim) and \( \dim(T + T
 &= n - (i + j - 1) + 1 = n - k + 1 ,
 \end{aligned}
 \]
-which is at least \( 1 \) because \( k \le n \). Choose a subspace \( W \subseteq T \cap T' \) with \( \dim W = n - k + 1 \) exactly; this is possible because every subspace has a subspace of each smaller dimension, obtained by truncating a basis. For \( \0 \ne \x \in W \), the triangle inequality (@cor-triangle-inequality) gives
+which is at least \( 1 \) because \( k \le n \). Choose a subspace \( W \subseteq T \cap T' \) with \( \dim W = n - k + 1 \) exactly; this is possible because every subspace has a subspace of each smaller dimension, obtained by truncating a basis. For \( \cvec{0} \ne \cvec{x} \in W \), the triangle inequality (@cor-triangle-inequality) gives
 \[
-\norm{(\A + \B)\x} \le \norm{\A\x} + \norm{\B\x} \le \bigl(\sigma_i(\A) + \sigma_j(\B)\bigr)\norm{\x} .
+\norm{(\A + \B)\cvec{x}} \le \norm{\A\cvec{x}} + \norm{\B\cvec{x}} \le \bigl(\sigma_i(\A) + \sigma_j(\B)\bigr)\norm{\cvec{x}} .
 \]
 Hence the inner maximum over \( W \) is at most \( \sigma_i(\A) + \sigma_j(\B) \), and since \( \sigma_k(\A+\B) \) is the **minimum** of that inner maximum over all subspaces of dimension \( n - k + 1 \) (@thm-singular-value-minmax), we get \( \sigma_k(\A+\B) \le \sigma_i(\A) + \sigma_j(\B) \). This proves the theorem.
 :::
@@ -243,7 +243,7 @@ be the matrices of @exm-jordan-block-perturbation. Compute the singular values o
 :::
 
 ::: {.solution}
-The columns of \( \A_{\varepsilon} \) are \( \varepsilon\e_k \) in position \( 1 \), and \( \e_{j-1} \) in position \( j \) for \( 2 \le j \le k \). These \( k \) columns are pairwise orthogonal, with norms \( \varepsilon, 1, \dots, 1 \), so
+The columns of \( \A_{\varepsilon} \) are \( \varepsilon\cvec{e}_k \) in position \( 1 \), and \( \cvec{e}_{j-1} \) in position \( j \) for \( 2 \le j \le k \). These \( k \) columns are pairwise orthogonal, with norms \( \varepsilon, 1, \dots, 1 \), so
 \[
 \A_{\varepsilon}^{*}\A_{\varepsilon} = \diag(\varepsilon^2, 1, \dots, 1) ,
 \]
@@ -287,23 +287,23 @@ and equality holds for the truncation \( \B = \A_k \) of @def-truncated-svd. In 
 :::
 
 ::: {.idea}
-A matrix \( \B \) of rank at most \( k \) has a large null space — dimension at least \( n - k \) — and on that null space \( \A - \B \) acts exactly as \( \A \) does. The head subspace \( H_{k+1} = \Span(\v_1, \dots, \v_{k+1}) \) is a place where \( \A \) stretches by at least \( \sigma_{k+1} \), and it has dimension \( k+1 \). Two subspaces of \( F^n \) of dimensions \( n - k \) and \( k+1 \) cannot avoid each other, by @lem-subspace-intersection, and a vector in both settles the matter in one line.
+A matrix \( \B \) of rank at most \( k \) has a large null space — dimension at least \( n - k \) — and on that null space \( \A - \B \) acts exactly as \( \A \) does. The head subspace \( H_{k+1} = \Span(\cvec{v}_1, \dots, \cvec{v}_{k+1}) \) is a place where \( \A \) stretches by at least \( \sigma_{k+1} \), and it has dimension \( k+1 \). Two subspaces of \( F^n \) of dimensions \( n - k \) and \( k+1 \) cannot avoid each other, by @lem-subspace-intersection, and a vector in both settles the matter in one line.
 :::
 
 ::: {.proof}
-*The lower bound.* Let \( \rank\B \le k \). By Rank–Nullity for matrices (@thm-rank-nullity-matrix), \( \dim\nul(\B) = n - \rank\B \ge n - k \). Let \( H = \Span(\v_1, \dots, \v_{k+1}) \), where \( \v_1, \dots, \v_n \) are the right singular vectors of a fixed singular value decomposition of \( \A \) (@thm-svd); then \( \dim H = k + 1 \). Since
+*The lower bound.* Let \( \rank\B \le k \). By Rank–Nullity for matrices (@thm-rank-nullity-matrix), \( \dim\nul(\B) = n - \rank\B \ge n - k \). Let \( H = \Span(\cvec{v}_1, \dots, \cvec{v}_{k+1}) \), where \( \cvec{v}_1, \dots, \cvec{v}_n \) are the right singular vectors of a fixed singular value decomposition of \( \A \) (@thm-svd); then \( \dim H = k + 1 \). Since
 \[
 \dim\nul(\B) + \dim H \ \ge\ (n - k) + (k + 1) = n + 1 > n ,
 \]
-@lem-subspace-intersection gives a vector \( \x \ne \0 \) with \( \x \in \nul(\B) \cap H \). For that \( \x \), \( \B\x = \0 \), so \( (\A - \B)\x = \A\x \), and by @lem-stretch-in-singular-coordinates (b) applied with \( k + 1 \) in place of \( k \),
+@lem-subspace-intersection gives a vector \( \cvec{x} \ne \cvec{0} \) with \( \cvec{x} \in \nul(\B) \cap H \). For that \( \cvec{x} \), \( \B\cvec{x} = \cvec{0} \), so \( (\A - \B)\cvec{x} = \A\cvec{x} \), and by @lem-stretch-in-singular-coordinates (b) applied with \( k + 1 \) in place of \( k \),
 \[
-\norm{(\A - \B)\x} = \norm{\A\x} \ \ge\ \sigma_{k+1}(\A)\,\norm{\x} .
+\norm{(\A - \B)\cvec{x}} = \norm{\A\cvec{x}} \ \ge\ \sigma_{k+1}(\A)\,\norm{\cvec{x}} .
 \]
-Since \( \x \ne \0 \), dividing by \( \norm{\x} \) and using @thm-operator-norm-properties (a), which says \( \norm{\A - \B}_2 \) is the largest such ratio, gives \( \norm{\A - \B}_2 \ge \sigma_{k+1}(\A) \).
+Since \( \cvec{x} \ne \cvec{0} \), dividing by \( \norm{\cvec{x}} \) and using @thm-operator-norm-properties (a), which says \( \norm{\A - \B}_2 \) is the largest such ratio, gives \( \norm{\A - \B}_2 \ge \sigma_{k+1}(\A) \).
 
-*Equality at the truncation.* If \( k \ge p \), then \( \A_k = \A \) by @def-truncated-svd and \( \sigma_{k+1}(\A) = 0 \) by our convention, so equality holds trivially; assume \( k < p \). By @def-truncated-svd, \( \A_k = \sum_{i\le k}\sigma_i\u_i\v_i^{*} \) has rank \( \min(k, \rank\A) \le k \), and
+*Equality at the truncation.* If \( k \ge p \), then \( \A_k = \A \) by @def-truncated-svd and \( \sigma_{k+1}(\A) = 0 \) by our convention, so equality holds trivially; assume \( k < p \). By @def-truncated-svd, \( \A_k = \sum_{i\le k}\sigma_i\cvec{u}_i\cvec{v}_i^{*} \) has rank \( \min(k, \rank\A) \le k \), and
 \[
-\A - \A_k = \sum_{i > k}\sigma_i\u_i\v_i^{*} = \U\vSigma^{(k)}\V^{*} ,
+\A - \A_k = \sum_{i > k}\sigma_i\cvec{u}_i\cvec{v}_i^{*} = \U\vSigma^{(k)}\V^{*} ,
 \]
 where \( \vSigma^{(k)} \) is \( \vSigma \) with its first \( k \) diagonal entries replaced by \( 0 \). Since \( \U \) is unitary, \( (\A - \A_k)^{*}(\A - \A_k) = \V\,(\vSigma^{(k)})^{*}\vSigma^{(k)}\,\V^{*} \), which is similar to the diagonal matrix \( (\vSigma^{(k)})^{*}\vSigma^{(k)} \); its eigenvalues are therefore \( \sigma_{k+1}^2, \dots, \sigma_p^2 \) together with zeros. By @def-singular-values the singular values of \( \A - \A_k \) are \( \sigma_{k+1} \ge \sigma_{k+2} \ge \dots \) followed by zeros, the largest being \( \sigma_{k+1} \). Hence \( \norm{\A - \A_k}_2 = \sigma_{k+1}(\A) \) by @thm-operator-norm-formulas (c). This proves the theorem.
 :::
@@ -321,19 +321,19 @@ Find the best approximations of rank \( 1 \) and rank \( 2 \), and compute the e
 :::
 
 ::: {.solution}
-\( \A \) is symmetric and block diagonal. The \( 2 \times 2 \) block \( \begin{psmallmatrix} 3 & 1 \\ 1 & 3\end{psmallmatrix} \) has trace \( 6 \) and determinant \( 8 \), hence eigenvalues \( 4 \) and \( 2 \), with orthonormal eigenvectors \( \tfrac{1}{\sqrt2}(1,1) \) and \( \tfrac{1}{\sqrt2}(1,-1) \); the third eigenvalue is \( 1 \), with eigenvector \( \e_3 \). All three eigenvalues are positive, so \( \A \succ 0 \) and its singular values are those eigenvalues (@thm-pd-characterizations; \( \A^{*}\A = \A^2 \) has eigenvalues their squares):
+\( \A \) is symmetric and block diagonal. The \( 2 \times 2 \) block \( \begin{psmallmatrix} 3 & 1 \\ 1 & 3\end{psmallmatrix} \) has trace \( 6 \) and determinant \( 8 \), hence eigenvalues \( 4 \) and \( 2 \), with orthonormal eigenvectors \( \tfrac{1}{\sqrt2}(1,1) \) and \( \tfrac{1}{\sqrt2}(1,-1) \); the third eigenvalue is \( 1 \), with eigenvector \( \cvec{e}_3 \). All three eigenvalues are positive, so \( \A \succ 0 \) and its singular values are those eigenvalues (@thm-pd-characterizations; \( \A^{*}\A = \A^2 \) has eigenvalues their squares):
 \[
 \sigma_1 = 4, \quad \sigma_2 = 2, \quad \sigma_3 = 1,
 \]
-with \( \u_i = \v_i \) the unit eigenvectors \( \tfrac{1}{\sqrt2}(1,1,0) \), \( \tfrac{1}{\sqrt2}(1,-1,0) \), \( \e_3 \).
+with \( \cvec{u}_i = \cvec{v}_i \) the unit eigenvectors \( \tfrac{1}{\sqrt2}(1,1,0) \), \( \tfrac{1}{\sqrt2}(1,-1,0) \), \( \cvec{e}_3 \).
 
 Truncating,
 \[
-\A_1 = 4\v_1\v_1\tp = \begin{pmatrix} 2 & 2 & 0 \\ 2 & 2 & 0 \\ 0 & 0 & 0\end{pmatrix},
+\A_1 = 4\cvec{v}_1\cvec{v}_1\tp = \begin{pmatrix} 2 & 2 & 0 \\ 2 & 2 & 0 \\ 0 & 0 & 0\end{pmatrix},
 \qquad
 \A_2 = \begin{pmatrix} 3 & 1 & 0 \\ 1 & 3 & 0 \\ 0 & 0 & 0\end{pmatrix},
 \]
-the second because \( 4\v_1\v_1\tp + 2\v_2\v_2\tp \) restores the \( 2\times2 \) block exactly. The error matrices are
+the second because \( 4\cvec{v}_1\cvec{v}_1\tp + 2\cvec{v}_2\cvec{v}_2\tp \) restores the \( 2\times2 \) block exactly. The error matrices are
 \[
 \A - \A_1 = \begin{pmatrix} 1 & -1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 1\end{pmatrix},
 \qquad
@@ -381,7 +381,7 @@ A matrix \( \B \in M_n(F) \) is singular if and only if \( \rank\B \le n - 1 \) 
 For the second expression: since \( \rank\A = n \), exactly \( n \) singular values of \( \A \) are non-zero (@thm-svd), so \( \sigma_n(\A) > 0 \). By @def-condition-number and @prp-condition-number-properties (d), \( \norm{\A}_2\norm{\A^{-1}}_2 = \kappa_2(\A) = \sigma_1(\A)/\sigma_n(\A) \), and \( \norm{\A}_2 = \sigma_1(\A) \) by @thm-operator-norm-formulas (c); dividing, \( \norm{\A^{-1}}_2 = 1/\sigma_n(\A) \). Dividing the minimum \( \sigma_n(\A) \) by \( \norm{\A}_2 = \sigma_1(\A) \) gives \( \sigma_n/\sigma_1 = 1/\kappa_2(\A) \), the last display. This proves the corollary.
 :::
 
-**What this settles.** Chapter 16 defined \( \kappa(\A) = \norm{\A}\norm{\A^{-1}} \) as the worst factor by which \( \A \) magnifies a relative error, proved that the factor is attained, and described it geometrically through @lem-inverse-norm-min as the ratio of the largest to the smallest stretch \( \norm{\A\x} \) over unit vectors \( \x \). That is a statement about what \( \A \) *does*. @cor-distance-to-singular is a statement about where \( \A \) *is*: it says that \( 1/\kappa_2(\A) \) measures the distance from \( \A \) to the boundary of the invertible matrices, relative to the size of \( \A \). A matrix with \( \kappa_2 = 10^6 \) is not merely a matrix that magnifies errors by a million; it is a matrix that a relative perturbation of one part in a million can make singular. "Ill-conditioned" and "nearly singular" are the same property, and this is the theorem that identifies them.
+**What this settles.** Chapter 16 defined \( \kappa(\A) = \norm{\A}\norm{\A^{-1}} \) as the worst factor by which \( \A \) magnifies a relative error, proved that the factor is attained, and described it geometrically through @lem-inverse-norm-min as the ratio of the largest to the smallest stretch \( \norm{\A\cvec{x}} \) over unit vectors \( \cvec{x} \). That is a statement about what \( \A \) *does*. @cor-distance-to-singular is a statement about where \( \A \) *is*: it says that \( 1/\kappa_2(\A) \) measures the distance from \( \A \) to the boundary of the invertible matrices, relative to the size of \( \A \). A matrix with \( \kappa_2 = 10^6 \) is not merely a matrix that magnifies errors by a million; it is a matrix that a relative perturbation of one part in a million can make singular. "Ill-conditioned" and "nearly singular" are the same property, and this is the theorem that identifies them.
 
 Two earlier exercises reached for this. @exr-low-rank-approximation-c1 found the same distance in the Frobenius norm — also \( \sigma_n \), since only one singular value is discarded when \( k = n-1 \). @exr-condition-numbers-c2 obtained the spectral statement by hand, with a Neumann-series lower bound and the truncation as witness. Nothing above rests on either. What is new is that the distance to singularity is now the case \( k = n-1 \) of one theorem covering every rank, proved by a dimension count and stated as an attained minimum.
 
@@ -405,7 +405,7 @@ computed in @exm-spectral-vs-frobenius; it is singular because its last row is z
 \[
 \frac{201 \pm \sqrt{201^2 - 400}}{200} = \frac{201 \pm \sqrt{40001}}{200} ,
 \]
-both positive, hence equal to the singular values: \( \sigma_1 \approx 2.00501 \) and \( \sigma_2 \approx 0.0049875 \). So \( \kappa_2(\C) \approx 402.0 \) and the nearest singular matrix is at distance \( \sigma_2 \approx 0.00499 \), a **relative** distance of \( 1/\kappa_2(\C) \approx 0.00249 \), about a quarter of one percent. The nearest singular matrix itself is \( \C_1 = \sigma_1\v_1\v_1\tp \), which to five decimals is
+both positive, hence equal to the singular values: \( \sigma_1 \approx 2.00501 \) and \( \sigma_2 \approx 0.0049875 \). So \( \kappa_2(\C) \approx 402.0 \) and the nearest singular matrix is at distance \( \sigma_2 \approx 0.00499 \), a **relative** distance of \( 1/\kappa_2(\C) \approx 0.00249 \), about a quarter of one percent. The nearest singular matrix itself is \( \C_1 = \sigma_1\cvec{v}_1\cvec{v}_1\tp \), which to five decimals is
 \[
 \C_1 \approx \begin{pmatrix} 0.99749 & 1.00249 \\ 1.00249 & 1.00752 \end{pmatrix} ;
 \]
@@ -433,27 +433,27 @@ singular values beyond the \( p \)-th being read as \( 0 \). If instead \( n \ge
 :::
 
 ::: {.idea}
-Deleting a row removes one term from the sum \( \norm{\A\x}^2 = \sum_{\text{rows}} \lvert\text{row} \cdot \x\rvert^2 \). So \( \norm{\B\x} \le \norm{\A\x} \) for every \( \x \), which gives the first chain from the min–max formula at once, because both matrices are compared over the same subspaces of \( F^n \). For the second chain, the two norms **agree** on the hyperplane where the deleted row vanishes; intersecting a good subspace for \( \B \) with that hyperplane costs one dimension, and one dimension is exactly one index.
+Deleting a row removes one term from the sum \( \norm{\A\cvec{x}}^2 = \sum_{\text{rows}} \lvert\text{row} \cdot \cvec{x}\rvert^2 \). So \( \norm{\B\cvec{x}} \le \norm{\A\cvec{x}} \) for every \( \cvec{x} \), which gives the first chain from the min–max formula at once, because both matrices are compared over the same subspaces of \( F^n \). For the second chain, the two norms **agree** on the hyperplane where the deleted row vanishes; intersecting a good subspace for \( \B \) with that hyperplane costs one dimension, and one dimension is exactly one index.
 :::
 
 ::: {.proof}
-Say row \( r \) of \( \A \) is deleted, and write \( \r^{*} \in M_{1\times n}(F) \) for that row. Summing squares of entries coordinate by coordinate,
+Say row \( r \) of \( \A \) is deleted, and write \( \cvec{r}^{*} \in M_{1\times n}(F) \) for that row. Summing squares of entries coordinate by coordinate,
 \[
-\norm{\A\x}^2 = \norm{\B\x}^2 + \lvert\r^{*}\x\rvert^2 \qquad (\x \in F^n) ,
+\norm{\A\cvec{x}}^2 = \norm{\B\cvec{x}}^2 + \lvert\cvec{r}^{*}\cvec{x}\rvert^2 \qquad (\cvec{x} \in F^n) ,
 \]{#eq-row-deletion-split}
-since the entries of \( \A\x \) are those of \( \B\x \) together with \( \r^{*}\x \).
+since the entries of \( \A\cvec{x} \) are those of \( \B\cvec{x} \) together with \( \cvec{r}^{*}\cvec{x} \).
 
-*First chain.* By @eq-row-deletion-split, \( \norm{\B\x}/\norm{\x} \le \norm{\A\x}/\norm{\x} \) for every \( \x \ne \0 \). Both \( \A \) and \( \B \) have \( n \) columns, so @thm-singular-value-minmax describes \( \sigma_i(\A) \) and \( \sigma_i(\B) \) as a minimum over the *same* family of subspaces of \( F^n \), of a maximum of these two objective functions. A pointwise smaller function has a smaller maximum on each subspace and hence a smaller minimum over the family, so \( \sigma_i(\B) \le \sigma_i(\A) \) for every \( i \le n \).
+*First chain.* By @eq-row-deletion-split, \( \norm{\B\cvec{x}}/\norm{\cvec{x}} \le \norm{\A\cvec{x}}/\norm{\cvec{x}} \) for every \( \cvec{x} \ne \cvec{0} \). Both \( \A \) and \( \B \) have \( n \) columns, so @thm-singular-value-minmax describes \( \sigma_i(\A) \) and \( \sigma_i(\B) \) as a minimum over the *same* family of subspaces of \( F^n \), of a maximum of these two objective functions. A pointwise smaller function has a smaller maximum on each subspace and hence a smaller minimum over the family, so \( \sigma_i(\B) \le \sigma_i(\A) \) for every \( i \le n \).
 
-*Second chain.* Fix \( 1 \le i \le n - 1 \). Let \( \w_1, \dots, \w_n \) be the right singular vectors of a singular value decomposition of \( \B \) (@thm-svd), and put \( T = \Span(\w_i, \dots, \w_n) \), of dimension \( n - i + 1 \); by @lem-stretch-in-singular-coordinates (a) applied to \( \B \),
+*Second chain.* Fix \( 1 \le i \le n - 1 \). Let \( \cvec{w}_1, \dots, \cvec{w}_n \) be the right singular vectors of a singular value decomposition of \( \B \) (@thm-svd), and put \( T = \Span(\cvec{w}_i, \dots, \cvec{w}_n) \), of dimension \( n - i + 1 \); by @lem-stretch-in-singular-coordinates (a) applied to \( \B \),
 \[
-\norm{\B\x} \le \sigma_i(\B)\norm{\x} \qquad (\x \in T) .
+\norm{\B\cvec{x}} \le \sigma_i(\B)\norm{\cvec{x}} \qquad (\cvec{x} \in T) .
 \]
-Let \( H = \{\x \in F^n : \r^{*}\x = 0\} = \nul(\r^{*}) \). Since \( \r^{*} \) has at most one non-zero row, \( \rank\r^{*} \le 1 \), so \( \dim H \ge n - 1 \) by Rank–Nullity for matrices (@thm-rank-nullity-matrix). By the dimension formula (@thm-dimension-formula-subspace-dim),
+Let \( H = \{\cvec{x} \in F^n : \cvec{r}^{*}\cvec{x} = 0\} = \nul(\cvec{r}^{*}) \). Since \( \cvec{r}^{*} \) has at most one non-zero row, \( \rank\cvec{r}^{*} \le 1 \), so \( \dim H \ge n - 1 \) by Rank–Nullity for matrices (@thm-rank-nullity-matrix). By the dimension formula (@thm-dimension-formula-subspace-dim),
 \[
 \dim(T \cap H) \ \ge\ (n - i + 1) + (n - 1) - n = n - i \ \ge\ 1 .
 \]
-Choose \( W \subseteq T \cap H \) with \( \dim W = n - i = n - (i+1) + 1 \). For \( \0 \ne \x \in W \) we have \( \r^{*}\x = 0 \), so @eq-row-deletion-split gives \( \norm{\A\x} = \norm{\B\x} \le \sigma_i(\B)\norm{\x} \). Hence the inner maximum over \( W \) is at most \( \sigma_i(\B) \), and \( \sigma_{i+1}(\A) \), being the minimum of that inner maximum over all subspaces of dimension \( n - (i+1) + 1 \) (@thm-singular-value-minmax), is at most \( \sigma_i(\B) \).
+Choose \( W \subseteq T \cap H \) with \( \dim W = n - i = n - (i+1) + 1 \). For \( \cvec{0} \ne \cvec{x} \in W \) we have \( \cvec{r}^{*}\cvec{x} = 0 \), so @eq-row-deletion-split gives \( \norm{\A\cvec{x}} = \norm{\B\cvec{x}} \le \sigma_i(\B)\norm{\cvec{x}} \). Hence the inner maximum over \( W \) is at most \( \sigma_i(\B) \), and \( \sigma_{i+1}(\A) \), being the minimum of that inner maximum over all subspaces of dimension \( n - (i+1) + 1 \) (@thm-singular-value-minmax), is at most \( \sigma_i(\B) \).
 
 *Columns.* Deleting column \( c \) of \( \A \) is deleting row \( c \) of \( \A^{*} \). Taking conjugate transposes in \( \A = \U\vSigma\V^{*} \) gives \( \A^{*} = \V\vSigma^{*}\U^{*} \), in which \( \vSigma^{*} \) has the same diagonal \( \sigma_1, \dots, \sigma_p \); so by @thm-singular-values-unique, \( \sigma_i(\A^{*}) = \sigma_i(\A) \) for every \( i \le p \), and the same holds for \( \B \) and \( \B^{*} \). Both \( \A^{*} \) and \( \B^{*} \) have \( m \) columns, so the row statement applied to them gives \( \sigma_i(\B) \le \sigma_i(\A) \) for \( i \le m \) and \( \sigma_{i+1}(\A) \le \sigma_i(\B) \) for \( i \le m - 1 \). The remaining indices are free: if \( i > m \) then \( i \) exceeds \( \min(m, n-1) \), so \( \sigma_i(\B) = 0 \) and the first inequality is trivial; and if \( i \ge m \) then \( i + 1 > p \), so \( \sigma_{i+1}(\A) = 0 \) and the second is trivial. Hence both chains hold on the stated ranges. This proves the theorem.
 :::
@@ -487,7 +487,7 @@ Everything in this section came from one move: a singular value is the square ro
 
 ::: {.enumerate options="label=(\alph*)"}
 1. State the min–max description of \( \sigma_k(\A) \), naming the dimension of the subspaces in each of the two forms.
-2. Explain in one sentence why the identity \( \norm{\A\x}^2/\norm{\x}^2 = R_{\A^{*}\A}(\x) \) is what makes the whole section possible.
+2. Explain in one sentence why the identity \( \norm{\A\cvec{x}}^2/\norm{\cvec{x}}^2 = R_{\A^{*}\A}(\cvec{x}) \) is what makes the whole section possible.
 3. State the bound of @cor-singular-value-perturbation and say precisely which hypotheses it needs, comparing with @cor-weyl-perturbation.
 4. What is \( \min\{\norm{\A - \B}_2 : \rank\B \le k\} \), and what is the corresponding Frobenius-norm minimum? Which of the two is larger, and why?
 5. Decide whether the statement is correct, and justify: "a square matrix with a very small determinant is close to a singular matrix".
@@ -495,7 +495,7 @@ Everything in this section came from one move: a singular value is the square ro
 ::::
 
 ::: {.solution}
-(a) See @thm-singular-value-minmax: \( \sigma_k(\A) \) is the minimum, over subspaces \( W \le F^n \) of dimension \( n - k + 1 \), of \( \max\{\norm{\A\x}/\norm{\x} : \0 \ne \x \in W\} \); equivalently the maximum, over subspaces of dimension \( k \), of the corresponding minimum.
+(a) See @thm-singular-value-minmax: \( \sigma_k(\A) \) is the minimum, over subspaces \( W \le F^n \) of dimension \( n - k + 1 \), of \( \max\{\norm{\A\cvec{x}}/\norm{\cvec{x}} : \cvec{0} \ne \cvec{x} \in W\} \); equivalently the maximum, over subspaces of dimension \( k \), of the corresponding minimum.
 
 (b) It converts a statement about the rectangular matrix \( \A \), which has no eigenvalues, into a statement about the Hermitian matrix \( \A^{*}\A \), which has the whole of Sections 1 to 8 available; and the conversion loses nothing, because the square root is increasing.
 
@@ -551,12 +551,12 @@ Let \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 1\end{pmatrix} \), whose condition numb
 \]
 By @cor-distance-to-singular the distance to the nearest singular matrix is \( \sigma_2 = (3-\sqrt5)/2 \).
 
-(b) The witness is \( \A_1 = \sigma_1\v_1\v_1\tp \), where \( \v_1 \) is a unit eigenvector for \( \sigma_1 \). From \( (2 - \sigma_1)x_1 + x_2 = 0 \) we may take \( \v_1 \) parallel to \( (2, \sqrt5 - 1) \), whose squared length is \( 4 + (6 - 2\sqrt5) = 10 - 2\sqrt5 \). Hence
+(b) The witness is \( \A_1 = \sigma_1\cvec{v}_1\cvec{v}_1\tp \), where \( \cvec{v}_1 \) is a unit eigenvector for \( \sigma_1 \). From \( (2 - \sigma_1)x_1 + x_2 = 0 \) we may take \( \cvec{v}_1 \) parallel to \( (2, \sqrt5 - 1) \), whose squared length is \( 4 + (6 - 2\sqrt5) = 10 - 2\sqrt5 \). Hence
 \[
 \A_1 = \frac{3+\sqrt5}{2}\cdot\frac{1}{10 - 2\sqrt5}\begin{pmatrix} 4 & 2(\sqrt5-1) \\ 2(\sqrt5-1) & 6 - 2\sqrt5\end{pmatrix}
 = \begin{pmatrix} 1 + \tfrac{2\sqrt5}{5} & \tfrac12 + \tfrac{3\sqrt5}{10} \\[2pt] \tfrac12 + \tfrac{3\sqrt5}{10} & \tfrac12 + \tfrac{\sqrt5}{10}\end{pmatrix} ,
 \]
-approximately \( \begin{psmallmatrix} 1.894 & 1.171 \\ 1.171 & 0.724\end{psmallmatrix} \). It is singular: it is a scalar multiple of \( \v_1\v_1\tp \), which has rank \( 1 \), so its determinant is \( 0 \). (Directly: \( 1.894 \times 0.724 - 1.171^2 = 0 \) to three decimals.)
+approximately \( \begin{psmallmatrix} 1.894 & 1.171 \\ 1.171 & 0.724\end{psmallmatrix} \). It is singular: it is a scalar multiple of \( \cvec{v}_1\cvec{v}_1\tp \), which has rank \( 1 \), so its determinant is \( 0 \). (Directly: \( 1.894 \times 0.724 - 1.171^2 = 0 \) to three decimals.)
 
 (c) \( \norm{\A}_2 = \sigma_1 \), so the relative distance is
 \[
@@ -633,7 +633,7 @@ Let \( \A, \E \in M_{m\times n}(F) \) and let \( \cH(\cdot) \) be the Hermitian 
 ::: {.solution}
 (a) Both claims are immediate from the block form: \( \cH \) is built entrywise from \( \A \) and \( \A^{*} \), and both \( \A \mapsto \A \) and \( \A \mapsto \A^{*} \) are additive, so
 \[
-\cH(\A + \E) = \begin{pmatrix} \0 & \A + \E \\ \A^{*} + \E^{*} & \0\end{pmatrix} = \cH(\A) + \cH(\E) .
+\cH(\A + \E) = \begin{pmatrix} \O & \A + \E \\ \A^{*} + \E^{*} & \O\end{pmatrix} = \cH(\A) + \cH(\E) .
 \]
 That \( \cH(\E) \) is Hermitian was proved in @prp-hermitian-dilation, which places no hypothesis on its argument.
 
