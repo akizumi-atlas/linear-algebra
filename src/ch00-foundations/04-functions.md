@@ -1,6 +1,6 @@
 # Functions
 
-Sets are the objects of this chapter. The next question is how to move between them, and the tool is a function. Almost everything in linear algebra is a question about a function: a linear map is a function, a matrix will turn out to encode one, and "does \( \A\x = \b \) have a solution, and is it unique?" is a question about whether a function is surjective and injective. This section fixes the language of functions, composition and inverses, and proves the handful of facts about them that the rest of the book uses without comment.
+Sets are the objects of this chapter. The next question is how to move between them, and the tool is a function. Almost everything in linear algebra is a question about a function: a linear map is a function, a matrix will turn out to encode one, and "does \( \A\cvec{x} = \cvec{b} \) have a solution, and is it unique?" is a question about whether a function is surjective and injective. This section fixes the language of functions, composition and inverses, and proves the handful of facts about them that the rest of the book uses without comment.
 
 ## What a function is
 
@@ -100,7 +100,7 @@ The warning shows both inclusions can be strict. In @exr-functions-c3 you will f
 
 ## Injective, surjective, bijective
 
-Given \( f \colon X \to Y \) and a target \( y \in Y \), the most basic question is how many solutions the equation \( f(x) = y \) has. There are two separate issues: whether there is **at least one** solution, and whether there is **at most one**. In linear algebra these become "does \( A\x = \b \) have a solution?" and "is the solution unique?", and they are answered by different tools. So the two halves deserve separate names.
+Given \( f \colon X \to Y \) and a target \( y \in Y \), the most basic question is how many solutions the equation \( f(x) = y \) has. There are two separate issues: whether there is **at least one** solution, and whether there is **at most one**. In linear algebra these become "does \( A\cvec{x} = \cvec{b} \) have a solution?" and "is the solution unique?", and they are answered by different tools. So the two halves deserve separate names.
 
 *Injective means no two inputs collide; surjective means every target is hit; bijective means both, so every equation \( f(x) = y \) has exactly one solution.*
 
@@ -197,7 +197,7 @@ Read the table as a set of minimal changes. Shrinking the domain from \( \nR \) 
 Do not confuse injectivity with the statement "\( x_1 = x_2 \imp f(x_1) = f(x_2) \)". That implication is true for **every** function; it is the second clause of @def-function. Injectivity is its converse, "\( f(x_1) = f(x_2) \imp x_1 = x_2 \)", and \( x \mapsto x^2 \) on \( \nR \) satisfies the first but not the second.
 :::
 
-**Why these definitions.** Surjectivity depends on the codomain, and injectivity on the domain, so neither is a property of a formula alone; this is why @def-function insists on both sets. The names are descriptive: "in-jective" throws the domain *into* the codomain without collisions, and "sur-jective" (French *sur*, onto) lands *onto* all of it. In Chapter 2 we will meet a fast test for linear maps: a linear map is injective exactly when the only input sent to \( \0 \) is \( \0 \). That test is special to linear maps and fails for general functions, which is one reason the general definitions come first.
+**Why these definitions.** Surjectivity depends on the codomain, and injectivity on the domain, so neither is a property of a formula alone; this is why @def-function insists on both sets. The names are descriptive: "in-jective" throws the domain *into* the codomain without collisions, and "sur-jective" (French *sur*, onto) lands *onto* all of it. In Chapter 2 we will meet a fast test for linear maps: a linear map is injective exactly when the only input sent to \( \elem{0} \) is \( \elem{0} \). That test is special to linear maps and fails for general functions, which is one reason the general definitions come first.
 
 ## Composition
 

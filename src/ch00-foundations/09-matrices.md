@@ -25,13 +25,13 @@ The entry \( a_{ij} \) sits in row \( i \) and column \( j \): **row first, colu
 
 Two sizes deserve their own names. A matrix in \( M_{n \times 1}(F) \) is a **column vector**, and we write
 \[
-  F^n = M_{n \times 1}(F), \qquad \x = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} .
+  F^n = M_{n \times 1}(F), \qquad \cvec{x} = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} .
 \]
-In running text we write \( \x = (x_1, \dots, x_n) \) and still mean a column. Columns are printed in bold. A matrix in \( M_{1 \times n}(F) \) is a **row vector**. For \( j = 1, \dots, n \), the column \( \e_j \in F^n \) has \( 1 \) in position \( j \) and \( 0 \) elsewhere.
+In running text we write \( \cvec{x} = (x_1, \dots, x_n) \) and still mean a column. Columns are printed in bold. A matrix in \( M_{1 \times n}(F) \) is a **row vector**. For \( j = 1, \dots, n \), the column \( \cvec{e}_j \in F^n \) has \( 1 \) in position \( j \) and \( 0 \) elsewhere.
 
-We will often cut a matrix into its columns. If \( \a_j = (a_{1j}, \dots, a_{mj}) \in F^m \) is the \( j \)-th column of \( \A \), we write
+We will often cut a matrix into its columns. If \( \cvec{a}_j = (a_{1j}, \dots, a_{mj}) \in F^m \) is the \( j \)-th column of \( \A \), we write
 \[
-  \A = \begin{pmatrix} \a_1 & \a_2 & \cdots & \a_n \end{pmatrix} .
+  \A = \begin{pmatrix} \cvec{a}_1 & \cvec{a}_2 & \cdots & \cvec{a}_n \end{pmatrix} .
 \]
 The \( i \)-th row of \( \A \) is the row vector \( \begin{pmatrix} a_{i1} & \cdots & a_{in} \end{pmatrix} \in M_{1 \times n}(F) \).
 
@@ -49,7 +49,7 @@ Here \( \C \) is meant over \( \nF_2 \). Also write out the \( 2 \times 2 \) rea
 :::
 
 ::: {.solution}
-\( \A \in M_{2 \times 3}(\nR) \), with \( a_{12} = -2 \) and \( a_{23} = 4 \); its second column is \( \a_2 = (-2, 1) \). \( \B \in M_2(\nC) \), with \( b_{12} = 1 + i \) and \( b_{21} = 0 \). \( \C \in M_3(\nF_2) \); every entry is \( 0 \) or \( 1 \). \( \D \in M_1(\nR) \) is the degenerate case, a \( 1 \times 1 \) matrix. It behaves exactly like the number \( 5 \), and \( 1 \times 1 \) matrices are how numbers will appear inside matrix formulas. Finally \( e_{11} = 3 \), \( e_{12} = 5 \), \( e_{21} = 4 \), \( e_{22} = 6 \), so \( \E = \begin{pmatrix} 3 & 5 \\ 4 & 6 \end{pmatrix} \). Swapping the roles of \( i \) and \( j \) would give a different matrix, which is why the order "row, column" matters.
+\( \A \in M_{2 \times 3}(\nR) \), with \( a_{12} = -2 \) and \( a_{23} = 4 \); its second column is \( \cvec{a}_2 = (-2, 1) \). \( \B \in M_2(\nC) \), with \( b_{12} = 1 + i \) and \( b_{21} = 0 \). \( \C \in M_3(\nF_2) \); every entry is \( 0 \) or \( 1 \). \( \D \in M_1(\nR) \) is the degenerate case, a \( 1 \times 1 \) matrix. It behaves exactly like the number \( 5 \), and \( 1 \times 1 \) matrices are how numbers will appear inside matrix formulas. Finally \( e_{11} = 3 \), \( e_{12} = 5 \), \( e_{21} = 4 \), \( e_{22} = 6 \), so \( \E = \begin{pmatrix} 3 & 5 \\ 4 & 6 \end{pmatrix} \). Swapping the roles of \( i \) and \( j \) would give a different matrix, which is why the order "row, column" matters.
 :::
 
 ## Special matrices
@@ -72,7 +72,7 @@ The **identity matrix** \( \I_n \in M_n(F) \) has entries
 That is, \( 1 \) on the main diagonal and \( 0 \) elsewhere. We write \( \I \) when the size is clear. The symbol \( \delta_{ij} \) is the **Kronecker delta**.
 :::
 
-The columns of \( \I_n \) are exactly \( \e_1, \dots, \e_n \).
+The columns of \( \I_n \) are exactly \( \cvec{e}_1, \dots, \cvec{e}_n \).
 
 ::: {#def-diagonal-matrix}
 [Diagonal matrix]
@@ -188,7 +188,7 @@ Suppose new variables \( y_1, y_2 \) are given in terms of \( x_1, x_2 \), and \
   \qquad\qquad
   \begin{aligned} z_1 &= y_1 + 2y_2 \\ z_2 &= 3y_1 - y_2 \end{aligned}
 \]
-Record each substitution by its table of coefficients: \( \B = \begin{pmatrix} 2 & 1 \\ 1 & 4 \end{pmatrix} \) for \( \y \) in terms of \( \x \), and \( \A = \begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix} \) for \( \z \) in terms of \( \y \). Substituting,
+Record each substitution by its table of coefficients: \( \B = \begin{pmatrix} 2 & 1 \\ 1 & 4 \end{pmatrix} \) for \( \cvec{y} \) in terms of \( \cvec{x} \), and \( \A = \begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix} \) for \( \cvec{z} \) in terms of \( \cvec{y} \). Substituting,
 \[
   \begin{aligned}
   z_1 &= (2x_1 + x_2) + 2(x_1 + 4x_2) \\
@@ -197,7 +197,7 @@ Record each substitution by its table of coefficients: \( \B = \begin{pmatrix} 2
   &= (3 \cdot 2 + (-1) \cdot 1)x_1 + (3 \cdot 1 + (-1) \cdot 4)x_2 = 5x_1 - x_2 .
   \end{aligned}
 \]
-So \( \z \) in terms of \( \x \) has coefficient table \( \begin{pmatrix} 4 & 9 \\ 5 & -1 \end{pmatrix} \). Look at how each entry arose: the coefficient of \( x_k \) in \( z_i \) is \( a_{i1} b_{1k} + a_{i2} b_{2k} \), row \( i \) of \( \A \) against column \( k \) of \( \B \). The entrywise product \( \begin{pmatrix} 2 & 2 \\ 3 & -4 \end{pmatrix} \) has nothing to do with the substitution. This forces the definition.
+So \( \cvec{z} \) in terms of \( \cvec{x} \) has coefficient table \( \begin{pmatrix} 4 & 9 \\ 5 & -1 \end{pmatrix} \). Look at how each entry arose: the coefficient of \( x_k \) in \( z_i \) is \( a_{i1} b_{1k} + a_{i2} b_{2k} \), row \( i \) of \( \A \) against column \( k \) of \( \B \). The entrywise product \( \begin{pmatrix} 2 & 2 \\ 3 & -4 \end{pmatrix} \) has nothing to do with the substitution. This forces the definition.
 
 *To multiply matrices, run each row of the first against each column of the second: the product of two matrices is the table of the combined substitution.*
 
@@ -216,7 +216,7 @@ In words: to get the \( (i, k) \)-entry of \( \A\B \), walk along row \( i \) of
   \underset{m \times n}{\A} \; \underset{n \times p}{\B} = \underset{m \times p}{\A\B} .
 \]
 
-In particular, for \( \A \in M_{m \times n}(F) \) and a column \( \x \in F^n \), the product \( \A\x \in F^m \) is defined, with \( i \)-th entry \( a_{i1} x_1 + \dots + a_{in} x_n \). A system of \( m \) linear equations in \( n \) unknowns is therefore a single equation \( \A\x = \b \).
+In particular, for \( \A \in M_{m \times n}(F) \) and a column \( \cvec{x} \in F^n \), the product \( \A\cvec{x} \in F^m \) is defined, with \( i \)-th entry \( a_{i1} x_1 + \dots + a_{in} x_n \). A system of \( m \) linear equations in \( n \) unknowns is therefore a single equation \( \A\cvec{x} = \cvec{b} \).
 
 ::: {#exm-matrix-multiplication}
 [A product of square matrices]
@@ -262,39 +262,39 @@ The entry formula is how one computes a product by hand, but it hides the struct
 ::: {#thm-three-views-of-product}
 [Three views of a product]
 
-Let \( \A \in M_{m \times n}(F) \) and \( \B \in M_{n \times p}(F) \), and write \( \B = \begin{pmatrix} \b_1 & \cdots & \b_p \end{pmatrix} \) with columns \( \b_k \in F^n \). Then:
+Let \( \A \in M_{m \times n}(F) \) and \( \B \in M_{n \times p}(F) \), and write \( \B = \begin{pmatrix} \cvec{b}_1 & \cdots & \cvec{b}_p \end{pmatrix} \) with columns \( \cvec{b}_k \in F^n \). Then:
 
 1. **(Entries)** \( (\A\B)_{ik} = \sum_{j=1}^{n} a_{ij} b_{jk} \) for all \( i, k \);
-2. **(Columns)** the \( k \)-th column of \( \A\B \) is \( \A\b_k \), that is,
+2. **(Columns)** the \( k \)-th column of \( \A\B \) is \( \A\cvec{b}_k \), that is,
 \[
-  \A\B = \begin{pmatrix} \A\b_1 & \A\b_2 & \cdots & \A\b_p \end{pmatrix};
+  \A\B = \begin{pmatrix} \A\cvec{b}_1 & \A\cvec{b}_2 & \cdots & \A\cvec{b}_p \end{pmatrix};
 \]
 3. **(Rows)** the \( i \)-th row of \( \A\B \) is \( (\text{row } i \text{ of } \A)\, \B \).
 :::
 
 ::: {.proof}
-Part 1 is @def-matrix-multiplication. For part 2, fix \( k \). The column \( \b_k \) has entries \( b_{1k}, \dots, b_{nk} \), so by @def-matrix-multiplication the \( i \)-th entry of \( \A\b_k \in F^m \) is \( \sum_{j=1}^{n} a_{ij} b_{jk} \). By part 1 this is \( (\A\B)_{ik} \), the \( i \)-th entry of the \( k \)-th column of \( \A\B \). Hence the \( k \)-th column of \( \A\B \) is \( \A\b_k \).
+Part 1 is @def-matrix-multiplication. For part 2, fix \( k \). The column \( \cvec{b}_k \) has entries \( b_{1k}, \dots, b_{nk} \), so by @def-matrix-multiplication the \( i \)-th entry of \( \A\cvec{b}_k \in F^m \) is \( \sum_{j=1}^{n} a_{ij} b_{jk} \). By part 1 this is \( (\A\B)_{ik} \), the \( i \)-th entry of the \( k \)-th column of \( \A\B \). Hence the \( k \)-th column of \( \A\B \) is \( \A\cvec{b}_k \).
 
-For part 3, fix \( i \), and let \( \mathbf{r} = \begin{pmatrix} a_{i1} & \cdots & a_{in} \end{pmatrix} \) be row \( i \) of \( \A \). Then \( \mathbf{r} \B \) is a \( 1 \times p \) matrix whose \( k \)-th entry is \( \sum_{j=1}^{n} a_{ij} b_{jk} = (\A\B)_{ik} \), again by @def-matrix-multiplication. This is the \( k \)-th entry of row \( i \) of \( \A\B \). This proves the theorem.
+For part 3, fix \( i \), and let \( \cvec{r} = \begin{pmatrix} a_{i1} & \cdots & a_{in} \end{pmatrix} \) be row \( i \) of \( \A \). Then \( \cvec{r} \B \) is a \( 1 \times p \) matrix whose \( k \)-th entry is \( \sum_{j=1}^{n} a_{ij} b_{jk} = (\A\B)_{ik} \), again by @def-matrix-multiplication. This is the \( k \)-th entry of row \( i \) of \( \A\B \). This proves the theorem.
 :::
 
-The column view reduces every matrix product to products \( \A\x \) of a matrix with a single column. So it pays to understand \( \A\x \) well, and here is the fact to understand:
+The column view reduces every matrix product to products \( \A\cvec{x} \) of a matrix with a single column. So it pays to understand \( \A\cvec{x} \) well, and here is the fact to understand:
 
 ::: {#thm-matrix-times-vector-columns}
-[\( \A\x \) is a combination of the columns of \( \A \)]
+[\( \A\cvec{x} \) is a combination of the columns of \( \A \)]
 
-Let \( \A = \begin{pmatrix} \a_1 & \cdots & \a_n \end{pmatrix} \in M_{m \times n}(F) \) with columns \( \a_j \in F^m \), and let \( \x = (x_1, \dots, x_n) \in F^n \). Then
+Let \( \A = \begin{pmatrix} \cvec{a}_1 & \cdots & \cvec{a}_n \end{pmatrix} \in M_{m \times n}(F) \) with columns \( \cvec{a}_j \in F^m \), and let \( \cvec{x} = (x_1, \dots, x_n) \in F^n \). Then
 \[
-  \A\x = x_1 \a_1 + x_2 \a_2 + \dots + x_n \a_n .
+  \A\cvec{x} = x_1 \cvec{a}_1 + x_2 \cvec{a}_2 + \dots + x_n \cvec{a}_n .
 \]
-In particular \( \A\e_j = \a_j \) for each \( j \). Similarly, if \( \mathbf{r}_1, \dots, \mathbf{r}_m \) are the rows of \( \A \) and \( \y = \begin{pmatrix} y_1 & \cdots & y_m \end{pmatrix} \) is a row vector, then \( \y \A = y_1 \mathbf{r}_1 + \dots + y_m \mathbf{r}_m \).
+In particular \( \A\cvec{e}_j = \cvec{a}_j \) for each \( j \). Similarly, if \( \cvec{r}_1, \dots, \cvec{r}_m \) are the rows of \( \A \) and \( \cvec{y} = \begin{pmatrix} y_1 & \cdots & y_m \end{pmatrix} \) is a row vector, then \( \cvec{y} \A = y_1 \cvec{r}_1 + \dots + y_m \cvec{r}_m \).
 :::
 
 ::: {.proof}
-Both sides are in \( F^m \), so we compare \( i \)-th entries. By @def-matrix-multiplication, the \( i \)-th entry of \( \A\x \) is \( \sum_{j=1}^{n} a_{ij} x_j \). On the right, the \( i \)-th entry of \( x_j \a_j \) is \( x_j a_{ij} \) by @def-scalar-multiplication, so by @def-matrix-addition the \( i \)-th entry of \( \sum_j x_j \a_j \) is \( \sum_{j=1}^{n} x_j a_{ij} \). These agree because multiplication in \( F \) is commutative. Taking \( \x = \e_j \), whose only non-zero entry is \( x_j = 1 \), gives \( \A\e_j = \a_j \). The statement for rows follows in the same way, comparing the \( k \)-th entries \( \sum_{i} y_i a_{ik} \). This proves the theorem.
+Both sides are in \( F^m \), so we compare \( i \)-th entries. By @def-matrix-multiplication, the \( i \)-th entry of \( \A\cvec{x} \) is \( \sum_{j=1}^{n} a_{ij} x_j \). On the right, the \( i \)-th entry of \( x_j \cvec{a}_j \) is \( x_j a_{ij} \) by @def-scalar-multiplication, so by @def-matrix-addition the \( i \)-th entry of \( \sum_j x_j \cvec{a}_j \) is \( \sum_{j=1}^{n} x_j a_{ij} \). These agree because multiplication in \( F \) is commutative. Taking \( \cvec{x} = \cvec{e}_j \), whose only non-zero entry is \( x_j = 1 \), gives \( \A\cvec{e}_j = \cvec{a}_j \). The statement for rows follows in the same way, comparing the \( k \)-th entries \( \sum_{i} y_i a_{ik} \). This proves the theorem.
 :::
 
-Read the formula as a sentence: **the entries of \( \x \) are the weights, and the columns of \( \A \) are what gets weighted.** So \( \A\x = \b \) has a solution exactly when \( \b \) can be built from the columns of \( \A \). This single observation drives much of Chapters 2 and 3. Combined with @thm-three-views-of-product, it also says that **every column of \( \A\B \) is a combination of the columns of \( \A \)**, with weights taken from the corresponding column of \( \B \), and **every row of \( \A\B \) is a combination of the rows of \( \B \)**.
+Read the formula as a sentence: **the entries of \( \cvec{x} \) are the weights, and the columns of \( \A \) are what gets weighted.** So \( \A\cvec{x} = \cvec{b} \) has a solution exactly when \( \cvec{b} \) can be built from the columns of \( \A \). This single observation drives much of Chapters 2 and 3. Combined with @thm-three-views-of-product, it also says that **every column of \( \A\B \) is a combination of the columns of \( \A \)**, with weights taken from the corresponding column of \( \B \), and **every row of \( \A\B \) is a combination of the rows of \( \B \)**.
 
 ::: {#exm-three-views}
 [One product, three ways]
@@ -303,17 +303,17 @@ Let
 \[
   \A = \begin{pmatrix} 1 & 2 \\ 3 & -1 \\ 0 & 4 \end{pmatrix} \in M_{3 \times 2}(\nR), \qquad
   \B = \begin{pmatrix} 2 & 1 \\ -1 & 1 \end{pmatrix} \in M_2(\nR), \qquad
-  \x = \begin{pmatrix} 2 \\ -1 \end{pmatrix}.
+  \cvec{x} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}.
 \]
-Compute \( \A\x \) as a combination of the columns of \( \A \). Then compute \( \A\B \) by columns, check one row by the row view, and check one entry by the entry formula.
+Compute \( \A\cvec{x} \) as a combination of the columns of \( \A \). Then compute \( \A\B \) by columns, check one row by the row view, and check one entry by the entry formula.
 :::
 
 ::: {.solution}
-The columns of \( \A \) are \( \a_1 = (1, 3, 0) \) and \( \a_2 = (2, -1, 4) \). By @thm-matrix-times-vector-columns,
+The columns of \( \A \) are \( \cvec{a}_1 = (1, 3, 0) \) and \( \cvec{a}_2 = (2, -1, 4) \). By @thm-matrix-times-vector-columns,
 \[
-  \A\x = 2\a_1 - \a_2 = \begin{pmatrix} 2 \\ 6 \\ 0 \end{pmatrix} - \begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix} = \begin{pmatrix} 0 \\ 7 \\ -4 \end{pmatrix}.
+  \A\cvec{x} = 2\cvec{a}_1 - \cvec{a}_2 = \begin{pmatrix} 2 \\ 6 \\ 0 \end{pmatrix} - \begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix} = \begin{pmatrix} 0 \\ 7 \\ -4 \end{pmatrix}.
 \]
-**Columns.** The first column of \( \B \) is \( \b_1 = (2, -1) = \x \), so the first column of \( \A\B \) is \( \A\b_1 = (0, 7, -4) \), just computed. The second column is \( \b_2 = (1, 1) \), so \( \A\b_2 = \a_1 + \a_2 = (3, 2, 4) \). Hence
+**Columns.** The first column of \( \B \) is \( \cvec{b}_1 = (2, -1) = \cvec{x} \), so the first column of \( \A\B \) is \( \A\cvec{b}_1 = (0, 7, -4) \), just computed. The second column is \( \cvec{b}_2 = (1, 1) \), so \( \A\cvec{b}_2 = \cvec{a}_1 + \cvec{a}_2 = (3, 2, 4) \). Hence
 \[
   \A\B = \begin{pmatrix} 0 & 3 \\ 7 & 2 \\ -4 & 4 \end{pmatrix}.
 \]
@@ -329,7 +329,7 @@ Without multiplying out, what is the second column of \( \begin{pmatrix} 5 & -1 
 :::
 
 ::: {.solution}
-The second column of the right factor is \( \e_3 = (0, 0, 1) \). By @thm-three-views-of-product and @thm-matrix-times-vector-columns, the second column of the product is \( \A\e_3 \), the third column of the left factor: \( (7, 3) \).
+The second column of the right factor is \( \cvec{e}_3 = (0, 0, 1) \). By @thm-three-views-of-product and @thm-matrix-times-vector-columns, the second column of the product is \( \A\cvec{e}_3 \), the third column of the left factor: \( (7, 3) \).
 :::
 
 ## The rules of multiplication
@@ -391,7 +391,7 @@ So \( M_n(F) \) is not a field for \( n \ge 2 \), and "\( \A\B = 0 \) implies \(
 \[
   \A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}, \quad \B = \begin{pmatrix} 1 & 2 \\ 3 & 9 \end{pmatrix}, \quad \C = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix},
 \]
-we get \( \A\C = \B\C = \begin{pmatrix} 1 & 1 \\ 3 & 3 \end{pmatrix} \) although \( \A \neq \B \). By the column view, both columns of \( \C \) are \( \e_1 \), so \( \A\C \) and \( \B\C \) only see the first columns of \( \A \) and \( \B \), which agree. Canceling \( \C \) is legal only when \( \C \) is invertible, as we will see below.
+we get \( \A\C = \B\C = \begin{pmatrix} 1 & 1 \\ 3 & 3 \end{pmatrix} \) although \( \A \neq \B \). By the column view, both columns of \( \C \) are \( \cvec{e}_1 \), so \( \A\C \) and \( \B\C \) only see the first columns of \( \A \) and \( \B \), which agree. Canceling \( \C \) is legal only when \( \C \) is invertible, as we will see below.
 :::
 
 ::: {.check}
@@ -399,7 +399,7 @@ Find a non-zero \( \A \in M_2(\nR) \) with \( \A^2 = \A\A = 0 \).
 :::
 
 ::: {.solution}
-Take \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). By the column view, \( \A\e_1 = \0 \) and \( \A\e_2 = \e_1 \), so the columns of \( \A^2 \) are \( \A\0 = \0 \) and \( \A\e_1 = \0 \). Hence \( \A^2 = 0 \) although \( \A \neq 0 \). This small matrix is the source of a remarkable number of counterexamples in this book; it will reappear often.
+Take \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). By the column view, \( \A\cvec{e}_1 = \cvec{0} \) and \( \A\cvec{e}_2 = \cvec{e}_1 \), so the columns of \( \A^2 \) are \( \A\cvec{0} = \cvec{0} \) and \( \A\cvec{e}_1 = \cvec{0} \). Hence \( \A^2 = 0 \) although \( \A \neq 0 \). This small matrix is the source of a remarkable number of counterexamples in this book; it will reappear often.
 :::
 
 ## The transpose
@@ -533,9 +533,9 @@ It is tempting to conclude that the trace of a product ignores the order of **al
 
 ## Inverse matrices
 
-In a field we solve \( ax = b \) by multiplying by \( a^{-1} \), and this works exactly when \( a \neq 0 \). We would like to solve a system \( \A\x = \b \) the same way, by "dividing by \( \A \)". What should that mean, and for which \( \A \) is it possible?
+In a field we solve \( ax = b \) by multiplying by \( a^{-1} \), and this works exactly when \( a \neq 0 \). We would like to solve a system \( \A\cvec{x} = \cvec{b} \) the same way, by "dividing by \( \A \)". What should that mean, and for which \( \A \) is it possible?
 
-The naive answer, "every non-zero matrix", fails. Let \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \neq 0 \). For **any** \( \B \in M_2(F) \), the first column of \( \B\N \) is \( \B \) times the first column of \( \N \), that is \( \B\0 = \0 \), by @thm-three-views-of-product. The first column of \( \I_2 \) is \( \e_1 \neq \0 \), so \( \B\N \neq \I_2 \): no matrix undoes \( \N \) from the left. Dividing needs a genuine two-sided inverse, and not every non-zero matrix has one.
+The naive answer, "every non-zero matrix", fails. Let \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \neq 0 \). For **any** \( \B \in M_2(F) \), the first column of \( \B\N \) is \( \B \) times the first column of \( \N \), that is \( \B\cvec{0} = \cvec{0} \), by @thm-three-views-of-product. The first column of \( \I_2 \) is \( \cvec{e}_1 \neq \cvec{0} \), so \( \B\N \neq \I_2 \): no matrix undoes \( \N \) from the left. Dividing needs a genuine two-sided inverse, and not every non-zero matrix has one.
 
 *An invertible matrix is a square matrix whose effect can be undone by multiplying, on either side.*
 
@@ -564,7 +564,7 @@ Let \( \A, \B \in M_n(F) \).
 4. If \( \A \) is invertible, then so is \( \A\tp \), and \( (\A\tp)^{-1} = (\A^{-1})\tp \).
 5. If \( \A \) is invertible and \( c \in F \) is **non-zero**, then \( c\A \) is invertible, and \( (c\A)^{-1} = c^{-1} \A^{-1} \).
 6. **(Cancellation)** If \( \A \) is invertible, then \( \A\X = \A\Y \) implies \( \X = \Y \) for all \( \X, \Y \in M_{n \times p}(F) \), and \( \X\A = \Y\A \) implies \( \X = \Y \) for all \( \X, \Y \in M_{p \times n}(F) \).
-7. **(Solving)** If \( \A \) is invertible, then for every \( \b \in F^n \) the equation \( \A\x = \b \) has **exactly one** solution \( \x \in F^n \), namely \( \x = \A^{-1}\b \).
+7. **(Solving)** If \( \A \) is invertible, then for every \( \cvec{b} \in F^n \) the equation \( \A\cvec{x} = \cvec{b} \) has **exactly one** solution \( \cvec{x} \in F^n \), namely \( \cvec{x} = \A^{-1}\cvec{b} \).
 :::
 
 ::: {.idea}
@@ -591,7 +591,7 @@ For 5, since \( c \neq 0 \), the inverse \( c^{-1} \) exists in \( F \). By @thm
 
 For 6, suppose \( \A\X = \A\Y \). Multiplying on the left by \( \A^{-1} \) and using associativity, \( \X = \I_n \X = (\A^{-1}\A)\X = \A^{-1}(\A\X) = \A^{-1}(\A\Y) = (\A^{-1}\A)\Y = \Y \). The statement for \( \X\A = \Y\A \) follows by multiplying on the right by \( \A^{-1} \).
 
-For 7, \( \x = \A^{-1}\b \) is a solution, since \( \A(\A^{-1}\b) = (\A\A^{-1})\b = \b \). If \( \x \) is any solution, then \( \A\x = \b = \A(\A^{-1}\b) \), and part 6 (with \( p = 1 \)) gives \( \x = \A^{-1}\b \). This proves the theorem.
+For 7, \( \cvec{x} = \A^{-1}\cvec{b} \) is a solution, since \( \A(\A^{-1}\cvec{b}) = (\A\A^{-1})\cvec{b} = \cvec{b} \). If \( \cvec{x} \) is any solution, then \( \A\cvec{x} = \cvec{b} = \A(\A^{-1}\cvec{b}) \), and part 6 (with \( p = 1 \)) gives \( \cvec{x} = \A^{-1}\cvec{b} \). This proves the theorem.
 :::
 
 Part 6 is the repair of the failed cancellation law from the warnings above: **you may cancel an invertible matrix**, on the side where it stands, and nothing else.
@@ -617,7 +617,7 @@ so \( \A^{-1} = \B \). (Where \( \B \) came from is explained by @thm-two-by-two
 For \( \U \) over \( \nF_2 \), \( \U^2 = \begin{pmatrix} 1 & 1 + 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \), since \( 1 + 1 = 0 \). So \( \U \) is its own inverse. Over \( \nR \) the same array would have inverse \( \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} \): the answer depends on the field.
 :::
 
-Now a non-example by minimal change. The matrix \( \diag(1, 2) \) is invertible, with inverse \( \diag(1, \frac12) \). Change the entry \( 2 \) to \( 0 \): \( \A = \diag(1, 0) \) is still diagonal and still non-zero. But for any \( \B \in M_2(F) \), the second column of \( \B\A \) is \( \B \) times the second column of \( \A \), which is \( \B\0 = \0 \), while the second column of \( \I_2 \) is \( \e_2 \). So \( \B\A \neq \I_2 \) for every \( \B \): the clause "**there exists** \( \B \) with ... \( \B\A = \I_n \)" fails, and \( \diag(1, 0) \) is singular. The same argument shows that any square matrix with a zero column is singular, and in particular so is every zero matrix \( 0_{n \times n} \).
+Now a non-example by minimal change. The matrix \( \diag(1, 2) \) is invertible, with inverse \( \diag(1, \frac12) \). Change the entry \( 2 \) to \( 0 \): \( \A = \diag(1, 0) \) is still diagonal and still non-zero. But for any \( \B \in M_2(F) \), the second column of \( \B\A \) is \( \B \) times the second column of \( \A \), which is \( \B\cvec{0} = \cvec{0} \), while the second column of \( \I_2 \) is \( \cvec{e}_2 \). So \( \B\A \neq \I_2 \) for every \( \B \): the clause "**there exists** \( \B \) with ... \( \B\A = \I_n \)" fails, and \( \diag(1, 0) \) is singular. The same argument shows that any square matrix with a zero column is singular, and in particular so is every zero matrix \( 0_{n \times n} \).
 
 Why does the definition insist on a **square** matrix and on **both** equations? For non-square matrices one-sided inverses can exist without the other side: with \( \C = \begin{pmatrix} 1 & 0 \end{pmatrix} \in M_{1 \times 2}(\nR) \) and \( \D = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \), we get \( \C\D = \begin{pmatrix} 1 \end{pmatrix} = \I_1 \) but \( \D\C = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \neq \I_2 \). Demanding both equations makes the inverse unique (part 1) and makes both cancellation laws (part 6) hold.
 
@@ -637,7 +637,7 @@ Let \( \A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in M_2(F) \). Then \( 
 :::
 
 ::: {.idea}
-Where does the formula come from? Try to kill the off-diagonal entries of \( \A \) by multiplying with a matrix built from its own entries. Swapping \( a \) and \( d \) and negating \( b \) and \( c \) gives \( \begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = (ad - bc) \I_2 \). If \( ad - bc \neq 0 \), divide by it. If \( ad - bc = 0 \), the same computation shows that \( \A \) sends a non-zero column to \( \0 \), and an invertible matrix cannot do that, since its inverse would have to send \( \0 \) back to a non-zero column.
+Where does the formula come from? Try to kill the off-diagonal entries of \( \A \) by multiplying with a matrix built from its own entries. Swapping \( a \) and \( d \) and negating \( b \) and \( c \) gives \( \begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = (ad - bc) \I_2 \). If \( ad - bc \neq 0 \), divide by it. If \( ad - bc = 0 \), the same computation shows that \( \A \) sends a non-zero column to \( \cvec{0} \), and an invertible matrix cannot do that, since its inverse would have to send \( \cvec{0} \) back to a non-zero column.
 :::
 
 ::: {.proof}
@@ -651,22 +651,22 @@ Write \( \Delta = ad - bc \) and \( \tilde \A = \begin{pmatrix} d & -b \\ -c & a
 
 (\( \impby \)) Suppose \( \Delta \neq 0 \), so \( \Delta^{-1} \) exists in \( F \). By @thm-matrix-multiplication-properties (scalars), \( \A(\Delta^{-1}\tilde \A) = \Delta^{-1}(\A\tilde \A) = \Delta^{-1}\Delta \I_2 = \I_2 \), and likewise \( (\Delta^{-1}\tilde \A)\A = \I_2 \). Hence \( \A \) is invertible with \( \A^{-1} = \Delta^{-1}\tilde \A \), which is the stated formula.
 
-(\( \imp \)) We prove the contrapositive. Suppose \( \Delta = 0 \). We first find \( \x \in F^2 \) with \( \x \neq \0 \) and \( \A\x = \0 \).
+(\( \imp \)) We prove the contrapositive. Suppose \( \Delta = 0 \). We first find \( \cvec{x} \in F^2 \) with \( \cvec{x} \neq \cvec{0} \) and \( \A\cvec{x} = \cvec{0} \).
 
-*Case 1.* \( \A = 0 \). Take \( \x = \e_1 \).
+*Case 1.* \( \A = 0 \). Take \( \cvec{x} = \cvec{e}_1 \).
 
-*Case 2.* \( c \neq 0 \) or \( d \neq 0 \). Take \( \x = (d, -c) \neq \0 \). Then \( \A\x = (ad - bc,\; cd - dc) = (\Delta, 0) = \0 \).
+*Case 2.* \( c \neq 0 \) or \( d \neq 0 \). Take \( \cvec{x} = (d, -c) \neq \cvec{0} \). Then \( \A\cvec{x} = (ad - bc,\; cd - dc) = (\Delta, 0) = \cvec{0} \).
 
-*Case 3.* \( c = d = 0 \) but \( a \neq 0 \) or \( b \neq 0 \). Take \( \x = (b, -a) \neq \0 \). Then \( \A\x = (ab - ba,\; cb - da) = (0, 0) = \0 \), since \( c = d = 0 \).
+*Case 3.* \( c = d = 0 \) but \( a \neq 0 \) or \( b \neq 0 \). Take \( \cvec{x} = (b, -a) \neq \cvec{0} \). Then \( \A\cvec{x} = (ab - ba,\; cb - da) = (0, 0) = \cvec{0} \), since \( c = d = 0 \).
 
 These cases cover every \( \A \). Now suppose, for a contradiction, that \( \A \) is invertible. Then by @thm-matrix-multiplication-properties,
 \[
-  \x = \I_2 \x = (\A^{-1}\A)\x = \A^{-1}(\A\x) = \A^{-1}\0 = \0 ,
+  \cvec{x} = \I_2 \cvec{x} = (\A^{-1}\A)\cvec{x} = \A^{-1}(\A\cvec{x}) = \A^{-1}\cvec{0} = \cvec{0} ,
 \]
-contradicting \( \x \neq \0 \). Hence \( \A \) is not invertible. This proves the theorem.
+contradicting \( \cvec{x} \neq \cvec{0} \). Hence \( \A \) is not invertible. This proves the theorem.
 :::
 
-The number \( ad - bc \) will return in Chapter 7 as the determinant of \( \A \). Here it arose from a single multiplication, and the proof used nothing beyond the field axioms, so the theorem holds over every field. For instance, \( \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix} \) has \( ad - bc = 6 - 5 = 1 \), which explains the inverse found in @exm-inverse-matrices; and \( \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} \) has \( ad - bc = 0 \), so it is singular, with \( \A(2, -1) = \0 \).
+The number \( ad - bc \) will return in Chapter 7 as the determinant of \( \A \). Here it arose from a single multiplication, and the proof used nothing beyond the field axioms, so the theorem holds over every field. For instance, \( \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix} \) has \( ad - bc = 6 - 5 = 1 \), which explains the inverse found in @exm-inverse-matrices; and \( \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} \) has \( ad - bc = 0 \), so it is singular, with \( \A(2, -1) = \cvec{0} \).
 
 ## Powers and polynomials of a matrix
 
@@ -813,7 +813,7 @@ In Chapter 3 we will see that every elementary row operation is multiplication o
 2. Define what it means for \( \A \in M_n(F) \) to be invertible.
 3. Determine whether the following statement is true: "if \( \A, \B \in M_n(F) \) and \( \A\B = 0 \), then \( \A = 0 \) or \( \B = 0 \)." Justify your answer.
 4. Determine whether the following statement is true: "\( (\A + \B)(\A - \B) = \A^2 - \B^2 \) for all \( \A, \B \in M_2(\nR) \)." Justify your answer.
-5. Let \( \A \in M_{3}(F) \) have columns \( \a_1, \a_2, \a_3 \). Express \( \A(2, 0, -1) \) and the second column of \( \A^2 \) in terms of the columns of \( \A \) and \( \A \) itself.
+5. Let \( \A \in M_{3}(F) \) have columns \( \cvec{a}_1, \cvec{a}_2, \cvec{a}_3 \). Express \( \A(2, 0, -1) \) and the second column of \( \A^2 \) in terms of the columns of \( \A \) and \( \A \) itself.
 :::
 :::
 
@@ -823,7 +823,7 @@ In Chapter 3 we will see that every elementary row operation is multiplication o
 2. \( \A \) is invertible if there exists \( \B \in M_n(F) \) with \( \A\B = \I_n \) **and** \( \B\A = \I_n \).
 3. False. \( \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = 0 \) with both factors non-zero.
 4. False. Expanding gives \( (\A + \B)(\A - \B) = \A^2 - \A\B + \B\A - \B^2 \), which differs from \( \A^2 - \B^2 \) unless \( \A\B = \B\A \). For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \), we have \( \A^2 = \B^2 = 0 \), but \( (\A + \B)(\A - \B) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} \neq 0 \).
-5. By @thm-matrix-times-vector-columns, \( \A(2, 0, -1) = 2\a_1 - \a_3 \). By @thm-three-views-of-product, the second column of \( \A^2 = \A\A \) is \( \A\a_2 \).
+5. By @thm-matrix-times-vector-columns, \( \A(2, 0, -1) = 2\cvec{a}_1 - \cvec{a}_3 \). By @thm-three-views-of-product, the second column of \( \A^2 = \A\A \) is \( \A\cvec{a}_2 \).
 :::
 :::
 
@@ -843,7 +843,7 @@ over \( \nR \).
 ::: {.enumerate options="label=(\alph*)"}
 1. Compute \( \A\B \) and \( \B\A \).
 2. Determine which of \( \A\C \) and \( \C\A \) is defined, and compute it.
-3. Compute \( \A\x \) for \( \x = (2, 0, -1) \) as a combination of the columns of \( \A \).
+3. Compute \( \A\cvec{x} \) for \( \cvec{x} = (2, 0, -1) \) as a combination of the columns of \( \A \).
 :::
 :::
 
@@ -860,7 +860,7 @@ For instance \( (\B\A)_{12} = 2 \cdot (-1) + 1 \cdot 3 = 1 \) and \( (\B\A)_{32}
 \[
   \C\A = \begin{pmatrix} 1 & -1 + 6 & 2 + 2 \\ 3 & -3 + 12 & 6 + 4 \end{pmatrix} = \begin{pmatrix} 1 & 5 & 4 \\ 3 & 9 & 10 \end{pmatrix}.
 \]
-3. By @thm-matrix-times-vector-columns, \( \A\x = 2\a_1 + 0\a_2 - \a_3 = 2(1, 0) - (2, 1) = (0, -1) \).
+3. By @thm-matrix-times-vector-columns, \( \A\cvec{x} = 2\cvec{a}_1 + 0\cvec{a}_2 - \cvec{a}_3 = 2(1, 0) - (2, 1) = (0, -1) \).
 :::
 :::
 
@@ -876,7 +876,7 @@ For instance \( (\B\A)_{12} = 2 \cdot (-1) + 1 \cdot 3 = 1 \) and \( (\B\A)_{32}
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
 1. From @exr-matrices-b1, \( \tr(\A\B) = 1 + 4 = 5 \) and \( \tr(\B\A) = 2 + (-1) + 4 = 5 \), as @thm-trace-properties predicts.
-2. By the column view, \( \B\C \) has columns \( \B\e_2 = \e_1 \) and \( \B\0 = \0 \), so \( \B\C = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \), and \( \A\B\C = \A(\B\C) = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \), with trace \( 1 \). Next, \( \B\A = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} \), so \( \B\A\C = \begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix} \), with trace \( 2 \). Hence \( \tr(\A\B\C) = 1 \neq 2 = \tr(\B\A\C) \). Finally \( \A\B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \C\A\B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} \), with trace \( 1 = \tr(\A\B\C) \), as the cyclic rule predicts.
+2. By the column view, \( \B\C \) has columns \( \B\cvec{e}_2 = \cvec{e}_1 \) and \( \B\cvec{0} = \cvec{0} \), so \( \B\C = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \), and \( \A\B\C = \A(\B\C) = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \), with trace \( 1 \). Next, \( \B\A = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} \), so \( \B\A\C = \begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix} \), with trace \( 2 \). Hence \( \tr(\A\B\C) = 1 \neq 2 = \tr(\B\A\C) \). Finally \( \A\B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \C\A\B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} \), with trace \( 1 = \tr(\A\B\C) \), as the cyclic rule predicts.
 :::
 :::
 
@@ -885,7 +885,7 @@ For instance \( (\B\A)_{12} = 2 \cdot (-1) + 1 \cdot 3 = 1 \) and \( (\B\A)_{32}
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find the inverse of \( \begin{pmatrix} 3 & 4 \\ 2 & 3 \end{pmatrix} \in M_2(\nR) \), and check both products.
-2. Show that \( \A = \begin{pmatrix} 2 & 6 \\ 1 & 3 \end{pmatrix} \) is not invertible by finding a non-zero \( \x \) with \( \A\x = \0 \).
+2. Show that \( \A = \begin{pmatrix} 2 & 6 \\ 1 & 3 \end{pmatrix} \) is not invertible by finding a non-zero \( \cvec{x} \) with \( \A\cvec{x} = \cvec{0} \).
 3. Find the inverse of \( \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \in M_2(\nF_5) \).
 4. For which \( t \in \nR \) is \( \begin{pmatrix} t & 2 \\ 2 & t \end{pmatrix} \) invertible?
 :::
@@ -894,7 +894,7 @@ For instance \( (\B\A)_{12} = 2 \cdot (-1) + 1 \cdot 3 = 1 \) and \( (\B\A)_{32}
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
 1. Here \( ad - bc = 9 - 8 = 1 \neq 0 \), so by @thm-two-by-two-inverse the inverse is \( \B = \begin{pmatrix} 3 & -4 \\ -2 & 3 \end{pmatrix} \). Check: \( \begin{pmatrix} 3 & 4 \\ 2 & 3 \end{pmatrix} \B = \begin{pmatrix} 9 - 8 & -12 + 12 \\ 6 - 6 & -8 + 9 \end{pmatrix} = \I_2 \) and \( \B \begin{pmatrix} 3 & 4 \\ 2 & 3 \end{pmatrix} = \begin{pmatrix} 9 - 8 & 12 - 12 \\ -6 + 6 & -8 + 9 \end{pmatrix} = \I_2 \).
-2. Here \( ad - bc = 6 - 6 = 0 \). Following the proof of @thm-two-by-two-inverse, take \( \x = (d, -c) = (3, -1) \neq \0 \). Then \( \A\x = (6 - 6, 3 - 3) = \0 \). If \( \A \) were invertible, then \( \x = \A^{-1}(\A\x) = \0 \), a contradiction. Hence \( \A \) is not invertible.
+2. Here \( ad - bc = 6 - 6 = 0 \). Following the proof of @thm-two-by-two-inverse, take \( \cvec{x} = (d, -c) = (3, -1) \neq \cvec{0} \). Then \( \A\cvec{x} = (6 - 6, 3 - 3) = \cvec{0} \). If \( \A \) were invertible, then \( \cvec{x} = \A^{-1}(\A\cvec{x}) = \cvec{0} \), a contradiction. Hence \( \A \) is not invertible.
 3. In \( \nF_5 \), \( ad - bc = 4 - 6 = -2 = 3 \neq 0 \), and \( 3^{-1} = 2 \) since \( 3 \cdot 2 = 6 = 1 \). By @thm-two-by-two-inverse the inverse is \( 2 \begin{pmatrix} 4 & -2 \\ -3 & 1 \end{pmatrix} = \begin{pmatrix} 8 & -4 \\ -6 & 2 \end{pmatrix} = \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix} \). Check: \( \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix} = \begin{pmatrix} 11 & 5 \\ 25 & 11 \end{pmatrix} = \I_2 \) and \( \begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix} \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} = \begin{pmatrix} 6 & 10 \\ 10 & 16 \end{pmatrix} = \I_2 \) in \( \nF_5 \).
 4. By @thm-two-by-two-inverse, it is invertible if and only if \( t^2 - 4 \neq 0 \), that is, \( t \neq 2 \) and \( t \neq -2 \).
 :::
@@ -956,7 +956,7 @@ Let \( F \) be a field.
   \V = \begin{pmatrix} a^{-1} & -b(ad)^{-1} & (be - cd)(adf)^{-1} \\ 0 & d^{-1} & -e(df)^{-1} \\ 0 & 0 & f^{-1} \end{pmatrix}
 \]
 is the inverse of \( \U \).
-3. Explain how the entries of \( \V \) can be found, column by column, by solving \( \U\v_k = \e_k \).
+3. Explain how the entries of \( \V \) can be found, column by column, by solving \( \U\cvec{v}_k = \cvec{e}_k \).
 :::
 
 *The general case, for all \( n \), follows from the methods of Chapter 3.*
@@ -984,7 +984,7 @@ Hence \( \U\V = \I_3 \). For \( \V\U \), again the diagonal entries are \( 1 \) 
   \end{aligned}
 \]
 using \( cd(ad)^{-1} = ca^{-1} \). Hence \( \V\U = \I_3 \), and \( \V = \U^{-1} \). Both products had to be checked, since we may not yet use that one implies the other.
-3. By @thm-three-views-of-product, \( \U\V = \I_3 \) says exactly that the columns \( \v_1, \v_2, \v_3 \) of \( \V \) satisfy \( \U\v_k = \e_k \). Because \( \U \) is upper triangular, each system can be solved from the bottom row up. For example, \( \U\v_3 = \e_3 \) reads \( f x_3 = 1 \), \( d x_2 + e x_3 = 0 \), \( a x_1 + b x_2 + c x_3 = 0 \), giving \( x_3 = f^{-1} \), then \( x_2 = -e(df)^{-1} \), then \( x_1 = (be - cd)(adf)^{-1} \), which is the third column of \( \V \). (This only finds a candidate satisfying \( \U\V = \I_3 \); the check \( \V\U = \I_3 \) in (b) is still needed.)
+3. By @thm-three-views-of-product, \( \U\V = \I_3 \) says exactly that the columns \( \cvec{v}_1, \cvec{v}_2, \cvec{v}_3 \) of \( \V \) satisfy \( \U\cvec{v}_k = \cvec{e}_k \). Because \( \U \) is upper triangular, each system can be solved from the bottom row up. For example, \( \U\cvec{v}_3 = \cvec{e}_3 \) reads \( f x_3 = 1 \), \( d x_2 + e x_3 = 0 \), \( a x_1 + b x_2 + c x_3 = 0 \), giving \( x_3 = f^{-1} \), then \( x_2 = -e(df)^{-1} \), then \( x_1 = (be - cd)(adf)^{-1} \), which is the third column of \( \V \). (This only finds a candidate satisfying \( \U\V = \I_3 \); the check \( \V\U = \I_3 \) in (b) is still needed.)
 :::
 :::
 
@@ -1001,7 +1001,7 @@ Let \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \in M_2(\nR) \).
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( \X = \begin{pmatrix} p & q \\ r & s \end{pmatrix} \). By the column view, \( \X\N = \begin{pmatrix} \X\0 & \X\e_1 \end{pmatrix} = \begin{pmatrix} 0 & p \\ 0 & r \end{pmatrix} \), and by the row view, \( \N\X \) has rows \( (\text{row } 2 \text{ of } \X) \) and \( \0 \): \( \N\X = \begin{pmatrix} r & s \\ 0 & 0 \end{pmatrix} \). Comparing entries, \( \X\N = \N\X \) if and only if \( r = 0 \) and \( p = s \), that is, \( \X = \begin{pmatrix} p & q \\ 0 & p \end{pmatrix} = p\I_2 + q\N \) with \( p, q \in \nR \) arbitrary.
+1. Let \( \X = \begin{pmatrix} p & q \\ r & s \end{pmatrix} \). By the column view, \( \X\N = \begin{pmatrix} \X\cvec{0} & \X\cvec{e}_1 \end{pmatrix} = \begin{pmatrix} 0 & p \\ 0 & r \end{pmatrix} \), and by the row view, \( \N\X \) has rows \( (\text{row } 2 \text{ of } \X) \) and \( \cvec{0} \): \( \N\X = \begin{pmatrix} r & s \\ 0 & 0 \end{pmatrix} \). Comparing entries, \( \X\N = \N\X \) if and only if \( r = 0 \) and \( p = s \), that is, \( \X = \begin{pmatrix} p & q \\ 0 & p \end{pmatrix} = p\I_2 + q\N \) with \( p, q \in \nR \) arbitrary.
 2. Every \( c\I_2 \) commutes with every \( \Y \), by @thm-matrix-multiplication-properties: \( (c\I_2)\Y = c\Y = \Y(c\I_2) \). Conversely, suppose \( \X\Y = \Y\X \) for every \( \Y \). Taking \( \Y = \N \), part (a) gives \( \X = \begin{pmatrix} p & q \\ 0 & p \end{pmatrix} \). Taking \( \Y = \N\tp = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \), we compute \( \X\N\tp = \begin{pmatrix} q & 0 \\ p & 0 \end{pmatrix} \) and \( \N\tp \X = \begin{pmatrix} 0 & 0 \\ p & q \end{pmatrix} \). Equality forces \( q = 0 \). Hence \( \X = p\I_2 \), as claimed.
 :::
 :::

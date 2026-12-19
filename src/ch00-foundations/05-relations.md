@@ -336,7 +336,7 @@ so \( a + b \equiv a' + b' \pmod n \), and \( [a + b] = [a' + b'] \) by the same
 In \( \nZ/4\nZ \), \( [3] + [2] = [5] = [1] \), since \( 5 - 1 = 4 \). Choosing other names gives the same answer, as it must: \( [7] + [-2] = [5] = [1] \).
 :::
 
-This is the same principle as @thm-well-defined-on-quotient, applied to a function of two variables. The same check (@exr-relations-b3) shows multiplication \( [a][b] \coloneqq [ab] \) is well defined. With these operations, \( \nZ/p\nZ \) for a prime \( p \) will become our first finite field later in this chapter, and the identical pattern, now with "\( \v \sim \w \) if \( \v - \w \in U \)", will build quotient vector spaces in Chapter 4.
+This is the same principle as @thm-well-defined-on-quotient, applied to a function of two variables. The same check (@exr-relations-b3) shows multiplication \( [a][b] \coloneqq [ab] \) is well defined. With these operations, \( \nZ/p\nZ \) for a prime \( p \) will become our first finite field later in this chapter, and the identical pattern, now with "\( \elem{v} \sim \elem{w} \) if \( \elem{v} - \elem{w} \in U \)", will build quotient vector spaces in Chapter 4.
 
 ::: {.warning}
 A rule written in terms of a representative is not automatically a function on classes. Define it, then check it. For example, "\( [a] \mapsto a \)" from \( \nZ/5\nZ \) to \( \nZ \) is not a function, because \( [0] = [5] \) would be sent to both \( 0 \) and \( 5 \). The check is not a formality: forgetting it is the most common error in any argument that uses quotients.

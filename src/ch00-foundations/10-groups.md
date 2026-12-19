@@ -159,7 +159,7 @@ For \( \sigma \), start at \( 1 \) and follow: \( 1 \mapsto 3 \mapsto 1 \), a lo
 :::
 
 ::: {.warning}
-**Mind the order.** \( \sigma\tau \) applies \( \tau \) first, exactly as for functions, and as for matrices: \( (\A\B)\x = \A(\B\x) \) applies \( \B \) first. Reading a product of cycles from left to right gives the wrong answer, as the two different products \( (1\ 3)(1\ 2) \neq (1\ 2)(1\ 3) \) above show.
+**Mind the order.** \( \sigma\tau \) applies \( \tau \) first, exactly as for functions, and as for matrices: \( (\A\B)\cvec{x} = \A(\B\cvec{x}) \) applies \( \B \) first. Reading a product of cycles from left to right gives the wrong answer, as the two different products \( (1\ 3)(1\ 2) \neq (1\ 2)(1\ 3) \) above show.
 :::
 
 ::: {.check}
