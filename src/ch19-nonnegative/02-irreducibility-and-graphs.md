@@ -22,10 +22,10 @@ Let \( n \ge 1 \) and \( \A = (a_{ij}) \in M_n(F) \).
 :::
 :::
 
-In words: (a) turns each non-zero entry into an arrow, and the arrow for \( a_{ij} \) points **from the column index to the row index**. That is the direction in which \( \A \) moves things: in \( \x \mapsto \A\x \), entry \( j \) of \( \x \) contributes \( a_{ij}x_j \) to entry \( i \) of the image, and in a column-stochastic chain \( a_{ij} \) is the probability of the move from \( j \) to \( i \). Clause (b) allows \( k = 0 \): the one-vertex list \( (j) \) is a walk of length \( 0 \) from \( j \) to itself, whatever the matrix. A walk may revisit vertices and use an edge several times; a path may not.
+In words: (a) turns each non-zero entry into an arrow, and the arrow for \( a_{ij} \) points **from the column index to the row index**. That is the direction in which \( \A \) moves things: in \( \cvec{x} \mapsto \A\cvec{x} \), entry \( j \) of \( \cvec{x} \) contributes \( a_{ij}x_j \) to entry \( i \) of the image, and in a column-stochastic chain \( a_{ij} \) is the probability of the move from \( j \) to \( i \). Clause (b) allows \( k = 0 \): the one-vertex list \( (j) \) is a walk of length \( 0 \) from \( j \) to itself, whatever the matrix. A walk may revisit vertices and use an edge several times; a path may not.
 
 ::: {.remark}
-Many books draw the arrow for \( a_{ij} \ne 0 \) from \( i \) to \( j \). The two graphs differ by reversing every edge, and nothing below depends on the choice except the wording "from \( j \) to \( i \)". We take the direction that matches \( \x_{k+1} = \A\x_k \) and the column-stochastic convention of Chapter 9 §11.
+Many books draw the arrow for \( a_{ij} \ne 0 \) from \( i \) to \( j \). The two graphs differ by reversing every edge, and nothing below depends on the choice except the wording "from \( j \) to \( i \)". We take the direction that matches \( \cvec{x}_{k+1} = \A\cvec{x}_k \) and the column-stochastic convention of Chapter 9 §11.
 :::
 
 Examples, simplest first.
@@ -151,9 +151,9 @@ Let \( \sigma \in S_n \) and \( \A \in M_n(F) \). Then \( (\P_\sigma\tp\A\P_\sig
 :::
 
 ::: {.proof}
-By @def-permutation-matrix, \( \P_\sigma\e_t = \e_{\sigma(t)} \). The \( (s, t) \) entry of a matrix \( \M \) is \( \e_s\tp\M\e_t \), so by @thm-transpose-properties,
+By @def-permutation-matrix, \( \P_\sigma\cvec{e}_t = \cvec{e}_{\sigma(t)} \). The \( (s, t) \) entry of a matrix \( \M \) is \( \cvec{e}_s\tp\M\cvec{e}_t \), so by @thm-transpose-properties,
 \[
-(\P_\sigma\tp\A\P_\sigma)_{st} = \e_s\tp\P_\sigma\tp\A\P_\sigma\e_t = (\P_\sigma\e_s)\tp\A(\P_\sigma\e_t) = \e_{\sigma(s)}\tp\A\,\e_{\sigma(t)} = a_{\sigma(s)\sigma(t)} .
+(\P_\sigma\tp\A\P_\sigma)_{st} = \cvec{e}_s\tp\P_\sigma\tp\A\P_\sigma\cvec{e}_t = (\P_\sigma\cvec{e}_s)\tp\A(\P_\sigma\cvec{e}_t) = \cvec{e}_{\sigma(s)}\tp\A\,\cvec{e}_{\sigma(t)} = a_{\sigma(s)\sigma(t)} .
 \]
 The statement about edges is the statement that one of these entries is non-zero exactly when the other is.
 :::
@@ -180,7 +180,7 @@ The zero block of @def-irreducible sits in the columns of the first \( k \) rela
 \( (\imp) \) Let \( \P \) and \( k \) be as in @def-irreducible (a). By @def-permutation-matrix, \( \P = \P_\sigma \) for some \( \sigma \in S_n \). Put \( S = \{\sigma(1), \dots, \sigma(k)\} \), which has \( k \) elements, so it is neither empty nor everything. If \( j \in S \) and \( i \notin S \), then \( j = \sigma(t) \) with \( t \le k \) and \( i = \sigma(s) \) with \( s > k \), and \( a_{ij} = (\P_\sigma\tp\A\P_\sigma)_{st} = 0 \) because \( (s, t) \) lies in the zero block.
 :::
 
-The condition says that the coordinate subspace \( \Span\{\e_j : j \in S\} \) is mapped into itself by \( \A \), since column \( j \) of \( \A \) is \( \A\e_j \) and its entries outside \( S \) vanish. So a reducible matrix is one with an invariant subspace spanned by some of the standard basis vectors, other than \( \{\0\} \) and \( F^n \), and @thm-invariant-subspace-matrix is the source of the block form.
+The condition says that the coordinate subspace \( \Span\{\cvec{e}_j : j \in S\} \) is mapped into itself by \( \A \), since column \( j \) of \( \A \) is \( \A\cvec{e}_j \) and its entries outside \( S \) vanish. So a reducible matrix is one with an invariant subspace spanned by some of the standard basis vectors, other than \( \{\cvec{0}\} \) and \( F^n \), and @thm-invariant-subspace-matrix is the source of the block form.
 
 Now some examples, simplest first.
 
@@ -209,7 +209,7 @@ Hence \( p_{\A}(x) = (x - 4)(x^2 - 8x - 5) \), and the eigenvalues are \( 4 \) a
 **Why this definition, and why every \( 1 \times 1 \) matrix is irreducible.** The block form is the matrix picture of an invariant coordinate subspace, and it is exactly what splits \( p_{\A} \) into two factors and lets the conclusions of Perron's theorem fail, as \( \I_2 \) shows. For \( n = 1 \) there is no room for two non-empty blocks, and a convention is needed. Some books call \( (0) \) reducible. We call every \( 1 \times 1 \) matrix irreducible because that is the choice that makes the two theorems below true with no exception: the graph of a \( 1 \times 1 \) matrix is always strongly connected, through the walk of length \( 0 \), and \( (\I + \A)^{1 - 1} = \I = (1) \) is always positive. The price is paid in §03: the irreducible matrix \( (0) \) has spectral radius \( 0 \), so the statement there that an irreducible non-negative matrix has \( \rho(\A) > 0 \) carries the hypothesis \( n \ge 2 \).
 
 ::: {.warning}
-**Irreducibility depends only on which entries are zero, never on their size.** For every \( t \ne 0 \), however small, \( \A_t = \begin{pmatrix} 1 & t \\ 1 & 1 \end{pmatrix} \) is irreducible, and for \( t > 0 \) its eigenvalues \( 1 \pm \sqrt t \) are distinct, with the positive eigenvector \( (\sqrt t, 1) \) for \( 1 + \sqrt t \). At \( t = 0 \) it is lower triangular, hence reducible, and \( 1 \) becomes a double eigenvalue with the eigenvector \( \e_2 \) only. An entry of \( 10^{-9} \) and an entry of \( 10^{9} \) count the same; an entry of \( 0 \) is different in kind. The property is not preserved by powers either: the swap is irreducible and its square is \( \I_2 \), which is not.
+**Irreducibility depends only on which entries are zero, never on their size.** For every \( t \ne 0 \), however small, \( \A_t = \begin{pmatrix} 1 & t \\ 1 & 1 \end{pmatrix} \) is irreducible, and for \( t > 0 \) its eigenvalues \( 1 \pm \sqrt t \) are distinct, with the positive eigenvector \( (\sqrt t, 1) \) for \( 1 + \sqrt t \). At \( t = 0 \) it is lower triangular, hence reducible, and \( 1 \) becomes a double eigenvalue with the eigenvector \( \cvec{e}_2 \) only. An entry of \( 10^{-9} \) and an entry of \( 10^{9} \) count the same; an entry of \( 0 \) is different in kind. The property is not preserved by powers either: the swap is irreducible and its square is \( \I_2 \), which is not.
 :::
 
 The first theorem says that irreducibility, defined through relabelings, is exactly strong connectivity of the graph.
@@ -310,7 +310,7 @@ Strong induction on \( n \): if \( \A \) is irreducible there is nothing to do, 
 \[
 \P_0\tp\A\P_0 = \begin{pmatrix} \B & \C \\ 0 & \D \end{pmatrix}, \qquad \B \in M_k(F),\ \D \in M_{n-k}(F) .
 \]
-Both sizes are less than \( n \), so by the induction hypothesis there are permutation matrices \( \Q_1 = \P_\alpha \) (\( \alpha \in S_k \)) and \( \Q_2 = \P_\beta \) (\( \beta \in S_{n-k} \)) such that \( \Q_1\tp\B\Q_1 \) and \( \Q_2\tp\D\Q_2 \) are block upper triangular with square irreducible diagonal blocks. The direct sum \( \Q = \Q_1 \oplus \Q_2 \) (@def-block-diagonal) is the permutation matrix \( \P_\gamma \) of the permutation \( \gamma \) with \( \gamma(t) = \alpha(t) \) for \( t \le k \) and \( \gamma(k + q) = k + \beta(q) \) for \( q \le n - k \), since its columns are \( \e_{\gamma(1)}, \dots, \e_{\gamma(n)} \). By @prp-block-transpose, \( \Q\tp = \Q_1\tp \oplus \Q_2\tp \), and by @thm-block-multiplication,
+Both sizes are less than \( n \), so by the induction hypothesis there are permutation matrices \( \Q_1 = \P_\alpha \) (\( \alpha \in S_k \)) and \( \Q_2 = \P_\beta \) (\( \beta \in S_{n-k} \)) such that \( \Q_1\tp\B\Q_1 \) and \( \Q_2\tp\D\Q_2 \) are block upper triangular with square irreducible diagonal blocks. The direct sum \( \Q = \Q_1 \oplus \Q_2 \) (@def-block-diagonal) is the permutation matrix \( \P_\gamma \) of the permutation \( \gamma \) with \( \gamma(t) = \alpha(t) \) for \( t \le k \) and \( \gamma(k + q) = k + \beta(q) \) for \( q \le n - k \), since its columns are \( \cvec{e}_{\gamma(1)}, \dots, \cvec{e}_{\gamma(n)} \). By @prp-block-transpose, \( \Q\tp = \Q_1\tp \oplus \Q_2\tp \), and by @thm-block-multiplication,
 \[
 \Q\tp\bigl(\P_0\tp\A\P_0\bigr)\Q = \begin{pmatrix} \Q_1\tp\B\Q_1 & \Q_1\tp\C\Q_2 \\ 0 & \Q_2\tp\D\Q_2 \end{pmatrix} .
 \]
@@ -452,7 +452,7 @@ The blocks \( (3) \) and \( \begin{psmallmatrix} 1 & 2 \\ 4 & 5 \end{psmallmatri
 :::: {#exr-irreducibility-and-graphs-c2}
 [C2: The exponent \( n - 1 \) is sharp]
 
-Let \( n \ge 2 \) and let \( \C_n \) be the cyclic permutation matrix with \( \C_n\e_j = \e_{j+1} \) for \( j < n \) and \( \C_n\e_n = \e_1 \).
+Let \( n \ge 2 \) and let \( \C_n \) be the cyclic permutation matrix with \( \C_n\cvec{e}_j = \cvec{e}_{j+1} \) for \( j < n \) and \( \C_n\cvec{e}_n = \cvec{e}_1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \C_n \) is irreducible, but that \( (\I + \C_n)^{n-2} \) is not positive.
@@ -469,21 +469,21 @@ Let \( n \ge 2 \) and let \( \C_n \) be the cyclic permutation matrix with \( \C
 :::: {#exr-irreducibility-and-graphs-c3}
 [C3: Irreducibility as growth of supports]
 
-Let \( n \ge 2 \) and \( \A \in M_n(\nR) \) with \( \A \ge 0 \). For \( \x \ge \0 \), call \( \{i : x_i > 0\} \) the **support** of \( \x \).
+Let \( n \ge 2 \) and \( \A \in M_n(\nR) \) with \( \A \ge 0 \). For \( \cvec{x} \ge \cvec{0} \), call \( \{i : x_i > 0\} \) the **support** of \( \cvec{x} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that the support of \( (\I + \A)\x \) is the support \( S \) of \( \x \) together with every vertex \( i \) for which there is an edge \( j \to i \) with \( j \in S \).
-2. Prove that \( \A \) is irreducible if and only if, for every \( \x \ge \0 \) with at least one zero entry and at least one positive entry, \( (\I + \A)\x \) has more positive entries than \( \x \).
-3. Deduce, without using walks, that \( (\I + \A)^{n-1}\x > \0 \) for every non-zero \( \x \ge \0 \) when \( \A \) is irreducible, and hence that \( (\I + \A)^{n-1} > 0 \).
+1. Prove that the support of \( (\I + \A)\cvec{x} \) is the support \( S \) of \( \cvec{x} \) together with every vertex \( i \) for which there is an edge \( j \to i \) with \( j \in S \).
+2. Prove that \( \A \) is irreducible if and only if, for every \( \cvec{x} \ge \cvec{0} \) with at least one zero entry and at least one positive entry, \( (\I + \A)\cvec{x} \) has more positive entries than \( \cvec{x} \).
+3. Deduce, without using walks, that \( (\I + \A)^{n-1}\cvec{x} > \cvec{0} \) for every non-zero \( \cvec{x} \ge \cvec{0} \) when \( \A \) is irreducible, and hence that \( (\I + \A)^{n-1} > 0 \).
 :::
 
 *Hint for (b): use @lem-reducible-closed-set.*
 ::::
 
 ::: {.solution}
-(a) \( ((\I + \A)\x)_i = x_i + \sum_j a_{ij}x_j \) is a sum of non-negative terms, so it is positive if and only if \( x_i > 0 \) or some \( a_{ij}x_j > 0 \), that is, \( i \in S \) or there is \( j \in S \) with \( a_{ij} > 0 \), which is an edge \( j \to i \).
+(a) \( ((\I + \A)\cvec{x})_i = x_i + \sum_j a_{ij}x_j \) is a sum of non-negative terms, so it is positive if and only if \( x_i > 0 \) or some \( a_{ij}x_j > 0 \), that is, \( i \in S \) or there is \( j \in S \) with \( a_{ij} > 0 \), which is an edge \( j \to i \).
 
-(b) Let \( \x \) be as stated, with support \( S \), which is neither empty nor everything. By (a), \( (\I + \A)\x \) has support containing \( S \), and strictly larger exactly when some edge goes from \( S \) to a vertex outside \( S \). \( (\imp) \) If \( \A \) is irreducible, @lem-reducible-closed-set says every such \( S \) has an exit, so the support grows. \( (\impby) \) If \( \A \) were reducible, take \( S \) with no exit from @lem-reducible-closed-set, and let \( \x \) have entry \( 1 \) on \( S \) and \( 0 \) elsewhere. Then \( (\I + \A)\x \) has support exactly \( S \), with the same number of positive entries, contradicting the hypothesis.
+(b) Let \( \cvec{x} \) be as stated, with support \( S \), which is neither empty nor everything. By (a), \( (\I + \A)\cvec{x} \) has support containing \( S \), and strictly larger exactly when some edge goes from \( S \) to a vertex outside \( S \). \( (\imp) \) If \( \A \) is irreducible, @lem-reducible-closed-set says every such \( S \) has an exit, so the support grows. \( (\impby) \) If \( \A \) were reducible, take \( S \) with no exit from @lem-reducible-closed-set, and let \( \cvec{x} \) have entry \( 1 \) on \( S \) and \( 0 \) elsewhere. Then \( (\I + \A)\cvec{x} \) has support exactly \( S \), with the same number of positive entries, contradicting the hypothesis.
 
-(c) Let \( \x \ge \0 \), \( \x \ne \0 \), and put \( \x_k = (\I + \A)^{k}\x \ge \0 \). By (a) the supports never shrink, and by (b) the support grows by at least one element at each step until it is everything. It starts with at least one element, so after at most \( n - 1 \) steps it has \( n \), and then stays so: \( \x_{n-1} > \0 \). Applying this to \( \x = \e_j \) shows that column \( j \) of \( (\I + \A)^{n-1} \) is positive, for every \( j \).
+(c) Let \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} \ne \cvec{0} \), and put \( \cvec{x}_k = (\I + \A)^{k}\cvec{x} \ge \cvec{0} \). By (a) the supports never shrink, and by (b) the support grows by at least one element at each step until it is everything. It starts with at least one element, so after at most \( n - 1 \) steps it has \( n \), and then stays so: \( \cvec{x}_{n-1} > \cvec{0} \). Applying this to \( \cvec{x} = \cvec{e}_j \) shows that column \( j \) of \( (\I + \A)^{n-1} \) is positive, for every \( j \).
 :::
