@@ -32,7 +32,7 @@ for all polynomials \( p, q \) in the space (in the node case, for all \( p, q \
 In the weight case both sides equal \( \int_a^b t\,p(t)q(t)w(t)\,\dd t \), and in the node case both sides equal \( \sum_{i=0}^{n} c_i\,p(c_i)q(c_i) \).
 :::
 
-The proof is one line, but the statement is not a triviality: multiplication by \( x \) moves from one slot to the other for free. That is exactly the identity \( \inner{T\u}{\v} = \inner{\u}{T\v} \) defining a **self-adjoint** operator (@def-self-adjoint), and it is the reason the recurrence below has three terms instead of \( k + 2 \).
+The proof is one line, but the statement is not a triviality: multiplication by \( x \) moves from one slot to the other for free. That is exactly the identity \( \inner{T\elem{u}}{\elem{v}} = \inner{\elem{u}}{T\elem{v}} \) defining a **self-adjoint** operator (@def-self-adjoint), and it is the reason the recurrence below has three terms instead of \( k + 2 \).
 
 ::: {.warning}
 **Multiplication by \( x \) is not an operator on \( \nR[x]_{\le n} \).** It raises degree, so it maps that space out of itself; on \( \nR[x] \) it is an operator, but there the space is infinite-dimensional, and @def-self-adjoint was stated for a finite-dimensional one. "Self-adjoint" is here a name for @prp-multiplication-by-x-symmetric, not a literal application of the definition. It is the identity, not the name, that the proofs use.
@@ -76,7 +76,7 @@ Existence is Gram–Schmidt, once we know the \( k \)-th output really has degre
 :::
 
 ::: {.proof}
-*Existence.* The list \( (1, x, \dots, x^k) \) is independent, so @thm-gram-schmidt applies and returns an orthonormal list \( (\e_0, \dots, \e_k) \) with \( \Span(\e_0, \dots, \e_j) = \Span(1, x, \dots, x^j) = \nR[x]_{\le j} \) for every \( j \le k \). Fix \( j \). Then \( \e_j \in \nR[x]_{\le j} \), and \( \e_j \notin \nR[x]_{\le j-1} = \Span(\e_0, \dots, \e_{j-1}) \), since an orthonormal list is independent (@thm-orthogonal-independent). Hence \( \deg \e_j = j \) exactly. Let \( a_j \ne 0 \) be its leading coefficient and put \( p_j = \e_j/a_j \), monic of degree \( j \). For \( q \in \nR[x]_{\le j-1} = \Span(\e_0, \dots, \e_{j-1}) \) we get \( \inner{p_j}{q} = 0 \) by orthogonality of the list.
+*Existence.* The list \( (1, x, \dots, x^k) \) is independent, so @thm-gram-schmidt applies and returns an orthonormal list \( (\elem{e}_0, \dots, \elem{e}_k) \) with \( \Span(\elem{e}_0, \dots, \elem{e}_j) = \Span(1, x, \dots, x^j) = \nR[x]_{\le j} \) for every \( j \le k \). Fix \( j \). Then \( \elem{e}_j \in \nR[x]_{\le j} \), and \( \elem{e}_j \notin \nR[x]_{\le j-1} = \Span(\elem{e}_0, \dots, \elem{e}_{j-1}) \), since an orthonormal list is independent (@thm-orthogonal-independent). Hence \( \deg \elem{e}_j = j \) exactly. Let \( a_j \ne 0 \) be its leading coefficient and put \( p_j = \elem{e}_j/a_j \), monic of degree \( j \). For \( q \in \nR[x]_{\le j-1} = \Span(\elem{e}_0, \dots, \elem{e}_{j-1}) \) we get \( \inner{p_j}{q} = 0 \) by orthogonality of the list.
 
 *Uniqueness.* Suppose \( p \) and \( p' \) are both monic of degree \( k \) and orthogonal to every element of \( \nR[x]_{\le k-1} \). Their leading terms cancel, so \( p - p' \in \nR[x]_{\le k-1} \). Therefore \( \inner{p - p'}{p - p'} = \inner{p}{p - p'} - \inner{p'}{p - p'} = 0 \), and positive definiteness gives \( p = p' \).
 
