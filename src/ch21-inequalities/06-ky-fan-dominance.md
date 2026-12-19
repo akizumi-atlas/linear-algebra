@@ -26,7 +26,7 @@ Let \( \A, \B \in M_{m \times n}(F) \) with \( F = \nR \) or \( \nC \), and let 
 ::: {.proof}
 (a) \( \imp \) (b). Let \( \uinorm{\cdot} \) be a unitarily invariant norm and let \( \Phi \) be its symmetric gauge, so that \( \uinorm{\M} = \Phi(\sigma(\M)) \) for every \( \M \) (@thm-von-neumann-correspondence). The vectors \( \sigma(\A) \) and \( \sigma(\B) \) have non-negative entries (@def-singular-values), so @thm-gauge-monotone-under-majorization (b) applies to the hypothesis \( \sigma(\A) \prec_w \sigma(\B) \) and gives \( \Phi(\sigma(\A)) \le \Phi(\sigma(\B)) \), which is \( \uinorm{\A} \le \uinorm{\B} \).
 
-(b) \( \imp \) (a). Fix \( k \in \{1, \dots, p\} \). Section 3's \( k \)-th Ky Fan gauge \( \Phi_k(\x) = \sum_{i\le k}\lvert x\rvert^{\downarrow}_i \) (@def-ky-fan-gauge) is a symmetric gauge function, so by @thm-von-neumann-correspondence
+(b) \( \imp \) (a). Fix \( k \in \{1, \dots, p\} \). Section 3's \( k \)-th Ky Fan gauge \( \Phi_k(\cvec{x}) = \sum_{i\le k}\lvert x\rvert^{\downarrow}_i \) (@def-ky-fan-gauge) is a symmetric gauge function, so by @thm-von-neumann-correspondence
 \[
 \uinorm{\M}_{(k)} \coloneqq \Phi_k(\sigma(\M)) = \sum_{i=1}^{k}\sigma_i(\M)
 \]
@@ -70,9 +70,9 @@ The singular values of the error \( \A - \A_k \) are the discarded \( \sigma_{k+
 :::
 
 ::: {.proof}
-**The error of the truncation.** Fix the singular value decomposition \( \A = \U\vSigma\V^{*} \) (@thm-svd) used to form \( \A_k = \sum_{i \le k}\sigma_i\u_i\v_i^{*} \) (@def-truncated-svd). Then
+**The error of the truncation.** Fix the singular value decomposition \( \A = \U\vSigma\V^{*} \) (@thm-svd) used to form \( \A_k = \sum_{i \le k}\sigma_i\cvec{u}_i\cvec{v}_i^{*} \) (@def-truncated-svd). Then
 \[
-\A - \A_k = \sum_{i > k}\sigma_i\u_i\v_i^{*} = \U\vSigma^{(k)}\V^{*} ,
+\A - \A_k = \sum_{i > k}\sigma_i\cvec{u}_i\cvec{v}_i^{*} = \U\vSigma^{(k)}\V^{*} ,
 \]
 where \( \vSigma^{(k)} \) is \( \vSigma \) with its first \( k \) diagonal entries replaced by \( 0 \). Since \( \U \) and \( \V \) are unitary, \( (\A - \A_k)^{*}(\A-\A_k) = \V(\vSigma^{(k)})^{*}\vSigma^{(k)}\V^{*} \) has eigenvalues \( \sigma_{k+1}^2, \dots, \sigma_p^2 \) together with zeros, so by @def-singular-values
 \[
@@ -133,17 +133,17 @@ The proof passes through a symmetric list of the form \( (z_1, \dots, z_q, 0, \d
 ::: {#lem-symmetric-list-top-sums}
 [Top Sums of a Symmetric List]
 
-Let \( z_1, \dots, z_q \) be real numbers, let \( r \ge 0 \) be an integer, and let \( \c \in \nR^{2q+r} \) be the list
+Let \( z_1, \dots, z_q \) be real numbers, let \( r \ge 0 \) be an integer, and let \( \cvec{c} \in \nR^{2q+r} \) be the list
 \[
-\c = \bigl(z_1, \dots, z_q,\ \underbrace{0, \dots, 0}_{r},\ -z_q, \dots, -z_1\bigr) .
+\cvec{c} = \bigl(z_1, \dots, z_q,\ \underbrace{0, \dots, 0}_{r},\ -z_q, \dots, -z_1\bigr) .
 \]
-Then for every \( k \le q \), the largest sum of \( k \) entries of \( \c \), which is the running total \( \sum_{j\le k}c^{\downarrow}_j \), equals the sum of the \( k \) largest of the numbers \( \lvert z_1\rvert, \dots, \lvert z_q\rvert \).
+Then for every \( k \le q \), the largest sum of \( k \) entries of \( \cvec{c} \), which is the running total \( \sum_{j\le k}c^{\downarrow}_j \), equals the sum of the \( k \) largest of the numbers \( \lvert z_1\rvert, \dots, \lvert z_q\rvert \).
 :::
 
 ::: {.proof}
-Fix \( k \le q \). Write \( S \) for the sum of the \( k \) largest of the \( \lvert z_i\rvert \). Since the largest sum of \( k \) entries of \( \c \) is obtained by taking the \( k \) largest entries, it is \( \sum_{j\le k}c^{\downarrow}_j \), and the two descriptions agree.
+Fix \( k \le q \). Write \( S \) for the sum of the \( k \) largest of the \( \lvert z_i\rvert \). Since the largest sum of \( k \) entries of \( \cvec{c} \) is obtained by taking the \( k \) largest entries, it is \( \sum_{j\le k}c^{\downarrow}_j \), and the two descriptions agree.
 
-\( (\ge) \) For each index \( i \), the number \( \lvert z_i\rvert \) is an entry of \( \c \): it is \( z_i \) in position \( i \) if \( z_i \ge 0 \), and \( -z_i \) in position \( 2q + r + 1 - i \) otherwise. Distinct indices \( i \) give distinct positions, so the \( k \) largest of the \( \lvert z_i\rvert \) occur at \( k \) distinct positions of \( \c \), and their sum \( S \) is one of the sums being maximized.
+\( (\ge) \) For each index \( i \), the number \( \lvert z_i\rvert \) is an entry of \( \cvec{c} \): it is \( z_i \) in position \( i \) if \( z_i \ge 0 \), and \( -z_i \) in position \( 2q + r + 1 - i \) otherwise. Distinct indices \( i \) give distinct positions, so the \( k \) largest of the \( \lvert z_i\rvert \) occur at \( k \) distinct positions of \( \cvec{c} \), and their sum \( S \) is one of the sums being maximized.
 
 \( (\le) \) Let \( k \) positions be given. The entries in the middle range contribute \( 0 \), and the remaining positions belong to at most \( k \) of the indices \( i \). For one such index, the chosen positions contribute \( z_i \), or \( -z_i \), or (if both are chosen) \( 0 \), hence at most \( \lvert z_i\rvert \) in every case. So the sum of the chosen entries is at most \( \sum_{i \in J}\lvert z_i\rvert \) for a set \( J \) of at most \( k \) indices, and since every \( \lvert z_i\rvert \ge 0 \) that is at most \( S \). This proves the lemma.
 :::
@@ -180,26 +180,26 @@ Write \( s_j = \sigma_j(\S - \U) \) for the numbers we must bound from below.
 
 **Step 3: dilate.** Let \( \cH(\cdot) \) be the Hermitian dilation of @prp-hermitian-dilation. Conjugate transposition is additive, so \( \cH(\S) - \cH(\U) = \cH(\S - \U) \), and all three are Hermitian matrices in \( M_{2n}(\nC) \). By @prp-hermitian-dilation, the eigenvalues of \( \cH(\M) \) are \( \pm\sigma_i(\M) \), and since the \( \sigma_i \) are non-negative and decreasing, the decreasing list is
 \[
-\vlambda(\cH(\M)) = \bigl(\sigma_1(\M), \dots, \sigma_n(\M), -\sigma_n(\M), \dots, -\sigma_1(\M)\bigr) .
+\cvec{\lambda}(\cH(\M)) = \bigl(\sigma_1(\M), \dots, \sigma_n(\M), -\sigma_n(\M), \dots, -\sigma_1(\M)\bigr) .
 \]
 Applied to \( \S \), to \( \U \) (all of whose singular values are \( 1 \)) and to \( \S - \U \), this gives the three lists
 \[
 \begin{aligned}
-\vlambda(\cH(\S)) &= (t_1, \dots, t_n, -t_n, \dots, -t_1), \\
-\vlambda(\cH(\U)) &= (1, \dots, 1, -1, \dots, -1), \\
-\vlambda(\cH(\S - \U)) &= (s_1, \dots, s_n, -s_n, \dots, -s_1) .
+\cvec{\lambda}(\cH(\S)) &= (t_1, \dots, t_n, -t_n, \dots, -t_1), \\
+\cvec{\lambda}(\cH(\U)) &= (1, \dots, 1, -1, \dots, -1), \\
+\cvec{\lambda}(\cH(\S - \U)) &= (s_1, \dots, s_n, -s_n, \dots, -s_1) .
 \end{aligned}
 \]
 
-**Step 4: apply Lidskii's theorem.** Chapter 17 §07 proved, in the remark following @thm-lidskii-inequality, that \( \vlambda(\X) - \vlambda(\Y) \prec \vlambda(\X - \Y) \) for Hermitian \( \X, \Y \). Applied to \( \X = \cH(\S) \) and \( \Y = \cH(\U) \),
+**Step 4: apply Lidskii's theorem.** Chapter 17 §07 proved, in the remark following @thm-lidskii-inequality, that \( \cvec{\lambda}(\X) - \cvec{\lambda}(\Y) \prec \cvec{\lambda}(\X - \Y) \) for Hermitian \( \X, \Y \). Applied to \( \X = \cH(\S) \) and \( \Y = \cH(\U) \),
 \[
-\vlambda(\cH(\S)) - \vlambda(\cH(\U)) \ \prec\ \vlambda(\cH(\S - \U)) .
+\cvec{\lambda}(\cH(\S)) - \cvec{\lambda}(\cH(\U)) \ \prec\ \cvec{\lambda}(\cH(\S - \U)) .
 \]
 By Step 3 the vector on the left is
 \[
-\d = \bigl(t_1 - 1, \dots, t_n - 1,\ -(t_n - 1), \dots, -(t_1 - 1)\bigr) \in \nR^{2n} ,
+\cvec{d} = \bigl(t_1 - 1, \dots, t_n - 1,\ -(t_n - 1), \dots, -(t_1 - 1)\bigr) \in \nR^{2n} ,
 \]
-which is the symmetric list of @lem-symmetric-list-top-sums with \( q = n \), \( r = 0 \) and \( z_i = t_i - 1 \). Fix \( k \le n \). By that lemma the \( k \)-th running total of \( \d^{\downarrow} \) is the sum of the \( k \) largest of the numbers \( \lvert t_i - 1\rvert \), which by Step 2 is \( \sum_{j\le k}\sigma_j(\S - \I) \). The right-hand list is decreasing with non-negative first half, so its \( k \)-th running total is \( \sum_{j\le k}s_j \). So (M1) of @def-majorization, at the index \( k \), reads
+which is the symmetric list of @lem-symmetric-list-top-sums with \( q = n \), \( r = 0 \) and \( z_i = t_i - 1 \). Fix \( k \le n \). By that lemma the \( k \)-th running total of \( \cvec{d}^{\downarrow} \) is the sum of the \( k \) largest of the numbers \( \lvert t_i - 1\rvert \), which by Step 2 is \( \sum_{j\le k}\sigma_j(\S - \I) \). The right-hand list is decreasing with non-negative first half, so its \( k \)-th running total is \( \sum_{j\le k}s_j \). So (M1) of @def-majorization, at the index \( k \), reads
 \[
 \sum_{j=1}^{k}\sigma_j(\S - \I) \ \le\ \sum_{j=1}^{k}\sigma_j(\S - \U) .
 \]
@@ -223,7 +223,7 @@ Let \( \A \in M_n(F) \) and let \( \P \in M_n(F) \) be an orthogonal projection.
 :::
 
 ::: {.proof}
-If \( \P = \0 \) the left side is \( \uinorm{\0} = 0 \le \uinorm{\A} \). Otherwise \( \P \) is Hermitian with eigenvalues in \( \{0, 1\} \), at least one of them equal to \( 1 \), so \( \norm{\P}_2 = 1 \) by @lem-hermitian-spectral-norm. Applying the two bounds of @prp-ui-norm-properties (b) in turn,
+If \( \P = \O \) the left side is \( \uinorm{\O} = 0 \le \uinorm{\A} \). Otherwise \( \P \) is Hermitian with eigenvalues in \( \{0, 1\} \), at least one of them equal to \( 1 \), so \( \norm{\P}_2 = 1 \) by @lem-hermitian-spectral-norm. Applying the two bounds of @prp-ui-norm-properties (b) in turn,
 \[
 \uinorm{\P\A\P} \le \norm{\P}_2\,\uinorm{\A\P} \le \norm{\P}_2\,\uinorm{\A}\,\norm{\P}_2 = \uinorm{\A} ,
 \]
@@ -235,10 +235,10 @@ And a negative result, about the subadditivity of singular values. Section 4 pro
 ::: {#exm-sum-not-majorization}
 [Weak majorization is the most that holds]
 
-Let \( \A = \diag(1, 0) \) and \( \B = \diag(-1, 0) \). Then \( \sigma(\A) = \sigma(\B) = (1, 0) \), so \( \sigma(\A) + \sigma(\B) = (2, 0) \), while \( \A + \B = \0 \) has \( \sigma(\A + \B) = (0,0) \). The totals are \( 0 \) and \( 2 \), so \( \sigma(\A+\B) \prec \sigma(\A) + \sigma(\B) \) is false, although the weak majorization holds with room to spare.
+Let \( \A = \diag(1, 0) \) and \( \B = \diag(-1, 0) \). Then \( \sigma(\A) = \sigma(\B) = (1, 0) \), so \( \sigma(\A) + \sigma(\B) = (2, 0) \), while \( \A + \B = \O \) has \( \sigma(\A + \B) = (0,0) \). The totals are \( 0 \) and \( 2 \), so \( \sigma(\A+\B) \prec \sigma(\A) + \sigma(\B) \) is false, although the weak majorization holds with room to spare.
 :::
 
-The failure is not an accident of the example. Take \( \B = -\A \) for any \( \A \ne \0 \): then \( \sigma(\B) = \sigma(\A) \), so the right-hand list has total \( 2\sum_i\sigma_i(\A) > 0 \), while \( \sigma(\A + \B) = \0 \) has total \( 0 \). Cancellation destroys singular value mass, and clause (M2) of @def-majorization — equal totals — therefore fails for every non-zero \( \A \). Weak majorization is the most @lem-singular-value-subadditive can assert.
+The failure is not an accident of the example. Take \( \B = -\A \) for any \( \A \ne \O \): then \( \sigma(\B) = \sigma(\A) \), so the right-hand list has total \( 2\sum_i\sigma_i(\A) > 0 \), while \( \sigma(\A + \B) = \cvec{0} \) has total \( 0 \). Cancellation destroys singular value mass, and clause (M2) of @def-majorization — equal totals — therefore fails for every non-zero \( \A \). Weak majorization is the most @lem-singular-value-subadditive can assert.
 
 ## Exercises
 
@@ -298,19 +298,19 @@ Let \( \A = \begin{psmallmatrix} 3 & 4 \\ 4 & -3\end{psmallmatrix} \). Compute \
 ::::
 
 ::: {.solution}
-\( \A\tp\A = \begin{psmallmatrix} 25 & 0 \\ 0 & 25\end{psmallmatrix} \), so \( \sigma(\A) = (5, 5) \). By @cor-eckart-young-ui the best rank-one approximation is \( \A_1 = 5\u_1\v_1^{*} \) for a singular value decomposition of \( \A \). One such decomposition is \( \A = \U\diag(5,5)\V\tp \) with \( \V = \I \) and \( \U = \A/5 \), which is orthogonal because \( \A\tp\A = 25\I \); it gives \( \u_1 = \tfrac15(3, 4) \), \( \v_1 = \e_1 \) and
+\( \A\tp\A = \begin{psmallmatrix} 25 & 0 \\ 0 & 25\end{psmallmatrix} \), so \( \sigma(\A) = (5, 5) \). By @cor-eckart-young-ui the best rank-one approximation is \( \A_1 = 5\cvec{u}_1\cvec{v}_1^{*} \) for a singular value decomposition of \( \A \). One such decomposition is \( \A = \U\diag(5,5)\V\tp \) with \( \V = \I \) and \( \U = \A/5 \), which is orthogonal because \( \A\tp\A = 25\I \); it gives \( \cvec{u}_1 = \tfrac15(3, 4) \), \( \cvec{v}_1 = \cvec{e}_1 \) and
 \[
 \A_1 = \begin{pmatrix} 3 & 0 \\ 4 & 0\end{pmatrix},
 \qquad
 \A - \A_1 = \begin{pmatrix} 0 & 4 \\ 0 & -3\end{pmatrix} .
 \]
-The error has singular values \( (\sigma_2, 0) = (5, 0) \), as @cor-eckart-young-ui predicts: spectral error \( 5 \), Frobenius error \( 5 \), trace-norm error \( 5 \). What is unusual is that \( \sigma_1 = \sigma_2 \), so the truncation is not unique: \( \A/5 \) is symmetric and orthogonal, and **every** unit vector is a right singular vector. Every rank-one matrix of the form \( 5\u\v^{*} \) arising from a singular value decomposition is a best approximation, and they are genuinely different matrices.
+The error has singular values \( (\sigma_2, 0) = (5, 0) \), as @cor-eckart-young-ui predicts: spectral error \( 5 \), Frobenius error \( 5 \), trace-norm error \( 5 \). What is unusual is that \( \sigma_1 = \sigma_2 \), so the truncation is not unique: \( \A/5 \) is symmetric and orthogonal, and **every** unit vector is a right singular vector. Every rank-one matrix of the form \( 5\cvec{u}\cvec{v}^{*} \) arising from a singular value decomposition is a best approximation, and they are genuinely different matrices.
 :::
 
 :::: {#exr-ky-fan-dominance-b3}
 [B3: A compression]
 
-Let \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 3\end{psmallmatrix} \) and let \( \P = \e_1\e_1\tp \). Compute \( \uinorm{\P\A\P} \) and \( \uinorm{\A} \) for the trace norm, and check @cor-compression-ui.
+Let \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 3\end{psmallmatrix} \) and let \( \P = \cvec{e}_1\cvec{e}_1\tp \). Compute \( \uinorm{\P\A\P} \) and \( \uinorm{\A} \) for the trace norm, and check @cor-compression-ui.
 ::::
 
 ::: {.solution}
@@ -343,7 +343,7 @@ Let \( \A \in M_n(\nC) \) be invertible with singular values \( \sigma_1 \ge \do
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \min\{\uinorm{\A - \B} : \B \in M_n(\nC) \text{ singular}\} = \Phi(\sigma_n, 0, \dots, 0) \).
-2. Deduce that this minimum equals \( \sigma_n\,\Phi(\e_1) \), and identify it for the spectral, Frobenius and trace norms.
+2. Deduce that this minimum equals \( \sigma_n\,\Phi(\cvec{e}_1) \), and identify it for the spectral, Frobenius and trace norms.
 :::
 
 *Hint: a matrix is singular exactly when its rank is at most \( n - 1 \).*
@@ -352,7 +352,7 @@ Let \( \A \in M_n(\nC) \) be invertible with singular values \( \sigma_1 \ge \do
 ::: {.solution}
 (a) By @thm-invertible-tfae-det (d), \( \B \) is singular if and only if \( \rank\B \le n-1 \). So the minimum is over the set appearing in @cor-eckart-young-ui with \( k = n-1 \), and that corollary gives the value \( \Phi(\sigma_{n}, 0, \dots, 0) \), attained at the truncation \( \A_{n-1} \), which is singular because its rank is \( n - 1 \).
 
-(b) The vector \( (\sigma_n, 0, \dots, 0) \) is \( \sigma_n\e_1 \), and \( \Phi \) is a norm, so \( \Phi(\sigma_n\e_1) = \sigma_n\Phi(\e_1) \) as \( \sigma_n > 0 \). For the spectral norm \( \Phi = \norm{\cdot}_\infty \) and \( \Phi(\e_1) = 1 \); for the Frobenius norm \( \Phi = \norm{\cdot}_2 \) and \( \Phi(\e_1) = 1 \); for the trace norm \( \Phi = \norm{\cdot}_1 \) and \( \Phi(\e_1) = 1 \). All three give \( \sigma_n \). This is not an accident: the normalization \( \Phi(\e_1) = 1 \) of Section 4 is exactly the condition that makes every unitarily invariant norm agree on rank-one matrices with one non-zero singular value.
+(b) The vector \( (\sigma_n, 0, \dots, 0) \) is \( \sigma_n\cvec{e}_1 \), and \( \Phi \) is a norm, so \( \Phi(\sigma_n\cvec{e}_1) = \sigma_n\Phi(\cvec{e}_1) \) as \( \sigma_n > 0 \). For the spectral norm \( \Phi = \norm{\cdot}_\infty \) and \( \Phi(\cvec{e}_1) = 1 \); for the Frobenius norm \( \Phi = \norm{\cdot}_2 \) and \( \Phi(\cvec{e}_1) = 1 \); for the trace norm \( \Phi = \norm{\cdot}_1 \) and \( \Phi(\cvec{e}_1) = 1 \). All three give \( \sigma_n \). This is not an accident: the normalization \( \Phi(\cvec{e}_1) = 1 \) of Section 4 is exactly the condition that makes every unitarily invariant norm agree on rank-one matrices with one non-zero singular value.
 :::
 
 :::: {#exr-ky-fan-dominance-c3}

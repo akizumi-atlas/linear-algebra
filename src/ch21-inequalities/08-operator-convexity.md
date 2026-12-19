@@ -42,12 +42,12 @@ Write the spectral resolution \( \A = \sum_j\mu_j\P_j \) with distinct \( \mu_j 
 
 (a) The numbers \( \mu_j + s \) are distinct, and \( \A + s\I = \sum_j(\mu_j + s)\P_j \) by @thm-spectral-resolution (c) and (d). The \( \P_j \) are non-zero self-adjoint idempotents, pairwise annihilating and summing to \( \I \) (@thm-spectral-resolution (b), (c)), so this is the spectral resolution of \( \A + s\I \) by @thm-spectral-resolution-unique. Hence \( f(\A + s\I) = \sum_jf(\mu_j + s)\P_j = \sum_jg(\mu_j)\P_j = g(\A) \), using @def-function-of-normal-operator twice.
 
-(b) Put \( \Q_j = \U^{*}\P_j\U \). Each \( \Q_j \) is self-adjoint, \( \Q_j^2 = \U^{*}\P_j\U\U^{*}\P_j\U = \Q_j \), and \( \Q_i\Q_j = \0 \) for \( i \ne j \), all because \( \U\U^{*} = \I \); moreover \( \sum_j\Q_j = \U^{*}\I\U = \I \) and \( \Q_j \ne \0 \) since \( \U \) is invertible. Also \( \U^{*}\A\U = \sum_j\mu_j\Q_j \). So this is the spectral resolution of \( \U^{*}\A\U \) by @thm-spectral-resolution-unique, its distinct eigenvalues are the \( \mu_j \), and
+(b) Put \( \Q_j = \U^{*}\P_j\U \). Each \( \Q_j \) is self-adjoint, \( \Q_j^2 = \U^{*}\P_j\U\U^{*}\P_j\U = \Q_j \), and \( \Q_i\Q_j = \O \) for \( i \ne j \), all because \( \U\U^{*} = \I \); moreover \( \sum_j\Q_j = \U^{*}\I\U = \I \) and \( \Q_j \ne \O \) since \( \U \) is invertible. Also \( \U^{*}\A\U = \sum_j\mu_j\Q_j \). So this is the spectral resolution of \( \U^{*}\A\U \) by @thm-spectral-resolution-unique, its distinct eigenvalues are the \( \mu_j \), and
 \[
 f(\U^{*}\A\U) = \sum_jf(\mu_j)\Q_j = \U^{*}\Bigl(\sum_jf(\mu_j)\P_j\Bigr)\U = \U^{*}f(\A)\U .
 \]
 
-(c) Let \( \nu_1, \dots, \nu_r \) be the distinct elements of \( \spec(\A) \cup \spec(\B) \). For each \( \nu \), let \( \P_{\nu}^{\A} \) be the orthogonal projection onto \( E_{\nu}(\A) \), understood as \( \0 \) when \( \nu \notin \spec(\A) \), and likewise \( \P_{\nu}^{\B} \). A vector \( (\x, \y) \) satisfies \( (\A \oplus \B)(\x, \y) = \nu(\x, \y) \) exactly when \( \A\x = \nu\x \) and \( \B\y = \nu\y \), so \( E_{\nu}(\A \oplus \B) = E_{\nu}(\A) \oplus E_{\nu}(\B) \), whose orthogonal projection is \( \P_{\nu}^{\A} \oplus \P_{\nu}^{\B} \). Hence \( \spec(\A \oplus \B) = \{\nu_1, \dots, \nu_r\} \subseteq I \) and, by @def-function-of-normal-operator,
+(c) Let \( \nu_1, \dots, \nu_r \) be the distinct elements of \( \spec(\A) \cup \spec(\B) \). For each \( \nu \), let \( \P_{\nu}^{\A} \) be the orthogonal projection onto \( E_{\nu}(\A) \), understood as \( \O \) when \( \nu \notin \spec(\A) \), and likewise \( \P_{\nu}^{\B} \). A vector \( (\cvec{x}, \cvec{y}) \) satisfies \( (\A \oplus \B)(\cvec{x}, \cvec{y}) = \nu(\cvec{x}, \cvec{y}) \) exactly when \( \A\cvec{x} = \nu\cvec{x} \) and \( \B\cvec{y} = \nu\cvec{y} \), so \( E_{\nu}(\A \oplus \B) = E_{\nu}(\A) \oplus E_{\nu}(\B) \), whose orthogonal projection is \( \P_{\nu}^{\A} \oplus \P_{\nu}^{\B} \). Hence \( \spec(\A \oplus \B) = \{\nu_1, \dots, \nu_r\} \subseteq I \) and, by @def-function-of-normal-operator,
 \[
 f(\A \oplus \B) = \sum_{\nu}f(\nu)\bigl(\P^{\A}_{\nu} \oplus \P^{\B}_{\nu}\bigr) = f(\A) \oplus f(\B) .
 \]
@@ -73,7 +73,7 @@ Let \( f \) and \( g \) be operator convex on \( I \).
 \[
 D_h \coloneqq \theta h(\A) + (1-\theta)h(\B) - h(\C)
 \]
-satisfies \( D_{f + g} = D_f + D_g \) and \( D_{cf} = c\,D_f \). Both \( D_f \) and \( D_g \) are \( \succeq 0 \) by hypothesis, so for every \( \x \) the quadratic forms add and scale to something \( \ge 0 \), giving \( D_{f+g} \succeq 0 \) and \( D_{cf} \succeq 0 \). Adding an affine function changes nothing, since \( D_h = \0 \) for affine \( h \) by @prp-affine-operator-monotone.
+satisfies \( D_{f + g} = D_f + D_g \) and \( D_{cf} = c\,D_f \). Both \( D_f \) and \( D_g \) are \( \succeq 0 \) by hypothesis, so for every \( \cvec{x} \) the quadratic forms add and scale to something \( \ge 0 \), giving \( D_{f+g} \succeq 0 \) and \( D_{cf} \succeq 0 \). Adding an affine function changes nothing, since \( D_h = \O \) for affine \( h \) by @prp-affine-operator-monotone.
 
 (b) Let \( g(t) = f(t + s) \) and let \( \A, \B \) be Hermitian with spectra in \( I - s \). Then \( \A + s\I \) and \( \B + s\I \) have spectra in \( I \), and \( \theta(\A + s\I) + (1-\theta)(\B + s\I) = \C + s\I \). By @lem-functional-calculus-conjugation (a) applied three times,
 \[
@@ -108,12 +108,12 @@ Only (c) is new. For numbers, \( 1/t \) is convex because \( 1/t \) is the small
 is positive semidefinite.
 
 ::: {.proof}
-The inverse of a Hermitian invertible matrix is Hermitian, since \( (\G^{-1})^{*} = (\G^{*})^{-1} = \G^{-1} \), so \( \M_{\G} \) is Hermitian. Its corner \( \G \) is \( \succ 0 \), and its Schur complement is \( \M_{\G}/\G = \G^{-1} - \I_n\G^{-1}\I_n = \0 \succeq 0 \). By @thm-block-psd-schur (b), \( \M_{\G} \succeq 0 \).
+The inverse of a Hermitian invertible matrix is Hermitian, since \( (\G^{-1})^{*} = (\G^{*})^{-1} = \G^{-1} \), so \( \M_{\G} \) is Hermitian. Its corner \( \G \) is \( \succ 0 \), and its Schur complement is \( \M_{\G}/\G = \G^{-1} - \I_n\G^{-1}\I_n = \O \succeq 0 \). By @thm-block-psd-schur (b), \( \M_{\G} \succeq 0 \).
 :::
 
-Now let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( (0, \infty) \), so \( \A \succ 0 \) and \( \B \succ 0 \) by @thm-pd-characterizations (b), and let \( \theta \in [0, 1] \). Put \( \C = \theta\A + (1 - \theta)\B \). For \( \x \ne \0 \),
+Now let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( (0, \infty) \), so \( \A \succ 0 \) and \( \B \succ 0 \) by @thm-pd-characterizations (b), and let \( \theta \in [0, 1] \). Put \( \C = \theta\A + (1 - \theta)\B \). For \( \cvec{x} \ne \cvec{0} \),
 \[
-\inner{\C\x}{\x} = \theta\inner{\A\x}{\x} + (1-\theta)\inner{\B\x}{\x} > 0 ,
+\inner{\C\cvec{x}}{\cvec{x}} = \theta\inner{\A\cvec{x}}{\cvec{x}} + (1-\theta)\inner{\B\cvec{x}}{\cvec{x}} > 0 ,
 \]
 since both terms are \( \ge 0 \) and at least one coefficient is positive; hence \( \C \succ 0 \). By the Claim, \( \M_{\A} \succeq 0 \) and \( \M_{\B} \succeq 0 \), so their convex combination
 \[
@@ -155,9 +155,9 @@ Now compute. \( \A^3 = \A \). From \( \B^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2
 = 4(\A^3 + \B^3) - (\A + \B)^3
 = \begin{pmatrix} 22 & 18 \\ 18 & 14 \end{pmatrix} .
 \]
-Its determinant is \( 22 \cdot 14 - 18^2 = 308 - 324 = -16 < 0 \), so it is not positive semidefinite (@thm-psd-characterizations (e)). A witness needs no eigenvalues: with \( \x = (2, -3) \),
+Its determinant is \( 22 \cdot 14 - 18^2 = 308 - 324 = -16 < 0 \), so it is not positive semidefinite (@thm-psd-characterizations (e)). A witness needs no eigenvalues: with \( \cvec{x} = (2, -3) \),
 \[
-\x\tp\begin{pmatrix} 22 & 18 \\ 18 & 14 \end{pmatrix}\x = 4 \cdot 22 - 12 \cdot 18 + 9 \cdot 14 = 88 - 216 + 126 = -2 < 0 .
+\cvec{x}\tp\begin{pmatrix} 22 & 18 \\ 18 & 14 \end{pmatrix}\cvec{x} = 4 \cdot 22 - 12 \cdot 18 + 9 \cdot 14 = 88 - 216 + 126 = -2 < 0 .
 \]
 By @thm-functional-calculus-properties (a), \( t \mapsto t^3 \) sends a Hermitian matrix to its cube, so \( t^3 \) is not operator convex on \( [0, \infty) \). It is nevertheless convex there in the ordinary sense, since its second derivative \( 6t \) is \( \ge 0 \) (@thm-convex-second-derivative).
 :::
@@ -175,7 +175,7 @@ No. @prp-operator-convex-cone covers sums and non-negative multiples, never comp
 \[
 4\Bigl(\tfrac12(\A^4 + \B^4) - \bigl(\tfrac12(\A+\B)\bigr)^4\Bigr) = \begin{pmatrix} 41 & 30 \\ 30 & 21 \end{pmatrix} ,
 \]
-whose determinant is \( 861 - 900 = -39 < 0 \). A witness is \( \x = (3, -4) \), giving \( 9\cdot41 - 24\cdot30 + 16\cdot21 = -15 < 0 \).
+whose determinant is \( 861 - 900 = -39 < 0 \). A witness is \( \cvec{x} = (3, -4) \), giving \( 9\cdot41 - 24\cdot30 + 16\cdot21 = -15 < 0 \).
 :::
 
 ## Contractions and their dilations
@@ -187,10 +187,10 @@ The theorem this section is heading for compares \( f(\V^{*}\A\V) \) with \( \V^
 ::: {#def-matrix-contraction}
 [Contraction]
 
-Let \( \V \in M_{n \times m}(F) \). Then \( \V \) is a **contraction** if \( \V^{*}\V \preceq \I_m \), that is, if \( \norm{\V\x} \le \norm{\x} \) for every \( \x \in F^m \). It is an **isometry** if \( \V^{*}\V = \I_m \).
+Let \( \V \in M_{n \times m}(F) \). Then \( \V \) is a **contraction** if \( \V^{*}\V \preceq \I_m \), that is, if \( \norm{\V\cvec{x}} \le \norm{\cvec{x}} \) for every \( \cvec{x} \in F^m \). It is an **isometry** if \( \V^{*}\V = \I_m \).
 :::
 
-The word is overloaded: Chapter 15 §04 uses **contraction** for the pairing \( V^{*} \otimes V \to F \) (@def-contraction), which is a different object entirely, and the two never appear together. The two phrasings above agree because \( \inner{(\I_m - \V^{*}\V)\x}{\x} = \norm{\x}^2 - \norm{\V\x}^2 \). Examples: every unitary matrix; every orthogonal projection \( \P \), since \( \P^{*}\P = \P^2 = \P \preceq \I \) (@def-loewner-order); the matrix \( \tfrac12\I \); and any matrix whose columns are an orthonormal list, which is an isometry. A non-example by minimal change: \( 2\I \) fails, since \( \I - (2\I)^{*}(2\I) = -3\I \) is not positive semidefinite.
+The word is overloaded: Chapter 15 §04 uses **contraction** for the pairing \( V^{*} \otimes V \to F \) (@def-contraction), which is a different object entirely, and the two never appear together. The two phrasings above agree because \( \inner{(\I_m - \V^{*}\V)\cvec{x}}{\cvec{x}} = \norm{\cvec{x}}^2 - \norm{\V\cvec{x}}^2 \). Examples: every unitary matrix; every orthogonal projection \( \P \), since \( \P^{*}\P = \P^2 = \P \preceq \I \) (@def-loewner-order); the matrix \( \tfrac12\I \); and any matrix whose columns are an orthonormal list, which is an isometry. A non-example by minimal change: \( 2\I \) fails, since \( \I - (2\I)^{*}(2\I) = -3\I \) is not positive semidefinite.
 
 The key structural fact is that a contraction is always the corner of a unitary matrix of twice the size. This is the **dilation**, and it is how a statement about contractions gets converted into a statement about unitary conjugation, which the functional calculus understands.
 
@@ -213,11 +213,11 @@ Only one of the four block identities needs an idea: \( \V^{*}\D_2 = \D_1\V^{*} 
 :::
 
 ::: {.proof}
-Write \( \M = \I_m - \V^{*}\V \) and \( \N = \I_n - \V\V^{*} \). By hypothesis \( \M \succeq 0 \), which says \( \norm{\V\x} \le \norm{\x} \) for every \( \x \in F^m \). For \( \N \), fix \( \y \in F^n \) and put \( \z = \V^{*}\y \). Then, by Cauchy–Schwarz (@thm-cauchy-schwarz) and the contraction property applied to \( \z \),
+Write \( \M = \I_m - \V^{*}\V \) and \( \N = \I_n - \V\V^{*} \). By hypothesis \( \M \succeq 0 \), which says \( \norm{\V\cvec{x}} \le \norm{\cvec{x}} \) for every \( \cvec{x} \in F^m \). For \( \N \), fix \( \cvec{y} \in F^n \) and put \( \cvec{z} = \V^{*}\cvec{y} \). Then, by Cauchy–Schwarz (@thm-cauchy-schwarz) and the contraction property applied to \( \cvec{z} \),
 \[
-\norm{\z}^2 = \inner{\V\z}{\y} \ \le\ \norm{\V\z}\,\norm{\y} \ \le\ \norm{\z}\,\norm{\y} ,
+\norm{\cvec{z}}^2 = \inner{\V\cvec{z}}{\cvec{y}} \ \le\ \norm{\V\cvec{z}}\,\norm{\cvec{y}} \ \le\ \norm{\cvec{z}}\,\norm{\cvec{y}} ,
 \]
-the first equality because \( \inner{\V\z}{\y} = \y^{*}\V\V^{*}\y = \norm{\V^{*}\y}^2 \). If \( \z \ne \0 \) we may divide by \( \norm{\z} > 0 \) to get \( \norm{\V^{*}\y} \le \norm{\y} \), and if \( \z = \0 \) that inequality is immediate. Hence \( \inner{\N\y}{\y} = \norm{\y}^2 - \norm{\V^{*}\y}^2 \ge 0 \) for every \( \y \), so \( \N \succeq 0 \). Both square roots now exist and are Hermitian, by @thm-psd-square-root.
+the first equality because \( \inner{\V\cvec{z}}{\cvec{y}} = \cvec{y}^{*}\V\V^{*}\cvec{y} = \norm{\V^{*}\cvec{y}}^2 \). If \( \cvec{z} \ne \cvec{0} \) we may divide by \( \norm{\cvec{z}} > 0 \) to get \( \norm{\V^{*}\cvec{y}} \le \norm{\cvec{y}} \), and if \( \cvec{z} = \cvec{0} \) that inequality is immediate. Hence \( \inner{\N\cvec{y}}{\cvec{y}} = \norm{\cvec{y}}^2 - \norm{\V^{*}\cvec{y}}^2 \ge 0 \) for every \( \cvec{y} \), so \( \N \succeq 0 \). Both square roots now exist and are Hermitian, by @thm-psd-square-root.
 
 **Claim.** \( \V^{*}\N^{1/2} = \M^{1/2}\V^{*} \).
 
@@ -234,7 +234,7 @@ Taking adjoints in the claim, and using that \( \M^{1/2} \) and \( \N^{1/2} \) a
 &= \begin{pmatrix} \V^{*}\V + \D_1^2 & \V^{*}\D_2 - \D_1\V^{*} \\ \D_2\V - \V\D_1 & \D_2^2 + \V\V^{*}\end{pmatrix} .
 \end{aligned}
 \]
-The top-left block is \( \V^{*}\V + \M = \I_m \) and the bottom-right is \( \N + \V\V^{*} = \I_n \), both by the definition of \( \M \) and \( \N \). The top-right block is \( \0 \) by the Claim, and the bottom-left is \( \0 \) by its adjoint form. So \( \U^{*}\U = \I_{m+n} \), and since \( \U \) is square this makes \( \U \) unitary (@thm-invertible-tfae).
+The top-left block is \( \V^{*}\V + \M = \I_m \) and the bottom-right is \( \N + \V\V^{*} = \I_n \), both by the definition of \( \M \) and \( \N \). The top-right block is \( \O \) by the Claim, and the bottom-left is \( \O \) by its adjoint form. So \( \U^{*}\U = \I_{m+n} \), and since \( \U \) is square this makes \( \U \) unitary (@thm-invertible-tfae).
 :::
 
 ::: {.check}
@@ -265,19 +265,19 @@ In particular:
 :::
 
 ::: {.idea}
-Dilate. Once \( \V \) sits in the corner of a unitary \( \U \), the matrix \( \V^{*}\A\V \) sits in the corner of \( \U^{*}(\A \oplus \0)\U \), which is a unitary conjugate of \( \A \oplus \0 \) and therefore has the same spectrum. Conjugating a second time by the sign matrix \( \W = \I_m \oplus (-\I_n) \) flips the off-diagonal blocks, so **averaging the two conjugates deletes them**: the average is block diagonal, with \( \V^{*}\A\V \) in the corner. Operator convexity applied to that average, and then reading off the top-left block, is the whole proof. The term \( f(0)(\I - \V^{*}\V) \) is the residue of the zero block we padded with.
+Dilate. Once \( \V \) sits in the corner of a unitary \( \U \), the matrix \( \V^{*}\A\V \) sits in the corner of \( \U^{*}(\A \oplus \O)\U \), which is a unitary conjugate of \( \A \oplus \O \) and therefore has the same spectrum. Conjugating a second time by the sign matrix \( \W = \I_m \oplus (-\I_n) \) flips the off-diagonal blocks, so **averaging the two conjugates deletes them**: the average is block diagonal, with \( \V^{*}\A\V \) in the corner. Operator convexity applied to that average, and then reading off the top-left block, is the whole proof. The term \( f(0)(\I - \V^{*}\V) \) is the residue of the zero block we padded with.
 :::
 
 ::: {.proof}
-**The spectrum.** Let \( \x \in F^m \) be a unit eigenvector of the Hermitian matrix \( \V^{*}\A\V \), with eigenvalue \( \mu \). If \( \V\x = \0 \), then \( \mu = \inner{\V^{*}\A\V\x}{\x} = 0 \in I \). Otherwise put \( \y = \V\x/\norm{\V\x} \) and \( \tau = \norm{\V\x}^2 \), so \( 0 < \tau \le 1 \) because \( \V \) is a contraction, and
+**The spectrum.** Let \( \cvec{x} \in F^m \) be a unit eigenvector of the Hermitian matrix \( \V^{*}\A\V \), with eigenvalue \( \mu \). If \( \V\cvec{x} = \cvec{0} \), then \( \mu = \inner{\V^{*}\A\V\cvec{x}}{\cvec{x}} = 0 \in I \). Otherwise put \( \cvec{y} = \V\cvec{x}/\norm{\V\cvec{x}} \) and \( \tau = \norm{\V\cvec{x}}^2 \), so \( 0 < \tau \le 1 \) because \( \V \) is a contraction, and
 \[
-\mu = \inner{\A\V\x}{\V\x} = \tau\inner{\A\y}{\y} .
+\mu = \inner{\A\V\cvec{x}}{\V\cvec{x}} = \tau\inner{\A\cvec{y}}{\cvec{y}} .
 \]
-By @lem-extreme-eigenvalues-quadratic-form, \( \inner{\A\y}{\y} \) lies between \( \lambda_n(\A) \) and \( \lambda_1(\A) \), hence in \( I \), since \( I \) is an interval containing the spectrum. Then \( \mu = \tau\inner{\A\y}{\y} + (1 - \tau)\cdot 0 \) is a convex combination of two points of \( I \), so \( \mu \in I \). The same argument applies to \( \D_2 = (\I_n - \V\V^{*})^{1/2} \): it is Hermitian with \( \D_2^{*}\D_2 = \I_n - \V\V^{*} \preceq \I_n \), because \( \V\V^{*} \succeq 0 \), so it is a contraction. Hence \( \spec(\D_2\A\D_2) \subseteq I \).
+By @lem-extreme-eigenvalues-quadratic-form, \( \inner{\A\cvec{y}}{\cvec{y}} \) lies between \( \lambda_n(\A) \) and \( \lambda_1(\A) \), hence in \( I \), since \( I \) is an interval containing the spectrum. Then \( \mu = \tau\inner{\A\cvec{y}}{\cvec{y}} + (1 - \tau)\cdot 0 \) is a convex combination of two points of \( I \), so \( \mu \in I \). The same argument applies to \( \D_2 = (\I_n - \V\V^{*})^{1/2} \): it is Hermitian with \( \D_2^{*}\D_2 = \I_n - \V\V^{*} \preceq \I_n \), because \( \V\V^{*} \succeq 0 \), so it is a contraction. Hence \( \spec(\D_2\A\D_2) \subseteq I \).
 
 **The two conjugates.** Let \( \U \) be the dilation of @lem-block-dilation and put
 \[
-\M = \A \oplus \0_m, \qquad \W = \I_m \oplus (-\I_n) ,
+\M = \A \oplus \O_m, \qquad \W = \I_m \oplus (-\I_n) ,
 \]
 so that \( \W \) is unitary and Hermitian, and \( \spec(\M) = \spec(\A) \cup \{0\} \subseteq I \). Multiplying out in blocks,
 \[
@@ -293,7 +293,7 @@ Both \( \X \) and \( \Y \) are unitary conjugates of \( \M \), so both are Hermi
 \[
 f\bigl(\tfrac12(\X + \Y)\bigr) \preceq \tfrac12\bigl(\U^{*}f(\M)\U + \W^{*}\U^{*}f(\M)\U\W\bigr) .
 \]
-By @lem-functional-calculus-conjugation (c), \( f(\M) = f(\A) \oplus f(0)\I_m \). The same block computation as before, now with \( f(\A) \) in place of \( \A \) and \( f(0)\I_m \) in place of \( \0_m \), gives
+By @lem-functional-calculus-conjugation (c), \( f(\M) = f(\A) \oplus f(0)\I_m \). The same block computation as before, now with \( f(\A) \) in place of \( \A \) and \( f(0)\I_m \) in place of \( \O_m \), gives
 \[
 \U^{*}f(\M)\U = \begin{pmatrix} \V^{*}f(\A)\V + f(0)\D_1^2 & \ast \\ \ast & \ast \end{pmatrix} ,
 \]
@@ -305,7 +305,7 @@ for some Hermitian \( \Z \). The difference of the two sides is positive semidef
 
 (a) If \( f(0) \le 0 \), then \( f(0)(\I_m - \V^{*}\V) \preceq 0 \), because \( \I_m - \V^{*}\V \succeq 0 \) and a non-positive multiple of a positive semidefinite matrix has non-positive quadratic form. Adding it can only decrease, so \( \V^{*}f(\A)\V + f(0)(\I_m - \V^{*}\V) \preceq \V^{*}f(\A)\V \), and transitivity of \( \preceq \) (@prp-loewner-partial-order) finishes.
 
-(b) If \( \V^{*}\V = \I_m \) the extra term is \( \0 \).
+(b) If \( \V^{*}\V = \I_m \) the extra term is \( \O \).
 :::
 
 The special case worth remembering separately takes \( \V \) to be a projection. It says that **an operator convex function commutes with compression, up to the right inequality**.
@@ -324,7 +324,7 @@ f(\P\A\P) \ \preceq\ \P f(\A)\P .
 :::
 
 ::: {.warning}
-**The condition \( f(0) \le 0 \) is not decoration.** Take \( f(t) = t^2 + 1 \), operator convex on \( \nR \) by @prp-operator-convex-cone (a), with \( f(0) = 1 > 0 \). Take \( \A = \0_n \) and \( \V = \0_{n \times m} \), a contraction. Then \( f(\V^{*}\A\V) = f(\0_m) = \I_m \) while \( \V^{*}f(\A)\V = \0 \), so the conclusion of @thm-jensen-operator (a) fails as badly as it can. The full inequality of the theorem survives: its right-hand side is \( \0 + 1 \cdot \I_m = \I_m \), with equality.
+**The condition \( f(0) \le 0 \) is not decoration.** Take \( f(t) = t^2 + 1 \), operator convex on \( \nR \) by @prp-operator-convex-cone (a), with \( f(0) = 1 > 0 \). Take \( \A = \O_n \) and \( \V = \O_{n \times m} \), a contraction. Then \( f(\V^{*}\A\V) = f(\O_m) = \I_m \) while \( \V^{*}f(\A)\V = \O \), so the conclusion of @thm-jensen-operator (a) fails as badly as it can. The full inequality of the theorem survives: its right-hand side is \( \O + 1 \cdot \I_m = \I_m \), with equality.
 :::
 
 ::: {.check}
@@ -332,7 +332,7 @@ Why can the hypothesis "\( \V \) is a contraction" not be dropped in @cor-operat
 :::
 
 ::: {.solution}
-Because both sides scale differently. For \( f(t) = t^2 \) and \( \V = c\I \) the claimed inequality would read \( c^4\A^2 \preceq c^2\A^2 \), which fails for every \( c > 1 \) and every \( \A \) with \( \A^2 \ne \0 \). The contraction hypothesis is what keeps the left-hand side from being inflated, and it enters the proof twice: it puts \( \spec(\V^{*}\A\V) \) back inside \( I \), which is what makes \( f(\V^{*}\A\V) \) defined at all, and it gives the square roots of @lem-block-dilation something to be square roots of.
+Because both sides scale differently. For \( f(t) = t^2 \) and \( \V = c\I \) the claimed inequality would read \( c^4\A^2 \preceq c^2\A^2 \), which fails for every \( c > 1 \) and every \( \A \) with \( \A^2 \ne \O \). The contraction hypothesis is what keeps the left-hand side from being inflated, and it enters the proof twice: it puts \( \spec(\V^{*}\A\V) \) back inside \( I \), which is what makes \( f(\V^{*}\A\V) \) defined at all, and it gives the square roots of @lem-block-dilation something to be square roots of.
 :::
 
 ## Where this sits
@@ -367,7 +367,7 @@ The Hansen–Pedersen–Jensen inequality is the reason the smaller class is wor
 
 (c) Incorrect: @prp-operator-convex-cone (a) requires \( c \ge 0 \). For \( c = -1 \) and \( f(t) = t^2 \), the claim would make \( -t^2 \) operator convex, that is \( t^2 \) operator concave; but @prp-square-operator-convex gives \( \theta\A^2 + (1-\theta)\B^2 - (\theta\A + (1-\theta)\B)^2 = \theta(1-\theta)(\A-\B)^2 \), which is non-zero for \( \A \ne \B \) and \( 0 < \theta < 1 \), so the reverse inequality fails.
 
-(d) @thm-jensen-operator: for \( f \) operator convex on an interval containing \( 0 \), \( \A \) Hermitian with spectrum in that interval and \( \V \) a contraction, \( f(\V^{*}\A\V) \preceq \V^{*}f(\A)\V + f(0)(\I - \V^{*}\V) \). The last term vanishes when \( \V \) is an isometry, and when \( f(0) \le 0 \) it is \( \preceq \0 \) and may be discarded, which leaves \( f(\V^{*}\A\V) \preceq \V^{*}f(\A)\V \) in both cases. For \( f(t) = t^2 + 1 \) the failing hypothesis is \( f(0) \le 0 \).
+(d) @thm-jensen-operator: for \( f \) operator convex on an interval containing \( 0 \), \( \A \) Hermitian with spectrum in that interval and \( \V \) a contraction, \( f(\V^{*}\A\V) \preceq \V^{*}f(\A)\V + f(0)(\I - \V^{*}\V) \). The last term vanishes when \( \V \) is an isometry, and when \( f(0) \le 0 \) it is \( \preceq \O \) and may be discarded, which leaves \( f(\V^{*}\A\V) \preceq \V^{*}f(\A)\V \) in both cases. For \( f(t) = t^2 + 1 \) the failing hypothesis is \( f(0) \le 0 \).
 
 (e) It is not operator convex: at \( n = 1 \) the scalar function \( -1/t \) is not convex, since at \( 1 \), \( 3 \) and their midpoint \( 2 \) the value \( -\tfrac12 \) exceeds the chord's \( -\tfrac23 \). It **is** operator concave, by @thm-operator-convex-examples (c).
 :::
@@ -441,7 +441,7 @@ Compute \( (\P\A\P)^2 \) and \( \P\A^2\P \), and verify the inequality of @cor-o
 ::::
 
 ::: {.solution}
-\( \P \) is the orthogonal projection onto \( \Span(\e_1) \), and \( \P\A\P = \diag(2, 0) \), so \( (\P\A\P)^2 = \diag(4, 0) \). From \( \A^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2\end{psmallmatrix} \) we get \( \P\A^2\P = \diag(5, 0) \). Hence
+\( \P \) is the orthogonal projection onto \( \Span(\cvec{e}_1) \), and \( \P\A\P = \diag(2, 0) \), so \( (\P\A\P)^2 = \diag(4, 0) \). From \( \A^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2\end{psmallmatrix} \) we get \( \P\A^2\P = \diag(5, 0) \). Hence
 \[
 \P\A^2\P - (\P\A\P)^2 = \diag(1, 0) \ \succeq\ 0 ,
 \]
@@ -481,7 +481,7 @@ Let \( I \) be an interval with \( 0 \in I \), let \( f \) be operator convex on
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( f(\theta\A) \preceq \theta f(\A) \) for every \( \theta \in [0, 1] \), assuming \( \spec(\theta\A) \subseteq I \).
 2. Give an operator convex \( f \) with \( f(0) > 0 \) for which (a) fails, and say at which \( \theta \).
-3. Let \( \V \in M_{n \times 1}(F) \) be a unit column vector and \( g(t) = t^2 + 1 \) on \( \nR \). Write out what @thm-jensen-operator (b) says here, and verify it for \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \) and \( \V = \e_1 \).
+3. Let \( \V \in M_{n \times 1}(F) \) be a unit column vector and \( g(t) = t^2 + 1 \) on \( \nR \). Write out what @thm-jensen-operator (b) says here, and verify it for \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \) and \( \V = \cvec{e}_1 \).
 :::
 
 *Hint for (a): a scalar multiple of the identity is a contraction when the scalar is small.*
@@ -493,9 +493,9 @@ Let \( I \) be an interval with \( 0 \in I \), let \( f \) be operator convex on
 f(\theta\A) = f(\V^{*}\A\V) \ \preceq\ \V^{*}f(\A)\V = \theta f(\A) .
 \]
 
-(b) Take \( f(t) = t^2 + 1 \), operator convex on \( \nR \) by @prp-operator-convex-cone (a), with \( f(0) = 1 > 0 \). At \( \theta = 0 \) the claim reads \( f(\0) \preceq \0 \), that is \( \I_n \preceq \0 \), which is false. In fact it fails at every \( \theta < 1 \): the claim is \( \theta^2\A^2 + \I \preceq \theta\A^2 + \theta\I \), which rearranges to \( (1 - \theta)\I \preceq (\theta - \theta^2)\A^2 \), and for \( \A = \0 \) the right-hand side is \( \0 \) while the left-hand side is \( \succ 0 \).
+(b) Take \( f(t) = t^2 + 1 \), operator convex on \( \nR \) by @prp-operator-convex-cone (a), with \( f(0) = 1 > 0 \). At \( \theta = 0 \) the claim reads \( f(\O) \preceq \O \), that is \( \I_n \preceq \O \), which is false. In fact it fails at every \( \theta < 1 \): the claim is \( \theta^2\A^2 + \I \preceq \theta\A^2 + \theta\I \), which rearranges to \( (1 - \theta)\I \preceq (\theta - \theta^2)\A^2 \), and for \( \A = \O \) the right-hand side is \( \O \) while the left-hand side is \( \succ 0 \).
 
-(c) A unit column \( \V \) satisfies \( \V^{*}\V = (1) = \I_1 \), so it is an isometry and (b) of the theorem applies with no condition on \( g(0) = 1 \). It says \( g(\V^{*}\A\V) \preceq \V^{*}g(\A)\V \), which for \( 1 \times 1 \) matrices is the number inequality \( (\V^{*}\A\V)^2 + 1 \le \V^{*}(\A^2 + \I)\V \). With \( \V = \e_1 \): \( \e_1^{*}\A\e_1 = 2 \), so the left side is \( 5 \); and \( \A^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2\end{psmallmatrix} \), so the right side is \( 5 + 1 = 6 \). Indeed \( 5 \le 6 \).
+(c) A unit column \( \V \) satisfies \( \V^{*}\V = (1) = \I_1 \), so it is an isometry and (b) of the theorem applies with no condition on \( g(0) = 1 \). It says \( g(\V^{*}\A\V) \preceq \V^{*}g(\A)\V \), which for \( 1 \times 1 \) matrices is the number inequality \( (\V^{*}\A\V)^2 + 1 \le \V^{*}(\A^2 + \I)\V \). With \( \V = \cvec{e}_1 \): \( \cvec{e}_1^{*}\A\cvec{e}_1 = 2 \), so the left side is \( 5 \); and \( \A^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2\end{psmallmatrix} \), so the right side is \( 5 + 1 = 6 \). Indeed \( 5 \le 6 \).
 :::
 
 :::: {#exr-operator-convexity-c3}

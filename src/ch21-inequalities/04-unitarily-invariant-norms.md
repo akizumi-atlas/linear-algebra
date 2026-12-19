@@ -2,9 +2,9 @@
 
 Chapter 16 ended its survey of norms with a list of what it had left undone, and one entry read: "It has not said which norms are invariant under unitary multiplication, which is Chapter 21." This section says it. The answer is that such a norm is nothing but a symmetric gauge function applied to the singular values, so §03's inequality transfers wholesale from vectors to matrices — and the Ky Fan functionals that failed to be norms on Hermitian matrices become norms as soon as they are read on singular values instead.
 
-**Throughout, \( F = \nR \) or \( F = \nC \)**, \( \A, \B \in M_{m\times n}(F) \), \( p = \min(m,n) \), and \( \sigma(\A) = (\sigma_1(\A), \dots, \sigma_p(\A)) \in \nR^p \) is the decreasing list of singular values (@def-singular-values). Symmetric gauge functions are §03's (@def-symmetric-gauge) and live on \( \nR^p \). For \( \x \in \nR^p \) we write
+**Throughout, \( F = \nR \) or \( F = \nC \)**, \( \A, \B \in M_{m\times n}(F) \), \( p = \min(m,n) \), and \( \sigma(\A) = (\sigma_1(\A), \dots, \sigma_p(\A)) \in \nR^p \) is the decreasing list of singular values (@def-singular-values). Symmetric gauge functions are §03's (@def-symmetric-gauge) and live on \( \nR^p \). For \( \cvec{x} \in \nR^p \) we write
 \[
-\diag_{m,n}(\x) \in M_{m\times n}(F)
+\diag_{m,n}(\cvec{x}) \in M_{m\times n}(F)
 \]
 for the matrix with \( x_1, \dots, x_p \) down the main diagonal and every other entry \( 0 \); for \( m = n \) this is the usual \( \diag(x_1, \dots, x_n) \). Finally, one consequence of @thm-svd and @thm-singular-values-unique is used constantly: if \( \A = \W\vSigma\X^{*} \) is a singular value decomposition and \( \U \in M_m(F) \), \( \V \in M_n(F) \) are unitary, then
 \[
@@ -62,7 +62,7 @@ For \( 1 \le k \le p \), the **Ky Fan \( k \)-norm** of \( \A \in M_{m\times n}(
 the sum of the \( k \) largest singular values. For \( k = 1 \) it is the spectral norm \( \norm{\A}_2 \); for \( k = p \) it is called the **trace norm**.
 :::
 
-Chapter 17 §06 measured a Hermitian matrix by \( s_k(\A) = \lambda_1(\A) + \dots + \lambda_k(\A) \) and found in @exr-poincare-and-ky-fan-c2 that this is no norm: \( s_1(\diag(0,-1)) = 0 \) although \( \diag(0,-1) \ne \0 \). The exercise said that "the repair is to apply \( N_k \) [its name there for \( s_k \)] to the singular values instead of the eigenvalues, which is what Chapter 21 does". @def-ky-fan-norm is that repair, and the repair works. Positive definiteness now holds because singular values are non-negative, so they can only sum to \( 0 \) by all vanishing, which by @thm-svd forces \( \A = \0 \); absolute homogeneity holds because \( (c\A)^{*}(c\A) = \lvert c\rvert^{2}\A^{*}\A \) gives \( \sigma(c\A) = \lvert c\rvert\sigma(\A) \) through @def-singular-values; and unitary invariance is @eq-singular-values-unitary-invariant. The triangle inequality is the one axiom still outstanding, and @lem-singular-value-subadditive below supplies it.
+Chapter 17 §06 measured a Hermitian matrix by \( s_k(\A) = \lambda_1(\A) + \dots + \lambda_k(\A) \) and found in @exr-poincare-and-ky-fan-c2 that this is no norm: \( s_1(\diag(0,-1)) = 0 \) although \( \diag(0,-1) \ne \O \). The exercise said that "the repair is to apply \( N_k \) [its name there for \( s_k \)] to the singular values instead of the eigenvalues, which is what Chapter 21 does". @def-ky-fan-norm is that repair, and the repair works. Positive definiteness now holds because singular values are non-negative, so they can only sum to \( 0 \) by all vanishing, which by @thm-svd forces \( \A = \O \); absolute homogeneity holds because \( (c\A)^{*}(c\A) = \lvert c\rvert^{2}\A^{*}\A \) gives \( \sigma(c\A) = \lvert c\rvert\sigma(\A) \) through @def-singular-values; and unitary invariance is @eq-singular-values-unitary-invariant. The triangle inequality is the one axiom still outstanding, and @lem-singular-value-subadditive below supplies it.
 
 **Non-examples by minimal change.** Both are honest norms on \( M_2(\nR) \) that fail only the invariance clause, and one witness refutes both. Let
 \[
@@ -82,7 +82,7 @@ Is \( \A \mapsto \sigma_2(\A) \) a unitarily invariant norm on \( M_2(\nR) \)? I
 :::
 
 ::: {.solution}
-Neither, and both fail (N1) of @def-norm rather than the invariance clause: they are unitarily invariant by @eq-singular-values-unitary-invariant, but they are not norms. The matrix \( \A = \e_1\e_1\tp \) has \( \sigma(\A) = (1, 0) \), so \( \sigma_2(\A) = 0 \) with \( \A \ne \0 \). The identity has \( \sigma(\I_2) = (1,1) \), so \( \sigma_1(\I_2) - \sigma_2(\I_2) = 0 \) with \( \I_2 \ne \0 \). This is the same failure Chapter 17 met with \( s_k \), and it says that not every symmetric-looking formula in the singular values is a norm; the correspondence below says exactly which are.
+Neither, and both fail (N1) of @def-norm rather than the invariance clause: they are unitarily invariant by @eq-singular-values-unitary-invariant, but they are not norms. The matrix \( \A = \cvec{e}_1\cvec{e}_1\tp \) has \( \sigma(\A) = (1, 0) \), so \( \sigma_2(\A) = 0 \) with \( \A \ne \O \). The identity has \( \sigma(\I_2) = (1,1) \), so \( \sigma_1(\I_2) - \sigma_2(\I_2) = 0 \) with \( \I_2 \ne \O \). This is the same failure Chapter 17 met with \( s_k \), and it says that not every symmetric-looking formula in the singular values is a norm; the correspondence below says exactly which are.
 :::
 
 ## A unitarily invariant norm is a function of the singular values
@@ -92,7 +92,7 @@ Neither, and both fail (N1) of @def-norm rather than the invariance clause: they
 
 Let \( \uinorm{\cdot} \) be a unitarily invariant norm on \( M_{m\times n}(F) \) and define
 \[
-\Phi(\x) = \uinorm{\diag_{m,n}(\x)} \qquad (\x \in \nR^p) .
+\Phi(\cvec{x}) = \uinorm{\diag_{m,n}(\cvec{x})} \qquad (\cvec{x} \in \nR^p) .
 \]
 Then \( \Phi \) is a symmetric gauge function on \( \nR^p \), and
 \[
@@ -102,19 +102,19 @@ In particular \( \uinorm{\A} \) depends on \( \A \) only through \( \sigma(\A) \
 :::
 
 ::: {.idea}
-The map \( \x \mapsto \diag_{m,n}(\x) \) is linear and injective, so the norm axioms for \( \Phi \) are inherited entry for entry. The two invariance clauses are the two families of unitary matrices that act diagonally: a permutation matrix on each side rearranges the diagonal, a diagonal matrix of signs on one side flips its signs. The last formula is the singular value decomposition, read once.
+The map \( \cvec{x} \mapsto \diag_{m,n}(\cvec{x}) \) is linear and injective, so the norm axioms for \( \Phi \) are inherited entry for entry. The two invariance clauses are the two families of unitary matrices that act diagonally: a permutation matrix on each side rearranges the diagonal, a diagonal matrix of signs on one side flips its signs. The last formula is the singular value decomposition, read once.
 :::
 
 ::: {.proof}
-**\( \Phi \) is a norm.** The map \( L(\x) = \diag_{m,n}(\x) \) is linear from \( \nR^p \) to \( M_{m\times n}(F) \) and injective, since \( L(\x) = \0 \) reads off as \( \x = \0 \). Hence \( \Phi = \uinorm{\cdot}\circ L \) satisfies (N1) — \( \Phi(\x) = 0 \) gives \( L(\x) = \0 \) and \( \x = \0 \) — and (N2) for real scalars, and (N3), all directly from the corresponding axioms for \( \uinorm{\cdot} \).
+**\( \Phi \) is a norm.** The map \( L(\cvec{x}) = \diag_{m,n}(\cvec{x}) \) is linear from \( \nR^p \) to \( M_{m\times n}(F) \) and injective, since \( L(\cvec{x}) = \O \) reads off as \( \cvec{x} = \cvec{0} \). Hence \( \Phi = \uinorm{\cdot}\circ L \) satisfies (N1) — \( \Phi(\cvec{x}) = 0 \) gives \( L(\cvec{x}) = \O \) and \( \cvec{x} = \cvec{0} \) — and (N2) for real scalars, and (N3), all directly from the corresponding axioms for \( \uinorm{\cdot} \).
 
-**(G1).** The letter \( \sigma \) is taken here, so write \( \pi \) for a permutation of \( \{1, \dots, p\} \). Extend it to a permutation \( \widehat\pi \) of \( \{1, \dots, m\} \) and to one \( \widetilde\pi \) of \( \{1, \dots, n\} \) by fixing every index greater than \( p \), and let \( \P \in M_m(F) \) and \( \Q \in M_n(F) \) be their permutation matrices (@def-permutation-matrix), which are unitary by @lem-permutation-matrices (b). Writing \( \D = \diag_{m,n}(\x) \), multiplying by \( \P \) on the left moves row \( k \) to row \( \widehat\pi(k) \) and multiplying by \( \Q\tp \) on the right moves column \( l \) to column \( \widetilde\pi(l) \); no entry is created or destroyed. The only non-zero entries of \( \D \) are \( d_{kk} = x_k \) for \( k \le p \), and they land in positions \( (\widehat\pi(k), \widetilde\pi(k)) = (\pi(k), \pi(k)) \), again on the main diagonal. Hence
+**(G1).** The letter \( \sigma \) is taken here, so write \( \pi \) for a permutation of \( \{1, \dots, p\} \). Extend it to a permutation \( \widehat\pi \) of \( \{1, \dots, m\} \) and to one \( \widetilde\pi \) of \( \{1, \dots, n\} \) by fixing every index greater than \( p \), and let \( \P \in M_m(F) \) and \( \Q \in M_n(F) \) be their permutation matrices (@def-permutation-matrix), which are unitary by @lem-permutation-matrices (b). Writing \( \D = \diag_{m,n}(\cvec{x}) \), multiplying by \( \P \) on the left moves row \( k \) to row \( \widehat\pi(k) \) and multiplying by \( \Q\tp \) on the right moves column \( l \) to column \( \widetilde\pi(l) \); no entry is created or destroyed. The only non-zero entries of \( \D \) are \( d_{kk} = x_k \) for \( k \le p \), and they land in positions \( (\widehat\pi(k), \widetilde\pi(k)) = (\pi(k), \pi(k)) \), again on the main diagonal. Hence
 \[
-\P\,\diag_{m,n}(\x)\,\Q\tp = \diag_{m,n}(\P_\pi\x) .
+\P\,\diag_{m,n}(\cvec{x})\,\Q\tp = \diag_{m,n}(\P_\pi\cvec{x}) .
 \]
-Taking \( \uinorm{\cdot} \) of both sides and using @def-unitarily-invariant-norm gives \( \Phi(\P_\pi\x) = \Phi(\x) \).
+Taking \( \uinorm{\cdot} \) of both sides and using @def-unitarily-invariant-norm gives \( \Phi(\P_\pi\cvec{x}) = \Phi(\cvec{x}) \).
 
-**(G2).** Let \( \varepsilon_1, \dots, \varepsilon_p \) be signs. The matrix \( \diag(\varepsilon_1, \dots, \varepsilon_p, 1, \dots, 1) \in M_m(F) \) is real diagonal with entries of modulus \( 1 \), hence unitary, and multiplying on the left by it multiplies row \( k \) by \( \varepsilon_k \). So it carries \( \diag_{m,n}(\x) \) to \( \diag_{m,n}(\varepsilon_1x_1, \dots, \varepsilon_px_p) \), and invariance gives (G2).
+**(G2).** Let \( \varepsilon_1, \dots, \varepsilon_p \) be signs. The matrix \( \diag(\varepsilon_1, \dots, \varepsilon_p, 1, \dots, 1) \in M_m(F) \) is real diagonal with entries of modulus \( 1 \), hence unitary, and multiplying on the left by it multiplies row \( k \) by \( \varepsilon_k \). So it carries \( \diag_{m,n}(\cvec{x}) \) to \( \diag_{m,n}(\varepsilon_1x_1, \dots, \varepsilon_px_p) \), and invariance gives (G2).
 
 **The formula.** Let \( \A = \U\vSigma\V^{*} \) be a singular value decomposition (@thm-svd). Then \( \vSigma = \diag_{m,n}(\sigma(\A)) \), and \( \A = \U\vSigma\V^{*} \) with \( \U \) and \( \V^{*} \) unitary, so \( \uinorm{\A} = \uinorm{\vSigma} = \Phi(\sigma(\A)) \). This proves the lemma.
 :::
@@ -138,7 +138,7 @@ The statement is about singular values, and the tool — @cor-ky-fan-subadditive
 :::
 
 ::: {.proof}
-Write \( \cH(\M) = \begin{psmallmatrix} \0 & \M \\ \M^{*} & \0\end{psmallmatrix} \in M_{m+n}(F) \) for the Hermitian dilation of @prp-hermitian-dilation. Adding block by block, \( \cH(\A+\B) = \cH(\A) + \cH(\B) \).
+Write \( \cH(\M) = \begin{psmallmatrix} \O & \M \\ \M^{*} & \O\end{psmallmatrix} \in M_{m+n}(F) \) for the Hermitian dilation of @prp-hermitian-dilation. Adding block by block, \( \cH(\A+\B) = \cH(\A) + \cH(\B) \).
 
 By @prp-hermitian-dilation the eigenvalue list of \( \cH(\M) \), with multiplicity, consists of \( \sigma_1(\M), \dots, \sigma_p(\M) \), then \( m+n-2p \) zeros, then \( -\sigma_p(\M), \dots, -\sigma_1(\M) \). Every singular value is \( \ge 0 \) and every listed negative number is \( \le 0 \), so this list, read in the order written, is already decreasing. Hence
 \[
@@ -157,7 +157,7 @@ Replacing \( \cH(\A) + \cH(\B) \) by \( \cH(\A+\B) \) on the left and using the 
 Finally, \( \sigma(\A)+\sigma(\B) \) is a sum of two decreasing vectors, hence decreasing, so it is its own decreasing rearrangement, and the displayed inequalities for \( k = 1, \dots, p \) are precisely (M1) for \( \prec_w \) in @def-majorization. This proves the lemma.
 :::
 
-Two remarks on the route. The dilation was chosen because it reduces the statement to a corollary already proved, in four lines and with no new variational argument; the alternative is to establish a Ky Fan maximum principle for singular values directly, maximizing \( \sum_{i\le k}\lvert\inner{\A\w_i}{\q_i}\rvert \) over pairs of orthonormal lists, which is a genuine theorem in its own right and is not needed here. And the conclusion really is only **weak** majorization: for \( \A = \I_2 \) and \( \B = \diag(-1, 1) \) we have \( \sigma(\A) = \sigma(\B) = (1,1) \) and \( \A + \B = \diag(0, 2) \), so \( \sigma(\A+\B) = (2, 0) \) has total \( 2 \) while \( \sigma(\A)+\sigma(\B) = (2,2) \) has total \( 4 \). Section 6 records this as a negative result: no strengthening to \( \prec \) is available.
+Two remarks on the route. The dilation was chosen because it reduces the statement to a corollary already proved, in four lines and with no new variational argument; the alternative is to establish a Ky Fan maximum principle for singular values directly, maximizing \( \sum_{i\le k}\lvert\inner{\A\cvec{w}_i}{\cvec{q}_i}\rvert \) over pairs of orthonormal lists, which is a genuine theorem in its own right and is not needed here. And the conclusion really is only **weak** majorization: for \( \A = \I_2 \) and \( \B = \diag(-1, 1) \) we have \( \sigma(\A) = \sigma(\B) = (1,1) \) and \( \A + \B = \diag(0, 2) \), so \( \sigma(\A+\B) = (2, 0) \) has total \( 2 \) while \( \sigma(\A)+\sigma(\B) = (2,2) \) has total \( 4 \). Section 6 records this as a negative result: no strengthening to \( \prec \) is available.
 
 The debts of the last two examples are now paid. By @lem-singular-value-subadditive with \( k \) fixed,
 \[
@@ -172,7 +172,7 @@ so the Ky Fan \( k \)-norms of @def-ky-fan-norm really are norms, and so is the 
 
 Let \( m, n \ge 1 \) and \( p = \min(m,n) \). The assignments
 \[
-\uinorm{\cdot} \ \longmapsto\ \Phi_{\uinorm{\cdot}}(\x) = \uinorm{\diag_{m,n}(\x)} ,
+\uinorm{\cdot} \ \longmapsto\ \Phi_{\uinorm{\cdot}}(\cvec{x}) = \uinorm{\diag_{m,n}(\cvec{x})} ,
 \qquad
 \Phi \ \longmapsto\ \uinorm{\A}_\Phi = \Phi\bigl(\sigma(\A)\bigr)
 \]
@@ -186,7 +186,7 @@ are mutually inverse bijections between the unitarily invariant norms on \( M_{m
 ::: {.proof}
 **Step 1: \( \uinorm{\cdot}_\Phi \) is a unitarily invariant norm.** Let \( \Phi \) be a symmetric gauge function on \( \nR^p \) and put \( \uinorm{\A}_\Phi = \Phi(\sigma(\A)) \).
 
-(N1). \( \Phi(\sigma(\A)) \ge 0 \), and it vanishes only if \( \sigma(\A) = \0 \), which by @thm-svd forces \( \A = \U\0\V^{*} = \0 \).
+(N1). \( \Phi(\sigma(\A)) \ge 0 \), and it vanishes only if \( \sigma(\A) = \cvec{0} \), which by @thm-svd forces \( \A = \U\O\V^{*} = \O \).
 
 (N2). For \( c \in F \), \( (c\A)^{*}(c\A) = \lvert c\rvert^{2}\A^{*}\A \), so each eigenvalue of \( (c\A)^{*}(c\A) \) is \( \lvert c\rvert^2 \) times the matching eigenvalue of \( \A^{*}\A \) and @def-singular-values gives \( \sigma(c\A) = \lvert c\rvert\sigma(\A) \). Hence \( \uinorm{c\A}_\Phi = \Phi(\lvert c\rvert\sigma(\A)) = \lvert c\rvert\uinorm{\A}_\Phi \).
 
@@ -203,9 +203,9 @@ Invariance. By @eq-singular-values-unitary-invariant, \( \sigma(\U\A\V) = \sigma
 
 **Step 2: the round trips.** Start from a unitarily invariant norm \( \uinorm{\cdot} \). By @lem-ui-norm-of-diagonal its \( \Phi = \Phi_{\uinorm{\cdot}} \) is a symmetric gauge and \( \uinorm{\A} = \Phi(\sigma(\A)) = \uinorm{\A}_\Phi \) for every \( \A \), so the second assignment undoes the first.
 
-Start instead from a symmetric gauge \( \Phi \) on \( \nR^p \), and let \( \Psi \) be the gauge of the norm \( \uinorm{\cdot}_\Phi \). For \( \x \in \nR^p \), the matrix \( \diag_{m,n}(\x) \) has \( \diag_{m,n}(\x)^{*}\diag_{m,n}(\x) = \diag(x_1^2, \dots, x_p^2, 0, \dots, 0) \), whose eigenvalue list in decreasing order is \( (\lvert\x\rvert^{\downarrow})^2 \) padded with zeros; so @def-singular-values gives \( \sigma(\diag_{m,n}(\x)) = \lvert\x\rvert^{\downarrow} \). Hence
+Start instead from a symmetric gauge \( \Phi \) on \( \nR^p \), and let \( \Psi \) be the gauge of the norm \( \uinorm{\cdot}_\Phi \). For \( \cvec{x} \in \nR^p \), the matrix \( \diag_{m,n}(\cvec{x}) \) has \( \diag_{m,n}(\cvec{x})^{*}\diag_{m,n}(\cvec{x}) = \diag(x_1^2, \dots, x_p^2, 0, \dots, 0) \), whose eigenvalue list in decreasing order is \( (\lvert\cvec{x}\rvert^{\downarrow})^2 \) padded with zeros; so @def-singular-values gives \( \sigma(\diag_{m,n}(\cvec{x})) = \lvert\cvec{x}\rvert^{\downarrow} \). Hence
 \[
-\Psi(\x) = \uinorm{\diag_{m,n}(\x)}_\Phi = \Phi\bigl(\lvert\x\rvert^{\downarrow}\bigr) = \Phi(\x) ,
+\Psi(\cvec{x}) = \uinorm{\diag_{m,n}(\cvec{x})}_\Phi = \Phi\bigl(\lvert\cvec{x}\rvert^{\downarrow}\bigr) = \Phi(\cvec{x}) ,
 \]
 the last equality by @eq-gauge-depends-on-sorted-moduli. So the first assignment undoes the second, and the two maps are mutually inverse bijections. This proves the theorem.
 :::
@@ -238,7 +238,7 @@ Let \( \uinorm{\cdot} \) be a unitarily invariant norm on \( M_{m\times n}(F) \)
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \sigma(\A^{*}) = \sigma(\A) \); consequently, if \( \uinorm{\cdot}' \) is the unitarily invariant norm on \( M_{n\times m}(F) \) attached to the same gauge \( \Phi \) by @thm-von-neumann-correspondence, then \( \uinorm{\A^{*}}' = \uinorm{\A} \). For \( m = n \) this reads \( \uinorm{\A^{*}} = \uinorm{\A} \).
 2. \( \uinorm{\X\A} \le \norm{\X}_2\,\uinorm{\A} \) for every \( \X \in M_m(F) \), and \( \uinorm{\A\Y} \le \uinorm{\A}\,\norm{\Y}_2 \) for every \( \Y \in M_n(F) \).
-3. If \( \uinorm{\cdot} \) is **normalized**, meaning \( \uinorm{\e_1\e_1^{*}} = 1 \) for the \( m\times n \) matrix \( \e_1\e_1^{*} \) with a single \( 1 \) in position \( (1,1) \), then
+3. If \( \uinorm{\cdot} \) is **normalized**, meaning \( \uinorm{\cvec{e}_1\cvec{e}_1^{*}} = 1 \) for the \( m\times n \) matrix \( \cvec{e}_1\cvec{e}_1^{*} \) with a single \( 1 \) in position \( (1,1) \), then
 \[
 \norm{\A}_2 \ \le\ \uinorm{\A} \ \le\ \uinorm{\A}_{(p)} .
 \]
@@ -260,9 +260,9 @@ Everything reduces to one inequality between singular values, \( \sigma_i(\X\A) 
 :::
 
 ::: {.proof}
-Fix a singular value decomposition of \( \A \) with right singular vectors \( \v_1, \dots, \v_n \), and let \( T_k = \Span(\v_k, \dots, \v_n) \), a subspace of \( F^n \) of dimension \( n-k+1 \). By @lem-stretch-in-singular-coordinates (a), \( \norm{\A\x} \le \sigma_k(\A)\norm{\x} \) for every \( \x \in T_k \). By @thm-operator-norm-properties (a), \( \norm{\X(\A\x)} \le \norm{\X}_2\norm{\A\x} \), so
+Fix a singular value decomposition of \( \A \) with right singular vectors \( \cvec{v}_1, \dots, \cvec{v}_n \), and let \( T_k = \Span(\cvec{v}_k, \dots, \cvec{v}_n) \), a subspace of \( F^n \) of dimension \( n-k+1 \). By @lem-stretch-in-singular-coordinates (a), \( \norm{\A\cvec{x}} \le \sigma_k(\A)\norm{\cvec{x}} \) for every \( \cvec{x} \in T_k \). By @thm-operator-norm-properties (a), \( \norm{\X(\A\cvec{x})} \le \norm{\X}_2\norm{\A\cvec{x}} \), so
 \[
-\norm{(\X\A)\x} \le \norm{\X}_2\,\sigma_k(\A)\,\norm{\x} \qquad (\x \in T_k) .
+\norm{(\X\A)\cvec{x}} \le \norm{\X}_2\,\sigma_k(\A)\,\norm{\cvec{x}} \qquad (\cvec{x} \in T_k) .
 \]
 The matrices \( \X\A \) and \( \A \) both have \( n \) columns, so @thm-singular-value-minmax applies to \( \X\A \) with subspaces of \( F^n \): \( \sigma_k(\X\A) \) is the **minimum** over subspaces of dimension \( n-k+1 \) of the largest stretch on them, and \( T_k \) is one competitor. Hence \( \sigma_k(\X\A) \le \norm{\X}_2\sigma_k(\A) \).
 :::
@@ -273,7 +273,7 @@ Now \( \X\A \) and \( \A \) lie in the same space \( M_{m\times n}(F) \), and th
 \]
 For the second inequality, apply the first to \( \A^{*} \) and \( \Y^{*} \) inside \( M_{n\times m}(F) \), with the norm \( \uinorm{\cdot}' \) of part (a): \( \uinorm{(\A\Y)^{*}}' = \uinorm{\Y^{*}\A^{*}}' \le \norm{\Y^{*}}_2\uinorm{\A^{*}}' \). By (a) the left side is \( \uinorm{\A\Y} \) and \( \uinorm{\A^{*}}' = \uinorm{\A} \), while \( \norm{\Y^{*}}_2 = \norm{\Y}_2 \) by @lem-spectral-frobenius-toolkit (a).
 
-(c) The matrix \( \e_1\e_1^{*} \) is \( \diag_{m,n}(\e_1) \), so the normalization says \( \Phi(\e_1) = 1 \). By @cor-gauge-between-infinity-and-one, \( \Phi(\e_1)\norm{\x}_\infty \le \Phi(\x) \le \Phi(\e_1)\norm{\x}_1 \) for every \( \x \in \nR^p \). At \( \x = \sigma(\A) \) this reads
+(c) The matrix \( \cvec{e}_1\cvec{e}_1^{*} \) is \( \diag_{m,n}(\cvec{e}_1) \), so the normalization says \( \Phi(\cvec{e}_1) = 1 \). By @cor-gauge-between-infinity-and-one, \( \Phi(\cvec{e}_1)\norm{\cvec{x}}_\infty \le \Phi(\cvec{x}) \le \Phi(\cvec{e}_1)\norm{\cvec{x}}_1 \) for every \( \cvec{x} \in \nR^p \). At \( \cvec{x} = \sigma(\A) \) this reads
 \[
 \sigma_1(\A) \ \le\ \Phi\bigl(\sigma(\A)\bigr) \ \le\ \sum_{i=1}^{p}\sigma_i(\A) ,
 \]
@@ -285,7 +285,7 @@ which is the claim, since \( \sigma_1(\A) = \norm{\A}_2 \) by @thm-operator-norm
 Applying (b) twice, once on each side, gives \( \uinorm{\X\A\Y} \le \norm{\X}_2\uinorm{\A}\norm{\Y}_2 \). That is @lem-spectral-frobenius-toolkit (b) with the two named norms replaced by any unitarily invariant one, so the debt announced at the head of this subsection is paid. Taking \( \X = \U \) and \( \Y = \V \) unitary recovers @def-unitarily-invariant-norm itself: a unitary matrix has orthonormal columns, so \( \norm{\U}_2 = \norm{\V}_2 = 1 \) by @lem-spectral-frobenius-toolkit (c), and the bound reads \( \uinorm{\U\A\V} \le \uinorm{\A} \); applying it again to \( \U^{*}(\U\A\V)\V^{*} = \A \) gives \( \uinorm{\A} \le \uinorm{\U\A\V} \), and the two together give equality.
 
 ::: {.warning}
-**A unitarily invariant norm need not be submultiplicative, and the normalization in (d) is what supplies the lower bound that rules it out.** Half the spectral norm, \( \uinorm{\A} = \tfrac12\norm{\A}_2 \), is a unitarily invariant norm — it is \( \Phi(\sigma(\A)) \) for the symmetric gauge \( \Phi = \tfrac12\norm{\cdot}_\infty \). At \( \A = \B = \I_n \) it gives \( \uinorm{\A\B} = \tfrac12 \) while \( \uinorm{\A}\uinorm{\B} = \tfrac14 \), so submultiplicativity fails. Doubling instead of halving is harmless: \( 2\norm{\cdot}_2 \) is submultiplicative. What @prp-ui-norm-properties (d) really needs is \( \norm{\A}_2 \le \uinorm{\A} \), and @cor-gauge-between-infinity-and-one delivers that as soon as \( \uinorm{\e_1\e_1^{*}} \ge 1 \), normalized or not; here \( \uinorm{\e_1\e_1^{*}} = \tfrac12 \), and the bound runs the wrong way. Submultiplicativity is a property of the **scaling** of a norm, not of its shape.
+**A unitarily invariant norm need not be submultiplicative, and the normalization in (d) is what supplies the lower bound that rules it out.** Half the spectral norm, \( \uinorm{\A} = \tfrac12\norm{\A}_2 \), is a unitarily invariant norm — it is \( \Phi(\sigma(\A)) \) for the symmetric gauge \( \Phi = \tfrac12\norm{\cdot}_\infty \). At \( \A = \B = \I_n \) it gives \( \uinorm{\A\B} = \tfrac12 \) while \( \uinorm{\A}\uinorm{\B} = \tfrac14 \), so submultiplicativity fails. Doubling instead of halving is harmless: \( 2\norm{\cdot}_2 \) is submultiplicative. What @prp-ui-norm-properties (d) really needs is \( \norm{\A}_2 \le \uinorm{\A} \), and @cor-gauge-between-infinity-and-one delivers that as soon as \( \uinorm{\cvec{e}_1\cvec{e}_1^{*}} \ge 1 \), normalized or not; here \( \uinorm{\cvec{e}_1\cvec{e}_1^{*}} = \tfrac12 \), and the bound runs the wrong way. Submultiplicativity is a property of the **scaling** of a norm, not of its shape.
 :::
 
 @thm-von-neumann-correspondence is the section's payment of Chapter 16 §08's debt: the norms invariant under unitary multiplication are exactly the symmetric gauges of the singular values, and there are as many of them as there are norms on \( \nR^p \) that ignore order and sign. What the correspondence buys is that any inequality between two singular value lists in the weak majorization order becomes an inequality between the matrices in **every** one of these norms at once. Section 6 makes that the definition of dominance and uses it to settle low-rank approximation and the nearest unitary matrix; Section 7 does the same for Lidskii's and Mirsky's theorems.
@@ -340,7 +340,7 @@ Determine which of the following are unitarily invariant norms on \( M_2(\nR) \)
 
 (d) No. It is unitarily *similarity* invariant but not a norm: \( \tr\begin{psmallmatrix} 1 & 0\\ 0 & -1\end{psmallmatrix} = 0 \) with the matrix non-zero, so (N1) fails. It is not unitarily invariant either, since \( \tr(\U\A\V) \) generally differs from \( \tr\A \).
 
-(e) No. By @thm-von-neumann-correspondence the question is whether \( \Phi(\x) = \max(\lvert x\rvert^{\downarrow}_1,\ 2\lvert x\rvert^{\downarrow}_2) \) is a symmetric gauge on \( \nR^2 \), and it is not a norm: subadditivity fails. Take \( \x = (1, \tfrac12) \) and \( \y = (\tfrac12, 1) \). Then \( \Phi(\x) = \max(1, 1) = 1 \) and \( \Phi(\y) = 1 \), while \( \x + \y = (\tfrac32, \tfrac32) \) gives \( \Phi(\x+\y) = \max(\tfrac32, 3) = 3 > 2 \). The failure is easy to see in the matrices as well: \( \diag(1, \tfrac12) \) and \( \diag(\tfrac12, 1) \) each get the value \( 1 \), and their sum \( \tfrac32\I_2 \) gets \( 3 \). The trap is that \( \x \mapsto 2\lvert x\rvert^{\downarrow}_2 \) is not a norm — it vanishes at \( \e_1 \) — so the maximum of it with \( \Phi_1 \) inherits nothing. Contrast exercise C1 below, where both members of the maximum are norms.
+(e) No. By @thm-von-neumann-correspondence the question is whether \( \Phi(\cvec{x}) = \max(\lvert x\rvert^{\downarrow}_1,\ 2\lvert x\rvert^{\downarrow}_2) \) is a symmetric gauge on \( \nR^2 \), and it is not a norm: subadditivity fails. Take \( \cvec{x} = (1, \tfrac12) \) and \( \cvec{y} = (\tfrac12, 1) \). Then \( \Phi(\cvec{x}) = \max(1, 1) = 1 \) and \( \Phi(\cvec{y}) = 1 \), while \( \cvec{x} + \cvec{y} = (\tfrac32, \tfrac32) \) gives \( \Phi(\cvec{x}+\cvec{y}) = \max(\tfrac32, 3) = 3 > 2 \). The failure is easy to see in the matrices as well: \( \diag(1, \tfrac12) \) and \( \diag(\tfrac12, 1) \) each get the value \( 1 \), and their sum \( \tfrac32\I_2 \) gets \( 3 \). The trap is that \( \cvec{x} \mapsto 2\lvert x\rvert^{\downarrow}_2 \) is not a norm — it vanishes at \( \cvec{e}_1 \) — so the maximum of it with \( \Phi_1 \) inherits nothing. Contrast exercise C1 below, where both members of the maximum are norms.
 :::
 
 :::: {#exr-unitarily-invariant-norms-b2}
@@ -365,7 +365,7 @@ Let
 
 (b) \( \A + \B = \diag(4,4) \), so \( \sigma(\A+\B) = (4,4) \), while \( \sigma(\A)+\sigma(\B) = (6,2) \). The partial sums are \( 4, 8 \) against \( 6, 8 \): strict at \( k = 1 \), equality at \( k = 2 \). So \( \sigma(\A+\B) \prec_w \sigma(\A)+\sigma(\B) \), and here the totals happen to agree, so the relation is even a majorization.
 
-(c) The Frobenius norm has \( \norm{\e_1\e_1\tp}_F = 1 \), so it is normalized. The chain reads \( 3 = \norm{\A}_2 \le \sqrt{10} \le 4 = \uinorm{\A}_{(2)} \), and \( 9 \le 10 \le 16 \) confirms it.
+(c) The Frobenius norm has \( \norm{\cvec{e}_1\cvec{e}_1\tp}_F = 1 \), so it is normalized. The chain reads \( 3 = \norm{\A}_2 \le \sqrt{10} \le 4 = \uinorm{\A}_{(2)} \), and \( 9 \le 10 \le 16 \) confirms it.
 :::
 
 :::: {#exr-unitarily-invariant-norms-b3}
@@ -381,11 +381,11 @@ Let \( \A \in M_{m\times n}(F) \), let \( \uinorm{\cdot} \) be a unitarily invar
 ::::
 
 ::: {.solution}
-(a) For \( \x \in F^m \), write \( \x = \P\x + (\x - \P\x) \), an orthogonal decomposition, so \( \norm{\x}^2 = \norm{\P\x}^2 + \norm{\x - \P\x}^2 \ge \norm{\P\x}^2 \) by @thm-pythagoras. Hence \( \norm{\P\x} \le \norm{\x} \) for every \( \x \), and \( \norm{\P}_2 \le 1 \) by @def-operator-norm.
+(a) For \( \cvec{x} \in F^m \), write \( \cvec{x} = \P\cvec{x} + (\cvec{x} - \P\cvec{x}) \), an orthogonal decomposition, so \( \norm{\cvec{x}}^2 = \norm{\P\cvec{x}}^2 + \norm{\cvec{x} - \P\cvec{x}}^2 \ge \norm{\P\cvec{x}}^2 \) by @thm-pythagoras. Hence \( \norm{\P\cvec{x}} \le \norm{\cvec{x}} \) for every \( \cvec{x} \), and \( \norm{\P}_2 \le 1 \) by @def-operator-norm.
 
 (b) By @prp-ui-norm-properties (b) with \( \X = \P \), \( \uinorm{\P\A} \le \norm{\P}_2\uinorm{\A} \le \uinorm{\A} \).
 
-(c) Take \( \P = \e_1\e_1\tp \) and \( \A = \I_2 \). Then \( \P\A = \e_1\e_1\tp \) has \( \norm{\P\A}_F = 1 \), while \( \norm{\I_2}_F = \sqrt2 \).
+(c) Take \( \P = \cvec{e}_1\cvec{e}_1\tp \) and \( \A = \I_2 \). Then \( \P\A = \cvec{e}_1\cvec{e}_1\tp \) has \( \norm{\P\A}_F = 1 \), while \( \norm{\I_2}_F = \sqrt2 \).
 :::
 
 ### C. Going deeper
@@ -393,25 +393,25 @@ Let \( \A \in M_{m\times n}(F) \), let \( \uinorm{\cdot} \) be a unitarily invar
 :::: {#exr-unitarily-invariant-norms-c1}
 [C1: A gauge built from two Ky Fan gauges]
 
-On \( \nR^p \) let \( \Phi(\x) = \max\bigl(\Phi_1(\x),\ \tfrac{2}{k}\Phi_k(\x)\bigr) \) for a fixed \( 2 \le k \le p \), with \( \Phi_1 \) and \( \Phi_k \) the Ky Fan gauges of @def-ky-fan-gauge.
+On \( \nR^p \) let \( \Phi(\cvec{x}) = \max\bigl(\Phi_1(\cvec{x}),\ \tfrac{2}{k}\Phi_k(\cvec{x})\bigr) \) for a fixed \( 2 \le k \le p \), with \( \Phi_1 \) and \( \Phi_k \) the Ky Fan gauges of @def-ky-fan-gauge.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \Phi \) is a symmetric gauge function.
 2. Write down the unitarily invariant norm it induces on \( M_{m\times n}(F) \), and decide whether it is normalized.
-3. For \( p = k = 2 \), show that \( \Phi(\x) = \max(\lvert x\rvert^{\downarrow}_1,\ \lvert x_1\rvert + \lvert x_2\rvert) = \lvert x_1\rvert + \lvert x_2\rvert \), and conclude that the norm of (b) is the trace norm in that case.
+3. For \( p = k = 2 \), show that \( \Phi(\cvec{x}) = \max(\lvert x\rvert^{\downarrow}_1,\ \lvert x_1\rvert + \lvert x_2\rvert) = \lvert x_1\rvert + \lvert x_2\rvert \), and conclude that the norm of (b) is the trace norm in that case.
 :::
 ::::
 
 ::: {.solution}
-(a) A maximum of finitely many norms is a norm: it is non-negative, absolutely homogeneous and subadditive because each member is, and it vanishes only where all members do, hence only at \( \0 \). Here both members are symmetric gauges by @exm-symmetric-gauge-examples (b), and a maximum of permutation invariant and sign invariant functions has the same invariances. So \( \Phi \) satisfies @def-symmetric-gauge.
+(a) A maximum of finitely many norms is a norm: it is non-negative, absolutely homogeneous and subadditive because each member is, and it vanishes only where all members do, hence only at \( \cvec{0} \). Here both members are symmetric gauges by @exm-symmetric-gauge-examples (b), and a maximum of permutation invariant and sign invariant functions has the same invariances. So \( \Phi \) satisfies @def-symmetric-gauge.
 
 (b) By @thm-von-neumann-correspondence the induced norm is
 \[
 \uinorm{\A} = \max\Bigl(\sigma_1(\A),\ \tfrac{2}{k}\sum_{i\le k}\sigma_i(\A)\Bigr) .
 \]
-It is normalized: at \( \A = \e_1\e_1^{*} \) the singular values are \( 1, 0, \dots, 0 \), so the two candidates are \( 1 \) and \( 2/k \le 1 \), and the maximum is \( 1 \).
+It is normalized: at \( \A = \cvec{e}_1\cvec{e}_1^{*} \) the singular values are \( 1, 0, \dots, 0 \), so the two candidates are \( 1 \) and \( 2/k \le 1 \), and the maximum is \( 1 \).
 
-(c) With \( p = k = 2 \), \( \tfrac22\Phi_2(\x) = \lvert x_1\rvert + \lvert x_2\rvert \), which is at least \( \Phi_1(\x) = \lvert x\rvert^{\downarrow}_1 \). So \( \Phi = \norm{\cdot}_1 \), and the induced norm is \( \sigma_1(\A) + \sigma_2(\A) \), the trace norm.
+(c) With \( p = k = 2 \), \( \tfrac22\Phi_2(\cvec{x}) = \lvert x_1\rvert + \lvert x_2\rvert \), which is at least \( \Phi_1(\cvec{x}) = \lvert x\rvert^{\downarrow}_1 \). So \( \Phi = \norm{\cdot}_1 \), and the induced norm is \( \sigma_1(\A) + \sigma_2(\A) \), the trace norm.
 :::
 
 :::: {#exr-unitarily-invariant-norms-c2}
@@ -427,7 +427,7 @@ Let \( c > 0 \) and consider \( N_c(\A) = c\,\norm{\A}_2 \) on \( M_n(F) \), \( 
 ::::
 
 ::: {.solution}
-(a) A positive multiple of a norm is a norm, and multiplying by \( c \) does not disturb \( N_c(\U\A\V) = N_c(\A) \). Its gauge is \( \x \mapsto N_c(\diag(\x)) = c\norm{\x}_\infty \), since the largest singular value of \( \diag(\x) \) is \( \norm{\x}_\infty \).
+(a) A positive multiple of a norm is a norm, and multiplying by \( c \) does not disturb \( N_c(\U\A\V) = N_c(\A) \). Its gauge is \( \cvec{x} \mapsto N_c(\diag(\cvec{x})) = c\norm{\cvec{x}}_\infty \), since the largest singular value of \( \diag(\cvec{x}) \) is \( \norm{\cvec{x}}_\infty \).
 
 (b) Exactly \( c \ge 1 \). If \( c \ge 1 \), then \( N_c(\A\B) = c\norm{\A\B}_2 \le c\norm{\A}_2\norm{\B}_2 \le c^2\norm{\A}_2\norm{\B}_2 = N_c(\A)N_c(\B) \), using submultiplicativity of the spectral norm (@thm-operator-norm-properties (d)) and \( c \le c^2 \). If \( c < 1 \), take \( \A = \B = \I_n \): then \( N_c(\A\B) = c \) while \( N_c(\A)N_c(\B) = c^2 < c \).
 
@@ -435,7 +435,7 @@ Let \( c > 0 \) and consider \( N_c(\A) = c\,\norm{\A}_2 \) on \( M_n(F) \), \( 
 \[
 M_c(\A\B) = c\uinorm{\A\B}_{(n)} \le c\uinorm{\A}_{(n)}\uinorm{\B}_{(n)} \le c^{2}\uinorm{\A}_{(n)}\uinorm{\B}_{(n)} = M_c(\A)M_c(\B) .
 \]
-Necessity: at \( \A = \B = \I_n \) one gets \( M_c(\I_n) = cn \) and the requirement \( cn \le c^{2}n^{2} \), that is \( c \ge 1/n \) — a weaker condition, so for \( n \ge 2 \) the identity is the wrong test matrix. Take instead \( \A = \B = \e_1\e_1\tp \), which is idempotent with singular values \( 1, 0, \dots, 0 \). Then \( M_c(\A\B) = c \) while \( M_c(\A)M_c(\B) = c^{2} \), and \( c \le c^{2} \) forces \( c \ge 1 \). The moral: submultiplicativity is tested by matrices of the **smallest** rank, where the trace norm and the spectral norm agree, not by the identity, where they differ by a factor of \( n \).
+Necessity: at \( \A = \B = \I_n \) one gets \( M_c(\I_n) = cn \) and the requirement \( cn \le c^{2}n^{2} \), that is \( c \ge 1/n \) — a weaker condition, so for \( n \ge 2 \) the identity is the wrong test matrix. Take instead \( \A = \B = \cvec{e}_1\cvec{e}_1\tp \), which is idempotent with singular values \( 1, 0, \dots, 0 \). Then \( M_c(\A\B) = c \) while \( M_c(\A)M_c(\B) = c^{2} \), and \( c \le c^{2} \) forces \( c \ge 1 \). The moral: submultiplicativity is tested by matrices of the **smallest** rank, where the trace norm and the spectral norm agree, not by the identity, where they differ by a factor of \( n \).
 :::
 
 :::: {#exr-unitarily-invariant-norms-c3}
@@ -451,7 +451,7 @@ Necessity: at \( \A = \B = \I_n \) one gets \( M_c(\I_n) = cn \) and the require
 ::: {.solution}
 (a) Here \( p = \min(1, n) = 1 \), so @thm-von-neumann-correspondence matches unitarily invariant norms on \( M_{1\times n}(F) \) with symmetric gauge functions on \( \nR^1 \). By @exm-symmetric-gauge-examples (c), every norm on \( \nR^1 \) is such a gauge, and each is \( \Phi(t) = c\lvert t\rvert \) with \( c > 0 \). So the unitarily invariant norms are exactly \( \A \mapsto c\,\sigma_1(\A) \), \( c > 0 \).
 
-(b) A row vector \( \a\tp \) has \( \A^{*}\A = \conj{\a}\a\tp \) of rank at most \( 1 \), with the single non-zero eigenvalue \( \a^{*}\a = \norm{\a}_2^2 \); so \( \sigma_1(\A) = \norm{\a}_2 \). Hence every unitarily invariant norm on \( M_{1\times n}(F) \) is \( c\norm{\a}_2 \).
+(b) A row vector \( \cvec{a}\tp \) has \( \A^{*}\A = \conj{\cvec{a}}\cvec{a}\tp \) of rank at most \( 1 \), with the single non-zero eigenvalue \( \cvec{a}^{*}\cvec{a} = \norm{\cvec{a}}_2^2 \); so \( \sigma_1(\A) = \norm{\cvec{a}}_2 \). Hence every unitarily invariant norm on \( M_{1\times n}(F) \) is \( c\norm{\cvec{a}}_2 \).
 
 (c) Because the correspondence is with norms on \( \nR^{p} \), and \( p = 1 \) leaves only one shape. For \( M_2(F) \), \( p = 2 \), and there are many norms on \( \nR^2 \) that are permutation and sign invariant — the whole family \( \norm{\cdot}_q \) for \( 1 \le q \le \infty \), for instance, giving the Schatten norms of @exm-schatten-norms. The rigidity in (a) is a statement about \( \nR^1 \), not about matrices.
 :::
