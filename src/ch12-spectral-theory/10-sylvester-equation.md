@@ -24,12 +24,12 @@ Let \( \A \in M_m(F) \) and \( \B \in M_n(F) \). The **Sylvester operator** of t
 The equation \( \A\X - \X\B = \C \), for a given \( \C \in M_{m \times n}(F) \), is the **Sylvester equation**.
 :::
 
-In words: \( \cS_{\A,\B} \) multiplies by \( \A \) on the left, multiplies by \( \B \) on the right, and subtracts. It is an operator on a space of dimension \( mn \), not on \( F^m \) or \( F^n \), and that is the only thing that makes the equation look harder than \( \A\x = \b \).
+In words: \( \cS_{\A,\B} \) multiplies by \( \A \) on the left, multiplies by \( \B \) on the right, and subtracts. It is an operator on a space of dimension \( mn \), not on \( F^m \) or \( F^n \), and that is the only thing that makes the equation look harder than \( \A\cvec{x} = \cvec{b} \).
 
 Three special cases are worth keeping in view.
 
-1. **\( \B = \0 \).** Then \( \cS_{\A,\0}(\X) = \A\X \), and the equation is \( n \) copies of \( \A\x = \b \), one for each column of \( \X \) (@exr-kronecker-product-b2). It is uniquely solvable for every \( \C \) exactly when \( \A \) is invertible, that is, when \( 0 \notin \spec(\A) \). Since \( \spec(\0) = \{0\} \), this already matches the criterion we are heading for.
-2. **\( \B = \A \) and \( \C = \0 \).** Then \( \ker \cS_{\A,\A} \) is the **commutant** of \( \A \), the set of matrices commuting with \( \A \). This is the question Chapter 8 opened with, and Chapter 10 §04 studied it for a single Jordan or Weyr block.
+1. **\( \B = \O \).** Then \( \cS_{\A,\O}(\X) = \A\X \), and the equation is \( n \) copies of \( \A\cvec{x} = \cvec{b} \), one for each column of \( \X \) (@exr-kronecker-product-b2). It is uniquely solvable for every \( \C \) exactly when \( \A \) is invertible, that is, when \( 0 \notin \spec(\A) \). Since \( \spec(\O) = \{0\} \), this already matches the criterion we are heading for.
+2. **\( \B = \A \) and \( \C = \O \).** Then \( \ker \cS_{\A,\A} \) is the **commutant** of \( \A \), the set of matrices commuting with \( \A \). This is the question Chapter 8 opened with, and Chapter 10 §04 studied it for a single Jordan or Weyr block.
 3. **\( m = n = 1 \).** Then \( \cS_{a,b}(x) = (a - b)x \), which is invertible exactly when \( a \neq b \). The general criterion will be this one, run over all pairs of eigenvalues.
 
 **Non-example by minimal change.** The map \( \X \mapsto \A\X - \X\B - \X\tp \) is still linear on \( M_n(F) \), but it is not a Sylvester operator: the transpose is not of the form "multiply on one side". Everything below uses the two-sided product shape and nothing else.
@@ -115,12 +115,12 @@ Let \( \A \in M_m(\nC) \) and \( \B \in M_n(\nC) \). The following are equivalen
 1. \( \spec(\A) \cap \spec(\B) = \emptyset \): the two matrices have **no common eigenvalue**.
 2. The Sylvester operator \( \cS_{\A,\B} \colon \X \mapsto \A\X - \X\B \) is invertible on \( M_{m \times n}(\nC) \).
 3. For every \( \C \in M_{m \times n}(\nC) \), the equation \( \A\X - \X\B = \C \) has **exactly one** solution \( \X \).
-4. The only \( \X \in M_{m \times n}(\nC) \) with \( \A\X = \X\B \) is \( \X = \0 \).
+4. The only \( \X \in M_{m \times n}(\nC) \) with \( \A\X = \X\B \) is \( \X = \O \).
 :::
 :::
 
 ::: {.proof}
-By @eq-sylvester-kronecker the isomorphism \( \vecop \) turns \( \cS_{\A,\B} \) into the matrix \( \K = \I_n \otimes \A - \B\tp \otimes \I_m \): a matrix \( \X \) solves \( \A\X - \X\B = \C \) if and only if the vector \( \vecop\X \) solves \( \K\y = \vecop\C \), and every \( \y \in \nC^{mn} \) and every \( \z \in \nC^{mn} \) arise this way. Transported through \( \vecop \), statements (b), (c) and (d) say respectively that \( \K \) is invertible, that \( \K\y = \z \) has exactly one solution for every \( \z \), and that \( \K\y = \0 \) forces \( \y = \0 \). These three are equivalent by @thm-invertible-tfae, parts (a), (e) and (b): (e) gives existence for every \( \z \), and (b) upgrades it to uniqueness, since two solutions differ by a member of the null space.
+By @eq-sylvester-kronecker the isomorphism \( \vecop \) turns \( \cS_{\A,\B} \) into the matrix \( \K = \I_n \otimes \A - \B\tp \otimes \I_m \): a matrix \( \X \) solves \( \A\X - \X\B = \C \) if and only if the vector \( \vecop\X \) solves \( \K\cvec{y} = \vecop\C \), and every \( \cvec{y} \in \nC^{mn} \) and every \( \cvec{z} \in \nC^{mn} \) arise this way. Transported through \( \vecop \), statements (b), (c) and (d) say respectively that \( \K \) is invertible, that \( \K\cvec{y} = \cvec{z} \) has exactly one solution for every \( \cvec{z} \), and that \( \K\cvec{y} = \cvec{0} \) forces \( \cvec{y} = \cvec{0} \). These three are equivalent by @thm-invertible-tfae, parts (a), (e) and (b): (e) gives existence for every \( \cvec{z} \), and (b) upgrades it to uniqueness, since two solutions differ by a member of the null space.
 
 It remains to match (a) with (b). By @thm-invertible-tfae-eigen, \( \K \) is invertible if and only if \( 0 \notin \spec(\K) \). By @lem-kronecker-sum-spectrum, \( \spec(\K) = \{\lambda_i - \mu_j\} \), where \( \lambda_1, \dots, \lambda_m \) and \( \mu_1, \dots, \mu_n \) list the eigenvalues of \( \A \) and of \( \B \). So \( 0 \in \spec(\K) \) if and only if \( \lambda_i = \mu_j \) for some pair \( (i, j) \), that is, if and only if \( \A \) and \( \B \) have a common eigenvalue. Negating both sides matches (a) with (b), and the proof is complete.
 :::
@@ -183,36 +183,36 @@ We can now answer the question the section opened with.
 
 Let \( \A \in M_m(F) \), \( \B \in M_n(F) \) and \( \C \in M_{m \times n}(F) \), and put
 \[
-\M = \begin{pmatrix} \A & \C \\ \0 & \B \end{pmatrix} \in M_{m+n}(F).
+\M = \begin{pmatrix} \A & \C \\ \O & \B \end{pmatrix} \in M_{m+n}(F).
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( \X \in M_{m \times n}(F) \) satisfies \( \A\X - \X\B = -\C \), then with \( \P = \begin{pmatrix} \I_m & \X \\ \0 & \I_n \end{pmatrix} \) we have \( \P^{-1}\M\P = \A \oplus \B \). In particular \( \M \sim \A \oplus \B \).
+1. If \( \X \in M_{m \times n}(F) \) satisfies \( \A\X - \X\B = -\C \), then with \( \P = \begin{pmatrix} \I_m & \X \\ \O & \I_n \end{pmatrix} \) we have \( \P^{-1}\M\P = \A \oplus \B \). In particular \( \M \sim \A \oplus \B \).
 2. Conversely, if \( \P^{-1}\M\P = \A \oplus \B \) for some \( \X \in M_{m \times n}(F) \) and the matrix \( \P \) built from it as in (a), then that \( \X \) satisfies \( \A\X - \X\B = -\C \).
 3. If \( F = \nC \) and \( \spec(\A) \cap \spec(\B) = \emptyset \), then a solution \( \X \) exists, and it is unique; so \( \M \sim \A \oplus \B \) for **every** corner \( \C \).
 :::
 :::
 
 ::: {.idea}
-The matrices \( \begin{pmatrix} \I_m & \X \\ \0 & \I_n \end{pmatrix} \) are exactly the changes of basis that add multiples of the first block of basis vectors to the second and leave the first alone. Conjugating \( \M \) by one of them cannot touch the two diagonal blocks or create anything below the diagonal; all it can do is move the corner, and the block multiplication shows it moves the corner by \( \A\X - \X\B \). So the corner can be driven to \( \0 \) precisely when \( -\C \) lies in the image of the Sylvester operator.
+The matrices \( \begin{pmatrix} \I_m & \X \\ \O & \I_n \end{pmatrix} \) are exactly the changes of basis that add multiples of the first block of basis vectors to the second and leave the first alone. Conjugating \( \M \) by one of them cannot touch the two diagonal blocks or create anything below the diagonal; all it can do is move the corner, and the block multiplication shows it moves the corner by \( \A\X - \X\B \). So the corner can be driven to \( \O \) precisely when \( -\C \) lies in the image of the Sylvester operator.
 :::
 
 ::: {.proof}
 (a) First, \( \P \) is invertible with
 \[
-\P^{-1} = \begin{pmatrix} \I_m & -\X \\ \0 & \I_n \end{pmatrix},
+\P^{-1} = \begin{pmatrix} \I_m & -\X \\ \O & \I_n \end{pmatrix},
 \]
 since multiplying the two matrices in either order gives \( \I_{m+n} \) by @thm-block-multiplication, the partitions being conformable. The same theorem gives
 \[
-\M\P = \begin{pmatrix} \A & \A\X + \C \\ \0 & \B \end{pmatrix},
+\M\P = \begin{pmatrix} \A & \A\X + \C \\ \O & \B \end{pmatrix},
 \]
 and then
 \[
-\P^{-1}\M\P = \begin{pmatrix} \A & \A\X + \C - \X\B \\ \0 & \B \end{pmatrix}.
+\P^{-1}\M\P = \begin{pmatrix} \A & \A\X + \C - \X\B \\ \O & \B \end{pmatrix}.
 \]
-By hypothesis \( \A\X - \X\B = -\C \), so the corner is \( \0 \) and the result is \( \A \oplus \B \) (@def-block-diagonal).
+By hypothesis \( \A\X - \X\B = -\C \), so the corner is \( \O \) and the result is \( \A \oplus \B \) (@def-block-diagonal).
 
-(b) The computation in (a) used nothing about \( \X \) until the last sentence. So if that \( \P \) satisfies \( \P^{-1}\M\P = \A \oplus \B \), comparing the corners of the two sides gives \( \A\X + \C - \X\B = \0 \), which is the equation.
+(b) The computation in (a) used nothing about \( \X \) until the last sentence. So if that \( \P \) satisfies \( \P^{-1}\M\P = \A \oplus \B \), comparing the corners of the two sides gives \( \A\X + \C - \X\B = \O \), which is the equation.
 
 (c) By @thm-sylvester-equation ((a) \( \imp \) (c)), the equation \( \A\X - \X\B = -\C \) has exactly one solution. Apply (a).
 :::
@@ -257,7 +257,7 @@ Here is the promised use of @thm-sylvester-equation (d). It says that disjoint s
 
 Let \( \A_1 \in M_{n_1}(\nC), \dots, \A_r \in M_{n_r}(\nC) \) have **pairwise disjoint** spectra, and put \( \D = \A_1 \oplus \dots \oplus \A_r \in M_N(\nC) \), \( N = n_1 + \dots + n_r \). Let \( \Z \in M_N(\nC) \) satisfy \( \D\Z = \Z\D \), and partition \( \Z \) into blocks \( \Z_{pq} \in M_{n_p \times n_q}(\nC) \) for the partition \( N = n_1 + \dots + n_r \). Then
 \[
-\Z_{pq} = \0 \quad \text{for all } p \neq q,
+\Z_{pq} = \O \quad \text{for all } p \neq q,
 \]
 so \( \Z = \Z_{11} \oplus \dots \oplus \Z_{rr} \) is block **diagonal**, and each diagonal block satisfies \( \A_p\Z_{pp} = \Z_{pp}\A_p \).
 :::
@@ -267,7 +267,7 @@ By @thm-block-multiplication, the \( (p, q) \) block of \( \D\Z \) is \( \A_p\Z_
 \[
 \A_p\Z_{pq} = \Z_{pq}\A_q \qquad (1 \le p, q \le r).
 \]
-Let \( p \neq q \). Then \( \spec(\A_p) \cap \spec(\A_q) = \emptyset \) by hypothesis, so @thm-sylvester-equation ((a) \( \imp \) (d)) forces \( \Z_{pq} = \0 \). The diagonal equations \( \A_p\Z_{pp} = \Z_{pp}\A_p \) are the remaining cases \( p = q \), and they carry no information beyond commuting.
+Let \( p \neq q \). Then \( \spec(\A_p) \cap \spec(\A_q) = \emptyset \) by hypothesis, so @thm-sylvester-equation ((a) \( \imp \) (d)) forces \( \Z_{pq} = \O \). The diagonal equations \( \A_p\Z_{pp} = \Z_{pp}\A_p \) are the remaining cases \( p = q \), and they carry no information beyond commuting.
 :::
 
 Read the statement twice, because a similar-sounding claim is false.
@@ -306,7 +306,7 @@ Therefore \( \spec(-\A^{*}) = \{-\conj\lambda : \lambda \in \spec(\A)\} \), and 
 \]
 If \( \A \) is stable this holds, because then \( \operatorname{Re}(\lambda + \conj\mu) = \operatorname{Re}\lambda + \operatorname{Re}\mu < 0 \). So a stable matrix gives a uniquely solvable Lyapunov equation, whatever \( \Q \) is.
 
-What makes the equation important is a statement we are not yet equipped to prove. Call a Hermitian matrix \( \X \) **positive definite** when \( \x^{*}\X\x > 0 \) for every non-zero \( \x \in \nC^n \). Then: *if \( \A \) is stable and \( \Q \) is positive definite, the unique solution \( \X \) of \( \A\X + \X\A^{*} = -\Q \) is positive definite; and conversely, if some positive definite \( \X \) solves the equation for some positive definite \( \Q \), then \( \A \) is stable.* Positivity is the subject of Chapter 13, where the tools to handle \( \x^{*}\X\x \) are built, and the consequence for differential equations — that a stable \( \A \) makes every solution of \( \dot{\x} = \A\x \) decay, with \( \x^{*}\X\x \) as the quantity that measures the decay — belongs to Chapter 16. We record the equation here because its *solvability*, which is the part Sylvester's theorem settles, is exactly what makes the rest possible.
+What makes the equation important is a statement we are not yet equipped to prove. Call a Hermitian matrix \( \X \) **positive definite** when \( \cvec{x}^{*}\X\cvec{x} > 0 \) for every non-zero \( \cvec{x} \in \nC^n \). Then: *if \( \A \) is stable and \( \Q \) is positive definite, the unique solution \( \X \) of \( \A\X + \X\A^{*} = -\Q \) is positive definite; and conversely, if some positive definite \( \X \) solves the equation for some positive definite \( \Q \), then \( \A \) is stable.* Positivity is the subject of Chapter 13, where the tools to handle \( \cvec{x}^{*}\X\cvec{x} \) are built, and the consequence for differential equations — that a stable \( \A \) makes every solution of \( \dot{\cvec{x}} = \A\cvec{x} \) decay, with \( \cvec{x}^{*}\X\cvec{x} \) as the quantity that measures the decay — belongs to Chapter 16. We record the equation here because its *solvability*, which is the part Sylvester's theorem settles, is exactly what makes the rest possible.
 
 ## Exercises
 
@@ -391,11 +391,11 @@ Let
 ::: {.solution}
 (a) The blocks are \( \A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \), \( \B = (5) \) and \( \C = \begin{pmatrix} 2 \\ 3 \end{pmatrix} \). Both diagonal blocks are triangular, so \( \spec(\A) = \{2\} \) and \( \spec(\B) = \{5\} \) (@thm-diagonal-of-triangular-form); these are disjoint, so @cor-block-diagonalization (c) applies and a unique \( \X \in M_{2 \times 1}(\nQ) \) exists.
 
-(b) With \( \X = \x = (x_1, x_2) \), the equation \( \A\x - 5\x = -\C \) reads \( (\A - 5\I_2)\x = -\C \), that is
+(b) With \( \X = \cvec{x} = (x_1, x_2) \), the equation \( \A\cvec{x} - 5\cvec{x} = -\C \) reads \( (\A - 5\I_2)\cvec{x} = -\C \), that is
 \[
 \begin{pmatrix} -3 & 1 \\ 0 & -3 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} -2 \\ -3 \end{pmatrix}.
 \]
-The second row gives \( x_2 = 1 \), and the first then gives \( -3x_1 + 1 = -2 \), so \( x_1 = 1 \). Hence \( \x = (1, 1) \).
+The second row gives \( x_2 = 1 \), and the first then gives \( -3x_1 + 1 = -2 \), so \( x_1 = 1 \). Hence \( \cvec{x} = (1, 1) \).
 
 (c) Taking
 \[
@@ -431,7 +431,7 @@ Determine, for each of the following, whether the stated equation has exactly on
 
 (d) No. Both are triangular with diagonal \( 1, 1 \), so \( \spec(\A) = \spec(\B) = \{1\} \).
 
-(e) Yes. A nilpotent matrix has \( \spec(\A) = \{0\} \), since \( \A^k = \0 \) forces \( \lambda^k = 0 \) for every eigenvalue \( \lambda \); and \( 0 \notin \spec(\B) \) because \( \B \) is invertible (@thm-invertible-tfae-eigen). So the spectra are disjoint.
+(e) Yes. A nilpotent matrix has \( \spec(\A) = \{0\} \), since \( \A^k = \O \) forces \( \lambda^k = 0 \) for every eigenvalue \( \lambda \); and \( 0 \notin \spec(\B) \) because \( \B \) is invertible (@thm-invertible-tfae-eigen). So the spectra are disjoint.
 :::
 
 ### C. Going deeper
@@ -442,22 +442,22 @@ Determine, for each of the following, whether the stated equation has exactly on
 Let \( \A \in M_m(\nC) \) and \( \B \in M_n(\nC) \), and let \( \cS = \cS_{\A,\B} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Suppose \( \A\x = \lambda\x \) with \( \x \in \nC^m \) non-zero, and suppose \( \y \in \nC^n \) is a left eigenvector of \( \B \) for \( \mu \), so that \( \y\tp\B = \mu\y\tp \) (@def-left-eigenvector). Prove that \( \x\y\tp \neq \0 \) and that \( \cS(\x\y\tp) = (\lambda - \mu)\,\x\y\tp \).
+1. Suppose \( \A\cvec{x} = \lambda\cvec{x} \) with \( \cvec{x} \in \nC^m \) non-zero, and suppose \( \cvec{y} \in \nC^n \) is a left eigenvector of \( \B \) for \( \mu \), so that \( \cvec{y}\tp\B = \mu\cvec{y}\tp \) (@def-left-eigenvector). Prove that \( \cvec{x}\cvec{y}\tp \neq \O \) and that \( \cS(\cvec{x}\cvec{y}\tp) = (\lambda - \mu)\,\cvec{x}\cvec{y}\tp \).
 2. Deduce that every difference \( \lambda - \mu \) with \( \lambda \in \spec(\A) \) and \( \mu \in \spec(\B) \) is an eigenvalue of \( \cS \).
 3. Hence give a second proof that \( \cS \) is not invertible when \( \A \) and \( \B \) have a common eigenvalue, one that uses no Kronecker products.
 :::
 ::::
 
 ::: {.solution}
-(a) Choose \( i \) with \( x_i \neq 0 \) and \( j \) with \( y_j \neq 0 \); these exist because \( \x \) and \( \y \) are non-zero. The \( (i, j) \) entry of \( \x\y\tp \) is \( x_iy_j \neq 0 \), so \( \x\y\tp \neq \0 \). For the eigenvalue equation, associativity of matrix multiplication (@thm-matrix-multiplication-properties) gives
+(a) Choose \( i \) with \( x_i \neq 0 \) and \( j \) with \( y_j \neq 0 \); these exist because \( \cvec{x} \) and \( \cvec{y} \) are non-zero. The \( (i, j) \) entry of \( \cvec{x}\cvec{y}\tp \) is \( x_iy_j \neq 0 \), so \( \cvec{x}\cvec{y}\tp \neq \O \). For the eigenvalue equation, associativity of matrix multiplication (@thm-matrix-multiplication-properties) gives
 \[
-\cS(\x\y\tp) = (\A\x)\y\tp - \x(\y\tp\B) = \lambda\x\y\tp - \mu\x\y\tp,
+\cS(\cvec{x}\cvec{y}\tp) = (\A\cvec{x})\cvec{y}\tp - \cvec{x}(\cvec{y}\tp\B) = \lambda\cvec{x}\cvec{y}\tp - \mu\cvec{x}\cvec{y}\tp,
 \]
-which is \( (\lambda - \mu)\x\y\tp \).
+which is \( (\lambda - \mu)\cvec{x}\cvec{y}\tp \).
 
-(b) Let \( \lambda \in \spec(\A) \) and \( \mu \in \spec(\B) \). A right eigenvector \( \x \) for \( \lambda \) exists by @def-eigenvalue, and a left eigenvector \( \y \) for \( \mu \) exists by @prp-left-eigenvectors-transpose (b). By (a), \( \x\y\tp \) is a non-zero matrix with \( \cS(\x\y\tp) = (\lambda - \mu)\x\y\tp \), so \( \lambda - \mu \) is an eigenvalue of \( \cS \) with eigenvector \( \x\y\tp \).
+(b) Let \( \lambda \in \spec(\A) \) and \( \mu \in \spec(\B) \). A right eigenvector \( \cvec{x} \) for \( \lambda \) exists by @def-eigenvalue, and a left eigenvector \( \cvec{y} \) for \( \mu \) exists by @prp-left-eigenvectors-transpose (b). By (a), \( \cvec{x}\cvec{y}\tp \) is a non-zero matrix with \( \cS(\cvec{x}\cvec{y}\tp) = (\lambda - \mu)\cvec{x}\cvec{y}\tp \), so \( \lambda - \mu \) is an eigenvalue of \( \cS \) with eigenvector \( \cvec{x}\cvec{y}\tp \).
 
-(c) If \( \lambda \in \spec(\A) \cap \spec(\B) \), apply (b) with \( \mu = \lambda \): then \( 0 \) is an eigenvalue of \( \cS \), so \( \ker \cS \neq \{\0\} \) and \( \cS \) is not invertible. This shows one implication of @thm-sylvester-equation directly. (It does not give the converse: knowing every \( \lambda - \mu \) is an eigenvalue does not by itself show there are no others.)
+(c) If \( \lambda \in \spec(\A) \cap \spec(\B) \), apply (b) with \( \mu = \lambda \): then \( 0 \) is an eigenvalue of \( \cS \), so \( \ker \cS \neq \{\O\} \) and \( \cS \) is not invertible. This shows one implication of @thm-sylvester-equation directly. (It does not give the converse: knowing every \( \lambda - \mu \) is an eigenvalue does not by itself show there are no others.)
 :::
 
 :::: {#exr-sylvester-equation-c2}
@@ -473,7 +473,7 @@ Let \( \A \in M_m(\nC) \) and \( \B \in M_n(\nC) \) have eigenvalue lists \( \la
 ::::
 
 ::: {.solution}
-(a) \( d \ge 1 \) says exactly that \( \A \) and \( \B \) have a common eigenvalue, and by @thm-sylvester-equation ((a) \( \eqv \) (d)) that is exactly the failure of \( \ker\cS_{\A,\B} = \{\0\} \).
+(a) \( d \ge 1 \) says exactly that \( \A \) and \( \B \) have a common eigenvalue, and by @thm-sylvester-equation ((a) \( \eqv \) (d)) that is exactly the failure of \( \ker\cS_{\A,\B} = \{\O\} \).
 
 (b) The operator \( \cS_{\A,\B} \) has matrix \( \K \) (@eq-sylvester-kronecker), so \( \dim\ker\cS_{\A,\B} = g_{\K}(0) \), the geometric multiplicity of \( 0 \) as an eigenvalue of \( \K \) (when \( 0 \notin \spec(\K) \) both sides are \( 0 \) and there is nothing to prove). By @lem-kronecker-sum-spectrum the eigenvalue list of \( \K \) consists of the \( mn \) differences \( \lambda_i - \mu_j \), so the algebraic multiplicity is \( a_{\K}(0) = d \). By @thm-geometric-le-algebraic, \( g_{\K}(0) \le a_{\K}(0) = d \).
 
@@ -499,7 +499,7 @@ Let \( F \) be a field, \( n \ge 2 \), and let \( \E_{ij} \in M_n(F) \) be the m
 ::::
 
 ::: {.solution}
-(a) Fix \( i \neq j \). By @thm-three-views-of-product, \( \A\E_{ij} \) has column \( j \) equal to \( \A\e_i \), that is column \( i \) of \( \A \), and all other columns zero; while \( \E_{ij}\A \) has row \( i \) equal to row \( j \) of \( \A \), and all other rows zero. Compare entries.
+(a) Fix \( i \neq j \). By @thm-three-views-of-product, \( \A\E_{ij} \) has column \( j \) equal to \( \A\cvec{e}_i \), that is column \( i \) of \( \A \), and all other columns zero; while \( \E_{ij}\A \) has row \( i \) equal to row \( j \) of \( \A \), and all other rows zero. Compare entries.
 
 Take \( k \neq i \). The \( (k, j) \) entry of \( \A\E_{ij} \) is \( a_{ki} \), and the \( (k, j) \) entry of \( \E_{ij}\A \) is \( 0 \), because row \( k \neq i \) of \( \E_{ij}\A \) is zero. Hence \( a_{ki} = 0 \) whenever \( k \neq i \). Since \( n \ge 2 \), every index \( i \) has some \( j \neq i \) available, so this holds for every \( i \), and \( \A \) is diagonal.
 
@@ -507,5 +507,5 @@ Now the \( (i, j) \) entry: on the left it is \( a_{ii} \) (the \( i \)-th entry
 
 (b) If \( \A\X = \X\A \) for every \( \X \in M_n(F) \), then in particular for \( \X = \E_{ij} \) with \( i \neq j \), so (a) gives \( \A = c\I_n \). Conversely every scalar matrix commutes with everything. Hence \( \ker\cS_{\A,\A} = M_n(F) \) if and only if \( \A \) is scalar.
 
-(c) For \( i \neq j \) we have \( \E_{ij}^2 = \0 \), so \( (\I_n + \E_{ij})(\I_n - \E_{ij}) = \I_n \) and \( \I_n + \E_{ij} \) is invertible. If \( \A \) commutes with every invertible matrix, it commutes with \( \I_n + \E_{ij} \), hence with \( \E_{ij} \) (subtract \( \A\I_n = \I_n\A \)), for all \( i \neq j \). By (a), \( \A = c\I_n \).
+(c) For \( i \neq j \) we have \( \E_{ij}^2 = \O \), so \( (\I_n + \E_{ij})(\I_n - \E_{ij}) = \I_n \) and \( \I_n + \E_{ij} \) is invertible. If \( \A \) commutes with every invertible matrix, it commutes with \( \I_n + \E_{ij} \), hence with \( \E_{ij} \) (subtract \( \A\I_n = \I_n\A \)), for all \( i \neq j \). By (a), \( \A = c\I_n \).
 :::

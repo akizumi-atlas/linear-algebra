@@ -8,25 +8,25 @@ Throughout, \( V \) is a finite-dimensional inner product space over \( F = \nR 
 
 Here is the natural first attempt, and it is worth watching it fail, because the repair is the whole idea of the proof.
 
-We want an orthonormal basis \( \cB = (\v_1, \dots, \v_n) \) with \( \mtx{T}{\cB}{\cB} \) upper triangular, that is, with
+We want an orthonormal basis \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) with \( \mtx{T}{\cB}{\cB} \) upper triangular, that is, with
 \[
-T\v_j \in \Span(\v_1, \dots, \v_j) \qquad \text{for every } j .
+T\elem{v}_j \in \Span(\elem{v}_1, \dots, \elem{v}_j) \qquad \text{for every } j .
 \]
-For \( j = 1 \) this says \( \v_1 \) is an eigenvector of \( T \), and over \( \nC \) one exists (@thm-complex-operator-has-eigenvalue). Normalize it, set \( U = (\Span(\v_1))^{\perp} \), and try to finish by induction on \( U \). The attempt stops at once: to speak of \( T \) restricted to \( U \) we need \( U \) to be \( T \)-invariant, and it need not be.
+For \( j = 1 \) this says \( \elem{v}_1 \) is an eigenvector of \( T \), and over \( \nC \) one exists (@thm-complex-operator-has-eigenvalue). Normalize it, set \( U = (\Span(\elem{v}_1))^{\perp} \), and try to finish by induction on \( U \). The attempt stops at once: to speak of \( T \) restricted to \( U \) we need \( U \) to be \( T \)-invariant, and it need not be.
 
 ::: {#exm-eigenline-complement-not-invariant}
 [An Eigenline Whose Complement Is Not Invariant]
 
-Let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) act on \( \nC^2 \). Check that \( \e_1 \) is an eigenvector and decide whether \( (\Span(\e_1))^{\perp} \) is invariant.
+Let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) act on \( \nC^2 \). Check that \( \cvec{e}_1 \) is an eigenvector and decide whether \( (\Span(\cvec{e}_1))^{\perp} \) is invariant.
 :::
 
 ::: {.solution}
-\( \A\e_1 = (1, 0) = \e_1 \), so \( \e_1 \) is an eigenvector for the eigenvalue \( 1 \). The orthogonal complement of \( \Span(\e_1) \) is \( \Span(\e_2) \), and \( \A\e_2 = (1, 2) \), which is not a multiple of \( \e_2 \). So \( (\Span(\e_1))^{\perp} \) is **not** invariant, and the induction has nothing to run on.
+\( \A\cvec{e}_1 = (1, 0) = \cvec{e}_1 \), so \( \cvec{e}_1 \) is an eigenvector for the eigenvalue \( 1 \). The orthogonal complement of \( \Span(\cvec{e}_1) \) is \( \Span(\cvec{e}_2) \), and \( \A\cvec{e}_2 = (1, 2) \), which is not a multiple of \( \cvec{e}_2 \). So \( (\Span(\cvec{e}_1))^{\perp} \) is **not** invariant, and the induction has nothing to run on.
 :::
 
 So the first basis vector is the wrong end to start from. Look at the target instead. Suppose \( \cB \) is orthonormal and \( \mtx{T}{\cB}{\cB} = \T \) is upper triangular. By @thm-matrix-of-adjoint the matrix of \( T^{*} \) in the same basis is \( \T^{*} \), which is **lower** triangular; and the last column of a lower triangular matrix has only its bottom entry. Reading that column off,
 \[
-T^{*}\v_n = \conj{t_{nn}}\,\v_n .
+T^{*}\elem{v}_n = \conj{t_{nn}}\,\elem{v}_n .
 \]
 *In the basis we are trying to build, the last vector is an eigenvector of \( T^{*} \) — not of \( T \).*
 
@@ -39,14 +39,14 @@ Let \( V \) be a finite-dimensional inner product space over \( F \), let \( T \
 :::
 
 ::: {.proof}
-Let \( \u \in W^{\perp} \) and \( \w \in W \). Since \( W \) is \( T^{*} \)-invariant, \( T^{*}\w \in W \), so by @def-adjoint
+Let \( \elem{u} \in W^{\perp} \) and \( \elem{w} \in W \). Since \( W \) is \( T^{*} \)-invariant, \( T^{*}\elem{w} \in W \), so by @def-adjoint
 \[
-\inner{T\u}{\w} = \inner{\u}{T^{*}\w} = 0 .
+\inner{T\elem{u}}{\elem{w}} = \inner{\elem{u}}{T^{*}\elem{w}} = 0 .
 \]
-As \( \w \in W \) was arbitrary, \( T\u \in W^{\perp} \). Hence \( T(W^{\perp}) \subseteq W^{\perp} \).
+As \( \elem{w} \in W \) was arbitrary, \( T\elem{u} \in W^{\perp} \). Hence \( T(W^{\perp}) \subseteq W^{\perp} \).
 :::
 
-The special case we need is \( W = \Span(\v) \) with \( T^{*}\v = \mu\v \): one vector, one line, and an invariant complement of dimension \( n - 1 \) to recurse into. And over \( \nC \) such a \( \v \) always exists, because \( T^{*} \) is an operator on a non-zero complex space and the Fundamental Theorem of Algebra gives it an eigenvalue. That is where the field enters, and it is the only place it enters.
+The special case we need is \( W = \Span(\elem{v}) \) with \( T^{*}\elem{v} = \mu\elem{v} \): one vector, one line, and an invariant complement of dimension \( n - 1 \) to recurse into. And over \( \nC \) such a \( \elem{v} \) always exists, because \( T^{*} \) is an operator on a non-zero complex space and the Fundamental Theorem of Algebra gives it an eigenvalue. That is where the field enters, and it is the only place it enters.
 
 ## The theorem
 
@@ -62,32 +62,32 @@ Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \
 :::
 
 ::: {.idea}
-Induction on \( \dim V \), building the basis from its **last** vector backwards. ① Pick the eigenvalue \( \lambda_n \) we want in the bottom-right corner; the conjugate \( \conj{\lambda_n} \) is then an eigenvalue of \( T^{*} \), because starring turns a non-invertible operator into a non-invertible operator. ② Take a unit eigenvector \( \e \) of \( T^{*} \) for \( \conj{\lambda_n} \) and put \( U = (\Span(\e))^{\perp} \); by @lem-adjoint-eigenline-complement it is \( T \)-invariant, so \( T|_U \) exists and lives on a space of dimension \( n - 1 \). ③ Check that the characteristic polynomial of \( T|_U \) is \( p_T \) with the factor \( x - \lambda_n \) removed, so the inductive hypothesis may be applied with the shortened list. ④ Append \( \e \) to the basis it returns.
+Induction on \( \dim V \), building the basis from its **last** vector backwards. ① Pick the eigenvalue \( \lambda_n \) we want in the bottom-right corner; the conjugate \( \conj{\lambda_n} \) is then an eigenvalue of \( T^{*} \), because starring turns a non-invertible operator into a non-invertible operator. ② Take a unit eigenvector \( \elem{e} \) of \( T^{*} \) for \( \conj{\lambda_n} \) and put \( U = (\Span(\elem{e}))^{\perp} \); by @lem-adjoint-eigenline-complement it is \( T \)-invariant, so \( T|_U \) exists and lives on a space of dimension \( n - 1 \). ③ Check that the characteristic polynomial of \( T|_U \) is \( p_T \) with the factor \( x - \lambda_n \) removed, so the inductive hypothesis may be applied with the shortened list. ④ Append \( \elem{e} \) to the basis it returns.
 :::
 
 ::: {.proof}
 We induct on \( n = \dim V \). Since \( \nC \) is algebraically closed, \( p_T \) splits (@cor-complex-polynomial-splits), so a list \( \lambda_1, \dots, \lambda_n \) as in (b) exists and \( p_T = (x - \lambda_1)\cdots(x - \lambda_n) \); proving (b) proves (a).
 
-For \( n = 1 \), any unit vector \( \v_1 \) is a basis, every \( 1 \times 1 \) matrix is upper triangular, and its single entry is the single eigenvalue \( \lambda_1 \).
+For \( n = 1 \), any unit vector \( \elem{v}_1 \) is a basis, every \( 1 \times 1 \) matrix is upper triangular, and its single entry is the single eigenvalue \( \lambda_1 \).
 
 Let \( n \ge 2 \) and assume the statement for all inner product spaces of dimension \( n - 1 \). Fix a list \( \lambda_1, \dots, \lambda_n \) as in (b).
 
 **\( \conj{\lambda_n} \) is an eigenvalue of \( T^{*} \).** Since \( \lambda_n \) is an eigenvalue of \( T \), the operator \( T - \lambda_n\,\id_V \) is not invertible (@thm-eigenvalue-characterizations). By @thm-adjoint-properties (a), (b) and (d), its adjoint is \( T^{*} - \conj{\lambda_n}\,\id_V \), and the adjoint of that is \( T - \lambda_n\,\id_V \) again. If \( T^{*} - \conj{\lambda_n}\,\id_V \) were invertible, then @thm-adjoint-properties (e) would make its adjoint \( T - \lambda_n\,\id_V \) invertible too. So \( T^{*} - \conj{\lambda_n}\,\id_V \) is not invertible, and \( \conj{\lambda_n} \in \spec(T^{*}) \).
 
-Choose an eigenvector of \( T^{*} \) for \( \conj{\lambda_n} \); it is non-zero, so dividing by its norm gives a unit vector \( \e \) with \( T^{*}\e = \conj{\lambda_n}\e \). Put \( U = (\Span(\e))^{\perp} \). By @thm-orthogonal-decomposition (c), \( \dim U = n - 1 \ge 1 \), and \( U \) is \( T \)-invariant by @lem-adjoint-eigenline-complement. Write \( S = T|_U \in \Lin{U} \), where \( U \) carries the inner product of \( V \).
+Choose an eigenvector of \( T^{*} \) for \( \conj{\lambda_n} \); it is non-zero, so dividing by its norm gives a unit vector \( \elem{e} \) with \( T^{*}\elem{e} = \conj{\lambda_n}\elem{e} \). Put \( U = (\Span(\elem{e}))^{\perp} \). By @thm-orthogonal-decomposition (c), \( \dim U = n - 1 \ge 1 \), and \( U \) is \( T \)-invariant by @lem-adjoint-eigenline-complement. Write \( S = T|_U \in \Lin{U} \), where \( U \) carries the inner product of \( V \).
 
 **The bottom-right entry is \( \lambda_n \).** Using @def-adjoint and conjugate-linearity in the second slot,
 \[
-\inner{T\e}{\e} = \inner{\e}{T^{*}\e} = \inner{\e}{\conj{\lambda_n}\e} = \lambda_n\norm{\e}^2 = \lambda_n .
+\inner{T\elem{e}}{\elem{e}} = \inner{\elem{e}}{T^{*}\elem{e}} = \inner{\elem{e}}{\conj{\lambda_n}\elem{e}} = \lambda_n\norm{\elem{e}}^2 = \lambda_n .
 \]
 
-**The shortened list belongs to \( S \).** Take any orthonormal basis \( (\f_1, \dots, \f_{n-1}) \) of \( U \) (@thm-gram-schmidt) and set \( \cC = (\f_1, \dots, \f_{n-1}, \e) \), an orthonormal list of \( n \) vectors, hence an orthonormal basis of \( V \) by @thm-orthogonal-independent and @thm-right-size-basis. Since \( U \) is \( T \)-invariant, @thm-invariant-subspace-matrix (b) applies with the basis \( \cC \) and gives \( p_T = p_S\,p_{\bar T} \), where \( \bar T \) is the induced operator on the one-dimensional quotient \( V/U \). Its matrix is the single bottom-right entry of \( \mtx{T}{\cC}{\cC} \), which is \( \inner{T\e}{\e} = \lambda_n \) by @thm-orthonormal-coordinates; so \( p_{\bar T} = x - \lambda_n \). Canceling that factor in \( \nC[x] \),
+**The shortened list belongs to \( S \).** Take any orthonormal basis \( (\elem{f}_1, \dots, \elem{f}_{n-1}) \) of \( U \) (@thm-gram-schmidt) and set \( \cC = (\elem{f}_1, \dots, \elem{f}_{n-1}, \elem{e}) \), an orthonormal list of \( n \) vectors, hence an orthonormal basis of \( V \) by @thm-orthogonal-independent and @thm-right-size-basis. Since \( U \) is \( T \)-invariant, @thm-invariant-subspace-matrix (b) applies with the basis \( \cC \) and gives \( p_T = p_S\,p_{\bar T} \), where \( \bar T \) is the induced operator on the one-dimensional quotient \( V/U \). Its matrix is the single bottom-right entry of \( \mtx{T}{\cC}{\cC} \), which is \( \inner{T\elem{e}}{\elem{e}} = \lambda_n \) by @thm-orthonormal-coordinates; so \( p_{\bar T} = x - \lambda_n \). Canceling that factor in \( \nC[x] \),
 \[
 p_S = (x - \lambda_1)\cdots(x - \lambda_{n-1}) .
 \]
 So \( \lambda_1, \dots, \lambda_{n-1} \) is a list of the eigenvalues of \( S \) with their algebraic multiplicities.
 
-**Induct.** By the inductive hypothesis there is an orthonormal basis \( (\v_1, \dots, \v_{n-1}) \) of \( U \) in which the matrix of \( S \) is upper triangular with diagonal \( \lambda_1, \dots, \lambda_{n-1} \). Put \( \cB = (\v_1, \dots, \v_{n-1}, \e) \), again an orthonormal basis of \( V \) for the reason given above. For \( j \le n - 1 \) we have \( T\v_j = S\v_j \in \Span(\v_1, \dots, \v_j) \), so the \( j \)-th column of \( \mtx{T}{\cB}{\cB} \) vanishes below row \( j \) and has \( \lambda_j \) in row \( j \). The \( n \)-th column has nothing below row \( n \), and its entry there is \( \inner{T\e}{\e} = \lambda_n \). Hence \( \mtx{T}{\cB}{\cB} \) is upper triangular with diagonal \( \lambda_1, \dots, \lambda_n \). This proves the theorem.
+**Induct.** By the inductive hypothesis there is an orthonormal basis \( (\elem{v}_1, \dots, \elem{v}_{n-1}) \) of \( U \) in which the matrix of \( S \) is upper triangular with diagonal \( \lambda_1, \dots, \lambda_{n-1} \). Put \( \cB = (\elem{v}_1, \dots, \elem{v}_{n-1}, \elem{e}) \), again an orthonormal basis of \( V \) for the reason given above. For \( j \le n - 1 \) we have \( T\elem{v}_j = S\elem{v}_j \in \Span(\elem{v}_1, \dots, \elem{v}_j) \), so the \( j \)-th column of \( \mtx{T}{\cB}{\cB} \) vanishes below row \( j \) and has \( \lambda_j \) in row \( j \). The \( n \)-th column has nothing below row \( n \), and its entry there is \( \inner{T\elem{e}}{\elem{e}} = \lambda_n \). Hence \( \mtx{T}{\cB}{\cB} \) is upper triangular with diagonal \( \lambda_1, \dots, \lambda_n \). This proves the theorem.
 :::
 
 Two hypotheses did all the work, and it is worth naming which. **Complex** produced the eigenvalue of \( T^{*} \), through the Fundamental Theorem of Algebra; over \( \nR \) the theorem is false as stated, and the last part of this section says what survives. **Inner product** produced the invariant complement, through @lem-adjoint-eigenline-complement; without one we would be back in Chapter 9's quotient. Notice also what the theorem does **not** claim: nothing was assumed about \( T \), and nothing beyond triangularity is promised. Diagonal is a different and much stronger request, and Sections 4 and 5 say exactly which operators grant it.
@@ -106,17 +106,17 @@ Let \( \A \in M_n(\nC) \) with \( n \ge 1 \), and let \( \lambda_1, \dots, \lamb
 :::
 
 ::: {.proof}
-Apply @thm-schur-triangularization to \( T_{\A} \) on \( \nC^n \) with the standard inner product and the given list: there is an orthonormal basis \( \cB = (\u_1, \dots, \u_n) \) of \( \nC^n \) with \( \T \coloneqq \mtx{T_{\A}}{\cB}{\cB} \) upper triangular and \( t_{ii} = \lambda_i \). Let \( \U \) be the matrix whose \( j \)-th column is \( \u_j \). Its columns are orthonormal, so \( \U \) is unitary (@thm-isometry-characterizations (f), @def-unitary-orthogonal), and \( \U = \mtx{\id}{\cB}{\cE} \) for the standard basis \( \cE \) (@def-change-of-coordinates-matrix). Since \( \mtx{T_{\A}}{\cE}{\cE} = \A \), @thm-change-of-basis-maps gives \( \T = \U^{-1}\A\U = \U^{*}\A\U \), the last step because \( \U^{-1} = \U^{*} \) for a unitary matrix. Rearranging gives \( \A = \U\T\U^{*} \).
+Apply @thm-schur-triangularization to \( T_{\A} \) on \( \nC^n \) with the standard inner product and the given list: there is an orthonormal basis \( \cB = (\cvec{u}_1, \dots, \cvec{u}_n) \) of \( \nC^n \) with \( \T \coloneqq \mtx{T_{\A}}{\cB}{\cB} \) upper triangular and \( t_{ii} = \lambda_i \). Let \( \U \) be the matrix whose \( j \)-th column is \( \cvec{u}_j \). Its columns are orthonormal, so \( \U \) is unitary (@thm-isometry-characterizations (f), @def-unitary-orthogonal), and \( \U = \mtx{\id}{\cB}{\cE} \) for the standard basis \( \cE \) (@def-change-of-coordinates-matrix). Since \( \mtx{T_{\A}}{\cE}{\cE} = \A \), @thm-change-of-basis-maps gives \( \T = \U^{-1}\A\U = \U^{*}\A\U \), the last step because \( \U^{-1} = \U^{*} \) for a unitary matrix. Rearranging gives \( \A = \U\T\U^{*} \).
 :::
 
 The order of the diagonal is free because at each step of the induction we chose which eigenvalue to send to the bottom-right corner, and any of them was available. That freedom is used constantly: it lets us put a distinguished eigenvalue first, or collect equal eigenvalues into a block.
 
 ::: {.remark}
-**How to compute one.** The induction above runs from the bottom-right corner, because that is the corner where an operator on a subspace is available. For a **matrix** there is a second route, running from the top-left, and it is the one to use by hand. Let \( \q_1 \) be a unit eigenvector of \( \A \) for an eigenvalue \( \lambda \), extend it to an orthonormal basis of \( \nC^n \) (@cor-extend-orthonormal-basis) and let \( \Q \) be the unitary matrix with those columns. Then \( \Q^{*}\A\q_1 = \lambda\Q^{*}\q_1 = \lambda\e_1 \), so
+**How to compute one.** The induction above runs from the bottom-right corner, because that is the corner where an operator on a subspace is available. For a **matrix** there is a second route, running from the top-left, and it is the one to use by hand. Let \( \cvec{q}_1 \) be a unit eigenvector of \( \A \) for an eigenvalue \( \lambda \), extend it to an orthonormal basis of \( \nC^n \) (@cor-extend-orthonormal-basis) and let \( \Q \) be the unitary matrix with those columns. Then \( \Q^{*}\A\cvec{q}_1 = \lambda\Q^{*}\cvec{q}_1 = \lambda\cvec{e}_1 \), so
 \[
-\Q^{*}\A\Q = \begin{pmatrix} \lambda & \b^{*} \\ \0 & \A_1 \end{pmatrix}
+\Q^{*}\A\Q = \begin{pmatrix} \lambda & \cvec{b}^{*} \\ \cvec{0} & \A_1 \end{pmatrix}
 \]
-for some \( \b \in \nC^{n-1} \) and \( \A_1 \in M_{n-1}(\nC) \). Triangularize \( \A_1 = \V\T_1\V^{*} \) and put \( \U = \Q(1 \oplus \V) \); the product is unitary and \( \U^{*}\A\U \) is upper triangular. This is legitimate for matrices precisely because we may replace \( \A \) by the compressed block \( \A_1 \), which is not the restriction of any operator: \( (\Span(\q_1))^{\perp} \) is not invariant, as @exm-eigenline-complement-not-invariant showed.
+for some \( \cvec{b} \in \nC^{n-1} \) and \( \A_1 \in M_{n-1}(\nC) \). Triangularize \( \A_1 = \V\T_1\V^{*} \) and put \( \U = \Q(1 \oplus \V) \); the product is unitary and \( \U^{*}\A\U \) is upper triangular. This is legitimate for matrices precisely because we may replace \( \A \) by the compressed block \( \A_1 \), which is not the restriction of any operator: \( (\Span(\cvec{q}_1))^{\perp} \) is not invariant, as @exm-eigenline-complement-not-invariant showed.
 :::
 
 ::: {#exm-schur-2x2}
@@ -131,7 +131,7 @@ Find a unitary \( \U \) and an upper triangular \( \T \) with \( \U^{*}\A\U = \T
 ::: {.solution}
 Here \( \tr\A = 6 \) and \( \det\A = 8 + 1 = 9 \), so \( p_{\A} = x^2 - 6x + 9 = (x - 3)^2 \) and the only eigenvalue is \( 3 \), with algebraic multiplicity \( 2 \).
 
-Solving \( (\A - 3\I)\x = \0 \) with \( \A - 3\I = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} \) gives the single eigenline \( \Span\bigl((1, -1)\bigr) \). Take \( \q_1 = \tfrac1{\sqrt2}(1, -1) \) and complete with \( \q_2 = \tfrac1{\sqrt2}(1, 1) \), a unit vector orthogonal to \( \q_1 \). With \( \U \) the matrix of those columns,
+Solving \( (\A - 3\I)\cvec{x} = \cvec{0} \) with \( \A - 3\I = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} \) gives the single eigenline \( \Span\bigl((1, -1)\bigr) \). Take \( \cvec{q}_1 = \tfrac1{\sqrt2}(1, -1) \) and complete with \( \cvec{q}_2 = \tfrac1{\sqrt2}(1, 1) \), a unit vector orthogonal to \( \cvec{q}_1 \). With \( \U \) the matrix of those columns,
 \[
 \U = \tfrac1{\sqrt2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix},
 \qquad
@@ -150,23 +150,23 @@ Find a unitary \( \U \) and an upper triangular \( \T \) with \( \U^{*}\A\U = \T
 :::
 
 ::: {.solution}
-*Step 1: peel off one eigenvector.* Expanding \( \det(x\I - \A) \) gives \( p_{\A} = (x - 1)(x - 3)(x + 4) \), so \( 1 \) is an eigenvalue. Solving \( (\A - \I)\x = \0 \) by row reduction gives the eigenline spanned by \( (3, 4, 0) \), of norm \( 5 \). Put
+*Step 1: peel off one eigenvector.* Expanding \( \det(x\I - \A) \) gives \( p_{\A} = (x - 1)(x - 3)(x + 4) \), so \( 1 \) is an eigenvalue. Solving \( (\A - \I)\cvec{x} = \cvec{0} \) by row reduction gives the eigenline spanned by \( (3, 4, 0) \), of norm \( 5 \). Put
 \[
-\q_1 = \tfrac15(3, 4, 0), \quad \q_2 = \tfrac15(4, -3, 0), \quad \q_3 = (0, 0, 1),
+\cvec{q}_1 = \tfrac15(3, 4, 0), \quad \cvec{q}_2 = \tfrac15(4, -3, 0), \quad \cvec{q}_3 = (0, 0, 1),
 \]
-an orthonormal basis of \( \nC^3 \) (each has norm \( 1 \) and the three pairwise inner products are \( 0 \); the entries are real, so no conjugates intrude). With \( \Q = \begin{pmatrix} \q_1 & \q_2 & \q_3 \end{pmatrix} \),
+an orthonormal basis of \( \nC^3 \) (each has norm \( 1 \) and the three pairwise inner products are \( 0 \); the entries are real, so no conjugates intrude). With \( \Q = \begin{pmatrix} \cvec{q}_1 & \cvec{q}_2 & \cvec{q}_3 \end{pmatrix} \),
 \[
 \Q^{*}\A\Q = \begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 0 & 5 & -2 \end{pmatrix},
 \qquad
 \A_1 = \begin{pmatrix} 1 & 2 \\ 5 & -2 \end{pmatrix} .
 \]
 
-*Step 2: triangularize the block.* Here \( \tr\A_1 = -1 \) and \( \det\A_1 = -12 \), so \( p_{\A_1} = x^2 + x - 12 = (x - 3)(x + 4) \). For the eigenvalue \( 3 \), \( \A_1 - 3\I = \begin{pmatrix} -2 & 2 \\ 5 & -5 \end{pmatrix} \) gives the eigenvector \( (1, 1) \). Take \( \p_1 = \tfrac1{\sqrt2}(1, 1) \) and \( \p_2 = \tfrac1{\sqrt2}(1, -1) \), and let \( \V \) be the matrix of those columns. Then
+*Step 2: triangularize the block.* Here \( \tr\A_1 = -1 \) and \( \det\A_1 = -12 \), so \( p_{\A_1} = x^2 + x - 12 = (x - 3)(x + 4) \). For the eigenvalue \( 3 \), \( \A_1 - 3\I = \begin{pmatrix} -2 & 2 \\ 5 & -5 \end{pmatrix} \) gives the eigenvector \( (1, 1) \). Take \( \cvec{p}_1 = \tfrac1{\sqrt2}(1, 1) \) and \( \cvec{p}_2 = \tfrac1{\sqrt2}(1, -1) \), and let \( \V \) be the matrix of those columns. Then
 \[
 \V^{*}\A_1\V = \begin{pmatrix} 3 & 3 \\ 0 & -4 \end{pmatrix} .
 \]
 
-*Step 3: assemble.* Put \( \U = \Q(1 \oplus \V) \), whose columns are \( \q_1 \), \( (\q_2 + \q_3)/\sqrt2 \) and \( (\q_2 - \q_3)/\sqrt2 \):
+*Step 3: assemble.* Put \( \U = \Q(1 \oplus \V) \), whose columns are \( \cvec{q}_1 \), \( (\cvec{q}_2 + \cvec{q}_3)/\sqrt2 \) and \( (\cvec{q}_2 - \cvec{q}_3)/\sqrt2 \):
 \[
 \U = \tfrac1{5\sqrt2}\begin{pmatrix} 3\sqrt2 & 4 & 4 \\ 4\sqrt2 & -3 & -3 \\ 0 & 5 & -5 \end{pmatrix},
 \qquad
@@ -258,26 +258,26 @@ where \( \T \) is **block** upper triangular with diagonal blocks of size \( 1 \
 :::
 
 ::: {.idea}
-The same induction, with one change. The eigenvector of \( T^{*} \) may fail to exist over \( \nR \), but an invariant subspace of dimension \( 1 \) or \( 2 \) always does — that is @exr-triangularization-c2, proved in Chapter 9 from a complex eigenvector \( \x + i\y \) by taking \( \Span(\x, \y) \). Apply it to \( T^{*} \), take the orthogonal complement, and induct. Dimension \( 1 \) occurs exactly when \( T^{*} \) has a real eigenvalue, and that is what keeps the \( 2 \times 2 \) blocks honest.
+The same induction, with one change. The eigenvector of \( T^{*} \) may fail to exist over \( \nR \), but an invariant subspace of dimension \( 1 \) or \( 2 \) always does — that is @exr-triangularization-c2, proved in Chapter 9 from a complex eigenvector \( \cvec{x} + i\cvec{y} \) by taking \( \Span(\cvec{x}, \cvec{y}) \). Apply it to \( T^{*} \), take the orthogonal complement, and induct. Dimension \( 1 \) occurs exactly when \( T^{*} \) has a real eigenvalue, and that is what keeps the \( 2 \times 2 \) blocks honest.
 :::
 
 ::: {.proof}
 Let \( T = T_{\A} \) on \( \nR^n \) with the standard inner product, so that \( T^{*} = T_{\A\tp} \) by @thm-matrix-of-adjoint. We induct on \( n \).
 
-Choose a \( T^{*} \)-invariant subspace \( W \) as follows. If \( T^{*} \) has a real eigenvalue, let \( W \) be a corresponding eigenline, so \( d \coloneqq \dim W = 1 \). If it does not, take a complex eigenvalue \( \mu = a + bi \) of \( \A\tp \) with \( b \ne 0 \), which exists by @thm-complex-operator-has-eigenvalue applied to \( \A\tp \) over \( \nC \), and a complex eigenvector \( \x + i\y \) with \( \x, \y \in \nR^n \). Comparing real and imaginary parts of \( \A\tp(\x + i\y) = \mu(\x + i\y) \) gives \( \A\tp\x = a\x - b\y \) and \( \A\tp\y = b\x + a\y \), so \( W \coloneqq \Span(\x, \y) \) is \( T^{*} \)-invariant. It has dimension \( 2 \): were \( \x, \y \) dependent, \( W \) would be a \( T^{*} \)-invariant line and \( T^{*} \) would have a real eigenvalue, contrary to the case we are in. So \( d = 2 \). (@exr-triangularization-c2 runs the same argument in Chapter 9.)
+Choose a \( T^{*} \)-invariant subspace \( W \) as follows. If \( T^{*} \) has a real eigenvalue, let \( W \) be a corresponding eigenline, so \( d \coloneqq \dim W = 1 \). If it does not, take a complex eigenvalue \( \mu = a + bi \) of \( \A\tp \) with \( b \ne 0 \), which exists by @thm-complex-operator-has-eigenvalue applied to \( \A\tp \) over \( \nC \), and a complex eigenvector \( \cvec{x} + i\cvec{y} \) with \( \cvec{x}, \cvec{y} \in \nR^n \). Comparing real and imaginary parts of \( \A\tp(\cvec{x} + i\cvec{y}) = \mu(\cvec{x} + i\cvec{y}) \) gives \( \A\tp\cvec{x} = a\cvec{x} - b\cvec{y} \) and \( \A\tp\cvec{y} = b\cvec{x} + a\cvec{y} \), so \( W \coloneqq \Span(\cvec{x}, \cvec{y}) \) is \( T^{*} \)-invariant. It has dimension \( 2 \): were \( \cvec{x}, \cvec{y} \) dependent, \( W \) would be a \( T^{*} \)-invariant line and \( T^{*} \) would have a real eigenvalue, contrary to the case we are in. So \( d = 2 \). (@exr-triangularization-c2 runs the same argument in Chapter 9.)
 
-Put \( U = W^{\perp} \), which is \( T \)-invariant by @lem-adjoint-eigenline-complement and has dimension \( n - d \) (@thm-orthogonal-decomposition (c)). Pick an orthonormal basis \( (\v_1, \dots, \v_{n-d}) \) of \( U \) and one \( (\v_{n-d+1}, \dots, \v_n) \) of \( W \) (@thm-gram-schmidt); together they form an orthonormal basis \( \cB \) of \( \nR^n \), since the two blocks are orthogonal to each other. Because \( T(U) \subseteq U \),
+Put \( U = W^{\perp} \), which is \( T \)-invariant by @lem-adjoint-eigenline-complement and has dimension \( n - d \) (@thm-orthogonal-decomposition (c)). Pick an orthonormal basis \( (\cvec{v}_1, \dots, \cvec{v}_{n-d}) \) of \( U \) and one \( (\cvec{v}_{n-d+1}, \dots, \cvec{v}_n) \) of \( W \) (@thm-gram-schmidt); together they form an orthonormal basis \( \cB \) of \( \nR^n \), since the two blocks are orthogonal to each other. Because \( T(U) \subseteq U \),
 \[
-\mtx{T}{\cB}{\cB} = \begin{pmatrix} \C & \ast \\ \0 & \B \end{pmatrix}
+\mtx{T}{\cB}{\cB} = \begin{pmatrix} \C & \ast \\ \O & \B \end{pmatrix}
 \]
 with \( \C \in M_{n-d}(\nR) \) the matrix of \( T|_U \) and \( \B \in M_d(\nR) \). Writing \( \Q_{\cB} \) for the matrix whose columns are the vectors of \( \cB \), which is orthogonal because those columns are orthonormal, @thm-change-of-basis-maps gives \( \Q_{\cB}\tp\A\Q_{\cB} = \mtx{T}{\cB}{\cB} \).
 
 *The block \( \B \) is of the allowed kind.* If \( d = 1 \) it is \( 1 \times 1 \). If \( d = 2 \), then by @thm-matrix-of-adjoint the matrix of \( T^{*} \) in \( \cB \) is the transpose of the display, whose bottom-right block is \( \B\tp \); as \( W \) is \( T^{*} \)-invariant, \( \B\tp \) is the matrix of \( T^{*}|_W \). A real eigenvalue of \( \B\tp \) would be a real eigenvalue of \( T^{*} \), which this case excludes. So \( p_{\B} = p_{\B\tp} \) has no real root, and its two complex roots form a conjugate pair by @thm-real-matrix-complex-eigenvalues.
 
-*Close the induction.* If \( U = \{\0\} \) then \( n = d \le 2 \), the list \( \cB \) is a basis of \( W \), and \( \Q_{\cB}\tp\A\Q_{\cB} = \B \) is already a single allowed block; take \( \Q = \Q_{\cB} \). Otherwise \( 1 \le n - d < n \), and by the inductive hypothesis \( \C = \Q_1\T_1\Q_1\tp \) with \( \Q_1 \in \Orth(n - d) \) and \( \T_1 \) of the required shape. Put \( \Q = \Q_{\cB}(\Q_1 \oplus \I_d) \), a product of orthogonal matrices and so orthogonal (@prp-orthogonal-group-properties (a)). Then
+*Close the induction.* If \( U = \{\cvec{0}\} \) then \( n = d \le 2 \), the list \( \cB \) is a basis of \( W \), and \( \Q_{\cB}\tp\A\Q_{\cB} = \B \) is already a single allowed block; take \( \Q = \Q_{\cB} \). Otherwise \( 1 \le n - d < n \), and by the inductive hypothesis \( \C = \Q_1\T_1\Q_1\tp \) with \( \Q_1 \in \Orth(n - d) \) and \( \T_1 \) of the required shape. Put \( \Q = \Q_{\cB}(\Q_1 \oplus \I_d) \), a product of orthogonal matrices and so orthogonal (@prp-orthogonal-group-properties (a)). Then
 \[
-\Q\tp\A\Q = (\Q_1 \oplus \I_d)\tp\begin{pmatrix} \C & \ast \\ \0 & \B \end{pmatrix}(\Q_1 \oplus \I_d)
-= \begin{pmatrix} \T_1 & \ast \\ \0 & \B \end{pmatrix},
+\Q\tp\A\Q = (\Q_1 \oplus \I_d)\tp\begin{pmatrix} \C & \ast \\ \O & \B \end{pmatrix}(\Q_1 \oplus \I_d)
+= \begin{pmatrix} \T_1 & \ast \\ \O & \B \end{pmatrix},
 \]
 which is block upper triangular with diagonal blocks those of \( \T_1 \) followed by \( \B \). This proves the theorem.
 :::
@@ -301,7 +301,7 @@ with diagonal \( (2, 1) \) and a different corner entry. So a Schur form is **no
 
 ::: {.enumerate options="label=(\alph*)"}
 1. State @thm-schur-triangularization, including the field and every hypothesis.
-2. In the proof, an eigenvector of \( T^{*} \) is taken rather than one of \( T \). Say why, in one sentence, and name the property of \( (\Span(\v))^{\perp} \) that is wanted.
+2. In the proof, an eigenvector of \( T^{*} \) is taken rather than one of \( T \). Say why, in one sentence, and name the property of \( (\Span(\elem{v}))^{\perp} \) that is wanted.
 3. True or false: if \( \A \in M_n(\nC) \) is upper triangular in some orthonormal basis, then its eigenvalues are the diagonal entries of that triangular matrix. Justify your answer.
 4. Which step of the proof of @thm-schur-triangularization fails over \( \nR \)?
 5. Give a matrix in \( M_2(\nC) \) that is upper triangular in an orthonormal basis but is **not** diagonal in any.
@@ -311,7 +311,7 @@ with diagonal \( (2, 1) \) and a different corner entry. So a Schur form is **no
 ::: {.solution}
 (a) Let \( V \) be a finite-dimensional inner product space over \( \nC \) with \( \dim V \ge 1 \) and let \( T \in \Lin{V} \). Then \( V \) has an orthonormal basis \( \cB \) with \( \mtx{T}{\cB}{\cB} \) upper triangular, and the diagonal may be made to read the eigenvalues of \( T \), with algebraic multiplicity, in any prescribed order.
 
-(b) Because the induction needs \( (\Span(\v))^{\perp} \) to be **\( T \)-invariant**, and @lem-adjoint-eigenline-complement gives that exactly when \( \Span(\v) \) is \( T^{*} \)-invariant, that is, when \( \v \) is an eigenvector of \( T^{*} \).
+(b) Because the induction needs \( (\Span(\elem{v}))^{\perp} \) to be **\( T \)-invariant**, and @lem-adjoint-eigenline-complement gives that exactly when \( \Span(\elem{v}) \) is \( T^{*} \)-invariant, that is, when \( \elem{v} \) is an eigenvector of \( T^{*} \).
 
 (c) True. The matrix of \( T \) in **any** basis has the same characteristic polynomial (@thm-charpoly-similarity-invariant), and for a triangular matrix that polynomial is the product of \( x - t_{ii} \) (@thm-diagonal-of-triangular-form (a)). Orthonormality is irrelevant to this particular point.
 
@@ -341,11 +341,11 @@ Let \( \A = \begin{pmatrix} 1 & 2 \\ -1 & 3 \end{pmatrix} \), regarded as a comp
 \[
 \A - \lambda\I = \begin{pmatrix} -1 - i & 2 \\ -1 & 1 - i \end{pmatrix} .
 \]
-The second row gives \( -x + (1 - i)y = 0 \), so \( (1 - i, 1) \) is an eigenvector; its norm is \( \sqrt{2 + 1} = \sqrt3 \). Put \( \q_1 = \tfrac1{\sqrt3}(1 - i, 1) \). A unit vector orthogonal to it is \( \q_2 = \tfrac1{\sqrt3}(1, -1 - i) \), since
+The second row gives \( -x + (1 - i)y = 0 \), so \( (1 - i, 1) \) is an eigenvector; its norm is \( \sqrt{2 + 1} = \sqrt3 \). Put \( \cvec{q}_1 = \tfrac1{\sqrt3}(1 - i, 1) \). A unit vector orthogonal to it is \( \cvec{q}_2 = \tfrac1{\sqrt3}(1, -1 - i) \), since
 \[
-\inner{\q_2}{\q_1} = \tfrac13\bigl(1 \cdot \conj{1 - i} + (-1 - i)\cdot\conj{1}\bigr) = \tfrac13\bigl((1 + i) - (1 + i)\bigr) = 0
+\inner{\cvec{q}_2}{\cvec{q}_1} = \tfrac13\bigl(1 \cdot \conj{1 - i} + (-1 - i)\cdot\conj{1}\bigr) = \tfrac13\bigl((1 + i) - (1 + i)\bigr) = 0
 \]
-and \( \norm{\q_2}^2 = \tfrac13(1 + 2) = 1 \). With \( \U = \begin{pmatrix} \q_1 & \q_2 \end{pmatrix} \),
+and \( \norm{\cvec{q}_2}^2 = \tfrac13(1 + 2) = 1 \). With \( \U = \begin{pmatrix} \cvec{q}_1 & \cvec{q}_2 \end{pmatrix} \),
 \[
 \U^{*}\A\U = \begin{pmatrix} 2 + i & -1 - 2i \\ 0 & 2 - i \end{pmatrix} .
 \]
@@ -368,7 +368,7 @@ Let \( \A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 3 \\ 0 & 0 & 4 \end{pmatrix} \)
 ::: {.solution}
 (a) \( \A(1, -1, 0) = (2 - 1,\; 1 - 2,\; 0) = (1, -1, 0) \), so the eigenvalue is \( 1 \).
 
-(b) Take \( \q_1 = \tfrac1{\sqrt2}(1, -1, 0) \), \( \q_2 = \tfrac1{\sqrt2}(1, 1, 0) \) and \( \q_3 = (0, 0, 1) \). These are pairwise orthogonal unit vectors, hence an orthonormal basis of \( \nR^3 \). With \( \Q = \begin{pmatrix} \q_1 & \q_2 & \q_3 \end{pmatrix} \),
+(b) Take \( \cvec{q}_1 = \tfrac1{\sqrt2}(1, -1, 0) \), \( \cvec{q}_2 = \tfrac1{\sqrt2}(1, 1, 0) \) and \( \cvec{q}_3 = (0, 0, 1) \). These are pairwise orthogonal unit vectors, hence an orthonormal basis of \( \nR^3 \). With \( \Q = \begin{pmatrix} \cvec{q}_1 & \cvec{q}_2 & \cvec{q}_3 \end{pmatrix} \),
 \[
 \Q\tp\A\Q = \begin{pmatrix} 1 & 0 & -\sqrt2 \\ 0 & 3 & 2\sqrt2 \\ 0 & 0 & 4 \end{pmatrix} .
 \]
@@ -390,11 +390,11 @@ Let \( \A = \begin{pmatrix} a & -b \\ b & a \end{pmatrix} \in M_2(\nR) \) with \
 ::::
 
 ::: {.solution}
-(a) \( \tr\A = 2a \) and \( \det\A = a^2 + b^2 \), so \( p_{\A} = x^2 - 2ax + a^2 + b^2 \) with roots \( a \pm bi \), distinct because \( b \ne 0 \). For \( \lambda = a + bi \), \( \A(1, -i) = (a + bi,\; b - ai) = (a + bi)(1, -i) \), so \( \q_1 = \tfrac1{\sqrt2}(1, -i) \) is a unit eigenvector; likewise \( \q_2 = \tfrac1{\sqrt2}(1, i) \) is a unit eigenvector for \( a - bi \), and
+(a) \( \tr\A = 2a \) and \( \det\A = a^2 + b^2 \), so \( p_{\A} = x^2 - 2ax + a^2 + b^2 \) with roots \( a \pm bi \), distinct because \( b \ne 0 \). For \( \lambda = a + bi \), \( \A(1, -i) = (a + bi,\; b - ai) = (a + bi)(1, -i) \), so \( \cvec{q}_1 = \tfrac1{\sqrt2}(1, -i) \) is a unit eigenvector; likewise \( \cvec{q}_2 = \tfrac1{\sqrt2}(1, i) \) is a unit eigenvector for \( a - bi \), and
 \[
-\inner{\q_1}{\q_2} = \tfrac12\bigl(1 \cdot 1 + (-i)\conj{i}\bigr) = \tfrac12(1 - 1) = 0 .
+\inner{\cvec{q}_1}{\cvec{q}_2} = \tfrac12\bigl(1 \cdot 1 + (-i)\conj{i}\bigr) = \tfrac12(1 - 1) = 0 .
 \]
-So \( \U = \begin{pmatrix} \q_1 & \q_2 \end{pmatrix} \) is unitary and \( \U^{*}\A\U = \diag(a + bi,\; a - bi) \).
+So \( \U = \begin{pmatrix} \cvec{q}_1 & \cvec{q}_2 \end{pmatrix} \) is unitary and \( \U^{*}\A\U = \diag(a + bi,\; a - bi) \).
 
 (b) Suppose \( \P^{-1}\A\P = \T \) were upper triangular with \( \P \in M_2(\nR) \) invertible. Then \( \T \in M_2(\nR) \) is similar to \( \A \), so \( p_{\T} = p_{\A} \) (@thm-charpoly-similarity-invariant); but \( p_{\T} = (x - t_{11})(x - t_{22}) \) has the real roots \( t_{11}, t_{22} \), while \( p_{\A} \) has none. Contradiction.
 
@@ -418,9 +418,9 @@ Let \( \T \in M_n(\nC) \) be upper triangular with diagonal entries \( \lambda_1
 ::::
 
 ::: {.solution}
-(a) For \( k = 1 \): the first column of \( \T - \lambda_1\I \) is \( (\lambda_1 - \lambda_1, 0, \dots, 0) = \0 \), since \( \T \) is upper triangular.
+(a) For \( k = 1 \): the first column of \( \T - \lambda_1\I \) is \( (\lambda_1 - \lambda_1, 0, \dots, 0) = \cvec{0} \), since \( \T \) is upper triangular.
 
-Assume the first \( k - 1 \) columns of \( \N_{k-1} \) are zero, where \( 2 \le k \le n \). Then \( \N_k = \N_{k-1}(\T - \lambda_k\I) \), so the \( j \)-th column of \( \N_k \) is \( \N_{k-1}\c_j \) with \( \c_j \) the \( j \)-th column of \( \T - \lambda_k\I \). For \( j \le k - 1 \) we get \( \N_k\e_j = \N_{k-1}(\T - \lambda_k\I)\e_j \), and since \( (\T - \lambda_k\I)\e_j \in \Span(\e_1, \dots, \e_j) \) by upper triangularity, this is a combination of the first \( j \le k - 1 \) columns of \( \N_{k-1} \), all zero. For \( j = k \) the column \( \c_k \) of \( \T - \lambda_k\I \) has its \( (k, k) \) entry equal to \( \lambda_k - \lambda_k = 0 \) and zeros below, so \( \c_k \in \Span(\e_1, \dots, \e_{k-1}) \), and \( \N_{k-1}\c_k \) is a combination of the first \( k - 1 \) columns of \( \N_{k-1} \), again zero. So all of the first \( k \) columns of \( \N_k \) vanish.
+Assume the first \( k - 1 \) columns of \( \N_{k-1} \) are zero, where \( 2 \le k \le n \). Then \( \N_k = \N_{k-1}(\T - \lambda_k\I) \), so the \( j \)-th column of \( \N_k \) is \( \N_{k-1}\cvec{c}_j \) with \( \cvec{c}_j \) the \( j \)-th column of \( \T - \lambda_k\I \). For \( j \le k - 1 \) we get \( \N_k\cvec{e}_j = \N_{k-1}(\T - \lambda_k\I)\cvec{e}_j \), and since \( (\T - \lambda_k\I)\cvec{e}_j \in \Span(\cvec{e}_1, \dots, \cvec{e}_j) \) by upper triangularity, this is a combination of the first \( j \le k - 1 \) columns of \( \N_{k-1} \), all zero. For \( j = k \) the column \( \cvec{c}_k \) of \( \T - \lambda_k\I \) has its \( (k, k) \) entry equal to \( \lambda_k - \lambda_k = 0 \) and zeros below, so \( \cvec{c}_k \in \Span(\cvec{e}_1, \dots, \cvec{e}_{k-1}) \), and \( \N_{k-1}\cvec{c}_k \) is a combination of the first \( k - 1 \) columns of \( \N_{k-1} \), again zero. So all of the first \( k \) columns of \( \N_k \) vanish.
 
 (b) By @thm-diagonal-of-triangular-form (a), \( p_{\T} = (x - \lambda_1)\cdots(x - \lambda_n) \), so \( p_{\T}(\T) = \N_n \). By (a) with \( k = n \), all \( n \) columns of \( \N_n \) are zero, that is \( p_{\T}(\T) = 0 \).
 

@@ -12,7 +12,7 @@ By @thm-spectral-complex this holds over \( \nC \) exactly for the **normal** op
 
 ## Grouping an eigenbasis by eigenvalue
 
-Here is the observation the section runs on. Let \( (\e_1, \dots, \e_n) \) be an orthonormal eigenbasis of \( T \), with \( T\e_j = \mu_j\e_j \). The list \( \mu_1, \dots, \mu_n \) repeats: an eigenvalue of geometric multiplicity \( 3 \) appears three times. Sort the basis vectors into bundles by the eigenvalue they carry, and each bundle spans one eigenspace. Summing the coordinates of a vector inside one bundle is exactly projecting it onto that eigenspace — orthogonally, because the basis is orthonormal. So \( T \) is a weighted sum of perpendicular projections, one weight per **distinct** eigenvalue, and the weights and the projections no longer remember the basis.
+Here is the observation the section runs on. Let \( (\elem{e}_1, \dots, \elem{e}_n) \) be an orthonormal eigenbasis of \( T \), with \( T\elem{e}_j = \mu_j\elem{e}_j \). The list \( \mu_1, \dots, \mu_n \) repeats: an eigenvalue of geometric multiplicity \( 3 \) appears three times. Sort the basis vectors into bundles by the eigenvalue they carry, and each bundle spans one eigenspace. Summing the coordinates of a vector inside one bundle is exactly projecting it onto that eigenspace — orthogonally, because the basis is orthonormal. So \( T \) is a weighted sum of perpendicular projections, one weight per **distinct** eigenvalue, and the weights and the projections no longer remember the basis.
 
 *A normal operator is a sum of perpendicular projections, weighted by its distinct eigenvalues.*
 
@@ -47,55 +47,55 @@ Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with distinct eigenvalues \( \lamb
 ::::
 
 ::: {.idea}
-Everything is read off one orthonormal eigenbasis. Sorting its vectors by eigenvalue cuts it into \( k \) bundles; the only thing to check is that the \( i \)-th bundle spans the **whole** of \( E_i \), not just part of it, and that is a coordinate comparison. After that, (a) is the orthonormality of the basis, (c) and (d) are the coordinate formula \( \v = \sum_j\inner{\v}{\e_j}\e_j \) with its terms grouped, and (b) and (e) are bookkeeping.
+Everything is read off one orthonormal eigenbasis. Sorting its vectors by eigenvalue cuts it into \( k \) bundles; the only thing to check is that the \( i \)-th bundle spans the **whole** of \( E_i \), not just part of it, and that is a coordinate comparison. After that, (a) is the orthonormality of the basis, (c) and (d) are the coordinate formula \( \elem{v} = \sum_j\inner{\elem{v}}{\elem{e}_j}\elem{e}_j \) with its terms grouped, and (b) and (e) are bookkeeping.
 :::
 
 ::: {.proof}
-Let \( \cB = (\e_1, \dots, \e_n) \) be an orthonormal basis of \( V \) with \( T\e_j = \mu_j\e_j \), which exists by \( (\ast) \). Each \( \e_j \) is non-zero, so each \( \mu_j \) is an eigenvalue of \( T \) and therefore equals exactly one \( \lambda_i \). Put
+Let \( \cB = (\elem{e}_1, \dots, \elem{e}_n) \) be an orthonormal basis of \( V \) with \( T\elem{e}_j = \mu_j\elem{e}_j \), which exists by \( (\ast) \). Each \( \elem{e}_j \) is non-zero, so each \( \mu_j \) is an eigenvalue of \( T \) and therefore equals exactly one \( \lambda_i \). Put
 \[
 \cS_i \coloneqq \{\, j : \mu_j = \lambda_i \,\} ,
 \]
 so that \( \{1, \dots, n\} \) is the disjoint union of \( \cS_1, \dots, \cS_k \).
 
-**Step 1.** *\( E_i = \Span(\e_j : j \in \cS_i) \).* The inclusion \( (\supseteq) \) is immediate, since \( T\e_j = \lambda_i\e_j \) for \( j \in \cS_i \). For \( (\subseteq) \), let \( \v \in E_i \) and write \( \v = \sum_{j}c_j\e_j \) in the basis \( \cB \). Applying \( T \),
+**Step 1.** *\( E_i = \Span(\elem{e}_j : j \in \cS_i) \).* The inclusion \( (\supseteq) \) is immediate, since \( T\elem{e}_j = \lambda_i\elem{e}_j \) for \( j \in \cS_i \). For \( (\subseteq) \), let \( \elem{v} \in E_i \) and write \( \elem{v} = \sum_{j}c_j\elem{e}_j \) in the basis \( \cB \). Applying \( T \),
 \[
-\sum_j c_j\mu_j\e_j = T\v = \lambda_i\v = \sum_j c_j\lambda_i\e_j .
+\sum_j c_j\mu_j\elem{e}_j = T\elem{v} = \lambda_i\elem{v} = \sum_j c_j\lambda_i\elem{e}_j .
 \]
-Coordinates in a basis are unique, so \( c_j(\mu_j - \lambda_i) = 0 \) for every \( j \), and hence \( c_j = 0 \) unless \( j \in \cS_i \). In particular \( \cS_i \ne \emptyset \), because \( E_i \ne \{\0\} \).
+Coordinates in a basis are unique, so \( c_j(\mu_j - \lambda_i) = 0 \) for every \( j \), and hence \( c_j = 0 \) unless \( j \in \cS_i \). In particular \( \cS_i \ne \emptyset \), because \( E_i \ne \{\elem{0}\} \).
 
-**Step 2 (a).** By Step 1, \( V = \Span(\cB) = E_1 + \dots + E_k \). If \( i \ne j \), then \( \cS_i \) and \( \cS_j \) are disjoint and \( \cB \) is orthonormal, so every spanning vector of \( E_i \) is orthogonal to every spanning vector of \( E_j \); hence \( E_i \perp E_j \). Pairwise orthogonal subspaces are independent: if \( \u_1 + \dots + \u_k = \0 \) with \( \u_i \in E_i \), then pairing with \( \u_l \) kills every term but one and leaves \( \norm{\u_l}^2 = 0 \), so \( \u_l = \0 \). By @thm-direct-sum-criteria the sum is direct.
+**Step 2 (a).** By Step 1, \( V = \Span(\cB) = E_1 + \dots + E_k \). If \( i \ne j \), then \( \cS_i \) and \( \cS_j \) are disjoint and \( \cB \) is orthonormal, so every spanning vector of \( E_i \) is orthogonal to every spanning vector of \( E_j \); hence \( E_i \perp E_j \). Pairwise orthogonal subspaces are independent: if \( \elem{u}_1 + \dots + \elem{u}_k = \elem{0} \) with \( \elem{u}_i \in E_i \), then pairing with \( \elem{u}_l \) kills every term but one and leaves \( \norm{\elem{u}_l}^2 = 0 \), so \( \elem{u}_l = \elem{0} \). By @thm-direct-sum-criteria the sum is direct.
 
 **Step 3 (b).** Each \( P_i \) is self-adjoint by @thm-projection-formula (b), and satisfies \( P_i^2 = P_i \) with \( \im P_i = E_i \) and \( \ker P_i = E_i^{\perp} \) (@def-orthogonal-projection and the discussion following it). For \( i \ne j \), Step 2 gives \( E_j \subseteq E_i^{\perp} \), so \( \im P_j \subseteq \ker P_i \) and \( P_iP_j = 0 \).
 
-**Step 4 (c) and (d).** By Step 1, \( (\e_j : j \in \cS_i) \) is an orthonormal basis of \( E_i \), so @thm-projection-formula (a) gives
+**Step 4 (c) and (d).** By Step 1, \( (\elem{e}_j : j \in \cS_i) \) is an orthonormal basis of \( E_i \), so @thm-projection-formula (a) gives
 \[
-P_i\v = \sum_{j \in \cS_i}\inner{\v}{\e_j}\e_j \qquad (\v \in V).
+P_i\elem{v} = \sum_{j \in \cS_i}\inner{\elem{v}}{\elem{e}_j}\elem{e}_j \qquad (\elem{v} \in V).
 \]
 Summing over \( i \) collects every index \( j \) exactly once, so by @thm-orthonormal-coordinates,
 \[
-\sum_{i=1}^{k}P_i\v = \sum_{j=1}^{n}\inner{\v}{\e_j}\e_j = \v ,
+\sum_{i=1}^{k}P_i\elem{v} = \sum_{j=1}^{n}\inner{\elem{v}}{\elem{e}_j}\elem{e}_j = \elem{v} ,
 \]
 which is (c). Multiplying the \( i \)-th group by \( \lambda_i \) instead,
 \[
 \begin{aligned}
-\sum_{i=1}^{k}\lambda_iP_i\v
-  &= \sum_{i=1}^{k}\sum_{j \in \cS_i}\inner{\v}{\e_j}\,\lambda_i\e_j \\
-  &= \sum_{j=1}^{n}\inner{\v}{\e_j}\,\mu_j\e_j
-   = T\Bigl(\sum_{j=1}^{n}\inner{\v}{\e_j}\e_j\Bigr) = T\v ,
+\sum_{i=1}^{k}\lambda_iP_i\elem{v}
+  &= \sum_{i=1}^{k}\sum_{j \in \cS_i}\inner{\elem{v}}{\elem{e}_j}\,\lambda_i\elem{e}_j \\
+  &= \sum_{j=1}^{n}\inner{\elem{v}}{\elem{e}_j}\,\mu_j\elem{e}_j
+   = T\Bigl(\sum_{j=1}^{n}\inner{\elem{v}}{\elem{e}_j}\elem{e}_j\Bigr) = T\elem{v} ,
 \end{aligned}
 \]
-where the second equality uses \( \mu_j = \lambda_i \) for \( j \in \cS_i \), and the third the linearity of \( T \) together with \( T\e_j = \mu_j\e_j \). This is (d).
+where the second equality uses \( \mu_j = \lambda_i \) for \( j \in \cS_i \), and the third the linearity of \( T \) together with \( T\elem{e}_j = \mu_j\elem{e}_j \). This is (d).
 
-**Step 5 (e).** For \( \v \in V \) we have \( P_i\v \in E_i \), so \( T(P_i\v) = \lambda_iP_i\v \); thus \( TP_i = \lambda_iP_i \). In the other order, (d) and (b) give
+**Step 5 (e).** For \( \elem{v} \in V \) we have \( P_i\elem{v} \in E_i \), so \( T(P_i\elem{v}) = \lambda_iP_i\elem{v} \); thus \( TP_i = \lambda_iP_i \). In the other order, (d) and (b) give
 \[
 P_iT = P_i\Bigl(\sum_{j=1}^{k}\lambda_jP_j\Bigr) = \lambda_iP_i^2 = \lambda_iP_i .
 \]
 This proves the theorem.
 :::
 
-For matrices the picture is the familiar one, packaged differently. If \( \A \in M_n(\nC) \) is normal, write \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D \) diagonal (@cor-spectral-complex-matrix). Grouping the columns \( \q_1, \dots, \q_n \) of \( \U \) by their eigenvalue turns this into
+For matrices the picture is the familiar one, packaged differently. If \( \A \in M_n(\nC) \) is normal, write \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D \) diagonal (@cor-spectral-complex-matrix). Grouping the columns \( \cvec{q}_1, \dots, \cvec{q}_n \) of \( \U \) by their eigenvalue turns this into
 \[
-\A = \sum_{i=1}^{k}\lambda_i\P_i, \qquad \P_i = \sum_{j \in \cS_i}\q_j\q_j^{*},
+\A = \sum_{i=1}^{k}\lambda_i\P_i, \qquad \P_i = \sum_{j \in \cS_i}\cvec{q}_j\cvec{q}_j^{*},
 \]
 so each \( \P_i \) is a sum of rank-one projections and \( \rank\P_i = \dim E_i \).
 
@@ -106,11 +106,11 @@ Let \( \A = \begin{pmatrix} 1 & 2 & 2 \\ 2 & 1 & 2 \\ 2 & 2 & 1 \end{pmatrix} \i
 :::
 
 ::: {.solution}
-Write \( \A = 2\J - \I \), where \( \J \) is the all-ones matrix. Since \( \J\x = (x_1 + x_2 + x_3)\1 \), we get \( \J\1 = 3\1 \) and \( \J\x = \0 \) exactly when \( x_1 + x_2 + x_3 = 0 \). So \( \J \) has eigenvalues \( 3 \) and \( 0 \), and \( \A \) has eigenvalues
+Write \( \A = 2\J - \I \), where \( \J \) is the all-ones matrix. Since \( \J\cvec{x} = (x_1 + x_2 + x_3)\cvec{1} \), we get \( \J\cvec{1} = 3\cvec{1} \) and \( \J\cvec{x} = \cvec{0} \) exactly when \( x_1 + x_2 + x_3 = 0 \). So \( \J \) has eigenvalues \( 3 \) and \( 0 \), and \( \A \) has eigenvalues
 \[
 \lambda_1 = 2 \cdot 3 - 1 = 5, \qquad \lambda_2 = 2 \cdot 0 - 1 = -1,
 \]
-with \( E_5 = \Span(\1) \) of dimension \( 1 \) and \( E_{-1} = \1^{\perp} \) of dimension \( 2 \). Since \( \norm{\1}^2 = 3 \), the orthogonal projection onto \( E_5 \) is \( \P_1 = \tfrac13\1\1\tp = \tfrac13\J \), and \( \P_2 = \I - \P_1 \) by @thm-spectral-resolution (c). Concretely,
+with \( E_5 = \Span(\cvec{1}) \) of dimension \( 1 \) and \( E_{-1} = \cvec{1}^{\perp} \) of dimension \( 2 \). Since \( \norm{\cvec{1}}^2 = 3 \), the orthogonal projection onto \( E_5 \) is \( \P_1 = \tfrac13\cvec{1}\cvec{1}\tp = \tfrac13\J \), and \( \P_2 = \I - \P_1 \) by @thm-spectral-resolution (c). Concretely,
 \[
 \P_1 = \frac13\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1\end{pmatrix},
 \qquad
@@ -130,21 +130,21 @@ An expression \( T = \sum\lambda_i\pi_i \) with idempotents summing to the ident
 ::: {#exm-oblique-projections}
 [Two Projections That Are Not Orthogonal]
 
-Let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \in M_2(\nR) \), which is diagonalizable with eigenvalues \( 1 \) and \( 2 \). Compute the projections \( \vpi_1, \vpi_2 \) of @thm-primary-decomposition for \( \A \), verify that \( \A = \vpi_1 + 2\vpi_2 \), and decide whether they are orthogonal projections.
+Let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \in M_2(\nR) \), which is diagonalizable with eigenvalues \( 1 \) and \( 2 \). Compute the projections \( \cvec{\pi}_1, \cvec{\pi}_2 \) of @thm-primary-decomposition for \( \A \), verify that \( \A = \cvec{\pi}_1 + 2\cvec{\pi}_2 \), and decide whether they are orthogonal projections.
 :::
 
 ::: {.solution}
-The eigenspaces are \( E_1 = \Span(\e_1) \) and \( E_2 = \Span\bigl((1,1)\bigr) \), read off from \( \A - \I = \begin{pmatrix} 0 & 1 \\ 0 & 1\end{pmatrix} \) and \( \A - 2\I = \begin{pmatrix} -1 & 1 \\ 0 & 0\end{pmatrix} \). Since the eigenvalues are distinct, the generalized eigenspaces are the eigenspaces. With \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix} \) we have \( \P^{-1}\A\P = \diag(1, 2) \), so
+The eigenspaces are \( E_1 = \Span(\cvec{e}_1) \) and \( E_2 = \Span\bigl((1,1)\bigr) \), read off from \( \A - \I = \begin{pmatrix} 0 & 1 \\ 0 & 1\end{pmatrix} \) and \( \A - 2\I = \begin{pmatrix} -1 & 1 \\ 0 & 0\end{pmatrix} \). Since the eigenvalues are distinct, the generalized eigenspaces are the eigenspaces. With \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix} \) we have \( \P^{-1}\A\P = \diag(1, 2) \), so
 \[
-\vpi_1 = \P\begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix}\P^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 0\end{pmatrix},
+\cvec{\pi}_1 = \P\begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix}\P^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 0\end{pmatrix},
 \qquad
-\vpi_2 = \I - \vpi_1 = \begin{pmatrix} 0 & 1 \\ 0 & 1\end{pmatrix}.
+\cvec{\pi}_2 = \I - \cvec{\pi}_1 = \begin{pmatrix} 0 & 1 \\ 0 & 1\end{pmatrix}.
 \]
 Both square to themselves, their products vanish in both orders, they sum to \( \I \), and
 \[
-1 \cdot \vpi_1 + 2 \cdot \vpi_2 = \begin{pmatrix} 1 & -1 \\ 0 & 0\end{pmatrix} + \begin{pmatrix} 0 & 2 \\ 0 & 2\end{pmatrix} = \A .
+1 \cdot \cvec{\pi}_1 + 2 \cdot \cvec{\pi}_2 = \begin{pmatrix} 1 & -1 \\ 0 & 0\end{pmatrix} + \begin{pmatrix} 0 & 2 \\ 0 & 2\end{pmatrix} = \A .
 \]
-They are **not** orthogonal projections: \( \vpi_1\tp = \begin{pmatrix} 1 & 0 \\ -1 & 0\end{pmatrix} \ne \vpi_1 \). Geometrically, \( \vpi_1 \) projects onto \( \Span(\e_1) \) **along** \( \Span((1,1)) \), and those two lines meet at \( 45^{\circ} \), not at a right angle. Consistently, \( \A \) is not normal:
+They are **not** orthogonal projections: \( \cvec{\pi}_1\tp = \begin{pmatrix} 1 & 0 \\ -1 & 0\end{pmatrix} \ne \cvec{\pi}_1 \). Geometrically, \( \cvec{\pi}_1 \) projects onto \( \Span(\cvec{e}_1) \) **along** \( \Span((1,1)) \), and those two lines meet at \( 45^{\circ} \), not at a right angle. Consistently, \( \A \) is not normal:
 \[
 \A\tp\A = \begin{pmatrix} 1 & 1 \\ 1 & 5\end{pmatrix}
 \ne \begin{pmatrix} 2 & 2 \\ 2 & 4\end{pmatrix} = \A\A\tp .
@@ -152,7 +152,7 @@ They are **not** orthogonal projections: \( \vpi_1\tp = \begin{pmatrix} 1 & 0 \\
 :::
 
 ::: {.warning}
-**"Diagonalizable" gives projections; only "normal" makes them orthogonal.** Every diagonalizable operator splits as \( \sum\lambda_i\pi_i \) with idempotents that annihilate each other and sum to the identity, and @exm-oblique-projections is such a splitting for a matrix that is not normal. The projections there are not self-adjoint, so they are not the projections of @def-spectral-resolution, and the eigenspaces they project onto are not perpendicular. Whenever an argument needs \( \inner{P_i\u}{\v} = \inner{\u}{P_i\v} \) — and most of this section does — normality is what pays for it.
+**"Diagonalizable" gives projections; only "normal" makes them orthogonal.** Every diagonalizable operator splits as \( \sum\lambda_i\pi_i \) with idempotents that annihilate each other and sum to the identity, and @exm-oblique-projections is such a splitting for a matrix that is not normal. The projections there are not self-adjoint, so they are not the projections of @def-spectral-resolution, and the eigenspaces they project onto are not perpendicular. Whenever an argument needs \( \inner{P_i\elem{u}}{\elem{v}} = \inner{\elem{u}}{P_i\elem{v}} \) — and most of this section does — normality is what pays for it.
 :::
 
 ## What makes a resolution the resolution
@@ -184,37 +184,37 @@ Three moves. ① A self-adjoint idempotent is the orthogonal projection onto its
 ::: {.proof}
 Write \( U_i = \im Q_i \), which is non-zero because \( Q_i \ne 0 \).
 
-**Step 1.** *\( Q_i = P_{U_i} \).* Fix \( i \) and drop the subscript. If \( \u \in U \), say \( \u = Q\x \), then \( Q\u = Q^2\x = Q\x = \u \), so \( Q \) is the identity on \( U \). Next, \( \ker Q = U^{\perp} \). Indeed, if \( Q\w = \0 \), then for every \( \x \),
+**Step 1.** *\( Q_i = P_{U_i} \).* Fix \( i \) and drop the subscript. If \( \elem{u} \in U \), say \( \elem{u} = Q\elem{x} \), then \( Q\elem{u} = Q^2\elem{x} = Q\elem{x} = \elem{u} \), so \( Q \) is the identity on \( U \). Next, \( \ker Q = U^{\perp} \). Indeed, if \( Q\elem{w} = \elem{0} \), then for every \( \elem{x} \),
 \[
-\inner{\w}{Q\x} = \inner{Q\w}{\x} = 0
+\inner{\elem{w}}{Q\elem{x}} = \inner{Q\elem{w}}{\elem{x}} = 0
 \]
-by @def-adjoint and (R1), so \( \w \in U^{\perp} \); conversely if \( \w \in U^{\perp} \), then \( Q\w \in U \) and
+by @def-adjoint and (R1), so \( \elem{w} \in U^{\perp} \); conversely if \( \elem{w} \in U^{\perp} \), then \( Q\elem{w} \in U \) and
 \[
-\norm{Q\w}^2 = \inner{Q\w}{Q\w} = \inner{\w}{Q^2\w} = \inner{\w}{Q\w} = 0 ,
+\norm{Q\elem{w}}^2 = \inner{Q\elem{w}}{Q\elem{w}} = \inner{\elem{w}}{Q^2\elem{w}} = \inner{\elem{w}}{Q\elem{w}} = 0 ,
 \]
-using (R1) twice and then \( Q\w \in U \perp \w \); so \( Q\w = \0 \). Finally, for any \( \v \in V \),
+using (R1) twice and then \( Q\elem{w} \in U \perp \elem{w} \); so \( Q\elem{w} = \elem{0} \). Finally, for any \( \elem{v} \in V \),
 \[
-\v = Q\v + (\v - Q\v), \qquad Q\v \in U, \quad Q(\v - Q\v) = Q\v - Q^2\v = \0 ,
+\elem{v} = Q\elem{v} + (\elem{v} - Q\elem{v}), \qquad Q\elem{v} \in U, \quad Q(\elem{v} - Q\elem{v}) = Q\elem{v} - Q^2\elem{v} = \elem{0} ,
 \]
-so \( \v - Q\v \in \ker Q = U^{\perp} \). This is the splitting of \( \v \) in \( U \oplus U^{\perp} \) (@thm-orthogonal-decomposition), so \( Q\v = P_U\v \) by @def-orthogonal-projection.
+so \( \elem{v} - Q\elem{v} \in \ker Q = U^{\perp} \). This is the splitting of \( \elem{v} \) in \( U \oplus U^{\perp} \) (@thm-orthogonal-decomposition), so \( Q\elem{v} = P_U\elem{v} \) by @def-orthogonal-projection.
 
-**Step 2.** *\( V = U_1 \oplus \dots \oplus U_m \), orthogonally.* By (R3), every \( \v \) equals \( \sum_iQ_i\v \in \sum_iU_i \). For \( i \ne j \), \( \u = Q_i\x \) and \( \w = Q_j\y \) satisfy
+**Step 2.** *\( V = U_1 \oplus \dots \oplus U_m \), orthogonally.* By (R3), every \( \elem{v} \) equals \( \sum_iQ_i\elem{v} \in \sum_iU_i \). For \( i \ne j \), \( \elem{u} = Q_i\elem{x} \) and \( \elem{w} = Q_j\elem{y} \) satisfy
 \[
-\inner{\u}{\w} = \inner{Q_i\x}{Q_j\y} = \inner{Q_jQ_i\x}{\y} = 0
+\inner{\elem{u}}{\elem{w}} = \inner{Q_i\elem{x}}{Q_j\elem{y}} = \inner{Q_jQ_i\elem{x}}{\elem{y}} = 0
 \]
 by (R1) and (R2), so \( U_i \perp U_j \). As in Step 2 of the proof of @thm-spectral-resolution, pairwise orthogonal subspaces are independent, so the sum is direct.
 
-**Step 3.** *\( T \) acts on \( U_i \) as multiplication by \( \mu_i \).* Let \( \u \in U_i \). By Step 1, \( Q_i\u = \u \), and for \( j \ne i \), \( Q_j\u = Q_jQ_i\u = \0 \) by (R2). Hence
+**Step 3.** *\( T \) acts on \( U_i \) as multiplication by \( \mu_i \).* Let \( \elem{u} \in U_i \). By Step 1, \( Q_i\elem{u} = \elem{u} \), and for \( j \ne i \), \( Q_j\elem{u} = Q_jQ_i\elem{u} = \elem{0} \) by (R2). Hence
 \[
-T\u = \sum_{l=1}^{m}\mu_lQ_l\u = \mu_i\u .
+T\elem{u} = \sum_{l=1}^{m}\mu_lQ_l\elem{u} = \mu_i\elem{u} .
 \]
-Since \( U_i \ne \{\0\} \), this makes \( \mu_i \) an eigenvalue of \( T \), with \( U_i \subseteq E_{\mu_i}(T) \).
+Since \( U_i \ne \{\elem{0}\} \), this makes \( \mu_i \) an eigenvalue of \( T \), with \( U_i \subseteq E_{\mu_i}(T) \).
 
-**Step 4.** *\( \spec(T) = \{\mu_1, \dots, \mu_m\} \) and \( U_i = E_{\mu_i}(T) \).* Let \( \lambda \) be an eigenvalue of \( T \) with eigenvector \( \v \ne \0 \). By (R3), \( \v = \sum_iQ_i\v \) with \( Q_i\v \in U_i \), and by Step 3,
+**Step 4.** *\( \spec(T) = \{\mu_1, \dots, \mu_m\} \) and \( U_i = E_{\mu_i}(T) \).* Let \( \lambda \) be an eigenvalue of \( T \) with eigenvector \( \elem{v} \ne \elem{0} \). By (R3), \( \elem{v} = \sum_iQ_i\elem{v} \) with \( Q_i\elem{v} \in U_i \), and by Step 3,
 \[
-\sum_{i=1}^{m}\mu_iQ_i\v = T\v = \lambda\v = \sum_{i=1}^{m}\lambda Q_i\v .
+\sum_{i=1}^{m}\mu_iQ_i\elem{v} = T\elem{v} = \lambda\elem{v} = \sum_{i=1}^{m}\lambda Q_i\elem{v} .
 \]
-Subtracting, \( \sum_i(\mu_i - \lambda)Q_i\v = \0 \) with the \( i \)-th term in \( U_i \), so by the directness of Step 2 every term vanishes: \( Q_i\v = \0 \) whenever \( \mu_i \ne \lambda \). As \( \v \ne \0 \), some \( Q_i\v \ne \0 \), and for that \( i \) we get \( \lambda = \mu_i \). The \( \mu_l \) being distinct, \( i \) is the only index with \( \mu_i = \lambda \), so \( \v = Q_i\v \in U_i \). Therefore \( \spec(T) \subseteq \{\mu_1, \dots, \mu_m\} \) and \( E_{\mu_i}(T) \subseteq U_i \); with Step 3 both are equalities.
+Subtracting, \( \sum_i(\mu_i - \lambda)Q_i\elem{v} = \elem{0} \) with the \( i \)-th term in \( U_i \), so by the directness of Step 2 every term vanishes: \( Q_i\elem{v} = \elem{0} \) whenever \( \mu_i \ne \lambda \). As \( \elem{v} \ne \elem{0} \), some \( Q_i\elem{v} \ne \elem{0} \), and for that \( i \) we get \( \lambda = \mu_i \). The \( \mu_l \) being distinct, \( i \) is the only index with \( \mu_i = \lambda \), so \( \elem{v} = Q_i\elem{v} \in U_i \). Therefore \( \spec(T) \subseteq \{\mu_1, \dots, \mu_m\} \) and \( E_{\mu_i}(T) \subseteq U_i \); with Step 3 both are equalities.
 
 **Step 5.** By Steps 1 and 4, \( Q_i = P_{U_i} = P_{E_{\mu_i}(T)} \). Choosing an orthonormal basis of each \( U_i \) (@thm-gram-schmidt) and concatenating gives an orthonormal basis of \( V \) by Step 2, made of eigenvectors of \( T \) by Step 3; so \( T \) satisfies \( (\ast) \). This proves the theorem.
 :::
@@ -222,11 +222,11 @@ Subtracting, \( \sum_i(\mu_i - \lambda)Q_i\v = \0 \) with the \( i \)-th term in
 Read the other way round, the theorem is the complex spectral theorem again with no basis in sight: over \( \nC \), an operator is normal **if and only if** it can be written as \( \sum\mu_iQ_i \) with distinct \( \mu_i \) and non-zero self-adjoint idempotents satisfying (R2) and (R3) (@thm-spectral-complex). Conditions (R1)–(R3) are the entire content of the theorem, compressed into three lines of algebra.
 
 ::: {.check}
-The matrices \( \vpi_1, \vpi_2 \) of @exm-oblique-projections satisfy \( \vpi_i^2 = \vpi_i \), \( \vpi_1\vpi_2 = \vpi_2\vpi_1 = 0 \) and \( \vpi_1 + \vpi_2 = \I \), and the coefficients \( 1 \) and \( 2 \) are distinct. Which hypothesis of @thm-spectral-resolution-unique fails, and what does its failure cost?
+The matrices \( \cvec{\pi}_1, \cvec{\pi}_2 \) of @exm-oblique-projections satisfy \( \cvec{\pi}_i^2 = \cvec{\pi}_i \), \( \cvec{\pi}_1\cvec{\pi}_2 = \cvec{\pi}_2\cvec{\pi}_1 = 0 \) and \( \cvec{\pi}_1 + \cvec{\pi}_2 = \I \), and the coefficients \( 1 \) and \( 2 \) are distinct. Which hypothesis of @thm-spectral-resolution-unique fails, and what does its failure cost?
 :::
 
 ::: {.solution}
-Self-adjointness in (R1): \( \vpi_1\tp \ne \vpi_1 \). Everything else holds. The cost is Step 1 of the proof: \( \vpi_1 \) is a projection onto \( \Span(\e_1) \), but along \( \Span((1,1)) \) rather than along \( \Span(\e_1)^{\perp} = \Span(\e_2) \), so it is not \( P_{\Span(\e_1)} \). Consequently the two images are not perpendicular, and the conclusion fails at its strongest point: \( \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \) does not satisfy \( (\ast) \), since it is not normal.
+Self-adjointness in (R1): \( \cvec{\pi}_1\tp \ne \cvec{\pi}_1 \). Everything else holds. The cost is Step 1 of the proof: \( \cvec{\pi}_1 \) is a projection onto \( \Span(\cvec{e}_1) \), but along \( \Span((1,1)) \) rather than along \( \Span(\cvec{e}_1)^{\perp} = \Span(\cvec{e}_2) \), so it is not \( P_{\Span(\cvec{e}_1)} \). Consequently the two images are not perpendicular, and the conclusion fails at its strongest point: \( \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \) does not satisfy \( (\ast) \), since it is not normal.
 :::
 
 ## Functions of an operator
@@ -310,13 +310,13 @@ f(T)^{*} = \sum_{i=1}^{k}\conj{f(\lambda_i)}\,P_i^{*} = \conj{f}(T) .
 \]
 If \( f \) is real-valued then \( \conj{f} = f \) and \( f(T)^{*} = f(T) \). If \( \lvert f(\lambda_i) \rvert = 1 \) for all \( i \), then \( \conj{f}f \equiv 1 \), so by (b) \( f(T)^{*}f(T) = (\conj{f}f)(T) = \id_V \), and likewise \( f(T)f(T)^{*} = \id_V \); so \( f(T) \) is unitary (@def-unitary-orthogonal).
 
-(d) Let \( \cB = (\e_1, \dots, \e_n) \) be an orthonormal eigenbasis of \( T \), with \( T\e_j = \mu_j\e_j \), and fix \( j \). Let \( i \) be the index with \( \mu_j = \lambda_i \). Then \( \e_j \in E_i \), so \( P_i\e_j = \e_j \), while \( P_l\e_j = \0 \) for \( l \ne i \) because \( E_i \subseteq E_l^{\perp} = \ker P_l \), by @thm-spectral-resolution (a) and @def-orthogonal-projection. Hence
+(d) Let \( \cB = (\elem{e}_1, \dots, \elem{e}_n) \) be an orthonormal eigenbasis of \( T \), with \( T\elem{e}_j = \mu_j\elem{e}_j \), and fix \( j \). Let \( i \) be the index with \( \mu_j = \lambda_i \). Then \( \elem{e}_j \in E_i \), so \( P_i\elem{e}_j = \elem{e}_j \), while \( P_l\elem{e}_j = \elem{0} \) for \( l \ne i \) because \( E_i \subseteq E_l^{\perp} = \ker P_l \), by @thm-spectral-resolution (a) and @def-orthogonal-projection. Hence
 \[
-f(T)\e_j = f(\lambda_i)\e_j = f(\mu_j)\,\e_j .
+f(T)\elem{e}_j = f(\lambda_i)\elem{e}_j = f(\mu_j)\,\elem{e}_j .
 \]
 So \( \cB \) is an orthonormal basis of eigenvectors of \( f(T) \), which is \( (\ast) \) for \( f(T) \). The matrix of \( f(T) \) in \( \cB \) is \( \diag(f(\mu_1), \dots, f(\mu_n)) \), so its eigenvalues are exactly the numbers \( f(\mu_j) \), that is the numbers \( f(\lambda_i) \); hence \( \spec(f(T)) = f(\spec(T)) \).
 
-(e) Suppose \( ST = TS \). Each \( E_i \) is \( S \)-invariant: if \( T\v = \lambda_i\v \), then \( T(S\v) = S(T\v) = \lambda_iS\v \). Let \( \v \in V \) and write \( \v = \sum_iP_i\v \) with \( P_i\v \in E_i \) (@thm-spectral-resolution (c)). Applying \( S \) gives \( S\v = \sum_iSP_i\v \) with \( SP_i\v \in E_i \), and this is the decomposition of \( S\v \) in \( E_1 \oplus \dots \oplus E_k \), which is unique. Comparing it with \( S\v = \sum_iP_i(S\v) \) gives \( P_iS\v = SP_i\v \) for every \( i \), that is \( SP_i = P_iS \). Hence \( S \) commutes with \( f(T) = \sum_if(\lambda_i)P_i \). Since \( T \) commutes with itself, the last claim follows. This proves the theorem.
+(e) Suppose \( ST = TS \). Each \( E_i \) is \( S \)-invariant: if \( T\elem{v} = \lambda_i\elem{v} \), then \( T(S\elem{v}) = S(T\elem{v}) = \lambda_iS\elem{v} \). Let \( \elem{v} \in V \) and write \( \elem{v} = \sum_iP_i\elem{v} \) with \( P_i\elem{v} \in E_i \) (@thm-spectral-resolution (c)). Applying \( S \) gives \( S\elem{v} = \sum_iSP_i\elem{v} \) with \( SP_i\elem{v} \in E_i \), and this is the decomposition of \( S\elem{v} \) in \( E_1 \oplus \dots \oplus E_k \), which is unique. Comparing it with \( S\elem{v} = \sum_iP_i(S\elem{v}) \) gives \( P_iS\elem{v} = SP_i\elem{v} \) for every \( i \), that is \( SP_i = P_iS \). Hence \( S \) commutes with \( f(T) = \sum_if(\lambda_i)P_i \). Since \( T \) commutes with itself, the last claim follows. This proves the theorem.
 :::
 
 Part (a) is what makes the notation honest. Writing \( \sqrt{T} \), \( e^{T} \) and \( p(T) \) in the same paragraph is legitimate precisely because the polynomial case is common ground: the new definition extends the old one instead of competing with it. It also reconciles this section with Chapter 10. An operator satisfying \( (\ast) \) is diagonalizable, so every Jordan block of its matrix has size \( 1 \), and @def-matrix-function-jordan consults no derivatives at all — it too returns \( \sum_if(\lambda_i)\P_i \). The two constructions of \( f(\A) \) agree for normal \( \A \), and Chapter 10's extra machinery is precisely the price of dropping normality.
@@ -379,7 +379,7 @@ S = \sum_{j=1}^{k}\sqrt{\lambda_j}\,P_j ,
 which is the operator constructed above. This proves the theorem.
 :::
 
-The square root is written \( \sqrt{T} \), or \( T^{1/2} \). Chapter 13 takes the hypothesis \( \spec(T) \subseteq [0, \infty) \) as the definition of a **positive** operator, proves that it is equivalent to \( \inner{T\v}{\v} \ge 0 \) for all \( \v \), and makes this theorem the tool behind polar decomposition and the singular value decomposition; the notation \( \A^{1/2} \) in the notation table refers to exactly the operator built here.
+The square root is written \( \sqrt{T} \), or \( T^{1/2} \). Chapter 13 takes the hypothesis \( \spec(T) \subseteq [0, \infty) \) as the definition of a **positive** operator, proves that it is equivalent to \( \inner{T\elem{v}}{\elem{v}} \ge 0 \) for all \( \elem{v} \), and makes this theorem the tool behind polar decomposition and the singular value decomposition; the notation \( \A^{1/2} \) in the notation table refers to exactly the operator built here.
 
 ::: {#exm-normal-square-root-2x2}
 [A Square Root, and Three Impostors]
@@ -415,9 +415,9 @@ For \( m = 3 \) this reads \( \begin{pmatrix} 2080 & 2016 \\ 2016 & 2080\end{pma
 ::: {.warning}
 **"A square root" and "the square root" are different things.** Uniqueness in @thm-normal-square-root needs all three clauses. Dropping (ii) admits the three sign-flipped roots of @exm-normal-square-root-2x2. Dropping (i) admits more still, and the cheapest witness is the zero operator on \( \nC^2 \). Take
 \[
-\S = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix}, \qquad \S^2 = \0 .
+\S = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix}, \qquad \S^2 = \O .
 \]
-Here \( \spec(\S) = \{0\} \subseteq [0, \infty) \), so (ii) holds, and (iii) holds by the display, yet \( \S \ne \0 = \sqrt{\0} \). Only (i) fails: \( \S^{*}\S = \diag(0, 1) \) while \( \S\S^{*} = \diag(1, 0) \). The phrase "**the** square root of \( T \)" always means the one satisfying all three.
+Here \( \spec(\S) = \{0\} \subseteq [0, \infty) \), so (ii) holds, and (iii) holds by the display, yet \( \S \ne \O = \sqrt{\O} \). Only (i) fails: \( \S^{*}\S = \diag(0, 1) \) while \( \S\S^{*} = \diag(1, 0) \). The phrase "**the** square root of \( T \)" always means the one satisfying all three.
 :::
 
 ## The exponential and the unitary group
@@ -457,7 +457,7 @@ Each \( \theta_j \) is real, so \( \conj{e^{\,i\theta_j}}\,e^{\,i\theta_j} = \lv
 \]
 so \( e^{i\H} \in \Unit(n) \) by @def-unitary-orthogonal-groups. For the determinant, @thm-exponential-properties (e) gives \( \det e^{i\H} = e^{\tr(i\H)} = e^{\,i\tr\H} \).
 
-(c) Let \( \U \in \Unit(n) \). Then \( \U^{*}\U = \U\U^{*} = \I \), so \( \U \) is normal; let \( \U = \sum_j\nu_j\P_j \) be its spectral resolution. Every eigenvalue has \( \lvert\nu_j\rvert = 1 \): if \( \U\x = \nu_j\x \) with \( \x \ne \0 \), then \( \norm{\x} = \norm{\U\x} = \lvert\nu_j\rvert\,\norm{\x} \) because \( \U \) is an isometry (@thm-isometry-characterizations), and \( \norm{\x} \ne 0 \). So there is a unique \( \theta_j \in [0, 2\pi) \) with \( \nu_j = e^{\,i\theta_j} \), and the \( \theta_j \) are distinct because the \( \nu_j \) are. Put
+(c) Let \( \U \in \Unit(n) \). Then \( \U^{*}\U = \U\U^{*} = \I \), so \( \U \) is normal; let \( \U = \sum_j\nu_j\P_j \) be its spectral resolution. Every eigenvalue has \( \lvert\nu_j\rvert = 1 \): if \( \U\cvec{x} = \nu_j\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \), then \( \norm{\cvec{x}} = \norm{\U\cvec{x}} = \lvert\nu_j\rvert\,\norm{\cvec{x}} \) because \( \U \) is an isometry (@thm-isometry-characterizations), and \( \norm{\cvec{x}} \ne 0 \). So there is a unique \( \theta_j \in [0, 2\pi) \) with \( \nu_j = e^{\,i\theta_j} \), and the \( \theta_j \) are distinct because the \( \nu_j \) are. Put
 \[
 \H \coloneqq \sum_{j}\theta_j\P_j .
 \]
@@ -527,7 +527,7 @@ Hermitian with spectrum \( \{\pi/4,\, 7\pi/4\} \). Leaving \( [0, 2\pi) \), the 
 
 (b) Each \( P_i \) is self-adjoint and idempotent, \( P_iP_j = 0 \) for \( i \ne j \), \( \sum_iP_i = \id_V \), and \( TP_i = P_iT = \lambda_iP_i \). The resolution has **two** terms, \( T = 2P_1 + 7P_2 \), with \( \rank P_1 = 3 \) and \( \rank P_2 = 2 \): the resolution counts distinct eigenvalues, not multiplicities.
 
-(c) False. Self-adjointness of the \( Q_i \) is missing, and it is the one hypothesis of @thm-spectral-resolution-unique that does the work. The matrices \( \vpi_1, \vpi_2 \) of @exm-oblique-projections satisfy everything listed, with \( \mu_1 = 1 \) and \( \mu_2 = 2 \), and \( \vpi_1 + 2\vpi_2 = \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \), which is not normal.
+(c) False. Self-adjointness of the \( Q_i \) is missing, and it is the one hypothesis of @thm-spectral-resolution-unique that does the work. The matrices \( \cvec{\pi}_1, \cvec{\pi}_2 \) of @exm-oblique-projections satisfy everything listed, with \( \mu_1 = 1 \) and \( \mu_2 = 2 \), and \( \cvec{\pi}_1 + 2\cvec{\pi}_2 = \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \), which is not normal.
 
 (d) \( f(T) = \sum_if(\lambda_i)P_i \) (@def-function-of-normal-operator). It uses exactly the \( k \) values \( f(\lambda_1), \dots, f(\lambda_k) \); two functions agreeing on \( \spec(T) \) give the same operator, and \( f \) need not be defined, let alone continuous, anywhere else.
 
@@ -551,9 +551,9 @@ Find the spectral resolution of each of the following matrices, and check in eac
 ::::
 
 ::: {.solution}
-(a) \( \A^{*} = \A \), \( \tr\A = 5 \) and \( \det\A = 6 - (1-i)(1+i) = 4 \), so \( p_{\A} = x^2 - 5x + 4 \) and \( \spec(\A) = \{1, 4\} \). From \( \A - 4\I = \begin{pmatrix} -2 & 1-i \\ 1+i & -1\end{pmatrix} \) the first row gives the eigenvector \( \v_4 = (1-i, 2) \), with \( \norm{\v_4}^2 = 2 + 4 = 6 \); from \( \A - \I \) likewise \( \v_1 = (-1+i, 1) \), with \( \norm{\v_1}^2 = 3 \). Hence
+(a) \( \A^{*} = \A \), \( \tr\A = 5 \) and \( \det\A = 6 - (1-i)(1+i) = 4 \), so \( p_{\A} = x^2 - 5x + 4 \) and \( \spec(\A) = \{1, 4\} \). From \( \A - 4\I = \begin{pmatrix} -2 & 1-i \\ 1+i & -1\end{pmatrix} \) the first row gives the eigenvector \( \cvec{v}_4 = (1-i, 2) \), with \( \norm{\cvec{v}_4}^2 = 2 + 4 = 6 \); from \( \A - \I \) likewise \( \cvec{v}_1 = (-1+i, 1) \), with \( \norm{\cvec{v}_1}^2 = 3 \). Hence
 \[
-\P_4 = \frac{\v_4\v_4^{*}}{6} = \frac13\begin{pmatrix} 1 & 1-i \\ 1+i & 2\end{pmatrix},
+\P_4 = \frac{\cvec{v}_4\cvec{v}_4^{*}}{6} = \frac13\begin{pmatrix} 1 & 1-i \\ 1+i & 2\end{pmatrix},
 \qquad
 \P_1 = \frac13\begin{pmatrix} 2 & -1+i \\ -1-i & 1\end{pmatrix},
 \]
@@ -567,9 +567,9 @@ and \( \A = 1 \cdot \P_1 + 4 \cdot \P_4 \). Both are Hermitian, both square to t
 \]
 and \( \S = \P_1 + 3\P_3 \). The stated properties follow from \( \P_1\tp = \P_1 \), \( \P_1^2 = \P_1 \) and \( \P_3 = \I - \P_1 \).
 
-(c) \( \U \) is real orthogonal, hence unitary and normal. Since \( \U(1, -i) = \tfrac{1}{\sqrt2}(1 + i, 1 - i) = e^{\,i\pi/4}(1, -i) \), and similarly \( \U(1, i) = e^{-i\pi/4}(1, i) \), we get \( \spec(\U) = \{e^{\pm i\pi/4}\} \). Both eigenvectors have squared length \( 2 \), so with \( \v_{\pm} = (1, \mp i) \),
+(c) \( \U \) is real orthogonal, hence unitary and normal. Since \( \U(1, -i) = \tfrac{1}{\sqrt2}(1 + i, 1 - i) = e^{\,i\pi/4}(1, -i) \), and similarly \( \U(1, i) = e^{-i\pi/4}(1, i) \), we get \( \spec(\U) = \{e^{\pm i\pi/4}\} \). Both eigenvectors have squared length \( 2 \), so with \( \cvec{v}_{\pm} = (1, \mp i) \),
 \[
-\P_{\pm} = \frac{\v_{\pm}\v_{\pm}^{*}}{2} = \frac12\begin{pmatrix} 1 & \pm i \\ \mp i & 1\end{pmatrix},
+\P_{\pm} = \frac{\cvec{v}_{\pm}\cvec{v}_{\pm}^{*}}{2} = \frac12\begin{pmatrix} 1 & \pm i \\ \mp i & 1\end{pmatrix},
 \qquad
 \U = e^{\,i\pi/4}\P_{+} + e^{-i\pi/4}\P_{-} .
 \]
@@ -630,11 +630,11 @@ Determine which of the following displays the spectral resolution of the operato
 ::::
 
 ::: {.solution}
-(a) Yes. The two matrices are symmetric, idempotent, non-zero, annihilate each other and sum to \( \I \), and \( 2\Q_1 - \Q_2 = \A \); the coefficients \( 2 \) and \( -1 \) are distinct. By @thm-spectral-resolution-unique this is the spectral resolution, and indeed \( E_2 = \Span(\e_1) \), \( E_{-1} = \Span(\e_2) \).
+(a) Yes. The two matrices are symmetric, idempotent, non-zero, annihilate each other and sum to \( \I \), and \( 2\Q_1 - \Q_2 = \A \); the coefficients \( 2 \) and \( -1 \) are distinct. By @thm-spectral-resolution-unique this is the spectral resolution, and indeed \( E_2 = \Span(\cvec{e}_1) \), \( E_{-1} = \Span(\cvec{e}_2) \).
 
 (b) No: the scalars \( \mu_1, \mu_2 \) are not **distinct**, so the hypothesis of @thm-spectral-resolution-unique fails at once. The identity \( 3\Q_1 + 3\Q_2 = 3\I = \A \) is true but uninformative — the eigenvalue \( 3 \) has been split artificially across two projections. The spectral resolution of \( 3\I \) has a single term, \( 3\I = 3 \cdot \id \), since \( \spec(3\I) = \{3\} \) and \( E_3 = \nR^2 \).
 
-(c) No: \( \Q_1 \) is not self-adjoint, since \( \Q_1^{\top} = \tfrac12\begin{pmatrix} 2 & 0 \\ 1 & 0\end{pmatrix} \ne \Q_1 \), so (R1) fails. Everything else holds: \( \Q_1^2 = \Q_1 \), \( \Q_2 = \I - \Q_1 \), \( \Q_1\Q_2 = \Q_2\Q_1 = 0 \) and \( 3\Q_1 + \Q_2 = \A \). There is no correct resolution to offer, because \( \A \) is not normal: \( \A\tp\A = \begin{pmatrix} 9 & 3 \\ 3 & 2\end{pmatrix} \) while \( \A\A\tp = \begin{pmatrix} 10 & 1 \\ 1 & 1\end{pmatrix} \). The projections here are onto \( E_3 = \Span(\e_1) \) along \( E_1 = \Span((-1, 2)) \), two lines that are not perpendicular.
+(c) No: \( \Q_1 \) is not self-adjoint, since \( \Q_1^{\top} = \tfrac12\begin{pmatrix} 2 & 0 \\ 1 & 0\end{pmatrix} \ne \Q_1 \), so (R1) fails. Everything else holds: \( \Q_1^2 = \Q_1 \), \( \Q_2 = \I - \Q_1 \), \( \Q_1\Q_2 = \Q_2\Q_1 = 0 \) and \( 3\Q_1 + \Q_2 = \A \). There is no correct resolution to offer, because \( \A \) is not normal: \( \A\tp\A = \begin{pmatrix} 9 & 3 \\ 3 & 2\end{pmatrix} \) while \( \A\A\tp = \begin{pmatrix} 10 & 1 \\ 1 & 1\end{pmatrix} \). The projections here are onto \( E_3 = \Span(\cvec{e}_1) \) along \( E_1 = \Span((-1, 2)) \), two lines that are not perpendicular.
 :::
 
 ### C. Going deeper
@@ -685,7 +685,7 @@ Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with \( \dim V = n \) and resoluti
 
 (b) If every \( \rank P_i = 1 \), then (a) gives \( k = n \), so \( T \) has \( n \) distinct eigenvalues. Conversely, if \( T \) has \( n \) distinct eigenvalues, then \( k = n \) and (a) forces each of the \( n \) positive integers \( \rank P_i \) to be \( 1 \).
 
-(c) By (b), \( k = n \) and each \( E_i \) is a line, say \( E_i = \Span(\e_i) \) with \( (\e_1, \dots, \e_n) \) an orthonormal eigenbasis. Let \( ST = TS \). As in the proof of @thm-functional-calculus-properties (e), \( S \) maps \( E_i \) into itself, so \( S\e_i = c_i\e_i \) for some \( c_i \in F \). Define \( f \colon \spec(T) \to F \) by \( f(\lambda_i) = c_i \). Then \( f(T)\e_i = c_i\e_i = S\e_i \) for every \( i \), and two operators agreeing on a basis are equal, so \( S = f(T) \). By @exr-spectral-resolutions-and-functional-calculus-c1 (b), \( f(T) \) is a polynomial in \( T \).
+(c) By (b), \( k = n \) and each \( E_i \) is a line, say \( E_i = \Span(\elem{e}_i) \) with \( (\elem{e}_1, \dots, \elem{e}_n) \) an orthonormal eigenbasis. Let \( ST = TS \). As in the proof of @thm-functional-calculus-properties (e), \( S \) maps \( E_i \) into itself, so \( S\elem{e}_i = c_i\elem{e}_i \) for some \( c_i \in F \). Define \( f \colon \spec(T) \to F \) by \( f(\lambda_i) = c_i \). Then \( f(T)\elem{e}_i = c_i\elem{e}_i = S\elem{e}_i \) for every \( i \), and two operators agreeing on a basis are equal, so \( S = f(T) \). By @exr-spectral-resolutions-and-functional-calculus-c1 (b), \( f(T) \) is a polynomial in \( T \).
 :::
 
 :::: {#exr-spectral-resolutions-and-functional-calculus-c3}
@@ -701,11 +701,11 @@ Let \( T \in \Lin{V} \) satisfy \( (\ast) \), with distinct eigenvalues \( \lamb
 ::::
 
 ::: {.solution}
-(a) \( (\impby) \) is immediate from @def-function-of-normal-operator. For \( (\imp) \), fix \( i \) and pick \( \v \in E_{\lambda_i}(T) \) with \( \v \ne \0 \), which is possible because \( \lambda_i \) is an eigenvalue. Then \( P_i\v = \v \) and \( P_j\v = \0 \) for \( j \ne i \), since \( E_i \subseteq \ker P_j \) (@thm-spectral-resolution (a), (b)). Hence
+(a) \( (\impby) \) is immediate from @def-function-of-normal-operator. For \( (\imp) \), fix \( i \) and pick \( \elem{v} \in E_{\lambda_i}(T) \) with \( \elem{v} \ne \elem{0} \), which is possible because \( \lambda_i \) is an eigenvalue. Then \( P_i\elem{v} = \elem{v} \) and \( P_j\elem{v} = \elem{0} \) for \( j \ne i \), since \( E_i \subseteq \ker P_j \) (@thm-spectral-resolution (a), (b)). Hence
 \[
-\0 = f(T)\v = \sum_{j}f(\lambda_j)P_j\v = f(\lambda_i)\v ,
+\elem{0} = f(T)\elem{v} = \sum_{j}f(\lambda_j)P_j\elem{v} = f(\lambda_i)\elem{v} ,
 \]
-and \( \v \ne \0 \) forces \( f(\lambda_i) = 0 \). For the second claim, apply this to \( f - g \), using @thm-functional-calculus-properties (b).
+and \( \elem{v} \ne \elem{0} \) forces \( f(\lambda_i) = 0 \). For the second claim, apply this to \( f - g \), using @thm-functional-calculus-properties (b).
 
 (b) By @thm-functional-calculus-properties (a), every \( p(T) \) equals \( \sum_ip(\lambda_i)P_i \), so the left-hand side is contained in \( \Span(P_1, \dots, P_k) \); conversely every \( \sum_ic_iP_i \) is \( f(T) \) for the function \( f(\lambda_i) = c_i \), hence is a polynomial in \( T \) by @exr-spectral-resolutions-and-functional-calculus-c1 (b). The \( P_i \) are linearly independent: if \( \sum_ic_iP_i = 0 \), that operator is \( f(T) \) for \( f(\lambda_i) = c_i \), so every \( c_i = 0 \) by (a). Hence the dimension is \( k \).
 
