@@ -6,9 +6,9 @@ Subalgebras are the parts of an algebra one can multiply inside. Ideals are the 
 
 Section 1 left a set unexplained. In \( M_2(F) \) the matrices \( a\E_{11} \) form a subspace closed under products, but not a subalgebra: the identity is missing. What kind of object is it? Look instead at the slightly bigger set
 \[
-C_1 = \{ \X \in M_2(F) : \text{column } 2 \text{ of } \X \text{ is } \0 \} = \Span(\E_{11}, \E_{21}) .
+C_1 = \{ \X \in M_2(F) : \text{column } 2 \text{ of } \X \text{ is } \cvec{0} \} = \Span(\E_{11}, \E_{21}) .
 \]
-Multiplying on the **left** by anything keeps a matrix in \( C_1 \), because \( \A\X \) has \( k \)-th column \( \A\x_k \) (@thm-three-views-of-product), so a zero column stays zero. Multiplying on the **right** does not: \( \E_{11}\E_{12} = \E_{12} \notin C_1 \). Absorption on one side is a genuine phenomenon, and it needs its own name.
+Multiplying on the **left** by anything keeps a matrix in \( C_1 \), because \( \A\X \) has \( k \)-th column \( \A\cvec{x}_k \) (@thm-three-views-of-product), so a zero column stays zero. Multiplying on the **right** does not: \( \E_{11}\E_{12} = \E_{12} \notin C_1 \). Absorption on one side is a genuine phenomenon, and it needs its own name.
 
 *An ideal is a subspace that absorbs multiplication: a left ideal from the left, a right ideal from the right, a two-sided ideal from both.*
 
@@ -48,7 +48,7 @@ Say in each case which of the three kinds of ideal is meant.
 
 (c) A **left** ideal, by the computation above, of dimension \( n \). Not a right ideal for \( n \ge 2 \): \( \E_{jj}\E_{jk} = \E_{jk} \notin C_j \) for \( k \ne j \).
 
-(d) A **right** ideal: \( \col(\X\A) \subseteq \col(\X) \subseteq U \), because each column of \( \X\A \) is a combination of the columns of \( \X \) (@thm-three-views-of-product). Not a left ideal in general: for \( U = \Span(\e_1) \subseteq F^2 \), \( \E_{11} \in R_U \) but \( \E_{21}\E_{11} = \E_{21} \) has column space \( \Span(\e_2) \not\subseteq U \).
+(d) A **right** ideal: \( \col(\X\A) \subseteq \col(\X) \subseteq U \), because each column of \( \X\A \) is a combination of the columns of \( \X \) (@thm-three-views-of-product). Not a left ideal in general: for \( U = \Span(\cvec{e}_1) \subseteq F^2 \), \( \E_{11} \in R_U \) but \( \E_{21}\E_{11} = \E_{21} \) has column space \( \Span(\cvec{e}_2) \not\subseteq U \).
 
 (e) Two-sided: this is @lem-quotient-algebra (c).
 :::
@@ -112,7 +112,7 @@ An algebra whose only two-sided ideals are \( \{0\} \) and itself is called **si
 ::: {#thm-matrix-algebra-is-simple}
 [The Matrix Algebra Has No Proper Two-Sided Ideals]
 
-Let \( F \) be **any** field and \( n \ge 1 \). The only two-sided ideals of \( M_n(F) \) are \( \{0\} \) and \( M_n(F) \). Consequently, for a finite-dimensional vector space \( V \ne \{\0\} \) over \( F \), the only two-sided ideals of \( \Lin{V} \) are \( \{0\} \) and \( \Lin{V} \).
+Let \( F \) be **any** field and \( n \ge 1 \). The only two-sided ideals of \( M_n(F) \) are \( \{0\} \) and \( M_n(F) \). Consequently, for a finite-dimensional vector space \( V \ne \{\elem{0}\} \) over \( F \), the only two-sided ideals of \( \Lin{V} \) are \( \{0\} \) and \( \Lin{V} \).
 :::
 
 ::: {.idea}
@@ -168,7 +168,7 @@ L_W \coloneqq \{ \X \in M_n(F) : \row(\X) \subseteq W \} .
    W = \Span\Bigl(\bigcup_{\X \in L}\row(\X)\Bigr) .
    \]
 3. \( W \mapsto L_W \) is an inclusion-preserving bijection from subspaces of \( M_{1\times n}(F) \) onto left ideals of \( M_n(F) \). The minimal non-zero left ideals are the \( L_W \) with \( \dim W = 1 \).
-4. Taking \( W = \Span(\e_j\tp) \) gives the column ideal \( C_j \) of @exm-first-ideals (c), of dimension \( n \), and \( M_n(F) = C_1 \oplus \dots \oplus C_n \) as a direct sum of left ideals.
+4. Taking \( W = \Span(\cvec{e}_j\tp) \) gives the column ideal \( C_j \) of @exm-first-ideals (c), of dimension \( n \), and \( M_n(F) = C_1 \oplus \dots \oplus C_n \) as a direct sum of left ideals.
 :::
 :::
 
@@ -177,30 +177,30 @@ Two facts drive everything. First, left multiplication can only shrink the row s
 :::
 
 ::: {.proof}
-Throughout we use two consequences of @thm-three-views-of-product (3): row \( i \) of \( \A\X \) is (row \( i \) of \( \A \)) \( \X \); and for a row vector \( \a\tp \in M_{1\times n}(F) \), the product \( \a\tp\X \) is the combination of the rows of \( \X \) with weights \( a_1, \dots, a_n \), so that
+Throughout we use two consequences of @thm-three-views-of-product (3): row \( i \) of \( \A\X \) is (row \( i \) of \( \A \)) \( \X \); and for a row vector \( \cvec{a}\tp \in M_{1\times n}(F) \), the product \( \cvec{a}\tp\X \) is the combination of the rows of \( \X \) with weights \( a_1, \dots, a_n \), so that
 \[
-\row(\X) = \{\,\a\tp\X \;:\; \a\tp \in M_{1\times n}(F)\,\} . \tag{$\ast$}
+\row(\X) = \{\,\cvec{a}\tp\X \;:\; \cvec{a}\tp \in M_{1\times n}(F)\,\} . \tag{$\ast$}
 \]
 
 (a) \( L_W \) is a subspace: every row of \( \X + c\Y \) is the corresponding row of \( \X \) plus \( c \) times that of \( \Y \), hence lies in \( W \) when both do. It is a left ideal: each row of \( \A\X \) lies in \( \row(\X) \subseteq W \) by the first consequence. For the dimension, the map \( M_n(F) \to \bigl(M_{1\times n}(F)\bigr)^n \) sending \( \X \) to its list of rows is a linear bijection, and it carries \( L_W \) onto \( W \times \dots \times W \) — the rows may be chosen from \( W \) independently of one another. So \( \dim L_W = n\dim W \) by @thm-dimension-of-product.
 
 (b) Let \( L \) be a left ideal and put \( W \coloneqq \Span\bigl(\bigcup_{\X \in L}\row(\X)\bigr) \), a subspace of \( M_{1\times n}(F) \) by @thm-span-subspace; then \( L \subseteq L_W \) by construction.
 
-For the reverse inclusion, choose \( \X_1, \dots, \X_m \in L \) with \( W = \row(\X_1) + \dots + \row(\X_m) \). Such a choice exists: \( W \) is a subspace of the \( n \)-dimensional space \( M_{1\times n}(F) \), so it has a finite basis; each basis vector is by @def-span a finite combination of row vectors drawn from the spaces \( \row(\X) \) with \( \X \in L \), and each such space is a subspace, so that basis vector lies in the sum of the finitely many \( \row(\X) \) involved. Collecting the \( \X \) used across the whole basis gives \( \X_1, \dots, \X_m \in L \) with \( W \subseteq \row(\X_1) + \dots + \row(\X_m) \), and the reverse containment holds because each \( \row(\X_t) \subseteq W \). Let \( \Y \in L_W \) and let \( \y_1\tp, \dots, \y_n\tp \) be its rows, all in \( W \). Each \( \y_p\tp \) lies in \( W = \row(\X_1) + \dots + \row(\X_m) \), hence is a sum of elements of the \( \row(\X_t) \), so by \( (\ast) \) there are row vectors \( \a_{pt}\tp \) with
+For the reverse inclusion, choose \( \X_1, \dots, \X_m \in L \) with \( W = \row(\X_1) + \dots + \row(\X_m) \). Such a choice exists: \( W \) is a subspace of the \( n \)-dimensional space \( M_{1\times n}(F) \), so it has a finite basis; each basis vector is by @def-span a finite combination of row vectors drawn from the spaces \( \row(\X) \) with \( \X \in L \), and each such space is a subspace, so that basis vector lies in the sum of the finitely many \( \row(\X) \) involved. Collecting the \( \X \) used across the whole basis gives \( \X_1, \dots, \X_m \in L \) with \( W \subseteq \row(\X_1) + \dots + \row(\X_m) \), and the reverse containment holds because each \( \row(\X_t) \subseteq W \). Let \( \Y \in L_W \) and let \( \cvec{y}_1\tp, \dots, \cvec{y}_n\tp \) be its rows, all in \( W \). Each \( \cvec{y}_p\tp \) lies in \( W = \row(\X_1) + \dots + \row(\X_m) \), hence is a sum of elements of the \( \row(\X_t) \), so by \( (\ast) \) there are row vectors \( \cvec{a}_{pt}\tp \) with
 \[
-\y_p\tp = \sum_{t=1}^{m} \a_{pt}\tp\,\X_t \qquad (1 \le p \le n) .
+\cvec{y}_p\tp = \sum_{t=1}^{m} \cvec{a}_{pt}\tp\,\X_t \qquad (1 \le p \le n) .
 \]
-Let \( \A_t \in M_n(F) \) be the matrix whose \( p \)-th row is \( \a_{pt}\tp \). Then row \( p \) of \( \sum_t \A_t\X_t \) is \( \sum_t \a_{pt}\tp\X_t = \y_p\tp \), so \( \Y = \sum_t\A_t\X_t \). Each \( \A_t\X_t \) lies in \( L \) because \( L \) is a left ideal, and \( L \) is a subspace, so \( \Y \in L \). Hence \( L = L_W \).
+Let \( \A_t \in M_n(F) \) be the matrix whose \( p \)-th row is \( \cvec{a}_{pt}\tp \). Then row \( p \) of \( \sum_t \A_t\X_t \) is \( \sum_t \cvec{a}_{pt}\tp\X_t = \cvec{y}_p\tp \), so \( \Y = \sum_t\A_t\X_t \). Each \( \A_t\X_t \) lies in \( L \) because \( L \) is a left ideal, and \( L \) is a subspace, so \( \Y \in L \). Hence \( L = L_W \).
 
-Uniqueness: \( L_W \) determines \( W \), because \( W = \Span\bigl(\bigcup_{\X \in L_W}\row(\X)\bigr) \). Indeed that span is contained in \( W \) by definition, and it contains every \( \a\tp \in W \), since the matrix \( \e_1\a\tp \), whose first row is \( \a\tp \) and whose other rows are zero, lies in \( L_W \).
+Uniqueness: \( L_W \) determines \( W \), because \( W = \Span\bigl(\bigcup_{\X \in L_W}\row(\X)\bigr) \). Indeed that span is contained in \( W \) by definition, and it contains every \( \cvec{a}\tp \in W \), since the matrix \( \cvec{e}_1\cvec{a}\tp \), whose first row is \( \cvec{a}\tp \) and whose other rows are zero, lies in \( L_W \).
 
 (c) If \( W \subseteq W' \) then \( L_W \subseteq L_{W'} \); conversely \( L_W \subseteq L_{W'} \) forces \( W \subseteq W' \), by the description of \( W \) just given. With (b), the map is a bijection, and it preserves and reflects inclusion, so it matches minimal non-zero left ideals with minimal non-zero subspaces, which are the lines.
 
-(d) A matrix has all its rows in \( \Span(\e_j\tp) \) exactly when every entry outside column \( j \) is zero, which is the description of \( C_j \); its dimension is \( n\cdot 1 = n \) by (a). Every \( \X \) is the sum of its columns placed in the corresponding \( C_j \), and a matrix lying in \( C_j \) and in the sum of the others is zero, so the sum is direct. This proves the proposition.
+(d) A matrix has all its rows in \( \Span(\cvec{e}_j\tp) \) exactly when every entry outside column \( j \) is zero, which is the description of \( C_j \); its dimension is \( n\cdot 1 = n \) by (a). Every \( \X \) is the sum of its columns placed in the corresponding \( C_j \), and a matrix lying in \( C_j \) and in the sum of the others is zero, so the sum is direct. This proves the proposition.
 :::
 
 ::: {.remark}
-Everything transposes. Since \( (\X\A)\tp = \A\tp\X\tp \), the linear bijection \( \X \mapsto \X\tp \) carries left ideals onto right ideals and back. Applying it to the proposition, and writing \( U = \{\a \in F^n : \a\tp \in W\} \), the right ideals of \( M_n(F) \) are exactly the sets \( R_U = \{\X : \col(\X) \subseteq U\} \) of @exm-first-ideals (d), for subspaces \( U \subseteq F^n \), with \( \dim R_U = n\dim U \). It is worth keeping the two statements apart: column spaces classify **right** ideals, row spaces classify **left** ideals.
+Everything transposes. Since \( (\X\A)\tp = \A\tp\X\tp \), the linear bijection \( \X \mapsto \X\tp \) carries left ideals onto right ideals and back. Applying it to the proposition, and writing \( U = \{\cvec{a} \in F^n : \cvec{a}\tp \in W\} \), the right ideals of \( M_n(F) \) are exactly the sets \( R_U = \{\X : \col(\X) \subseteq U\} \) of @exm-first-ideals (d), for subspaces \( U \subseteq F^n \), with \( \dim R_U = n\dim U \). It is worth keeping the two statements apart: column spaces classify **right** ideals, row spaces classify **left** ideals.
 :::
 
 ## Quotients, and the first isomorphism theorem
@@ -319,7 +319,7 @@ So \( \cT_2 \) is **not** simple: it has a proper non-zero two-sided ideal, and 
 
 (c) False, unless \( \cI = A \). A proper ideal contains no invertible element, in particular not \( 1_A \), so (SA3) fails; see the warning after @exm-first-ideals.
 
-(d) \( L_W \) with \( W = \Span(\e_1\tp, \e_2\tp) \), the matrices whose third column is zero; \( \dim L_W = 3\cdot 2 = 6 \) by @prp-left-ideals-of-matrix-algebra (a).
+(d) \( L_W \) with \( W = \Span(\cvec{e}_1\tp, \cvec{e}_2\tp) \), the matrices whose third column is zero; \( \dim L_W = 3\cdot 2 = 6 \) by @prp-left-ideals-of-matrix-algebra (a).
 :::
 
 ### B. Practice
@@ -331,8 +331,8 @@ Determine, for each of the following subspaces, whether it is a left ideal, a ri
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \{\X \in M_2(F) : x_{11} + x_{22} = 0\} \).
-2. \( \{\X \in M_2(F) : \text{row } 2 \text{ of } \X \text{ is } \0\} \).
-3. \( \{\X \in M_3(F) : \X\e_1 = \0\} \).
+2. \( \{\X \in M_2(F) : \text{row } 2 \text{ of } \X \text{ is } \cvec{0}\} \).
+3. \( \{\X \in M_3(F) : \X\cvec{e}_1 = \cvec{0}\} \).
 4. \( \{p \in F[x] : p(0) = 0\} \) inside \( F[x] \).
 :::
 :::
@@ -340,9 +340,9 @@ Determine, for each of the following subspaces, whether it is a left ideal, a ri
 ::: {.solution}
 (a) None. It is a subspace, but \( \E_{12} \) lies in it while \( \E_{21}\E_{12} = \E_{22} \) does not, so it is not a left ideal; and \( \E_{12}\E_{21} = \E_{11} \) is not in it, so it is not a right ideal. (One may also argue from @thm-matrix-algebra-is-simple: a two-sided ideal of dimension \( 3 \) is impossible.)
 
-(b) A **right** ideal, not a left ideal. The set is a subspace, and right multiplication keeps the condition: by @thm-three-views-of-product (3), row \( 2 \) of \( \X\A \) is (row \( 2 \) of \( \X \)) \( \A = \0 \). Left multiplication does not: \( \E_{11} \) has second row \( \0 \), while \( \E_{21}\E_{11} = \E_{21} \) does not.
+(b) A **right** ideal, not a left ideal. The set is a subspace, and right multiplication keeps the condition: by @thm-three-views-of-product (3), row \( 2 \) of \( \X\A \) is (row \( 2 \) of \( \X \)) \( \A = \O \). Left multiplication does not: \( \E_{11} \) has second row \( \cvec{0} \), while \( \E_{21}\E_{11} = \E_{21} \) does not.
 
-(c) A **left** ideal, not a right ideal. It is \( L_W \) for \( W = \Span(\e_2\tp, \e_3\tp) \): a matrix kills \( \e_1 \) exactly when its first column is zero, that is, when every row lies in \( W \). Left multiplication keeps the condition since \( (\A\X)\e_1 = \A(\X\e_1) = \0 \). Right multiplication does not: \( \E_{12}\e_1 = \0 \), while \( (\E_{12}\E_{21})\e_1 = \E_{11}\e_1 = \e_1 \ne \0 \).
+(c) A **left** ideal, not a right ideal. It is \( L_W \) for \( W = \Span(\cvec{e}_2\tp, \cvec{e}_3\tp) \): a matrix kills \( \cvec{e}_1 \) exactly when its first column is zero, that is, when every row lies in \( W \). Left multiplication keeps the condition since \( (\A\X)\cvec{e}_1 = \A(\X\cvec{e}_1) = \cvec{0} \). Right multiplication does not: \( \E_{12}\cvec{e}_1 = \cvec{0} \), while \( (\E_{12}\E_{21})\cvec{e}_1 = \E_{11}\cvec{e}_1 = \cvec{e}_1 \ne \cvec{0} \).
 
 (d) A two-sided ideal, since \( F[x] \) is commutative: it is \( \langle x\rangle \) by @thm-remainder-theorem, and \( (hp)(0) = h(0)p(0) = 0 \).
 :::
@@ -376,7 +376,7 @@ Inside \( M_3(F) \), let \( \cI = \langle \E_{23}\rangle \) be the two-sided ide
 ::: {.solution}
 By @def-two-sided-ideal, \( \cI \) is spanned by the elements \( \A\E_{23}\B \). Taking \( \A = \E_{i2} \) and \( \B = \E_{3l} \) gives \( \E_{i2}\E_{23}\E_{3l} = \E_{il} \) by @lem-matrix-units, for all \( i \) and \( l \). So \( \cI \) contains every matrix unit and \( \cI = M_3(F) \), of dimension \( 9 \). This is @thm-matrix-algebra-is-simple in a single instance.
 
-The left ideal is different. By \( (\ast) \) in the proof of @prp-left-ideals-of-matrix-algebra, \( \row(\E_{23}) = \Span(\e_3\tp) \), so \( \{\A\E_{23}\} \) is exactly the set of matrices all of whose rows are multiples of \( \e_3\tp \), that is, the column ideal \( C_3 \), of dimension \( 3 \). Generating on one side and on two sides give a three-dimensional and a nine-dimensional answer.
+The left ideal is different. By \( (\ast) \) in the proof of @prp-left-ideals-of-matrix-algebra, \( \row(\E_{23}) = \Span(\cvec{e}_3\tp) \), so \( \{\A\E_{23}\} \) is exactly the set of matrices all of whose rows are multiples of \( \cvec{e}_3\tp \), that is, the column ideal \( C_3 \), of dimension \( 3 \). Generating on one side and on two sides give a three-dimensional and a nine-dimensional answer.
 :::
 
 ### C. Going deeper
@@ -435,7 +435,7 @@ These five exhaust the possibilities.
 Let \( F \) be a field and \( n \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For a subspace \( U \subseteq F^n \), prove that \( N_U = \{\X \in M_n(F) : \X\u = \0 \text{ for every } \u \in U\} \) is a left ideal of \( M_n(F) \).
+1. For a subspace \( U \subseteq F^n \), prove that \( N_U = \{\X \in M_n(F) : \X\cvec{u} = \cvec{0} \text{ for every } \cvec{u} \in U\} \) is a left ideal of \( M_n(F) \).
 2. Prove that \( \dim N_U = n(n - \dim U) \).
 3. Prove that \( U \mapsto N_U \) is an **inclusion-reversing** bijection from subspaces of \( F^n \) onto left ideals of \( M_n(F) \), and describe \( N_U \) in the language of @prp-left-ideals-of-matrix-algebra.
 :::
@@ -444,9 +444,9 @@ Let \( F \) be a field and \( n \ge 1 \).
 :::
 
 ::: {.solution}
-(a) \( N_U \) is the intersection over \( \u \in U \) of the null spaces of the linear maps \( \X \mapsto \X\u \), hence a subspace. If \( \X \in N_U \) and \( \A \in M_n(F) \), then \( (\A\X)\u = \A(\X\u) = \0 \), so \( \A\X \in N_U \).
+(a) \( N_U \) is the intersection over \( \cvec{u} \in U \) of the null spaces of the linear maps \( \X \mapsto \X\cvec{u} \), hence a subspace. If \( \X \in N_U \) and \( \A \in M_n(F) \), then \( (\A\X)\cvec{u} = \A(\X\cvec{u}) = \cvec{0} \), so \( \A\X \in N_U \).
 
-(b) Let \( \a\tp \) be a row of \( \X \). The entries of \( \X\u \) are the numbers \( \a\tp\u \) as \( \a\tp \) runs over the rows, so \( \X\u = \0 \) for every \( \u \in U \) exactly when every row of \( \X \) annihilates \( U \), that is, when \( \row(\X) \subseteq W_U \), where \( W_U \) is the space of row vectors annihilating \( U \). Identifying a row vector \( \a\tp \) with the functional \( \u \mapsto \a\tp\u \), which is a linear bijection \( M_{1\times n}(F) \to (F^n)^{*} \) by @thm-functionals-on-fn, the space \( W_U \) corresponds to \( U^{0} \), so \( \dim W_U = n - \dim U \) by @thm-dimension-annihilator. Hence \( N_U = L_{W_U} \), and @prp-left-ideals-of-matrix-algebra (a) gives \( \dim N_U = n(n - \dim U) \).
+(b) Let \( \cvec{a}\tp \) be a row of \( \X \). The entries of \( \X\cvec{u} \) are the numbers \( \cvec{a}\tp\cvec{u} \) as \( \cvec{a}\tp \) runs over the rows, so \( \X\cvec{u} = \cvec{0} \) for every \( \cvec{u} \in U \) exactly when every row of \( \X \) annihilates \( U \), that is, when \( \row(\X) \subseteq W_U \), where \( W_U \) is the space of row vectors annihilating \( U \). Identifying a row vector \( \cvec{a}\tp \) with the functional \( \cvec{u} \mapsto \cvec{a}\tp\cvec{u} \), which is a linear bijection \( M_{1\times n}(F) \to (F^n)^{*} \) by @thm-functionals-on-fn, the space \( W_U \) corresponds to \( U^{0} \), so \( \dim W_U = n - \dim U \) by @thm-dimension-annihilator. Hence \( N_U = L_{W_U} \), and @prp-left-ideals-of-matrix-algebra (a) gives \( \dim N_U = n(n - \dim U) \).
 
 (c) It is enough to show that \( U \mapsto W_U \), which under the identification of (b) is \( U \mapsto U^{0} \), is an inclusion-reversing bijection from subspaces of \( F^n \) onto subspaces of \( M_{1\times n}(F) \); composing with the inclusion-preserving bijection \( W \mapsto L_W \) of @prp-left-ideals-of-matrix-algebra (c) then gives the claim, since \( N_U = L_{W_U} \) by (b).
 

@@ -17,22 +17,22 @@ We have objects: \( A \)-spaces. We have subobjects: invariant subspaces. What i
 
 Let \( A \) be an \( F \)-algebra and let \( V \) and \( W \) be \( A \)-spaces. A linear map \( \varphi \colon V \to W \) is an **\( A \)-map** if
 \[
-\varphi(a\v) = a\,\varphi(\v) \qquad \text{for every } a \in A \text{ and every } \v \in V .
+\varphi(a\elem{v}) = a\,\varphi(\elem{v}) \qquad \text{for every } a \in A \text{ and every } \elem{v} \in V .
 \]
 We write \( \End_A(V) \) for the set of \( A \)-maps from \( V \) to itself. A **bijective** \( A \)-map is an **isomorphism of \( A \)-spaces**, and \( V \) and \( W \) are **isomorphic** if one exists.
 :::
 
 In words: the two actions, on the source and on the target, are tied together by \( \varphi \). Note that the letter \( a \) on the left acts on \( V \) and the one on the right acts on \( W \); the condition is a statement about two different operators. The subscript in \( \End_A(V) \) is part of the symbol and is never dropped: the book writes \( \Lin{V} \) for **all** linear maps \( V \to V \), and \( \End_A(V) \subseteq \Lin{V} \) is the subset of those that respect the action.
 
-Three routine facts, each one line. **\( \End_A(V) \) is a subalgebra of \( \Lin{V} \) containing \( \id_V \):** the defining condition is linear in \( \varphi \), the identity satisfies it, and if \( \varphi, \psi \) satisfy it then \( (\varphi\psi)(a\v) = \varphi(a\psi(\v)) = a(\varphi\psi)(\v) \). **The inverse of a bijective \( A \)-map is an \( A \)-map:** given \( \w \in W \) write \( \w = \varphi(\v) \); then \( \varphi^{-1}(a\w) = \varphi^{-1}(\varphi(a\v)) = a\v = a\varphi^{-1}(\w) \). **A composite of \( A \)-maps is an \( A \)-map**, by the same computation as the first.
+Three routine facts, each one line. **\( \End_A(V) \) is a subalgebra of \( \Lin{V} \) containing \( \id_V \):** the defining condition is linear in \( \varphi \), the identity satisfies it, and if \( \varphi, \psi \) satisfy it then \( (\varphi\psi)(a\elem{v}) = \varphi(a\psi(\elem{v})) = a(\varphi\psi)(\elem{v}) \). **The inverse of a bijective \( A \)-map is an \( A \)-map:** given \( \elem{w} \in W \) write \( \elem{w} = \varphi(\elem{v}) \); then \( \varphi^{-1}(a\elem{w}) = \varphi^{-1}(\varphi(a\elem{v})) = a\elem{v} = a\varphi^{-1}(\elem{w}) \). **A composite of \( A \)-maps is an \( A \)-map**, by the same computation as the first.
 
 **Examples.**
 
 - **Scalars.** \( \lambda\,\id_V \in \End_A(V) \) for every \( \lambda \in F \), since the action is linear. These are the \( A \)-maps we get for free, and Schur's lemma will say that over an algebraically closed field they are all of them.
 - **The commutant, again.** If \( A \subseteq \Lin{V} \) is a subalgebra containing \( \id_V \), acting tautologically, then \( \varphi \) is an \( A \)-map exactly when \( \varphi T = T\varphi \) for every \( T \in A \). So \( \End_A(V) = A' \), the commutant of Section 1 (@def-commutant, @prp-commutant-is-algebra). The two notions are the same notion.
-- **A projection onto a summand.** If \( V = U \oplus W \) with both summands \( A \)-invariant, the projection of \( V \) onto \( U \) along \( W \) is an \( A \)-map: write \( \v = \u + \w \), and \( a\v = a\u + a\w \) is the corresponding splitting of \( a\v \), so the projection of \( a\v \) is \( a\u \).
+- **A projection onto a summand.** If \( V = U \oplus W \) with both summands \( A \)-invariant, the projection of \( V \) onto \( U \) along \( W \) is an \( A \)-map: write \( \elem{v} = \elem{u} + \elem{w} \), and \( a\elem{v} = a\elem{u} + a\elem{w} \) is the corresponding splitting of \( a\elem{v} \), so the projection of \( a\elem{v} \) is \( a\elem{u} \).
 
-**Non-example by minimal change.** Take \( A = F[\N] \subseteq \Lin{F^2} \) with \( \N = \J_2(0) \), and \( \varphi = \E_{21} \). Then \( \varphi(\N\e_2) = \varphi(\e_1) = \e_2 \) while \( \N\varphi(\e_2) = \N\0 = \0 \). Linear, but not an \( A \)-map: the clause that fails is the displayed one, at \( a = \N \) and \( \v = \e_2 \).
+**Non-example by minimal change.** Take \( A = F[\N] \subseteq \Lin{F^2} \) with \( \N = \J_2(0) \), and \( \varphi = \E_{21} \). Then \( \varphi(\N\cvec{e}_2) = \varphi(\cvec{e}_1) = \cvec{e}_2 \) while \( \N\varphi(\cvec{e}_2) = \N\cvec{0} = \cvec{0} \). Linear, but not an \( A \)-map: the clause that fails is the displayed one, at \( a = \N \) and \( \cvec{v} = \cvec{e}_2 \).
 
 ## The lemma
 
@@ -54,13 +54,13 @@ For (a): the kernel and the image are invariant, so each is one of the two extre
 :::
 
 ::: {.proof}
-(a) The kernel is \( A \)-invariant: if \( \varphi(\v) = \0 \) then \( \varphi(a\v) = a\varphi(\v) = \0 \). The image is \( A \)-invariant: \( a\varphi(\v) = \varphi(a\v) \in \operatorname{im}\varphi \).
+(a) The kernel is \( A \)-invariant: if \( \varphi(\elem{v}) = \elem{0} \) then \( \varphi(a\elem{v}) = a\varphi(\elem{v}) = \elem{0} \). The image is \( A \)-invariant: \( a\varphi(\elem{v}) = \varphi(a\elem{v}) \in \operatorname{im}\varphi \).
 
-Suppose \( \varphi \ne 0 \). Then \( \ker\varphi \ne V \), and since \( V \) is irreducible its only other invariant subspace is \( \{\0\} \), so \( \ker\varphi = \{\0\} \) and \( \varphi \) is injective (@thm-injective-iff-trivial-kernel). Also \( \operatorname{im}\varphi \ne \{\0\} \), and since \( W \) is irreducible, \( \operatorname{im}\varphi = W \), so \( \varphi \) is surjective. Hence \( \varphi \) is bijective, and its inverse is an \( A \)-map by the remark above; so \( \varphi \) is an isomorphism of \( A \)-spaces.
+Suppose \( \varphi \ne 0 \). Then \( \ker\varphi \ne V \), and since \( V \) is irreducible its only other invariant subspace is \( \{\elem{0}\} \), so \( \ker\varphi = \{\elem{0}\} \) and \( \varphi \) is injective (@thm-injective-iff-trivial-kernel). Also \( \operatorname{im}\varphi \ne \{\elem{0}\} \), and since \( W \) is irreducible, \( \operatorname{im}\varphi = W \), so \( \varphi \) is surjective. Hence \( \varphi \) is bijective, and its inverse is an \( A \)-map by the remark above; so \( \varphi \) is an isomorphism of \( A \)-spaces.
 
-(b) Since \( V \) is irreducible, \( V \ne \{\0\} \), so \( n = \dim V \ge 1 \) and the characteristic polynomial \( p_{\varphi} \) is monic of degree \( n \), hence non-constant. As \( F \) is algebraically closed, \( p_{\varphi} \) has a root \( \lambda \in F \), and \( \lambda \) is then an eigenvalue of \( \varphi \) (@thm-eigenvalue-characterizations).
+(b) Since \( V \) is irreducible, \( V \ne \{\elem{0}\} \), so \( n = \dim V \ge 1 \) and the characteristic polynomial \( p_{\varphi} \) is monic of degree \( n \), hence non-constant. As \( F \) is algebraically closed, \( p_{\varphi} \) has a root \( \lambda \in F \), and \( \lambda \) is then an eigenvalue of \( \varphi \) (@thm-eigenvalue-characterizations).
 
-Put \( \psi = \varphi - \lambda\,\id_V \). It is an \( A \)-map, because \( \End_A(V) \) is a subspace containing \( \id_V \). Its kernel is \( E_{\lambda}(\varphi) \ne \{\0\} \), so \( \psi \) is not injective and therefore not an isomorphism. By (a), applied with \( W = V \), the only remaining possibility is \( \psi = 0 \), that is, \( \varphi = \lambda\,\id_V \). Conversely every scalar multiple of \( \id_V \) is an \( A \)-map, so \( \End_A(V) \) consists exactly of these. This proves the lemma.
+Put \( \psi = \varphi - \lambda\,\id_V \). It is an \( A \)-map, because \( \End_A(V) \) is a subspace containing \( \id_V \). Its kernel is \( E_{\lambda}(\varphi) \ne \{\elem{0}\} \), so \( \psi \) is not injective and therefore not an isomorphism. By (a), applied with \( W = V \), the only remaining possibility is \( \psi = 0 \), that is, \( \varphi = \lambda\,\id_V \). Conversely every scalar multiple of \( \id_V \) is an \( A \)-map, so \( \End_A(V) \) consists exactly of these. This proves the lemma.
 :::
 
 Part (a) says something worth naming even when the field is small: for an irreducible \( V \), every non-zero element of \( \End_A(V) \) is invertible. An algebra with that property is called a **division algebra**, and part (a) is the statement that the commutant of an irreducible action is one. Part (b) says that over an algebraically closed field the only division algebra that can occur is \( F \) itself. That is a genuine restriction on the field, not a formality.
@@ -82,11 +82,11 @@ Since \( \R^n = \I_2 \), the powers of \( \R \) repeat with period dividing \( n
 :::
 
 ::: {.solution}
-**Irreducible.** A proper non-zero invariant subspace of \( \nR^2 \) would be a line \( \nR\v \) with \( \R\v \in \nR\v \), that is, a real eigenvector of \( \R \). Now
+**Irreducible.** A proper non-zero invariant subspace of \( \nR^2 \) would be a line \( \nR\cvec{v} \) with \( \R\cvec{v} \in \nR\cvec{v} \), that is, a real eigenvector of \( \R \). Now
 \[
 p_{\R}(x) = x^2 - 2cx + 1 ,
 \]
-whose discriminant is \( 4c^2 - 4 = -4s^2 \). For \( n \ge 3 \) we have \( 0 < \theta \le 2\pi/3 < \pi \), so \( s = \sin\theta > 0 \) and the discriminant is negative: \( p_{\R} \) has no real root, hence \( \R \) has no real eigenvalue (@thm-eigenvalue-characterizations), hence no invariant line. So the only invariant subspaces are \( \{\0\} \) and \( \nR^2 \), and \( \nR^2 \ne \{\0\} \).
+whose discriminant is \( 4c^2 - 4 = -4s^2 \). For \( n \ge 3 \) we have \( 0 < \theta \le 2\pi/3 < \pi \), so \( s = \sin\theta > 0 \) and the discriminant is negative: \( p_{\R} \) has no real root, hence \( \R \) has no real eigenvalue (@thm-eigenvalue-characterizations), hence no invariant line. So the only invariant subspaces are \( \{\cvec{0}\} \) and \( \nR^2 \), and \( \nR^2 \ne \{\cvec{0}\} \).
 
 **The commutant.** Since \( A \) acts tautologically, \( \End_A(\nR^2) \) is the commutant \( A' \) (@def-commutant): the set of \( \X \in M_2(\nR) \) commuting with every element of \( A \); since \( A \) consists of polynomials in \( \R \), this is the set of \( \X \) with \( \X\R = \R\X \). Write \( \X = \begin{psmallmatrix} p & q \\ r & t\end{psmallmatrix} \). Multiplying out,
 \[
@@ -143,7 +143,7 @@ Let \( V \) be a finite-dimensional vector space over \( F \) and let \( \cF \su
 (d) Let \( S \in \cF \). By hypothesis \( S \) commutes with every member of \( \cF \), so by (c) it commutes with every element of \( A(\cF) \). Now fix \( a \in A(\cF) \). What we have just shown says that every member of \( \cF \) commutes with \( a \); applying (c) to \( a \) in place of \( S \), the element \( a \) commutes with every element of \( A(\cF) \). As \( a \) was arbitrary, \( A(\cF) \) is commutative.
 :::
 
-Say that a family \( \cF \subseteq \Lin{V} \) **acts irreducibly** if \( V \ne \{\0\} \) and the only subspaces invariant under every member of \( \cF \) are \( \{\0\} \) and \( V \). By (a) and (b), this says exactly that \( V \) is an irreducible \( A(\cF) \)-space.
+Say that a family \( \cF \subseteq \Lin{V} \) **acts irreducibly** if \( V \ne \{\elem{0}\} \) and the only subspaces invariant under every member of \( \cF \) are \( \{\elem{0}\} \) and \( V \). By (a) and (b), this says exactly that \( V \) is an irreducible \( A(\cF) \)-space.
 
 ::: {#cor-commuting-with-irreducible}
 [An Operator Commuting with an Irreducible Family Is a Scalar]
@@ -168,7 +168,7 @@ Commutativity makes every operator of the action an \( A \)-map, so Schur turns 
 ::: {.proof}
 Let \( a \in A \). For every \( b \in A \) we have \( \rho(a)\rho(b) = \rho(ab) = \rho(ba) = \rho(b)\rho(a) \), so \( \rho(a) \) is an \( A \)-map from \( V \) to itself. By @thm-schurs-lemma (b) there is \( \lambda(a) \in F \) with \( \rho(a) = \lambda(a)\,\id_V \).
 
-Hence \( a\v = \lambda(a)\v \) for every \( a \in A \) and \( \v \in V \), so **every** subspace of \( V \) is \( A \)-invariant. Since \( V \) is irreducible, \( V \ne \{\0\} \); pick \( \v \ne \0 \). Then \( F\v \) is a non-zero \( A \)-invariant subspace, so \( F\v = V \) and \( \dim V = 1 \).
+Hence \( a\elem{v} = \lambda(a)\elem{v} \) for every \( a \in A \) and \( \elem{v} \in V \), so **every** subspace of \( V \) is \( A \)-invariant. Since \( V \) is irreducible, \( V \ne \{\elem{0}\} \); pick \( \elem{v} \ne \elem{0} \). Then \( F\elem{v} \) is a non-zero \( A \)-invariant subspace, so \( F\elem{v} = V \) and \( \dim V = 1 \).
 :::
 
 Both hypotheses are doing work. Commutativity is needed: \( \nC^2 \) is an irreducible \( M_2(\nC) \)-space of dimension \( 2 \). Algebraic closure is needed: in @exm-rotation-commutant-is-complex the algebra \( A = \nR[\R] \) is commutative, being generated by one operator, and \( \nR^2 \) is an irreducible \( A \)-space of dimension \( 2 \).
@@ -190,7 +190,7 @@ Chapter 9 §09 proved that a commuting family of operators, each with a splittin
 ::: {#cor-schur-common-eigenvector}
 [Commuting Operators Have a Common Eigenvector]
 
-Let \( F \) be **algebraically closed**, let \( V \ne \{\0\} \) be finite-dimensional over \( F \), and let \( \cF \subseteq \Lin{V} \) be a family whose members commute with one another. Then there is \( \v \ne \0 \) that is an eigenvector of every \( T \in \cF \).
+Let \( F \) be **algebraically closed**, let \( V \ne \{\elem{0}\} \) be finite-dimensional over \( F \), and let \( \cF \subseteq \Lin{V} \) be a family whose members commute with one another. Then there is \( \elem{v} \ne \elem{0} \) that is an eigenvector of every \( T \in \cF \).
 :::
 
 ::: {.proof}
@@ -198,7 +198,7 @@ Among the non-zero subspaces of \( V \) invariant under every member of \( \cF \
 
 \( W \) is an irreducible \( A \)-space: it is non-zero, and a non-zero \( A \)-invariant subspace \( U \subseteq W \) is, by @lem-family-and-generated-algebra (b), invariant under every member of \( \cF \), hence has \( \dim U \ge \dim W \) by the choice of \( W \), hence equals \( W \) (@thm-dim-impl-eq).
 
-By @cor-abelian-irreducibles-are-lines, \( \dim W = 1 \). Write \( W = F\v \) with \( \v \ne \0 \). For every \( T \in \cF \) we have \( T\v \in W = F\v \), so \( \v \) is an eigenvector of \( T \). This proves the corollary.
+By @cor-abelian-irreducibles-are-lines, \( \dim W = 1 \). Write \( W = F\elem{v} \) with \( \elem{v} \ne \elem{0} \). For every \( T \in \cF \) we have \( T\elem{v} \in W = F\elem{v} \), so \( \elem{v} \) is an eigenvector of \( T \). This proves the corollary.
 :::
 
 That is Chapter 9's argument, with its steps given their names: "minimal non-zero invariant subspace" is "irreducible", and "every operator is a scalar on it" is Schur's lemma. The version proved there is the stronger one — it asks only that each \( p_T \) split over \( F \), not that \( F \) be algebraically closed — and getting that extra generality is exactly what its @lem-invariant-charpoly-splits was for. What this section adds is not strength but explanation: the scalars appeared because a commutative algebra acting irreducibly over an algebraically closed field has nowhere to act except on a line.
@@ -217,25 +217,25 @@ Let \( V \) be a finite-dimensional inner product space over \( F = \nR \) or \(
 ::::
 
 ::: {.proof}
-(a) Let \( U \) be \( A \)-invariant, let \( T \in A \) and \( \w \in U^{\perp} \). For every \( \u \in U \),
+(a) Let \( U \) be \( A \)-invariant, let \( T \in A \) and \( \elem{w} \in U^{\perp} \). For every \( \elem{u} \in U \),
 \[
-\inner{T\w}{\u} = \inner{\w}{T^{*}\u} = 0 ,
+\inner{T\elem{w}}{\elem{u}} = \inner{\elem{w}}{T^{*}\elem{u}} = 0 ,
 \]
-because \( T^{*} \in A \) gives \( T^{*}\u \in U \), while \( \w \in U^{\perp} \). So \( T\w \in U^{\perp} \), and \( U^{\perp} \) is \( A \)-invariant. The splitting \( V = U \oplus U^{\perp} \) is @thm-orthogonal-decomposition (a). Hence every \( A \)-invariant subspace has an \( A \)-invariant complement (@def-semisimple-algebra).
+because \( T^{*} \in A \) gives \( T^{*}\elem{u} \in U \), while \( \elem{w} \in U^{\perp} \). So \( T\elem{w} \in U^{\perp} \), and \( U^{\perp} \) is \( A \)-invariant. The splitting \( V = U \oplus U^{\perp} \) is @thm-orthogonal-decomposition (a). Hence every \( A \)-invariant subspace has an \( A \)-invariant complement (@def-semisimple-algebra).
 
-(b) Induction on \( \dim V \). If \( V = \{\0\} \) it is the empty direct sum. Otherwise choose, among the non-zero \( A \)-invariant subspaces, one of smallest dimension, \( W \); as in the proof of @thm-semisimple-iff-sum-of-simples it is irreducible. By (a), \( V = W \oplus W^{\perp} \) with \( W^{\perp} \) invariant and \( \dim W^{\perp} < \dim V \).
+(b) Induction on \( \dim V \). If \( V = \{\elem{0}\} \) it is the empty direct sum. Otherwise choose, among the non-zero \( A \)-invariant subspaces, one of smallest dimension, \( W \); as in the proof of @thm-semisimple-iff-sum-of-simples it is irreducible. By (a), \( V = W \oplus W^{\perp} \) with \( W^{\perp} \) invariant and \( \dim W^{\perp} < \dim V \).
 
-The restricted algebra \( A|_{W^{\perp}} = \{T|_{W^{\perp}} : T \in A\} \subseteq \Lin{W^{\perp}} \) satisfies the same hypotheses on the inner product space \( W^{\perp} \): it is a subalgebra containing \( \id_{W^{\perp}} \), and for \( \w, \w' \in W^{\perp} \),
+The restricted algebra \( A|_{W^{\perp}} = \{T|_{W^{\perp}} : T \in A\} \subseteq \Lin{W^{\perp}} \) satisfies the same hypotheses on the inner product space \( W^{\perp} \): it is a subalgebra containing \( \id_{W^{\perp}} \), and for \( \elem{w}, \elem{w}' \in W^{\perp} \),
 \[
-\inner{T|_{W^{\perp}}\w}{\w'} = \inner{T\w}{\w'} = \inner{\w}{T^{*}\w'} = \inner{\w}{T^{*}|_{W^{\perp}}\w'} ,
+\inner{T|_{W^{\perp}}\elem{w}}{\elem{w}'} = \inner{T\elem{w}}{\elem{w}'} = \inner{\elem{w}}{T^{*}\elem{w}'} = \inner{\elem{w}}{T^{*}|_{W^{\perp}}\elem{w}'} ,
 \]
 so \( (T|_{W^{\perp}})^{*} = T^{*}|_{W^{\perp}} \in A|_{W^{\perp}} \) by uniqueness of the adjoint (@thm-adjoint-exists). By the inductive hypothesis \( W^{\perp} = W_1 \oplus \dots \oplus W_r \) with the \( W_i \) pairwise orthogonal and irreducible, and each \( W_i \subseteq W^{\perp} \) is orthogonal to \( W \). Hence \( V = W \oplus W_1 \oplus \dots \oplus W_r \) as required.
 :::
 
-Now take a commuting family \( \cF \) of **self-adjoint** operators on a finite-dimensional complex inner product space \( V \ne \{\0\} \), and put \( A = A(\cF) \). It is commutative by @lem-family-and-generated-algebra (d). It is closed under adjoints, because \( (S_1\cdots S_m)^{*} = S_m^{*}\cdots S_1^{*} = S_m\cdots S_1 = S_1\cdots S_m \), the last step by commutativity, and because \( \varphi \mapsto \varphi^{*} \) is conjugate-linear, so the span of a set of self-adjoint operators is closed under it. By @prp-adjoint-closed-acts-semisimply, \( V \) is an orthogonal direct sum of irreducible \( A \)-subspaces; by @cor-abelian-irreducibles-are-lines those subspaces are lines; and a line invariant under every member of \( \cF \) is spanned by a common eigenvector. Normalizing gives an orthonormal basis of common eigenvectors — Chapter 12 §07's conclusion (@thm-simultaneous-unitary-diagonalization) for a commuting self-adjoint family, obtained here by putting two general facts together rather than by an induction tailored to the situation. Chapter 12 proves more, for commuting **normal** families, and pays for it with a longer argument.
+Now take a commuting family \( \cF \) of **self-adjoint** operators on a finite-dimensional complex inner product space \( V \ne \{\elem{0}\} \), and put \( A = A(\cF) \). It is commutative by @lem-family-and-generated-algebra (d). It is closed under adjoints, because \( (S_1\cdots S_m)^{*} = S_m^{*}\cdots S_1^{*} = S_m\cdots S_1 = S_1\cdots S_m \), the last step by commutativity, and because \( \varphi \mapsto \varphi^{*} \) is conjugate-linear, so the span of a set of self-adjoint operators is closed under it. By @prp-adjoint-closed-acts-semisimply, \( V \) is an orthogonal direct sum of irreducible \( A \)-subspaces; by @cor-abelian-irreducibles-are-lines those subspaces are lines; and a line invariant under every member of \( \cF \) is spanned by a common eigenvector. Normalizing gives an orthonormal basis of common eigenvectors — Chapter 12 §07's conclusion (@thm-simultaneous-unitary-diagonalization) for a commuting self-adjoint family, obtained here by putting two general facts together rather than by an induction tailored to the situation. Chapter 12 proves more, for commuting **normal** families, and pays for it with a longer argument.
 
 ::: {.warning}
-**The converse of @cor-commuting-with-irreducible is false.** A family whose commutant is only the scalars need not act irreducibly, and the witness is short. Take \( F = \nC \) and let \( \cF \) be the algebra of upper triangular matrices in \( M_2(\nC) \), acting on \( \nC^2 \). A matrix commuting with \( \E_{11} \) must be diagonal, and one commuting with \( \E_{12} \) as well must have equal diagonal entries, so the commutant is \( \{p\I_2 : p \in \nC\} \), the scalars; exercise C2 does the two computations. Yet \( \nC\e_1 \) is invariant under every upper triangular matrix, so \( \cF \) does not act irreducibly. Thus "the commutant is the scalars" is a consequence of irreducibility, never a test for it. The genuine converse statement, that an irreducible subalgebra is **all** of \( \Lin{V} \), is Burnside's theorem in Section 5, and it needs more than the commutant.
+**The converse of @cor-commuting-with-irreducible is false.** A family whose commutant is only the scalars need not act irreducibly, and the witness is short. Take \( F = \nC \) and let \( \cF \) be the algebra of upper triangular matrices in \( M_2(\nC) \), acting on \( \nC^2 \). A matrix commuting with \( \E_{11} \) must be diagonal, and one commuting with \( \E_{12} \) as well must have equal diagonal entries, so the commutant is \( \{p\I_2 : p \in \nC\} \), the scalars; exercise C2 does the two computations. Yet \( \nC\cvec{e}_1 \) is invariant under every upper triangular matrix, so \( \cF \) does not act irreducibly. Thus "the commutant is the scalars" is a consequence of irreducibility, never a test for it. The genuine converse statement, that an irreducible subalgebra is **all** of \( \Lin{V} \), is Burnside's theorem in Section 5, and it needs more than the commutant.
 :::
 
 ## Exercises
@@ -283,7 +283,7 @@ Let \( \D = \diag(i, -i) \in M_2(\nC) \), which satisfies \( \D^4 = \I_2 \), and
 \]
 which vanishes exactly when \( q = r = 0 \). So \( \End_A(\nC^2) \) is the algebra of diagonal matrices, of dimension \( 2 \).
 
-(b) If \( \nC^2 \) were irreducible then, \( \nC \) being algebraically closed, @thm-schurs-lemma (b) would force \( \End_A(\nC^2) \) to have dimension \( 1 \). It has dimension \( 2 \), so \( \nC^2 \) is not irreducible. Indeed \( \nC\e_1 \) is invariant, since \( \D\e_1 = i\e_1 \).
+(b) If \( \nC^2 \) were irreducible then, \( \nC \) being algebraically closed, @thm-schurs-lemma (b) would force \( \End_A(\nC^2) \) to have dimension \( 1 \). It has dimension \( 2 \), so \( \nC^2 \) is not irreducible. Indeed \( \nC\cvec{e}_1 \) is invariant, since \( \D\cvec{e}_1 = i\cvec{e}_1 \).
 :::
 
 :::: {#exr-schurs-lemma-b2}
@@ -327,7 +327,7 @@ Let
 \A\B = \B\A = \begin{pmatrix} 6 & 13 \\ 0 & 6 \end{pmatrix}.
 \]
 
-(b) \( \A\e_1 = 2\e_1 \) and \( \B\e_1 = 3\e_1 \), so \( \e_1 \) is a common eigenvector and \( \nC\e_1 \) is invariant. It is the only invariant line: if \( \v = (x, y) \) with \( y \ne 0 \) spanned an invariant line, then \( \A\v = (2x + y, 2y) \) would be a multiple \( c\v \), forcing \( c = 2 \) from the second coordinate and then \( y = 0 \) from the first. So \( \nC\e_1 \) is the minimal non-zero invariant subspace the proof of @cor-schur-common-eigenvector produces, and it is a line, as @cor-abelian-irreducibles-are-lines requires.
+(b) \( \A\cvec{e}_1 = 2\cvec{e}_1 \) and \( \B\cvec{e}_1 = 3\cvec{e}_1 \), so \( \cvec{e}_1 \) is a common eigenvector and \( \nC\cvec{e}_1 \) is invariant. It is the only invariant line: if \( \cvec{v} = (x, y) \) with \( y \ne 0 \) spanned an invariant line, then \( \A\cvec{v} = (2x + y, 2y) \) would be a multiple \( c\cvec{v} \), forcing \( c = 2 \) from the second coordinate and then \( y = 0 \) from the first. So \( \nC\cvec{e}_1 \) is the minimal non-zero invariant subspace the proof of @cor-schur-common-eigenvector produces, and it is a line, as @cor-abelian-irreducibles-are-lines requires.
 :::
 
 ### C. Going deeper
@@ -345,7 +345,7 @@ Let \( \A = \begin{psmallmatrix} 0 & 2 \\ 1 & 0 \end{psmallmatrix} \in M_2(\nQ) 
 ::::
 
 ::: {.solution}
-(a) \( p_{\A} = x^2 - 2 \) by @thm-companion-char-min, and \( x^2 - 2 \) has no rational root, since \( \sqrt2 \) is irrational (@thm-sqrt2-irrational). So \( \A \) has no eigenvalue in \( \nQ \) (@thm-eigenvalue-characterizations), hence no invariant line, and the only invariant subspaces of \( \nQ^2 \) are \( \{\0\} \) and \( \nQ^2 \).
+(a) \( p_{\A} = x^2 - 2 \) by @thm-companion-char-min, and \( x^2 - 2 \) has no rational root, since \( \sqrt2 \) is irrational (@thm-sqrt2-irrational). So \( \A \) has no eigenvalue in \( \nQ \) (@thm-eigenvalue-characterizations), hence no invariant line, and the only invariant subspaces of \( \nQ^2 \) are \( \{\cvec{0}\} \) and \( \nQ^2 \).
 
 (b) An \( A \)-map is an \( \X = \begin{psmallmatrix} p & q \\ r & t\end{psmallmatrix} \) commuting with \( \A \). Computing,
 \[
@@ -382,5 +382,5 @@ we get \( q = r = 0 \), and then
 \]
 gives \( p = t \). Conversely a scalar matrix commutes with everything. So the commutant is \( \{p\I_2 : p \in F\} \), the scalars.
 
-(b) The family \( \cF = A \) has commutant the scalars by (a), yet it does not act irreducibly on \( F^2 \): the line \( F\e_1 \) is invariant, as computed in @exm-triangular-not-semisimple. So the implication in @cor-commuting-with-irreducible cannot be reversed. (The hypothesis is not vacuous either: over an algebraically closed field the corollary does apply whenever the family is irreducible.)
+(b) The family \( \cF = A \) has commutant the scalars by (a), yet it does not act irreducibly on \( F^2 \): the line \( F\cvec{e}_1 \) is invariant, as computed in @exm-triangular-not-semisimple. So the implication in @cor-commuting-with-irreducible cannot be reversed. (The hypothesis is not vacuous either: over an algebraically closed field the corollary does apply whenever the family is irreducible.)
 :::

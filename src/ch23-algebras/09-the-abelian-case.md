@@ -52,7 +52,7 @@ Only (a) is deep, and Section 4 did it: in a commutative algebra every element c
 
 (b) Let \( \rho \colon G \to \GL(V) \) with \( \dim V = 1 \). For each \( g \) the operator \( \rho(g) \) maps the line \( V \) to itself, so \( \rho(g) = \chi(g)\,\id_V \) for a unique scalar \( \chi(g) \), and \( \chi(g) \ne 0 \) because \( \rho(g) \) is invertible. From \( \rho(gh) = \rho(g)\rho(h) \) we get \( \chi(gh) = \chi(g)\chi(h) \), so \( \chi \colon G \to \nC^{\times} \) is a homomorphism (@def-group-homomorphism). In any basis of \( V \) the matrix of \( \rho(g) \) is the \( 1\times1 \) matrix with entry \( \chi(g) \), so its trace, which is the character (@def-character), is \( \chi(g) \). Conversely a homomorphism \( \chi \colon G \to \nC^{\times} \) defines a representation on \( V = \nC \) by \( \rho(g)z = \chi(g)z \).
 
-(c) A one-dimensional \( V \) has no subspaces but \( \{\0\} \) and \( V \), and \( V \ne \{\0\} \), so there is no proper non-zero subrepresentation and \( \rho \) is irreducible (@def-irreducible-representation). Suppose \( \rho, \rho' \) are one-dimensional with scalars \( \chi, \chi' \) and \( T \colon V \to V' \) is an isomorphism with \( T\rho(g) = \rho'(g)T \) for all \( g \). Applying both sides to a non-zero \( \v \in V \) gives \( \chi(g)\,T\v = \chi'(g)\,T\v \), and \( T\v \ne \0 \), so \( \chi = \chi' \). The converse is immediate with \( T = \id \).
+(c) A one-dimensional \( V \) has no subspaces but \( \{\elem{0}\} \) and \( V \), and \( V \ne \{\elem{0}\} \), so there is no proper non-zero subrepresentation and \( \rho \) is irreducible (@def-irreducible-representation). Suppose \( \rho, \rho' \) are one-dimensional with scalars \( \chi, \chi' \) and \( T \colon V \to V' \) is an isomorphism with \( T\rho(g) = \rho'(g)T \) for all \( g \). Applying both sides to a non-zero \( \elem{v} \in V \) gives \( \chi(g)\,T\elem{v} = \chi'(g)\,T\elem{v} \), and \( T\elem{v} \ne \elem{0} \), so \( \chi = \chi' \). The converse is immediate with \( T = \id \).
 
 (d) By @lem-element-has-finite-order there is \( m \ge 1 \) with \( g^m = e \). Then
 \[
@@ -252,25 +252,25 @@ Identify a function on \( G \) with its column of values, so that \( \nC^{G} \) 
 :::
 
 ::: {.proof}
-(a) Identify \( f \in \nC^{G} \) with the column \( \x\in\nC^n \), \( x_m = f(g_m) \). Under this identification the standard inner product on \( \nC^n \) is \( \inner{f}{f'} = \sum_g f(g)\conj{f'(g)} \). The \( j \)-th column of \( \U \) is the function \( n^{-1/2}\chi_j \), and for any \( j, k \),
+(a) Identify \( f \in \nC^{G} \) with the column \( \cvec{x}\in\nC^n \), \( x_m = f(g_m) \). Under this identification the standard inner product on \( \nC^n \) is \( \inner{f}{f'} = \sum_g f(g)\conj{f'(g)} \). The \( j \)-th column of \( \U \) is the function \( n^{-1/2}\chi_j \), and for any \( j, k \),
 \[
 \inner{\tfrac{\chi_j}{\sqrt n}}{\tfrac{\chi_k}{\sqrt n}}
 = \frac1n\sum_{g\in G}\chi_j(g)\conj{\chi_k(g)} ,
 \]
 which is the inner product of class functions of @def-character-inner-product applied to \( \chi_j \) and \( \chi_k \). By @thm-abelian-characters-are-homomorphisms (b) and (c) these are irreducible characters, of inequivalent representations when \( j \ne k \), so the value is \( \delta_{jk} \) by @thm-character-orthogonality. Hence the columns of \( \U \) are orthonormal; there are \( n \) of them in \( \nC^n \), so they form an orthonormal basis (@thm-orthogonal-independent, @thm-right-size-basis), and \( \U \) is unitary (@thm-isometry-characterizations).
 
-(b) Write \( \y \in \nC^n \) for the column with \( y_j = n^{-1/2}\widehat f(\chi_j) \). By @def-fourier-transform-on-a-group,
+(b) Write \( \cvec{y} \in \nC^n \) for the column with \( y_j = n^{-1/2}\widehat f(\chi_j) \). By @def-fourier-transform-on-a-group,
 \[
 y_j = \frac{1}{\sqrt n}\sum_{m} f(g_m)\chi_j(g_m) = \sum_m (\U)_{mj}\,x_m ,
 \]
-that is \( \y = \U\tp\x \). Now \( \U\tp \) is unitary as well, since \( (\U\tp)^{*}\U\tp = \conj{\U}\,\U\tp = \conj{\U\,\U^{*}} = \I \), so \( \x = (\U\tp)^{*}\y = \conj{\U}\,\y \). Reading off entry \( m \),
+that is \( \cvec{y} = \U\tp\cvec{x} \). Now \( \U\tp \) is unitary as well, since \( (\U\tp)^{*}\U\tp = \conj{\U}\,\U\tp = \conj{\U\,\U^{*}} = \I \), so \( \cvec{x} = (\U\tp)^{*}\cvec{y} = \conj{\U}\,\cvec{y} \). Reading off entry \( m \),
 \[
 f(g_m) = \sum_j \conj{(\U)_{mj}}\,y_j
 = \frac1n\sum_j \widehat f(\chi_j)\,\conj{\chi_j(g_m)} ,
 \]
 which is the stated formula.
 
-(c) A unitary matrix preserves the norm (@thm-isometry-characterizations), so \( \norm{\y}^2 = \norm{\x}^2 \). Here \( \norm{\x}^2 = \sum_g\lvert f(g)\rvert^2 \) and \( \norm{\y}^2 = \tfrac1n\sum_j\lvert\widehat f(\chi_j)\rvert^2 \). This proves the theorem.
+(c) A unitary matrix preserves the norm (@thm-isometry-characterizations), so \( \norm{\cvec{y}}^2 = \norm{\cvec{x}}^2 \). Here \( \norm{\cvec{x}}^2 = \sum_g\lvert f(g)\rvert^2 \) and \( \norm{\cvec{y}}^2 = \tfrac1n\sum_j\lvert\widehat f(\chi_j)\rvert^2 \). This proves the theorem.
 :::
 
 Two remarks on conventions, both harmless. Some authors put a conjugate into the transform, defining \( \widehat f(\chi) = \sum_g f(g)\conj{\chi(g)} \); since \( \conj{\chi} = \chi^{-1} \in\widehat G \) (@prp-dual-group-is-a-group), this only relabels \( \widehat G \) by inversion, and the inversion formula swaps its conjugate accordingly. We use the version without the conjugate because it is the one Chapter 12 already wrote down. Second, the \( n^{-1/2} \) sits in \( \U \) and not in \( \widehat f \), which is again Chapter 12's choice.
@@ -304,7 +304,7 @@ Let \( G \) be a finite abelian group of order \( n \), and let \( \nC^{\widehat
 \qquad
 \Phi\Bigl(\sum_{g} c_g\delta_g\Bigr)(\chi) \coloneqq \sum_{g} c_g\,\chi(g),
 \]
-is an isomorphism of algebras. For \( G = \nZ/n\nZ \) it is the discrete Fourier transform \( \c\mapsto\widehat\c = \sqrt n\,\F\c \) of Chapter 12 Section 9, and its multiplicativity is @thm-convolution-theorem (b).
+is an isomorphism of algebras. For \( G = \nZ/n\nZ \) it is the discrete Fourier transform \( \cvec{c}\mapsto\widehat{\cvec{c}} = \sqrt n\,\F\cvec{c} \) of Chapter 12 Section 9, and its multiplicativity is @thm-convolution-theorem (b).
 :::
 
 ::: {.idea}
@@ -326,7 +326,7 @@ the second equality because \( \chi \) is a homomorphism. The identity of \( \nC
 
 For bijectivity, order \( G \) and \( \widehat G \) as in @def-character-matrix. In the basis \( (\delta_{g_0},\dots,\delta_{g_{n-1}}) \) of \( \nC[G] \) and the basis of point masses on \( \widehat G \), the matrix of \( \Phi \) has \( (j,m) \)-entry \( \chi_j(g_m) = \sqrt n\,(\U)_{mj} \); that is, the matrix is \( \sqrt n\,\U\tp \). By @thm-fourier-inversion-on-a-group (a), \( \U \) is unitary, hence invertible, hence so is \( \sqrt n\,\U\tp \). A linear bijection that is a homomorphism of algebras is an isomorphism of algebras.
 
-For \( G = \nZ/n\nZ \), write \( a = \sum_m c_m\delta_{[m]} \). Then \( \Phi(a)(\chi_j) = \sum_m c_m\omega^{jm} = p_{\c}(\omega^j) \), the \( j \)-th entry of the vector \( \widehat\c = \sqrt n\,\F\c \) of Chapter 12 Section 9, with \( p_{\c} \) the symbol of @def-circulant. Multiplicativity of \( \Phi \) then reads \( p_{\c\ast\d}(\omega^j) = p_{\c}(\omega^j)p_{\d}(\omega^j) \), which is @thm-convolution-theorem (b).
+For \( G = \nZ/n\nZ \), write \( a = \sum_m c_m\delta_{[m]} \). Then \( \Phi(a)(\chi_j) = \sum_m c_m\omega^{jm} = p_{\cvec{c}}(\omega^j) \), the \( j \)-th entry of the vector \( \widehat{\cvec{c}} = \sqrt n\,\F\cvec{c} \) of Chapter 12 Section 9, with \( p_{\cvec{c}} \) the symbol of @def-circulant. Multiplicativity of \( \Phi \) then reads \( p_{\cvec{c}\ast\cvec{d}}(\omega^j) = p_{\cvec{c}}(\omega^j)p_{\cvec{d}}(\omega^j) \), which is @thm-convolution-theorem (b).
 :::
 
 So the convolution theorem is a splitting theorem. Convolution is hard to look at because it is multiplication in \( \nC[G] \) written in the basis of point masses; in the basis of characters the same multiplication is diagonal, because there the algebra has fallen apart into \( n \) independent copies of \( \nC \). Seen from Section 6 this is no surprise: \( \nC[G] \) is semisimple by @thm-maschke applied to the regular representation, and a commutative semisimple algebra over \( \nC \) is a product of matrix algebras by @thm-wedderburn, all of whose blocks must be \( 1\times1 \) because \( M_k(\nC) \) is commutative only for \( k = 1 \). Then \( \dim\nC[G] = \lvert G\rvert \) and @cor-dimension-count force the number of blocks to be \( \lvert G\rvert \). The content of @thm-group-algebra-splits over and above that is the explicit isomorphism.
@@ -343,7 +343,7 @@ Let \( n \ge 1 \) and let \( \cC_n\subseteq M_n(\nC) \) be the algebra of circul
 where \( \S \) is the cyclic shift. Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \Psi \) is an isomorphism of algebras onto \( \cC_n \), and \( \Psi\bigl(\sum_m c_m\delta_{[m]}\bigr) \) is the circulant \( \C \) with first row \( \c \);
+1. \( \Psi \) is an isomorphism of algebras onto \( \cC_n \), and \( \Psi\bigl(\sum_m c_m\delta_{[m]}\bigr) \) is the circulant \( \C \) with first row \( \cvec{c} \);
 2. \( \Psi(a) \) is the matrix of the map "multiply by \( a \)" on \( \nC[\nZ/n\nZ] \), in the ordered basis
    \[
    \cB = \bigl(\delta_{[0]},\ \delta_{[-1]},\ \delta_{[-2]},\ \dots,\ \delta_{[-(n-1)]}\bigr) ;
@@ -357,7 +357,7 @@ Part (a) is almost a tautology once the right map is chosen: \( \Psi \) sends th
 :::
 
 ::: {.proof}
-(a) By @thm-circulant-is-polynomial-in-shift (a), \( \sum_m c_m\S^m = p_{\c}(\S) \) is the circulant with first row \( \c \), so \( \Psi \) has the stated values and its image is \( \cC_n \), which by @cor-circulants-algebra (a) has \( \I,\S,\dots,\S^{n-1} \) as a basis. Hence \( \Psi \) carries a basis to a basis and is a linear bijection onto \( \cC_n \). For multiplicativity it suffices, by bilinearity of both products, to check it on basis vectors:
+(a) By @thm-circulant-is-polynomial-in-shift (a), \( \sum_m c_m\S^m = p_{\cvec{c}}(\S) \) is the circulant with first row \( \cvec{c} \), so \( \Psi \) has the stated values and its image is \( \cC_n \), which by @cor-circulants-algebra (a) has \( \I,\S,\dots,\S^{n-1} \) as a basis. Hence \( \Psi \) carries a basis to a basis and is a linear bijection onto \( \cC_n \). For multiplicativity it suffices, by bilinearity of both products, to check it on basis vectors:
 \[
 \Psi\bigl(\delta_{[m]}\delta_{[k]}\bigr) = \Psi\bigl(\delta_{[m+k]}\bigr) = \S^{(m+k)\bmod n} = \S^{m}\S^{k},
 \]
@@ -369,11 +369,11 @@ a\,u_k = \sum_m c_m\,\delta_{[m-k]} = \sum_m c_m\,u_{k-m} = \sum_j c_{k-j}\,u_j 
 \]
 substituting \( j = k-m \) and reading all subscripts modulo \( n \). So the \( (j,k) \)-entry of the matrix of multiplication by \( a \) in \( \cB \) is \( c_{k-j} \), which is \( (\C)_{jk} \) by @def-circulant. Hence that matrix is \( \C = \Psi(a) \).
 
-(c) By (a) and @thm-circulant-diagonalization, \( \F^{*}\Psi(a)\F = \diag(p_{\c}(1),\dots,p_{\c}(\omega^{n-1})) \), and \( p_{\c}(\omega^j) = \Phi(a)(\chi_j) \) was computed at the end of the proof of @thm-group-algebra-splits.
+(c) By (a) and @thm-circulant-diagonalization, \( \F^{*}\Psi(a)\F = \diag(p_{\cvec{c}}(1),\dots,p_{\cvec{c}}(\omega^{n-1})) \), and \( p_{\cvec{c}}(\omega^j) = \Phi(a)(\chi_j) \) was computed at the end of the proof of @thm-group-algebra-splits.
 :::
 
 ::: {.warning}
-Part (b) reverses the basis, and the reversal is not cosmetic. With Chapter 12's convention \( (\C)_{jk} = c_{k-j} \), applying a circulant to a vector is **not** convolution: \( (\C\x)_j = \sum_t c_t x_{j+t} \), with a plus sign, whereas \( (\c\ast\x)_j = \sum_t c_tx_{j-t} \). What is true is that \( \C\x = \c^{-}\ast\x \), where \( \c^{-} \) is the vector with \( (\c^{-})_t = c_{-t} \), and that the **product** of two circulants is the circulant of the convolution of their first rows (@thm-convolution-theorem (a)). The group algebra sees the product, which is why @thm-circulants-are-the-group-algebra (a) needs no reversal while (b) does. If you keep only one of these, keep the product statement.
+Part (b) reverses the basis, and the reversal is not cosmetic. With Chapter 12's convention \( (\C)_{jk} = c_{k-j} \), applying a circulant to a vector is **not** convolution: \( (\C\cvec{x})_j = \sum_t c_t x_{j+t} \), with a plus sign, whereas \( (\cvec{c}\ast\cvec{x})_j = \sum_t c_tx_{j-t} \). What is true is that \( \C\cvec{x} = \cvec{c}^{-}\ast\cvec{x} \), where \( \cvec{c}^{-} \) is the vector with \( (\cvec{c}^{-})_t = c_{-t} \), and that the **product** of two circulants is the circulant of the convolution of their first rows (@thm-convolution-theorem (a)). The group algebra sees the product, which is why @thm-circulants-are-the-group-algebra (a) needs no reversal while (b) does. If you keep only one of these, keep the product statement.
 :::
 
 ::: {#exm-abelian-case-n-4}
@@ -428,7 +428,7 @@ What has been bought? Chapter 12 said that a circulant is a polynomial in the sh
 1. Define the dual group \( \widehat G \) of a finite abelian group \( G \), and say what its identity and inverses are.
 2. State why \( \lvert\widehat G\rvert = \lvert G\rvert \), naming the two results used.
 3. Write down the character matrix of \( G \) and state what its unitarity says about the characters.
-4. Determine whether the following are true, with a reason. (i) Every irreducible complex representation of a finite abelian group is one-dimensional. (ii) The book has proved \( \widehat G\cong G \) for every finite abelian \( G \). (iii) The Fourier matrix of Chapter 12 Section 9 is the character matrix of \( \nZ/n\nZ \). (iv) For \( \A \in \cC_n \) and \( \x\in\nC^n \), \( \A\x \) is the convolution of the first row of \( \A \) with \( \x \).
+4. Determine whether the following are true, with a reason. (i) Every irreducible complex representation of a finite abelian group is one-dimensional. (ii) The book has proved \( \widehat G\cong G \) for every finite abelian \( G \). (iii) The Fourier matrix of Chapter 12 Section 9 is the character matrix of \( \nZ/n\nZ \). (iv) For \( \A \in \cC_n \) and \( \cvec{x}\in\nC^n \), \( \A\cvec{x} \) is the convolution of the first row of \( \A \) with \( \cvec{x} \).
 5. Explain in one sentence why the values of a character of a finite abelian group are roots of unity.
 :::
 :::
@@ -440,7 +440,7 @@ What has been bought? Chapter 12 said that a circulant is a polynomial in the sh
 
 (c) \( (\U)_{mj} = \chi_j(g_m)/\sqrt n \) for fixed orderings of \( G \) and \( \widehat G \) (@def-character-matrix). Unitarity says the columns are orthonormal, that is, \( \tfrac1n\sum_g\chi_j(g)\conj{\chi_k(g)} = \delta_{jk} \): the characters are an orthonormal basis of the functions on \( G \) (@thm-fourier-inversion-on-a-group).
 
-(d) (i) True over \( \nC \), by @thm-abelian-characters-are-homomorphisms (a); it is false over \( \nR \). (ii) False. It is proved here only for direct products of cyclic groups (@thm-dual-group-iso), and the book does not prove that every finite abelian group is such a product. (iii) True, entry for entry (@thm-character-matrix-is-fourier-matrix). (iv) False: \( (\A\x)_j = \sum_t c_tx_{j+t} \), while convolution has \( x_{j-t} \). The product of two circulants, however, is the circulant of the convolution.
+(d) (i) True over \( \nC \), by @thm-abelian-characters-are-homomorphisms (a); it is false over \( \nR \). (ii) False. It is proved here only for direct products of cyclic groups (@thm-dual-group-iso), and the book does not prove that every finite abelian group is such a product. (iii) True, entry for entry (@thm-character-matrix-is-fourier-matrix). (iv) False: \( (\A\cvec{x})_j = \sum_t c_tx_{j+t} \), while convolution has \( x_{j-t} \). The product of two circulants, however, is the circulant of the convolution.
 
 (e) Each \( g \) has finite order \( m \) (@lem-element-has-finite-order), and applying \( \chi \) to \( g^m = e \) gives \( \chi(g)^m = 1 \).
 :::
@@ -481,7 +481,7 @@ using \( \omega^4 = \omega^3\omega = \omega \).
 \]
 since \( \omega \ne 1 \) and \( (\omega-1)(1+\omega+\omega^2) = \omega^3-1 = 0 \).
 
-(c) Here \( \c = (2,-1,-1) \), so \( \Phi(a)(\chi_j) = 2 - \omega^{j} - \omega^{2j} \). For \( j = 0 \) this is \( 2 - 1 - 1 = 0 \). For \( j = 1 \) and \( j = 2 \) the two subtracted terms are \( \omega \) and \( \omega^2 \) in one order or the other, and \( \omega + \omega^2 = -1 \) by (b), so the value is \( 2 + 1 = 3 \) both times. By @thm-circulants-are-the-group-algebra (a),
+(c) Here \( \cvec{c} = (2,-1,-1) \), so \( \Phi(a)(\chi_j) = 2 - \omega^{j} - \omega^{2j} \). For \( j = 0 \) this is \( 2 - 1 - 1 = 0 \). For \( j = 1 \) and \( j = 2 \) the two subtracted terms are \( \omega \) and \( \omega^2 \) in one order or the other, and \( \omega + \omega^2 = -1 \) by (b), so the value is \( 2 + 1 = 3 \) both times. By @thm-circulants-are-the-group-algebra (a),
 \[
 \Psi(a) = \begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2\end{pmatrix},
 \]
@@ -556,7 +556,7 @@ Let \( G \) be a finite abelian group of order \( n \). For \( \chi\in\widehat G
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \Phi(\varepsilon_\chi)(\psi) \) equals \( 1 \) when \( \psi = \chi \) and \( 0 \) otherwise.
 2. Deduce that \( \varepsilon_\chi\varepsilon_\psi = 0 \) for \( \chi\ne\psi \), that \( \varepsilon_\chi^2 = \varepsilon_\chi \), and that \( \sum_\chi\varepsilon_\chi = \delta_e \).
-3. For \( G = \nZ/4\nZ \) write \( \varepsilon_{\chi_1} \) out, and identify the matrix \( \Psi(\varepsilon_{\chi_1}) \) in terms of the Fourier vector \( \f_1 \) of Chapter 12 Section 9.
+3. For \( G = \nZ/4\nZ \) write \( \varepsilon_{\chi_1} \) out, and identify the matrix \( \Psi(\varepsilon_{\chi_1}) \) in terms of the Fourier vector \( \cvec{f}_1 \) of Chapter 12 Section 9.
 :::
 
 *Hint for (a): the sum is an inner product of two characters.*
@@ -576,7 +576,7 @@ which is the inner product of the irreducible characters \( \psi \) and \( \chi 
 \[
 \varepsilon_{\chi_1} = \tfrac14\bigl(\delta_{[0]} - i\,\delta_{[1]} - \delta_{[2]} + i\,\delta_{[3]}\bigr).
 \]
-By @thm-circulants-are-the-group-algebra (a), \( \Psi(\varepsilon_{\chi_1}) \) is the circulant with first row \( \tfrac14(1,-i,-1,i) \), whose \( (j,k) \)-entry is \( \tfrac14(-i)^{k-j} = \tfrac14 i^{\,j-k} \). With \( \f_1 = \tfrac12(1,i,-1,-i) \), the matrix \( \f_1\f_1^{*} \) has \( (j,k) \)-entry \( \tfrac14 i^{j}\conj{i^{k}} = \tfrac14 i^{\,j-k} \). This \( \varepsilon_{\chi_1} \) is the idempotent called \( e_2 \) in @exm-wedderburn-of-c4, whose list runs from \( 1 \) and is written in the generator \( g = [1] \). So \( \Psi(\varepsilon_{\chi_1}) = \f_1\f_1^{*} \), the orthogonal projection onto the line spanned by \( \f_1 \). The idempotents of the group algebra are the spectral projections of Chapter 12.
+By @thm-circulants-are-the-group-algebra (a), \( \Psi(\varepsilon_{\chi_1}) \) is the circulant with first row \( \tfrac14(1,-i,-1,i) \), whose \( (j,k) \)-entry is \( \tfrac14(-i)^{k-j} = \tfrac14 i^{\,j-k} \). With \( \cvec{f}_1 = \tfrac12(1,i,-1,-i) \), the matrix \( \cvec{f}_1\cvec{f}_1^{*} \) has \( (j,k) \)-entry \( \tfrac14 i^{j}\conj{i^{k}} = \tfrac14 i^{\,j-k} \). This \( \varepsilon_{\chi_1} \) is the idempotent called \( e_2 \) in @exm-wedderburn-of-c4, whose list runs from \( 1 \) and is written in the generator \( g = [1] \). So \( \Psi(\varepsilon_{\chi_1}) = \cvec{f}_1\cvec{f}_1^{*} \), the orthogonal projection onto the line spanned by \( \cvec{f}_1 \). The idempotents of the group algebra are the spectral projections of Chapter 12.
 :::
 
 ::: {#exr-the-abelian-case-c2}
@@ -627,13 +627,13 @@ Two properties of \( \nC \) were in use throughout this section: it contains \( 
 \]
 For \( j = k = 1 \) every term is \( \omega^{m}\omega^{-m} = 1 \), so the sum is \( 4^{-1}\cdot4 = 1 \). For \( j = 1 \), \( k = 0 \) it is \( 4^{-1}(1 + 2 + 4 + 3) = 4\cdot 10 = 4\cdot 0 = 0 \) in \( \nF_5 \).
 
-(c) The symbol is \( p_{\c}(x) = 1 + 2x + 3x^2 + 4x^3 \). Evaluating over \( \nF_5 \):
+(c) The symbol is \( p_{\cvec{c}}(x) = 1 + 2x + 3x^2 + 4x^3 \). Evaluating over \( \nF_5 \):
 \[
 \begin{aligned}
-p_{\c}(1) &= 1+2+3+4 = 10 = 0, \\
-p_{\c}(2) &= 1+4+12+32 = 49 = 4, \\
-p_{\c}(4) &= 1+8+48+256 = 313 = 3, \\
-p_{\c}(3) &= 1+6+27+108 = 142 = 2 .
+p_{\cvec{c}}(1) &= 1+2+3+4 = 10 = 0, \\
+p_{\cvec{c}}(2) &= 1+4+12+32 = 49 = 4, \\
+p_{\cvec{c}}(4) &= 1+8+48+256 = 313 = 3, \\
+p_{\cvec{c}}(3) &= 1+6+27+108 = 142 = 2 .
 \end{aligned}
 \]
 The columns of \( \M \) are the eigenvectors, so \( \M^{-1}\C\M = \diag(0, 4, 3, 2) \). The matrix \( \C \) is singular over \( \nF_5 \), as it must be: its row sums are \( 10 = 0 \). Every conclusion checked here holds over \( \nF_5 \) for this \( G \), except that "unitary" has no meaning and \( \M \) is merely invertible; the orthogonality relations survive with \( \conj{\,\cdot\,} \) replaced by inversion in \( \nF_5^{\times} \).
