@@ -21,7 +21,7 @@ Let \( V \) be a vector space with \( \dim V = n \) over any field, and let \( U
 \[
 \dim U + \dim W > n .
 \]
-Then \( U \cap W \ne \{\0\} \). More precisely, \( \dim(U \cap W) \ge \dim U + \dim W - n \).
+Then \( U \cap W \ne \{\cvec{0}\} \). More precisely, \( \dim(U \cap W) \ge \dim U + \dim W - n \).
 :::
 
 ::: {.proof}
@@ -37,7 +37,7 @@ which is \( > 0 \) by hypothesis. A subspace of positive dimension contains a no
 :::
 
 ::: {.remark}
-The bound is sharp, and the hypothesis cannot be weakened to \( \dim U + \dim W = n \): two distinct lines in \( \nR^2 \) meet only at \( \0 \), and so do a line and a plane in \( \nR^3 \) chosen in general position. What makes the count useful is that it needs nothing about the two subspaces beyond their dimensions — in every application below, one of them is a span of eigenvectors that we choose and the other is an arbitrary competitor we know nothing about.
+The bound is sharp, and the hypothesis cannot be weakened to \( \dim U + \dim W = n \): two distinct lines in \( \nR^2 \) meet only at \( \cvec{0} \), and so do a line and a plane in \( \nR^3 \) chosen in general position. What makes the count useful is that it needs nothing about the two subspaces beyond their dimensions — in every application below, one of them is a span of eigenvectors that we choose and the other is an arbitrary competitor we know nothing about.
 :::
 
 ## The quotient on a subspace
@@ -49,28 +49,28 @@ Before quantifying over subspaces, we must know that the inner maximum and minim
 
 Let \( \A \in M_n(F) \) be Hermitian and let \( W \subseteq F^n \) be a subspace with \( \dim W = m \ge 1 \). Let \( \Q \in M_{n \times m}(F) \) be a matrix whose columns form an orthonormal basis of \( W \), and put \( \B = \Q^{*}\A\Q \in M_m(F) \). Then \( \B \) is Hermitian and
 \[
-\bigl\{ R_{\A}(\x) : \0 \ne \x \in W \bigr\}
+\bigl\{ R_{\A}(\cvec{x}) : \cvec{0} \ne \cvec{x} \in W \bigr\}
 = \bigl[ \lambda_m(\B),\ \lambda_1(\B) \bigr] .
 \]
-In particular \( \max_{\0 \ne \x \in W}R_{\A}(\x) \) and \( \min_{\0 \ne \x \in W}R_{\A}(\x) \) exist and are attained.
+In particular \( \max_{\cvec{0} \ne \cvec{x} \in W}R_{\A}(\cvec{x}) \) and \( \min_{\cvec{0} \ne \cvec{x} \in W}R_{\A}(\cvec{x}) \) exist and are attained.
 :::
 
 ::: {.idea}
-Coordinates on \( W \). Writing a vector of \( W \) as \( \Q\c \) turns \( \inner{\A\x}{\x} \) into \( \inner{\B\c}{\c} \) and, because the columns of \( \Q \) are orthonormal, turns \( \inner{\x}{\x} \) into \( \inner{\c}{\c} \) with no distortion. So the Rayleigh quotient of \( \A \) on \( W \) *is* the Rayleigh quotient of \( \B \) on \( F^m \), and @prp-rayleigh-basic answers the question there.
+Coordinates on \( W \). Writing a vector of \( W \) as \( \Q\cvec{c} \) turns \( \inner{\A\cvec{x}}{\cvec{x}} \) into \( \inner{\B\cvec{c}}{\cvec{c}} \) and, because the columns of \( \Q \) are orthonormal, turns \( \inner{\cvec{x}}{\cvec{x}} \) into \( \inner{\cvec{c}}{\cvec{c}} \) with no distortion. So the Rayleigh quotient of \( \A \) on \( W \) *is* the Rayleigh quotient of \( \B \) on \( F^m \), and @prp-rayleigh-basic answers the question there.
 :::
 
 ::: {.proof}
 Such a \( \Q \) exists: \( W \) has an orthonormal basis by @thm-gram-schmidt, and we take its members as columns. Orthonormality of the columns says exactly \( \Q^{*}\Q = \I_m \). Then \( \B^{*} = \Q^{*}\A^{*}\Q = \Q^{*}\A\Q = \B \), so \( \B \) is Hermitian and @prp-rayleigh-basic applies to it.
 
-The map \( \c \mapsto \Q\c \) sends \( F^m \) onto \( W \), since the columns of \( \Q \) span \( W \), and it is injective, since \( \Q\c = \0 \) gives \( \c = \Q^{*}\Q\c = \0 \). So it is a bijection \( F^m \to W \) carrying \( \0 \) to \( \0 \), hence a bijection from the non-zero vectors of \( F^m \) onto those of \( W \). For \( \c \ne \0 \), writing the standard inner product as \( \inner{\u}{\v} = \v^{*}\u \),
+The map \( \cvec{c} \mapsto \Q\cvec{c} \) sends \( F^m \) onto \( W \), since the columns of \( \Q \) span \( W \), and it is injective, since \( \Q\cvec{c} = \cvec{0} \) gives \( \cvec{c} = \Q^{*}\Q\cvec{c} = \cvec{0} \). So it is a bijection \( F^m \to W \) carrying \( \cvec{0} \) to \( \cvec{0} \), hence a bijection from the non-zero vectors of \( F^m \) onto those of \( W \). For \( \cvec{c} \ne \cvec{0} \), writing the standard inner product as \( \inner{\cvec{u}}{\cvec{v}} = \cvec{v}^{*}\cvec{u} \),
 \[
 \begin{aligned}
-\inner{\A\Q\c}{\Q\c} &= \c^{*}\Q^{*}\A\Q\c = \inner{\B\c}{\c} , \\
-\inner{\Q\c}{\Q\c} &= \c^{*}\Q^{*}\Q\c = \inner{\c}{\c} ,
+\inner{\A\Q\cvec{c}}{\Q\cvec{c}} &= \cvec{c}^{*}\Q^{*}\A\Q\cvec{c} = \inner{\B\cvec{c}}{\cvec{c}} , \\
+\inner{\Q\cvec{c}}{\Q\cvec{c}} &= \cvec{c}^{*}\Q^{*}\Q\cvec{c} = \inner{\cvec{c}}{\cvec{c}} ,
 \end{aligned}
 \]
-so \( R_{\A}(\Q\c) = R_{\B}(\c) \). Therefore the two value sets
-\( \{R_{\A}(\x) : \0 \ne \x \in W\} \) and \( \{R_{\B}(\c) : \0 \ne \c \in F^m\} \)
+so \( R_{\A}(\Q\cvec{c}) = R_{\B}(\cvec{c}) \). Therefore the two value sets
+\( \{R_{\A}(\cvec{x}) : \cvec{0} \ne \cvec{x} \in W\} \) and \( \{R_{\B}(\cvec{c}) : \cvec{0} \ne \cvec{c} \in F^m\} \)
 are equal, and the second is \( [\lambda_m(\B), \lambda_1(\B)] \) with both ends attained, by @prp-rayleigh-basic. This proves the lemma.
 :::
 
@@ -87,8 +87,8 @@ Let \( F \) be \( \nR \) or \( \nC \), let \( \A \in M_n(F) \) be Hermitian and 
 \[
 \begin{aligned}
 \lambda_k(\A)
-&= \min_{\dim W = n-k+1}\ \ \max_{\0 \ne \x \in W}\ R_{\A}(\x) \\[2pt]
-&= \max_{\dim W = k}\ \ \min_{\0 \ne \x \in W}\ R_{\A}(\x) ,
+&= \min_{\dim W = n-k+1}\ \ \max_{\cvec{0} \ne \cvec{x} \in W}\ R_{\A}(\cvec{x}) \\[2pt]
+&= \max_{\dim W = k}\ \ \min_{\cvec{0} \ne \cvec{x} \in W}\ R_{\A}(\cvec{x}) ,
 \end{aligned}
 \]
 where in each line \( W \) runs over **all** subspaces of \( F^n \) of the stated dimension. All four extrema are attained.
@@ -101,34 +101,34 @@ The proof is three steps, and the first two have entirely different characters. 
 :::
 
 ::: {.proof}
-By @cor-spectral-complex-matrix over \( \nC \), or @cor-spectral-real-matrix over \( \nR \), fix an orthonormal basis \( (\q_1, \dots, \q_n) \) of \( F^n \) with \( \A\q_i = \lambda_i(\A)\q_i \) for every \( i \). Abbreviate \( \lambda_i = \lambda_i(\A) \) and put
+By @cor-spectral-complex-matrix over \( \nC \), or @cor-spectral-real-matrix over \( \nR \), fix an orthonormal basis \( (\cvec{q}_1, \dots, \cvec{q}_n) \) of \( F^n \) with \( \A\cvec{q}_i = \lambda_i(\A)\cvec{q}_i \) for every \( i \). Abbreviate \( \lambda_i = \lambda_i(\A) \) and put
 \[
-U_j = \Span(\q_1, \dots, \q_j), \qquad
-L_j = \Span(\q_j, \dots, \q_n) ,
+U_j = \Span(\cvec{q}_1, \dots, \cvec{q}_j), \qquad
+L_j = \Span(\cvec{q}_j, \dots, \cvec{q}_n) ,
 \]
 so that \( \dim U_j = j \) and \( \dim L_j = n - j + 1 \), the lists being orthonormal and hence independent. By @lem-rayleigh-range-on-subspace the inner extrema below all exist.
 
 ::: {.claim}
-For every \( j \): \( R_{\A}(\x) \ge \lambda_j \) for all \( \0 \ne \x \in U_j \), and \( R_{\A}(\x) \le \lambda_j \) for all \( \0 \ne \x \in L_j \). Both bounds are attained at \( \q_j \).
+For every \( j \): \( R_{\A}(\cvec{x}) \ge \lambda_j \) for all \( \cvec{0} \ne \cvec{x} \in U_j \), and \( R_{\A}(\cvec{x}) \le \lambda_j \) for all \( \cvec{0} \ne \cvec{x} \in L_j \). Both bounds are attained at \( \cvec{q}_j \).
 :::
 
 ::: {.proof}
-Let \( \0 \ne \x \in U_j \) and write \( c_i = \inner{\x}{\q_i} \), so \( \x = \sum_{i \le j}c_i\q_i \) by @thm-orthonormal-coordinates (a) and the definition of \( U_j \). Then \( \A\x = \sum_{i\le j}\lambda_ic_i\q_i \), and @thm-orthonormal-coordinates (b), (c) give
+Let \( \cvec{0} \ne \cvec{x} \in U_j \) and write \( c_i = \inner{\cvec{x}}{\cvec{q}_i} \), so \( \cvec{x} = \sum_{i \le j}c_i\cvec{q}_i \) by @thm-orthonormal-coordinates (a) and the definition of \( U_j \). Then \( \A\cvec{x} = \sum_{i\le j}\lambda_ic_i\cvec{q}_i \), and @thm-orthonormal-coordinates (b), (c) give
 \[
-R_{\A}(\x) = \frac{\sum_{i \le j}\lambda_i\lvert c_i\rvert^2}{\sum_{i\le j}\lvert c_i\rvert^2} ,
+R_{\A}(\cvec{x}) = \frac{\sum_{i \le j}\lambda_i\lvert c_i\rvert^2}{\sum_{i\le j}\lvert c_i\rvert^2} ,
 \]
-a weighted average of \( \lambda_1, \dots, \lambda_j \) with non-negative weights summing to \( 1 \). Since the list is indexed decreasingly, the smallest of those eigenvalues is \( \lambda_j \), so the average is \( \ge \lambda_j \). The statement for \( L_j \) is @prp-rayleigh-deflation: \( L_j \) is precisely the set of vectors orthogonal to \( \q_1, \dots, \q_{j-1} \), and the maximum of \( R_{\A} \) there is \( \lambda_j \). In both cases \( R_{\A}(\q_j) = \lambda_j \).
+a weighted average of \( \lambda_1, \dots, \lambda_j \) with non-negative weights summing to \( 1 \). Since the list is indexed decreasingly, the smallest of those eigenvalues is \( \lambda_j \), so the average is \( \ge \lambda_j \). The statement for \( L_j \) is @prp-rayleigh-deflation: \( L_j \) is precisely the set of vectors orthogonal to \( \cvec{q}_1, \dots, \cvec{q}_{j-1} \), and the maximum of \( R_{\A} \) there is \( \lambda_j \). In both cases \( R_{\A}(\cvec{q}_j) = \lambda_j \).
 :::
 
-**Step 1. The witness for the first line.** For each subspace \( W \) of dimension \( n-k+1 \) write \( f(W) = \max_{\0 \ne \x \in W} R_{\A}(\x) \), which exists by @lem-rayleigh-range-on-subspace. The outer minimum of \( f \) over all such \( W \) is not yet known to exist — there are infinitely many \( W \) — so we show that \( \lambda_k \) is a value of \( f \) and a lower bound for all its values; it is then the least value, which is what the minimum means. For the first half take \( W = L_k \), of dimension \( n-k+1 \): by the claim, \( f(L_k) = \lambda_k \).
+**Step 1. The witness for the first line.** For each subspace \( W \) of dimension \( n-k+1 \) write \( f(W) = \max_{\cvec{0} \ne \cvec{x} \in W} R_{\A}(\cvec{x}) \), which exists by @lem-rayleigh-range-on-subspace. The outer minimum of \( f \) over all such \( W \) is not yet known to exist — there are infinitely many \( W \) — so we show that \( \lambda_k \) is a value of \( f \) and a lower bound for all its values; it is then the least value, which is what the minimum means. For the first half take \( W = L_k \), of dimension \( n-k+1 \): by the claim, \( f(L_k) = \lambda_k \).
 
 **Step 2. Every competitor is at least as large.** Let \( W \subseteq F^n \) be any subspace with \( \dim W = n-k+1 \). Then
 \[
 \dim W + \dim U_k = (n-k+1) + k = n+1 > n ,
 \]
-so by @lem-subspace-intersection there is a vector \( \x \ne \0 \) lying in \( W \cap U_k \). Being in \( U_k \), it satisfies \( R_{\A}(\x) \ge \lambda_k \) by the claim; being in \( W \), it is one of the vectors the inner maximum ranges over. Therefore
+so by @lem-subspace-intersection there is a vector \( \cvec{x} \ne \cvec{0} \) lying in \( W \cap U_k \). Being in \( U_k \), it satisfies \( R_{\A}(\cvec{x}) \ge \lambda_k \) by the claim; being in \( W \), it is one of the vectors the inner maximum ranges over. Therefore
 \[
-\max_{\0 \ne \y \in W} R_{\A}(\y) \ \ge\ R_{\A}(\x) \ \ge\ \lambda_k .
+\max_{\cvec{0} \ne \cvec{y} \in W} R_{\A}(\cvec{y}) \ \ge\ R_{\A}(\cvec{x}) \ \ge\ \lambda_k .
 \]
 This holds for every competitor \( W \), so \( f(W) \ge \lambda_k \) for all of them. With Step 1, \( \lambda_k \) is a value of \( f \) and a lower bound for every value, so it is the least value: the minimum exists, equals \( \lambda_k \), and is attained at \( W = L_k \). This proves the first line.
 
@@ -136,10 +136,10 @@ This holds for every competitor \( W \), so \( f(W) \ge \lambda_k \) for all of 
 \[
 \lambda_j(-\A) = -\lambda_{n+1-j}(\A) \qquad (1 \le j \le n) .
 \]
-Also \( R_{-\A}(\x) = -R_{\A}(\x) \) for every \( \x \ne \0 \), directly from the definition. Since negation turns a maximum of a set of reals into the minimum of the negated set, and a minimum into a maximum,
+Also \( R_{-\A}(\cvec{x}) = -R_{\A}(\cvec{x}) \) for every \( \cvec{x} \ne \cvec{0} \), directly from the definition. Since negation turns a maximum of a set of reals into the minimum of the negated set, and a minimum into a maximum,
 \[
 \begin{aligned}
-\max_{\0\ne\x\in W}R_{-\A}(\x) &= -\min_{\0\ne\x\in W}R_{\A}(\x) , \\
+\max_{\cvec{0}\ne\cvec{x}\in W}R_{-\A}(\cvec{x}) &= -\min_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x}) , \\
 \min_{\dim W = m}\ \bigl(-f(W)\bigr) &= -\max_{\dim W = m} f(W)
 \end{aligned}
 \]
@@ -148,13 +148,13 @@ for any real-valued \( f \) on subspaces, where each side exists exactly when th
 \begin{aligned}
 -\lambda_{n+1-j}(\A)
 &= \lambda_j(-\A)
-= \min_{\dim W = n-j+1}\ \max_{\0\ne\x\in W} R_{-\A}(\x) \\
-&= -\max_{\dim W = n-j+1}\ \min_{\0\ne\x\in W} R_{\A}(\x) .
+= \min_{\dim W = n-j+1}\ \max_{\cvec{0}\ne\cvec{x}\in W} R_{-\A}(\cvec{x}) \\
+&= -\max_{\dim W = n-j+1}\ \min_{\cvec{0}\ne\cvec{x}\in W} R_{\A}(\cvec{x}) .
 \end{aligned}
 \]
 Now substitute \( j = n+1-k \), so that \( n-j+1 = k \) and \( n+1-j = k \). Multiplying by \( -1 \) gives
 \[
-\lambda_k(\A) = \max_{\dim W = k}\ \min_{\0 \ne \x \in W} R_{\A}(\x) ,
+\lambda_k(\A) = \max_{\dim W = k}\ \min_{\cvec{0} \ne \cvec{x} \in W} R_{\A}(\cvec{x}) ,
 \]
 with the maximum attained, the attainment transported from Step 1 by the same negation; explicitly it occurs at \( W = U_k \), which is the subspace \( L_{n+1-k} \) of the eigenbasis of \( -\A \) taken in its own decreasing order. This proves the theorem.
 :::
@@ -165,8 +165,8 @@ The theorem removes the eigenvectors from the description of \( \lambda_k(\A) \)
 **The increasing-index form.** If the eigenvalues are listed *increasingly* as \( \mu_1 \le \mu_2 \le \dots \le \mu_n \), then \( \mu_j = \lambda_{n+1-j}(\A) \), and substituting \( k = n+1-j \) in @thm-courant-fischer turns it into
 \[
 \begin{aligned}
-\mu_j &= \min_{\dim W = j}\ \max_{\0\ne\x\in W} R_{\A}(\x) \\
-&= \max_{\dim W = n-j+1}\ \min_{\0\ne\x\in W}R_{\A}(\x) .
+\mu_j &= \min_{\dim W = j}\ \max_{\cvec{0}\ne\cvec{x}\in W} R_{\A}(\cvec{x}) \\
+&= \max_{\dim W = n-j+1}\ \min_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x}) .
 \end{aligned}
 \]
 The pairing of \( \min\max \) with \( \max\min \) is unchanged; only the dimensions move. Many books state the theorem this way, so a reader comparing sources should check which convention is in force before comparing formulas. This book uses the decreasing one everywhere, and this is the only place the other appears.
@@ -175,9 +175,9 @@ The pairing of \( \min\max \) with \( \max\min \) is unchanged; only the dimensi
 ::: {.warning}
 **Both the order of the two extrema and the dimension attached to each are load-bearing.** Neither
 \[
-\max_{\dim W = n-k+1}\ \min_{\0\ne\x\in W}R_{\A}(\x)
+\max_{\dim W = n-k+1}\ \min_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x})
 \qquad\text{nor}\qquad
-\min_{\dim W = k}\ \max_{\0\ne\x\in W}R_{\A}(\x)
+\min_{\dim W = k}\ \max_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x})
 \]
 equals \( \lambda_k(\A) \). Each of them is, by @thm-courant-fischer itself, equal to \( \lambda_{n+1-k}(\A) \): the first is the second line of the theorem at index \( n-k+1 \), and the second is the first line at the index \( j \) with \( n-j+1 = k \), namely \( j = n-k+1 \). So swapping either the order or the dimension returns the eigenvalue counted from the *other end* of the list.
 
@@ -189,9 +189,9 @@ In the first line of @thm-courant-fischer, why is the dimension \( n-k+1 \) rath
 :::
 
 ::: {.solution}
-The competitor \( W \) must be forced to meet \( U_k = \Span(\q_1,\dots,\q_k) \), which has dimension \( k \); by @lem-subspace-intersection that needs \( \dim W > n - k \), and \( n-k+1 \) is the smallest such dimension. It must not be larger either: competitors of dimension \( n-k+2 \) would be forced to meet \( U_{k-1} \) as well, and by the theorem itself the min–max over them is \( \lambda_{k-1}(\A) \), the wrong eigenvalue.
+The competitor \( W \) must be forced to meet \( U_k = \Span(\cvec{q}_1,\dots,\cvec{q}_k) \), which has dimension \( k \); by @lem-subspace-intersection that needs \( \dim W > n - k \), and \( n-k+1 \) is the smallest such dimension. It must not be larger either: competitors of dimension \( n-k+2 \) would be forced to meet \( U_{k-1} \) as well, and by the theorem itself the min–max over them is \( \lambda_{k-1}(\A) \), the wrong eigenvalue.
 
-At \( k = 1 \) the dimension is \( n-1+1 = n \), so the only competitor is \( W = F^n \), and the statement reads \( \lambda_1(\A) = \max_{\x\ne\0}R_{\A}(\x) \), which is @prp-rayleigh-basic. With the dimension \( k = 1 \) instead, we would be computing \( \min \) over lines of the single value of \( R_{\A} \) on the line, which is \( \lambda_n(\A) \) — the wrong end.
+At \( k = 1 \) the dimension is \( n-1+1 = n \), so the only competitor is \( W = F^n \), and the statement reads \( \lambda_1(\A) = \max_{\cvec{x}\ne\cvec{0}}R_{\A}(\cvec{x}) \), which is @prp-rayleigh-basic. With the dimension \( k = 1 \) instead, we would be computing \( \min \) over lines of the single value of \( R_{\A} \) on the line, which is \( \lambda_n(\A) \) — the wrong end.
 :::
 
 ::: {#exm-courant-fischer-3x3}
@@ -203,9 +203,9 @@ Let
 \]
 whose eigenvalues are \( 6, 3, 0 \), with orthonormal eigenvectors
 \[
-\q_1 = \tfrac13(1,2,2), \qquad
-\q_2 = \tfrac13(2,1,-2), \qquad
-\q_3 = \tfrac13(2,-2,1) .
+\cvec{q}_1 = \tfrac13(1,2,2), \qquad
+\cvec{q}_2 = \tfrac13(2,1,-2), \qquad
+\cvec{q}_3 = \tfrac13(2,-2,1) .
 \]
 Verify both lines of @thm-courant-fischer for \( k = 2 \) by computing the witness and two competitors in each case.
 :::
@@ -213,17 +213,17 @@ Verify both lines of @thm-courant-fischer for \( k = 2 \) by computing the witne
 ::: {.solution}
 Throughout we use @lem-rayleigh-range-on-subspace: for a subspace \( W \) with orthonormal basis the columns of \( \Q \), the values of \( R_{\A} \) on \( W \) fill the interval between the smallest and largest eigenvalues of the \( 2\times2 \) matrix \( \B = \Q\tp\A\Q \).
 
-**Max–min form**, \( \dim W = k = 2 \). The witness is \( U_2 = \Span(\q_1, \q_2) \); since \( \q_1, \q_2 \) are eigenvectors, \( \B = \diag(6, 3) \) and the minimum of \( R_{\A} \) on \( U_2 \) is \( 3 = \lambda_2(\A) \). Two competitors:
+**Max–min form**, \( \dim W = k = 2 \). The witness is \( U_2 = \Span(\cvec{q}_1, \cvec{q}_2) \); since \( \cvec{q}_1, \cvec{q}_2 \) are eigenvectors, \( \B = \diag(6, 3) \) and the minimum of \( R_{\A} \) on \( U_2 \) is \( 3 = \lambda_2(\A) \). Two competitors:
 
-- \( W = \Span(\e_1, \e_2) \), where \( \B \) is the top-left \( 2\times 2 \) block \( \bigl(\begin{smallmatrix} 2 & 2 \\ 2 & 3\end{smallmatrix}\bigr) \), with eigenvalues \( \tfrac12(5 \pm \sqrt{17}) \). Its minimum is \( \tfrac12(5-\sqrt{17}) \approx 0.438 \), well below \( 3 \).
-- \( W = \Span(\e_1, \e_3) \), where \( \B = \diag(2, 4) \) because \( a_{13} = 0 \). Its minimum is \( 2 \), again below \( 3 \).
+- \( W = \Span(\cvec{e}_1, \cvec{e}_2) \), where \( \B \) is the top-left \( 2\times 2 \) block \( \bigl(\begin{smallmatrix} 2 & 2 \\ 2 & 3\end{smallmatrix}\bigr) \), with eigenvalues \( \tfrac12(5 \pm \sqrt{17}) \). Its minimum is \( \tfrac12(5-\sqrt{17}) \approx 0.438 \), well below \( 3 \).
+- \( W = \Span(\cvec{e}_1, \cvec{e}_3) \), where \( \B = \diag(2, 4) \) because \( a_{13} = 0 \). Its minimum is \( 2 \), again below \( 3 \).
 
-**Min–max form**, \( \dim W = n-k+1 = 2 \) as well, since \( n = 3 \). The witness is \( L_2 = \Span(\q_2,\q_3) \), where \( \B = \diag(3, 0) \) and the maximum is \( 3 = \lambda_2(\A) \). The same two competitors now go the other way:
+**Min–max form**, \( \dim W = n-k+1 = 2 \) as well, since \( n = 3 \). The witness is \( L_2 = \Span(\cvec{q}_2,\cvec{q}_3) \), where \( \B = \diag(3, 0) \) and the maximum is \( 3 = \lambda_2(\A) \). The same two competitors now go the other way:
 
-- on \( \Span(\e_1,\e_2) \) the maximum is \( \tfrac12(5+\sqrt{17}) \approx 4.562 > 3 \);
-- on \( \Span(\e_1,\e_3) \) the maximum is \( 4 > 3 \).
+- on \( \Span(\cvec{e}_1,\cvec{e}_2) \) the maximum is \( \tfrac12(5+\sqrt{17}) \approx 4.562 > 3 \);
+- on \( \Span(\cvec{e}_1,\cvec{e}_3) \) the maximum is \( 4 > 3 \).
 
-So each competitor overshoots in the min–max form and undershoots in the max–min form, and the two witnesses pin \( \lambda_2(\A) = 3 \) from both sides. Notice that the competitor \( \Span(\e_1,\e_2) \) is the coordinate plane obtained by deleting the third row and column, and its two eigenvalues \( 0.438\ldots \) and \( 4.562\ldots \) are caught between consecutive eigenvalues \( 0 \le 0.438 \le 3 \le 4.562 \le 6 \) of \( \A \). That is no accident; it is the interlacing theorem of §04.
+So each competitor overshoots in the min–max form and undershoots in the max–min form, and the two witnesses pin \( \lambda_2(\A) = 3 \) from both sides. Notice that the competitor \( \Span(\cvec{e}_1,\cvec{e}_2) \) is the coordinate plane obtained by deleting the third row and column, and its two eigenvalues \( 0.438\ldots \) and \( 4.562\ldots \) are caught between consecutive eigenvalues \( 0 \le 0.438 \le 3 \le 4.562 \le 6 \) of \( \A \). That is no accident; it is the interlacing theorem of §04.
 :::
 
 ## The two debts this pays at once
@@ -243,17 +243,17 @@ Let \( \A, \B \in M_n(F) \) be Hermitian with \( \A \succeq \B \). Then
 :::
 
 ::: {.proof}
-By @def-loewner-order, \( \A \succeq \B \) means \( \A - \B \succeq 0 \), so \( \inner{(\A-\B)\x}{\x} \ge 0 \) for every \( \x \). Dividing by \( \inner{\x}{\x} > 0 \) for \( \x \ne \0 \),
+By @def-loewner-order, \( \A \succeq \B \) means \( \A - \B \succeq 0 \), so \( \inner{(\A-\B)\cvec{x}}{\cvec{x}} \ge 0 \) for every \( \cvec{x} \). Dividing by \( \inner{\cvec{x}}{\cvec{x}} > 0 \) for \( \cvec{x} \ne \cvec{0} \),
 \[
-R_{\A}(\x) \ \ge\ R_{\B}(\x) \qquad \text{for every } \x \ne \0 .
+R_{\A}(\cvec{x}) \ \ge\ R_{\B}(\cvec{x}) \qquad \text{for every } \cvec{x} \ne \cvec{0} .
 \]
 
-Fix \( i \) and let \( W \) be any subspace of \( F^n \) with \( \dim W = i \). Let \( \x_1 \in W \setminus\{\0\} \) attain \( \min_{\0\ne\x\in W}R_{\A}(\x) \), which exists by @lem-rayleigh-range-on-subspace. Then
+Fix \( i \) and let \( W \) be any subspace of \( F^n \) with \( \dim W = i \). Let \( \cvec{x}_1 \in W \setminus\{\cvec{0}\} \) attain \( \min_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x}) \), which exists by @lem-rayleigh-range-on-subspace. Then
 \[
-\min_{\0\ne\x\in W}R_{\A}(\x) = R_{\A}(\x_1) \ \ge\ R_{\B}(\x_1)
-\ \ge\ \min_{\0\ne\x\in W}R_{\B}(\x) .
+\min_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x}) = R_{\A}(\cvec{x}_1) \ \ge\ R_{\B}(\cvec{x}_1)
+\ \ge\ \min_{\cvec{0}\ne\cvec{x}\in W}R_{\B}(\cvec{x}) .
 \]
-So the function \( W \mapsto \min_{\0\ne\x\in W}R_{\A}(\x) \) dominates the corresponding function for \( \B \) at every \( W \), and therefore so do their maxima over the subspaces of dimension \( i \). By @thm-courant-fischer applied to \( \A \) and to \( \B \), those maxima are \( \lambda_i(\A) \) and \( \lambda_i(\B) \). This proves the corollary.
+So the function \( W \mapsto \min_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x}) \) dominates the corresponding function for \( \B \) at every \( W \), and therefore so do their maxima over the subspaces of dimension \( i \). By @thm-courant-fischer applied to \( \A \) and to \( \B \), those maxima are \( \lambda_i(\A) \) and \( \lambda_i(\B) \). This proves the corollary.
 :::
 
 ::: {#exm-loewner-eigenvalue-check}
@@ -270,8 +270,8 @@ This settles an account opened in Chapter 13 §05. Discussing @thm-loewner-basic
 Let \( V \) be a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \), with \( \dim V = n \ge 1 \), and let \( T \in \Lin{V} \) be self-adjoint, with eigenvalues \( \lambda_1(T) \ge \dots \ge \lambda_n(T) \) repeated according to multiplicity. Then for every \( k \) with \( 1 \le k \le n \),
 \[
 \begin{aligned}
-\lambda_k(T) &= \min_{\dim U = n-k+1}\ \max_{\0 \ne \v \in U} \frac{\inner{T\v}{\v}}{\inner{\v}{\v}} \\[2pt]
-&= \max_{\dim U = k}\ \min_{\0 \ne \v \in U} \frac{\inner{T\v}{\v}}{\inner{\v}{\v}} ,
+\lambda_k(T) &= \min_{\dim U = n-k+1}\ \max_{\elem{0} \ne \elem{v} \in U} \frac{\inner{T\elem{v}}{\elem{v}}}{\inner{\elem{v}}{\elem{v}}} \\[2pt]
+&= \max_{\dim U = k}\ \min_{\elem{0} \ne \elem{v} \in U} \frac{\inner{T\elem{v}}{\elem{v}}}{\inner{\elem{v}}{\elem{v}}} ,
 \end{aligned}
 \]
 where \( U \) runs over the subspaces of \( V \) of the stated dimension.
@@ -282,17 +282,17 @@ Transport the theorem along coordinates. An orthonormal basis of eigenvectors tu
 :::
 
 ::: {.proof}
-By @prp-self-adjoint-immediate (c) a self-adjoint operator is normal, so @thm-spectral-complex over \( \nC \), and @thm-spectral-real over \( \nR \), give an orthonormal basis \( \cE = (\e_1, \dots, \e_n) \) of \( V \) consisting of eigenvectors of \( T \); relabel it so that \( T\e_i = \lambda_i(T)\e_i \) with the eigenvalues in decreasing order, which is possible because they are real by @thm-self-adjoint-real-eigenvalues. In particular the eigenvalue list of \( T \), repeated according to multiplicity, has exactly \( n \) entries.
+By @prp-self-adjoint-immediate (c) a self-adjoint operator is normal, so @thm-spectral-complex over \( \nC \), and @thm-spectral-real over \( \nR \), give an orthonormal basis \( \cE = (\elem{e}_1, \dots, \elem{e}_n) \) of \( V \) consisting of eigenvectors of \( T \); relabel it so that \( T\elem{e}_i = \lambda_i(T)\elem{e}_i \) with the eigenvalues in decreasing order, which is possible because they are real by @thm-self-adjoint-real-eigenvalues. In particular the eigenvalue list of \( T \), repeated according to multiplicity, has exactly \( n \) entries.
 
-Let \( \Phi \colon V \to F^n \), \( \Phi(\v) = \coord{\v}{\cE} \), be the coordinate map, an isomorphism by @cor-coordinate-isomorphism. By @thm-orthonormal-coordinates (b), \( \inner{\Phi\u}{\Phi\v} = \inner{\u}{\v} \) for all \( \u, \v \in V \), so \( \Phi \) is an isometric isomorphism in the sense of @cor-inner-product-spaces-isomorphic. Put \( \A = \mtx{T}{\cE}{\cE} = \diag(\lambda_1(T), \dots, \lambda_n(T)) \), a real diagonal matrix, hence Hermitian, with \( \lambda_i(\A) = \lambda_i(T) \) for every \( i \). By @thm-matrix-of-map-coordinates, \( \Phi(T\v) = \A\,\Phi(\v) \).
+Let \( \Phi \colon V \to F^n \), \( \Phi(\elem{v}) = \coord{\elem{v}}{\cE} \), be the coordinate map, an isomorphism by @cor-coordinate-isomorphism. By @thm-orthonormal-coordinates (b), \( \inner{\Phi\elem{u}}{\Phi\elem{v}} = \inner{\elem{u}}{\elem{v}} \) for all \( \elem{u}, \elem{v} \in V \), so \( \Phi \) is an isometric isomorphism in the sense of @cor-inner-product-spaces-isomorphic. Put \( \A = \mtx{T}{\cE}{\cE} = \diag(\lambda_1(T), \dots, \lambda_n(T)) \), a real diagonal matrix, hence Hermitian, with \( \lambda_i(\A) = \lambda_i(T) \) for every \( i \). By @thm-matrix-of-map-coordinates, \( \Phi(T\elem{v}) = \A\,\Phi(\elem{v}) \).
 
-Consequently, for \( \v \ne \0 \),
+Consequently, for \( \elem{v} \ne \elem{0} \),
 \[
-\frac{\inner{T\v}{\v}}{\inner{\v}{\v}}
-= \frac{\inner{\A\Phi\v}{\Phi\v}}{\inner{\Phi\v}{\Phi\v}}
-= R_{\A}(\Phi\v) ,
+\frac{\inner{T\elem{v}}{\elem{v}}}{\inner{\elem{v}}{\elem{v}}}
+= \frac{\inner{\A\Phi\elem{v}}{\Phi\elem{v}}}{\inner{\Phi\elem{v}}{\Phi\elem{v}}}
+= R_{\A}(\Phi\elem{v}) ,
 \]
-and \( \Phi\v \ne \0 \) because \( \Phi \) is injective. Finally \( U \mapsto \Phi(U) \) is a bijection from the subspaces of \( V \) to the subspaces of \( F^n \) preserving dimension, by @thm-isomorphism-preserves-bases, and it matches the non-zero vectors of \( U \) with those of \( \Phi(U) \). So each of the two displayed expressions equals the corresponding expression for \( \A \) in @thm-courant-fischer, which is \( \lambda_k(\A) = \lambda_k(T) \). This proves the corollary.
+and \( \Phi\elem{v} \ne \cvec{0} \) because \( \Phi \) is injective. Finally \( U \mapsto \Phi(U) \) is a bijection from the subspaces of \( V \) to the subspaces of \( F^n \) preserving dimension, by @thm-isomorphism-preserves-bases, and it matches the non-zero vectors of \( U \) with those of \( \Phi(U) \). So each of the two displayed expressions equals the corresponding expression for \( \A \) in @thm-courant-fischer, which is \( \lambda_k(\A) = \lambda_k(T) \). This proves the corollary.
 :::
 
 This is the statement Chapter 12 §02 promised when it wrote that "the maximization picture returns in Chapter 17, where the Rayleigh quotient and the Courant–Fischer theorem describe every eigenvalue of a self-adjoint operator by optimization". The picture has returned and the description is complete: every eigenvalue, not merely the extreme two, and stated for an operator on an abstract inner product space, which is the setting Chapter 12 worked in. The remark in §01 records what it cost — nothing. Chapter 12 declined the maximization route because it would have needed the extreme value theorem to know that a maximum exists; here the spectral theorem supplies the maximizing vectors explicitly, so the min–max description is a *consequence* of Chapter 12 rather than an alternative to it, and no analysis has been imported.
@@ -311,7 +311,7 @@ What has been bought is comparison. Two Hermitian matrices are now comparable ei
 2. State @lem-subspace-intersection, and say at which point of the proof of @thm-courant-fischer it is used and what it is used on.
 3. Determine whether the following is correct, and justify your answer:
    \[
-   \lambda_k(\A) = \min_{\dim W = k}\ \max_{\0\ne\x\in W} R_{\A}(\x) .
+   \lambda_k(\A) = \min_{\dim W = k}\ \max_{\cvec{0}\ne\cvec{x}\in W} R_{\A}(\cvec{x}) .
    \]
 4. Write the first line of @thm-courant-fischer in the increasing-index convention \( \mu_1 \le \dots \le \mu_n \).
 5. Explain in one or two sentences why @thm-loewner-basic (b) could not be extended to intermediate eigenvalues by the argument Chapter 13 used, and what @thm-courant-fischer supplies instead.
@@ -321,11 +321,11 @@ What has been bought is comparison. Two Hermitian matrices are now comparable ei
 ::: {.solution}
 (a) For Hermitian \( \A \in M_n(F) \) and \( 1 \le k \le n \): \( \lambda_k(\A) = \min\max \) over subspaces of dimension \( n-k+1 \) of the Rayleigh quotient, and \( = \max\min \) over subspaces of dimension \( k \). The large dimension goes with the minimum of maxima; the small one with the maximum of minima.
 
-(b) If \( U, W \) are subspaces of an \( n \)-dimensional space with \( \dim U + \dim W > n \), then \( U \cap W \ne \{\0\} \). It is used in Step 2, applied to an arbitrary competitor \( W \) of dimension \( n-k+1 \) and the span \( U_k \) of the top \( k \) eigenvectors, whose dimensions add to \( n+1 \).
+(b) If \( U, W \) are subspaces of an \( n \)-dimensional space with \( \dim U + \dim W > n \), then \( U \cap W \ne \{\cvec{0}\} \). It is used in Step 2, applied to an arbitrary competitor \( W \) of dimension \( n-k+1 \) and the span \( U_k \) of the top \( k \) eigenvectors, whose dimensions add to \( n+1 \).
 
 (c) Incorrect. By @thm-courant-fischer itself, that expression is the first line evaluated at the index \( j \) with \( n-j+1 = k \), so it equals \( \lambda_{n-k+1}(\A) \). For \( \A = \diag(2,0) \) and \( k = 1 \) it returns \( 0 \), not \( \lambda_1(\A) = 2 \).
 
-(d) \( \mu_j = \min_{\dim W = j}\max_{\0\ne\x\in W}R_{\A}(\x) \), obtained by setting \( k = n+1-j \).
+(d) \( \mu_j = \min_{\dim W = j}\max_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x}) \), obtained by setting \( k = n+1-j \).
 
 (e) Chapter 13's argument evaluated the quadratic form at a vector that is extremal for the *other* matrix, which works only when the extremal vector is characterized by a plain maximum over the whole sphere — true for \( \lambda_1 \) and \( \lambda_n \) and for no other index, since the range of \( R_{\A} \) is an interval (@prp-rayleigh-basic). @thm-courant-fischer supplies a description of every \( \lambda_i \) as an optimization over a family of subspaces that does not depend on the matrix, so the same subspace can be fed to both matrices; that is exactly what the proof of @cor-loewner-eigenvalue-monotone does.
 :::
@@ -340,20 +340,20 @@ Let \( \A = \diag(5, 2, -1) \in M_3(\nR) \) and \( k = 2 \).
 ::: {.enumerate options="label=(\alph*)"}
 1. Give the witness subspace for the max–min form, compute the minimum of \( R_{\A} \) on it, and check the value against @thm-courant-fischer.
 2. Do the same for the min–max form.
-3. Put \( \u = \tfrac1{\sqrt2}(0,1,1) \). Compute the minimum of \( R_{\A} \) over the non-zero vectors of \( \Span(\e_1, \u) \), and over those of \( \Span(\e_2, \e_3) \), and verify that neither subspace beats the witness in (a).
+3. Put \( \cvec{u} = \tfrac1{\sqrt2}(0,1,1) \). Compute the minimum of \( R_{\A} \) over the non-zero vectors of \( \Span(\cvec{e}_1, \cvec{u}) \), and over those of \( \Span(\cvec{e}_2, \cvec{e}_3) \), and verify that neither subspace beats the witness in (a).
 :::
 ::::
 
 ::: {.solution}
-(a) The eigenvalues are \( \lambda_1 = 5 \), \( \lambda_2 = 2 \), \( \lambda_3 = -1 \) with eigenvectors \( \e_1, \e_2, \e_3 \). The witness is \( U_2 = \Span(\e_1,\e_2) \), of dimension \( k = 2 \). There \( \B = \diag(5,2) \), so by @lem-rayleigh-range-on-subspace the values of \( R_{\A} \) fill \( [2,5] \) and the minimum is \( 2 = \lambda_2(\A) \).
+(a) The eigenvalues are \( \lambda_1 = 5 \), \( \lambda_2 = 2 \), \( \lambda_3 = -1 \) with eigenvectors \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \). The witness is \( U_2 = \Span(\cvec{e}_1,\cvec{e}_2) \), of dimension \( k = 2 \). There \( \B = \diag(5,2) \), so by @lem-rayleigh-range-on-subspace the values of \( R_{\A} \) fill \( [2,5] \) and the minimum is \( 2 = \lambda_2(\A) \).
 
-(b) Here \( n-k+1 = 2 \) as well, and the witness is \( L_2 = \Span(\e_2,\e_3) \), where \( \B = \diag(2,-1) \); the values fill \( [-1,2] \) and the maximum is \( 2 = \lambda_2(\A) \).
+(b) Here \( n-k+1 = 2 \) as well, and the witness is \( L_2 = \Span(\cvec{e}_2,\cvec{e}_3) \), where \( \B = \diag(2,-1) \); the values fill \( [-1,2] \) and the maximum is \( 2 = \lambda_2(\A) \).
 
-(c) For \( W = \Span(\e_1, \u) \) the two spanning vectors are orthonormal, and
+(c) For \( W = \Span(\cvec{e}_1, \cvec{u}) \) the two spanning vectors are orthonormal, and
 \[
 \B = \begin{pmatrix} 5 & 0 \\ 0 & \tfrac12(2 - 1)\end{pmatrix} = \diag\bigl(5, \tfrac12\bigr) ,
 \]
-the off-diagonal entry vanishing because \( \A\e_1 = 5\e_1 \) is orthogonal to \( (0,1,1) \). So the minimum is \( \tfrac12 < 2 \). For \( W = \Span(\e_2,\e_3) \) we get \( \B = \diag(2,-1) \) and minimum \( -1 < 2 \). Neither competitor reaches \( \lambda_2(\A) = 2 \), as @thm-courant-fischer requires.
+the off-diagonal entry vanishing because \( \A\cvec{e}_1 = 5\cvec{e}_1 \) is orthogonal to \( (0,1,1) \). So the minimum is \( \tfrac12 < 2 \). For \( W = \Span(\cvec{e}_2,\cvec{e}_3) \) we get \( \B = \diag(2,-1) \) and minimum \( -1 < 2 \). Neither competitor reaches \( \lambda_2(\A) = 2 \), as @thm-courant-fischer requires.
 :::
 
 :::: {#exr-courant-fischer-b2}
@@ -363,14 +363,14 @@ Let \( \A \in M_n(F) \) be Hermitian and let \( c \in \nR \). Prove that \( \lam
 ::::
 
 ::: {.solution}
-The matrix \( \A + c\I \) is Hermitian, since \( c \) is real. For every \( \x \ne \0 \),
+The matrix \( \A + c\I \) is Hermitian, since \( c \) is real. For every \( \cvec{x} \ne \cvec{0} \),
 \[
-R_{\A + c\I}(\x) = \frac{\inner{\A\x}{\x} + c\inner{\x}{\x}}{\inner{\x}{\x}}
-= R_{\A}(\x) + c .
+R_{\A + c\I}(\cvec{x}) = \frac{\inner{\A\cvec{x}}{\cvec{x}} + c\inner{\cvec{x}}{\cvec{x}}}{\inner{\cvec{x}}{\cvec{x}}}
+= R_{\A}(\cvec{x}) + c .
 \]
 Adding a constant to a real-valued function adds it to every maximum and every minimum of that function over any non-empty set. So for each subspace \( W \),
 \[
-\max_{\0\ne\x\in W}R_{\A+c\I}(\x) = \Bigl(\max_{\0\ne\x\in W}R_{\A}(\x)\Bigr) + c ,
+\max_{\cvec{0}\ne\cvec{x}\in W}R_{\A+c\I}(\cvec{x}) = \Bigl(\max_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x})\Bigr) + c ,
 \]
 and taking the minimum over all \( W \) of dimension \( n-k+1 \) adds \( c \) again. By @thm-courant-fischer applied to \( \A + c\I \) on the left and to \( \A \) on the right, \( \lambda_k(\A + c\I) = \lambda_k(\A) + c \).
 :::
@@ -400,9 +400,9 @@ For the last question, \( \A - \B \) has trace \( 3 \) and determinant \( 1 \), 
 :::: {#exr-courant-fischer-c1}
 [C1: The definite generalized eigenvalue problem]
 
-Let \( \A, \B \in M_n(F) \) be Hermitian with \( \A \succ 0 \), and recall @def-generalized-eigenvalue: \( \lambda \) is a generalized eigenvalue of the pair \( (\A,\B) \) when \( \B\x = \lambda\A\x \) for some \( \x \ne \0 \). Define the **generalized Rayleigh quotient**
+Let \( \A, \B \in M_n(F) \) be Hermitian with \( \A \succ 0 \), and recall @def-generalized-eigenvalue: \( \lambda \) is a generalized eigenvalue of the pair \( (\A,\B) \) when \( \B\cvec{x} = \lambda\A\cvec{x} \) for some \( \cvec{x} \ne \cvec{0} \). Define the **generalized Rayleigh quotient**
 \[
-R_{\A,\B}(\x) = \frac{\inner{\B\x}{\x}}{\inner{\A\x}{\x}} \qquad (\x \ne \0) .
+R_{\A,\B}(\cvec{x}) = \frac{\inner{\B\cvec{x}}{\cvec{x}}}{\inner{\A\cvec{x}}{\cvec{x}}} \qquad (\cvec{x} \ne \cvec{0}) .
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
@@ -410,15 +410,15 @@ R_{\A,\B}(\x) = \frac{\inner{\B\x}{\x}}{\inner{\A\x}{\x}} \qquad (\x \ne \0) .
 2. Put \( \C = \A^{-1/2}\B\A^{-1/2} \). Prove that \( \C \) is Hermitian and that \( \det(\B - \lambda\A) = \det(\A)\det(\C - \lambda\I) \), so that the generalized eigenvalues of \( (\A,\B) \), with multiplicity, are exactly the eigenvalues of \( \C \). Write them \( d_1 \ge \dots \ge d_n \).
 3. Prove that for every \( k \),
 \[
-d_k = \min_{\dim W = n-k+1}\ \max_{\0\ne\x\in W}R_{\A,\B}(\x) .
+d_k = \min_{\dim W = n-k+1}\ \max_{\cvec{0}\ne\cvec{x}\in W}R_{\A,\B}(\cvec{x}) .
 \]
 :::
 
-*Hint for (c): the substitution \( \x = \A^{-1/2}\y \).*
+*Hint for (c): the substitution \( \cvec{x} = \A^{-1/2}\cvec{y} \).*
 ::::
 
 ::: {.solution}
-(a) By @thm-psd-square-root and @thm-pd-characterizations, \( \A \succ 0 \) has a positive definite square root \( \A^{1/2} \), which is invertible; write \( \A^{-1/2} \) for its inverse, again Hermitian and positive definite. For \( \x \ne \0 \), \( \inner{\A\x}{\x} > 0 \) by definiteness, so the denominator is a non-zero real; the numerator is real by @prp-self-adjoint-immediate (a). So the quotient is a well-defined real number.
+(a) By @thm-psd-square-root and @thm-pd-characterizations, \( \A \succ 0 \) has a positive definite square root \( \A^{1/2} \), which is invertible; write \( \A^{-1/2} \) for its inverse, again Hermitian and positive definite. For \( \cvec{x} \ne \cvec{0} \), \( \inner{\A\cvec{x}}{\cvec{x}} > 0 \) by definiteness, so the denominator is a non-zero real; the numerator is real by @prp-self-adjoint-immediate (a). So the quotient is a well-defined real number.
 
 (b) \( \C^{*} = \A^{-1/2}\B^{*}\A^{-1/2} = \C \). Since \( \A^{1/2}\C\A^{1/2} = \B \) and \( \A^{1/2}\A^{1/2} = \A \),
 \[
@@ -429,15 +429,15 @@ so taking determinants and using @thm-det-multiplicative gives
 \det(\B-\lambda\A) = \det(\A^{1/2})^2\det(\C-\lambda\I) = \det(\A)\det(\C - \lambda\I) .
 \] Since \( \det \A \ne 0 \), the two polynomials in \( \lambda \) have the same roots with the same multiplicities. By @thm-generalized-eigenvalues-real (b) the generalized eigenvalues of \( (\A,\B) \) are the roots of \( \det(\B - \lambda\A) \), so they are the eigenvalues of \( \C \), all real because \( \C \) is Hermitian.
 
-(c) Put \( \S = \A^{-1/2} \), which is Hermitian and invertible. For \( \y \ne \0 \) set \( \x = \S\y \ne \0 \). Then
+(c) Put \( \S = \A^{-1/2} \), which is Hermitian and invertible. For \( \cvec{y} \ne \cvec{0} \) set \( \cvec{x} = \S\cvec{y} \ne \cvec{0} \). Then
 \[
-\inner{\B\x}{\x} = \inner{\S\B\S\y}{\y} = \inner{\C\y}{\y},
+\inner{\B\cvec{x}}{\cvec{x}} = \inner{\S\B\S\cvec{y}}{\cvec{y}} = \inner{\C\cvec{y}}{\cvec{y}},
 \qquad
-\inner{\A\x}{\x} = \inner{\S\A\S\y}{\y} = \inner{\y}{\y} ,
+\inner{\A\cvec{x}}{\cvec{x}} = \inner{\S\A\S\cvec{y}}{\cvec{y}} = \inner{\cvec{y}}{\cvec{y}} ,
 \]
-using \( \S\A\S = \A^{-1/2}\A\A^{-1/2} = \I \). Hence \( R_{\A,\B}(\S\y) = R_{\C}(\y) \). The map \( \y \mapsto \S\y \) is an isomorphism of \( F^n \), so \( W \mapsto \S^{-1}W \) is a bijection of the subspaces of dimension \( n-k+1 \) onto themselves, matching non-zero vectors with non-zero vectors. Therefore
+using \( \S\A\S = \A^{-1/2}\A\A^{-1/2} = \I \). Hence \( R_{\A,\B}(\S\cvec{y}) = R_{\C}(\cvec{y}) \). The map \( \cvec{y} \mapsto \S\cvec{y} \) is an isomorphism of \( F^n \), so \( W \mapsto \S^{-1}W \) is a bijection of the subspaces of dimension \( n-k+1 \) onto themselves, matching non-zero vectors with non-zero vectors. Therefore
 \[
-\max_{\0\ne\x\in W}R_{\A,\B}(\x) = \max_{\0\ne\y\in \S^{-1}W}R_{\C}(\y) ,
+\max_{\cvec{0}\ne\cvec{x}\in W}R_{\A,\B}(\cvec{x}) = \max_{\cvec{0}\ne\cvec{y}\in \S^{-1}W}R_{\C}(\cvec{y}) ,
 \]
 and minimizing both sides over all \( W \) of dimension \( n-k+1 \) gives, by @thm-courant-fischer applied to \( \C \), the value \( \lambda_k(\C) = d_k \).
 :::
@@ -461,7 +461,7 @@ and minimizing both sides over all \( W \) of dimension \( n-k+1 \) gives, by @t
 \]
 Every summand is \( \ge 0 \) by hypothesis, and a sum of non-negative reals is zero only if each is zero. Hence \( \lambda_i(\A) = \lambda_i(\B) \) for every \( i \).
 
-(c) Put \( \C = \A - \B \), Hermitian with \( \C \succeq 0 \), so every eigenvalue of \( \C \) is \( \ge 0 \) by @thm-psd-characterizations. Also \( \tr\C = \tr\A - \tr\B = 0 \), which by @thm-trace-det-eigenvalues is the sum of those eigenvalues; a sum of non-negative reals vanishing forces each to vanish, so every eigenvalue of \( \C \) is \( 0 \). By @cor-spectral-complex-matrix (or @cor-spectral-real-matrix), \( \C = \U\D\U^{*} \) with \( \D \) the diagonal matrix of eigenvalues, which is \( \0 \); hence \( \C = \0 \) and \( \A = \B \). (One may also finish with (b) and @cor-loewner-eigenvalue-monotone, which give the equality of the two spectra but not yet of the matrices; the trace argument on \( \C \) is what closes the gap.)
+(c) Put \( \C = \A - \B \), Hermitian with \( \C \succeq 0 \), so every eigenvalue of \( \C \) is \( \ge 0 \) by @thm-psd-characterizations. Also \( \tr\C = \tr\A - \tr\B = 0 \), which by @thm-trace-det-eigenvalues is the sum of those eigenvalues; a sum of non-negative reals vanishing forces each to vanish, so every eigenvalue of \( \C \) is \( 0 \). By @cor-spectral-complex-matrix (or @cor-spectral-real-matrix), \( \C = \U\D\U^{*} \) with \( \D \) the diagonal matrix of eigenvalues, which is \( \O \); hence \( \C = \O \) and \( \A = \B \). (One may also finish with (b) and @cor-loewner-eigenvalue-monotone, which give the equality of the two spectra but not yet of the matrices; the trace argument on \( \C \) is what closes the gap.)
 :::
 
 :::: {#exr-courant-fischer-c3}
@@ -473,8 +473,8 @@ Let \( \A \in M_n(\nR) \) be symmetric. It may be read as an element of \( M_n(\
 1. Prove that the eigenvalue lists of \( \A \) over \( \nR \) and over \( \nC \), with multiplicity, are the same.
 2. Deduce that for every \( k \),
 \[
-\min_{\substack{W \subseteq \nR^n \\ \dim W = n-k+1}} \max_{\0\ne\x\in W}R_{\A}(\x)
-= \min_{\substack{W \subseteq \nC^n \\ \dim W = n-k+1}} \max_{\0\ne\x\in W}R_{\A}(\x) .
+\min_{\substack{W \subseteq \nR^n \\ \dim W = n-k+1}} \max_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x})
+= \min_{\substack{W \subseteq \nC^n \\ \dim W = n-k+1}} \max_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x}) .
 \]
 3. Show that the second minimum really does range over strictly more subspaces, by exhibiting a one-dimensional subspace of \( \nC^2 \) that contains no non-zero real vector.
 :::
