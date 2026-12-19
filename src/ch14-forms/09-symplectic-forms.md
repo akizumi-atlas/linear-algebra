@@ -2,13 +2,13 @@
 
 Almost every classification theorem so far in this chapter has carried the same asterisk — the exceptions being the crude invariants of Section 2, rank and the square class of the determinant, which need nothing of the field. Diagonalize a symmetric form: characteristic \( \ne 2 \). Split a form into a symmetric and an alternating half: characteristic \( \ne 2 \). Recover a form from its quadratic form: characteristic \( \ne 2 \). This section has no asterisk. Alternating forms admit a complete classification over **every** field, with no hypothesis on the characteristic at all, and the classification is as clean as a classification gets: one congruence class for each even rank.
 
-Throughout, \( F \) is an arbitrary field, \( V \) is a finite-dimensional vector space over \( F \), and \( \beta \) is an **alternating** bilinear form on \( V \) (@def-alternating-form), meaning \( \beta(\v, \v) = 0 \) for **every** \( \v \in V \). Two facts from Section 3 are used constantly. First, \( \beta \) is then skew-symmetric, \( \beta(\u, \v) = -\beta(\v, \u) \), by @thm-alternating-vs-skew (a) — and that direction needs no hypothesis on \( F \). Second, by @prp-alternating-form-matrix (b) the matrix of \( \beta \) in any basis is skew-symmetric with **zero diagonal**, and we call such a matrix **alternating**. Symmetry of the situation is worth noting once: since \( \beta(\u,\v) = 0 \) if and only if \( \beta(\v,\u) = 0 \), "orthogonal" needs no left or right, and the radical \( \operatorname{rad}(\beta) \) of @def-radical is what one would want it to be from either side.
+Throughout, \( F \) is an arbitrary field, \( V \) is a finite-dimensional vector space over \( F \), and \( \beta \) is an **alternating** bilinear form on \( V \) (@def-alternating-form), meaning \( \beta(\elem{v}, \elem{v}) = 0 \) for **every** \( \elem{v} \in V \). Two facts from Section 3 are used constantly. First, \( \beta \) is then skew-symmetric, \( \beta(\elem{u}, \elem{v}) = -\beta(\elem{v}, \elem{u}) \), by @thm-alternating-vs-skew (a) — and that direction needs no hypothesis on \( F \). Second, by @prp-alternating-form-matrix (b) the matrix of \( \beta \) in any basis is skew-symmetric with **zero diagonal**, and we call such a matrix **alternating**. Symmetry of the situation is worth noting once: since \( \beta(\elem{u},\elem{v}) = 0 \) if and only if \( \beta(\elem{v},\elem{u}) = 0 \), "orthogonal" needs no left or right, and the radical \( \operatorname{rad}(\beta) \) of @def-radical is what one would want it to be from either side.
 
 ## The two-dimensional model
 
-A symmetric form has a one-dimensional model to build from: on a line \( \Span(\v) \) it is \( q(c\v) = c^2 q(\v) \), a scalar multiple of the squaring function, and Section 4 assembled a general symmetric form out of such lines. An alternating form offers nothing on a line at all. For any \( \v \) and any scalars \( c, d \),
+A symmetric form has a one-dimensional model to build from: on a line \( \Span(\elem{v}) \) it is \( q(c\elem{v}) = c^2 q(\elem{v}) \), a scalar multiple of the squaring function, and Section 4 assembled a general symmetric form out of such lines. An alternating form offers nothing on a line at all. For any \( \elem{v} \) and any scalars \( c, d \),
 \[
-\beta(c\v, d\v) = cd\,\beta(\v, \v) = 0 ,
+\beta(c\elem{v}, d\elem{v}) = cd\,\beta(\elem{v}, \elem{v}) = 0 ,
 \]
 so \( \beta \) restricted to any line is zero. The one-dimensional pieces are all identical and all trivial. The smallest place where an alternating form has something to say is a plane, and there is essentially only one thing it can say there.
 
@@ -23,9 +23,9 @@ An alternating \( 2 \times 2 \) matrix has zero diagonal and \( a_{21} = -a_{12}
 \[
 \A = \begin{pmatrix} 0 & a \\ -a & 0 \end{pmatrix}
 \]
-for a single scalar \( a \in F \), and every such matrix is alternating. By @thm-form-matrix-determines the corresponding form is \( \beta(\x, \y) = a(x_1y_2 - x_2y_1) \). Its determinant is \( a^2 \), so by @prp-nondegenerate-iff-invertible the form is non-degenerate exactly when \( a \ne 0 \).
+for a single scalar \( a \in F \), and every such matrix is alternating. By @thm-form-matrix-determines the corresponding form is \( \beta(\cvec{x}, \cvec{y}) = a(x_1y_2 - x_2y_1) \). Its determinant is \( a^2 \), so by @prp-nondegenerate-iff-invertible the form is non-degenerate exactly when \( a \ne 0 \).
 
-When \( a \ne 0 \), replacing the basis vector \( \e_2 \) by \( a^{-1}\e_2 \) replaces \( a \) by \( 1 \). So up to a change of basis there are exactly **two** alternating forms on \( F^2 \): the zero form and the one with matrix \( \begin{psmallmatrix} 0 & 1 \\ -1 & 0\end{psmallmatrix} \), whatever the field.
+When \( a \ne 0 \), replacing the basis vector \( \cvec{e}_2 \) by \( a^{-1}\cvec{e}_2 \) replaces \( a \) by \( 1 \). So up to a change of basis there are exactly **two** alternating forms on \( F^2 \): the zero form and the one with matrix \( \begin{psmallmatrix} 0 & 1 \\ -1 & 0\end{psmallmatrix} \), whatever the field.
 :::
 
 That last matrix is the atom of the theory, and the pair of vectors producing it deserves a name. It is the alternating counterpart of the hyperbolic plane of Section 7: a two-dimensional space carrying a non-degenerate form on which the associated quadratic function vanishes identically. Here the vanishing is automatic, because *every* alternating form vanishes on the diagonal, so the whole content is in the pairing.
@@ -35,17 +35,17 @@ That last matrix is the atom of the theory, and the pair of vectors producing it
 ::: {#def-hyperbolic-pair}
 [Hyperbolic Pair]
 
-Let \( \beta \) be an alternating form on \( V \). A **hyperbolic pair** for \( \beta \) is an ordered pair \( (\u, \w) \) of vectors of \( V \) with
+Let \( \beta \) be an alternating form on \( V \). A **hyperbolic pair** for \( \beta \) is an ordered pair \( (\elem{u}, \elem{w}) \) of vectors of \( V \) with
 \[
-\beta(\u, \w) = 1 .
+\beta(\elem{u}, \elem{w}) = 1 .
 \]
-Its **span** \( H = \Span(\u, \w) \) is called a **hyperbolic plane** for \( \beta \).
+Its **span** \( H = \Span(\elem{u}, \elem{w}) \) is called a **hyperbolic plane** for \( \beta \).
 :::
 
-The definition looks as though it asks for one condition, but it quietly supplies three more. Alternation already gives \( \beta(\u,\u) = \beta(\w,\w) = 0 \), and skewness gives \( \beta(\w, \u) = -1 \). So the matrix of \( \beta \) restricted to \( H \) in the ordered basis \( (\u, \w) \) is exactly \( \begin{psmallmatrix} 0 & 1 \\ -1 & 0\end{psmallmatrix} \). Also, \( \u \) and \( \w \) are automatically linearly independent: if \( \w = c\u \) then \( \beta(\u,\w) = c\,\beta(\u,\u) = 0 \ne 1 \), and \( \u \ne \0 \) for the same reason. So \( H \) really is a plane, \( \dim H = 2 \), and \( \beta \) restricted to \( H \) is non-degenerate.
+The definition looks as though it asks for one condition, but it quietly supplies three more. Alternation already gives \( \beta(\elem{u},\elem{u}) = \beta(\elem{w},\elem{w}) = 0 \), and skewness gives \( \beta(\elem{w}, \elem{u}) = -1 \). So the matrix of \( \beta \) restricted to \( H \) in the ordered basis \( (\elem{u}, \elem{w}) \) is exactly \( \begin{psmallmatrix} 0 & 1 \\ -1 & 0\end{psmallmatrix} \). Also, \( \elem{u} \) and \( \elem{w} \) are automatically linearly independent: if \( \elem{w} = c\elem{u} \) then \( \beta(\elem{u},\elem{w}) = c\,\beta(\elem{u},\elem{u}) = 0 \ne 1 \), and \( \elem{u} \ne \elem{0} \) for the same reason. So \( H \) really is a plane, \( \dim H = 2 \), and \( \beta \) restricted to \( H \) is non-degenerate.
 
 ::: {.warning}
-**An alternating form is never diagonalizable, except when it is zero.** Section 4 found an orthogonal basis for every symmetric form in characteristic \( \ne 2 \); no such basis exists here. If \( \cB \) is any basis and \( \mtx{\beta}{\cB}{\cB} \) is diagonal, then its off-diagonal entries vanish by assumption and its diagonal entries vanish because \( \beta \) is alternating, so \( \mtx{\beta}{\cB}{\cB} = \0 \) and \( \beta = 0 \). The standard form below is a block form, and it has to be: the \( 2 \times 2 \) block is irreducible.
+**An alternating form is never diagonalizable, except when it is zero.** Section 4 found an orthogonal basis for every symmetric form in characteristic \( \ne 2 \); no such basis exists here. If \( \cB \) is any basis and \( \mtx{\beta}{\cB}{\cB} \) is diagonal, then its off-diagonal entries vanish by assumption and its diagonal entries vanish because \( \beta \) is alternating, so \( \mtx{\beta}{\cB}{\cB} = \O \) and \( \beta = 0 \). The standard form below is a block form, and it has to be: the \( 2 \times 2 \) block is irreducible.
 :::
 
 ## Splitting off a hyperbolic pair
@@ -58,10 +58,10 @@ The move that drives the whole section is the one Section 7 used for isotropic v
 Let \( \beta \) be an alternating form on a finite-dimensional \( V \), and suppose \( \beta \ne 0 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. There is a hyperbolic pair \( (\u, \w) \) for \( \beta \).
-2. For any such pair, with \( H = \Span(\u, \w) \) and
+1. There is a hyperbolic pair \( (\elem{u}, \elem{w}) \) for \( \beta \).
+2. For any such pair, with \( H = \Span(\elem{u}, \elem{w}) \) and
 \[
-H^{\perp_\beta} = \{\, \v \in V : \beta(\u, \v) = \beta(\w, \v) = 0 \,\} ,
+H^{\perp_\beta} = \{\, \elem{v} \in V : \beta(\elem{u}, \elem{v}) = \beta(\elem{w}, \elem{v}) = 0 \,\} ,
 \]
 we have \( V = H \oplus H^{\perp_\beta} \) and \( \dim H^{\perp_\beta} = \dim V - 2 \).
 3. \( \operatorname{rad}(\beta) = \operatorname{rad}\bigl(\beta|_{H^{\perp_\beta}}\bigr) \). In particular, if \( \beta \) is non-degenerate then so is its restriction to \( H^{\perp_\beta} \).
@@ -69,27 +69,27 @@ we have \( V = H \oplus H^{\perp_\beta} \) and \( \dim H^{\perp_\beta} = \dim V 
 :::
 
 ::: {.idea}
-For (a), the hypothesis \( \beta \ne 0 \) hands us two vectors pairing to something non-zero; divide one of them by that scalar. For (b), the two conditions cutting out \( H^{\perp_\beta} \) are two linear conditions, so the count should be \( \dim V - 2 \), and Rank–Nullity will say so once we check that the two conditions are independent — which is exactly what \( \beta(\u,\w) = 1 \) provides. Part (c) is the bookkeeping that lets the induction in the theorem keep its hypothesis.
+For (a), the hypothesis \( \beta \ne 0 \) hands us two vectors pairing to something non-zero; divide one of them by that scalar. For (b), the two conditions cutting out \( H^{\perp_\beta} \) are two linear conditions, so the count should be \( \dim V - 2 \), and Rank–Nullity will say so once we check that the two conditions are independent — which is exactly what \( \beta(\elem{u},\elem{w}) = 1 \) provides. Part (c) is the bookkeeping that lets the induction in the theorem keep its hypothesis.
 :::
 
 ::: {.proof}
-(a) Since \( \beta \ne 0 \) there are \( \u_0, \w_0 \in V \) with \( c \coloneqq \beta(\u_0, \w_0) \ne 0 \). Put \( \u = \u_0 \) and \( \w = c^{-1}\w_0 \), which is legitimate because \( c \ne 0 \) and \( F \) is a field. Then \( \beta(\u, \w) = c^{-1}\beta(\u_0,\w_0) = 1 \) by linearity in the second argument.
+(a) Since \( \beta \ne 0 \) there are \( \elem{u}_0, \elem{w}_0 \in V \) with \( c \coloneqq \beta(\elem{u}_0, \elem{w}_0) \ne 0 \). Put \( \elem{u} = \elem{u}_0 \) and \( \elem{w} = c^{-1}\elem{w}_0 \), which is legitimate because \( c \ne 0 \) and \( F \) is a field. Then \( \beta(\elem{u}, \elem{w}) = c^{-1}\beta(\elem{u}_0,\elem{w}_0) = 1 \) by linearity in the second argument.
 
-(b) Define \( \varphi \colon V \to F^2 \) by \( \varphi(\v) = \bigl(\beta(\u, \v),\, \beta(\w, \v)\bigr) \). It is linear, because \( \beta \) is linear in its second argument, and \( \ker\varphi = H^{\perp_\beta} \) by the definition of \( H^{\perp_\beta} \). It is surjective:
+(b) Define \( \varphi \colon V \to F^2 \) by \( \varphi(\elem{v}) = \bigl(\beta(\elem{u}, \elem{v}),\, \beta(\elem{w}, \elem{v})\bigr) \). It is linear, because \( \beta \) is linear in its second argument, and \( \ker\varphi = H^{\perp_\beta} \) by the definition of \( H^{\perp_\beta} \). It is surjective:
 \[
-\varphi(\w) = (\beta(\u,\w), \beta(\w,\w)) = (1, 0), \qquad
-\varphi(\u) = (0, -1),
+\varphi(\elem{w}) = (\beta(\elem{u},\elem{w}), \beta(\elem{w},\elem{w})) = (1, 0), \qquad
+\varphi(\elem{u}) = (0, -1),
 \]
-using \( \beta(\w,\w) = \beta(\u,\u) = 0 \) and \( \beta(\w,\u) = -1 \), and these two values span \( F^2 \). Hence \( \rank\varphi = 2 \) and \( \dim H^{\perp_\beta} = \dim V - 2 \) by Rank–Nullity (@thm-rank-nullity).
+using \( \beta(\elem{w},\elem{w}) = \beta(\elem{u},\elem{u}) = 0 \) and \( \beta(\elem{w},\elem{u}) = -1 \), and these two values span \( F^2 \). Hence \( \rank\varphi = 2 \) and \( \dim H^{\perp_\beta} = \dim V - 2 \) by Rank–Nullity (@thm-rank-nullity).
 
-Next, \( H \cap H^{\perp_\beta} = \{\0\} \). Let \( \v = a\u + b\w \) lie in \( H^{\perp_\beta} \). Then \( 0 = \beta(\u, \v) = a\beta(\u,\u) + b\beta(\u,\w) = b \), and \( 0 = \beta(\w, \v) = a\beta(\w,\u) = -a \), so \( a = b = 0 \). Hence the sum \( H + H^{\perp_\beta} \) is direct (@thm-direct-sum-criteria), and by @thm-dimension-formula-subspace-dim its dimension is \( 2 + (\dim V - 2) = \dim V \), so it is all of \( V \) (@thm-dim-impl-eq).
+Next, \( H \cap H^{\perp_\beta} = \{\elem{0}\} \). Let \( \elem{v} = a\elem{u} + b\elem{w} \) lie in \( H^{\perp_\beta} \). Then \( 0 = \beta(\elem{u}, \elem{v}) = a\beta(\elem{u},\elem{u}) + b\beta(\elem{u},\elem{w}) = b \), and \( 0 = \beta(\elem{w}, \elem{v}) = a\beta(\elem{w},\elem{u}) = -a \), so \( a = b = 0 \). Hence the sum \( H + H^{\perp_\beta} \) is direct (@thm-direct-sum-criteria), and by @thm-dimension-formula-subspace-dim its dimension is \( 2 + (\dim V - 2) = \dim V \), so it is all of \( V \) (@thm-dim-impl-eq).
 
-(c) \( (\supseteq) \) Let \( \v \in H^{\perp_\beta} \) satisfy \( \beta(\z, \v) = 0 \) for every \( \z \in H^{\perp_\beta} \). Any \( \y \in V \) decomposes as \( \y = \h + \z \) with \( \h \in H \) and \( \z \in H^{\perp_\beta} \) by (b), and \( \beta(\h, \v) = -\beta(\v, \h) = 0 \) because \( \v \in H^{\perp_\beta} \) and \( \h \) is a combination of \( \u \) and \( \w \). Hence \( \beta(\y, \v) = 0 \) for every \( \y \in V \), so \( \v \in \operatorname{rad}(\beta) \).
+(c) \( (\supseteq) \) Let \( \elem{v} \in H^{\perp_\beta} \) satisfy \( \beta(\elem{z}, \elem{v}) = 0 \) for every \( \elem{z} \in H^{\perp_\beta} \). Any \( \elem{y} \in V \) decomposes as \( \elem{y} = \elem{h} + \elem{z} \) with \( \elem{h} \in H \) and \( \elem{z} \in H^{\perp_\beta} \) by (b), and \( \beta(\elem{h}, \elem{v}) = -\beta(\elem{v}, \elem{h}) = 0 \) because \( \elem{v} \in H^{\perp_\beta} \) and \( \elem{h} \) is a combination of \( \elem{u} \) and \( \elem{w} \). Hence \( \beta(\elem{y}, \elem{v}) = 0 \) for every \( \elem{y} \in V \), so \( \elem{v} \in \operatorname{rad}(\beta) \).
 
-\( (\subseteq) \) Let \( \v \in \operatorname{rad}(\beta) \). Then in particular \( \beta(\u,\v) = \beta(\w,\v) = 0 \), so \( \v \in H^{\perp_\beta} \), and \( \beta(\z,\v) = 0 \) for every \( \z \) at all, so \( \v \) lies in the radical of the restriction. This proves the lemma.
+\( (\subseteq) \) Let \( \elem{v} \in \operatorname{rad}(\beta) \). Then in particular \( \beta(\elem{u},\elem{v}) = \beta(\elem{w},\elem{v}) = 0 \), so \( \elem{v} \in H^{\perp_\beta} \), and \( \beta(\elem{z},\elem{v}) = 0 \) for every \( \elem{z} \) at all, so \( \elem{v} \) lies in the radical of the restriction. This proves the lemma.
 :::
 
-Notice what the proof did **not** use: it never divided by \( 2 \), never distinguished \( \beta \) from \( -\beta \), and never needed a vector with \( \beta(\v,\v) \ne 0 \) — which is fortunate, since no such vector exists. Compare the corresponding step for symmetric forms, @lem-anisotropic-vector-exists in Section 4: there the whole difficulty was producing a vector on which the quadratic form did not vanish, and producing it cost the hypothesis \( \operatorname{char} F \ne 2 \). Here the quadratic form vanishes everywhere and we do not care.
+Notice what the proof did **not** use: it never divided by \( 2 \), never distinguished \( \beta \) from \( -\beta \), and never needed a vector with \( \beta(\elem{v},\elem{v}) \ne 0 \) — which is fortunate, since no such vector exists. Compare the corresponding step for symmetric forms, @lem-anisotropic-vector-exists in Section 4: there the whole difficulty was producing a vector on which the quadratic form did not vanish, and producing it cost the hypothesis \( \operatorname{char} F \ne 2 \). Here the quadratic form vanishes everywhere and we do not care.
 
 ## The standard form
 
@@ -100,51 +100,51 @@ With the lemma in hand the classification is an induction that peels two dimensi
 
 Let \( F \) be **any** field, let \( V \) be a vector space over \( F \) with \( \dim V = n \), and let \( \beta \) be an alternating bilinear form on \( V \). Then there are an integer \( m \ge 0 \) with \( 2m \le n \) and a basis
 \[
-\cB = (\u_1, \dots, \u_m, \w_1, \dots, \w_m, \z_1, \dots, \z_{n-2m})
+\cB = (\elem{u}_1, \dots, \elem{u}_m, \elem{w}_1, \dots, \elem{w}_m, \elem{z}_1, \dots, \elem{z}_{n-2m})
 \]
 of \( V \) such that, for all \( i, j \),
 \[
-\beta(\u_i, \w_j) = \delta_{ij}, \qquad \beta(\u_i, \u_j) = \beta(\w_i, \w_j) = 0 ,
+\beta(\elem{u}_i, \elem{w}_j) = \delta_{ij}, \qquad \beta(\elem{u}_i, \elem{u}_j) = \beta(\elem{w}_i, \elem{w}_j) = 0 ,
 \]
-and \( \beta(\z_k, \v) = 0 \) for every \( k \) and every \( \v \in V \). Equivalently, in this basis
+and \( \beta(\elem{z}_k, \elem{v}) = 0 \) for every \( k \) and every \( \elem{v} \in V \). Equivalently, in this basis
 
 \[
-\mtx{\beta}{\cB}{\cB} = \vOmega_{2m} \oplus \0_{n-2m}, \qquad
-\vOmega_{2m} \coloneqq \begin{pmatrix} \0 & \I_m \\ -\I_m & \0 \end{pmatrix} .
+\mtx{\beta}{\cB}{\cB} = \vOmega_{2m} \oplus \O_{n-2m}, \qquad
+\vOmega_{2m} \coloneqq \begin{pmatrix} \O & \I_m \\ -\I_m & \O \end{pmatrix} .
 \]{#eq-standard-alternating-matrix}
 
 In particular:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. every alternating \( \A \in M_n(F) \) is congruent to \( \vOmega_{2m} \oplus \0_{n-2m} \) for exactly one \( m \);
+1. every alternating \( \A \in M_n(F) \) is congruent to \( \vOmega_{2m} \oplus \O_{n-2m} \) for exactly one \( m \);
 2. if \( \beta \) is non-degenerate then \( n = 2m \) is **even** and \( \mtx{\beta}{\cB}{\cB} = \vOmega_{n} \).
 :::
 :::
 
 ::: {.idea}
-Induction on \( n \), two dimensions at a time. ① If \( \beta = 0 \), take \( m = 0 \) and any basis; this is the base case and also the case that stops the recursion. ② Otherwise @lem-alternating-hyperbolic-pair produces a hyperbolic pair \( (\u_1, \w_1) \) and splits \( V = H \oplus H^{\perp_\beta} \) with \( \dim H^{\perp_\beta} = n - 2 \); apply the induction hypothesis to \( \beta \) restricted to \( H^{\perp_\beta} \), and put the pieces together. ③ Finally reorder the basis so that all the \( \u \)'s come before all the \( \w \)'s, which turns a string of \( 2 \times 2 \) blocks into the one block matrix displayed. The radical, by part (c) of the lemma, is exactly what the last stage of the recursion leaves behind.
+Induction on \( n \), two dimensions at a time. ① If \( \beta = 0 \), take \( m = 0 \) and any basis; this is the base case and also the case that stops the recursion. ② Otherwise @lem-alternating-hyperbolic-pair produces a hyperbolic pair \( (\elem{u}_1, \elem{w}_1) \) and splits \( V = H \oplus H^{\perp_\beta} \) with \( \dim H^{\perp_\beta} = n - 2 \); apply the induction hypothesis to \( \beta \) restricted to \( H^{\perp_\beta} \), and put the pieces together. ③ Finally reorder the basis so that all the \( \elem{u} \)'s come before all the \( \elem{w} \)'s, which turns a string of \( 2 \times 2 \) blocks into the one block matrix displayed. The radical, by part (c) of the lemma, is exactly what the last stage of the recursion leaves behind.
 :::
 
 ::: {.proof}
-**Existence, by induction on \( n = \dim V \).** For \( n = 0 \) and \( n = 1 \) every alternating form is zero: in dimension \( 1 \), \( \beta(c\v, d\v) = cd\,\beta(\v,\v) = 0 \). Take \( m = 0 \).
+**Existence, by induction on \( n = \dim V \).** For \( n = 0 \) and \( n = 1 \) every alternating form is zero: in dimension \( 1 \), \( \beta(c\elem{v}, d\elem{v}) = cd\,\beta(\elem{v},\elem{v}) = 0 \). Take \( m = 0 \).
 
 Let \( n \ge 2 \) and assume the statement for all spaces of dimension less than \( n \).
 
 *Case 1: \( \beta = 0 \).* Take \( m = 0 \) and any basis of \( V \); every required equation reads \( 0 = 0 \).
 
-*Case 2: \( \beta \ne 0 \).* By @lem-alternating-hyperbolic-pair (a) there is a hyperbolic pair \( (\u_1, \w_1) \), and by (b) we have \( V = H \oplus W \) with \( H = \Span(\u_1, \w_1) \) and \( W = H^{\perp_\beta} \) of dimension \( n - 2 \). The restriction \( \beta|_W \) is again alternating, being a restriction of an alternating form, so the induction hypothesis applies to it: there is a basis
+*Case 2: \( \beta \ne 0 \).* By @lem-alternating-hyperbolic-pair (a) there is a hyperbolic pair \( (\elem{u}_1, \elem{w}_1) \), and by (b) we have \( V = H \oplus W \) with \( H = \Span(\elem{u}_1, \elem{w}_1) \) and \( W = H^{\perp_\beta} \) of dimension \( n - 2 \). The restriction \( \beta|_W \) is again alternating, being a restriction of an alternating form, so the induction hypothesis applies to it: there is a basis
 \[
-(\u_2, \dots, \u_m,\ \w_2, \dots, \w_m,\ \z_1, \dots, \z_{n-2m})
+(\elem{u}_2, \dots, \elem{u}_m,\ \elem{w}_2, \dots, \elem{w}_m,\ \elem{z}_1, \dots, \elem{z}_{n-2m})
 \]
-of \( W \) in which \( \beta|_W(\u_i, \w_j) = \delta_{ij} \), all other pairings among the \( \u \)'s and \( \w \)'s vanish, and each \( \z_k \) lies in \( \operatorname{rad}(\beta|_W) \).
+of \( W \) in which \( \beta|_W(\elem{u}_i, \elem{w}_j) = \delta_{ij} \), all other pairings among the \( \elem{u} \)'s and \( \elem{w} \)'s vanish, and each \( \elem{z}_k \) lies in \( \operatorname{rad}(\beta|_W) \).
 
-Putting \( \u_1 \) and \( \w_1 \) in front gives a basis of \( V = H \oplus W \). The required equations hold: within \( H \) they are the definition of a hyperbolic pair together with alternation; within \( W \) they are the induction hypothesis; and across the two, every pairing of \( \u_1 \) or \( \w_1 \) with a vector of \( W \) vanishes because \( W = H^{\perp_\beta} \) and \( \beta \) is skew-symmetric. Finally each \( \z_k \) lies in \( \operatorname{rad}(\beta|_W) = \operatorname{rad}(\beta) \) by @lem-alternating-hyperbolic-pair (c), which is the last assertion.
+Putting \( \elem{u}_1 \) and \( \elem{w}_1 \) in front gives a basis of \( V = H \oplus W \). The required equations hold: within \( H \) they are the definition of a hyperbolic pair together with alternation; within \( W \) they are the induction hypothesis; and across the two, every pairing of \( \elem{u}_1 \) or \( \elem{w}_1 \) with a vector of \( W \) vanishes because \( W = H^{\perp_\beta} \) and \( \beta \) is skew-symmetric. Finally each \( \elem{z}_k \) lies in \( \operatorname{rad}(\beta|_W) = \operatorname{rad}(\beta) \) by @lem-alternating-hyperbolic-pair (c), which is the last assertion.
 
-**The matrix.** Order the basis as \( \cB = (\u_1, \dots, \u_m, \w_1, \dots, \w_m, \z_1, \dots, \z_{n-2m}) \). By @def-form-matrix the \( (i,j) \) entry of \( \mtx{\beta}{\cB}{\cB} \) is the pairing of the \( i \)-th and \( j \)-th basis vectors, and the equations above say precisely that the top-left \( m \times m \) block and the \( \w \)-\( \w \) block are \( \0 \), the \( \u \)-\( \w \) block is \( \I_m \), the \( \w \)-\( \u \) block is \( -\I_m \), and every row and column indexed by a \( \z_k \) is zero. That is @eq-standard-alternating-matrix.
+**The matrix.** Order the basis as \( \cB = (\elem{u}_1, \dots, \elem{u}_m, \elem{w}_1, \dots, \elem{w}_m, \elem{z}_1, \dots, \elem{z}_{n-2m}) \). By @def-form-matrix the \( (i,j) \) entry of \( \mtx{\beta}{\cB}{\cB} \) is the pairing of the \( i \)-th and \( j \)-th basis vectors, and the equations above say precisely that the top-left \( m \times m \) block and the \( \elem{w} \)-\( \elem{w} \) block are \( \O \), the \( \elem{u} \)-\( \elem{w} \) block is \( \I_m \), the \( \elem{w} \)-\( \elem{u} \) block is \( -\I_m \), and every row and column indexed by a \( \elem{z}_k \) is zero. That is @eq-standard-alternating-matrix.
 
-**(a).** Given alternating \( \A \in M_n(F) \), let \( \beta(\x,\y) = \x\tp\A\y \) on \( F^n \); it is alternating by @prp-alternating-form-matrix (b). The basis just constructed gives \( \P\tp\A\P = \vOmega_{2m}\oplus\0_{n-2m} \) with \( \P \) the matrix whose columns are the basis vectors, by @thm-change-of-basis-form, so \( \A \simeq \vOmega_{2m}\oplus\0_{n-2m} \). Uniqueness of \( m \): congruence preserves rank (@thm-congruence-preserves-rank), and \( \rank(\vOmega_{2m}\oplus\0_{n-2m}) = 2m \) because \( \vOmega_{2m} \) is invertible, its square being \( -\I_{2m} \). So \( 2m = \rank\A \) is determined by \( \A \).
+**(a).** Given alternating \( \A \in M_n(F) \), let \( \beta(\cvec{x},\cvec{y}) = \cvec{x}\tp\A\cvec{y} \) on \( F^n \); it is alternating by @prp-alternating-form-matrix (b). The basis just constructed gives \( \P\tp\A\P = \vOmega_{2m}\oplus\O_{n-2m} \) with \( \P \) the matrix whose columns are the basis vectors, by @thm-change-of-basis-form, so \( \A \simeq \vOmega_{2m}\oplus\O_{n-2m} \). Uniqueness of \( m \): congruence preserves rank (@thm-congruence-preserves-rank), and \( \rank(\vOmega_{2m}\oplus\O_{n-2m}) = 2m \) because \( \vOmega_{2m} \) is invertible, its square being \( -\I_{2m} \). So \( 2m = \rank\A \) is determined by \( \A \).
 
-**(b).** If \( \beta \) is non-degenerate then \( \operatorname{rad}(\beta) = \{\0\} \) by @def-nondegenerate, so there are no \( \z_k \), that is \( n = 2m \). This proves the theorem.
+**(b).** If \( \beta \) is non-degenerate then \( \operatorname{rad}(\beta) = \{\elem{0}\} \) by @def-nondegenerate, so there are no \( \elem{z}_k \), that is \( n = 2m \). This proves the theorem.
 :::
 
 ::: {#def-darboux-basis}
@@ -161,37 +161,37 @@ Now read the hypotheses of the theorem again, and notice what is missing. There 
 - @thm-symmetric-form-diagonalizable: a symmetric form has an orthogonal basis only when \( \operatorname{char} F \ne 2 \).
 - @thm-symplectic-standard-form: no hypothesis.
 
-Over \( \nF_2 \), where every one of the first four statements is false, the last one is true and gives a complete classification. The reason is visible in the proof: the symmetric theory needs a vector with \( q(\v) \ne 0 \), and that vector is manufactured by a polarization identity that divides by \( 2 \). The alternating theory needs a *pair* with \( \beta(\u,\w) \ne 0 \), and a pair is handed over by the assumption \( \beta \ne 0 \) itself, free of charge. Symmetric forms are hard in characteristic \( 2 \); alternating forms are not hard anywhere.
+Over \( \nF_2 \), where every one of the first four statements is false, the last one is true and gives a complete classification. The reason is visible in the proof: the symmetric theory needs a vector with \( q(\elem{v}) \ne 0 \), and that vector is manufactured by a polarization identity that divides by \( 2 \). The alternating theory needs a *pair* with \( \beta(\elem{u},\elem{w}) \ne 0 \), and a pair is handed over by the assumption \( \beta \ne 0 \) itself, free of charge. Symmetric forms are hard in characteristic \( 2 \); alternating forms are not hard anywhere.
 
 ::: {.check}
-Over \( \nF_2 \) we have \( -1 = 1 \), so \( \vOmega_{2m} = \begin{psmallmatrix} \0 & \I_m \\ \I_m & \0\end{psmallmatrix} \), which is a **symmetric** matrix. Does that contradict the warning above, that an alternating form is never diagonalizable?
+Over \( \nF_2 \) we have \( -1 = 1 \), so \( \vOmega_{2m} = \begin{psmallmatrix} \O & \I_m \\ \I_m & \O\end{psmallmatrix} \), which is a **symmetric** matrix. Does that contradict the warning above, that an alternating form is never diagonalizable?
 :::
 
 ::: {.solution}
-No. Over \( \nF_2 \) every alternating matrix is symmetric, since skew-symmetric and symmetric are the same condition there (@thm-alternating-vs-skew and the warning after it). What distinguishes alternating from merely symmetric over \( \nF_2 \) is the zero diagonal, and \( \vOmega_{2m} \) does have a zero diagonal. The warning says a **diagonal** alternating matrix must be \( \0 \), and \( \vOmega_{2m} \) is symmetric but not diagonal. Concretely, over \( \nF_2 \) the matrix \( \begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \) is the Gram matrix of the alternating form \( \beta(\x,\y) = x_1y_2 + x_2y_1 \), and no change of basis makes it diagonal.
+No. Over \( \nF_2 \) every alternating matrix is symmetric, since skew-symmetric and symmetric are the same condition there (@thm-alternating-vs-skew and the warning after it). What distinguishes alternating from merely symmetric over \( \nF_2 \) is the zero diagonal, and \( \vOmega_{2m} \) does have a zero diagonal. The warning says a **diagonal** alternating matrix must be \( \O \), and \( \vOmega_{2m} \) is symmetric but not diagonal. Concretely, over \( \nF_2 \) the matrix \( \begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \) is the Gram matrix of the alternating form \( \beta(\cvec{x},\cvec{y}) = x_1y_2 + x_2y_1 \), and no change of basis makes it diagonal.
 :::
 
 ## Running the algorithm
 
-The proof is an algorithm, and it is short enough to carry out by hand. Each round of the induction does three things: find a pair with \( \beta(\u,\w) \ne 0 \), rescale to make the value \( 1 \), and then correct every remaining basis vector so that it becomes orthogonal to both. The correction is a formula worth recording. If \( \beta(\u,\w) = 1 \), put
+The proof is an algorithm, and it is short enough to carry out by hand. Each round of the induction does three things: find a pair with \( \beta(\elem{u},\elem{w}) \ne 0 \), rescale to make the value \( 1 \), and then correct every remaining basis vector so that it becomes orthogonal to both. The correction is a formula worth recording. If \( \beta(\elem{u},\elem{w}) = 1 \), put
 
 \[
-\v' \coloneqq \v - \beta(\v, \w)\,\u + \beta(\v, \u)\,\w .
+\elem{v}' \coloneqq \elem{v} - \beta(\elem{v}, \elem{w})\,\elem{u} + \beta(\elem{v}, \elem{u})\,\elem{w} .
 \]{#eq-hyperbolic-projection}
 
-Expanding and using \( \beta(\u,\u) = \beta(\w,\w) = 0 \), \( \beta(\u,\w) = 1 \) and \( \beta(\w,\u) = -1 \),
+Expanding and using \( \beta(\elem{u},\elem{u}) = \beta(\elem{w},\elem{w}) = 0 \), \( \beta(\elem{u},\elem{w}) = 1 \) and \( \beta(\elem{w},\elem{u}) = -1 \),
 \[
 \begin{aligned}
-\beta(\v', \u) &= \beta(\v,\u) - \beta(\v,\w)\cdot 0 + \beta(\v,\u)\cdot(-1) = 0, \\
-\beta(\v', \w) &= \beta(\v,\w) - \beta(\v,\w)\cdot 1 + \beta(\v,\u)\cdot 0 = 0 ,
+\beta(\elem{v}', \elem{u}) &= \beta(\elem{v},\elem{u}) - \beta(\elem{v},\elem{w})\cdot 0 + \beta(\elem{v},\elem{u})\cdot(-1) = 0, \\
+\beta(\elem{v}', \elem{w}) &= \beta(\elem{v},\elem{w}) - \beta(\elem{v},\elem{w})\cdot 1 + \beta(\elem{v},\elem{u})\cdot 0 = 0 ,
 \end{aligned}
 \]
-so \( \v' \in H^{\perp_\beta} \). It is the alternating analogue of subtracting a projection in Gram–Schmidt, with one difference: nothing is divided by a length, so it works over any field.
+so \( \elem{v}' \in H^{\perp_\beta} \). It is the alternating analogue of subtracting a projection in Gram–Schmidt, with one difference: nothing is divided by a length, so it works over any field.
 
 ::: {#exm-darboux-basis-4x4}
 [A Symplectic Basis for a 4 × 4 Form]
 
-Let \( \beta(\x,\y) = \x\tp\A\y \) on \( \nQ^4 \), where
+Let \( \beta(\cvec{x},\cvec{y}) = \cvec{x}\tp\A\cvec{y} \) on \( \nQ^4 \), where
 \[
 \A = \begin{pmatrix}
 0 & 1 & 2 & 3 \\
@@ -206,21 +206,21 @@ Find a symplectic basis, and the matrix \( \P \) with \( \P\tp\A\P = \vOmega_4 \
 ::: {.solution}
 The matrix is skew-symmetric with zero diagonal, so \( \beta \) is alternating (@prp-alternating-form-matrix (b)).
 
-**Round 1.** The entry \( a_{12} = \beta(\e_1, \e_2) = 1 \) is already \( 1 \), so \( (\u_1, \w_1) = (\e_1, \e_2) \) is a hyperbolic pair and no rescaling is needed. Correct \( \e_3 \) and \( \e_4 \) by @eq-hyperbolic-projection, reading the needed values off the matrix: \( \beta(\e_3,\e_2) = a_{32} = -1 \), \( \beta(\e_3,\e_1) = a_{31} = -2 \), \( \beta(\e_4,\e_2) = a_{42} = -1 \), \( \beta(\e_4,\e_1) = a_{41} = -3 \). So
+**Round 1.** The entry \( a_{12} = \beta(\cvec{e}_1, \cvec{e}_2) = 1 \) is already \( 1 \), so \( (\cvec{u}_1, \cvec{w}_1) = (\cvec{e}_1, \cvec{e}_2) \) is a hyperbolic pair and no rescaling is needed. Correct \( \cvec{e}_3 \) and \( \cvec{e}_4 \) by @eq-hyperbolic-projection, reading the needed values off the matrix: \( \beta(\cvec{e}_3,\cvec{e}_2) = a_{32} = -1 \), \( \beta(\cvec{e}_3,\cvec{e}_1) = a_{31} = -2 \), \( \beta(\cvec{e}_4,\cvec{e}_2) = a_{42} = -1 \), \( \beta(\cvec{e}_4,\cvec{e}_1) = a_{41} = -3 \). So
 \[
 \begin{aligned}
-\v_3 &= \e_3 + \e_1 - 2\e_2 = (1, -2, 1, 0), \\
-\v_4 &= \e_4 + \e_1 - 3\e_2 = (1, -3, 0, 1).
+\cvec{v}_3 &= \cvec{e}_3 + \cvec{e}_1 - 2\cvec{e}_2 = (1, -2, 1, 0), \\
+\cvec{v}_4 &= \cvec{e}_4 + \cvec{e}_1 - 3\cvec{e}_2 = (1, -3, 0, 1).
 \end{aligned}
 \]
 
-**Round 2.** Both \( \v_3 \) and \( \v_4 \) pair to zero with \( \e_1 \) and \( \e_2 \), as the formula guarantees, so the recursion continues inside \( \Span(\v_3, \v_4) \). Compute \( \A\v_4 \) row by row with \( \v_4 = (1,-3,0,1) \): row \( 1 \) gives \( 0 - 3 + 0 + 3 = 0 \), row \( 2 \) gives \( -1 + 0 + 0 + 1 = 0 \), row \( 3 \) gives \( -2 + 3 + 0 + 0 = 1 \), row \( 4 \) gives \( -3 + 3 + 0 + 0 = 0 \). So \( \A\v_4 = (0,0,1,0)\tp \), and
+**Round 2.** Both \( \cvec{v}_3 \) and \( \cvec{v}_4 \) pair to zero with \( \cvec{e}_1 \) and \( \cvec{e}_2 \), as the formula guarantees, so the recursion continues inside \( \Span(\cvec{v}_3, \cvec{v}_4) \). Compute \( \A\cvec{v}_4 \) row by row with \( \cvec{v}_4 = (1,-3,0,1) \): row \( 1 \) gives \( 0 - 3 + 0 + 3 = 0 \), row \( 2 \) gives \( -1 + 0 + 0 + 1 = 0 \), row \( 3 \) gives \( -2 + 3 + 0 + 0 = 1 \), row \( 4 \) gives \( -3 + 3 + 0 + 0 = 0 \). So \( \A\cvec{v}_4 = (0,0,1,0)\tp \), and
 \[
-\beta(\v_3, \v_4) = \v_3\tp(\A\v_4) = 1\cdot 0 + (-2)\cdot 0 + 1\cdot 1 + 0\cdot 0 = 1 .
+\beta(\cvec{v}_3, \cvec{v}_4) = \cvec{v}_3\tp(\A\cvec{v}_4) = 1\cdot 0 + (-2)\cdot 0 + 1\cdot 1 + 0\cdot 0 = 1 .
 \]
-The pair \( (\u_2, \w_2) = (\v_3, \v_4) \) is therefore hyperbolic, and the recursion stops: the two remaining dimensions are used up.
+The pair \( (\cvec{u}_2, \cvec{w}_2) = (\cvec{v}_3, \cvec{v}_4) \) is therefore hyperbolic, and the recursion stops: the two remaining dimensions are used up.
 
-**The answer.** The symplectic basis is \( \cB = (\e_1, \v_3, \e_2, \v_4) \), listing the \( \u \)'s first and then the \( \w \)'s. The matrix whose columns are these four vectors is
+**The answer.** The symplectic basis is \( \cB = (\cvec{e}_1, \cvec{v}_3, \cvec{e}_2, \cvec{v}_4) \), listing the \( \cvec{u} \)'s first and then the \( \cvec{w} \)'s. The matrix whose columns are these four vectors is
 \[
 \P = \begin{pmatrix}
 1 & 1 & 0 & 1 \\
@@ -231,7 +231,7 @@ The pair \( (\u_2, \w_2) = (\v_3, \v_4) \) is therefore hyperbolic, and the recu
 \qquad
 \P\tp\A\P = \vOmega_4 .
 \]
-A check of two entries confirms the pattern: the \( (1,3) \) entry of \( \P\tp\A\P \) is \( \beta(\e_1, \e_2) = 1 \) and the \( (2,4) \) entry is \( \beta(\v_3, \v_4) = 1 \), while the \( (1,2) \) entry is \( \beta(\e_1, \v_3) = a_{11} + a_{12}(-2) + a_{13} = 0 - 2 + 2 = 0 \).
+A check of two entries confirms the pattern: the \( (1,3) \) entry of \( \P\tp\A\P \) is \( \beta(\cvec{e}_1, \cvec{e}_2) = 1 \) and the \( (2,4) \) entry is \( \beta(\cvec{v}_3, \cvec{v}_4) = 1 \), while the \( (1,2) \) entry is \( \beta(\cvec{e}_1, \cvec{v}_3) = a_{11} + a_{12}(-2) + a_{13} = 0 - 2 + 2 = 0 \).
 :::
 
 ## What the standard form classifies
@@ -252,9 +252,9 @@ Let \( F \) be any field and let \( \A, \B \in M_n(F) \) be alternating.
 :::
 
 ::: {.proof}
-(a) By @thm-symplectic-standard-form (a), \( \A \simeq \vOmega_{2m}\oplus\0_{n-2m} \) for some \( m \), and congruence preserves rank (@thm-congruence-preserves-rank), so \( \rank\A = 2m \).
+(a) By @thm-symplectic-standard-form (a), \( \A \simeq \vOmega_{2m}\oplus\O_{n-2m} \) for some \( m \), and congruence preserves rank (@thm-congruence-preserves-rank), so \( \rank\A = 2m \).
 
-(b) \( (\imp) \) is @thm-congruence-preserves-rank. \( (\impby) \) If \( \rank\A = \rank\B = 2m \) then by (a) and @thm-symplectic-standard-form both are congruent to \( \vOmega_{2m}\oplus\0_{n-2m} \), and congruence is an equivalence relation (@prp-congruence-equivalence), so \( \A \simeq \B \).
+(b) \( (\imp) \) is @thm-congruence-preserves-rank. \( (\impby) \) If \( \rank\A = \rank\B = 2m \) then by (a) and @thm-symplectic-standard-form both are congruent to \( \vOmega_{2m}\oplus\O_{n-2m} \), and congruence is an equivalence relation (@prp-congruence-equivalence), so \( \A \simeq \B \).
 
 (c) By (a) and (b) the classes are in bijection with the even integers \( 2m \) satisfying \( 0 \le 2m \le n \), and there are \( \lfloor n/2\rfloor + 1 \) of those.
 
@@ -316,7 +316,7 @@ Put the two halves of the chapter side by side. Both are theories of a bilinear 
 | | Symmetric forms | Alternating forms |
 |---|---|---|
 | Field hypothesis | \( \operatorname{char} F \ne 2 \) for every theorem | none |
-| Canonical form | diagonal, entries not canonical | \( \vOmega_{2m}\oplus\0_{n-2m} \) |
+| Canonical form | diagonal, entries not canonical | \( \vOmega_{2m}\oplus\O_{n-2m} \) |
 | Complete invariants | rank **and** more: over \( \nR \) the signature, over \( \nQ \) the discriminant and local data | rank alone |
 | Classes in \( M_n(\nR) \) | \( \tfrac12(n+1)(n+2) \) | \( \lfloor n/2\rfloor + 1 \) |
 | Classes in \( M_n(\nC) \) | \( n+1 \) | \( \lfloor n/2\rfloor + 1 \) |
@@ -345,13 +345,13 @@ The reason, one last time, is the two-dimensional model. A symmetric form on a l
 :::
 
 ::: {.solution}
-(a) A pair \( (\u,\w) \) with \( \beta(\u,\w) = 1 \) (@def-hyperbolic-pair). If \( \w = c\u \), then \( \beta(\u,\w) = c\,\beta(\u,\u) = 0 \ne 1 \), so \( \w \notin \Span(\u) \); and \( \u \ne \0 \) since \( \beta(\0,\w) = 0 \). Two vectors, neither in the span of the other, are independent.
+(a) A pair \( (\elem{u},\elem{w}) \) with \( \beta(\elem{u},\elem{w}) = 1 \) (@def-hyperbolic-pair). If \( \elem{w} = c\elem{u} \), then \( \beta(\elem{u},\elem{w}) = c\,\beta(\elem{u},\elem{u}) = 0 \ne 1 \), so \( \elem{w} \notin \Span(\elem{u}) \); and \( \elem{u} \ne \elem{0} \) since \( \beta(\elem{0},\elem{w}) = 0 \). Two vectors, neither in the span of the other, are independent.
 
-(b) Every alternating form on an \( n \)-dimensional \( V \) has a basis in which its matrix is \( \vOmega_{2m}\oplus\0_{n-2m} \), with \( 2m = \rank\beta \); equivalently every alternating matrix is congruent to exactly one such matrix. **No** hypothesis on \( F \) is needed — in particular none on \( \operatorname{char} F \).
+(b) Every alternating form on an \( n \)-dimensional \( V \) has a basis in which its matrix is \( \vOmega_{2m}\oplus\O_{n-2m} \), with \( 2m = \rank\beta \); equivalently every alternating matrix is congruent to exactly one such matrix. **No** hypothesis on \( F \) is needed — in particular none on \( \operatorname{char} F \).
 
 (c) Incorrect. Over \( \nF_2 \), \( \diag(1,0) \) is skew-symmetric, because \( -1 = 1 \) makes skew-symmetric and symmetric the same condition, and it has rank \( 1 \). The correct statement is about **alternating** matrices, @cor-alternating-even-rank (a). In characteristic \( \ne 2 \) the two notions coincide (@thm-alternating-vs-skew (b)) and the statement is true.
 
-(d) The off-diagonal entries of a diagonal matrix are \( 0 \) by definition, and the diagonal entries of the Gram matrix of an alternating form are \( \beta(\v_i,\v_i) = 0 \). So the whole matrix is \( \0 \), and then \( \beta = 0 \) by @thm-form-matrix-determines (b).
+(d) The off-diagonal entries of a diagonal matrix are \( 0 \) by definition, and the diagonal entries of the Gram matrix of an alternating form are \( \beta(\elem{v}_i,\elem{v}_i) = 0 \). So the whole matrix is \( \O \), and then \( \beta = 0 \) by @thm-form-matrix-determines (b).
 
 (e) \( \lfloor 5/2\rfloor + 1 = 3 \) in both cases, by @cor-alternating-even-rank (c): the ranks \( 0, 2, 4 \). The field makes no difference.
 :::
@@ -361,7 +361,7 @@ The reason, one last time, is the two-dimensional model. A symmetric form on a l
 ::: {#exr-symplectic-forms-b1}
 [B1: A symplectic basis]
 
-Let \( \beta(\x,\y) = \x\tp\B\y \) on \( \nQ^4 \), with
+Let \( \beta(\cvec{x},\cvec{y}) = \cvec{x}\tp\B\cvec{y} \) on \( \nQ^4 \), with
 \[
 \B = \begin{pmatrix}
 0 & 0 & 1 & 1 \\
@@ -376,23 +376,23 @@ Find a symplectic basis for \( \beta \) and an invertible \( \P \in M_4(\nQ) \) 
 ::: {.solution}
 \( \B \) is skew-symmetric with zero diagonal, hence alternating (@prp-alternating-form-matrix (b)).
 
-**Round 1.** Here \( \beta(\e_1,\e_2) = 0 \), so the first two standard basis vectors are **not** a hyperbolic pair; this is the step the worked example did not need. Look for any non-zero entry: \( \beta(\e_1, \e_3) = 1 \). Take \( \u_1 = \e_1 \), \( \w_1 = \e_3 \).
+**Round 1.** Here \( \beta(\cvec{e}_1,\cvec{e}_2) = 0 \), so the first two standard basis vectors are **not** a hyperbolic pair; this is the step the worked example did not need. Look for any non-zero entry: \( \beta(\cvec{e}_1, \cvec{e}_3) = 1 \). Take \( \cvec{u}_1 = \cvec{e}_1 \), \( \cvec{w}_1 = \cvec{e}_3 \).
 
-Correct the other two by @eq-hyperbolic-projection, using \( \beta(\e_2,\e_3) = 2 \), \( \beta(\e_2,\e_1) = 0 \), \( \beta(\e_4,\e_3) = 0 \), \( \beta(\e_4,\e_1) = -1 \):
+Correct the other two by @eq-hyperbolic-projection, using \( \beta(\cvec{e}_2,\cvec{e}_3) = 2 \), \( \beta(\cvec{e}_2,\cvec{e}_1) = 0 \), \( \beta(\cvec{e}_4,\cvec{e}_3) = 0 \), \( \beta(\cvec{e}_4,\cvec{e}_1) = -1 \):
 \[
 \begin{aligned}
-\v_2 &= \e_2 - 2\e_1 + 0\cdot\e_3 = (-2, 1, 0, 0), \\
-\v_4 &= \e_4 - 0\cdot\e_1 - \e_3 = (0, 0, -1, 1).
+\cvec{v}_2 &= \cvec{e}_2 - 2\cvec{e}_1 + 0\cdot\cvec{e}_3 = (-2, 1, 0, 0), \\
+\cvec{v}_4 &= \cvec{e}_4 - 0\cdot\cvec{e}_1 - \cvec{e}_3 = (0, 0, -1, 1).
 \end{aligned}
 \]
 
-**Round 2.** Compute \( \B\v_4 \) with \( \v_4 = (0,0,-1,1) \): row \( 1 \) gives \( -1 + 1 = 0 \), row \( 2 \) gives \( -2 + 1 = -1 \), rows \( 3 \) and \( 4 \) give \( 0 \). So \( \B\v_4 = (0,-1,0,0)\tp \) and
+**Round 2.** Compute \( \B\cvec{v}_4 \) with \( \cvec{v}_4 = (0,0,-1,1) \): row \( 1 \) gives \( -1 + 1 = 0 \), row \( 2 \) gives \( -2 + 1 = -1 \), rows \( 3 \) and \( 4 \) give \( 0 \). So \( \B\cvec{v}_4 = (0,-1,0,0)\tp \) and
 \[
-\beta(\v_2, \v_4) = \v_2\tp(\B\v_4) = (-2)\cdot 0 + 1\cdot(-1) = -1 .
+\beta(\cvec{v}_2, \cvec{v}_4) = \cvec{v}_2\tp(\B\cvec{v}_4) = (-2)\cdot 0 + 1\cdot(-1) = -1 .
 \]
-This is non-zero but not \( 1 \), so rescale: replace \( \v_4 \) by \( \w_2 \coloneqq -\v_4 = (0,0,1,-1) \), giving \( \beta(\v_2, \w_2) = 1 \). Set \( \u_2 = \v_2 \).
+This is non-zero but not \( 1 \), so rescale: replace \( \cvec{v}_4 \) by \( \cvec{w}_2 \coloneqq -\cvec{v}_4 = (0,0,1,-1) \), giving \( \beta(\cvec{v}_2, \cvec{w}_2) = 1 \). Set \( \cvec{u}_2 = \cvec{v}_2 \).
 
-**The answer.** The symplectic basis is \( (\u_1, \u_2, \w_1, \w_2) = (\e_1,\ (-2,1,0,0),\ \e_3,\ (0,0,1,-1)) \), so
+**The answer.** The symplectic basis is \( (\cvec{u}_1, \cvec{u}_2, \cvec{w}_1, \cvec{w}_2) = (\cvec{e}_1,\ (-2,1,0,0),\ \cvec{e}_3,\ (0,0,1,-1)) \), so
 \[
 \P = \begin{pmatrix}
 1 & -2 & 0 & 0 \\
@@ -432,7 +432,7 @@ Both determinants are non-zero, so both matrices have rank \( 4 \), and by @cor-
 ::: {#exr-symplectic-forms-b3}
 [B3: Determine which of the following]
 
-Determine which of the following matrices are alternating, and for those that are, give the rank and the standard form \( \vOmega_{2m}\oplus\0_{n-2m} \) it is congruent to. Justify your answer.
+Determine which of the following matrices are alternating, and for those that are, give the rank and the standard form \( \vOmega_{2m}\oplus\O_{n-2m} \) it is congruent to. Justify your answer.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \begin{psmallmatrix} 0 & 5 \\ -5 & 0 \end{psmallmatrix} \) over \( \nQ \).
@@ -449,7 +449,7 @@ Determine which of the following matrices are alternating, and for those that ar
 
 (c) Alternating. Over \( \nF_2 \) we have \( 1 = -1 \), so the matrix is skew-symmetric, and its diagonal is zero. Its determinant is \( -1 = 1 \ne 0 \), so the rank is \( 2 \) and it is congruent to \( \vOmega_2 = \begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \) — it **is** \( \vOmega_2 \), since \( -1 = 1 \). Comparing (b) and (c): the same array of symbols is alternating over one field and not over another.
 
-(d) Alternating: \( a_{ii} = 0 \) and \( a_{ji} = i - j = -a_{ij} \). Its rank is even by @cor-alternating-even-rank (a), and it is not zero, so the rank is \( 2 \) or \( 4 \). Every row is a combination of \( (1,2,3,4,5) \) and \( (1,1,1,1,1) \): indeed row \( i \) is \( (j - i)_j = (1,2,3,4,5) - i(1,1,1,1,1) \). So the row space has dimension at most \( 2 \), and rows \( 1 \) and \( 2 \) are independent, giving rank exactly \( 2 \). Hence the matrix is congruent to \( \vOmega_2 \oplus \0_3 \). In particular it is singular, as @cor-alternating-even-rank (d) requires for odd size.
+(d) Alternating: \( a_{ii} = 0 \) and \( a_{ji} = i - j = -a_{ij} \). Its rank is even by @cor-alternating-even-rank (a), and it is not zero, so the rank is \( 2 \) or \( 4 \). Every row is a combination of \( (1,2,3,4,5) \) and \( (1,1,1,1,1) \): indeed row \( i \) is \( (j - i)_j = (1,2,3,4,5) - i(1,1,1,1,1) \). So the row space has dimension at most \( 2 \), and rows \( 1 \) and \( 2 \) are independent, giving rank exactly \( 2 \). Hence the matrix is congruent to \( \vOmega_2 \oplus \O_3 \). In particular it is singular, as @cor-alternating-even-rank (d) requires for odd size.
 :::
 
 ### C. Going deeper
@@ -457,10 +457,10 @@ Determine which of the following matrices are alternating, and for those that ar
 ::: {#exr-symplectic-forms-c1}
 [C1: Lagrangian subspaces]
 
-Let \( \beta \) be a symplectic form on \( V \) with \( \dim V = 2m \) (@def-darboux-basis), and call a subspace \( U \subseteq V \) **totally isotropic** if \( \beta(\u, \u') = 0 \) for all \( \u, \u' \in U \).
+Let \( \beta \) be a symplectic form on \( V \) with \( \dim V = 2m \) (@def-darboux-basis), and call a subspace \( U \subseteq V \) **totally isotropic** if \( \beta(\elem{u}, \elem{u}') = 0 \) for all \( \elem{u}, \elem{u}' \in U \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \Span(\u_1, \dots, \u_m) \) is totally isotropic, for any symplectic basis.
+1. Prove that \( \Span(\elem{u}_1, \dots, \elem{u}_m) \) is totally isotropic, for any symplectic basis.
 2. Prove that every totally isotropic subspace satisfies \( \dim U \le m \).
 3. Deduce that a symplectic form on a space of dimension \( 2m \) has a totally isotropic subspace of dimension exactly \( m \), and no larger one. (These are the **Lagrangian** subspaces.)
 :::
@@ -469,15 +469,15 @@ Let \( \beta \) be a symplectic form on \( V \) with \( \dim V = 2m \) (@def-dar
 :::
 
 ::: {.solution}
-(a) By @thm-symplectic-standard-form, \( \beta(\u_i, \u_j) = 0 \) for all \( i, j \). A general pair of elements of the span is \( \sum_i c_i\u_i \) and \( \sum_j d_j\u_j \), and bilinearity gives \( \sum_{i,j} c_id_j\beta(\u_i,\u_j) = 0 \).
+(a) By @thm-symplectic-standard-form, \( \beta(\elem{u}_i, \elem{u}_j) = 0 \) for all \( i, j \). A general pair of elements of the span is \( \sum_i c_i\elem{u}_i \) and \( \sum_j d_j\elem{u}_j \), and bilinearity gives \( \sum_{i,j} c_id_j\beta(\elem{u}_i,\elem{u}_j) = 0 \).
 
-(b) Let \( U \) be totally isotropic. By definition \( \beta(\u, \v) = 0 \) for all \( \u \in U \) and all \( \v \in U \), so \( U \subseteq U^{\perp_\beta} \). Since \( \beta \) is non-degenerate, \( \dim U^{\perp_\beta} = 2m - \dim U \) by @exr-bilinear-forms-c2 (b). Therefore
+(b) Let \( U \) be totally isotropic. By definition \( \beta(\elem{u}, \elem{v}) = 0 \) for all \( \elem{u} \in U \) and all \( \elem{v} \in U \), so \( U \subseteq U^{\perp_\beta} \). Since \( \beta \) is non-degenerate, \( \dim U^{\perp_\beta} = 2m - \dim U \) by @exr-bilinear-forms-c2 (b). Therefore
 \[
 \dim U \le 2m - \dim U ,
 \]
 that is \( 2\dim U \le 2m \). Both sides are integers, so \( \dim U \le m \). (No division by \( 2 \) inside the field occurs here: the inequality is between integers, not field elements, so the argument is valid in every characteristic.)
 
-(c) The subspace of (a) has dimension \( m \), since the \( \u_i \) are part of a basis, and it is totally isotropic; by (b) no totally isotropic subspace has dimension greater than \( m \).
+(c) The subspace of (a) has dimension \( m \), since the \( \elem{u}_i \) are part of a basis, and it is totally isotropic; by (b) no totally isotropic subspace has dimension greater than \( m \).
 :::
 
 ::: {#exr-symplectic-forms-c2}
@@ -521,5 +521,5 @@ Let \( q \) be a power of an **odd** prime.
 
 (c) A symmetric form on \( \nF_q^{1} \) has matrix \( [d] \) and is non-degenerate exactly when \( d \ne 0 \), so there are \( q - 1 \) of them. Congruence in size \( 1 \) replaces \( d \) by \( p^2 d \) with \( p \ne 0 \) (@def-congruent), so the classes are the cosets of the subgroup of squares in \( \nF_q^{\times} \). The squaring homomorphism \( \nF_q^{\times} \to \nF_q^{\times} \) has kernel \( \{x : x^2 = 1\} = \{1, -1\} \), which has **two** elements because \( q \) is odd; so its image has index \( 2 \), and there are exactly **two** congruence classes. For \( q = 5 \), for instance, the squares are \( \{1, 4\} \) and the non-squares \( \{2, 3\} \), and \( [1] \not\simeq [2] \).
 
-(d) In the alternating case a change of basis may replace \( a \) by \( ca \) for **any** \( c \ne 0 \), because the two slots of \( \beta(\u, \w) \) hold different basis vectors and only one of them need be rescaled. In the symmetric case the parameter sits in \( \beta(\v,\v) \), where both slots hold the same vector, so rescaling changes \( d \) to \( c^2d \) — by a **square** only. The square class then survives as an invariant, and over \( \nF_q \) it has two values.
+(d) In the alternating case a change of basis may replace \( a \) by \( ca \) for **any** \( c \ne 0 \), because the two slots of \( \beta(\elem{u}, \elem{w}) \) hold different basis vectors and only one of them need be rescaled. In the symmetric case the parameter sits in \( \beta(\elem{v},\elem{v}) \), where both slots hold the same vector, so rescaling changes \( d \) to \( c^2d \) — by a **square** only. The square class then survives as an invariant, and over \( \nF_q \) it has two values.
 :::

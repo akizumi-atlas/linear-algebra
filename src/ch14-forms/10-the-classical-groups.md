@@ -15,7 +15,7 @@ An operator preserves a form when applying it to both arguments changes nothing.
 
 Let \( V \) be a finite-dimensional vector space over \( F \) and \( \beta \) a **non-degenerate** bilinear form on \( V \) (@def-nondegenerate). An operator \( T \in \Lin{V} \) is an **isometry of \( \beta \)** if
 \[
-\beta(T\u, T\v) = \beta(\u, \v) \qquad \text{for all } \u, \v \in V ,
+\beta(T\elem{u}, T\elem{v}) = \beta(\elem{u}, \elem{v}) \qquad \text{for all } \elem{u}, \elem{v} \in V ,
 \]
 and the set of all of them is written \( \operatorname{Isom}(\beta) \).
 
@@ -26,9 +26,9 @@ For a **non-singular** \( \A \in M_n(F) \), the corresponding matrix group is
 When \( F = \nC \) and \( \A^{*} = \A \) is non-singular Hermitian, \( \operatorname{Isom}(\A) \) means instead \( \{\, \P : \P^{*}\A\P = \A \,\} \).
 :::
 
-Read the clauses. The condition is required **for all** pairs, not just for a basis — though checking it on a basis is enough, since both sides are bilinear in \( \u \) and in \( \v \). The matrix condition \( \P\tp\A\P = \A \) is the matrix condition of @thm-change-of-basis-form with the new Gram matrix required to be the *old* one: an isometry is a change of basis that leaves the Gram matrix alone. And the two versions match, because if \( \A = \mtx{\beta}{\cB}{\cB} \) then \( T \in \operatorname{Isom}(\beta) \) if and only if \( \mtx{T}{\cB}{\cB} \in \operatorname{Isom}(\A) \), by @thm-form-matrix-determines (a) applied twice.
+Read the clauses. The condition is required **for all** pairs, not just for a basis — though checking it on a basis is enough, since both sides are bilinear in \( \elem{u} \) and in \( \elem{v} \). The matrix condition \( \P\tp\A\P = \A \) is the matrix condition of @thm-change-of-basis-form with the new Gram matrix required to be the *old* one: an isometry is a change of basis that leaves the Gram matrix alone. And the two versions match, because if \( \A = \mtx{\beta}{\cB}{\cB} \) then \( T \in \operatorname{Isom}(\beta) \) if and only if \( \mtx{T}{\cB}{\cB} \in \operatorname{Isom}(\A) \), by @thm-form-matrix-determines (a) applied twice.
 
-Two clauses need defending. First, **non-degeneracy**. Without it the definition is worthless: for \( \A = \0 \) the condition \( \P\tp\0\P = \0 \) holds for every \( \P \), including \( \P = \0 \), and the "group" is all of \( M_n(F) \), which has no inverses. Second, the definition does **not** require \( \P \) to be invertible. It does not have to: invertibility comes free, as the next result records, and this is exactly what non-degeneracy buys.
+Two clauses need defending. First, **non-degeneracy**. Without it the definition is worthless: for \( \A = \O \) the condition \( \P\tp\O\P = \O \) holds for every \( \P \), including \( \P = \O \), and the "group" is all of \( M_n(F) \), which has no inverses. Second, the definition does **not** require \( \P \) to be invertible. It does not have to: invertibility comes free, as the next result records, and this is exactly what non-degeneracy buys.
 
 ::: {#thm-classical-groups-are-groups}
 [Isometry Groups Are Groups]
@@ -116,8 +116,8 @@ Verify the following memberships, with \( \vOmega_{2m} \) as above.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \begin{psmallmatrix} \cosh t & \sinh t \\ \sinh t & \cosh t\end{psmallmatrix} \in \Orth(1,1) \) for every \( t \in \nR \).
-2. \( \begin{psmallmatrix} \M & \0 \\ \0 & (\M\tp)^{-1}\end{psmallmatrix} \in \Sp(2m, F) \) for every invertible \( \M \in M_m(F) \).
-3. \( \begin{psmallmatrix} \I_m & \S \\ \0 & \I_m\end{psmallmatrix} \in \Sp(2m, F) \) if and only if \( \S\tp = \S \).
+2. \( \begin{psmallmatrix} \M & \O \\ \O & (\M\tp)^{-1}\end{psmallmatrix} \in \Sp(2m, F) \) for every invertible \( \M \in M_m(F) \).
+3. \( \begin{psmallmatrix} \I_m & \S \\ \O & \I_m\end{psmallmatrix} \in \Sp(2m, F) \) if and only if \( \S\tp = \S \).
 :::
 :::
 
@@ -135,18 +135,18 @@ using \( \cosh^2 t - \sinh^2 t = 1 \) and the symmetry of the outer matrix.
 (b) Write \( \P = \M \oplus \N \) with \( \N = (\M\tp)^{-1} \). Multiplying the blocks,
 \[
 \P\tp\vOmega_{2m}\P
-= \begin{pmatrix} \M\tp & \0 \\ \0 & \N\tp \end{pmatrix}
-\begin{pmatrix} \0 & \N \\ -\M & \0 \end{pmatrix}
-= \begin{pmatrix} \0 & \M\tp\N \\ -\N\tp\M & \0 \end{pmatrix},
+= \begin{pmatrix} \M\tp & \O \\ \O & \N\tp \end{pmatrix}
+\begin{pmatrix} \O & \N \\ -\M & \O \end{pmatrix}
+= \begin{pmatrix} \O & \M\tp\N \\ -\N\tp\M & \O \end{pmatrix},
 \]
 which equals \( \vOmega_{2m} \) exactly when \( \M\tp\N = \I_m \), that is \( \N = (\M\tp)^{-1} \).
 
-(c) With \( \P = \begin{psmallmatrix} \I_m & \S \\ \0 & \I_m\end{psmallmatrix} \),
+(c) With \( \P = \begin{psmallmatrix} \I_m & \S \\ \O & \I_m\end{psmallmatrix} \),
 \[
 \P\tp\vOmega_{2m}\P
-= \begin{pmatrix} \I_m & \0 \\ \S\tp & \I_m \end{pmatrix}
-\begin{pmatrix} \0 & \I_m \\ -\I_m & -\S \end{pmatrix}
-= \begin{pmatrix} \0 & \I_m \\ -\I_m & \S\tp - \S \end{pmatrix} ,
+= \begin{pmatrix} \I_m & \O \\ \S\tp & \I_m \end{pmatrix}
+\begin{pmatrix} \O & \I_m \\ -\I_m & -\S \end{pmatrix}
+= \begin{pmatrix} \O & \I_m \\ -\I_m & \S\tp - \S \end{pmatrix} ,
 \]
 which equals \( \vOmega_{2m} \) exactly when \( \S\tp = \S \). Such a \( \P \) is a **symplectic shear**; part (c) is the first sign that symmetric matrices appear inside the symplectic group, and the dimension count below will make that precise.
 :::
@@ -177,7 +177,7 @@ For the orthogonal family the determinant argument is already inside the proof o
 = \begin{pmatrix} 0 & ad - bc \\ bc - ad & 0 \end{pmatrix}
 = (\det\P)\,\J .
 \]
-Since \( \J \ne \0 \), the equation \( \P\tp\J\P = \J \) holds if and only if \( \det\P = 1 \). This proves the theorem.
+Since \( \J \ne \O \), the equation \( \P\tp\J\P = \J \) holds if and only if \( \det\P = 1 \). This proves the theorem.
 :::
 
 ::: {.warning}
@@ -281,7 +281,7 @@ For each matrix, determine whether it lies in \( \Orth(2) \), in \( \Orth(1,1) \
 ::: {.solution}
 Throughout, membership in \( \Sp(2,\nR) \) is decided by \( \det\P = 1 \) alone (@thm-classical-group-determinants (c)), and membership in \( \Orth(2) \) by orthonormality of the columns.
 
-(a) \( \Orth(2) \): yes, the columns are \( \e_1 \) and \( -\e_2 \), orthonormal. \( \Orth(1,1) \): yes, \( \P \) is diagonal with entries \( \pm 1 \), so \( \P\tp\I_{1,1}\P = \I_{1,1} \). \( \Sp(2,\nR) \): no, \( \det\P = -1 \).
+(a) \( \Orth(2) \): yes, the columns are \( \cvec{e}_1 \) and \( -\cvec{e}_2 \), orthonormal. \( \Orth(1,1) \): yes, \( \P \) is diagonal with entries \( \pm 1 \), so \( \P\tp\I_{1,1}\P = \I_{1,1} \). \( \Sp(2,\nR) \): no, \( \det\P = -1 \).
 
 (b) \( \Orth(2) \): yes, a rotation by \( \pi/2 \). \( \Orth(1,1) \): no — \( \P\tp\I_{1,1}\P = \begin{psmallmatrix} -1 & 0 \\ 0 & 1\end{psmallmatrix} = -\I_{1,1} \ne \I_{1,1} \). \( \Sp(2,\nR) \): yes, \( \det\P = 1 \).
 
@@ -295,9 +295,9 @@ Throughout, membership in \( \Sp(2,\nR) \) is decided by \( \det\P = 1 \) alone 
 
 Let \( \M = \begin{psmallmatrix} 1 & 2 \\ 0 & 1\end{psmallmatrix} \) and \( \S = \begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \), and put
 \[
-\P_1 = \begin{pmatrix} \M & \0 \\ \0 & (\M\tp)^{-1}\end{pmatrix},
+\P_1 = \begin{pmatrix} \M & \O \\ \O & (\M\tp)^{-1}\end{pmatrix},
 \qquad
-\P_2 = \begin{pmatrix} \I_2 & \S \\ \0 & \I_2\end{pmatrix} .
+\P_2 = \begin{pmatrix} \I_2 & \S \\ \O & \I_2\end{pmatrix} .
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
@@ -312,7 +312,7 @@ Let \( \M = \begin{psmallmatrix} 1 & 2 \\ 0 & 1\end{psmallmatrix} \) and \( \S =
 \[
 \P_1 = \begin{pmatrix} 1 & 2 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & -2 & 1 \end{pmatrix}.
 \]
-By the block computation of @exm-elements-of-the-classical-groups (b), \( \P_1\tp\vOmega_4\P_1 = \begin{psmallmatrix} \0 & \M\tp\N \\ -\N\tp\M & \0\end{psmallmatrix} \) with \( \N = (\M\tp)^{-1} \), and \( \M\tp\N = \M\tp(\M\tp)^{-1} = \I_2 \). So \( \P_1\tp\vOmega_4\P_1 = \vOmega_4 \).
+By the block computation of @exm-elements-of-the-classical-groups (b), \( \P_1\tp\vOmega_4\P_1 = \begin{psmallmatrix} \O & \M\tp\N \\ -\N\tp\M & \O\end{psmallmatrix} \) with \( \N = (\M\tp)^{-1} \), and \( \M\tp\N = \M\tp(\M\tp)^{-1} = \I_2 \). So \( \P_1\tp\vOmega_4\P_1 = \vOmega_4 \).
 
 (b) \( \S \) is symmetric, so \( \P_2 \in \Sp(4,\nQ) \) by @exm-elements-of-the-classical-groups (c). A product of two elements of a group is again in the group, and \( \Sp(4,\nQ) \) is a group by @thm-classical-groups-are-groups.
 

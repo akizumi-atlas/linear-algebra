@@ -6,12 +6,12 @@ The previous section produced a diagonal matrix and then took it away again: the
 
 ## Normalizing the diagonal
 
-Start from @thm-symmetric-form-diagonalizable, which applies because \( \operatorname{char}\nR = 0 \). It gives an orthogonal basis \( (\v_1, \dots, \v_n) \) for \( \beta \), with \( q(\v_i) = d_i \). Over \( \nR \) we may go one step further and scale.
+Start from @thm-symmetric-form-diagonalizable, which applies because \( \operatorname{char}\nR = 0 \). It gives an orthogonal basis \( (\elem{v}_1, \dots, \elem{v}_n) \) for \( \beta \), with \( q(\elem{v}_i) = d_i \). Over \( \nR \) we may go one step further and scale.
 
-By @prp-diagonal-entries-square-classes, replacing \( \v_i \) by \( t_i\v_i \) replaces \( d_i \) by \( t_i^2d_i \). Choosing \( t_i = 1/\sqrt{\lvert d_i\rvert} \) when \( d_i \ne 0 \), and \( t_i = 1 \) when \( d_i = 0 \), turns every diagonal entry into \( 1 \), \( -1 \) or \( 0 \). A permutation of the basis then sorts them, so after a further congruence by a permutation matrix the matrix of \( \beta \) is
+By @prp-diagonal-entries-square-classes, replacing \( \elem{v}_i \) by \( t_i\elem{v}_i \) replaces \( d_i \) by \( t_i^2d_i \). Choosing \( t_i = 1/\sqrt{\lvert d_i\rvert} \) when \( d_i \ne 0 \), and \( t_i = 1 \) when \( d_i = 0 \), turns every diagonal entry into \( 1 \), \( -1 \) or \( 0 \). A permutation of the basis then sorts them, so after a further congruence by a permutation matrix the matrix of \( \beta \) is
 
 \[
-\I_{n_+} \oplus (-\I_{n_-}) \oplus \0_{n_0},
+\I_{n_+} \oplus (-\I_{n_-}) \oplus \O_{n_0},
 \]{#eq-real-canonical-form}
 
 where \( n_+ \) counts the positive \( d_i \), \( n_- \) the negative ones and \( n_0 \) the zeros, and \( n_+ + n_- + n_0 = n \). Nothing yet says that these three counts do not depend on the orthogonal basis we started from. That is the theorem.
@@ -36,11 +36,11 @@ n_+ = n_+', \qquad n_- = n_-', \qquad n_0 = n_0' .
 :::
 
 ::: {.idea}
-Rank has already delivered \( n_+ + n_- = n_+' + n_-' \), so it is enough to prove \( n_+ = n_+' \), and for that we may suppose \( n_+ > n_+' \) and look for a disaster. The two bases carve out two subspaces with incompatible behavior: on \( U = \Span(\v_1, \dots, \v_{n_+}) \) the form is **strictly positive** away from \( \0 \), because @eq-diagonal-quadratic-form has only positive coefficients there; on \( U' = \Span(\v_{n_+'+1}', \dots, \v_n') \) it is \( \le 0 \) everywhere, because there the coefficients are all \( \le 0 \). A non-zero vector in both would have \( q(\v) > 0 \) and \( q(\v) \le 0 \) at once, so the two subspaces meet only in \( \0 \). But their dimensions add up to more than \( n \), and two such subspaces of an \( n \)-dimensional space cannot meet only in \( \0 \). Contradiction plus a dimension count.
+Rank has already delivered \( n_+ + n_- = n_+' + n_-' \), so it is enough to prove \( n_+ = n_+' \), and for that we may suppose \( n_+ > n_+' \) and look for a disaster. The two bases carve out two subspaces with incompatible behavior: on \( U = \Span(\elem{v}_1, \dots, \elem{v}_{n_+}) \) the form is **strictly positive** away from \( \elem{0} \), because @eq-diagonal-quadratic-form has only positive coefficients there; on \( U' = \Span(\elem{v}_{n_+'+1}', \dots, \elem{v}_n') \) it is \( \le 0 \) everywhere, because there the coefficients are all \( \le 0 \). A non-zero vector in both would have \( q(\elem{v}) > 0 \) and \( q(\elem{v}) \le 0 \) at once, so the two subspaces meet only in \( \elem{0} \). But their dimensions add up to more than \( n \), and two such subspaces of an \( n \)-dimensional space cannot meet only in \( \elem{0} \). Contradiction plus a dimension count.
 :::
 
 ::: {.proof}
-Write \( \cB = (\v_1, \dots, \v_n) \) and \( \cB' = (\v_1', \dots, \v_n') \), and order each so that the positive entries come first, then the negative ones, then the zeros; reordering a basis does not change the three counts. Put \( d_i = q(\v_i) \) and \( d_j' = q(\v_j') \), so that
+Write \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) and \( \cB' = (\elem{v}_1', \dots, \elem{v}_n') \), and order each so that the positive entries come first, then the negative ones, then the zeros; reordering a basis does not change the three counts. Put \( d_i = q(\elem{v}_i) \) and \( d_j' = q(\elem{v}_j') \), so that
 \[
 d_1, \dots, d_{n_+} > 0, \qquad d_{n_+'+1}', \dots, d_n' \le 0 .
 \]
@@ -49,20 +49,20 @@ As in the Quick check, \( n_+ + n_- = \rank\mtx{\beta}{\cB}{\cB} = \rank\mtx{\be
 
 Suppose not. Swapping the names of the two bases if necessary, we may assume \( n_+ > n_+' \). Put
 \[
-U = \Span(\v_1, \dots, \v_{n_+}), \qquad
-U' = \Span(\v_{n_+'+1}', \dots, \v_n') ,
+U = \Span(\elem{v}_1, \dots, \elem{v}_{n_+}), \qquad
+U' = \Span(\elem{v}_{n_+'+1}', \dots, \elem{v}_n') ,
 \]
 so that \( \dim U = n_+ \) and \( \dim U' = n - n_+' \).
 
-*Claim: \( U \cap U' = \{\0\} \).* Let \( \v \in U \cap U' \) with \( \v \ne \0 \). Writing \( \v = \sum_{i \le n_+} c_i\v_i \) and using @eq-diagonal-quadratic-form for the basis \( \cB \), whose later coordinates of \( \v \) are zero,
+*Claim: \( U \cap U' = \{\elem{0}\} \).* Let \( \elem{v} \in U \cap U' \) with \( \elem{v} \ne \elem{0} \). Writing \( \elem{v} = \sum_{i \le n_+} c_i\elem{v}_i \) and using @eq-diagonal-quadratic-form for the basis \( \cB \), whose later coordinates of \( \elem{v} \) are zero,
 \[
-q(\v) = \sum_{i=1}^{n_+} d_i c_i^2 > 0 ,
+q(\elem{v}) = \sum_{i=1}^{n_+} d_i c_i^2 > 0 ,
 \]
-because every \( d_i \) with \( i \le n_+ \) is positive, every \( c_i^2 \ge 0 \), and at least one \( c_i \ne 0 \) since \( \v \ne \0 \). Writing instead \( \v = \sum_{j > n_+'} b_j\v_j' \) and using @eq-diagonal-quadratic-form for \( \cB' \),
+because every \( d_i \) with \( i \le n_+ \) is positive, every \( c_i^2 \ge 0 \), and at least one \( c_i \ne 0 \) since \( \elem{v} \ne \elem{0} \). Writing instead \( \elem{v} = \sum_{j > n_+'} b_j\elem{v}_j' \) and using @eq-diagonal-quadratic-form for \( \cB' \),
 \[
-q(\v) = \sum_{j = n_+'+1}^{n} d_j' b_j^2 \le 0 ,
+q(\elem{v}) = \sum_{j = n_+'+1}^{n} d_j' b_j^2 \le 0 ,
 \]
-because every \( d_j' \) with \( j > n_+' \) is \( \le 0 \) and every \( b_j^2 \ge 0 \). A real number cannot be both \( > 0 \) and \( \le 0 \), so no such \( \v \) exists, which proves the claim.
+because every \( d_j' \) with \( j > n_+' \) is \( \le 0 \) and every \( b_j^2 \ge 0 \). A real number cannot be both \( > 0 \) and \( \le 0 \), so no such \( \elem{v} \) exists, which proves the claim.
 
 On the other hand, \( U + U' \) is a subspace of \( V \), so \( \dim(U + U') \le n \), and the dimension formula (@thm-dimension-formula-subspace-dim) gives
 \[
@@ -84,7 +84,7 @@ Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of d
 \[
 (n_+, n_-, n_0)
 \]
-of numbers of positive, negative and zero diagonal entries is the **inertia** of \( \beta \), and it is well defined by @thm-sylvester-inertia. The pair \( (n_+, n_-) \) is the **signature** of \( \beta \), and \( n_+ + n_- = \rank\beta \) while \( n_0 = n - \rank\beta \). The same words are used for a real symmetric matrix \( \A \), through the form \( \beta(\x,\y) = \x\tp\A\y \), and we write \( n_+(\A) \), \( n_-(\A) \), \( n_0(\A) \).
+of numbers of positive, negative and zero diagonal entries is the **inertia** of \( \beta \), and it is well defined by @thm-sylvester-inertia. The pair \( (n_+, n_-) \) is the **signature** of \( \beta \), and \( n_+ + n_- = \rank\beta \) while \( n_0 = n - \rank\beta \). The same words are used for a real symmetric matrix \( \A \), through the form \( \beta(\cvec{x},\cvec{y}) = \cvec{x}\tp\A\cvec{y} \), and we write \( n_+(\A) \), \( n_-(\A) \), \( n_0(\A) \).
 :::
 
 Two conventions are in circulation and both are called the signature: the pair \( (n_+, n_-) \), used here, and the single integer \( n_+ - n_- \). They carry the same information once the rank is known, and the difference is only ever notational; where a source writes "signature \( 2 \)" it means \( n_+ - n_- = 2 \). The triple \( (n_+, n_-, n_0) \) is the safest thing to quote, since it also records the degeneracy.
@@ -97,18 +97,18 @@ Two conventions are in circulation and both are called the signature: the pair \
 Let \( \A, \B \in M_n(\nR) \) be symmetric. Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A \) is congruent to \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \0_{n_0} \), where \( (n_+, n_-, n_0) \) is the inertia of \( \A \), and to no other matrix of this shape;
+1. \( \A \) is congruent to \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \O_{n_0} \), where \( (n_+, n_-, n_0) \) is the inertia of \( \A \), and to no other matrix of this shape;
 2. \( \A \simeq \B \) if and only if \( \A \) and \( \B \) have the same inertia;
 3. the number of congruence classes of symmetric matrices in \( M_n(\nR) \) is \( \tfrac12(n+1)(n+2) \).
 :::
 :::
 
 ::: {.proof}
-(a) The congruence to \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \0_{n_0} \) is @eq-real-canonical-form, obtained from @thm-symmetric-form-diagonalizable followed by the scaling and sorting described above. That matrix is itself diagonal with inertia \( (n_+, n_-, n_0) \), so by @thm-sylvester-inertia no matrix of the same shape with a different triple can be congruent to \( \A \).
+(a) The congruence to \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \O_{n_0} \) is @eq-real-canonical-form, obtained from @thm-symmetric-form-diagonalizable followed by the scaling and sorting described above. That matrix is itself diagonal with inertia \( (n_+, n_-, n_0) \), so by @thm-sylvester-inertia no matrix of the same shape with a different triple can be congruent to \( \A \).
 
 (b) \( (\imp) \) A congruence \( \B = \P\tp\A\P \) with \( \P \) invertible is a change of basis for the form (@thm-change-of-basis-form), so an orthogonal basis diagonalizing \( \B \) yields one diagonalizing \( \A \) with the same diagonal, and @thm-sylvester-inertia makes the inertia equal.
 
-\( (\impby) \) If \( \A \) and \( \B \) have the same inertia, each is congruent to the same matrix \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \0_{n_0} \) by (a), hence to each other, since congruence is an equivalence relation (@prp-congruence-equivalence).
+\( (\impby) \) If \( \A \) and \( \B \) have the same inertia, each is congruent to the same matrix \( \I_{n_+} \oplus (-\I_{n_-}) \oplus \O_{n_0} \) by (a), hence to each other, since congruence is an equivalence relation (@prp-congruence-equivalence).
 
 (c) By (b) the classes correspond to the triples \( (n_+, n_-, n_0) \) of non-negative integers summing to \( n \), equivalently to the pairs \( (n_+, n_-) \) with \( n_+ + n_- \le n \). For each value \( k = n_+ + n_- \in \{0, 1, \dots, n\} \) there are \( k + 1 \) choices of \( n_+ \), so the total is \( 1 + 2 + \dots + (n+1) = \tfrac12(n+1)(n+2) \). This proves the corollary.
 :::
@@ -137,7 +137,7 @@ The same list of numbers is being counted both times, so the counts agree. This 
 
 This is what Chapter 13 promised when, having diagonalized a pencil and found \( \S\tp\B\S = \diag(-1, 3) \) while the eigenvalues of \( \B \) were \( 3 \pm 3\sqrt2 \), it observed that the signs \( (-, +) \) "match the signs of the eigenvalues of \( \B \) itself" and said that Chapter 14 would show this is no coincidence. It is not: the congruence \( \S\tp\B\S \) has the inertia of \( \B \) by @thm-sylvester-inertia, and that inertia is the sign pattern of the spectrum by @thm-inertia-from-eigenvalues. Here \( 3 + 3\sqrt2 > 0 \) and \( 3 - 3\sqrt2 < 0 \) — since \( 3\sqrt2 > 4 \) — so the inertia of \( \B \) is \( (1, 1, 0) \), and any congruent diagonal matrix must show exactly one positive and one negative entry, as \( \diag(-1,3) \) does.
 
-The same reading settles the definiteness tests of Chapter 13 in one line: \( \A \succ 0 \) means \( \x\tp\A\x > 0 \) for all \( \x \ne \0 \), which by @thm-pd-characterizations is the statement that every eigenvalue is positive, which by @thm-inertia-from-eigenvalues is the statement that the inertia is \( (n, 0, 0) \). Section 6 takes that dictionary further.
+The same reading settles the definiteness tests of Chapter 13 in one line: \( \A \succ 0 \) means \( \cvec{x}\tp\A\cvec{x} > 0 \) for all \( \cvec{x} \ne \cvec{0} \), which by @thm-pd-characterizations is the statement that every eigenvalue is positive, which by @thm-inertia-from-eigenvalues is the statement that the inertia is \( (n, 0, 0) \). Section 6 takes that dictionary further.
 
 ::: {.warning}
 **Congruent matrices have the same inertia and unrelated eigenvalues.** Take \( \A = \diag(1, -1) \) and \( \P = \diag(2, 3) \). Then
@@ -158,7 +158,7 @@ Find the inertia of
 \[
 \A = \begin{pmatrix} 1 & 1 & 2 \\ 1 & 2 & 3 \\ 2 & 3 & 1 \end{pmatrix},
 \]
-and say whether the form \( q(\x) = \x\tp\A\x \) is positive definite.
+and say whether the form \( q(\cvec{x}) = \cvec{x}\tp\A\cvec{x} \) is positive definite.
 :::
 
 ::: {.solution}
@@ -182,7 +182,7 @@ So the inertia is \( (2, 1, 0) \) and the signature is \( (2,1) \). The form is 
 \[
 \P = \begin{pmatrix} 1 & -1 & -1 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{pmatrix},
 \]
-which is \( \p_3 = (-1,-1,1) \). Checking directly, \( \A\p_3 = (0, 0, -4) \) and \( \p_3 \cdot (0,0,-4) = -4 < 0 \).
+which is \( \cvec{p}_3 = (-1,-1,1) \). Checking directly, \( \A\cvec{p}_3 = (0, 0, -4) \) and \( \cvec{p}_3 \cdot (0,0,-4) = -4 < 0 \).
 
 The eigenvalue route would have to factor \( \det(x\I - \A) = x^3 - 4x^2 - 9x + 4 \), whose roots are irrational; the elimination never met them. As a partial check on the arithmetic, \( \det\A = -4 \) and \( \det\diag(1,1,-4) = -4 \), consistent with \( \det\P = 1 \).
 :::
@@ -242,7 +242,7 @@ Find the inertia of each of the following real symmetric matrices by paired row 
 \ \longrightarrow\
 \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}.
 \]
-Inertia \( (1,0,1) \): the form \( q(\x) = (x_1 + 2x_2)^2 \) is degenerate, vanishing on the line \( x_1 = -2x_2 \).
+Inertia \( (1,0,1) \): the form \( q(\cvec{x}) = (x_1 + 2x_2)^2 \) is degenerate, vanishing on the line \( x_1 = -2x_2 \).
 :::
 
 :::: {#exr-sylvesters-law-of-inertia-b2}
@@ -293,7 +293,7 @@ Let \( \A \in M_3(\nR) \) be symmetric with \( \det(x\I - \A) = x^3 - 2x^2 - 5x 
 :::: {#exr-sylvesters-law-of-inertia-c1}
 [C1: An intrinsic description of \( n_+ \)]
 
-Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of dimension \( n \), with quadratic form \( q \). Call a subspace \( U \subseteq V \) **positive** if \( q(\v) > 0 \) for every \( \v \in U \) with \( \v \ne \0 \).
+Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of dimension \( n \), with quadratic form \( q \). Call a subspace \( U \subseteq V \) **positive** if \( q(\elem{v}) > 0 \) for every \( \elem{v} \in U \) with \( \elem{v} \ne \elem{0} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( n_+ \) is the largest dimension of a positive subspace of \( V \).
@@ -305,19 +305,19 @@ Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of d
 ::::
 
 ::: {.solution}
-(a) Fix an orthogonal basis \( (\v_1, \dots, \v_n) \) ordered so that \( d_1, \dots, d_{n_+} > 0 \) and \( d_j \le 0 \) for \( j > n_+ \).
+(a) Fix an orthogonal basis \( (\elem{v}_1, \dots, \elem{v}_n) \) ordered so that \( d_1, \dots, d_{n_+} > 0 \) and \( d_j \le 0 \) for \( j > n_+ \).
 
-*A positive subspace of dimension \( n_+ \).* Put \( U = \Span(\v_1, \dots, \v_{n_+}) \). For \( \v = \sum_{i \le n_+} c_i\v_i \) non-zero, @eq-diagonal-quadratic-form gives \( q(\v) = \sum_{i \le n_+} d_ic_i^2 > 0 \), since all \( d_i > 0 \) and some \( c_i \ne 0 \). So \( U \) is positive and \( \dim U = n_+ \).
+*A positive subspace of dimension \( n_+ \).* Put \( U = \Span(\elem{v}_1, \dots, \elem{v}_{n_+}) \). For \( \elem{v} = \sum_{i \le n_+} c_i\elem{v}_i \) non-zero, @eq-diagonal-quadratic-form gives \( q(\elem{v}) = \sum_{i \le n_+} d_ic_i^2 > 0 \), since all \( d_i > 0 \) and some \( c_i \ne 0 \). So \( U \) is positive and \( \dim U = n_+ \).
 
-*No larger one.* Let \( X \) be positive with \( \dim X = k \), and put \( W = \Span(\v_{n_++1}, \dots, \v_n) \), of dimension \( n - n_+ \). Every \( \w \in W \) has \( q(\w) = \sum_{j > n_+} d_jc_j^2 \le 0 \). If \( k > n_+ \) then by @thm-dimension-formula-subspace-dim,
+*No larger one.* Let \( X \) be positive with \( \dim X = k \), and put \( W = \Span(\elem{v}_{n_++1}, \dots, \elem{v}_n) \), of dimension \( n - n_+ \). Every \( \elem{w} \in W \) has \( q(\elem{w}) = \sum_{j > n_+} d_jc_j^2 \le 0 \). If \( k > n_+ \) then by @thm-dimension-formula-subspace-dim,
 \[
 \dim(X \cap W) \ge k + (n - n_+) - n = k - n_+ > 0,
 \]
-so there is a non-zero \( \v \in X \cap W \) with \( q(\v) > 0 \) and \( q(\v) \le 0 \), which is impossible. Hence \( k \le n_+ \), and the maximum is \( n_+ \).
+so there is a non-zero \( \elem{v} \in X \cap W \) with \( q(\elem{v}) > 0 \) and \( q(\elem{v}) \le 0 \), which is impossible. Hence \( k \le n_+ \), and the maximum is \( n_+ \).
 
 (b) The right-hand side of (a) — the largest dimension of a positive subspace — is defined from \( \beta \) alone and mentions no basis. So the number \( n_+ \) computed from any orthogonal basis equals that basis-free quantity, hence is the same for all of them. Then \( n_+ + n_- = \rank\beta \) is basis-free too (@thm-congruence-preserves-rank), so \( n_- \) and \( n_0 \) are determined as well.
 
-(c) \( n_- \) is the largest dimension of a **negative** subspace, one on which \( q(\v) < 0 \) for every \( \v \ne \0 \). Apply (a) to the form \( -\beta \), whose diagonal entries in any orthogonal basis are the negatives of those of \( \beta \), so that \( n_+(-\beta) = n_-(\beta) \), and whose positive subspaces are exactly the negative subspaces of \( \beta \).
+(c) \( n_- \) is the largest dimension of a **negative** subspace, one on which \( q(\elem{v}) < 0 \) for every \( \elem{v} \ne \elem{0} \). Apply (a) to the form \( -\beta \), whose diagonal entries in any orthogonal basis are the negatives of those of \( \beta \), so that \( n_+(-\beta) = n_-(\beta) \), and whose positive subspaces are exactly the negative subspaces of \( \beta \).
 :::
 
 :::: {#exr-sylvesters-law-of-inertia-c2}
@@ -341,15 +341,15 @@ so there is a non-zero \( \v \in X \cap W \) with \( q(\v) > 0 \) and \( q(\v) \
 :::: {#exr-sylvesters-law-of-inertia-c3}
 [C3: Inertia of a block matrix]
 
-Let \( \A \in M_m(\nR) \) and \( \B \in M_k(\nR) \) be symmetric. Let also \( \D \in M_n(\nR) \) be symmetric and invertible, let \( \b \in \nR^n \), let \( c \in \nR \), and put
+Let \( \A \in M_m(\nR) \) and \( \B \in M_k(\nR) \) be symmetric. Let also \( \D \in M_n(\nR) \) be symmetric and invertible, let \( \cvec{b} \in \nR^n \), let \( c \in \nR \), and put
 \[
-\M = \begin{pmatrix} \D & \b \\ \b\tp & c \end{pmatrix} \in M_{n+1}(\nR).
+\M = \begin{pmatrix} \D & \cvec{b} \\ \cvec{b}\tp & c \end{pmatrix} \in M_{n+1}(\nR).
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that the inertia of \( \A \oplus \B \) is the entrywise sum of the inertias of \( \A \) and \( \B \).
-2. Prove that \( \M \) is congruent to \( \D \oplus (c - \b\tp\D^{-1}\b) \).
-3. Hence find the inertia of \( \M \) when \( \D = \diag(1,-1) \), \( \b = (1,1) \) and \( c = 0 \).
+2. Prove that \( \M \) is congruent to \( \D \oplus (c - \cvec{b}\tp\D^{-1}\cvec{b}) \).
+3. Hence find the inertia of \( \M \) when \( \D = \diag(1,-1) \), \( \cvec{b} = (1,1) \) and \( c = 0 \).
 :::
 
 *Hint: for (b), the congruence is the block elimination of Chapter 8, and the leftover scalar is a Schur complement.*
@@ -364,13 +364,13 @@ a diagonal matrix whose positive, negative and zero entries are those of the two
 
 (b) Put
 \[
-\S = \begin{pmatrix} \I_n & -\D^{-1}\b \\ \0\tp & 1 \end{pmatrix},
+\S = \begin{pmatrix} \I_n & -\D^{-1}\cvec{b} \\ \cvec{0}\tp & 1 \end{pmatrix},
 \]
-which is invertible, being unit upper triangular. Multiplying, the first block row of \( \M\S \) is \( (\D \mid \D(-\D^{-1}\b) + \b) = (\D \mid \0) \), and then
+which is invertible, being unit upper triangular. Multiplying, the first block row of \( \M\S \) is \( (\D \mid \D(-\D^{-1}\cvec{b}) + \cvec{b}) = (\D \mid \cvec{0}) \), and then
 \[
-\S\tp\M\S = \begin{pmatrix} \D & \0 \\ \0\tp & c - \b\tp\D^{-1}\b \end{pmatrix},
+\S\tp\M\S = \begin{pmatrix} \D & \cvec{0} \\ \cvec{0}\tp & c - \cvec{b}\tp\D^{-1}\cvec{b} \end{pmatrix},
 \]
-using \( \D\tp = \D \). This is \( \D \oplus (c - \b\tp\D^{-1}\b) \), the Schur complement \( \M/\D \) sitting in the corner.
+using \( \D\tp = \D \). This is \( \D \oplus (c - \cvec{b}\tp\D^{-1}\cvec{b}) \), the Schur complement \( \M/\D \) sitting in the corner.
 
-(c) Here \( \D^{-1} = \diag(1,-1) \), so \( \b\tp\D^{-1}\b = 1 - 1 = 0 \) and the leftover scalar is \( c - 0 = 0 \). By (b) and (a), the inertia of \( \M \) is the inertia of \( \diag(1,-1) \) plus that of the \( 1\times1 \) zero matrix, namely \( (1,1,0) + (0,0,1) = (1,1,1) \). In particular \( \M \) is singular.
+(c) Here \( \D^{-1} = \diag(1,-1) \), so \( \cvec{b}\tp\D^{-1}\cvec{b} = 1 - 1 = 0 \) and the leftover scalar is \( c - 0 = 0 \). By (b) and (a), the inertia of \( \M \) is the inertia of \( \diag(1,-1) \) plus that of the \( 1\times1 \) zero matrix, namely \( (1,1,0) + (0,0,1) = (1,1,1) \). In particular \( \M \) is singular.
 :::

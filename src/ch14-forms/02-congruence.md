@@ -18,17 +18,17 @@ Let \( \beta \) be a bilinear form on a finite-dimensional \( V \), let \( \cB \
 :::
 
 ::: {.idea}
-There is nothing to discover: write the form in \( \cB \)-coordinates, substitute \( \coord{\v}{\cB} = \P\coord{\v}{\cB'} \) in both slots, and read off the matrix that appears between the two coordinate vectors. The uniqueness clause of @thm-form-matrix-determines then says that matrix is the one we want, with no further checking.
+There is nothing to discover: write the form in \( \cB \)-coordinates, substitute \( \coord{\elem{v}}{\cB} = \P\coord{\elem{v}}{\cB'} \) in both slots, and read off the matrix that appears between the two coordinate vectors. The uniqueness clause of @thm-form-matrix-determines then says that matrix is the one we want, with no further checking.
 :::
 
 ::: {.proof}
-Write \( \A = \mtx{\beta}{\cB}{\cB} \). By @thm-change-of-coordinates (a), \( \coord{\v}{\cB} = \P\coord{\v}{\cB'} \) for every \( \v \in V \). So for all \( \u, \v \in V \), using @thm-form-matrix-determines (a) and then @thm-transpose-properties (part 4),
+Write \( \A = \mtx{\beta}{\cB}{\cB} \). By @thm-change-of-coordinates (a), \( \coord{\elem{v}}{\cB} = \P\coord{\elem{v}}{\cB'} \) for every \( \elem{v} \in V \). So for all \( \elem{u}, \elem{v} \in V \), using @thm-form-matrix-determines (a) and then @thm-transpose-properties (part 4),
 \[
 \begin{aligned}
-\beta(\u, \v)
-&= \coord{\u}{\cB}\tp\,\A\,\coord{\v}{\cB} \\
-&= \bigl(\P\coord{\u}{\cB'}\bigr)\tp\A\,\bigl(\P\coord{\v}{\cB'}\bigr) \\
-&= \coord{\u}{\cB'}\tp\,\bigl(\P\tp\A\P\bigr)\,\coord{\v}{\cB'} .
+\beta(\elem{u}, \elem{v})
+&= \coord{\elem{u}}{\cB}\tp\,\A\,\coord{\elem{v}}{\cB} \\
+&= \bigl(\P\coord{\elem{u}}{\cB'}\bigr)\tp\A\,\bigl(\P\coord{\elem{v}}{\cB'}\bigr) \\
+&= \coord{\elem{u}}{\cB'}\tp\,\bigl(\P\tp\A\P\bigr)\,\coord{\elem{v}}{\cB'} .
 \end{aligned}
 \]
 Thus \( \P\tp\A\P \) is a matrix with the property that characterizes \( \mtx{\beta}{\cB'}{\cB'} \), and by the uniqueness in @thm-form-matrix-determines (b) it **is** \( \mtx{\beta}{\cB'}{\cB'} \). This proves the theorem.
@@ -39,7 +39,7 @@ Notice that \( \P \) is the same matrix as in @thm-change-of-basis-maps: the cha
 ::: {#exm-form-in-a-new-basis}
 [Killing the cross term]
 
-On \( \nR^2 \), let \( \beta(\x, \y) = x_1y_1 + 2x_1y_2 + 2x_2y_1 + x_2y_2 \), so that
+On \( \nR^2 \), let \( \beta(\cvec{x}, \cvec{y}) = x_1y_1 + 2x_1y_2 + 2x_2y_1 + x_2y_2 \), so that
 \[
 \A = \mtx{\beta}{\cE}{\cE} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}.
 \]
@@ -59,9 +59,9 @@ and therefore
 = \begin{pmatrix} 1 & 0 \\ -2 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 2 & -3 \end{pmatrix}
 = \begin{pmatrix} 1 & 0 \\ 0 & -3 \end{pmatrix}.
 \]
-Directly: with \( \v'_1 = (1,0) \) and \( \v'_2 = (-2,1) \), the four values are \( \beta(\v'_1, \v'_1) = 1 \), \( \beta(\v'_1, \v'_2) = \beta(\v'_2, \v'_1) = 0 \) and \( \beta(\v'_2, \v'_2) = -3 \). The two computations agree.
+Directly: with \( \cvec{v}'_1 = (1,0) \) and \( \cvec{v}'_2 = (-2,1) \), the four values are \( \beta(\cvec{v}'_1, \cvec{v}'_1) = 1 \), \( \beta(\cvec{v}'_1, \cvec{v}'_2) = \beta(\cvec{v}'_2, \cvec{v}'_1) = 0 \) and \( \beta(\cvec{v}'_2, \cvec{v}'_2) = -3 \). The two computations agree.
 
-The new basis was not guessed. In coordinates the form reads \( q(\x) = x_1^2 + 4x_1x_2 + x_2^2 = (x_1 + 2x_2)^2 - 3x_2^2 \), a perfect square plus a leftover, and the substitution \( y_1 = x_1 + 2x_2 \), \( y_2 = x_2 \) — that is, \( \x = \P\y \) — is what completing the square asks for. A later section turns this into a theorem and an algorithm.
+The new basis was not guessed. In coordinates the form reads \( q(\cvec{x}) = x_1^2 + 4x_1x_2 + x_2^2 = (x_1 + 2x_2)^2 - 3x_2^2 \), a perfect square plus a leftover, and the substitution \( y_1 = x_1 + 2x_2 \), \( y_2 = x_2 \) — that is, \( \cvec{x} = \P\cvec{y} \) — is what completing the square asks for. A later section turns this into a theorem and an algorithm.
 :::
 
 ## Congruent matrices
@@ -81,7 +81,7 @@ Let \( \A, \B \in M_n(F) \). We say \( \A \) is **congruent** to \( \B \), writt
 
 In words: congruence allows one matrix to be sandwiched by an invertible matrix and its transpose. The word **invertible** is essential; without it, \( \A \mapsto \P\tp\A\P \) with \( \P = 0 \) would relate everything to \( 0 \). The **transpose**, not the inverse, is what distinguishes the relation from similarity (@def-similar-matrices), and the symbol \( \simeq \) is chosen to sit near \( \sim \) without being it.
 
-Three immediate readings. First, by @thm-change-of-basis-form, \( \A \simeq \B \) if and only if \( \A \) and \( \B \) are the matrices of a single bilinear form in two bases. Second, in the language of quadratic expressions on \( F^n \), \( \A \simeq \B \) says that the substitution \( \x = \P\y \) turns \( \x\tp\A\x \) into \( \y\tp\B\y \): congruence is invertible change of variables in a quadratic expression. Third, over \( \nR \) it is the relation \( \A \mapsto \S^{*}\A\S \) of Chapter 13, because there the star is the transpose.
+Three immediate readings. First, by @thm-change-of-basis-form, \( \A \simeq \B \) if and only if \( \A \) and \( \B \) are the matrices of a single bilinear form in two bases. Second, in the language of quadratic expressions on \( F^n \), \( \A \simeq \B \) says that the substitution \( \cvec{x} = \P\cvec{y} \) turns \( \cvec{x}\tp\A\cvec{x} \) into \( \cvec{y}\tp\B\cvec{y} \): congruence is invertible change of variables in a quadratic expression. Third, over \( \nR \) it is the relation \( \A \mapsto \S^{*}\A\S \) of Chapter 13, because there the star is the transpose.
 
 ::: {#exm-congruence-first}
 [Congruences and a non-congruence]
@@ -162,11 +162,11 @@ By @thm-transpose-properties, \( \B\tp = (\P\tp\A\P)\tp = \P\tp\A\tp\P \).
 
 (b) If \( \A\tp = -\A \), it is \( \P\tp(-\A)\P = -\B \).
 
-(c) Assume the hypothesis of (c). Then \( \B \) is skew-symmetric by (b), so only the diagonal is left to check. For any \( \x \in F^n \), grouping the terms of the double sum in pairs,
+(c) Assume the hypothesis of (c). Then \( \B \) is skew-symmetric by (b), so only the diagonal is left to check. For any \( \cvec{x} \in F^n \), grouping the terms of the double sum in pairs,
 \[
-\x\tp\A\x = \sum_{i<j}(a_{ij} + a_{ji})x_ix_j + \sum_i a_{ii}x_i^2 = 0 ,
+\cvec{x}\tp\A\cvec{x} = \sum_{i<j}(a_{ij} + a_{ji})x_ix_j + \sum_i a_{ii}x_i^2 = 0 ,
 \]
-since \( a_{ij} + a_{ji} = 0 \) by skew-symmetry and \( a_{ii} = 0 \) by hypothesis. Writing \( \p_1, \dots, \p_n \) for the columns of \( \P \), the \( i \)-th diagonal entry of \( \B = \P\tp\A\P \) is \( b_{ii} = \e_i\tp\P\tp\A\P\e_i = \p_i\tp\A\p_i \), which is \( 0 \) by the display. This proves the proposition.
+since \( a_{ij} + a_{ji} = 0 \) by skew-symmetry and \( a_{ii} = 0 \) by hypothesis. Writing \( \cvec{p}_1, \dots, \cvec{p}_n \) for the columns of \( \P \), the \( i \)-th diagonal entry of \( \B = \P\tp\A\P \) is \( b_{ii} = \cvec{e}_i\tp\P\tp\A\P\cvec{e}_i = \cvec{p}_i\tp\A\cvec{p}_i \), which is \( 0 \) by the display. This proves the proposition.
 :::
 
 The third invariant is the determinant, but only in a weakened sense: congruence multiplies it by a square.
@@ -204,9 +204,9 @@ Over \( \nR \), are \( \diag(1, 1) \) and \( \diag(-1, -1) \) distinguished by t
 :::
 
 ::: {.solution}
-No. Both determinants equal \( 1 \), so the discriminants agree. And yet the two matrices are not congruent over \( \nR \). Suppose \( \diag(-1,-1) = \P\tp\I_2\P = \P\tp\P \) for an invertible \( \P \). Evaluating both sides on \( \x = \e_1 \) gives
+No. Both determinants equal \( 1 \), so the discriminants agree. And yet the two matrices are not congruent over \( \nR \). Suppose \( \diag(-1,-1) = \P\tp\I_2\P = \P\tp\P \) for an invertible \( \P \). Evaluating both sides on \( \cvec{x} = \cvec{e}_1 \) gives
 \[
--1 = \e_1\tp\diag(-1,-1)\e_1 = \e_1\tp\P\tp\P\e_1 = \norm{\P\e_1}^2 \ge 0 ,
+-1 = \cvec{e}_1\tp\diag(-1,-1)\cvec{e}_1 = \cvec{e}_1\tp\P\tp\P\cvec{e}_1 = \norm{\P\cvec{e}_1}^2 \ge 0 ,
 \]
 a contradiction. So the discriminant is not a complete invariant, even over \( \nR \) and even for \( 2 \times 2 \) matrices. Proving that the full "sign pattern" *is* an invariant, and that it is the complete one over \( \nR \), is the law of inertia, proved later in this chapter.
 :::
@@ -261,7 +261,7 @@ Over \( \nR \), which matrices are congruent to \( \I_n \)?
 :::
 
 ::: {.solution}
-Exactly the positive definite symmetric matrices. If \( \B = \P\tp\I_n\P = \P\tp\P \) with \( \P \) invertible, then \( \B \) is symmetric and \( \x\tp\B\x = \norm{\P\x}^2 > 0 \) for \( \x \ne \0 \), since \( \P\x \ne \0 \). Conversely every positive definite \( \B \) is \( \P\tp\P \) for an invertible \( \P \) by @thm-pd-characterizations. Compare the similarity class of \( \I_n \), which contains \( \I_n \) alone: one relation collapses this class to a point, the other spreads it over every positive definite matrix there is.
+Exactly the positive definite symmetric matrices. If \( \B = \P\tp\I_n\P = \P\tp\P \) with \( \P \) invertible, then \( \B \) is symmetric and \( \cvec{x}\tp\B\cvec{x} = \norm{\P\cvec{x}}^2 > 0 \) for \( \cvec{x} \ne \cvec{0} \), since \( \P\cvec{x} \ne \cvec{0} \). Conversely every positive definite \( \B \) is \( \P\tp\P \) for an invertible \( \P \) by @thm-pd-characterizations. Compare the similarity class of \( \I_n \), which contains \( \I_n \) alone: one relation collapses this class to a point, the other spreads it over every positive definite matrix there is.
 :::
 
 ## Exercises
@@ -302,7 +302,7 @@ Let \( \A = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) and \( \P 
 ::: {.enumerate options="label=(\alph*)"}
 1. Compute \( \P\tp\A\P \), and hence write down a matrix congruent to \( \A \) that is diagonal.
 2. Find the eigenvalues of both matrices and compare them.
-3. Compute the discriminant of the form \( \x\tp\A\y \) and check that it agrees for the two matrices.
+3. Compute the discriminant of the form \( \cvec{x}\tp\A\cvec{y} \) and check that it agrees for the two matrices.
 :::
 :::
 
@@ -341,19 +341,19 @@ So \( \A \simeq \diag(2, -2) \) over \( \nQ \).
 ::: {#exr-congruence-b3}
 [B3: Completing the square, again]
 
-On \( \nR^2 \), let \( \beta(\x, \y) = x_1y_1 - x_1y_2 - x_2y_1 + 2x_2y_2 \).
+On \( \nR^2 \), let \( \beta(\cvec{x}, \cvec{y}) = x_1y_1 - x_1y_2 - x_2y_1 + 2x_2y_2 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Write down \( \A = \mtx{\beta}{\cE}{\cE} \) and expand \( q(\x) = \beta(\x, \x) \) as a polynomial in \( x_1, x_2 \).
+1. Write down \( \A = \mtx{\beta}{\cE}{\cE} \) and expand \( q(\cvec{x}) = \beta(\cvec{x}, \cvec{x}) \) as a polynomial in \( x_1, x_2 \).
 2. Complete the square to find a basis \( \cB' \) with \( \mtx{\beta}{\cB'}{\cB'} = \I_2 \). Verify by computing \( \P\tp\A\P \).
 3. Hence find the eigenvalues of \( \A \) and compare them with those of \( \I_2 \).
 :::
 :::
 
 ::: {.solution}
-(a) \( \A = \begin{psmallmatrix} 1 & -1 \\ -1 & 2\end{psmallmatrix} \), and \( q(\x) = x_1^2 - 2x_1x_2 + 2x_2^2 \).
+(a) \( \A = \begin{psmallmatrix} 1 & -1 \\ -1 & 2\end{psmallmatrix} \), and \( q(\cvec{x}) = x_1^2 - 2x_1x_2 + 2x_2^2 \).
 
-(b) \( q(\x) = (x_1 - x_2)^2 + x_2^2 \). So the substitution \( y_1 = x_1 - x_2 \), \( y_2 = x_2 \), that is \( x_1 = y_1 + y_2 \) and \( x_2 = y_2 \), makes \( q = y_1^2 + y_2^2 \). This is \( \x = \P\y \) with
+(b) \( q(\cvec{x}) = (x_1 - x_2)^2 + x_2^2 \). So the substitution \( y_1 = x_1 - x_2 \), \( y_2 = x_2 \), that is \( x_1 = y_1 + y_2 \) and \( x_2 = y_2 \), makes \( q = y_1^2 + y_2^2 \). This is \( \cvec{x} = \P\cvec{y} \) with
 \[
 \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},
 \qquad
