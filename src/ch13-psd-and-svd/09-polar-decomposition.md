@@ -21,7 +21,7 @@ The positive semidefinite factor \( \lvert\A\rvert \) is determined by \( \A \).
 :::
 
 ::: {.idea}
-The singular value decomposition already separates the two kinds of behavior: \( \U \) and \( \V^{*} \) rotate, and \( \vSigma \) stretches along the axes. Writing \( \U\vSigma\V^{*} = (\U\V^{*})(\V\vSigma\V^{*}) \) puts all the rotating in the first bracket and all the stretching in the second, and the second bracket is a positive semidefinite matrix whose square is \( \A^{*}\A \). Uniqueness of the positive semidefinite square root does the rest. For the uniqueness of \( \W \), notice that \( \W \) is pinned down only where \( \lvert\A\rvert \) is invertible; when \( \A = \0 \), every unitary works.
+The singular value decomposition already separates the two kinds of behavior: \( \U \) and \( \V^{*} \) rotate, and \( \vSigma \) stretches along the axes. Writing \( \U\vSigma\V^{*} = (\U\V^{*})(\V\vSigma\V^{*}) \) puts all the rotating in the first bracket and all the stretching in the second, and the second bracket is a positive semidefinite matrix whose square is \( \A^{*}\A \). Uniqueness of the positive semidefinite square root does the rest. For the uniqueness of \( \W \), notice that \( \W \) is pinned down only where \( \lvert\A\rvert \) is invertible; when \( \A = \O \), every unitary works.
 :::
 
 ::: {.proof}
@@ -41,13 +41,13 @@ the last equality because \( \A^{*}\A = \V\vSigma\U^{*}\U\vSigma\V^{*} = \V\vSig
 
 **The factor \( \lvert\A\rvert \) is determined**, since \( \A^{*}\A \) is and the square root is unique.
 
-**Uniqueness of \( \W \).** \( (\imp) \) Suppose \( \A \) is invertible. Then \( \lvert\A\rvert^2 = \A^{*}\A \) is invertible, so \( \lvert\A\rvert \) is, and any \( \W \) with \( \A = \W\lvert\A\rvert \) satisfies \( \W = \A\lvert\A\rvert^{-1} \): there is only one. \( (\impby) \) Suppose \( \A \) is not invertible, so there is a non-zero \( \z \in \ker\A \). Let \( \H = \H_{\z} \) be the Householder reflection of @def-householder-reflection, which is unitary with \( \H\z = -\z \) and \( \H\v = \v \) for every \( \v \perp \z \) (@prp-householder-properties (c), (d)). By @prp-absolute-value-properties, \( \nul\lvert\A\rvert = \nul\A \), and \( \lvert\A\rvert \) is self-adjoint, so
+**Uniqueness of \( \W \).** \( (\imp) \) Suppose \( \A \) is invertible. Then \( \lvert\A\rvert^2 = \A^{*}\A \) is invertible, so \( \lvert\A\rvert \) is, and any \( \W \) with \( \A = \W\lvert\A\rvert \) satisfies \( \W = \A\lvert\A\rvert^{-1} \): there is only one. \( (\impby) \) Suppose \( \A \) is not invertible, so there is a non-zero \( \cvec{z} \in \ker\A \). Let \( \H = \H_{\cvec{z}} \) be the Householder reflection of @def-householder-reflection, which is unitary with \( \H\cvec{z} = -\cvec{z} \) and \( \H\cvec{v} = \cvec{v} \) for every \( \cvec{v} \perp \cvec{z} \) (@prp-householder-properties (c), (d)). By @prp-absolute-value-properties, \( \nul\lvert\A\rvert = \nul\A \), and \( \lvert\A\rvert \) is self-adjoint, so
 \[
-\col\lvert\A\rvert = \col\bigl(\lvert\A\rvert^{*}\bigr) = \bigl(\nul\lvert\A\rvert\bigr)^{\perp} = (\nul\A)^{\perp} \subseteq \z^{\perp}
+\col\lvert\A\rvert = \col\bigl(\lvert\A\rvert^{*}\bigr) = \bigl(\nul\lvert\A\rvert\bigr)^{\perp} = (\nul\A)^{\perp} \subseteq \cvec{z}^{\perp}
 \]
 by @thm-four-subspaces-orthogonal (b). Hence \( \H \) fixes every vector of \( \col\lvert\A\rvert \), that is, \( \H\lvert\A\rvert = \lvert\A\rvert \), and therefore \( (\W\H)\lvert\A\rvert = \A \) as well, with \( \W\H \) unitary and \( \W\H \neq \W \) because \( \H \neq \I \) and \( \W \) is invertible. So \( \W \) is not determined.
 
-**The right-handed form.** Set \( \Q \coloneqq \W\lvert\A\rvert\W^{*} \). It is self-adjoint and positive semidefinite, being a unitary congruence of a positive semidefinite matrix: \( \x^{*}\Q\x = (\W^{*}\x)^{*}\lvert\A\rvert(\W^{*}\x) \ge 0 \). And
+**The right-handed form.** Set \( \Q \coloneqq \W\lvert\A\rvert\W^{*} \). It is self-adjoint and positive semidefinite, being a unitary congruence of a positive semidefinite matrix: \( \cvec{x}^{*}\Q\cvec{x} = (\W^{*}\cvec{x})^{*}\lvert\A\rvert(\W^{*}\cvec{x}) \ge 0 \). And
 \[
 \Q^2 = \W\lvert\A\rvert^2\W^{*} = \W\A^{*}\A\W^{*} = \A\A^{*} ,
 \]
@@ -55,7 +55,7 @@ using \( \A = \W\lvert\A\rvert \), so \( \A^{*} = \lvert\A\rvert\W^{*} \) and \(
 :::
 
 ::: {.remark}
-There is a second route to existence, the one @prp-absolute-value-properties was pointing at: the identity \( \norm{\lvert\A\rvert\x} = \norm{\A\x} \) says that \( \lvert\A\rvert\x \mapsto \A\x \) is a well-defined isometry from \( \col\lvert\A\rvert \) onto \( \col\A \), and extending it by any isometry between the orthogonal complements produces \( \W \) directly. That proof shows more clearly *where* the freedom in \( \W \) lives, but it needs the extension step written out; the route above borrows all of that from @thm-svd.
+There is a second route to existence, the one @prp-absolute-value-properties was pointing at: the identity \( \norm{\lvert\A\rvert\cvec{x}} = \norm{\A\cvec{x}} \) says that \( \lvert\A\rvert\cvec{x} \mapsto \A\cvec{x} \) is a well-defined isometry from \( \col\lvert\A\rvert \) onto \( \col\A \), and extending it by any isometry between the orthogonal complements produces \( \W \) directly. That proof shows more clearly *where* the freedom in \( \W \) lives, but it needs the extension step written out; the route above borrows all of that from @thm-svd.
 :::
 
 For \( n = 1 \) the theorem is exactly \( z = e^{i\theta}\lvert z\rvert \): a \( 1 \times 1 \) unitary matrix is a complex number of modulus \( 1 \), and \( \lvert\A\rvert \) is the modulus. The non-uniqueness for singular \( \A \) is the matrix version of the fact that \( \theta \) is undefined when \( z = 0 \).
@@ -146,7 +146,7 @@ Column \( i \) of \( \Z \) is a unit vector, so \( \lvert z_{ii}\rvert \le 1 \) 
 \]
 so @eq-nearest-unitary-expand gives \( \norm{\A - \Q}_F^2 \ge \sum_i\sigma_i^2 + n - 2\sum_i\sigma_i \) for every unitary \( \Q \). Taking \( \Q = \W = \U\V^{*} \) makes \( \Z = \U^{*}\U\V^{*}\V = \I_n \), for which \( \operatorname{Re}z_{ii} = 1 \) for every \( i \) and the bound is attained. Finally \( \norm{\A}_F = \norm{\U\vSigma\V^{*}}_F = \norm{\vSigma}_F \) by @lem-frobenius-unitarily-invariant, applied once on each side, and the only non-zero entries of \( \vSigma \) are \( \sigma_1, \dots, \sigma_n \) on its diagonal, so \( \norm{\A}_F^2 = \sum_i\sigma_i^2 \) (@exr-singular-value-decomposition-c1). The minimum value is therefore as stated.
 
-Now suppose \( \A \) is invertible, so \( \sigma_i > 0 \) for every \( i \), and suppose \( \Q \) attains the minimum. Then \( \sum_i\sigma_i(1 - \operatorname{Re}z_{ii}) = 0 \) is a sum of non-negative terms, so \( \operatorname{Re}z_{ii} = 1 \) for every \( i \); with \( \lvert z_{ii}\rvert \le 1 \) this forces \( z_{ii} = 1 \). Column \( i \) of \( \Z \) then has a coordinate equal to \( 1 \) and total squared length \( 1 \), so all its other coordinates vanish and the column is \( \e_i \). Hence \( \Z = \I_n \) and \( \Q = \U\Z\V^{*} = \W \). This proves the corollary.
+Now suppose \( \A \) is invertible, so \( \sigma_i > 0 \) for every \( i \), and suppose \( \Q \) attains the minimum. Then \( \sum_i\sigma_i(1 - \operatorname{Re}z_{ii}) = 0 \) is a sum of non-negative terms, so \( \operatorname{Re}z_{ii} = 1 \) for every \( i \); with \( \lvert z_{ii}\rvert \le 1 \) this forces \( z_{ii} = 1 \). Column \( i \) of \( \Z \) then has a coordinate equal to \( 1 \) and total squared length \( 1 \), so all its other coordinates vanish and the column is \( \cvec{e}_i \). Hence \( \Z = \I_n \) and \( \Q = \U\Z\V^{*} = \W \). This proves the corollary.
 :::
 
 For \( \A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix} \) of @exm-polar-2x2, with \( \sigma_1 = 3\sqrt5 \), \( \sigma_2 = \sqrt5 \) and \( \norm{\A}_F^2 = 50 \), the nearest unitary matrix is \( \W = \tfrac1{\sqrt5}\begin{pmatrix} 2 & -1 \\ 1 & 2 \end{pmatrix} \) and the distance to the unitary group is \( \sqrt{52 - 8\sqrt5} \), about \( 5.84 \).
@@ -160,9 +160,9 @@ The corollary is a statement about the **Frobenius** norm. A different way of me
 A complex matrix can be symmetric, \( \A\tp = \A \), without being Hermitian, \( \A^{*} = \A \). Over \( \nR \) the two coincide and Chapter 12 handled them; over \( \nC \) they are genuinely different conditions, and symmetry is much the weaker one. It does not imply normality, it does not imply diagonalizability, and it says nothing about the eigenvalues. Here is the standing example:
 \[
 \N = \begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix},
-\qquad \N\tp = \N, \qquad \N^2 = \0 .
+\qquad \N\tp = \N, \qquad \N^2 = \O .
 \]
-A non-zero matrix with \( \N^2 = \0 \) has minimal polynomial \( x^2 \) and is therefore not diagonalizable, so no version of the spectral theorem can apply to \( \N \). Nevertheless something survives, and it is a statement about singular values rather than eigenvalues.
+A non-zero matrix with \( \N^2 = \O \) has minimal polynomial \( x^2 \) and is therefore not diagonalizable, so no version of the spectral theorem can apply to \( \N \). Nevertheless something survives, and it is a statement about singular values rather than eigenvalues.
 
 ::: {#thm-takagi}
 [Takagi's Factorization]
@@ -252,7 +252,7 @@ Second, \( \B \succ 0 \): since \( \A = \W\P = \V\V\tp\P \) and \( \V^{*}\V = \I
 \[
 \B = \V^{*}\V\V\tp\P\conj{\V} = \V\tp\P\conj{\V} = (\conj{\V})^{*}\,\P\,(\conj{\V}) ,
 \]
-a unitary congruence of the positive definite \( \P \), so \( \x^{*}\B\x = (\conj{\V}\x)^{*}\P(\conj{\V}\x) > 0 \) for \( \x \ne \0 \); in particular \( \B^{*} = \B \). Third, \( \B \) is **real**, because
+a unitary congruence of the positive definite \( \P \), so \( \cvec{x}^{*}\B\cvec{x} = (\conj{\V}\cvec{x})^{*}\P(\conj{\V}\cvec{x}) > 0 \) for \( \cvec{x} \ne \cvec{0} \); in particular \( \B^{*} = \B \). Third, \( \B \) is **real**, because
 \[
 \conj{\B} = \conj{\B\tp} = \B^{*} = \B ,
 \]
@@ -288,7 +288,7 @@ First the singular values: \( \A^{*}\A = \A\tp\A = \A^2 = 25\I \), so \( \sigma_
 \[
 \A = 5\,\U\U\tp, \qquad \text{that is} \qquad \U\U\tp = \tfrac15\A .
 \]
-The matrix \( \tfrac15\A \) is real symmetric and orthogonal, with eigenvalues \( 1 \) and \( -1 \). Its eigenvectors: \( (\A - 5\I)\x = \0 \) reads \( -2x_1 + 4x_2 = 0 \), giving \( \q_1 = \tfrac1{\sqrt5}(2,1) \), and orthogonally \( \q_2 = \tfrac1{\sqrt5}(1,-2) \). So with \( \Q = \tfrac1{\sqrt5}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix} \in \Orth(2) \) we have \( \tfrac15\A = \Q\diag(1,-1)\Q\tp \). The diagonal entries \( 1 \) and \( -1 \) have square roots \( 1 \) and \( i \), so, following Step 3 of @thm-takagi, set
+The matrix \( \tfrac15\A \) is real symmetric and orthogonal, with eigenvalues \( 1 \) and \( -1 \). Its eigenvectors: \( (\A - 5\I)\cvec{x} = \cvec{0} \) reads \( -2x_1 + 4x_2 = 0 \), giving \( \cvec{q}_1 = \tfrac1{\sqrt5}(2,1) \), and orthogonally \( \cvec{q}_2 = \tfrac1{\sqrt5}(1,-2) \). So with \( \Q = \tfrac1{\sqrt5}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix} \in \Orth(2) \) we have \( \tfrac15\A = \Q\diag(1,-1)\Q\tp \). The diagonal entries \( 1 \) and \( -1 \) have square roots \( 1 \) and \( i \), so, following Step 3 of @thm-takagi, set
 \[
 \U = \Q\diag(1, i) = \tfrac{1}{\sqrt5}\begin{pmatrix} 2 & i \\ 1 & -2i \end{pmatrix}.
 \]
@@ -299,7 +299,7 @@ Then \( \U \) is unitary — its columns \( \tfrac1{\sqrt5}(2,1) \) and \( \tfra
 Note where the complex entries were needed: \( \diag(1,i) \) converted the eigenvalue \( -5 \) of \( \A \) into the singular value \( +5 \).
 :::
 
-For a singular example, return to \( \N = \begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix} \). Here \( \N^{*}\N = \begin{pmatrix} 2 & 2i \\ -2i & 2 \end{pmatrix} \), with eigenvalues \( 4 \) and \( 0 \), so \( \sigma_1 = 2 \) and \( \sigma_2 = 0 \). With \( \U = \tfrac1{\sqrt2}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix} \), which is unitary, one checks \( \U\diag(2,0)\U\tp = 2\,\u_1\u_1\tp = \N \), where \( \u_1 = \tfrac1{\sqrt2}(1, i) \) is the first column of \( \U \). The theorem holds here even though our proof did not reach it, and even though \( \N \) has no eigenbasis at all.
+For a singular example, return to \( \N = \begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix} \). Here \( \N^{*}\N = \begin{pmatrix} 2 & 2i \\ -2i & 2 \end{pmatrix} \), with eigenvalues \( 4 \) and \( 0 \), so \( \sigma_1 = 2 \) and \( \sigma_2 = 0 \). With \( \U = \tfrac1{\sqrt2}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix} \), which is unitary, one checks \( \U\diag(2,0)\U\tp = 2\,\cvec{u}_1\cvec{u}_1\tp = \N \), where \( \cvec{u}_1 = \tfrac1{\sqrt2}(1, i) \) is the first column of \( \U \). The theorem holds here even though our proof did not reach it, and even though \( \N \) has no eigenbasis at all.
 
 ::: {.warning}
 **Symmetric is not Hermitian, and \( \U\tp \) is not \( \U^{*} \).** Takagi's hypothesis is \( \A\tp = \A \) with no conjugation, which over \( \nC \) is a different and weaker condition than \( \A^{*} = \A \); the matrix \( \N \) above is symmetric, is not Hermitian, is not normal and is not diagonalizable. The conclusion likewise carries \( \U\tp \), not \( \U^{*} \): writing \( \U\vSigma\U^{*} \) by mistake would assert that \( \A \) is positive semidefinite, which \( \N \) certainly is not.
@@ -314,7 +314,7 @@ For a singular example, return to \( \N = \begin{pmatrix} 1 & i \\ i & -1 \end{p
 
 ::: {.enumerate options="label=(\alph*)"}
 1. State the polar decomposition, and say which factor is unique and when.
-2. What is \( \lvert\A\rvert \), and what identity relates \( \norm{\lvert\A\rvert\x} \) to \( \norm{\A\x} \)?
+2. What is \( \lvert\A\rvert \), and what identity relates \( \norm{\lvert\A\rvert\cvec{x}} \) to \( \norm{\A\cvec{x}} \)?
 3. What does the polar decomposition say when \( n = 1 \)?
 4. True or false: \( \lvert\A\rvert = \lvert\A^{*}\rvert \) for every square \( \A \). Justify your answer.
 5. State Takagi's factorization, and name two ways in which it differs from the singular value decomposition and from the complex spectral theorem.
@@ -325,7 +325,7 @@ For a singular example, return to \( \N = \begin{pmatrix} 1 & i \\ i & -1 \end{p
 ::: {.solution}
 (a) Every \( \A \in M_n(\nC) \) is \( \A = \W\lvert\A\rvert \) with \( \W \) unitary (@thm-polar-decomposition). The positive semidefinite factor \( \lvert\A\rvert \) is always unique; \( \W \) is unique exactly when \( \A \) is invertible, and then \( \W = \A\lvert\A\rvert^{-1} \).
 
-(b) \( \lvert\A\rvert = (\A^{*}\A)^{1/2} \), the unique positive semidefinite square root of \( \A^{*}\A \) (@def-matrix-absolute-value), and \( \norm{\lvert\A\rvert\x} = \norm{\A\x} \) for every \( \x \).
+(b) \( \lvert\A\rvert = (\A^{*}\A)^{1/2} \), the unique positive semidefinite square root of \( \A^{*}\A \) (@def-matrix-absolute-value), and \( \norm{\lvert\A\rvert\cvec{x}} = \norm{\A\cvec{x}} \) for every \( \cvec{x} \).
 
 (c) It says \( z = e^{i\theta}\lvert z\rvert \): a complex number is a number of modulus \( 1 \) times its modulus, with \( \theta \) undetermined exactly when \( z = 0 \).
 
@@ -333,7 +333,7 @@ For a singular example, return to \( \N = \begin{pmatrix} 1 & i \\ i & -1 \end{p
 
 (e) @thm-takagi: a symmetric \( \A \in M_n(\nC) \) is \( \U\vSigma\U\tp \) with \( \U \) unitary and \( \vSigma \) the diagonal matrix of singular values. Against the singular value decomposition: the right factor is not free but forced to be \( \conj{\U} \). Against the spectral theorem: the hypothesis is symmetry rather than normality, the operation is the congruence \( \X \mapsto \U\X\U\tp \) rather than a similarity, and the diagonal carries singular values rather than eigenvalues.
 
-(f) False. \( \N = \begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix} \) is symmetric and non-zero with \( \N^2 = \0 \), so its minimal polynomial is \( x^2 \), which has a repeated root; it is not diagonalizable.
+(f) False. \( \N = \begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix} \) is symmetric and non-zero with \( \N^2 = \O \), so its minimal polynomial is \( x^2 \), which has a repeated root; it is not diagonalizable.
 :::
 
 ### B. Practice
@@ -458,7 +458,7 @@ Let \( \A \in M_n(\nC) \) be symmetric and invertible.
 \]
 using \( (\vSigma^{1/2})\tp = \vSigma^{1/2} \) and \( (\U\tp)\tp = \U \).
 
-(b) Over \( \nR \), if \( \A = \B\tp\B \) with \( \B \in M_n(\nR) \) then \( \x\tp\A\x = \norm{\B\x}^2 \ge 0 \) for every \( \x \), so \( \A \succeq 0 \), and \( \A \succ 0 \) when \( \B \) is invertible. So no real \( \A \) with a negative eigenvalue is of this form: for \( n = 1 \), \( \A = (-1) \) is symmetric and invertible but \( b^2 = -1 \) has no real solution.
+(b) Over \( \nR \), if \( \A = \B\tp\B \) with \( \B \in M_n(\nR) \) then \( \cvec{x}\tp\A\cvec{x} = \norm{\B\cvec{x}}^2 \ge 0 \) for every \( \cvec{x} \), so \( \A \succeq 0 \), and \( \A \succ 0 \) when \( \B \) is invertible. So no real \( \A \) with a negative eigenvalue is of this form: for \( n = 1 \), \( \A = (-1) \) is symmetric and invertible but \( b^2 = -1 \) has no real solution.
 
-(c) The factor \( \B \) produced in (a) is complex, and over \( \nC \) the quantity \( \x\tp\A\x \) is not a sum of squared lengths — the transpose carries no conjugation, so \( \B\tp\B \) says nothing about positivity. Indeed \( b = i \) solves \( b^2 = -1 \).
+(c) The factor \( \B \) produced in (a) is complex, and over \( \nC \) the quantity \( \cvec{x}\tp\A\cvec{x} \) is not a sum of squared lengths — the transpose carries no conjugation, so \( \B\tp\B \) says nothing about positivity. Indeed \( b = i \) solves \( b^2 = -1 \).
 :::
