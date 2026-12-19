@@ -9,7 +9,7 @@ In Chapter 3 we computed the rank of a matrix by row reduction, and the reductio
 ::: {#thm-column-row-factorization}
 [Column–Row Factorization]
 
-Let \( \A \in M_{m \times n}(F) \) have rank \( r \ge 1 \), with pivot columns \( j_1 < \dots < j_r \). Let \( \C \in M_{m \times r}(F) \) be the matrix whose columns are the pivot columns \( \a_{j_1}, \dots, \a_{j_r} \) of \( \A \), and let \( \R \in M_{r \times n}(F) \) consist of the first \( r \) rows of the reduced row echelon form of \( \A \), that is, its non-zero rows. Then
+Let \( \A \in M_{m \times n}(F) \) have rank \( r \ge 1 \), with pivot columns \( j_1 < \dots < j_r \). Let \( \C \in M_{m \times r}(F) \) be the matrix whose columns are the pivot columns \( \cvec{a}_{j_1}, \dots, \cvec{a}_{j_r} \) of \( \A \), and let \( \R \in M_{r \times n}(F) \) consist of the first \( r \) rows of the reduced row echelon form of \( \A \), that is, its non-zero rows. Then
 \[
 \A = \C\R .
 \]
@@ -23,11 +23,11 @@ Column \( l \) of \( \C\R \) is \( \C \) times column \( l \) of \( \R \), that 
 ::: {.proof}
 Let \( \E \) be the RREF of \( \A \), with entries \( e_{kl} \). By @thm-row-rank-equals-column-rank, \( \E \) has exactly \( r \) pivots, so its non-zero rows are rows \( 1, \dots, r \). Fix a column index \( l \). By @thm-matrix-times-vector-columns, column \( l \) of \( \C\R \) is
 \[
-\C\begin{pmatrix} e_{1l} \\ \vdots \\ e_{rl} \end{pmatrix} = e_{1l}\a_{j_1} + \dots + e_{rl}\a_{j_r} .
+\C\begin{pmatrix} e_{1l} \\ \vdots \\ e_{rl} \end{pmatrix} = e_{1l}\cvec{a}_{j_1} + \dots + e_{rl}\cvec{a}_{j_r} .
 \]
-*Case 1: \( l = j_i \) is a pivot column.* By @lem-rref-columns (a), column \( j_i \) of \( \E \) is \( \e_i \), so the combination is \( \a_{j_i} = \a_l \).
+*Case 1: \( l = j_i \) is a pivot column.* By @lem-rref-columns (a), column \( j_i \) of \( \E \) is \( \cvec{e}_i \), so the combination is \( \cvec{a}_{j_i} = \cvec{a}_l \).
 
-*Case 2: \( l \) is a free column.* Let \( t \) be the number of pivot columns to the left of \( l \). For \( k > t \), the leading entry of row \( k \) of \( \E \) lies in column \( j_k > l \), so \( e_{kl} = 0 \). The combination is therefore \( e_{1l}\a_{j_1} + \dots + e_{tl}\a_{j_t} \), which equals \( \a_l \) by @thm-basis-column-space (b).
+*Case 2: \( l \) is a free column.* Let \( t \) be the number of pivot columns to the left of \( l \). For \( k > t \), the leading entry of row \( k \) of \( \E \) lies in column \( j_k > l \), so \( e_{kl} = 0 \). The combination is therefore \( e_{1l}\cvec{a}_{j_1} + \dots + e_{tl}\cvec{a}_{j_t} \), which equals \( \cvec{a}_l \) by @thm-basis-column-space (b).
 
 In both cases column \( l \) of \( \C\R \) is column \( l \) of \( \A \); hence \( \A = \C\R \). The columns of \( \C \) form a basis of \( \col(\A) \) by @thm-basis-column-space (a), so they are independent. The rows of \( \R \) are the non-zero rows of \( \E \), which form a basis of \( \row(\A) \) by @thm-basis-row-space, so they are independent. This proves the theorem.
 :::
@@ -44,7 +44,7 @@ Let \( \A \in M_{m \times n}(F) \) be non-zero. Then \( \rank \A \) is the **sma
 Let \( r = \rank \A \); then \( r \ge 1 \) since \( \A \ne 0 \). By @thm-column-row-factorization, a factorization with \( s = r \) exists. Conversely, suppose \( \A = \B\D \) with \( \B \in M_{m \times s}(F) \). By @thm-rank-product-inequality, \( r = \rank(\B\D) \le \rank \B \), and \( \rank \B \le s \) because \( \col(\B) \) is spanned by \( s \) columns (@thm-size-bounds). Hence \( r \le s \).
 :::
 
-This gives a second view of "row rank equals column rank". Let \( \A \ne 0 \), and let \( \B \) be the matrix whose \( s = \dim \col(\A) \) columns form a basis of \( \col(\A) \). Each column \( \a_j \) of \( \A \) is \( \B\d_j \) for its coordinate column \( \d_j \) (@thm-matrix-times-vector-columns), so \( \A = \B\D \) with \( \D = \begin{pmatrix} \d_1 & \cdots & \d_n \end{pmatrix} \). Then every row of \( \A \) is a row of \( \B \) times \( \D \), a combination of the \( s \) rows of \( \D \) (@thm-three-views-of-product (3) and the row form of @thm-matrix-times-vector-columns), so \( \dim \row(\A) \le s = \dim \col(\A) \). Applying the same argument to \( \A\tp \) gives the reverse inequality. In the language of maps, the factorization says that \( \x \mapsto \A\x \) can be done in two steps, \( F^n \to F^r \to F^m \): first a surjection onto a space of dimension \( r \), then an injection.
+This gives a second view of "row rank equals column rank". Let \( \A \ne 0 \), and let \( \B \) be the matrix whose \( s = \dim \col(\A) \) columns form a basis of \( \col(\A) \). Each column \( \cvec{a}_j \) of \( \A \) is \( \B\cvec{d}_j \) for its coordinate column \( \cvec{d}_j \) (@thm-matrix-times-vector-columns), so \( \A = \B\D \) with \( \D = \begin{pmatrix} \cvec{d}_1 & \cdots & \cvec{d}_n \end{pmatrix} \). Then every row of \( \A \) is a row of \( \B \) times \( \D \), a combination of the \( s \) rows of \( \D \) (@thm-three-views-of-product (3) and the row form of @thm-matrix-times-vector-columns), so \( \dim \row(\A) \le s = \dim \col(\A) \). Applying the same argument to \( \A\tp \) gives the reverse inequality. In the language of maps, the factorization says that \( \cvec{x} \mapsto \A\cvec{x} \) can be done in two steps, \( F^n \to F^r \to F^m \): first a surjection onto a space of dimension \( r \), then an injection.
 
 ::: {#exm-column-row-factorization}
 [A column–row factorization]
@@ -61,7 +61,7 @@ The pivot columns are columns \( 1 \) and \( 3 \), so \( r = 2 \), and by @thm-c
 \[
 \A = \C\R = \begin{pmatrix} 1 & 0 \\ 2 & 1 \\ 3 & 1 \end{pmatrix}\begin{pmatrix} 1 & 2 & 0 & 3 \\ 0 & 0 & 1 & -2 \end{pmatrix}.
 \]
-Check by rows: row 2 of \( \C\R \) is \( 2(1, 2, 0, 3) + (0, 0, 1, -2) = (2, 4, 1, 4) \), and row 3 is \( 3(1, 2, 0, 3) + (0, 0, 1, -2) = (3, 6, 1, 7) \). The last column of \( \R \) says \( \a_4 = 3\a_1 - 2\a_3 \), and indeed \( 3(1, 2, 3) - 2(0, 1, 1) = (3, 4, 7) \).
+Check by rows: row 2 of \( \C\R \) is \( 2(1, 2, 0, 3) + (0, 0, 1, -2) = (2, 4, 1, 4) \), and row 3 is \( 3(1, 2, 0, 3) + (0, 0, 1, -2) = (3, 6, 1, 7) \). The last column of \( \R \) says \( \cvec{a}_4 = 3\cvec{a}_1 - 2\cvec{a}_3 \), and indeed \( 3(1, 2, 3) - 2(0, 1, 1) = (3, 4, 7) \).
 :::
 
 ## Equivalent matrices
@@ -104,7 +104,7 @@ For \( 0 \le r \le \min(m, n) \), let \( \N_r \in M_{m \times n}(F) \) be the bl
 \[
 \N_r \coloneqq \begin{pmatrix} \I_r & 0 \\ 0 & 0 \end{pmatrix},
 \]
-with \( 1 \) in positions \( (1, 1), \dots, (r, r) \) and \( 0 \) everywhere else. Its first \( r \) columns are \( \e_1, \dots, \e_r \in F^m \), and its remaining columns are zero.
+with \( 1 \) in positions \( (1, 1), \dots, (r, r) \) and \( 0 \) everywhere else. Its first \( r \) columns are \( \cvec{e}_1, \dots, \cvec{e}_r \in F^m \), and its remaining columns are zero.
 
 ::: {#thm-rank-normal-form}
 [Rank Normal Form]
@@ -117,17 +117,17 @@ with \( 1 \) in positions \( (1, 1), \dots, (r, r) \) and \( 0 \) everywhere els
 :::
 
 ::: {.idea}
-Work backwards from the goal. \( \mtx{T}{\cB}{\cC} = \N_r \) says: \( T \) sends the first \( r \) vectors of \( \cB \) to the first \( r \) vectors of \( \cC \), and sends the last \( n - r \) vectors of \( \cB \) to \( \0 \). So ① the last \( n - r \) vectors of \( \cB \) should be a basis of \( \ker T \), and by Rank–Nullity that is exactly the right number; ② the first \( r \) vectors of \( \cB \) extend it to a basis of \( V \); ③ their images are forced to be the first \( r \) vectors of \( \cC \), and we must show they are independent, which follows by counting; ④ extend them to a basis of \( W \). These are the bases of the proof of Rank–Nullity, one on each side.
+Work backwards from the goal. \( \mtx{T}{\cB}{\cC} = \N_r \) says: \( T \) sends the first \( r \) vectors of \( \cB \) to the first \( r \) vectors of \( \cC \), and sends the last \( n - r \) vectors of \( \cB \) to \( \elem{0} \). So ① the last \( n - r \) vectors of \( \cB \) should be a basis of \( \ker T \), and by Rank–Nullity that is exactly the right number; ② the first \( r \) vectors of \( \cB \) extend it to a basis of \( V \); ③ their images are forced to be the first \( r \) vectors of \( \cC \), and we must show they are independent, which follows by counting; ④ extend them to a basis of \( W \). These are the bases of the proof of Rank–Nullity, one on each side.
 :::
 
 ::: {.proof}
-(a) By the Rank–Nullity Theorem (@thm-rank-nullity), \( \dim \ker T = n - r \). Let \( (\u_{r+1}, \dots, \u_n) \) be a basis of \( \ker T \), a subspace of \( V \) by @thm-prop-kernel. By the Basis Extension Theorem (@thm-basis-extension) there are \( \u_1, \dots, \u_r \in V \) such that \( \cB = (\u_1, \dots, \u_r, \u_{r+1}, \dots, \u_n) \) is a basis of \( V \); the new vectors may be listed first, since reordering a basis gives a basis. Put \( \w_i = T\u_i \) for \( i = 1, \dots, r \).
+(a) By the Rank–Nullity Theorem (@thm-rank-nullity), \( \dim \ker T = n - r \). Let \( (\elem{u}_{r+1}, \dots, \elem{u}_n) \) be a basis of \( \ker T \), a subspace of \( V \) by @thm-prop-kernel. By the Basis Extension Theorem (@thm-basis-extension) there are \( \elem{u}_1, \dots, \elem{u}_r \in V \) such that \( \cB = (\elem{u}_1, \dots, \elem{u}_r, \elem{u}_{r+1}, \dots, \elem{u}_n) \) is a basis of \( V \); the new vectors may be listed first, since reordering a basis gives a basis. Put \( \elem{w}_i = T\elem{u}_i \) for \( i = 1, \dots, r \).
 
-By @thm-image-spanned-by-basis-images, \( \im T = \Span(T\u_1, \dots, T\u_n) \). Since \( T\u_j = \0 \) for \( j > r \), removing these vectors does not change the span, so \( (\w_1, \dots, \w_r) \) spans \( \im T \). This list has length \( r = \dim \im T \), so it is a basis of \( \im T \) by @thm-right-size-basis (b); in particular it is linearly independent in \( W \). By the Basis Extension Theorem there are \( \w_{r+1}, \dots, \w_m \in W \) such that \( \cC = (\w_1, \dots, \w_m) \) is a basis of \( W \).
+By @thm-image-spanned-by-basis-images, \( \im T = \Span(T\elem{u}_1, \dots, T\elem{u}_n) \). Since \( T\elem{u}_j = \elem{0} \) for \( j > r \), removing these vectors does not change the span, so \( (\elem{w}_1, \dots, \elem{w}_r) \) spans \( \im T \). This list has length \( r = \dim \im T \), so it is a basis of \( \im T \) by @thm-right-size-basis (b); in particular it is linearly independent in \( W \). By the Basis Extension Theorem there are \( \elem{w}_{r+1}, \dots, \elem{w}_m \in W \) such that \( \cC = (\elem{w}_1, \dots, \elem{w}_m) \) is a basis of \( W \).
 
-Now read off the columns of \( \mtx{T}{\cB}{\cC} \) (@def-matrix-of-linear-map). For \( i \le r \), \( T\u_i = \w_i \), whose \( \cC \)-coordinate vector is \( \e_i \). For \( j > r \), \( T\u_j = \0 \), whose coordinate vector is \( \0 \). These are the columns of \( \N_r \).
+Now read off the columns of \( \mtx{T}{\cB}{\cC} \) (@def-matrix-of-linear-map). For \( i \le r \), \( T\elem{u}_i = \elem{w}_i \), whose \( \cC \)-coordinate vector is \( \cvec{e}_i \). For \( j > r \), \( T\elem{u}_j = \elem{0} \), whose coordinate vector is \( \cvec{0} \). These are the columns of \( \N_r \).
 
-(b) Let \( T \colon F^n \to F^m \), \( T\x = \A\x \), and let \( \cE_n \), \( \cE_m \) be the standard bases. The \( j \)-th column of \( \mtx{T}{\cE_n}{\cE_m} \) is \( \coord{\A\e_j}{\cE_m} = \A\e_j \), the \( j \)-th column of \( \A \) (@thm-matrix-times-vector-columns), so \( \mtx{T}{\cE_n}{\cE_m} = \A \). By @thm-rank-map-equals-rank-matrix, \( \rank T = \rank \A = r \). Take \( \cB \), \( \cC \) as in (a). By @thm-change-of-basis-maps,
+(b) Let \( T \colon F^n \to F^m \), \( T\cvec{x} = \A\cvec{x} \), and let \( \cE_n \), \( \cE_m \) be the standard bases. The \( j \)-th column of \( \mtx{T}{\cE_n}{\cE_m} \) is \( \coord{\A\cvec{e}_j}{\cE_m} = \A\cvec{e}_j \), the \( j \)-th column of \( \A \) (@thm-matrix-times-vector-columns), so \( \mtx{T}{\cE_n}{\cE_m} = \A \). By @thm-rank-map-equals-rank-matrix, \( \rank T = \rank \A = r \). Take \( \cB \), \( \cC \) as in (a). By @thm-change-of-basis-maps,
 \[
 \N_r = \mtx{T}{\cB}{\cC} = \mtx{\id}{\cE_m}{\cC}\,\A\,\mtx{\id}{\cB}{\cE_n},
 \]
@@ -151,13 +151,13 @@ Let \( \A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \end{pmatrix} \in M_{2 \times
 :::
 
 ::: {.solution}
-Subtracting \( 2 \) times row 1 from row 2 gives \( \begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & 1 \end{pmatrix} \), so \( r = \rank \A = 2 \), and the solutions of \( \A\x = \0 \) satisfy \( x_3 = 0 \), \( x_1 = -2x_2 \). Hence \( \nul(\A) = \Span((-2, 1, 0)) \), as Rank–Nullity predicts (\( 3 - 2 = 1 \)).
+Subtracting \( 2 \) times row 1 from row 2 gives \( \begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & 1 \end{pmatrix} \), so \( r = \rank \A = 2 \), and the solutions of \( \A\cvec{x} = \cvec{0} \) satisfy \( x_3 = 0 \), \( x_1 = -2x_2 \). Hence \( \nul(\A) = \Span((-2, 1, 0)) \), as Rank–Nullity predicts (\( 3 - 2 = 1 \)).
 
-Following the proof, let \( \u_3 = (-2, 1, 0) \), and extend with \( \u_1 = \e_1 \), \( \u_2 = \e_3 \). The list \( (\e_1, \e_3, \u_3) \) is independent: in \( a\e_1 + b\e_3 + c(-2, 1, 0) = (a - 2c, c, b) = \0 \), the second and third entries give \( c = b = 0 \), and then \( a = 0 \). So it is a basis \( \cB \) of \( \nR^3 \). The images are \( \w_1 = \A\e_1 = (1, 2) \) and \( \w_2 = \A\e_3 = (1, 3) \), which already form a basis \( \cC \) of \( \nR^2 \) since \( r = m = 2 \). Therefore
+Following the proof, let \( \cvec{u}_3 = (-2, 1, 0) \), and extend with \( \cvec{u}_1 = \cvec{e}_1 \), \( \cvec{u}_2 = \cvec{e}_3 \). The list \( (\cvec{e}_1, \cvec{e}_3, \cvec{u}_3) \) is independent: in \( a\cvec{e}_1 + b\cvec{e}_3 + c(-2, 1, 0) = (a - 2c, c, b) = \cvec{0} \), the second and third entries give \( c = b = 0 \), and then \( a = 0 \). So it is a basis \( \cB \) of \( \nR^3 \). The images are \( \cvec{w}_1 = \A\cvec{e}_1 = (1, 2) \) and \( \cvec{w}_2 = \A\cvec{e}_3 = (1, 3) \), which already form a basis \( \cC \) of \( \nR^2 \) since \( r = m = 2 \). Therefore
 \[
 \P = \mtx{\id}{\cB}{\cE_3} = \begin{pmatrix} 1 & 0 & -2 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad \Q = \mtx{\id}{\cE_2}{\cC} = \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix}^{-1} = \begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix},
 \]
-using @thm-change-of-coordinates (c) and @thm-two-by-two-inverse. Check: \( \A\P = \begin{pmatrix} 1 & 1 & 0 \\ 2 & 3 & 0 \end{pmatrix} \) (the columns are \( \w_1 \), \( \w_2 \), \( \0 \)), and
+using @thm-change-of-coordinates (c) and @thm-two-by-two-inverse. Check: \( \A\P = \begin{pmatrix} 1 & 1 & 0 \\ 2 & 3 & 0 \end{pmatrix} \) (the columns are \( \cvec{w}_1 \), \( \cvec{w}_2 \), \( \cvec{0} \)), and
 \[
 \Q\A\P = \begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 & 0 \\ 2 & 3 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} = \N_2 .
 \]
@@ -174,7 +174,7 @@ Ranks in \( M_{3 \times 2}(F) \) range over \( 0, 1, 2 \), so there are \( \min(
 
 ## Rank inequalities for compositions
 
-The rank of a composition cannot exceed the rank of either factor, and it cannot fall too far either. Both facts come from the same observation: \( ST \) is \( S \) applied to the subspace \( \im T \). For a subspace \( X \subseteq W \) and a linear map \( S \colon W \to U \), the **restriction** \( S|_X \colon X \to U \), \( \x \mapsto S\x \), is linear, since its values are those of \( S \). Its kernel is \( \ker S \cap X \).
+The rank of a composition cannot exceed the rank of either factor, and it cannot fall too far either. Both facts come from the same observation: \( ST \) is \( S \) applied to the subspace \( \im T \). For a subspace \( X \subseteq W \) and a linear map \( S \colon W \to U \), the **restriction** \( S|_X \colon X \to U \), \( \elem{x} \mapsto S\elem{x} \), is linear, since its values are those of \( S \). Its kernel is \( \ker S \cap X \).
 
 ::: {#thm-rank-of-composition}
 [Rank of a Composition]
@@ -186,7 +186,7 @@ Let \( T \colon V \to W \) and \( S \colon W \to U \) be linear, with \( V \) an
 :::
 
 ::: {.proof}
-Consider the restriction \( S' = S|_{\im T} \colon \im T \to U \). For \( \v \in V \), \( (ST)(\v) = S(T\v) = S'(T\v) \), so \( \im(ST) \subseteq \im S' \); conversely every \( S'\w \) with \( \w = T\v \in \im T \) equals \( (ST)(\v) \). Hence \( \im(ST) = \im S' \). Since \( \im T \) is finite-dimensional (a subspace of \( W \), @thm-subspace-dimension), Rank–Nullity (@thm-rank-nullity) applied to \( S' \) gives
+Consider the restriction \( S' = S|_{\im T} \colon \im T \to U \). For \( \elem{v} \in V \), \( (ST)(\elem{v}) = S(T\elem{v}) = S'(T\elem{v}) \), so \( \im(ST) \subseteq \im S' \); conversely every \( S'\elem{w} \) with \( \elem{w} = T\elem{v} \in \im T \) equals \( (ST)(\elem{v}) \). Hence \( \im(ST) = \im S' \). Since \( \im T \) is finite-dimensional (a subspace of \( W \), @thm-subspace-dimension), Rank–Nullity (@thm-rank-nullity) applied to \( S' \) gives
 \[
 \rank(ST) = \dim \im S' = \dim \im T - \dim \ker S' \le \rank T .
 \]
@@ -217,7 +217,7 @@ Let \( S' = S|_{\im T} \), so that \( \im S' = \im(ST) \) as in the proof of @th
 &\le \rank(ST) + \dim \ker S = \rank(ST) + \dim W - \rank S,
 \end{aligned}
 \]
-where the inequality is @thm-subspace-dimension. Rearranging gives the claim. For matrices, apply it to \( S\y = \A\y \) on \( W = F^n \) and \( T\x = \B\x \) on \( V = F^p \): the matrix of \( ST \) in standard bases is \( \A\B \) by @thm-matrix-of-composition, and ranks of maps and matrices agree by @thm-rank-map-equals-rank-matrix.
+where the inequality is @thm-subspace-dimension. Rearranging gives the claim. For matrices, apply it to \( S\cvec{y} = \A\cvec{y} \) on \( W = F^n \) and \( T\cvec{x} = \B\cvec{x} \) on \( V = F^p \): the matrix of \( ST \) in standard bases is \( \A\B \) by @thm-matrix-of-composition, and ranks of maps and matrices agree by @thm-rank-map-equals-rank-matrix.
 :::
 
 If you worked @exr-rank-nullity-c1, you have seen this proof already; we record the result here as a theorem so that later arguments can cite it. A typical use: if \( \A\B = 0 \) with \( \A \in M_{m \times n}(F) \) and \( \B \in M_{n \times p}(F) \), then \( 0 \ge \rank \A + \rank \B - n \), that is,
@@ -282,7 +282,7 @@ The pivot columns are \( 1 \) and \( 3 \), so \( \rank \A = 2 \), and by @thm-co
 \[
 \A = \begin{pmatrix} 1 & 2 \\ 2 & 5 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} 1 & -1 & 0 & -2 \\ 0 & 0 & 1 & 1 \end{pmatrix}.
 \]
-Check by rows: \( 2(1, -1, 0, -2) + 5(0, 0, 1, 1) = (2, -2, 5, 1) \) and \( (1, -1, 0, -2) + 3(0, 0, 1, 1) = (1, -1, 3, 1) \); row 1 is \( (1, -1, 0, -2) + 2(0, 0, 1, 1) \). Reading columns \( 2 \) and \( 4 \) of \( \R \): \( \a_2 = -\a_1 \) and \( \a_4 = -2\a_1 + \a_3 \). Indeed \( -2(1, 2, 1) + (2, 5, 3) = (0, 1, 1) = \a_4 \).
+Check by rows: \( 2(1, -1, 0, -2) + 5(0, 0, 1, 1) = (2, -2, 5, 1) \) and \( (1, -1, 0, -2) + 3(0, 0, 1, 1) = (1, -1, 3, 1) \); row 1 is \( (1, -1, 0, -2) + 2(0, 0, 1, 1) \). Reading columns \( 2 \) and \( 4 \) of \( \R \): \( \cvec{a}_2 = -\cvec{a}_1 \) and \( \cvec{a}_4 = -2\cvec{a}_1 + \cvec{a}_3 \). Indeed \( -2(1, 2, 1) + (2, 5, 3) = (0, 1, 1) = \cvec{a}_4 \).
 :::
 
 ::: {#exr-rank-factorization-b2}
@@ -292,11 +292,11 @@ Let \( \A = \begin{pmatrix} 1 & -1 & 2 \\ -2 & 2 & -4 \end{pmatrix} \in M_{2 \ti
 :::
 
 ::: {.solution}
-Row 2 is \( -2 \) times row 1, and \( \A \ne 0 \), so \( \rank \A = 1 \). The null space is \( \{ x_1 - x_2 + 2x_3 = 0 \} \); setting the free variables \( x_2, x_3 \) to \( (1, 0) \) and \( (0, 1) \) gives the basis \( \u_2 = (1, 1, 0) \), \( \u_3 = (-2, 0, 1) \). Extend with \( \u_1 = \e_1 \): in \( a\e_1 + b\u_2 + c\u_3 = (a + b - 2c, b, c) = \0 \), the last two entries give \( b = c = 0 \) and then \( a = 0 \), so \( \cB = (\e_1, \u_2, \u_3) \) is a basis of \( \nR^3 \). Its first image is \( \w_1 = \A\e_1 = (1, -2) \), which we extend to the basis \( \cC = ((1, -2), \e_2) \) of \( \nR^2 \) (independent, since \( a(1, -2) + b(0, 1) = (a, -2a + b) = \0 \) forces \( a = b = 0 \)). Then
+Row 2 is \( -2 \) times row 1, and \( \A \ne 0 \), so \( \rank \A = 1 \). The null space is \( \{ x_1 - x_2 + 2x_3 = 0 \} \); setting the free variables \( x_2, x_3 \) to \( (1, 0) \) and \( (0, 1) \) gives the basis \( \cvec{u}_2 = (1, 1, 0) \), \( \cvec{u}_3 = (-2, 0, 1) \). Extend with \( \cvec{u}_1 = \cvec{e}_1 \): in \( a\cvec{e}_1 + b\cvec{u}_2 + c\cvec{u}_3 = (a + b - 2c, b, c) = \cvec{0} \), the last two entries give \( b = c = 0 \) and then \( a = 0 \), so \( \cB = (\cvec{e}_1, \cvec{u}_2, \cvec{u}_3) \) is a basis of \( \nR^3 \). Its first image is \( \cvec{w}_1 = \A\cvec{e}_1 = (1, -2) \), which we extend to the basis \( \cC = ((1, -2), \cvec{e}_2) \) of \( \nR^2 \) (independent, since \( a(1, -2) + b(0, 1) = (a, -2a + b) = \cvec{0} \) forces \( a = b = 0 \)). Then
 \[
 \P = \begin{pmatrix} 1 & 1 & -2 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad \Q = \begin{pmatrix} 1 & 0 \\ -2 & 1 \end{pmatrix}^{-1} = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}.
 \]
-Check: \( \A\P \) has columns \( \A\e_1 = (1, -2) \), \( \A\u_2 = \0 \), \( \A\u_3 = \0 \), and \( \Q(1, -2) = (1, 0) \). So \( \Q\A\P = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \). Both \( \Q \) and \( \P \) are invertible by @thm-change-of-coordinates (c).
+Check: \( \A\P \) has columns \( \A\cvec{e}_1 = (1, -2) \), \( \A\cvec{u}_2 = \cvec{0} \), \( \A\cvec{u}_3 = \cvec{0} \), and \( \Q(1, -2) = (1, 0) \). So \( \Q\A\P = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \). Both \( \Q \) and \( \P \) are invertible by @thm-change-of-coordinates (c).
 :::
 
 ::: {#exr-rank-factorization-b3}
@@ -305,20 +305,20 @@ Check: \( \A\P \) has columns \( \A\e_1 = (1, -2) \), \( \A\u_2 = \0 \), \( \A\u
 Let \( \A \in M_{m \times n}(F) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Use @thm-column-row-factorization to show that if \( \rank \A = 1 \), then \( \A = \x\y\tp \) for some non-zero \( \x \in F^m \) and \( \y \in F^n \).
+1. Use @thm-column-row-factorization to show that if \( \rank \A = 1 \), then \( \A = \cvec{x}\cvec{y}\tp \) for some non-zero \( \cvec{x} \in F^m \) and \( \cvec{y} \in F^n \).
 2. Show that if \( \rank \A = r \ge 1 \), then \( \A \) is a sum of \( r \) matrices of rank \( 1 \), and that it is not a sum of fewer than \( r \) matrices of rank \( 1 \).
 3. Write \( \begin{pmatrix} 1 & 2 & 0 & 3 \\ 2 & 4 & 1 & 4 \\ 3 & 6 & 1 & 7 \end{pmatrix} \) as a sum of two rank-one matrices.
 :::
 :::
 
 ::: {.solution}
-(a) With \( r = 1 \), \( \C \in M_{m \times 1}(F) \) is a single column \( \x \), and \( \R \in M_{1 \times n}(F) \) is a single row, which we write as \( \y\tp \) with \( \y \in F^n \). So \( \A = \x\y\tp \). Both are non-zero: the columns of \( \C \) and the rows of \( \R \) are linearly independent by @thm-column-row-factorization, and a list containing a zero vector is dependent. (This recovers one direction of @exr-rank-c2.)
+(a) With \( r = 1 \), \( \C \in M_{m \times 1}(F) \) is a single column \( \cvec{x} \), and \( \R \in M_{1 \times n}(F) \) is a single row, which we write as \( \cvec{y}\tp \) with \( \cvec{y} \in F^n \). So \( \A = \cvec{x}\cvec{y}\tp \). Both are non-zero: the columns of \( \C \) and the rows of \( \R \) are linearly independent by @thm-column-row-factorization, and a list containing a zero vector is dependent. (This recovers one direction of @exr-rank-c2.)
 
-(b) Write \( \A = \C\R \) with columns \( \c_1, \dots, \c_r \) of \( \C \) and rows \( \r_1, \dots, \r_r \) of \( \R \), and let \( c_{ik} \), \( r_{kl} \) be the entries of \( \C \), \( \R \). The \( m \times n \) matrix \( \c_k\r_k \) has \( (i, l) \)-entry \( c_{ik}r_{kl} \), so by @thm-three-views-of-product (1),
+(b) Write \( \A = \C\R \) with columns \( \cvec{c}_1, \dots, \cvec{c}_r \) of \( \C \) and rows \( \cvec{r}_1, \dots, \cvec{r}_r \) of \( \R \), and let \( c_{ik} \), \( r_{kl} \) be the entries of \( \C \), \( \R \). The \( m \times n \) matrix \( \cvec{c}_k\cvec{r}_k \) has \( (i, l) \)-entry \( c_{ik}r_{kl} \), so by @thm-three-views-of-product (1),
 \[
-(\C\R)_{il} = \sum_{k=1}^{r} c_{ik}r_{kl} = \sum_{k=1}^{r} (\c_k\r_k)_{il}, \qquad\text{that is,}\qquad \A = \c_1\r_1 + \dots + \c_r\r_r .
+(\C\R)_{il} = \sum_{k=1}^{r} c_{ik}r_{kl} = \sum_{k=1}^{r} (\cvec{c}_k\cvec{r}_k)_{il}, \qquad\text{that is,}\qquad \A = \cvec{c}_1\cvec{r}_1 + \dots + \cvec{c}_r\cvec{r}_r .
 \]
-Each \( \c_k\r_k \) has rank \( 1 \) by the \( (\impby) \) direction of @exr-rank-c2, since \( \c_k \ne \0 \) (a column of \( \C \), whose columns are independent) and \( \r_k \ne 0 \) (a row of \( \R \), whose rows are independent). If \( \A = \A_1 + \dots + \A_s \) with each \( \rank \A_i = 1 \), then by @exr-rank-c1 applied repeatedly, \( r = \rank \A \le \rank \A_1 + \dots + \rank \A_s = s \).
+Each \( \cvec{c}_k\cvec{r}_k \) has rank \( 1 \) by the \( (\impby) \) direction of @exr-rank-c2, since \( \cvec{c}_k \ne \cvec{0} \) (a column of \( \C \), whose columns are independent) and \( \cvec{r}_k \ne 0 \) (a row of \( \R \), whose rows are independent). If \( \A = \A_1 + \dots + \A_s \) with each \( \rank \A_i = 1 \), then by @exr-rank-c1 applied repeatedly, \( r = \rank \A \le \rank \A_1 + \dots + \rank \A_s = s \).
 
 (c) By @exm-column-row-factorization, \( \A = \C\R \) with \( \C = \begin{pmatrix} 1 & 0 \\ 2 & 1 \\ 3 & 1 \end{pmatrix} \) and \( \R = \begin{pmatrix} 1 & 2 & 0 & 3 \\ 0 & 0 & 1 & -2 \end{pmatrix} \), so
 \[
@@ -334,10 +334,10 @@ Each \( \c_k\r_k \) has rank \( 1 \) by the \( (\impby) \) direction of @exr-ran
 ::: {#exr-rank-factorization-c1}
 [C1: Frobenius's rank inequality]
 
-Let \( \A \in M_{m \times n}(F) \), \( \B \in M_{n \times p}(F) \) and \( \C \in M_{p \times q}(F) \). Write \( N = \nul(\A) \subseteq F^n \), and let \( S \colon F^n \to F^m \) be \( S\y = \A\y \).
+Let \( \A \in M_{m \times n}(F) \), \( \B \in M_{n \times p}(F) \) and \( \C \in M_{p \times q}(F) \). Write \( N = \nul(\A) \subseteq F^n \), and let \( S \colon F^n \to F^m \) be \( S\cvec{y} = \A\cvec{y} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( \col(\A\B) = \{ \A\y : \y \in \col(\B) \} \), and deduce from Rank–Nullity for \( S|_{\col(\B)} \) that \( \rank(\A\B) = \rank \B - \dim(N \cap \col(\B)) \).
+1. Show that \( \col(\A\B) = \{ \A\cvec{y} : \cvec{y} \in \col(\B) \} \), and deduce from Rank–Nullity for \( S|_{\col(\B)} \) that \( \rank(\A\B) = \rank \B - \dim(N \cap \col(\B)) \).
 2. Show similarly that \( \rank(\A\B\C) = \rank(\B\C) - \dim(N \cap \col(\B\C)) \).
 3. Prove that \( \col(\B\C) \subseteq \col(\B) \), and deduce **Frobenius's inequality**
    \[
@@ -350,14 +350,14 @@ Let \( \A \in M_{m \times n}(F) \), \( \B \in M_{n \times p}(F) \) and \( \C \in
 :::
 
 ::: {.solution}
-(a) By @thm-three-views-of-product, every vector \( \A\B\x \) equals \( \A\y \) with \( \y = \B\x \in \col(\B) \); conversely every \( \y \in \col(\B) \) is \( \B\x \) for some \( \x \), and then \( \A\y = (\A\B)\x \in \col(\A\B) \). So \( \col(\A\B) = \im(S|_{\col(\B)}) \). The kernel of \( S|_{\col(\B)} \) is \( N \cap \col(\B) \), and \( \col(\B) \) is finite-dimensional, so by @thm-rank-nullity,
+(a) By @thm-three-views-of-product, every vector \( \A\B\cvec{x} \) equals \( \A\cvec{y} \) with \( \cvec{y} = \B\cvec{x} \in \col(\B) \); conversely every \( \cvec{y} \in \col(\B) \) is \( \B\cvec{x} \) for some \( \cvec{x} \), and then \( \A\cvec{y} = (\A\B)\cvec{x} \in \col(\A\B) \). So \( \col(\A\B) = \im(S|_{\col(\B)}) \). The kernel of \( S|_{\col(\B)} \) is \( N \cap \col(\B) \), and \( \col(\B) \) is finite-dimensional, so by @thm-rank-nullity,
 \[
 \rank \B = \dim \col(\B) = \rank(\A\B) + \dim(N \cap \col(\B)).
 \]
 
 (b) The same argument with \( \B\C \) in place of \( \B \) gives \( \col(\A\B\C) = \im(S|_{\col(\B\C)}) \), with kernel \( N \cap \col(\B\C) \), so \( \rank(\B\C) = \rank(\A\B\C) + \dim(N \cap \col(\B\C)) \).
 
-(c) Every vector \( \B\C\x = \B(\C\x) \) lies in \( \col(\B) \), so \( \col(\B\C) \subseteq \col(\B) \). Hence \( N \cap \col(\B\C) \subseteq N \cap \col(\B) \), and by @thm-subspace-dimension, \( \dim(N \cap \col(\B\C)) \le \dim(N \cap \col(\B)) \). By (b) and then (a),
+(c) Every vector \( \B\C\cvec{x} = \B(\C\cvec{x}) \) lies in \( \col(\B) \), so \( \col(\B\C) \subseteq \col(\B) \). Hence \( N \cap \col(\B\C) \subseteq N \cap \col(\B) \), and by @thm-subspace-dimension, \( \dim(N \cap \col(\B\C)) \le \dim(N \cap \col(\B)) \). By (b) and then (a),
 \[
 \begin{aligned}
 \rank(\A\B\C) &= \rank(\B\C) - \dim(N \cap \col(\B\C)) \\

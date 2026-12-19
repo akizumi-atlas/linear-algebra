@@ -4,9 +4,9 @@ The matrix \( \mtx{T}{\cB}{\cC} \) of a linear map depends on two choices of bas
 
 ## Change-of-coordinates matrices
 
-Recall the definition of the matrix of a map (@def-matrix-of-linear-map). If \( \cB = (\v_1, \dots, \v_n) \) is a basis of \( V \) and \( \cC \) is a basis of \( W \), then \( \mtx{T}{\cB}{\cC} \) is the matrix whose \( j \)-th column is \( \coord{T\v_j}{\cC} \), and it turns coordinates into coordinates: \( \coord{T\v}{\cC} = \mtx{T}{\cB}{\cC}\coord{\v}{\cB} \) (@thm-matrix-of-map-coordinates).
+Recall the definition of the matrix of a map (@def-matrix-of-linear-map). If \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) is a basis of \( V \) and \( \cC \) is a basis of \( W \), then \( \mtx{T}{\cB}{\cC} \) is the matrix whose \( j \)-th column is \( \coord{T\elem{v}_j}{\cC} \), and it turns coordinates into coordinates: \( \coord{T\elem{v}}{\cC} = \mtx{T}{\cB}{\cC}\coord{\elem{v}}{\cB} \) (@thm-matrix-of-map-coordinates).
 
-Recall the reflection from the previous section (@exm-matrix-of-reflection), which motivates this one. Let \( R \colon \nR^2 \to \nR^2 \) be the reflection across the line \( y = x \), so \( R(x, y) = (y, x) \). In the standard basis \( \cE = (\e_1, \e_2) \), we have \( R\e_1 = \e_2 \) and \( R\e_2 = \e_1 \), so
+Recall the reflection from the previous section (@exm-matrix-of-reflection), which motivates this one. Let \( R \colon \nR^2 \to \nR^2 \) be the reflection across the line \( y = x \), so \( R(x, y) = (y, x) \). In the standard basis \( \cE = (\cvec{e}_1, \cvec{e}_2) \), we have \( R\cvec{e}_1 = \cvec{e}_2 \) and \( R\cvec{e}_2 = \cvec{e}_1 \), so
 \[
 \mtx{R}{\cE}{\cE} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
 \]
@@ -16,36 +16,36 @@ Now use the basis \( \cB = ((1, 1), (1, -1)) \), one vector on the mirror line a
 \]
 The second matrix shows at a glance what \( R \) does: it keeps one direction and flips the other. The two matrices describe the same map, so there must be a rule converting one into the other. The first step is to convert the **coordinates** of a single vector.
 
-Take \( \v = (3, 1) \). Its standard coordinates are \( \coord{\v}{\cE} = (3, 1) \). In the basis \( \cB \), we solve \( a(1, 1) + b(1, -1) = (3, 1) \), which gives \( a = 2 \), \( b = 1 \), so \( \coord{\v}{\cB} = (2, 1) \). The same vector has two different coordinate columns, and we want a matrix that translates between them. Since the identity map \( \id_V \) sends every vector to itself, the matrix of \( \id_V \), with one basis on the input side and the other on the output side, should do exactly this job.
+Take \( \cvec{v} = (3, 1) \). Its standard coordinates are \( \coord{\cvec{v}}{\cE} = (3, 1) \). In the basis \( \cB \), we solve \( a(1, 1) + b(1, -1) = (3, 1) \), which gives \( a = 2 \), \( b = 1 \), so \( \coord{\cvec{v}}{\cB} = (2, 1) \). The same vector has two different coordinate columns, and we want a matrix that translates between them. Since the identity map \( \id_V \) sends every vector to itself, the matrix of \( \id_V \), with one basis on the input side and the other on the output side, should do exactly this job.
 
 *A change-of-coordinates matrix is the matrix of "do nothing", read with one basis on the way in and another on the way out.*
 
 ::: {#def-change-of-coordinates-matrix}
 [Change-of-coordinates matrix]
 
-Let \( V \) be a finite-dimensional vector space over \( F \), and let \( \cB = (\v_1, \dots, \v_n) \) and \( \cC \) be **ordered** bases of \( V \). The **change-of-coordinates matrix from \( \cB \) to \( \cC \)** is the \( n \times n \) matrix
+Let \( V \) be a finite-dimensional vector space over \( F \), and let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) and \( \cC \) be **ordered** bases of \( V \). The **change-of-coordinates matrix from \( \cB \) to \( \cC \)** is the \( n \times n \) matrix
 \[
 \mtx{\id}{\cB}{\cC} \coloneqq \mtx{\id_V}{\cB}{\cC},
 \]
-the matrix of the identity map \( \id_V \colon V \to V \) with respect to the input basis \( \cB \) and the output basis \( \cC \). Its \( j \)-th column is \( \coord{\v_j}{\cC} \).
+the matrix of the identity map \( \id_V \colon V \to V \) with respect to the input basis \( \cB \) and the output basis \( \cC \). Its \( j \)-th column is \( \coord{\elem{v}_j}{\cC} \).
 :::
 
-In words: to build \( \mtx{\id}{\cB}{\cC} \), take the vectors of the **old** basis \( \cB \) one at a time, write each in the **new** basis \( \cC \), and put the coordinate columns side by side. The column description is @def-matrix-of-linear-map with \( T = \id_V \), since \( \id_V(\v_j) = \v_j \). Both bases must be bases of the **same** space \( V \), and both are ordered: reordering either one permutes the columns or the rows.
+In words: to build \( \mtx{\id}{\cB}{\cC} \), take the vectors of the **old** basis \( \cB \) one at a time, write each in the **new** basis \( \cC \), and put the coordinate columns side by side. The column description is @def-matrix-of-linear-map with \( T = \id_V \), since \( \id_V(\elem{v}_j) = \elem{v}_j \). Both bases must be bases of the **same** space \( V \), and both are ordered: reordering either one permutes the columns or the rows.
 
 **Examples.**
 
-- **Into the standard basis of \( F^n \).** If \( \cB = (\b_1, \dots, \b_n) \) is a basis of \( F^n \) and \( \cE \) is the standard basis, then \( \coord{\b_j}{\cE} = \b_j \). So \( \mtx{\id}{\cB}{\cE} \) is the matrix whose columns are the vectors of \( \cB \) themselves. For \( \cB = ((1, 1), (1, -1)) \) in \( \nR^2 \), \( \mtx{\id}{\cB}{\cE} = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \), and indeed \( \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} \) turns \( \coord{\v}{\cB} \) into \( \coord{\v}{\cE} \) for \( \v = (3, 1) \).
-- **Out of the standard basis.** In the other direction, \( \mtx{\id}{\cE}{\cB} \) has columns \( \coord{\e_1}{\cB} \) and \( \coord{\e_2}{\cB} \). Solving \( a(1, 1) + b(1, -1) = (1, 0) \) gives \( a = b = \frac12 \), and solving for \( (0, 1) \) gives \( a = \frac12 \), \( b = -\frac12 \). So \( \mtx{\id}{\cE}{\cB} = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \). This is the inverse of the previous matrix, which the next theorem explains.
+- **Into the standard basis of \( F^n \).** If \( \cB = (\cvec{b}_1, \dots, \cvec{b}_n) \) is a basis of \( F^n \) and \( \cE \) is the standard basis, then \( \coord{\cvec{b}_j}{\cE} = \cvec{b}_j \). So \( \mtx{\id}{\cB}{\cE} \) is the matrix whose columns are the vectors of \( \cB \) themselves. For \( \cB = ((1, 1), (1, -1)) \) in \( \nR^2 \), \( \mtx{\id}{\cB}{\cE} = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \), and indeed \( \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} \) turns \( \coord{\cvec{v}}{\cB} \) into \( \coord{\cvec{v}}{\cE} \) for \( \cvec{v} = (3, 1) \).
+- **Out of the standard basis.** In the other direction, \( \mtx{\id}{\cE}{\cB} \) has columns \( \coord{\cvec{e}_1}{\cB} \) and \( \coord{\cvec{e}_2}{\cB} \). Solving \( a(1, 1) + b(1, -1) = (1, 0) \) gives \( a = b = \frac12 \), and solving for \( (0, 1) \) gives \( a = \frac12 \), \( b = -\frac12 \). So \( \mtx{\id}{\cE}{\cB} = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \). This is the inverse of the previous matrix, which the next theorem explains.
 - **Polynomials.** In \( F[x]_{\le 2} \), let \( \cB = (1, x, x^2) \) and \( \cC = (1, x - 1, (x - 1)^2) \). Expanding \( (x - 1)^2 = 1 - 2x + x^2 \), the vectors of \( \cC \) have \( \cB \)-coordinates \( (1, 0, 0) \), \( (-1, 1, 0) \) and \( (1, -2, 1) \), so
   \[
   \mtx{\id}{\cC}{\cB} = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}.
   \]
-- **Degenerate case.** If \( \cC = \cB \), then \( \coord{\v_j}{\cB} = \e_j \), so \( \mtx{\id}{\cB}{\cB} = \I_n \). Changing nothing is recorded by the identity matrix, as it should be.
+- **Degenerate case.** If \( \cC = \cB \), then \( \coord{\elem{v}_j}{\cB} = \cvec{e}_j \), so \( \mtx{\id}{\cB}{\cB} = \I_n \). Changing nothing is recorded by the identity matrix, as it should be.
 
 **Non-example by minimal change.** Replace the basis \( ((1, 1), (1, -1)) \) by the list \( \cL = ((1, 1), (2, 2)) \). We can still write the matrix with these vectors as columns, but \( \cL \) is not a basis, so "coordinates with respect to \( \cL \)" are not defined: \( (2, 2) = 2(1, 1) + 0(2, 2) = 0(1, 1) + 1(2, 2) \) has two coordinate columns, and \( (1, 0) \) has none. The clause that fails is "\( \cB \) is a basis", which @def-coordinates needs for coordinates to exist and be unique.
 
 ::: {.warning}
-**Watch the direction.** The columns of \( \mtx{\id}{\cB}{\cC} \) are the **\( \cB \)-vectors written in \( \cC \)**, and the matrix turns \( \cB \)-coordinates into \( \cC \)-coordinates. Using it the other way gives nonsense. With \( \cB = ((1, 1), (1, -1)) \), the matrix \( \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \mtx{\id}{\cB}{\cE} \) applied to \( \coord{\v}{\cE} = (3, 1) \) gives \( (4, 2) \), which is **not** \( \coord{\v}{\cB} = (2, 1) \). A reliable test: the first column must be the first **input** basis vector written in the **output** basis. Here \( (1, 1) = 1 \cdot \e_1 + 1 \cdot \e_2 \), so the column \( (1, 1) \) belongs to \( \mtx{\id}{\cB}{\cE} \), which accepts \( \cB \)-coordinates.
+**Watch the direction.** The columns of \( \mtx{\id}{\cB}{\cC} \) are the **\( \cB \)-vectors written in \( \cC \)**, and the matrix turns \( \cB \)-coordinates into \( \cC \)-coordinates. Using it the other way gives nonsense. With \( \cB = ((1, 1), (1, -1)) \), the matrix \( \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \mtx{\id}{\cB}{\cE} \) applied to \( \coord{\cvec{v}}{\cE} = (3, 1) \) gives \( (4, 2) \), which is **not** \( \coord{\cvec{v}}{\cB} = (2, 1) \). A reliable test: the first column must be the first **input** basis vector written in the **output** basis. Here \( (1, 1) = 1 \cdot \cvec{e}_1 + 1 \cdot \cvec{e}_2 \), so the column \( (1, 1) \) belongs to \( \mtx{\id}{\cB}{\cE} \), which accepts \( \cB \)-coordinates.
 :::
 
 The examples suggest three facts: the matrix converts coordinates, converting twice multiplies the matrices, and converting back inverts the matrix. All three follow from results about matrices of maps, applied to the identity.
@@ -56,18 +56,18 @@ The examples suggest three facts: the matrix converts coordinates, converting tw
 Let \( V \) be a vector space of dimension \( n \), and let \( \cB \), \( \cC \), \( \cD \) be bases of \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For every \( \v \in V \), \( \coord{\v}{\cC} = \mtx{\id}{\cB}{\cC}\coord{\v}{\cB} \). Moreover, \( \mtx{\id}{\cB}{\cC} \) is the **only** matrix \( M \in M_n(F) \) with \( \coord{\v}{\cC} = M\coord{\v}{\cB} \) for every \( \v \in V \).
+1. For every \( \elem{v} \in V \), \( \coord{\elem{v}}{\cC} = \mtx{\id}{\cB}{\cC}\coord{\elem{v}}{\cB} \). Moreover, \( \mtx{\id}{\cB}{\cC} \) is the **only** matrix \( M \in M_n(F) \) with \( \coord{\elem{v}}{\cC} = M\coord{\elem{v}}{\cB} \) for every \( \elem{v} \in V \).
 2. \( \mtx{\id}{\cB}{\cD} = \mtx{\id}{\cC}{\cD}\mtx{\id}{\cB}{\cC} \).
 3. \( \mtx{\id}{\cB}{\cC} \) is invertible, and \( \big(\mtx{\id}{\cB}{\cC}\big)^{-1} = \mtx{\id}{\cC}{\cB} \).
 :::
 :::
 
 ::: {.proof}
-(a) Apply @thm-matrix-of-map-coordinates, including its uniqueness clause, to \( \id_V \) with input basis \( \cB \) and output basis \( \cC \): since \( \id_V(\v) = \v \), it says \( \coord{\v}{\cC} = \mtx{\id}{\cB}{\cC}\coord{\v}{\cB} \) for every \( \v \), and that no other matrix has this property.
+(a) Apply @thm-matrix-of-map-coordinates, including its uniqueness clause, to \( \id_V \) with input basis \( \cB \) and output basis \( \cC \): since \( \id_V(\elem{v}) = \elem{v} \), it says \( \coord{\elem{v}}{\cC} = \mtx{\id}{\cB}{\cC}\coord{\elem{v}}{\cB} \) for every \( \elem{v} \), and that no other matrix has this property.
 
 (b) Since \( \id_V = \id_V \circ \id_V \), @thm-matrix-of-composition, with \( \cB \) on the input, \( \cC \) in the middle and \( \cD \) on the output, gives \( \mtx{\id}{\cB}{\cD} = \mtx{\id}{\cC}{\cD}\mtx{\id}{\cB}{\cC} \).
 
-(c) Taking \( \cD = \cB \) in (b) gives \( \mtx{\id}{\cC}{\cB}\mtx{\id}{\cB}{\cC} = \mtx{\id}{\cB}{\cB} = \I_n \), where the last equality holds because, writing \( \cB = (\v_1, \dots, \v_n) \), the \( j \)-th column of \( \mtx{\id}{\cB}{\cB} \) is \( \coord{\v_j}{\cB} = \e_j \). Swapping the roles of \( \cB \) and \( \cC \) gives \( \mtx{\id}{\cB}{\cC}\mtx{\id}{\cC}{\cB} = \I_n \). By @def-invertible-matrix, \( \mtx{\id}{\cB}{\cC} \) is invertible with inverse \( \mtx{\id}{\cC}{\cB} \).
+(c) Taking \( \cD = \cB \) in (b) gives \( \mtx{\id}{\cC}{\cB}\mtx{\id}{\cB}{\cC} = \mtx{\id}{\cB}{\cB} = \I_n \), where the last equality holds because, writing \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \), the \( j \)-th column of \( \mtx{\id}{\cB}{\cB} \) is \( \coord{\elem{v}_j}{\cB} = \cvec{e}_j \). Swapping the roles of \( \cB \) and \( \cC \) gives \( \mtx{\id}{\cB}{\cC}\mtx{\id}{\cC}{\cB} = \I_n \). By @def-invertible-matrix, \( \mtx{\id}{\cB}{\cC} \) is invertible with inverse \( \mtx{\id}{\cC}{\cB} \).
 :::
 
 So every change-of-coordinates matrix is invertible. The converse is also true, and it will matter when we compare matrices: every invertible matrix is a change-of-coordinates matrix, for a suitable new basis.
@@ -75,19 +75,19 @@ So every change-of-coordinates matrix is invertible. The converse is also true, 
 ::: {#prp-invertible-matrix-change-of-basis}
 [Invertible matrices are changes of basis]
 
-Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \), and let \( \P = (p_{ij}) \in M_n(F) \) be invertible. Put
+Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of \( V \), and let \( \P = (p_{ij}) \in M_n(F) \) be invertible. Put
 \[
-\v_j' \coloneqq p_{1j}\v_1 + p_{2j}\v_2 + \dots + p_{nj}\v_n \qquad (j = 1, \dots, n).
+\elem{v}_j' \coloneqq p_{1j}\elem{v}_1 + p_{2j}\elem{v}_2 + \dots + p_{nj}\elem{v}_n \qquad (j = 1, \dots, n).
 \]
-Then \( \cB' = (\v_1', \dots, \v_n') \) is a basis of \( V \), and \( \mtx{\id}{\cB'}{\cB} = \P \).
+Then \( \cB' = (\elem{v}_1', \dots, \elem{v}_n') \) is a basis of \( V \), and \( \mtx{\id}{\cB'}{\cB} = \P \).
 :::
 
 ::: {.proof}
-By @def-coordinates, \( \coord{\v_j'}{\cB} \) is the \( j \)-th column \( \p_j \) of \( \P \). Let \( c_1, \dots, c_n \in F \) satisfy \( c_1\v_1' + \dots + c_n\v_n' = \0 \). Taking \( \cB \)-coordinates and using @thm-coordinates-linear,
+By @def-coordinates, \( \coord{\elem{v}_j'}{\cB} \) is the \( j \)-th column \( \cvec{p}_j \) of \( \P \). Let \( c_1, \dots, c_n \in F \) satisfy \( c_1\elem{v}_1' + \dots + c_n\elem{v}_n' = \elem{0} \). Taking \( \cB \)-coordinates and using @thm-coordinates-linear,
 \[
-c_1\p_1 + \dots + c_n\p_n = \coord{\0}{\cB} = \0,
+c_1\cvec{p}_1 + \dots + c_n\cvec{p}_n = \coord{\elem{0}}{\cB} = \cvec{0},
 \]
-that is, \( \P\c = \0 \) with \( \c = (c_1, \dots, c_n) \), by @thm-matrix-times-vector-columns. Since \( \P \) is invertible, @thm-invertible-tfae ((a) \( \imp \) (b)) gives \( \c = \0 \). So \( \cB' \) is linearly independent. It has length \( n = \dim V \), hence it is a basis by @thm-right-size-basis (a). Finally, the \( j \)-th column of \( \mtx{\id}{\cB'}{\cB} \) is \( \coord{\v_j'}{\cB} = \p_j \), so \( \mtx{\id}{\cB'}{\cB} = \P \).
+that is, \( \P\cvec{c} = \cvec{0} \) with \( \cvec{c} = (c_1, \dots, c_n) \), by @thm-matrix-times-vector-columns. Since \( \P \) is invertible, @thm-invertible-tfae ((a) \( \imp \) (b)) gives \( \cvec{c} = \cvec{0} \). So \( \cB' \) is linearly independent. It has length \( n = \dim V \), hence it is a basis by @thm-right-size-basis (a). Finally, the \( j \)-th column of \( \mtx{\id}{\cB'}{\cB} \) is \( \coord{\elem{v}_j'}{\cB} = \cvec{p}_j \), so \( \mtx{\id}{\cB'}{\cB} = \P \).
 :::
 
 ::: {#exm-change-of-coordinates-polynomials}
@@ -188,7 +188,7 @@ Let \( D \colon \nR[x]_{\le 2} \to \nR[x]_{\le 2} \) be differentiation, \( \cB 
 :::
 
 ::: {.solution}
-In \( \cB \), \( D(1) = 0 \), \( D(x) = 1 \) and \( D(x^2) = 2x \), so \( \A = \mtx{D}{\cB}{\cB} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix} \). The vectors of \( \cB' \) have \( \cB \)-coordinates \( \e_1 \), \( \e_2 \), \( \frac12\e_3 \), so \( \P = \mtx{\id}{\cB'}{\cB} = \diag(1, 1, \tfrac12) \) and \( \P^{-1} = \diag(1, 1, 2) \). Multiplying a matrix on the left by a diagonal matrix scales its rows, and on the right scales its columns, so
+In \( \cB \), \( D(1) = 0 \), \( D(x) = 1 \) and \( D(x^2) = 2x \), so \( \A = \mtx{D}{\cB}{\cB} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix} \). The vectors of \( \cB' \) have \( \cB \)-coordinates \( \cvec{e}_1 \), \( \cvec{e}_2 \), \( \frac12\cvec{e}_3 \), so \( \P = \mtx{\id}{\cB'}{\cB} = \diag(1, 1, \tfrac12) \) and \( \P^{-1} = \diag(1, 1, 2) \). Multiplying a matrix on the left by a diagonal matrix scales its rows, and on the right scales its columns, so
 \[
 \P^{-1}\A\P = \begin{pmatrix} 0 & 1 \cdot 1 \cdot 1 & 0 \\ 0 & 0 & 1 \cdot 2 \cdot \tfrac12 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}.
 \]
@@ -224,7 +224,7 @@ In words: the **same** \( \P \) appears on both sides, once inverted. By @exm-si
 
 - **The reflection.** \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \sim \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \), by @exm-reflection-diagonal-basis.
 - **A triangular matrix.** \( \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} \sim \diag(1, 3) \), as computed in @exm-similarity with \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \).
-- **Reordering a basis.** \( \diag(1, 2) \sim \diag(2, 1) \): with \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \P^{-1} \), we get \( \P^{-1}\diag(1, 2)\P = \diag(2, 1) \). This is the operator with matrix \( \diag(1, 2) \) in \( (\v_1, \v_2) \), read in the reordered basis \( (\v_2, \v_1) \).
+- **Reordering a basis.** \( \diag(1, 2) \sim \diag(2, 1) \): with \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \P^{-1} \), we get \( \P^{-1}\diag(1, 2)\P = \diag(2, 1) \). This is the operator with matrix \( \diag(1, 2) \) in \( (\elem{v}_1, \elem{v}_2) \), read in the reordered basis \( (\elem{v}_2, \elem{v}_1) \).
 - **Degenerate case: scalar matrices.** For \( c \in F \), \( \P^{-1}(c\I_n)\P = c\P^{-1}\P = c\I_n \) for every invertible \( \P \). So \( c\I_n \) is similar only to itself. In particular \( \I_n \) and the zero matrix are alone in their classes: the identity operator looks like \( \I_n \) in **every** basis.
 
 **Non-example by minimal change.** Allow two different invertible matrices, \( \B = \Q\A\P \). With \( \A = \I_2 \), \( \Q = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) and \( \P = \I_2 \), we get \( \B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \ne \I_2 \). So \( \B = \Q\A\P \) holds, but \( \B \) is not similar to \( \I_2 \), which is similar only to itself. The clause that failed is "the **same** \( \P \) on both sides, once inverted". The relaxed relation is also useful; it is the subject of the next section.
@@ -239,7 +239,7 @@ Let \( \A, \B \in M_n(F) \).
 ::: {.enumerate options="label=(\alph*)"}
 1. If \( V \) is a vector space of dimension \( n \), \( T \in \Lin{V} \), and \( \cB, \cC \) are bases of \( V \), then \( \mtx{T}{\cB}{\cB} \sim \mtx{T}{\cC}{\cC} \).
 2. Conversely, suppose \( \A \sim \B \). Let \( V \) be any vector space of dimension \( n \) with a basis \( \cB \), and let \( T \in \Lin{V} \) be an operator with \( \mtx{T}{\cB}{\cB} = \A \). Then there is a basis \( \cC \) of \( V \) with \( \mtx{T}{\cC}{\cC} = \B \).
-3. Such an operator \( T \) in (b) always exists. In particular, \( \A \sim \B \) if and only if \( \A \) and \( \B \) are the matrices of the operator \( \x \mapsto \A\x \) on \( F^n \) in the standard basis and in some basis of \( F^n \), respectively.
+3. Such an operator \( T \) in (b) always exists. In particular, \( \A \sim \B \) if and only if \( \A \) and \( \B \) are the matrices of the operator \( \cvec{x} \mapsto \A\cvec{x} \) on \( F^n \) in the standard basis and in some basis of \( F^n \), respectively.
 :::
 :::
 
@@ -248,10 +248,10 @@ Let \( \A, \B \in M_n(F) \).
 
 (b) Suppose \( \B = \P^{-1}\A\P \) with \( \P \) invertible. By @prp-invertible-matrix-change-of-basis, there is a basis \( \cC \) of \( V \) with \( \mtx{\id}{\cC}{\cB} = \P \). By @thm-change-of-basis-maps, \( \mtx{T}{\cC}{\cC} = \P^{-1}\mtx{T}{\cB}{\cB}\P = \P^{-1}\A\P = \B \).
 
-(c) Write \( \cB = (\v_1, \dots, \v_n) \). By @thm-linear-transform-basis, there is a linear map \( T \colon V \to V \) with \( T\v_j = a_{1j}\v_1 + \dots + a_{nj}\v_n \) for each \( j \). The \( j \)-th column of \( \mtx{T}{\cB}{\cB} \) is \( \coord{T\v_j}{\cB} \), which is the \( j \)-th column of \( \A \); so \( \mtx{T}{\cB}{\cB} = \A \). For \( V = F^n \) with the standard basis \( \cE \), the operator \( \x \mapsto \A\x \) works, since \( \A\e_j \) is the \( j \)-th column of \( \A \) (@thm-matrix-times-vector-columns). The last statement now follows from (a) and (b).
+(c) Write \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \). By @thm-linear-transform-basis, there is a linear map \( T \colon V \to V \) with \( T\elem{v}_j = a_{1j}\elem{v}_1 + \dots + a_{nj}\elem{v}_n \) for each \( j \). The \( j \)-th column of \( \mtx{T}{\cB}{\cB} \) is \( \coord{T\elem{v}_j}{\cB} \), which is the \( j \)-th column of \( \A \); so \( \mtx{T}{\cB}{\cB} = \A \). For \( V = F^n \) with the standard basis \( \cE \), the operator \( \cvec{x} \mapsto \A\cvec{x} \) works, since \( \A\cvec{e}_j \) is the \( j \)-th column of \( \A \) (@thm-matrix-times-vector-columns). The last statement now follows from (a) and (b).
 :::
 
-This is the promise of Chapter 0 kept: similar matrices describe the same operator in two coordinate systems. So a question of the form "are \( \A \) and \( \B \) similar?" is really the question "is there a basis in which the operator \( \x \mapsto \A\x \) has matrix \( \B \)?". Deciding it is one of the central problems of the book, and it will take until Chapter 10 to answer it in general.
+This is the promise of Chapter 0 kept: similar matrices describe the same operator in two coordinate systems. So a question of the form "are \( \A \) and \( \B \) similar?" is really the question "is there a basis in which the operator \( \cvec{x} \mapsto \A\cvec{x} \) has matrix \( \B \)?". Deciding it is one of the central problems of the book, and it will take until Chapter 10 to answer it in general.
 
 ## Similarity invariants
 
@@ -315,7 +315,7 @@ The first pair is similar: with \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmat
 
 ## A basis adapted to the operator
 
-The reflection became diagonal once we chose one basis vector the map keeps and one it flips. The same idea works whenever a map is simple on two complementary pieces of the space. For a map of rank \( 1 \) on \( \nR^2 \), the natural pieces are the image and the kernel, provided they are two different lines. (They need not be: for \( \x \mapsto \N\x \) with \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), both are \( \Span(\e_1) \), and @exr-change-of-basis-c3 shows what to do instead.)
+The reflection became diagonal once we chose one basis vector the map keeps and one it flips. The same idea works whenever a map is simple on two complementary pieces of the space. For a map of rank \( 1 \) on \( \nR^2 \), the natural pieces are the image and the kernel, provided they are two different lines. (They need not be: for \( \cvec{x} \mapsto \N\cvec{x} \) with \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), both are \( \Span(\cvec{e}_1) \), and @exr-change-of-basis-c3 shows what to do instead.)
 
 ::: {#exm-projection-adapted-basis}
 [Making a matrix diagonal with a well-chosen basis]
@@ -326,7 +326,7 @@ Let \( T \colon \nR^2 \to \nR^2 \), \( T(x, y) = (2x - y,\ 2x - y) \). Find a ba
 ::: {.solution}
 In the standard basis \( \A = \mtx{T}{\cE}{\cE} = \begin{pmatrix} 2 & -1 \\ 2 & -1 \end{pmatrix} \).
 
-Both entries of \( T(x, y) \) are equal, so \( \im T \subseteq \Span((1, 1)) \), and \( T(1, 1) = (1, 1) \) shows \( \im T = \Span((1, 1)) \). The kernel is \( \{ (x, y) : y = 2x \} = \Span((1, 2)) \). So \( T \) fixes \( (1, 1) \) and kills \( (1, 2) \). These two vectors are not multiples of each other, so \( \cB = ((1, 1), (1, 2)) \) is independent, and it is a basis of \( \nR^2 \) by @thm-right-size-basis. Since \( T(1, 1) = 1 \cdot (1, 1) + 0 \cdot (1, 2) \) and \( T(1, 2) = \0 \),
+Both entries of \( T(x, y) \) are equal, so \( \im T \subseteq \Span((1, 1)) \), and \( T(1, 1) = (1, 1) \) shows \( \im T = \Span((1, 1)) \). The kernel is \( \{ (x, y) : y = 2x \} = \Span((1, 2)) \). So \( T \) fixes \( (1, 1) \) and kills \( (1, 2) \). These two vectors are not multiples of each other, so \( \cB = ((1, 1), (1, 2)) \) is independent, and it is a basis of \( \nR^2 \) by @thm-right-size-basis. Since \( T(1, 1) = 1 \cdot (1, 1) + 0 \cdot (1, 2) \) and \( T(1, 2) = \cvec{0} \),
 \[
 \mtx{T}{\cB}{\cB} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}.
 \]
@@ -357,7 +357,7 @@ The basis in this example consisted of vectors that \( T \) sends to multiples o
 :::
 
 ::: {.solution}
-(a) For bases \( \cB = (\v_1, \dots, \v_n) \) and \( \cC \) of \( V \), \( \mtx{\id}{\cB}{\cC} \) is the matrix of \( \id_V \) with input basis \( \cB \) and output basis \( \cC \) (@def-change-of-coordinates-matrix). Its \( j \)-th column is \( \coord{\v_j}{\cC} \).
+(a) For bases \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) and \( \cC \) of \( V \), \( \mtx{\id}{\cB}{\cC} \) is the matrix of \( \id_V \) with input basis \( \cB \) and output basis \( \cC \) (@def-change-of-coordinates-matrix). Its \( j \)-th column is \( \coord{\elem{v}_j}{\cC} \).
 
 (b) \( \mtx{T}{\cB'}{\cB'} = \P^{-1}\mtx{T}{\cB}{\cB}\P \) with \( \P = \mtx{\id}{\cB'}{\cB} \), whose columns are the \( \cB \)-coordinates of the vectors of \( \cB' \) (@thm-change-of-basis-maps).
 
@@ -376,7 +376,7 @@ The basis in this example consisted of vectors that \( T \) sends to multiples o
 [B1: Change-of-coordinates matrices]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. In \( \nR^2 \), let \( \cB = ((1, 2), (3, 5)) \) and \( \cC = ((1, 1), (1, 2)) \). Find \( \mtx{\id}{\cB}{\cC} \). If \( \coord{\v}{\cB} = (1, -1) \), find \( \coord{\v}{\cC} \), and check your answer by computing \( \v \) both ways.
+1. In \( \nR^2 \), let \( \cB = ((1, 2), (3, 5)) \) and \( \cC = ((1, 1), (1, 2)) \). Find \( \mtx{\id}{\cB}{\cC} \). If \( \coord{\cvec{v}}{\cB} = (1, -1) \), find \( \coord{\cvec{v}}{\cC} \), and check your answer by computing \( \cvec{v} \) both ways.
 2. In \( \nR[x]_{\le 2} \), let \( \cB = (1, x, x^2) \) and \( \cC = (1, 1 + x, 1 + x + x^2) \). Find \( \mtx{\id}{\cC}{\cB} \) and \( \mtx{\id}{\cB}{\cC} \). Hence find the \( \cC \)-coordinates of \( 3 - x + 2x^2 \).
 :::
 :::
@@ -384,9 +384,9 @@ The basis in this example consisted of vectors that \( T \) sends to multiples o
 ::: {.solution}
 (a) The columns are the \( \cC \)-coordinates of \( (1, 2) \) and \( (3, 5) \). Solving \( a(1, 1) + b(1, 2) = (1, 2) \) gives \( a + b = 1 \), \( a + 2b = 2 \), so \( b = 1 \), \( a = 0 \). Solving \( a(1, 1) + b(1, 2) = (3, 5) \) gives \( b = 2 \), \( a = 1 \). Hence
 \[
-\mtx{\id}{\cB}{\cC} = \begin{pmatrix} 0 & 1 \\ 1 & 2 \end{pmatrix}, \qquad \coord{\v}{\cC} = \begin{pmatrix} 0 & 1 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} -1 \\ -1 \end{pmatrix}
+\mtx{\id}{\cB}{\cC} = \begin{pmatrix} 0 & 1 \\ 1 & 2 \end{pmatrix}, \qquad \coord{\cvec{v}}{\cC} = \begin{pmatrix} 0 & 1 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} -1 \\ -1 \end{pmatrix}
 \]
-by @thm-change-of-coordinates (a). Check: from \( \cB \), \( \v = (1, 2) - (3, 5) = (-2, -3) \); from \( \cC \), \( \v = -(1, 1) - (1, 2) = (-2, -3) \).
+by @thm-change-of-coordinates (a). Check: from \( \cB \), \( \cvec{v} = (1, 2) - (3, 5) = (-2, -3) \); from \( \cC \), \( \cvec{v} = -(1, 1) - (1, 2) = (-2, -3) \).
 
 (b) The vectors of \( \cC \) have \( \cB \)-coordinates \( (1, 0, 0) \), \( (1, 1, 0) \), \( (1, 1, 1) \), so \( \mtx{\id}{\cC}{\cB} = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix} \). For the other direction, write the vectors of \( \cB \) in \( \cC \): \( 1 = 1 \), \( x = (1 + x) - 1 \), \( x^2 = (1 + x + x^2) - (1 + x) \). So
 \[
@@ -439,7 +439,7 @@ Determine which of the following pairs of real matrices are similar. Justify you
 
 (b) Not similar: the ranks are \( 1 \) and \( 0 \), contradicting @prp-similarity-invariants (a).
 
-(c) Similar. Let \( \A \) be the first matrix. We look for a basis in which \( \x \mapsto \A\x \) is diagonal: \( \A\e_1 = \e_1 \), and \( \A(1, 1) = (2, 2) = 2(1, 1) \). With \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \), \( \P^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} \) and
+(c) Similar. Let \( \A \) be the first matrix. We look for a basis in which \( \cvec{x} \mapsto \A\cvec{x} \) is diagonal: \( \A\cvec{e}_1 = \cvec{e}_1 \), and \( \A(1, 1) = (2, 2) = 2(1, 1) \). With \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \), \( \P^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} \) and
 \[
 \P^{-1}\A\P = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}.
 \]
@@ -462,7 +462,7 @@ Let \( n \ge 1 \) and \( \A \in M_n(F) \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \A \) is similar only to itself if and only if \( \A = c\I_n \) for some \( c \in F \).
-2. Show that \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \N\tp = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \) are similar, and explain the answer in terms of the operator \( \x \mapsto \N\x \) and a reordered basis.
+2. Show that \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \N\tp = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \) are similar, and explain the answer in terms of the operator \( \cvec{x} \mapsto \N\cvec{x} \) and a reordered basis.
 :::
 
 *Hint: for (a), use the invertible matrices \( \I_n + \E_{ij} \) with \( i \ne j \).*
@@ -477,7 +477,7 @@ Let \( n \ge 1 \) and \( \A \in M_n(F) \).
 \]
 Taking \( l = j \) and \( k \ne i \) gives \( a_{ki} = 0 \). Taking \( k = i \) and \( l = j \) gives \( a_{ii} = a_{jj} \). Since \( i \ne j \) were arbitrary (and every index \( i \) has some \( j \ne i \) because \( n \ge 2 \)), all off-diagonal entries of \( \A \) vanish and all diagonal entries are equal to \( c = a_{11} \). Hence \( \A = c\I_n \).
 
-(b) Let \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \), so \( \P^{-1} = \P \). Then \( \N\P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \P^{-1}\N\P = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \N\tp \). In terms of operators: \( T\x = \N\x \) has \( T\e_1 = \0 \) and \( T\e_2 = \e_1 \). In the reordered basis \( \cB = (\e_2, \e_1) \), the first basis vector goes to the second and the second goes to \( \0 \), so \( \mtx{T}{\cB}{\cB} = \N\tp \). The same operator has both matrices, as @thm-similar-iff-same-operator predicts.
+(b) Let \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \), so \( \P^{-1} = \P \). Then \( \N\P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \P^{-1}\N\P = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \N\tp \). In terms of operators: \( T\cvec{x} = \N\cvec{x} \) has \( T\cvec{e}_1 = \cvec{0} \) and \( T\cvec{e}_2 = \cvec{e}_1 \). In the reordered basis \( \cB = (\cvec{e}_2, \cvec{e}_1) \), the first basis vector goes to the second and the second goes to \( \cvec{0} \), so \( \mtx{T}{\cB}{\cB} = \N\tp \). The same operator has both matrices, as @thm-similar-iff-same-operator predicts.
 :::
 
 ::: {#exr-change-of-basis-c2}
@@ -500,19 +500,19 @@ Let \( \A, \B \in M_n(F) \).
 ::: {#exr-change-of-basis-c3}
 [C3: Every non-zero \( 2 \times 2 \) matrix with square zero]
 
-Let \( \N \in M_2(F) \) with \( \N \ne 0 \) and \( \N^2 = 0 \), and let \( T \colon F^2 \to F^2 \), \( T\x = \N\x \).
+Let \( \N \in M_2(F) \) with \( \N \ne 0 \) and \( \N^2 = 0 \), and let \( T \colon F^2 \to F^2 \), \( T\cvec{x} = \N\cvec{x} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Explain why there is \( \v \in F^2 \) with \( \N\v \ne \0 \), and show that \( \cB = (\N\v, \v) \) is a basis of \( F^2 \).
+1. Explain why there is \( \cvec{v} \in F^2 \) with \( \N\cvec{v} \ne \cvec{0} \), and show that \( \cB = (\N\cvec{v}, \cvec{v}) \) is a basis of \( F^2 \).
 2. Compute \( \mtx{T}{\cB}{\cB} \), and deduce that \( \N \sim \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \).
 3. Hence show that \( \begin{pmatrix} 2 & -4 \\ 1 & -2 \end{pmatrix} \sim \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) in \( M_2(\nR) \), with an explicit \( \P \).
 :::
 :::
 
 ::: {.solution}
-(a) Since \( \N \ne 0 \), some column \( \N\e_j \) is non-zero (@thm-matrix-times-vector-columns); take \( \v = \e_j \). Let \( a\N\v + b\v = \0 \). Multiplying by \( \N \) and using \( \N^2 = 0 \) gives \( b\N\v = \0 \), so \( b = 0 \) because \( \N\v \ne \0 \) (@thm-zero-product). Then \( a\N\v = \0 \) forces \( a = 0 \) for the same reason. So \( \cB \) is linearly independent of length \( 2 = \dim F^2 \), hence a basis by @thm-right-size-basis.
+(a) Since \( \N \ne 0 \), some column \( \N\cvec{e}_j \) is non-zero (@thm-matrix-times-vector-columns); take \( \cvec{v} = \cvec{e}_j \). Let \( a\N\cvec{v} + b\cvec{v} = \cvec{0} \). Multiplying by \( \N \) and using \( \N^2 = 0 \) gives \( b\N\cvec{v} = \cvec{0} \), so \( b = 0 \) because \( \N\cvec{v} \ne \cvec{0} \) (@thm-zero-product). Then \( a\N\cvec{v} = \cvec{0} \) forces \( a = 0 \) for the same reason. So \( \cB \) is linearly independent of length \( 2 = \dim F^2 \), hence a basis by @thm-right-size-basis.
 
-(b) \( T(\N\v) = \N^2\v = \0 \) and \( T\v = \N\v = 1 \cdot \N\v + 0 \cdot \v \). The columns of \( \mtx{T}{\cB}{\cB} \) are therefore \( (0, 0) \) and \( (1, 0) \), so \( \mtx{T}{\cB}{\cB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Also \( \mtx{T}{\cE}{\cE} = \N \). By @thm-similar-iff-same-operator (a), \( \N \sim \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \).
+(b) \( T(\N\cvec{v}) = \N^2\cvec{v} = \cvec{0} \) and \( T\cvec{v} = \N\cvec{v} = 1 \cdot \N\cvec{v} + 0 \cdot \cvec{v} \). The columns of \( \mtx{T}{\cB}{\cB} \) are therefore \( (0, 0) \) and \( (1, 0) \), so \( \mtx{T}{\cB}{\cB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Also \( \mtx{T}{\cE}{\cE} = \N \). By @thm-similar-iff-same-operator (a), \( \N \sim \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \).
 
-(c) Let \( \N = \begin{pmatrix} 2 & -4 \\ 1 & -2 \end{pmatrix} \). Then \( \N^2 = \begin{pmatrix} 4 - 4 & -8 + 8 \\ 2 - 2 & -4 + 4 \end{pmatrix} = 0 \) and \( \N \ne 0 \). Take \( \v = \e_1 \), so \( \N\v = (2, 1) \), and \( \cB = ((2, 1), (1, 0)) \). By @thm-change-of-basis-maps, \( \P = \mtx{\id}{\cB}{\cE} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix} \) satisfies \( \P^{-1}\N\P = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Check: \( \P^{-1} = \begin{pmatrix} 0 & 1 \\ 1 & -2 \end{pmatrix} \) by @thm-two-by-two-inverse (here \( ad - bc = -1 \)), \( \N\P = \begin{pmatrix} 0 & 2 \\ 0 & 1 \end{pmatrix} \), and \( \P^{-1}\N\P = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \).
+(c) Let \( \N = \begin{pmatrix} 2 & -4 \\ 1 & -2 \end{pmatrix} \). Then \( \N^2 = \begin{pmatrix} 4 - 4 & -8 + 8 \\ 2 - 2 & -4 + 4 \end{pmatrix} = 0 \) and \( \N \ne 0 \). Take \( \cvec{v} = \cvec{e}_1 \), so \( \N\cvec{v} = (2, 1) \), and \( \cB = ((2, 1), (1, 0)) \). By @thm-change-of-basis-maps, \( \P = \mtx{\id}{\cB}{\cE} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix} \) satisfies \( \P^{-1}\N\P = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Check: \( \P^{-1} = \begin{pmatrix} 0 & 1 \\ 1 & -2 \end{pmatrix} \) by @thm-two-by-two-inverse (here \( ad - bc = -1 \)), \( \N\P = \begin{pmatrix} 0 & 2 \\ 0 & 1 \end{pmatrix} \), and \( \P^{-1}\N\P = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \).
 :::
