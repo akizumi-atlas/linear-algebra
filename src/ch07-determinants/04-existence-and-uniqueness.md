@@ -6,25 +6,25 @@ In the first section of this chapter, signed area obeyed three rules: it is line
 
 Here is the statement we are after.
 
-> There is exactly one function \( D \colon F^n \times \dots \times F^n \to F \) (with \( n \) factors) that is \( n \)-linear (@def-multilinear-form), alternating (@def-alternating-form), and satisfies \( D(\e_1, \dots, \e_n) = 1 \).
+> There is exactly one function \( D \colon F^n \times \dots \times F^n \to F \) (with \( n \) factors) that is \( n \)-linear (@def-multilinear-form), alternating (@def-alternating-form), and satisfies \( D(\cvec{e}_1, \dots, \cvec{e}_n) = 1 \).
 
 It has two halves of a very different nature. **Uniqueness** says: if such a \( D \) exists, its values are forced. **Existence** says: some function really has all three properties. We prove uniqueness first, because its proof is how we *find* the formula. Suppose \( D \) exists, expand everything using the rules, and see what is left. The formula that comes out is then the only candidate, and existence reduces to checking that the candidate obeys the rules.
 
-Throughout, a list of \( n \) columns \( \a_1, \dots, \a_n \in F^n \) and the matrix \( \A = \begin{pmatrix} \a_1 & \cdots & \a_n \end{pmatrix} \in M_n(F) \) carry the same information, and we pass between them freely. We write \( a_{ij} \) for the \( i \)-th entry of \( \a_j \), so that
+Throughout, a list of \( n \) columns \( \cvec{a}_1, \dots, \cvec{a}_n \in F^n \) and the matrix \( \A = \begin{pmatrix} \cvec{a}_1 & \cdots & \cvec{a}_n \end{pmatrix} \in M_n(F) \) carry the same information, and we pass between them freely. We write \( a_{ij} \) for the \( i \)-th entry of \( \cvec{a}_j \), so that
 \[
-\a_j = a_{1j}\e_1 + a_{2j}\e_2 + \dots + a_{nj}\e_n = \sum_{i=1}^{n} a_{ij}\e_i .
+\cvec{a}_j = a_{1j}\cvec{e}_1 + a_{2j}\cvec{e}_2 + \dots + a_{nj}\cvec{e}_n = \sum_{i=1}^{n} a_{ij}\cvec{e}_i .
 \]
 
 ## Rearranging the arguments
 
-Expanding a form on basis vectors will produce values like \( f(\e_3, \e_1, \e_2) \): the standard basis in a scrambled order. Alternating forms handle scrambling by a sign, and the sign is exactly the one built from inversions.
+Expanding a form on basis vectors will produce values like \( f(\cvec{e}_3, \cvec{e}_1, \cvec{e}_2) \): the standard basis in a scrambled order. Alternating forms handle scrambling by a sign, and the sign is exactly the one built from inversions.
 
 ::: {#lem-alternating-permute-arguments}
 [Permuting the arguments of an alternating form]
 
-Let \( f \) be an alternating \( n \)-linear form on a vector space \( V \) over \( F \), let \( \v_1, \dots, \v_n \in V \), and let \( \sigma \in S_n \). Then
+Let \( f \) be an alternating \( n \)-linear form on a vector space \( V \) over \( F \), let \( \elem{v}_1, \dots, \elem{v}_n \in V \), and let \( \sigma \in S_n \). Then
 \[
-f(\v_{\sigma(1)}, \v_{\sigma(2)}, \dots, \v_{\sigma(n)}) = \sgn(\sigma)\, f(\v_1, \v_2, \dots, \v_n).
+f(\elem{v}_{\sigma(1)}, \elem{v}_{\sigma(2)}, \dots, \elem{v}_{\sigma(n)}) = \sgn(\sigma)\, f(\elem{v}_1, \elem{v}_2, \dots, \elem{v}_n).
 \]
 :::
 
@@ -33,16 +33,16 @@ A transposition swaps two arguments, and each swap costs a factor \( -1 \) by @t
 :::
 
 ::: {.proof}
-If \( n = 1 \), then \( S_1 = \{\id\} \) and \( \sgn(\id) = 1 \), since the identity has no inversions (@def-sign-permutation); there is nothing to prove. Let \( n \ge 2 \). For \( \pi \in S_n \), write \( f_\pi = f(\v_{\pi(1)}, \dots, \v_{\pi(n)}) \).
+If \( n = 1 \), then \( S_1 = \{\id\} \) and \( \sgn(\id) = 1 \), since the identity has no inversions (@def-sign-permutation); there is nothing to prove. Let \( n \ge 2 \). For \( \pi \in S_n \), write \( f_\pi = f(\elem{v}_{\pi(1)}, \dots, \elem{v}_{\pi(n)}) \).
 
-First let \( \pi \in S_n \) and let \( \tau = (p\ q) \) be a transposition. The \( j \)-th argument of \( f_{\pi\tau} \) is \( \v_{\pi(\tau(j))} \). For \( j \ne p, q \) this is \( \v_{\pi(j)} \); for \( j = p \) it is \( \v_{\pi(q)} \); for \( j = q \) it is \( \v_{\pi(p)} \). So the arguments of \( f_{\pi\tau} \) are those of \( f_\pi \) with positions \( p \) and \( q \) exchanged. By @thm-alternating-properties, swapping two arguments changes the sign, so
+First let \( \pi \in S_n \) and let \( \tau = (p\ q) \) be a transposition. The \( j \)-th argument of \( f_{\pi\tau} \) is \( \elem{v}_{\pi(\tau(j))} \). For \( j \ne p, q \) this is \( \elem{v}_{\pi(j)} \); for \( j = p \) it is \( \elem{v}_{\pi(q)} \); for \( j = q \) it is \( \elem{v}_{\pi(p)} \). So the arguments of \( f_{\pi\tau} \) are those of \( f_\pi \) with positions \( p \) and \( q \) exchanged. By @thm-alternating-properties, swapping two arguments changes the sign, so
 \[
 f_{\pi\tau} = -f_\pi . \tag{$\ast$}
 \]
 
 Now let \( \sigma \in S_n \). By @thm-transpositions-generate, \( \sigma = \tau_1\tau_2\cdots\tau_k \) for some transpositions \( \tau_1, \dots, \tau_k \) with \( k \ge 1 \). Put \( \pi_0 = \id \) and \( \pi_m = \tau_1\cdots\tau_m \), so that \( \pi_m = \pi_{m-1}\tau_m \). Applying \( (\ast) \) \( k \) times,
 \[
-f_\sigma = f_{\pi_k} = -f_{\pi_{k-1}} = \dots = (-1)^k f_{\pi_0} = (-1)^k f(\v_1, \dots, \v_n).
+f_\sigma = f_{\pi_k} = -f_{\pi_{k-1}} = \dots = (-1)^k f_{\pi_0} = (-1)^k f(\elem{v}_1, \dots, \elem{v}_n).
 \]
 On the other hand, by @thm-sign-multiplicative and @cor-sign-transposition, \( \sgn(\sigma) = \sgn(\tau_1)\cdots\sgn(\tau_k) = (-1)^k \). This proves the lemma.
 :::
@@ -56,25 +56,25 @@ We now expand an alternating form completely. It helps to see the case \( n = 2 
 ::: {#thm-alternating-form-uniqueness}
 [Uniqueness of Alternating Forms]
 
-Let \( f \) be an alternating \( n \)-linear form on \( F^n \), and let \( \a_1, \dots, \a_n \in F^n \) have entries \( a_{ij} \) as above. Then
+Let \( f \) be an alternating \( n \)-linear form on \( F^n \), and let \( \cvec{a}_1, \dots, \cvec{a}_n \in F^n \) have entries \( a_{ij} \) as above. Then
 \[
-f(\a_1, \dots, \a_n) = f(\e_1, \dots, \e_n) \sum_{\sigma \in S_n} \sgn(\sigma)\, a_{\sigma(1)1}\, a_{\sigma(2)2} \cdots a_{\sigma(n)n} .
+f(\cvec{a}_1, \dots, \cvec{a}_n) = f(\cvec{e}_1, \dots, \cvec{e}_n) \sum_{\sigma \in S_n} \sgn(\sigma)\, a_{\sigma(1)1}\, a_{\sigma(2)2} \cdots a_{\sigma(n)n} .
 \]
-In particular, an alternating \( n \)-linear form on \( F^n \) is determined by the single value \( f(\e_1, \dots, \e_n) \).
+In particular, an alternating \( n \)-linear form on \( F^n \) is determined by the single value \( f(\cvec{e}_1, \dots, \cvec{e}_n) \).
 :::
 
 ::: {.idea}
-For \( n = 2 \), write \( \a_1 = a_{11}\e_1 + a_{21}\e_2 \) and \( \a_2 = a_{12}\e_1 + a_{22}\e_2 \). Linearity in the first argument, then in the second, gives four terms:
+For \( n = 2 \), write \( \cvec{a}_1 = a_{11}\cvec{e}_1 + a_{21}\cvec{e}_2 \) and \( \cvec{a}_2 = a_{12}\cvec{e}_1 + a_{22}\cvec{e}_2 \). Linearity in the first argument, then in the second, gives four terms:
 \[
 \begin{aligned}
-f(\a_1, \a_2) &= a_{11}\, f(\e_1, \a_2) + a_{21}\, f(\e_2, \a_2) \\
-&= a_{11}a_{12}\, f(\e_1, \e_1) + a_{11}a_{22}\, f(\e_1, \e_2) \\
-&\qquad + a_{21}a_{12}\, f(\e_2, \e_1) + a_{21}a_{22}\, f(\e_2, \e_2) .
+f(\cvec{a}_1, \cvec{a}_2) &= a_{11}\, f(\cvec{e}_1, \cvec{a}_2) + a_{21}\, f(\cvec{e}_2, \cvec{a}_2) \\
+&= a_{11}a_{12}\, f(\cvec{e}_1, \cvec{e}_1) + a_{11}a_{22}\, f(\cvec{e}_1, \cvec{e}_2) \\
+&\qquad + a_{21}a_{12}\, f(\cvec{e}_2, \cvec{e}_1) + a_{21}a_{22}\, f(\cvec{e}_2, \cvec{e}_2) .
 \end{aligned}
 \]
-The first and last terms vanish because two arguments are equal, and \( f(\e_2, \e_1) = -f(\e_1, \e_2) \). What is left is \( (a_{11}a_{22} - a_{21}a_{12})\, f(\e_1, \e_2) \), the formula for \( n = 2 \).
+The first and last terms vanish because two arguments are equal, and \( f(\cvec{e}_2, \cvec{e}_1) = -f(\cvec{e}_1, \cvec{e}_2) \). What is left is \( (a_{11}a_{22} - a_{21}a_{12})\, f(\cvec{e}_1, \cvec{e}_2) \), the formula for \( n = 2 \).
 
-In general the four terms become one term for each way of choosing, for every argument \( j \), which basis vector \( \e_{\varphi(j)} \) to take from \( \a_j \). A choice is a function \( \varphi \colon \{1, \dots, n\} \to \{1, \dots, n\} \), and there are \( n^n \) of them. The ones that pick some basis vector twice die. The survivors pick every basis vector once, so they are permutations, and @lem-alternating-permute-arguments converts each into a sign.
+In general the four terms become one term for each way of choosing, for every argument \( j \), which basis vector \( \cvec{e}_{\varphi(j)} \) to take from \( \cvec{a}_j \). A choice is a function \( \varphi \colon \{1, \dots, n\} \to \{1, \dots, n\} \), and there are \( n^n \) of them. The ones that pick some basis vector twice die. The survivors pick every basis vector once, so they are permutations, and @lem-alternating-permute-arguments converts each into a sign.
 :::
 
 ::: {.proof}
@@ -83,42 +83,42 @@ Write \( [k] = \{1, \dots, k\} \) for \( k \ge 1 \). We first expand the argumen
 ::: {.claim}
 For each \( k \in \{0, 1, \dots, n\} \),
 \[
-f(\a_1, \dots, \a_n) = \sum_{\varphi \colon [k] \to [n]} a_{\varphi(1)1} \cdots a_{\varphi(k)k}\; f(\e_{\varphi(1)}, \dots, \e_{\varphi(k)}, \a_{k+1}, \dots, \a_n),
+f(\cvec{a}_1, \dots, \cvec{a}_n) = \sum_{\varphi \colon [k] \to [n]} a_{\varphi(1)1} \cdots a_{\varphi(k)k}\; f(\cvec{e}_{\varphi(1)}, \dots, \cvec{e}_{\varphi(k)}, \cvec{a}_{k+1}, \dots, \cvec{a}_n),
 \]
-where the sum runs over **all** functions \( \varphi \colon [k] \to [n] \). For \( k = 0 \) we read the right side as the single term \( f(\a_1, \dots, \a_n) \).
+where the sum runs over **all** functions \( \varphi \colon [k] \to [n] \). For \( k = 0 \) we read the right side as the single term \( f(\cvec{a}_1, \dots, \cvec{a}_n) \).
 
 ::: {.proof}
-We use induction on \( k \). For \( k = 0 \) both sides are \( f(\a_1, \dots, \a_n) \). Suppose the claim holds for some \( k < n \). In each term, the argument in position \( k + 1 \) is \( \a_{k+1} = \sum_{i=1}^n a_{i,k+1}\e_i \). Since \( f \) is linear in argument \( k + 1 \),
+We use induction on \( k \). For \( k = 0 \) both sides are \( f(\cvec{a}_1, \dots, \cvec{a}_n) \). Suppose the claim holds for some \( k < n \). In each term, the argument in position \( k + 1 \) is \( \cvec{a}_{k+1} = \sum_{i=1}^n a_{i,k+1}\cvec{e}_i \). Since \( f \) is linear in argument \( k + 1 \),
 \[
-f(\e_{\varphi(1)}, \dots, \e_{\varphi(k)}, \a_{k+1}, \dots, \a_n) = \sum_{i=1}^{n} a_{i,k+1}\, f(\e_{\varphi(1)}, \dots, \e_{\varphi(k)}, \e_i, \a_{k+2}, \dots, \a_n).
+f(\cvec{e}_{\varphi(1)}, \dots, \cvec{e}_{\varphi(k)}, \cvec{a}_{k+1}, \dots, \cvec{a}_n) = \sum_{i=1}^{n} a_{i,k+1}\, f(\cvec{e}_{\varphi(1)}, \dots, \cvec{e}_{\varphi(k)}, \cvec{e}_i, \cvec{a}_{k+2}, \dots, \cvec{a}_n).
 \]
-Substituting this into the induction hypothesis gives a sum over all pairs \( (\varphi, i) \) with \( \varphi \colon [k] \to [n] \) and \( i \in [n] \). Such a pair is the same thing as a function \( \psi \colon [k+1] \to [n] \), namely \( \psi(j) = \varphi(j) \) for \( j \le k \) and \( \psi(k+1) = i \); and each \( \psi \) arises from exactly one pair. The term for the pair \( (\varphi, i) \) is \( a_{\psi(1)1} \cdots a_{\psi(k+1),k+1}\, f(\e_{\psi(1)}, \dots, \e_{\psi(k+1)}, \a_{k+2}, \dots, \a_n) \). This is the claim for \( k + 1 \).
+Substituting this into the induction hypothesis gives a sum over all pairs \( (\varphi, i) \) with \( \varphi \colon [k] \to [n] \) and \( i \in [n] \). Such a pair is the same thing as a function \( \psi \colon [k+1] \to [n] \), namely \( \psi(j) = \varphi(j) \) for \( j \le k \) and \( \psi(k+1) = i \); and each \( \psi \) arises from exactly one pair. The term for the pair \( (\varphi, i) \) is \( a_{\psi(1)1} \cdots a_{\psi(k+1),k+1}\, f(\cvec{e}_{\psi(1)}, \dots, \cvec{e}_{\psi(k+1)}, \cvec{a}_{k+2}, \dots, \cvec{a}_n) \). This is the claim for \( k + 1 \).
 :::
 :::
 
 Taking \( k = n \) in the claim,
 \[
-f(\a_1, \dots, \a_n) = \sum_{\varphi \colon [n] \to [n]} a_{\varphi(1)1} \cdots a_{\varphi(n)n}\; f(\e_{\varphi(1)}, \dots, \e_{\varphi(n)}). \tag{$\ast\ast$}
+f(\cvec{a}_1, \dots, \cvec{a}_n) = \sum_{\varphi \colon [n] \to [n]} a_{\varphi(1)1} \cdots a_{\varphi(n)n}\; f(\cvec{e}_{\varphi(1)}, \dots, \cvec{e}_{\varphi(n)}). \tag{$\ast\ast$}
 \]
 We sort the functions \( \varphi \) into two kinds.
 
-*Case 1: \( \varphi \) is not injective.* Then \( \varphi(p) = \varphi(q) \) for some \( p \ne q \), so the arguments in positions \( p \) and \( q \) of \( f(\e_{\varphi(1)}, \dots, \e_{\varphi(n)}) \) are equal. Since \( f \) is alternating, this value is \( 0 \), and the whole term is \( 0 \).
+*Case 1: \( \varphi \) is not injective.* Then \( \varphi(p) = \varphi(q) \) for some \( p \ne q \), so the arguments in positions \( p \) and \( q \) of \( f(\cvec{e}_{\varphi(1)}, \dots, \cvec{e}_{\varphi(n)}) \) are equal. Since \( f \) is alternating, this value is \( 0 \), and the whole term is \( 0 \).
 
-*Case 2: \( \varphi \) is injective.* Since \( [n] \) is finite, \( \varphi \) is bijective by @thm-finite-injective-iff-surjective, so \( \varphi = \sigma \) for some \( \sigma \in S_n \). By @lem-alternating-permute-arguments with \( \v_i = \e_i \),
+*Case 2: \( \varphi \) is injective.* Since \( [n] \) is finite, \( \varphi \) is bijective by @thm-finite-injective-iff-surjective, so \( \varphi = \sigma \) for some \( \sigma \in S_n \). By @lem-alternating-permute-arguments with \( \cvec{v}_i = \cvec{e}_i \),
 \[
-f(\e_{\sigma(1)}, \dots, \e_{\sigma(n)}) = \sgn(\sigma)\, f(\e_1, \dots, \e_n).
+f(\cvec{e}_{\sigma(1)}, \dots, \cvec{e}_{\sigma(n)}) = \sgn(\sigma)\, f(\cvec{e}_1, \dots, \cvec{e}_n).
 \]
 
 Hence only the terms of Case 2 survive in \( (\ast\ast) \), there is exactly one for each \( \sigma \in S_n \), and
 \[
-f(\a_1, \dots, \a_n) = \sum_{\sigma \in S_n} a_{\sigma(1)1} \cdots a_{\sigma(n)n}\, \sgn(\sigma)\, f(\e_1, \dots, \e_n),
+f(\cvec{a}_1, \dots, \cvec{a}_n) = \sum_{\sigma \in S_n} a_{\sigma(1)1} \cdots a_{\sigma(n)n}\, \sgn(\sigma)\, f(\cvec{e}_1, \dots, \cvec{e}_n),
 \]
-which is the stated formula after moving the scalar \( f(\e_1, \dots, \e_n) \) to the front. This proves the theorem.
+which is the stated formula after moving the scalar \( f(\cvec{e}_1, \dots, \cvec{e}_n) \) to the front. This proves the theorem.
 :::
 
 So the three rules leave no freedom at all. If a normalized alternating form exists, it **must** be
 \[
-\a_1, \dots, \a_n \ \longmapsto\ \sum_{\sigma \in S_n} \sgn(\sigma)\, a_{\sigma(1)1} \cdots a_{\sigma(n)n} .
+\cvec{a}_1, \dots, \cvec{a}_n \ \longmapsto\ \sum_{\sigma \in S_n} \sgn(\sigma)\, a_{\sigma(1)1} \cdots a_{\sigma(n)n} .
 \]
 Out of \( n^n \) terms, the rules killed all but \( n! \). For \( n = 3 \) that is \( 6 \) out of \( 27 \).
 
@@ -131,9 +131,9 @@ The candidate has been found. Now we check it against the rules, forgetting wher
 
 Define \( D \colon F^n \times \dots \times F^n \to F \) by
 \[
-D(\a_1, \dots, \a_n) = \sum_{\sigma \in S_n} \sgn(\sigma)\, a_{\sigma(1)1}\, a_{\sigma(2)2} \cdots a_{\sigma(n)n} ,
+D(\cvec{a}_1, \dots, \cvec{a}_n) = \sum_{\sigma \in S_n} \sgn(\sigma)\, a_{\sigma(1)1}\, a_{\sigma(2)2} \cdots a_{\sigma(n)n} ,
 \]
-where \( a_{ij} \) is the \( i \)-th entry of \( \a_j \). Then \( D \) is an alternating \( n \)-linear form on \( F^n \), and \( D(\e_1, \dots, \e_n) = 1 \).
+where \( a_{ij} \) is the \( i \)-th entry of \( \cvec{a}_j \). Then \( D \) is an alternating \( n \)-linear form on \( F^n \), and \( D(\cvec{e}_1, \dots, \cvec{e}_n) = 1 \).
 :::
 
 ::: {.idea}
@@ -143,15 +143,15 @@ Why pair terms instead of arguing "swapping the equal columns changes \( D \) to
 :::
 
 ::: {.proof}
-*Multilinearity.* Fix \( k \in [n] \) and fix all columns except the \( k \)-th. For a fixed \( \sigma \), the product \( a_{\sigma(1)1} \cdots a_{\sigma(n)n} \) contains exactly one entry of \( \a_k \), namely \( a_{\sigma(k)k} \), the \( \sigma(k) \)-th coordinate of \( \a_k \). So the term for \( \sigma \) equals \( c_\sigma\, a_{\sigma(k)k} \), where \( c_\sigma = \sgn(\sigma) \prod_{j \ne k} a_{\sigma(j)j} \) does not depend on \( \a_k \). The map \( \a_k \mapsto a_{\sigma(k)k} \) is linear, since coordinates of a sum are sums of coordinates and coordinates of \( c\a_k \) are \( c \) times the coordinates. So each term is linear in \( \a_k \), and hence so is their sum \( D \).
+*Multilinearity.* Fix \( k \in [n] \) and fix all columns except the \( k \)-th. For a fixed \( \sigma \), the product \( a_{\sigma(1)1} \cdots a_{\sigma(n)n} \) contains exactly one entry of \( \cvec{a}_k \), namely \( a_{\sigma(k)k} \), the \( \sigma(k) \)-th coordinate of \( \cvec{a}_k \). So the term for \( \sigma \) equals \( c_\sigma\, a_{\sigma(k)k} \), where \( c_\sigma = \sgn(\sigma) \prod_{j \ne k} a_{\sigma(j)j} \) does not depend on \( \cvec{a}_k \). The map \( \cvec{a}_k \mapsto a_{\sigma(k)k} \) is linear, since coordinates of a sum are sums of coordinates and coordinates of \( c\cvec{a}_k \) are \( c \) times the coordinates. So each term is linear in \( \cvec{a}_k \), and hence so is their sum \( D \).
 
-*Alternation.* Suppose \( \a_p = \a_q \) with \( p < q \), that is, \( a_{ip} = a_{iq} \) for all \( i \). Let \( \tau = (p\ q) \), let \( A_n = \{\sigma \in S_n : \sgn(\sigma) = 1\} \) be the even permutations (@def-alternating-group), so that \( S_n \setminus A_n = \{\sigma \in S_n : \sgn(\sigma) = -1\} \) consists of the odd ones. Since \( \sgn(\sigma\tau) = \sgn(\sigma)\sgn(\tau) = -\sgn(\sigma) \) by @thm-sign-multiplicative and @cor-sign-transposition, the map \( \sigma \mapsto \sigma\tau \) sends \( A_n \) to \( S_n \setminus A_n \). It is a bijection \( A_n \to S_n \setminus A_n \), because \( \rho \mapsto \rho\tau \) sends \( S_n \setminus A_n \) back to \( A_n \) and \( \sigma\tau\tau = \sigma \). Every \( \sigma \in S_n \) has sign \( 1 \) or \( -1 \), so
+*Alternation.* Suppose \( \cvec{a}_p = \cvec{a}_q \) with \( p < q \), that is, \( a_{ip} = a_{iq} \) for all \( i \). Let \( \tau = (p\ q) \), let \( A_n = \{\sigma \in S_n : \sgn(\sigma) = 1\} \) be the even permutations (@def-alternating-group), so that \( S_n \setminus A_n = \{\sigma \in S_n : \sgn(\sigma) = -1\} \) consists of the odd ones. Since \( \sgn(\sigma\tau) = \sgn(\sigma)\sgn(\tau) = -\sgn(\sigma) \) by @thm-sign-multiplicative and @cor-sign-transposition, the map \( \sigma \mapsto \sigma\tau \) sends \( A_n \) to \( S_n \setminus A_n \). It is a bijection \( A_n \to S_n \setminus A_n \), because \( \rho \mapsto \rho\tau \) sends \( S_n \setminus A_n \) back to \( A_n \) and \( \sigma\tau\tau = \sigma \). Every \( \sigma \in S_n \) has sign \( 1 \) or \( -1 \), so
 \[
-D(\a_1, \dots, \a_n) = \sum_{\sigma \in A_n} \Big( \prod_{j=1}^{n} a_{\sigma(j)j} - \prod_{j=1}^{n} a_{\sigma\tau(j)\,j} \Big).
+D(\cvec{a}_1, \dots, \cvec{a}_n) = \sum_{\sigma \in A_n} \Big( \prod_{j=1}^{n} a_{\sigma(j)j} - \prod_{j=1}^{n} a_{\sigma\tau(j)\,j} \Big).
 \]
-Fix \( \sigma \in A_n \) and compare the two products factor by factor. For \( j \ne p, q \), \( \sigma\tau(j) = \sigma(j) \), so the factors agree. For \( j = p \), the second product has \( a_{\sigma(q)p} = a_{\sigma(q)q} \), which is the factor of the first product at \( j = q \). For \( j = q \), the second product has \( a_{\sigma(p)q} = a_{\sigma(p)p} \), the factor of the first product at \( j = p \). So the two products consist of the same \( n \) factors in a different order, and they are equal because multiplication in \( F \) is commutative. Every bracket is \( 0 \), and \( D(\a_1, \dots, \a_n) = 0 \).
+Fix \( \sigma \in A_n \) and compare the two products factor by factor. For \( j \ne p, q \), \( \sigma\tau(j) = \sigma(j) \), so the factors agree. For \( j = p \), the second product has \( a_{\sigma(q)p} = a_{\sigma(q)q} \), which is the factor of the first product at \( j = q \). For \( j = q \), the second product has \( a_{\sigma(p)q} = a_{\sigma(p)p} \), the factor of the first product at \( j = p \). So the two products consist of the same \( n \) factors in a different order, and they are equal because multiplication in \( F \) is commutative. Every bracket is \( 0 \), and \( D(\cvec{a}_1, \dots, \cvec{a}_n) = 0 \).
 
-*Normalization.* For \( \a_j = \e_j \), \( a_{ij} \) is \( 1 \) if \( i = j \) and \( 0 \) otherwise. The product \( a_{\sigma(1)1} \cdots a_{\sigma(n)n} \) is therefore \( 1 \) if \( \sigma(j) = j \) for all \( j \), and \( 0 \) otherwise. Only \( \sigma = \id \) contributes, and \( \sgn(\id) = 1 \). Hence \( D(\e_1, \dots, \e_n) = 1 \). This proves the theorem.
+*Normalization.* For \( \cvec{a}_j = \cvec{e}_j \), \( a_{ij} \) is \( 1 \) if \( i = j \) and \( 0 \) otherwise. The product \( a_{\sigma(1)1} \cdots a_{\sigma(n)n} \) is therefore \( 1 \) if \( \sigma(j) = j \) for all \( j \), and \( 0 \) otherwise. Only \( \sigma = \id \) contributes, and \( \sgn(\id) = 1 \). Hence \( D(\cvec{e}_1, \dots, \cvec{e}_n) = 1 \). This proves the theorem.
 :::
 
 Uniqueness and existence together answer the question of the first section: the rules of signed area single out exactly one function.
@@ -169,7 +169,7 @@ Let \( n \ge 1 \) and \( \A = (a_{ij}) \in M_n(F) \). The **determinant** of \( 
 \[
 \det \A \coloneqq \sum_{\sigma \in S_n} \sgn(\sigma)\, a_{\sigma(1)1}\, a_{\sigma(2)2} \cdots a_{\sigma(n)n} \ \in F .
 \]
-For columns \( \a_1, \dots, \a_n \in F^n \) we also write \( \det(\a_1, \dots, \a_n) \) for the determinant of the matrix \( \begin{pmatrix} \a_1 & \cdots & \a_n \end{pmatrix} \).
+For columns \( \cvec{a}_1, \dots, \cvec{a}_n \in F^n \) we also write \( \det(\cvec{a}_1, \dots, \cvec{a}_n) \) for the determinant of the matrix \( \begin{pmatrix} \cvec{a}_1 & \cdots & \cvec{a}_n \end{pmatrix} \).
 :::
 
 In words: run over **all** \( n! \) permutations \( \sigma \). For each, pick from column \( j \) the entry in row \( \sigma(j) \); this picks one entry in every column and, because \( \sigma \) is a bijection, one entry in every row. Multiply the \( n \) picked entries, attach the sign of \( \sigma \), and add up. The determinant is defined **only for square matrices**, and its value lies in the field \( F \) of the entries.
@@ -197,7 +197,7 @@ In words: run over **all** \( n! \) permutations \( \sigma \). For each, pick fr
 
 **Non-example by minimal change.** Delete the sign. The **permanent** \( \operatorname{per} \A = \sum_{\sigma} a_{\sigma(1)1} \cdots a_{\sigma(n)n} \) is still \( n \)-linear in the columns, by the same argument as in @thm-leibniz-formula-alternating, and still gives \( 1 \) at \( \I_n \). But it is not alternating: \( \operatorname{per} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} = 1 + 1 = 2 \), which is non-zero over \( \nR \) although the two columns are equal. The sign is exactly what makes the pairing argument cancel.
 
-**Why this definition.** Each rule has a job. Without normalization, the uniqueness theorem only pins the form down up to the scalar \( f(\e_1, \dots, \e_n) \). Without alternation, the permanent and many other functions qualify. Multilinearity is what let us expand at all. The choice of **columns** rather than rows is a convention: we show below that the transpose has the same determinant, so rows would give the same function. We have avoided "Sarrus's rule" on purpose. It is a picture of the six-term formula for \( n = 3 \) and nothing more, and for \( n = 4 \) its diagonal pattern would produce \( 8 \) products while the Leibniz formula has \( 24 \).
+**Why this definition.** Each rule has a job. Without normalization, the uniqueness theorem only pins the form down up to the scalar \( f(\cvec{e}_1, \dots, \cvec{e}_n) \). Without alternation, the permanent and many other functions qualify. Multilinearity is what let us expand at all. The choice of **columns** rather than rows is a convention: we show below that the transpose has the same determinant, so rows would give the same function. We have avoided "Sarrus's rule" on purpose. It is a picture of the six-term formula for \( n = 3 \) and nothing more, and for \( n = 4 \) its diagonal pattern would produce \( 8 \) products while the Leibniz formula has \( 24 \).
 
 ::: {.warning}
 **The determinant is not linear.** It is linear in **each column separately**, not in the matrix. For \( n = 2 \), \( \det \I_2 = 1 \) but \( \det(\I_2 + \I_2) = \det(2\I_2) = 4 \ne 1 + 1 \). In general each product in the Leibniz formula has \( n \) factors, and scaling \( \A \) scales every factor, so
@@ -222,15 +222,15 @@ The payoff for the forms of the second section is immediate. There we saw that t
 
 The vector space of alternating \( n \)-linear forms on \( F^n \) has dimension \( 1 \), with basis \( (\det) \). Explicitly, every alternating \( n \)-linear form \( f \) on \( F^n \) satisfies
 \[
-f(\a_1, \dots, \a_n) = f(\e_1, \dots, \e_n)\, \det(\a_1, \dots, \a_n) .
+f(\cvec{a}_1, \dots, \cvec{a}_n) = f(\cvec{e}_1, \dots, \cvec{e}_n)\, \det(\cvec{a}_1, \dots, \cvec{a}_n) .
 \]
 :::
 
 ::: {.proof}
-By @thm-leibniz-formula-alternating, \( \det \) is an element of this space, and it is not the zero form since \( \det(\e_1, \dots, \e_n) = 1 \). So the list \( (\det) \) is linearly independent. By @thm-alternating-form-uniqueness and @def-determinant, every \( f \) in the space satisfies the displayed formula, so \( f = f(\e_1, \dots, \e_n) \det \) lies in the span of \( \det \). Hence \( (\det) \) is a basis, and the dimension is \( 1 \).
+By @thm-leibniz-formula-alternating, \( \det \) is an element of this space, and it is not the zero form since \( \det(\cvec{e}_1, \dots, \cvec{e}_n) = 1 \). So the list \( (\det) \) is linearly independent. By @thm-alternating-form-uniqueness and @def-determinant, every \( f \) in the space satisfies the displayed formula, so \( f = f(\cvec{e}_1, \dots, \cvec{e}_n) \det \) lies in the span of \( \det \). Hence \( (\det) \) is a basis, and the dimension is \( 1 \).
 :::
 
-This corollary is the most useful form of uniqueness. To prove that some function \( g \) of \( n \) columns is a multiple of the determinant, check that \( g \) is multilinear and alternating, and compute \( g(\e_1, \dots, \e_n) \). The multiplicativity of the determinant in the next section is proved exactly this way.
+This corollary is the most useful form of uniqueness. To prove that some function \( g \) of \( n \) columns is a multiple of the determinant, check that \( g \) is multilinear and alternating, and compute \( g(\cvec{e}_1, \dots, \cvec{e}_n) \). The multiplicativity of the determinant in the next section is proved exactly this way.
 
 ## Transposes and triangular matrices
 
@@ -261,7 +261,7 @@ Next, \( \sgn(\sigma)\sgn(\sigma^{-1}) = \sgn(\sigma\sigma^{-1}) = \sgn(\id) = 1
 \]
 where the second equality substitutes \( \rho = \sigma^{-1} \); this is allowed because \( \sigma \mapsto \sigma^{-1} \) is a bijection of \( S_n \) onto itself, being its own inverse.
 
-For the second statement, let \( \r_1, \dots, \r_n \) be the rows of \( \A \). The columns of \( \A\tp \) are \( \r_1\tp, \dots, \r_n\tp \), so \( \det \A = \det \A\tp = \det(\r_1\tp, \dots, \r_n\tp) \). The map \( \r \mapsto \r\tp \) is linear (@thm-transpose-properties), so by @thm-leibniz-formula-alternating the function \( (\r_1, \dots, \r_n) \mapsto \det(\r_1\tp, \dots, \r_n\tp) \) is linear in each \( \r_i \). If \( \r_p = \r_q \) for some \( p \ne q \), then \( \r_p\tp = \r_q\tp \), and the value is \( 0 \). Finally \( \I_n\tp = \I_n \). This proves the theorem.
+For the second statement, let \( \cvec{r}_1, \dots, \cvec{r}_n \) be the rows of \( \A \). The columns of \( \A\tp \) are \( \cvec{r}_1\tp, \dots, \cvec{r}_n\tp \), so \( \det \A = \det \A\tp = \det(\cvec{r}_1\tp, \dots, \cvec{r}_n\tp) \). The map \( \cvec{r} \mapsto \cvec{r}\tp \) is linear (@thm-transpose-properties), so by @thm-leibniz-formula-alternating the function \( (\cvec{r}_1, \dots, \cvec{r}_n) \mapsto \det(\cvec{r}_1\tp, \dots, \cvec{r}_n\tp) \) is linear in each \( \cvec{r}_i \). If \( \cvec{r}_p = \cvec{r}_q \) for some \( p \ne q \), then \( \cvec{r}_p\tp = \cvec{r}_q\tp \), and the value is \( 0 \). Finally \( \I_n\tp = \I_n \). This proves the theorem.
 :::
 
 So every statement about columns has a twin about rows. In particular @thm-alternating-properties applies to rows: swapping two rows changes the sign of \( \det \), and adding a multiple of one row to another does not change it. The next section turns this into a method of computation.
@@ -296,7 +296,7 @@ The characteristic polynomial at the end of this chapter is the determinant of a
 ::: {.remark}
 **Commutative rings.** A **commutative ring** is a set \( R \) with an addition and a multiplication satisfying all the axioms of a field (@def-field) except, possibly, the existence of multiplicative inverses (F8). The integers \( \nZ \) and the polynomials \( F[x] \) are examples (@thm-polynomial-ring-laws). For \( \A \in M_n(R) \), the Leibniz formula of @def-determinant still defines \( \det \A \in R \), reading \( \sgn(\sigma)\, r \) as \( r \) or \( -r \).
 
-**Every proof in this section uses only addition, subtraction and multiplication**, together with commutativity, and never a multiplicative inverse. So the following hold verbatim over any commutative ring \( R \), with "linear in each argument" meaning additive and compatible with multiplication by elements of \( R \): @lem-alternating-permute-arguments, @thm-alternating-form-uniqueness, @thm-leibniz-formula-alternating, @thm-det-transpose and @thm-det-triangular. The only outside input is the swap rule of @thm-alternating-properties, and it too is division-free: expanding \( 0 = f(\dots, \u + \v, \dots, \u + \v, \dots) \) by additivity leaves \( f(\dots, \u, \dots, \v, \dots) + f(\dots, \v, \dots, \u, \dots) = 0 \). The parts of @thm-alternating-properties about dependent arguments are not used; they involve solving for one vector in terms of others, which needs division.
+**Every proof in this section uses only addition, subtraction and multiplication**, together with commutativity, and never a multiplicative inverse. So the following hold verbatim over any commutative ring \( R \), with "linear in each argument" meaning additive and compatible with multiplication by elements of \( R \): @lem-alternating-permute-arguments, @thm-alternating-form-uniqueness, @thm-leibniz-formula-alternating, @thm-det-transpose and @thm-det-triangular. The only outside input is the swap rule of @thm-alternating-properties, and it too is division-free: expanding \( 0 = f(\dots, \elem{u} + \elem{v}, \dots, \elem{u} + \elem{v}, \dots) \) by additivity leaves \( f(\dots, \elem{u}, \dots, \elem{v}, \dots) + f(\dots, \elem{v}, \dots, \elem{u}, \dots) = 0 \). The parts of @thm-alternating-properties about dependent arguments are not used; they involve solving for one vector in terms of others, which needs division.
 :::
 
 In the characteristic-polynomial section we will apply these results with \( R = F[x] \). The next two sections flag, in the same way, which of their proofs survive the passage to a ring.
@@ -324,7 +324,7 @@ In the characteristic-polynomial section we will apply these results with \( R =
 2. One term per permutation: \( 4! = 24 \). In the proof of @thm-leibniz-formula-alternating, \( \sigma \mapsto \sigma(1\ 2) \) is a bijection from the permutations of sign \( 1 \) to those of sign \( -1 \), so each set has \( 12 \) elements.
 3. False. For \( \A = \B = \I_2 \), \( \det(\A + \B) = \det(2\I_2) = 4 \) but \( \det \A + \det \B = 2 \).
 4. True. Each Leibniz product has \( 3 \) factors, each multiplied by \( -1 \), so \( \det(-\A) = (-1)^3 \det \A = -\det \A \). (For \( n = 2 \) it is false.)
-5. If \( \varphi(p) = \varphi(q) \) with \( p \ne q \), the form is evaluated with the equal arguments \( \e_{\varphi(p)} \) in positions \( p \) and \( q \), and an alternating form vanishes there.
+5. If \( \varphi(p) = \varphi(q) \) with \( p \ne q \), the form is evaluated with the equal arguments \( \cvec{e}_{\varphi(p)} \) in positions \( p \) and \( q \), and an alternating form vanishes there.
 6. \( D = -D \) only gives \( 2D = 0 \). Over a field in which \( 2 = 0 \), such as \( \nF_2 \), this does not imply \( D = 0 \). The pairing shows that the terms cancel in pairs, which works over every field.
 :::
 :::
@@ -356,7 +356,7 @@ For \( \A\tp = \begin{pmatrix} 3 & 1 & 2 \\ 1 & 0 & 5 \\ 2 & 4 & 1 \end{pmatrix}
 ::: {#exr-existence-and-uniqueness-b2}
 [B2: The determinant of \( \P_\sigma \)]
 
-Let \( \sigma \in S_n \) and let \( \P_\sigma = \begin{pmatrix} \e_{\sigma(1)} & \cdots & \e_{\sigma(n)} \end{pmatrix} \) be its permutation matrix (@def-permutation-matrix).
+Let \( \sigma \in S_n \) and let \( \P_\sigma = \begin{pmatrix} \cvec{e}_{\sigma(1)} & \cdots & \cvec{e}_{\sigma(n)} \end{pmatrix} \) be its permutation matrix (@def-permutation-matrix).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \det \P_\sigma = \sgn(\sigma) \).
@@ -366,11 +366,11 @@ Let \( \sigma \in S_n \) and let \( \P_\sigma = \begin{pmatrix} \e_{\sigma(1)} &
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. By @thm-leibniz-formula-alternating, \( \det \) is an alternating \( n \)-linear form on \( F^n \). By @lem-alternating-permute-arguments with \( \v_i = \e_i \),
+1. By @thm-leibniz-formula-alternating, \( \det \) is an alternating \( n \)-linear form on \( F^n \). By @lem-alternating-permute-arguments with \( \cvec{v}_i = \cvec{e}_i \),
    \[
-   \det \P_\sigma = \det(\e_{\sigma(1)}, \dots, \e_{\sigma(n)}) = \sgn(\sigma) \det(\e_1, \dots, \e_n) = \sgn(\sigma) \det \I_n = \sgn(\sigma).
+   \det \P_\sigma = \det(\cvec{e}_{\sigma(1)}, \dots, \cvec{e}_{\sigma(n)}) = \sgn(\sigma) \det(\cvec{e}_1, \dots, \cvec{e}_n) = \sgn(\sigma) \det \I_n = \sgn(\sigma).
    \]
-2. The first matrix has columns \( \e_2, \e_3, \e_1 \), so it is \( \P_\sigma \) with \( \sigma(1) = 2 \), \( \sigma(2) = 3 \), \( \sigma(3) = 1 \), that is, \( \sigma = (1\ 2\ 3) \). A \( 3 \)-cycle is \( (1\ 3)(1\ 2) \) (@exm-cycle-notation), a product of two transpositions, so its sign is \( 1 \) and the determinant is \( 1 \). The second matrix has columns \( \e_2, \e_1, \e_4, \e_3 \), so it is \( \P_\sigma \) with \( \sigma = (1\ 2)(3\ 4) \), of sign \( (-1)^2 = 1 \) by @thm-sign-multiplicative and @cor-sign-transposition. Its determinant is \( 1 \).
+2. The first matrix has columns \( \cvec{e}_2, \cvec{e}_3, \cvec{e}_1 \), so it is \( \P_\sigma \) with \( \sigma(1) = 2 \), \( \sigma(2) = 3 \), \( \sigma(3) = 1 \), that is, \( \sigma = (1\ 2\ 3) \). A \( 3 \)-cycle is \( (1\ 3)(1\ 2) \) (@exm-cycle-notation), a product of two transpositions, so its sign is \( 1 \) and the determinant is \( 1 \). The second matrix has columns \( \cvec{e}_2, \cvec{e}_1, \cvec{e}_4, \cvec{e}_3 \), so it is \( \P_\sigma \) with \( \sigma = (1\ 2)(3\ 4) \), of sign \( (-1)^2 = 1 \) by @thm-sign-multiplicative and @cor-sign-transposition. Its determinant is \( 1 \).
 :::
 :::
 
