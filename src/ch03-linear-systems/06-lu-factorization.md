@@ -1,6 +1,6 @@
 # LU and PLU Factorizations
 
-Gaussian elimination solves one system \( \A\x = \b \). In practice the matrix often stays fixed while the right-hand side changes: the same network under different loads, the same model fed different data. The row operations depend only on \( \A \), so repeating them for every \( \b \) wastes almost all of the work. This section stores the elimination as a factorization \( \A = \L\U \), a lower triangular matrix that remembers the operations times an upper triangular matrix that is their result. We prove when it exists and when it is unique, and we repair its failures with row swaps.
+Gaussian elimination solves one system \( \A\cvec{x} = \cvec{b} \). In practice the matrix often stays fixed while the right-hand side changes: the same network under different loads, the same model fed different data. The row operations depend only on \( \A \), so repeating them for every \( \cvec{b} \) wastes almost all of the work. This section stores the elimination as a factorization \( \A = \L\U \), a lower triangular matrix that remembers the operations times an upper triangular matrix that is their result. We prove when it exists and when it is unique, and we repair its failures with row swaps.
 
 Throughout, \( F \) is a field and all matrices are square, in \( M_n(F) \).
 
@@ -9,13 +9,13 @@ Throughout, \( F \) is a field and all matrices are square, in \( M_n(F) \).
 Some systems need no elimination at all. Take
 \[
 \U = \begin{pmatrix} 2 & 1 & -1 \\ 0 & 3 & 1 \\ 0 & 0 & -2 \end{pmatrix}, \qquad
-\U\x = \begin{pmatrix} -1 \\ -1 \\ -4 \end{pmatrix}.
+\U\cvec{x} = \begin{pmatrix} -1 \\ -1 \\ -4 \end{pmatrix}.
 \]
 The last equation mentions only \( x_3 \): \( -2x_3 = -4 \), so \( x_3 = 2 \). The second mentions \( x_2 \) and the known \( x_3 \): \( 3x_2 + 2 = -1 \), so \( x_2 = -1 \). The first then gives \( 2x_1 - 1 - 2 = -1 \), so \( x_1 = 1 \). This is **back substitution**: in an upper triangular system with non-zero diagonal entries, each equation introduces exactly one new unknown, read from the bottom up. A lower triangular system is solved the same way from the top down, by **forward substitution**.
 
-Now suppose a matrix \( \A \) factors as \( \A = \L\U \) with \( \L \) lower triangular and \( \U \) upper triangular. Then \( \A\x = \b \) reads \( \L(\U\x) = \b \). Naming the inner vector \( \y = \U\x \) splits the problem in two:
+Now suppose a matrix \( \A \) factors as \( \A = \L\U \) with \( \L \) lower triangular and \( \U \) upper triangular. Then \( \A\cvec{x} = \cvec{b} \) reads \( \L(\U\cvec{x}) = \cvec{b} \). Naming the inner vector \( \cvec{y} = \U\cvec{x} \) splits the problem in two:
 \[
-\text{first solve } \L\y = \b \text{ for } \y, \qquad \text{then solve } \U\x = \y \text{ for } \x .
+\text{first solve } \L\cvec{y} = \cvec{b} \text{ for } \cvec{y}, \qquad \text{then solve } \U\cvec{x} = \cvec{y} \text{ for } \cvec{x} .
 \]
 Both are triangular, so both are cheap. The expensive part, finding \( \L \) and \( \U \), is done once for all right-hand sides.
 
@@ -159,9 +159,9 @@ An upper triangular matrix \( \U \in M_n(F) \) is invertible if and only if **ev
 :::
 
 ::: {.proof}
-\( (\impby) \) Suppose every \( u_{kk} \neq 0 \), and let \( \U\x = \0 \). We show \( x_k = 0 \) for \( k = n, n-1, \dots, 1 \) in turn. Suppose \( x_{k+1} = \dots = x_n = 0 \) (nothing is assumed when \( k = n \)). Row \( k \) of \( \U\x = \0 \) reads \( u_{kk} x_k + \sum_{j > k} u_{kj} x_j = 0 \), because \( u_{kj} = 0 \) for \( j < k \). The sum vanishes, so \( u_{kk} x_k = 0 \), and \( x_k = 0 \) since \( u_{kk} \neq 0 \). Hence \( \x = \0 \) is the only solution of \( \U\x = \0 \), and \( \U \) is invertible by @thm-invertible-tfae.
+\( (\impby) \) Suppose every \( u_{kk} \neq 0 \), and let \( \U\cvec{x} = \cvec{0} \). We show \( x_k = 0 \) for \( k = n, n-1, \dots, 1 \) in turn. Suppose \( x_{k+1} = \dots = x_n = 0 \) (nothing is assumed when \( k = n \)). Row \( k \) of \( \U\cvec{x} = \cvec{0} \) reads \( u_{kk} x_k + \sum_{j > k} u_{kj} x_j = 0 \), because \( u_{kj} = 0 \) for \( j < k \). The sum vanishes, so \( u_{kk} x_k = 0 \), and \( x_k = 0 \) since \( u_{kk} \neq 0 \). Hence \( \cvec{x} = \cvec{0} \) is the only solution of \( \U\cvec{x} = \cvec{0} \), and \( \U \) is invertible by @thm-invertible-tfae.
 
-\( (\imp) \) We prove the contrapositive. Suppose \( u_{kk} = 0 \) for some \( k \). For each \( j \le k \), the entries of column \( j \) in rows \( i \ge k \) are zero: if \( i > j \) this is upper triangularity, and the only remaining case \( i = j = k \) is \( u_{kk} = 0 \). So the first \( k \) columns of \( \U \) lie in \( W = \Span(\e_1, \dots, \e_{k-1}) \). The list \( (\e_1, \dots, \e_{k-1}) \) is independent and spans \( W \), so \( \dim W = k - 1 \) (for \( k = 1 \), \( W = \{\0\} \) has dimension \( 0 \)). By @thm-size-bounds (a), these \( k \) columns are linearly dependent, so the columns of \( \U \) are dependent, and \( \U \) is not invertible by @thm-invertible-tfae. This proves the lemma.
+\( (\imp) \) We prove the contrapositive. Suppose \( u_{kk} = 0 \) for some \( k \). For each \( j \le k \), the entries of column \( j \) in rows \( i \ge k \) are zero: if \( i > j \) this is upper triangularity, and the only remaining case \( i = j = k \) is \( u_{kk} = 0 \). So the first \( k \) columns of \( \U \) lie in \( W = \Span(\cvec{e}_1, \dots, \cvec{e}_{k-1}) \). The list \( (\cvec{e}_1, \dots, \cvec{e}_{k-1}) \) is independent and spans \( W \), so \( \dim W = k - 1 \) (for \( k = 1 \), \( W = \{\cvec{0}\} \) has dimension \( 0 \)). By @thm-size-bounds (a), these \( k \) columns are linearly dependent, so the columns of \( \U \) are dependent, and \( \U \) is not invertible by @thm-invertible-tfae. This proves the lemma.
 :::
 
 ## Elimination without row swaps
@@ -184,46 +184,46 @@ In both non-stopping cases the new \( (i, k) \)-entry is \( a_{ik} - \ell_{ik} a
 
 The proof will write each step as a matrix. By @def-elementary-matrix, the elementary matrix of the operation \( R_i \to R_i + cR_k \) (\( i \neq k \)) is \( \I + c\E_{ik} \), where \( \E_{ik} \) is the matrix unit with \( 1 \) in entry \( (i, k) \). We will write the matrix unit as a product of a column and a row,
 \[
-\E_{ik} = \e_i \e_k\tp ,
+\E_{ik} = \cvec{e}_i \cvec{e}_k\tp ,
 \]
-which holds because \( \e_i \e_k\tp \) has \( (p, q) \)-entry \( (\e_i)_p (\e_k)_q \), equal to \( 1 \) if \( p = i \) and \( q = k \), and \( 0 \) otherwise.
-We will use one more rule constantly: for a vector \( \v \in F^n \), the \( 1 \times 1 \) matrix \( \e_k\tp \v \) is the \( k \)-th entry \( v_k \), which we treat as a scalar. In particular \( \e_k\tp \e_j = 0 \) for \( j \neq k \).
+which holds because \( \cvec{e}_i \cvec{e}_k\tp \) has \( (p, q) \)-entry \( (\cvec{e}_i)_p (\cvec{e}_k)_q \), equal to \( 1 \) if \( p = i \) and \( q = k \), and \( 0 \) otherwise.
+We will use one more rule constantly: for a vector \( \cvec{v} \in F^n \), the \( 1 \times 1 \) matrix \( \cvec{e}_k\tp \cvec{v} \) is the \( k \)-th entry \( v_k \), which we treat as a scalar. In particular \( \cvec{e}_k\tp \cvec{e}_j = 0 \) for \( j \neq k \).
 
-For \( 1 \le k \le n \) and a vector \( \v \in F^n \) whose first \( k \) entries are zero, put
+For \( 1 \le k \le n \) and a vector \( \cvec{v} \in F^n \) whose first \( k \) entries are zero, put
 \[
-\G_k(\v) = \I + \v\, \e_k\tp .
+\G_k(\cvec{v}) = \I + \cvec{v}\, \cvec{e}_k\tp .
 \]
-Its only non-identity entries are \( v_i \) in position \( (i, k) \), for \( i > k \): it is the identity with the column vector \( \v \) written into column \( k \) below the diagonal. So \( \G_k(\v) \) is unit lower triangular.
+Its only non-identity entries are \( v_i \) in position \( (i, k) \), for \( i > k \): it is the identity with the column vector \( \cvec{v} \) written into column \( k \) below the diagonal. So \( \G_k(\cvec{v}) \) is unit lower triangular.
 
 ::: {#lem-elimination-matrices}
 [Multiplier matrices]
 
-Let \( 1 \le k \le n \), and let \( \v, \v_1, \dots, \v_m \in F^n \) be vectors such that the first \( k \) entries of \( \v \) are zero and, for each \( j \), the first \( j \) entries of \( \v_j \) are zero (\( m \le n \)). Then:
+Let \( 1 \le k \le n \), and let \( \cvec{v}, \cvec{v}_1, \dots, \cvec{v}_m \in F^n \) be vectors such that the first \( k \) entries of \( \cvec{v} \) are zero and, for each \( j \), the first \( j \) entries of \( \cvec{v}_j \) are zero (\( m \le n \)). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \G_k(\v) \) is the product, in any order, of the elementary matrices \( \I + v_i \E_{ik} \) for \( i = k+1, \dots, n \);
-2. \( \G_k(\v) \G_k(-\v) = \G_k(-\v) \G_k(\v) = \I \);
-3. \( \G_1(\v_1) \G_2(\v_2) \cdots \G_m(\v_m) = \I + \v_1 \e_1\tp + \v_2 \e_2\tp + \dots + \v_m \e_m\tp \).
+1. \( \G_k(\cvec{v}) \) is the product, in any order, of the elementary matrices \( \I + v_i \E_{ik} \) for \( i = k+1, \dots, n \);
+2. \( \G_k(\cvec{v}) \G_k(-\cvec{v}) = \G_k(-\cvec{v}) \G_k(\cvec{v}) = \I \);
+3. \( \G_1(\cvec{v}_1) \G_2(\cvec{v}_2) \cdots \G_m(\cvec{v}_m) = \I + \cvec{v}_1 \cvec{e}_1\tp + \cvec{v}_2 \cvec{e}_2\tp + \dots + \cvec{v}_m \cvec{e}_m\tp \).
 :::
 :::
 
 ::: {.proof}
 For (a), let \( i, j > k \). By @thm-matrix-multiplication-properties,
 \[
-(\I + a\, \e_i \e_k\tp)(\I + b\, \e_j \e_k\tp) = \I + a\, \e_i \e_k\tp + b\, \e_j \e_k\tp + ab\, \e_i (\e_k\tp \e_j) \e_k\tp ,
+(\I + a\, \cvec{e}_i \cvec{e}_k\tp)(\I + b\, \cvec{e}_j \cvec{e}_k\tp) = \I + a\, \cvec{e}_i \cvec{e}_k\tp + b\, \cvec{e}_j \cvec{e}_k\tp + ab\, \cvec{e}_i (\cvec{e}_k\tp \cvec{e}_j) \cvec{e}_k\tp ,
 \]
-and the last term is zero because \( \e_k\tp \e_j = 0 \) for \( j \neq k \). Repeating this, one factor at a time, the product of the \( \I + v_i\E_{ik} = \I + v_i \e_i \e_k\tp \) in any order is \( \I + \sum_{i > k} v_i \e_i \e_k\tp = \I + \v\, \e_k\tp \), since \( \v = \sum_{i > k} v_i \e_i \).
+and the last term is zero because \( \cvec{e}_k\tp \cvec{e}_j = 0 \) for \( j \neq k \). Repeating this, one factor at a time, the product of the \( \I + v_i\E_{ik} = \I + v_i \cvec{e}_i \cvec{e}_k\tp \) in any order is \( \I + \sum_{i > k} v_i \cvec{e}_i \cvec{e}_k\tp = \I + \cvec{v}\, \cvec{e}_k\tp \), since \( \cvec{v} = \sum_{i > k} v_i \cvec{e}_i \).
 
-For (b), \( (\I + \v\, \e_k\tp)(\I - \v\, \e_k\tp) = \I - \v (\e_k\tp \v) \e_k\tp = \I \), because \( \e_k\tp \v = v_k = 0 \). Swapping the signs gives the other order.
+For (b), \( (\I + \cvec{v}\, \cvec{e}_k\tp)(\I - \cvec{v}\, \cvec{e}_k\tp) = \I - \cvec{v} (\cvec{e}_k\tp \cvec{v}) \cvec{e}_k\tp = \I \), because \( \cvec{e}_k\tp \cvec{v} = v_k = 0 \). Swapping the signs gives the other order.
 
 For (c), we use induction on \( m \); the case \( m = 1 \) is the definition. Suppose the formula holds for \( m - 1 \). Then
 \[
-\Bigl(\I + \sum_{j < m} \v_j \e_j\tp\Bigr)(\I + \v_m \e_m\tp) = \I + \sum_{j < m} \v_j \e_j\tp + \v_m \e_m\tp + \sum_{j < m} \v_j (\e_j\tp \v_m) \e_m\tp .
+\Bigl(\I + \sum_{j < m} \cvec{v}_j \cvec{e}_j\tp\Bigr)(\I + \cvec{v}_m \cvec{e}_m\tp) = \I + \sum_{j < m} \cvec{v}_j \cvec{e}_j\tp + \cvec{v}_m \cvec{e}_m\tp + \sum_{j < m} \cvec{v}_j (\cvec{e}_j\tp \cvec{v}_m) \cvec{e}_m\tp .
 \]
-For \( j < m \), \( \e_j\tp \v_m \) is entry \( j \) of \( \v_m \), which is zero because the first \( m \) entries of \( \v_m \) are zero. So the last sum vanishes, and the formula holds for \( m \). This proves the lemma.
+For \( j < m \), \( \cvec{e}_j\tp \cvec{v}_m \) is entry \( j \) of \( \cvec{v}_m \), which is zero because the first \( m \) entries of \( \cvec{v}_m \) are zero. So the last sum vanishes, and the formula holds for \( m \). This proves the lemma.
 :::
 
-Part (c) is the heart of the matter: when the factors come in the order \( \G_1, \G_2, \dots \), they **do not interfere**, and each vector \( \v_j \) lands untouched in column \( j \).
+Part (c) is the heart of the matter: when the factors come in the order \( \G_1, \G_2, \dots \), they **do not interfere**, and each vector \( \cvec{v}_j \) lands untouched in column \( j \).
 
 ::: {#thm-lu-exists-without-swaps}
 [LU from elimination]
@@ -236,24 +236,24 @@ In particular \( \A \) has an LU factorization.
 :::
 
 ::: {.idea}
-Each step of elimination is left multiplication by a product of elementary matrices, which collapses to one matrix \( \G_k(-\boldsymbol{\ell}_k) \). So \( \U = \G_{n-1}(-\boldsymbol{\ell}_{n-1}) \cdots \G_1(-\boldsymbol{\ell}_1) \A \). To get \( \A \) back, undo the steps in reverse order. Their inverses \( \G_k(\boldsymbol{\ell}_k) \) then appear in the order \( \G_1, \G_2, \dots \), which is exactly the order in which, by @lem-elimination-matrices (c), the multipliers drop into place.
+Each step of elimination is left multiplication by a product of elementary matrices, which collapses to one matrix \( \G_k(-\cvec{\ell}_k) \). So \( \U = \G_{n-1}(-\cvec{\ell}_{n-1}) \cdots \G_1(-\cvec{\ell}_1) \A \). To get \( \A \) back, undo the steps in reverse order. Their inverses \( \G_k(\cvec{\ell}_k) \) then appear in the order \( \G_1, \G_2, \dots \), which is exactly the order in which, by @lem-elimination-matrices (c), the multipliers drop into place.
 :::
 
 ::: {.proof}
-Let \( \A^{(0)}, \dots, \A^{(n-1)} = \U \) be the matrices produced by the algorithm. For each \( k \), let \( \boldsymbol{\ell}_k = \sum_{i > k} \ell_{ik} \e_i \in F^n \), a vector whose first \( k \) entries are zero.
+Let \( \A^{(0)}, \dots, \A^{(n-1)} = \U \) be the matrices produced by the algorithm. For each \( k \), let \( \cvec{\ell}_k = \sum_{i > k} \ell_{ik} \cvec{e}_i \in F^n \), a vector whose first \( k \) entries are zero.
 
 **Step 1: \( \U \) is upper triangular.** We show by induction on \( k \) that in \( \A^{(k)} \) every entry below the diagonal in columns \( 1, \dots, k \) is zero. For \( k = 0 \) there is nothing to prove. Suppose it holds for \( \A^{(k-1)} \). Step \( k \) changes only rows \( i > k \), replacing row \( i \) by row \( i \) minus a multiple of row \( k \). In columns \( j < k \), the entry of row \( k \) lies below the diagonal (\( k > j \)), so it is \( 0 \) by the induction hypothesis, and the entries of row \( i \) in these columns stay \( 0 \). In column \( k \), the new entries below the diagonal are \( 0 \), as noted after the algorithm. This completes the induction, and for \( k = n - 1 \) it says that \( \U \) is upper triangular.
 
-**Step 2: each step is a matrix.** Step \( k \) performs the operations "add \( -\ell_{ik} \) times row \( k \) to row \( i \)" for \( i = k+1, \dots, n \). By @thm-row-op-is-left-multiplication, applying them one after another multiplies \( \A^{(k-1)} \) on the left by the corresponding elementary matrices \( \I - \ell_{ik}\E_{ik} \). By @lem-elimination-matrices (a), their product is \( \G_k(-\boldsymbol{\ell}_k) \). Hence \( \A^{(k)} = \G_k(-\boldsymbol{\ell}_k) \A^{(k-1)} \), and therefore
+**Step 2: each step is a matrix.** Step \( k \) performs the operations "add \( -\ell_{ik} \) times row \( k \) to row \( i \)" for \( i = k+1, \dots, n \). By @thm-row-op-is-left-multiplication, applying them one after another multiplies \( \A^{(k-1)} \) on the left by the corresponding elementary matrices \( \I - \ell_{ik}\E_{ik} \). By @lem-elimination-matrices (a), their product is \( \G_k(-\cvec{\ell}_k) \). Hence \( \A^{(k)} = \G_k(-\cvec{\ell}_k) \A^{(k-1)} \), and therefore
 \[
-\U = \G_{n-1}(-\boldsymbol{\ell}_{n-1}) \cdots \G_2(-\boldsymbol{\ell}_2)\, \G_1(-\boldsymbol{\ell}_1)\, \A .
+\U = \G_{n-1}(-\cvec{\ell}_{n-1}) \cdots \G_2(-\cvec{\ell}_2)\, \G_1(-\cvec{\ell}_1)\, \A .
 \]
 
-**Step 3: undo the steps.** Multiply both sides on the left by \( \G_{n-1}(\boldsymbol{\ell}_{n-1}) \), then by \( \G_{n-2}(\boldsymbol{\ell}_{n-2}) \), and so on down to \( \G_1(\boldsymbol{\ell}_1) \). By @lem-elimination-matrices (b), each one cancels the factor next to it, and we get
+**Step 3: undo the steps.** Multiply both sides on the left by \( \G_{n-1}(\cvec{\ell}_{n-1}) \), then by \( \G_{n-2}(\cvec{\ell}_{n-2}) \), and so on down to \( \G_1(\cvec{\ell}_1) \). By @lem-elimination-matrices (b), each one cancels the factor next to it, and we get
 \[
-\G_1(\boldsymbol{\ell}_1)\, \G_2(\boldsymbol{\ell}_2) \cdots \G_{n-1}(\boldsymbol{\ell}_{n-1})\, \U = \A .
+\G_1(\cvec{\ell}_1)\, \G_2(\cvec{\ell}_2) \cdots \G_{n-1}(\cvec{\ell}_{n-1})\, \U = \A .
 \]
-By @lem-elimination-matrices (c), the product on the left of \( \U \) is \( \I + \sum_{k=1}^{n-1} \boldsymbol{\ell}_k \e_k\tp \). Its \( (i, k) \)-entry for \( i > k \) is \( \ell_{ik} \); its diagonal entries are \( 1 \); its entries above the diagonal are \( 0 \). That is, it is \( \L \). Hence \( \A = \L\U \) with \( \L \) unit lower triangular and \( \U \) upper triangular, as claimed.
+By @lem-elimination-matrices (c), the product on the left of \( \U \) is \( \I + \sum_{k=1}^{n-1} \cvec{\ell}_k \cvec{e}_k\tp \). Its \( (i, k) \)-entry for \( i > k \) is \( \ell_{ik} \); its diagonal entries are \( 1 \); its entries above the diagonal are \( 0 \). That is, it is \( \L \). Hence \( \A = \L\U \) with \( \L \) unit lower triangular and \( \U \) upper triangular, as claimed.
 :::
 
 So the multipliers are not something to be remembered separately: they **are** the lower triangular factor. When a computer performs elimination it stores each \( \ell_{ik} \) in the slot \( (i, k) \) that it has just cleared, and at the end the one array holds \( \L \) below the diagonal and \( \U \) on and above it.
@@ -261,7 +261,7 @@ So the multipliers are not something to be remembered separately: they **are** t
 ::: {.warning}
 **The matrix that performs elimination, \( \L^{-1} \), is not \( \L \) with its multipliers negated.** In @exm-lu-by-elimination the operations multiply \( \A \) on the left by
 \[
-\G_2(-\boldsymbol{\ell}_2)\, \G_1(-\boldsymbol{\ell}_1) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -3 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 7 & -3 & 1 \end{pmatrix},
+\G_2(-\cvec{\ell}_2)\, \G_1(-\cvec{\ell}_1) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -3 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 7 & -3 & 1 \end{pmatrix},
 \]
 and the entry \( 7 = 1 + (-3)(-2) \) mixes two multipliers. This matrix is \( \L^{-1} \), by Step 3 of the proof. It is \( \L \), whose factors come in the order \( \G_1, \G_2 \), that has the multipliers cleanly in place.
 :::
@@ -276,19 +276,19 @@ The pivot is \( 2 \) and the multiplier is \( \ell_{21} = 6/2 = 3 \). Subtractin
 
 ## Solving with an LU factorization
 
-Once \( \A = \L\U \) is known, each system \( \A\x = \b \) costs two substitutions.
+Once \( \A = \L\U \) is known, each system \( \A\cvec{x} = \cvec{b} \) costs two substitutions.
 
 ::: {#exm-lu-solve}
 [Two right-hand sides, one factorization]
 
-Let \( \A = \begin{pmatrix} 2 & 1 & -1 \\ 4 & 5 & -1 \\ -2 & 8 & 2 \end{pmatrix} \) with the factorization \( \A = \L\U \) of @exm-lu-by-elimination. Solve \( \A\x = \b \) for
+Let \( \A = \begin{pmatrix} 2 & 1 & -1 \\ 4 & 5 & -1 \\ -2 & 8 & 2 \end{pmatrix} \) with the factorization \( \A = \L\U \) of @exm-lu-by-elimination. Solve \( \A\cvec{x} = \cvec{b} \) for
 \[
-\b = \begin{pmatrix} -1 \\ -3 \\ -6 \end{pmatrix} \quad\text{and}\quad \b' = \begin{pmatrix} 3 \\ 7 \\ -2 \end{pmatrix}.
+\cvec{b} = \begin{pmatrix} -1 \\ -3 \\ -6 \end{pmatrix} \quad\text{and}\quad \cvec{b}' = \begin{pmatrix} 3 \\ 7 \\ -2 \end{pmatrix}.
 \]
 :::
 
 ::: {.solution}
-*First right-hand side.* Forward substitution in \( \L\y = \b \):
+*First right-hand side.* Forward substitution in \( \L\cvec{y} = \cvec{b} \):
 \[
 \begin{aligned}
 y_1 &= -1, \\
@@ -296,7 +296,7 @@ y_1 &= -1, \\
 -y_1 + 3y_2 + y_3 &= -6 \imp y_3 = -6 - 1 + 3 = -4 .
 \end{aligned}
 \]
-Back substitution in \( \U\x = \y \):
+Back substitution in \( \U\cvec{x} = \cvec{y} \):
 \[
 \begin{aligned}
 -2x_3 &= -4 \imp x_3 = 2, \\
@@ -304,9 +304,9 @@ Back substitution in \( \U\x = \y \):
 2x_1 + x_2 - x_3 &= -1 \imp x_1 = 1 .
 \end{aligned}
 \]
-So \( \x = (1, -1, 2) \). Check: \( \A\x = (2 - 1 - 2, \; 4 - 5 - 2, \; -2 - 8 + 4) = (-1, -3, -6) = \b \).
+So \( \cvec{x} = (1, -1, 2) \). Check: \( \A\cvec{x} = (2 - 1 - 2, \; 4 - 5 - 2, \; -2 - 8 + 4) = (-1, -3, -6) = \cvec{b} \).
 
-*Second right-hand side.* \( \L\y = \b' \): \( y_1 = 3 \), \( y_2 = 7 - 2 \cdot 3 = 1 \), \( y_3 = -2 + y_1 - 3y_2 = -2 + 3 - 3 = -2 \). Then \( \U\x = \y \): \( -2x_3 = -2 \), so \( x_3 = 1 \); \( 3x_2 + 1 = 1 \), so \( x_2 = 0 \); \( 2x_1 + 0 - 1 = 3 \), so \( x_1 = 2 \). So \( \x' = (2, 0, 1) \), and indeed \( \A\x' = (4 + 0 - 1, \; 8 + 0 - 1, \; -4 + 0 + 2) = (3, 7, -2) \).
+*Second right-hand side.* \( \L\cvec{y} = \cvec{b}' \): \( y_1 = 3 \), \( y_2 = 7 - 2 \cdot 3 = 1 \), \( y_3 = -2 + y_1 - 3y_2 = -2 + 3 - 3 = -2 \). Then \( \U\cvec{x} = \cvec{y} \): \( -2x_3 = -2 \), so \( x_3 = 1 \); \( 3x_2 + 1 = 1 \), so \( x_2 = 0 \); \( 2x_1 + 0 - 1 = 3 \), so \( x_1 = 2 \). So \( \cvec{x}' = (2, 0, 1) \), and indeed \( \A\cvec{x}' = (4 + 0 - 1, \; 8 + 0 - 1, \; -4 + 0 + 2) = (3, 7, -2) \).
 
 Since the diagonal of \( \U \) is \( 2, 3, -2 \), all non-zero, \( \U \) is invertible by @lem-triangular-invertible, \( \L \) is invertible by @lem-unit-lower-triangular-closed, and so \( \A = \L\U \) is invertible. Each solution found is therefore the only one.
 :::
@@ -359,21 +359,21 @@ since the first column of the right factor is zero. Taking \( c = 0 \) and \( c 
 
 @exm-no-lu-factorization showed that some matrices, even invertible ones, have no LU factorization, because elimination meets a zero pivot with a non-zero entry below it. The cure in Gaussian elimination is to swap rows. We now show that the swaps can all be collected in front, as a single matrix that rearranges the rows of \( \A \) **before** elimination starts. After that rearrangement, no swaps are needed.
 
-Matrices that rearrange rows were named in @def-permutation-matrix: \( \P_\sigma \) has \( j \)-th column \( \e_{\sigma(j)} \), a product of permutation matrices is one, \( \P_\sigma^{-1} = \P_\sigma\tp \), and a transposition gives the row-swap elementary matrix (@lem-permutation-matrices). One more fact about them is needed here and nowhere else, because it is about the Gauss transforms of this section: a swap that leaves the first \( k \) coordinates alone can be pushed through \( \G_k \).
+Matrices that rearrange rows were named in @def-permutation-matrix: \( \P_\sigma \) has \( j \)-th column \( \cvec{e}_{\sigma(j)} \), a product of permutation matrices is one, \( \P_\sigma^{-1} = \P_\sigma\tp \), and a transposition gives the row-swap elementary matrix (@lem-permutation-matrices). One more fact about them is needed here and nowhere else, because it is about the Gauss transforms of this section: a swap that leaves the first \( k \) coordinates alone can be pushed through \( \G_k \).
 
 ::: {#lem-swap-past-gauss-transform}
 [Pushing a Swap Past a Gauss Transform]
 
-Let \( 1 \le k < r < s \le n \), let \( \tau = (r\ s) \), and let \( \v \in F^n \) have its first \( k \) entries zero. Then \( \P_\tau \v \) has its first \( k \) entries zero, and
+Let \( 1 \le k < r < s \le n \), let \( \tau = (r\ s) \), and let \( \cvec{v} \in F^n \) have its first \( k \) entries zero. Then \( \P_\tau \cvec{v} \) has its first \( k \) entries zero, and
 \[
-\P_\tau\, \G_k(\v)\, \P_\tau = \G_k(\P_\tau \v).
+\P_\tau\, \G_k(\cvec{v})\, \P_\tau = \G_k(\P_\tau \cvec{v}).
 \]
 :::
 
 ::: {.proof}
-Write \( \P = \P_\tau \). Its effect on a vector is to exchange entries \( r \) and \( s \), which are both beyond position \( k \), so \( \P\v \) still has its first \( k \) entries zero. Since \( k \neq r, s \), we have \( \P\e_k = \e_{\tau(k)} = \e_k \). By @lem-permutation-matrices (b) and (c), \( \P\tp = \P^{-1} = \P \), so \( \e_k\tp \P = \e_k\tp \P\tp = (\P\e_k)\tp = \e_k\tp \) by @thm-transpose-properties. Therefore
+Write \( \P = \P_\tau \). Its effect on a vector is to exchange entries \( r \) and \( s \), which are both beyond position \( k \), so \( \P\cvec{v} \) still has its first \( k \) entries zero. Since \( k \neq r, s \), we have \( \P\cvec{e}_k = \cvec{e}_{\tau(k)} = \cvec{e}_k \). By @lem-permutation-matrices (b) and (c), \( \P\tp = \P^{-1} = \P \), so \( \cvec{e}_k\tp \P = \cvec{e}_k\tp \P\tp = (\P\cvec{e}_k)\tp = \cvec{e}_k\tp \) by @thm-transpose-properties. Therefore
 \[
-\P(\I + \v\,\e_k\tp)\P = \P^2 + (\P\v)(\e_k\tp \P) = \I + (\P\v)\,\e_k\tp = \G_k(\P\v),
+\P(\I + \cvec{v}\,\cvec{e}_k\tp)\P = \P^2 + (\P\cvec{v})(\cvec{e}_k\tp \P) = \I + (\P\cvec{v})\,\cvec{e}_k\tp = \G_k(\P\cvec{v}),
 \]
 using \( \P^2 = \I \) from @lem-permutation-matrices (c). This proves the lemma.
 :::
@@ -410,37 +410,37 @@ This version never stops. Here is the result it delivers.
 :::
 
 ::: {.idea}
-**Step roadmap.** ① As before, each step is a matrix: \( \A^{(k)} = \G_k(-\boldsymbol{\ell}_k) \P_k \A^{(k-1)} \), and the final matrix \( \U \) is upper triangular. ② The swaps are tangled with the multiplier matrices. A swap of two rows below row \( k \) can be pushed to the right past \( \G_k \) at the price of swapping the entries of the multiplier vector: this is @lem-permutation-matrices (d). ③ Once all swaps sit next to \( \A \), the rest is the LU proof word for word. In practice, ② says: when you swap two rows, also swap the multipliers already stored in those rows.
+**Step roadmap.** ① As before, each step is a matrix: \( \A^{(k)} = \G_k(-\cvec{\ell}_k) \P_k \A^{(k-1)} \), and the final matrix \( \U \) is upper triangular. ② The swaps are tangled with the multiplier matrices. A swap of two rows below row \( k \) can be pushed to the right past \( \G_k \) at the price of swapping the entries of the multiplier vector: this is @lem-permutation-matrices (d). ③ Once all swaps sit next to \( \A \), the rest is the LU proof word for word. In practice, ② says: when you swap two rows, also swap the multipliers already stored in those rows.
 :::
 
 ::: {.proof}
-Run elimination with row swaps on \( \A \), producing \( \A^{(0)}, \dots, \A^{(n-1)} = \U \), swap matrices \( \P_1, \dots, \P_{n-1} \) and multipliers \( \ell_{ik} \). Let \( \boldsymbol{\ell}_k = \sum_{i > k} \ell_{ik} \e_i \), whose first \( k \) entries are zero.
+Run elimination with row swaps on \( \A \), producing \( \A^{(0)}, \dots, \A^{(n-1)} = \U \), swap matrices \( \P_1, \dots, \P_{n-1} \) and multipliers \( \ell_{ik} \). Let \( \cvec{\ell}_k = \sum_{i > k} \ell_{ik} \cvec{e}_i \), whose first \( k \) entries are zero.
 
 **Step 1.** Exactly as in Step 1 of the proof of @thm-lu-exists-without-swaps, every entry of \( \A^{(k)} \) below the diagonal in columns \( 1, \dots, k \) is zero. The only new point is the swap in step \( k \): it exchanges rows \( k \) and \( r_k \ge k \), whose entries in columns \( j < k \) are below the diagonal and hence zero, so the swap does not disturb these columns. After the swap the pivot \( b_{kk} \) is non-zero, and the new entries below it are \( b_{ik} - \ell_{ik}b_{kk} = 0 \). Hence \( \U \) is upper triangular. By @lem-permutation-matrices (c), @thm-row-op-is-left-multiplication and @lem-elimination-matrices (a), as in Step 2 of that proof,
 \[
-\A^{(k)} = \G_k(-\boldsymbol{\ell}_k)\, \P_k\, \A^{(k-1)} \qquad (k = 1, \dots, n-1).
+\A^{(k)} = \G_k(-\cvec{\ell}_k)\, \P_k\, \A^{(k-1)} \qquad (k = 1, \dots, n-1).
 \]
-This also holds in the first case of the algorithm, where \( \P_k = \I \) and \( \G_k(\0) = \I \).
+This also holds in the first case of the algorithm, where \( \P_k = \I \) and \( \G_k(\cvec{0}) = \I \).
 
-**Step 2.** For \( 1 \le k \le m \le n-1 \) put \( \boldsymbol{\ell}_k^{(m)} = \P_m \P_{m-1} \cdots \P_{k+1} \boldsymbol{\ell}_k \), with \( \boldsymbol{\ell}_m^{(m)} = \boldsymbol{\ell}_m \). We claim that the first \( k \) entries of \( \boldsymbol{\ell}_k^{(m)} \) are zero and that
+**Step 2.** For \( 1 \le k \le m \le n-1 \) put \( \cvec{\ell}_k^{(m)} = \P_m \P_{m-1} \cdots \P_{k+1} \cvec{\ell}_k \), with \( \cvec{\ell}_m^{(m)} = \cvec{\ell}_m \). We claim that the first \( k \) entries of \( \cvec{\ell}_k^{(m)} \) are zero and that
 \[
-\G_m(-\boldsymbol{\ell}_m) \P_m \cdots \G_1(-\boldsymbol{\ell}_1) \P_1 = \G_m(-\boldsymbol{\ell}_m^{(m)}) \cdots \G_1(-\boldsymbol{\ell}_1^{(m)})\; \P_m \cdots \P_1 .
+\G_m(-\cvec{\ell}_m) \P_m \cdots \G_1(-\cvec{\ell}_1) \P_1 = \G_m(-\cvec{\ell}_m^{(m)}) \cdots \G_1(-\cvec{\ell}_1^{(m)})\; \P_m \cdots \P_1 .
 \]
-For \( m = 1 \) both sides are \( \G_1(-\boldsymbol{\ell}_1) \P_1 \). Suppose the claim holds for \( m \), and multiply it on the left by \( \G_{m+1}(-\boldsymbol{\ell}_{m+1}) \P_{m+1} \). The matrix \( \P_{m+1} \) is \( \I \) or swaps rows \( m+1 \) and \( r_{m+1} > m + 1 \), both beyond every \( k \le m \). So by @lem-permutation-matrices (c) and @lem-swap-past-gauss-transform, for each \( k \le m \) and each vector \( \v \) with its first \( k \) entries zero,
+For \( m = 1 \) both sides are \( \G_1(-\cvec{\ell}_1) \P_1 \). Suppose the claim holds for \( m \), and multiply it on the left by \( \G_{m+1}(-\cvec{\ell}_{m+1}) \P_{m+1} \). The matrix \( \P_{m+1} \) is \( \I \) or swaps rows \( m+1 \) and \( r_{m+1} > m + 1 \), both beyond every \( k \le m \). So by @lem-permutation-matrices (c) and @lem-swap-past-gauss-transform, for each \( k \le m \) and each vector \( \cvec{v} \) with its first \( k \) entries zero,
 \[
-\P_{m+1}\, \G_k(\v) = \P_{m+1}\, \G_k(\v)\, \P_{m+1} \P_{m+1} = \G_k(\P_{m+1}\v)\, \P_{m+1},
+\P_{m+1}\, \G_k(\cvec{v}) = \P_{m+1}\, \G_k(\cvec{v})\, \P_{m+1} \P_{m+1} = \G_k(\P_{m+1}\cvec{v})\, \P_{m+1},
 \]
-and \( \P_{m+1}\v \) again has its first \( k \) entries zero. Applying this for \( k = m, m-1, \dots, 1 \) moves \( \P_{m+1} \) to the right past every factor \( \G_k \), replacing \( \boldsymbol{\ell}_k^{(m)} \) by \( \P_{m+1}\boldsymbol{\ell}_k^{(m)} = \boldsymbol{\ell}_k^{(m+1)} \) (note \( \P_{m+1}(-\v) = -\P_{m+1}\v \)). This is the claim for \( m + 1 \).
+and \( \P_{m+1}\cvec{v} \) again has its first \( k \) entries zero. Applying this for \( k = m, m-1, \dots, 1 \) moves \( \P_{m+1} \) to the right past every factor \( \G_k \), replacing \( \cvec{\ell}_k^{(m)} \) by \( \P_{m+1}\cvec{\ell}_k^{(m)} = \cvec{\ell}_k^{(m+1)} \) (note \( \P_{m+1}(-\cvec{v}) = -\P_{m+1}\cvec{v} \)). This is the claim for \( m + 1 \).
 
-**Step 3.** By Step 1, \( \U = \G_{n-1}(-\boldsymbol{\ell}_{n-1}) \P_{n-1} \cdots \G_1(-\boldsymbol{\ell}_1) \P_1 \A \). Write \( \boldsymbol{\ell}'_k = \boldsymbol{\ell}_k^{(n-1)} \) and \( \P = \P_{n-1} \cdots \P_1 \). By Step 2,
+**Step 3.** By Step 1, \( \U = \G_{n-1}(-\cvec{\ell}_{n-1}) \P_{n-1} \cdots \G_1(-\cvec{\ell}_1) \P_1 \A \). Write \( \cvec{\ell}'_k = \cvec{\ell}_k^{(n-1)} \) and \( \P = \P_{n-1} \cdots \P_1 \). By Step 2,
 \[
-\U = \G_{n-1}(-\boldsymbol{\ell}'_{n-1}) \cdots \G_1(-\boldsymbol{\ell}'_1)\, \P\A .
+\U = \G_{n-1}(-\cvec{\ell}'_{n-1}) \cdots \G_1(-\cvec{\ell}'_1)\, \P\A .
 \]
-\( \P \) is a permutation matrix by @lem-permutation-matrices (a) and (c). Multiplying on the left by \( \G_{n-1}(\boldsymbol{\ell}'_{n-1}) \), then \( \G_{n-2}(\boldsymbol{\ell}'_{n-2}) \), and so on, and using @lem-elimination-matrices (b) and (c) as in Step 3 of the proof of @thm-lu-exists-without-swaps,
+\( \P \) is a permutation matrix by @lem-permutation-matrices (a) and (c). Multiplying on the left by \( \G_{n-1}(\cvec{\ell}'_{n-1}) \), then \( \G_{n-2}(\cvec{\ell}'_{n-2}) \), and so on, and using @lem-elimination-matrices (b) and (c) as in Step 3 of the proof of @thm-lu-exists-without-swaps,
 \[
-\P\A = \L\U, \qquad \L = \I + \sum_{k=1}^{n-1} \boldsymbol{\ell}'_k \e_k\tp ,
+\P\A = \L\U, \qquad \L = \I + \sum_{k=1}^{n-1} \cvec{\ell}'_k \cvec{e}_k\tp ,
 \]
-where \( \L \) is unit lower triangular because the first \( k \) entries of each \( \boldsymbol{\ell}'_k \) are zero. So \( (\P, \L, \U) \) is a PLU factorization of \( \A \). This proves the theorem.
+where \( \L \) is unit lower triangular because the first \( k \) entries of each \( \cvec{\ell}'_k \) are zero. So \( (\P, \L, \U) \) is a PLU factorization of \( \A \). This proves the theorem.
 :::
 
 ::: {#exm-plu}
@@ -455,7 +455,7 @@ Find a PLU factorization of
 ::: {.solution}
 *Step 1.* The pivot \( 1 \) is non-zero, so no swap. The multipliers are \( \ell_{21} = 2 \) and \( \ell_{31} = 3 \):
 \[
-\A \xrightarrow[R_3 \to R_3 - 3R_1]{R_2 \to R_2 - 2R_1} \begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & 1 \\ 0 & 1 & -1 \end{pmatrix}, \qquad \boldsymbol{\ell}_1 = \begin{pmatrix} 0 \\ 2 \\ 3 \end{pmatrix}.
+\A \xrightarrow[R_3 \to R_3 - 3R_1]{R_2 \to R_2 - 2R_1} \begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & 1 \\ 0 & 1 & -1 \end{pmatrix}, \qquad \cvec{\ell}_1 = \begin{pmatrix} 0 \\ 2 \\ 3 \end{pmatrix}.
 \]
 *Step 2.* The pivot position \( (2, 2) \) holds \( 0 \), but the entry below it is \( 1 \). Elimination without row swaps would stop here. We swap rows 2 and 3, so \( \P_2 = \P_{23} \):
 \[
@@ -463,7 +463,7 @@ Find a PLU factorization of
 \]
 The entry below the new pivot is already \( 0 \), so \( \ell_{32} = 0 \), and \( \U \) is upper triangular.
 
-By Step 2 of the proof, the stored multipliers of step 1 are swapped too: \( \boldsymbol{\ell}'_1 = \P_2 \boldsymbol{\ell}_1 = (0, 3, 2) \). Hence
+By Step 2 of the proof, the stored multipliers of step 1 are swapped too: \( \cvec{\ell}'_1 = \P_2 \cvec{\ell}_1 = (0, 3, 2) \). Hence
 \[
 \P = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
 \L = \begin{pmatrix} 1 & 0 & 0 \\ 3 & 1 & 0 \\ 2 & 0 & 1 \end{pmatrix}.
@@ -472,7 +472,7 @@ Check: \( \P\A \) is \( \A \) with rows 2 and 3 swapped, and
 \[
 \L\U = \begin{pmatrix} 1 & 2 & 1 \\ 3 & 6 + 1 & 3 - 1 \\ 2 & 4 & 2 + 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 & 1 \\ 3 & 7 & 2 \\ 2 & 4 & 3 \end{pmatrix} = \P\A .
 \]
-Notice where the multipliers ended up: \( 3 \) in row 2 and \( 2 \) in row 3, traveling with the rows they belong to. To solve \( \A\x = \b \), multiply by \( \P \) and solve \( \L\U\x = \P\b \) by two substitutions; since \( \P \) is invertible, this changes no solutions. For \( \b = (2, 3, 8) \), \( \P\b = (2, 8, 3) \). Forward substitution in \( \L\y = \P\b \) gives \( y_1 = 2 \), \( y_2 = 8 - 3 \cdot 2 = 2 \), \( y_3 = 3 - 2 \cdot 2 = -1 \). Back substitution in \( \U\x = \y \) gives \( x_3 = -1 \), \( x_2 = 2 + x_3 = 1 \), \( x_1 = 2 - 2x_2 - x_3 = 1 \). Check: \( \A(1, 1, -1) = (1 + 2 - 1, \; 2 + 4 - 3, \; 3 + 7 - 2) = (2, 3, 8) \).
+Notice where the multipliers ended up: \( 3 \) in row 2 and \( 2 \) in row 3, traveling with the rows they belong to. To solve \( \A\cvec{x} = \cvec{b} \), multiply by \( \P \) and solve \( \L\U\cvec{x} = \P\cvec{b} \) by two substitutions; since \( \P \) is invertible, this changes no solutions. For \( \cvec{b} = (2, 3, 8) \), \( \P\cvec{b} = (2, 8, 3) \). Forward substitution in \( \L\cvec{y} = \P\cvec{b} \) gives \( y_1 = 2 \), \( y_2 = 8 - 3 \cdot 2 = 2 \), \( y_3 = 3 - 2 \cdot 2 = -1 \). Back substitution in \( \U\cvec{x} = \cvec{y} \) gives \( x_3 = -1 \), \( x_2 = 2 + x_3 = 1 \), \( x_1 = 2 - 2x_2 - x_3 = 1 \). Check: \( \A(1, 1, -1) = (1 + 2 - 1, \; 2 + 4 - 3, \; 3 + 7 - 2) = (2, 3, 8) \).
 :::
 
 ::: {.remark}
@@ -526,7 +526,7 @@ Symmetry alone does not give an LU factorization: \( \begin{pmatrix} 0 & 1 \\ 1 
 ::: {.enumerate options="label=(\alph*)"}
 1. Define an LU factorization of a matrix \( \A \in M_n(F) \), and a PLU factorization.
 2. True or false: every invertible matrix has an LU factorization. Justify your answer.
-3. Suppose \( \A = \L\U \). In which order are the two triangular systems solved to find a solution of \( \A\x = \b \), and what is each one?
+3. Suppose \( \A = \L\U \). In which order are the two triangular systems solved to find a solution of \( \A\cvec{x} = \cvec{b} \), and what is each one?
 4. True or false: the product of two unit lower triangular \( n \times n \) matrices is unit lower triangular. Justify your answer.
 5. True or false: the zero matrix in \( M_2(F) \) has more than one LU factorization. Justify your answer.
 6. What is the inverse of a permutation matrix \( \P \)?
@@ -537,7 +537,7 @@ Symmetry alone does not give an LU factorization: \( \begin{pmatrix} 0 & 1 \\ 1 
 ::: {.enumerate options="label=(\alph*)"}
 1. See @def-lu-factorization: \( \A = \L\U \) with \( \L \) unit lower triangular and \( \U \) upper triangular. See @def-plu-factorization: \( \P\A = \L\U \) with \( \P \) a permutation matrix, \( \L \) unit lower triangular and \( \U \) upper triangular.
 2. False. \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) is invertible but has no LU factorization, by @exm-no-lu-factorization.
-3. First \( \L\y = \b \), by forward substitution; then \( \U\x = \y \), by back substitution. Then \( \A\x = \L(\U\x) = \L\y = \b \).
+3. First \( \L\cvec{y} = \cvec{b} \), by forward substitution; then \( \U\cvec{x} = \cvec{y} \), by back substitution. Then \( \A\cvec{x} = \L(\U\cvec{x}) = \L\cvec{y} = \cvec{b} \).
 4. True, by @lem-unit-lower-triangular-closed (a).
 5. True. For every \( c \in F \), \( \begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix} 0 = 0 \), so \( \left(\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}, 0\right) \) is an LU factorization; \( c = 0 \) and \( c = 1 \) give two different ones. This does not contradict @thm-lu-unique, because \( 0 \) is not invertible.
 6. \( \P^{-1} = \P\tp \), by @lem-permutation-matrices (b).
@@ -577,13 +577,13 @@ The diagonal entries \( 1, -1, 5 \) of \( \U \) are non-zero, so \( \U \) is inv
 ::: {#exr-lu-factorization-b2}
 [B2: Two systems, one factorization]
 
-With \( \A = \L\U \) as in @exr-lu-factorization-b1, solve \( \A\x = \b \) for \( \b = (3, -6, 5) \) and for \( \b = (0, 1, -2) \), using only forward and back substitution.
+With \( \A = \L\U \) as in @exr-lu-factorization-b1, solve \( \A\cvec{x} = \cvec{b} \) for \( \cvec{b} = (3, -6, 5) \) and for \( \cvec{b} = (0, 1, -2) \), using only forward and back substitution.
 :::
 
 ::: {.solution}
-*For \( \b = (3, -6, 5) \).* \( \L\y = \b \): \( y_1 = 3 \); \( -3y_1 + y_2 = -6 \), so \( y_2 = 3 \); \( 2y_1 - 2y_2 + y_3 = 5 \), so \( y_3 = 5 - 6 + 6 = 5 \). Then \( \U\x = \y \): \( 5x_3 = 5 \), so \( x_3 = 1 \); \( -x_2 + 4x_3 = 3 \), so \( x_2 = 1 \); \( x_1 + 2x_2 = 3 \), so \( x_1 = 1 \). Hence \( \x = (1, 1, 1) \). Check: \( \A\x = (1 + 2, \; -3 - 7 + 4, \; 2 + 6 - 3) = (3, -6, 5) \).
+*For \( \cvec{b} = (3, -6, 5) \).* \( \L\cvec{y} = \cvec{b} \): \( y_1 = 3 \); \( -3y_1 + y_2 = -6 \), so \( y_2 = 3 \); \( 2y_1 - 2y_2 + y_3 = 5 \), so \( y_3 = 5 - 6 + 6 = 5 \). Then \( \U\cvec{x} = \cvec{y} \): \( 5x_3 = 5 \), so \( x_3 = 1 \); \( -x_2 + 4x_3 = 3 \), so \( x_2 = 1 \); \( x_1 + 2x_2 = 3 \), so \( x_1 = 1 \). Hence \( \cvec{x} = (1, 1, 1) \). Check: \( \A\cvec{x} = (1 + 2, \; -3 - 7 + 4, \; 2 + 6 - 3) = (3, -6, 5) \).
 
-*For \( \b = (0, 1, -2) \).* \( \L\y = \b \): \( y_1 = 0 \); \( y_2 = 1 + 3y_1 = 1 \); \( y_3 = -2 - 2y_1 + 2y_2 = 0 \). Then \( \U\x = \y \): \( 5x_3 = 0 \), so \( x_3 = 0 \); \( -x_2 + 0 = 1 \), so \( x_2 = -1 \); \( x_1 + 2(-1) = 0 \), so \( x_1 = 2 \). Hence \( \x = (2, -1, 0) \). Check: \( \A\x = (2 - 2, \; -6 + 7, \; 4 - 6) = (0, 1, -2) \).
+*For \( \cvec{b} = (0, 1, -2) \).* \( \L\cvec{y} = \cvec{b} \): \( y_1 = 0 \); \( y_2 = 1 + 3y_1 = 1 \); \( y_3 = -2 - 2y_1 + 2y_2 = 0 \). Then \( \U\cvec{x} = \cvec{y} \): \( 5x_3 = 0 \), so \( x_3 = 0 \); \( -x_2 + 0 = 1 \), so \( x_2 = -1 \); \( x_1 + 2(-1) = 0 \), so \( x_1 = 2 \). Hence \( \cvec{x} = (2, -1, 0) \). Check: \( \A\cvec{x} = (2 - 2, \; -6 + 7, \; 4 - 6) = (0, 1, -2) \).
 
 Since \( \A \) is invertible (@exr-lu-factorization-b1), each solution is the only one, by @thm-inverse-matrix-properties.
 :::
@@ -596,7 +596,7 @@ Let \( \A = \begin{pmatrix} 0 & 1 & 2 \\ 1 & 1 & 1 \\ 2 & 3 & 1 \end{pmatrix} \i
 ::: {.enumerate options="label=(\alph*)"}
 1. Explain why \( \A \) has no LU factorization.
 2. Find a PLU factorization of \( \A \).
-3. Hence solve \( \A\x = (0, 2, 7) \).
+3. Hence solve \( \A\cvec{x} = (0, 2, 7) \).
 :::
 :::
 
@@ -617,7 +617,7 @@ The multipliers are \( \ell_{21} = 0 \), \( \ell_{31} = 2 \), \( \ell_{32} = 1 \
 \P = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad \L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 2 & 1 & 1 \end{pmatrix}.
 \]
 Check: \( \P\A = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 2 & 3 & 1 \end{pmatrix} \), and \( \L\U = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 2 & 2 + 1 & 2 + 2 - 3 \end{pmatrix} = \P\A \).
-3. \( \A\x = \b \) holds if and only if \( \P\A\x = \P\b \), since \( \P \) is invertible (@lem-permutation-matrices (b)). Swapping the first two entries of \( \b = (0, 2, 7) \), we solve \( \L\U\x = \P\b = (2, 0, 7) \). \( \L\y = (2, 0, 7) \): \( y_1 = 2 \), \( y_2 = 0 \), \( y_3 = 7 - 2 \cdot 2 - 0 = 3 \). \( \U\x = \y \): \( -3x_3 = 3 \), so \( x_3 = -1 \); \( x_2 + 2x_3 = 0 \), so \( x_2 = 2 \); \( x_1 + x_2 + x_3 = 2 \), so \( x_1 = 1 \). Hence \( \x = (1, 2, -1) \). Check: \( \A\x = (0 + 2 - 2, \; 1 + 2 - 1, \; 2 + 6 - 1) = (0, 2, 7) \).
+3. \( \A\cvec{x} = \cvec{b} \) holds if and only if \( \P\A\cvec{x} = \P\cvec{b} \), since \( \P \) is invertible (@lem-permutation-matrices (b)). Swapping the first two entries of \( \cvec{b} = (0, 2, 7) \), we solve \( \L\U\cvec{x} = \P\cvec{b} = (2, 0, 7) \). \( \L\cvec{y} = (2, 0, 7) \): \( y_1 = 2 \), \( y_2 = 0 \), \( y_3 = 7 - 2 \cdot 2 - 0 = 3 \). \( \U\cvec{x} = \cvec{y} \): \( -3x_3 = 3 \), so \( x_3 = -1 \); \( x_2 + 2x_3 = 0 \), so \( x_2 = 2 \); \( x_1 + x_2 + x_3 = 2 \), so \( x_1 = 1 \). Hence \( \cvec{x} = (1, 2, -1) \). Check: \( \A\cvec{x} = (0 + 2 - 2, \; 1 + 2 - 1, \; 2 + 6 - 1) = (0, 2, 7) \).
 :::
 :::
 
@@ -634,7 +634,7 @@ For \( \A \in M_n(F) \) and \( 1 \le k \le n \), the **leading principal submatr
 3. Prove the converse: if \( \A_1, \dots, \A_n \) are all invertible, then \( \A \) has an LU factorization with \( \U \) invertible.
 :::
 
-*Hint for (c): induction on \( n \). Write \( \A \) with \( \A_{n-1} \) in its top-left corner, a column \( \b \), a row \( \c\tp \) and a corner entry \( d \), and look for \( \L \) and \( \U \) of the same shape.*
+*Hint for (c): induction on \( n \). Write \( \A \) with \( \A_{n-1} \) in its top-left corner, a column \( \cvec{b} \), a row \( \cvec{c}\tp \) and a corner entry \( d \), and look for \( \L \) and \( \U \) of the same shape.*
 :::
 
 ::: {.solution}
@@ -645,13 +645,13 @@ For \( \A \in M_n(F) \) and \( 1 \le k \le n \), the **leading principal submatr
 
    Let \( n \ge 2 \) and suppose the statement holds for \( n - 1 \). Write
    \[
-   \A = \begin{pmatrix} \A_{n-1} & \b \\ \c\tp & d \end{pmatrix}, \qquad \b, \c \in F^{n-1},\ d \in F .
+   \A = \begin{pmatrix} \A_{n-1} & \cvec{b} \\ \cvec{c}\tp & d \end{pmatrix}, \qquad \cvec{b}, \cvec{c} \in F^{n-1},\ d \in F .
    \]
-   The leading principal submatrices of \( \A_{n-1} \) are \( \A_1, \dots, \A_{n-1} \), all invertible, so by the induction hypothesis \( \A_{n-1} = \L'\U' \) with \( \L' \) unit lower triangular and \( \U' \) upper triangular and invertible. Put \( \y = \L'^{-1}\b \), \( \x\tp = \c\tp \U'^{-1} \) and \( z = d - \x\tp\y \), and let
+   The leading principal submatrices of \( \A_{n-1} \) are \( \A_1, \dots, \A_{n-1} \), all invertible, so by the induction hypothesis \( \A_{n-1} = \L'\U' \) with \( \L' \) unit lower triangular and \( \U' \) upper triangular and invertible. Put \( \cvec{y} = \L'^{-1}\cvec{b} \), \( \cvec{x}\tp = \cvec{c}\tp \U'^{-1} \) and \( z = d - \cvec{x}\tp\cvec{y} \), and let
    \[
-   \L = \begin{pmatrix} \L' & \0 \\ \x\tp & 1 \end{pmatrix}, \qquad \U = \begin{pmatrix} \U' & \y \\ \0\tp & z \end{pmatrix}.
+   \L = \begin{pmatrix} \L' & \cvec{0} \\ \cvec{x}\tp & 1 \end{pmatrix}, \qquad \U = \begin{pmatrix} \U' & \cvec{y} \\ \cvec{0}\tp & z \end{pmatrix}.
    \]
-   Then \( \L \) is unit lower triangular and \( \U \) is upper triangular. Computing \( \L\U \) entry by entry, splitting each sum \( \sum_{l=1}^{n} \) into \( l \le n - 1 \) and \( l = n \): the top-left block is \( \L'\U' + \0\,\0\tp = \A_{n-1} \); the top-right column is \( \L'\y + \0 z = \b \); the bottom-left row is \( \x\tp \U' + 1 \cdot \0\tp = \c\tp \); the corner is \( \x\tp\y + z = d \). Hence \( \A = \L\U \).
+   Then \( \L \) is unit lower triangular and \( \U \) is upper triangular. Computing \( \L\U \) entry by entry, splitting each sum \( \sum_{l=1}^{n} \) into \( l \le n - 1 \) and \( l = n \): the top-left block is \( \L'\U' + \cvec{0}\,\cvec{0}\tp = \A_{n-1} \); the top-right column is \( \L'\cvec{y} + \cvec{0} z = \cvec{b} \); the bottom-left row is \( \cvec{x}\tp \U' + 1 \cdot \cvec{0}\tp = \cvec{c}\tp \); the corner is \( \cvec{x}\tp\cvec{y} + z = d \). Hence \( \A = \L\U \).
 
    Finally \( \A = \A_n \) is invertible by hypothesis, and \( \L \) is invertible by @lem-unit-lower-triangular-closed, so \( \U = \L^{-1}\A \) is invertible by @thm-inverse-matrix-properties. This completes the induction.
 :::
@@ -666,7 +666,7 @@ Let \( \A = \begin{pmatrix} 4 & -4 & 8 \\ -4 & 5 & -11 \\ 8 & -11 & 27 \end{pmat
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find the LU factorization of \( \A \), show that \( \A \) is invertible, and write \( \A = \L\D\L\tp \).
-2. Deduce that \( \x\tp \A\x > 0 \) for every non-zero \( \x \in \nR^3 \).
+2. Deduce that \( \cvec{x}\tp \A\cvec{x} > 0 \) for every non-zero \( \cvec{x} \in \nR^3 \).
 :::
 :::
 
@@ -681,11 +681,11 @@ and \( \A = \L\U \) by @thm-lu-exists-without-swaps. The diagonal \( 4, 1, 2 \) 
 \A = \L\D\L\tp, \qquad \D\L\tp = \begin{pmatrix} 4 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}\begin{pmatrix} 1 & -1 & 2 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 4 & -4 & 8 \\ 0 & 1 & -3 \\ 0 & 0 & 2 \end{pmatrix} = \U,
 \]
 which confirms the theorem directly.
-2. Let \( \x \neq \0 \) and put \( \y = \L\tp\x \). By @lem-unit-lower-triangular-closed, \( \L \) is invertible, so \( \L\tp \) is invertible by @thm-inverse-matrix-properties (4), so \( \y \neq \0 \) (otherwise \( \x = (\L\tp)^{-1}\y = \0 \)). By @thm-transpose-properties, \( \y\tp = \x\tp \L \), so
+2. Let \( \cvec{x} \neq \cvec{0} \) and put \( \cvec{y} = \L\tp\cvec{x} \). By @lem-unit-lower-triangular-closed, \( \L \) is invertible, so \( \L\tp \) is invertible by @thm-inverse-matrix-properties (4), so \( \cvec{y} \neq \cvec{0} \) (otherwise \( \cvec{x} = (\L\tp)^{-1}\cvec{y} = \cvec{0} \)). By @thm-transpose-properties, \( \cvec{y}\tp = \cvec{x}\tp \L \), so
 \[
-\x\tp \A \x = \x\tp \L \D \L\tp \x = \y\tp \D \y = 4y_1^2 + y_2^2 + 2y_3^2 ,
+\cvec{x}\tp \A \cvec{x} = \cvec{x}\tp \L \D \L\tp \cvec{x} = \cvec{y}\tp \D \cvec{y} = 4y_1^2 + y_2^2 + 2y_3^2 ,
 \]
-reading the \( 1 \times 1 \) matrix as a real number. Each term is \( \ge 0 \), and at least one \( y_i \neq 0 \), which makes its term strictly positive. Hence \( \x\tp \A\x > 0 \).
+reading the \( 1 \times 1 \) matrix as a real number. Each term is \( \ge 0 \), and at least one \( y_i \neq 0 \), which makes its term strictly positive. Hence \( \cvec{x}\tp \A\cvec{x} > 0 \).
 :::
 :::
 
