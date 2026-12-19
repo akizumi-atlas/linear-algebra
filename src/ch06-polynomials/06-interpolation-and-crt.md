@@ -350,7 +350,7 @@ The map that does not care about well-definedness is \( \Psi \colon f \mapsto (f
 :::
 
 ::: {.proof}
-Let \( \Psi \colon F[x] \to F[x]/\langle m_1 \rangle \times \dots \times F[x]/\langle m_k \rangle \), \( \Psi(f) = (f + \langle m_1 \rangle, \dots, f + \langle m_k \rangle) \). Each entry is a quotient map, which is linear by @thm-quotient-space-operations-well-defined (c), and the operations in the product are entrywise, so \( \Psi \) is linear. By @lem-coset-equality (b), \( \Psi(f) = \0 \) if and only if \( m_i \mid f \) for every \( i \). If \( m \mid f \), then \( m_i \mid f \) for all \( i \), since \( m_i \mid m \); conversely, if every \( m_i \mid f \), then \( m \mid f \) by @lem-coprime-product (b). Hence \( \ker \Psi = \langle m \rangle \).
+Let \( \Psi \colon F[x] \to F[x]/\langle m_1 \rangle \times \dots \times F[x]/\langle m_k \rangle \), \( \Psi(f) = (f + \langle m_1 \rangle, \dots, f + \langle m_k \rangle) \). Each entry is a quotient map, which is linear by @thm-quotient-space-operations-well-defined (c), and the operations in the product are entrywise, so \( \Psi \) is linear. By @lem-coset-equality (b), \( \Psi(f) = \elem{0} \) if and only if \( m_i \mid f \) for every \( i \). If \( m \mid f \), then \( m_i \mid f \) for all \( i \), since \( m_i \mid m \); conversely, if every \( m_i \mid f \), then \( m \mid f \) by @lem-coprime-product (b). Hence \( \ker \Psi = \langle m \rangle \).
 
 By the First Isomorphism Theorem (@thm-first-isomorphism), the rule \( f + \langle m \rangle \mapsto \Psi(f) \) is a well-defined injective linear map; this is \( \Phi \). By @thm-dimension-polynomial-quotient, @thm-degree-of-product and @thm-dimension-of-product,
 \[
