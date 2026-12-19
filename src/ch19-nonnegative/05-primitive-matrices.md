@@ -2,13 +2,13 @@
 
 The Perron–Frobenius theorem tells us what an irreducible non-negative matrix looks like at its spectral radius: \( \rho(\A) \) is an algebraically simple eigenvalue with a positive eigenvector. It says nothing about what the powers \( \A^{m} \) do, and Chapter 9 §11 already met the obstacle. The swap \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) is irreducible, has a positive eigenvector for \( \rho = 1 \), and its powers alternate forever. This section finds the extra hypothesis that makes the powers settle down, proves that under it \( (\A/\rho)^{m} \) converges to an explicit rank-one matrix, and explains what goes wrong without it: the eigenvalues of modulus \( \rho \) are then spread evenly around a circle, and their number is read off the zero pattern of \( \A \).
 
-**Throughout, matrices are real and \( \A \ge 0 \) is meant entrywise**, as are \( \A > 0 \), \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} > \cvec{0} \). The spectrum is taken over \( \nC \), and \( \rho(\A) \) is the spectral radius (@def-spectral-radius).
+**Throughout, matrices are real and \( \A \ge \O \) is meant entrywise**, as are \( \A > \O \), \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} > \cvec{0} \). The spectrum is taken over \( \nC \), and \( \rho(\A) \) is the spectral radius (@def-spectral-radius).
 
 ## Walks in a non-negative matrix
 
 Whether a power \( \A^{m} \) has a positive entry at position \( (i, j) \) depends only on which entries of \( \A \) are zero. The bookkeeping device is the directed graph \( G(\A) \) of §02 (@def-directed-graph-of-matrix): it has an edge \( j \to i \) for each non-zero entry \( a_{ij} \), and a walk of length \( m \) from \( j \) to \( i \) is a list \( j = i_0, i_1, \dots, i_m = i \) of vertices in which each \( i_{t-1} \to i_t \) is an edge. The edge for \( a_{ij} \) points from the column index to the row index, the direction in which a column-stochastic chain moves. A walk is **closed** if \( i_0 = i_m \) and \( m \ge 1 \).
 
-By §02's count of walks (@lem-powers-and-walks (a)), for \( \A \ge 0 \) and \( m \ge 0 \), \( (\A^{m})_{ij} > 0 \) if and only if \( G(\A) \) has a walk of length \( m \) from \( j \) to \( i \). Everything in this section about zero patterns rests on that fact.
+By §02's count of walks (@lem-powers-and-walks (a)), for \( \A \ge \O \) and \( m \ge 0 \), \( (\A^{m})_{ij} > 0 \) if and only if \( G(\A) \) has a walk of length \( m \) from \( j \) to \( i \). Everything in this section about zero patterns rests on that fact.
 
 ## Primitive matrices
 
@@ -19,21 +19,21 @@ Here is the property the swap lacks. Its powers are \( \I \) and the swap itself
 ::: {#def-primitive}
 [Primitive Matrix]
 
-A matrix \( \A \in M_n(\nR) \), \( n \ge 1 \), with \( \A \ge 0 \) is **primitive** if \( \A^{k} > 0 \) for **some** integer \( k \ge 1 \), that is, if **every** entry of some power of \( \A \) is **strictly** positive.
+A matrix \( \A \in M_n(\nR) \), \( n \ge 1 \), with \( \A \ge \O \) is **primitive** if \( \A^{k} > \O \) for **some** integer \( k \ge 1 \), that is, if **every** entry of some power of \( \A \) is **strictly** positive.
 :::
 
 In words: we are allowed to wait, but only for a finite number \( k \) of steps, and after those \( k \) steps all \( n^{2} \) entries must be positive together. By @lem-powers-and-walks (a), \( \A \) is primitive exactly when there is one length \( k \) such that every vertex of \( G(\A) \) has a walk of length \( k \) to every vertex, including to itself.
 
 **Examples.**
 
-- **Positive matrices.** If \( \A > 0 \), take \( k = 1 \). Perron's theorem (@thm-perron) is about these.
+- **Positive matrices.** If \( \A > \O \), take \( k = 1 \). Perron's theorem (@thm-perron) is about these.
 - **A matrix with zeros.** \( \A = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix} \) has a zero entry, but \( \A^{2} = \begin{pmatrix} 3 & 1 \\ 2 & 2 \end{pmatrix} > 0 \). So \( \A \) is primitive with \( k = 2 \). In the graph: the edges are \( 1 \to 1 \), \( 1 \to 2 \) and \( 2 \to 1 \), and \( 1 \to 1 \to 1 \), \( 1 \to 1 \to 2 \), \( 2 \to 1 \to 1 \), \( 2 \to 1 \to 2 \) are walks of length \( 2 \) between every ordered pair.
 - **A slower one.** \( \W = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix} \). Its edges are \( 2 \to 1 \), \( 3 \to 2 \), \( 1 \to 3 \) and \( 2 \to 3 \), so its closed walks include \( 1 \to 3 \to 2 \to 1 \) of length \( 3 \) and \( 2 \to 3 \to 2 \) of length \( 2 \). Multiplying out, \( \W^{4} = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 2 & 1 \end{pmatrix} \) still has a zero, and \( \W^{5} = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 2 & 2 \end{pmatrix} > 0 \). So \( \W \) is primitive, and the smallest \( k \) is \( 5 \).
 - **Degenerate case.** A \( 1 \times 1 \) matrix \( (a) \) is primitive if and only if \( a > 0 \). The zero \( 1 \times 1 \) matrix is not, which is why the statements below exclude it.
 
-**Non-example by minimal change.** Change the \( (1,1) \)-entry of \( \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix} \) to \( 0 \). The result \( \A' = \begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix} \) is still non-negative, and it is still irreducible, since \( (\I + \A')^{1} > 0 \) (@thm-irreducible-power-positive). But \( \A'^{2} = 2\I \), so the even powers of \( \A' \) are multiples of \( \I \) and the odd powers multiples of \( \A' \), and every power has two zero entries: \( \A' \) is not primitive. The clause that fails is "some power is positive"; what was lost is the loop \( 1 \to 1 \); without it every edge joins \( 1 \) and \( 2 \), so every closed walk has even length. More generally, the powers of a permutation matrix are permutation matrices (@lem-permutation-matrices), and for \( n \ge 2 \) a permutation matrix has zeros; so no permutation matrix of size \( n \ge 2 \) is primitive.
+**Non-example by minimal change.** Change the \( (1,1) \)-entry of \( \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix} \) to \( 0 \). The result \( \A' = \begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix} \) is still non-negative, and it is still irreducible, since \( (\I + \A')^{1} > \O \) (@thm-irreducible-power-positive). But \( \A'^{2} = 2\I \), so the even powers of \( \A' \) are multiples of \( \I \) and the odd powers multiples of \( \A' \), and every power has two zero entries: \( \A' \) is not primitive. The clause that fails is "some power is positive"; what was lost is the loop \( 1 \to 1 \); without it every edge joins \( 1 \) and \( 2 \), so every closed walk has even length. More generally, the powers of a permutation matrix are permutation matrices (@lem-permutation-matrices), and for \( n \ge 2 \) a permutation matrix has zeros; so no permutation matrix of size \( n \ge 2 \) is primitive.
 
-**Why this definition.** Asking for \( \A > 0 \) itself would be too strong: it excludes the matrices above, whose powers behave exactly like those of a positive matrix. Asking only that each position \( (i, j) \) be positive in **some** power, possibly a different power for each position, is too weak: that is irreducibility, and the swap satisfies it. Primitivity sits between the two. It asks for a **single** power that is positive everywhere.
+**Why this definition.** Asking for \( \A > \O \) itself would be too strong: it excludes the matrices above, whose powers behave exactly like those of a positive matrix. Asking only that each position \( (i, j) \) be positive in **some** power, possibly a different power for each position, is too weak: that is irreducibility, and the swap satisfies it. Primitivity sits between the two. It asks for a **single** power that is positive everywhere.
 
 ::: {.warning}
 **Irreducible does not mean primitive.** Irreducibility asks that each \( j \) be reachable from each \( i \) by a walk of **some** length; primitivity asks for walks of **one common** length. For the swap, every walk from \( 1 \) to \( 2 \) has odd length and every walk from \( 1 \) to \( 1 \) has even length, so no single power is positive at both \( (1,1) \) and \( (1,2) \).
@@ -52,10 +52,10 @@ The first consequences of the definition come straight from the graph and from P
 ::: {#prp-primitive-basic}
 [First Properties of Primitive Matrices]
 
-Let \( \A \in M_n(\nR) \) be primitive, with \( \A^{k} > 0 \). Then:
+Let \( \A \in M_n(\nR) \) be primitive, with \( \A^{k} > \O \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A^{m} > 0 \) for **every** \( m \ge k \);
+1. \( \A^{m} > \O \) for **every** \( m \ge k \);
 2. \( \A \) is irreducible;
 3. \( \rho(\A) > 0 \), and \( \rho(\A) \) is the **only** eigenvalue of \( \A \) of modulus \( \rho(\A) \).
 :::
@@ -66,7 +66,7 @@ Let \( \A \in M_n(\nR) \) be primitive, with \( \A^{k} > 0 \). Then:
 :::
 
 ::: {.proof}
-(a) Column \( j \) of \( \A^{k} \) is \( \A^{k-1} \) times column \( j \) of \( \A \) (@thm-three-views-of-product; for \( k = 1 \) read \( \A^{0} = \I \)). Since \( \A^{k} > 0 \), no column of \( \A \) is zero. Now suppose \( \A^{m} > 0 \) for some \( m \ge k \). Then \( (\A^{m+1})_{ij} = \sum_l (\A^{m})_{il}a_{lj} \) is a sum of non-negative terms, and the term for an \( l \) with \( a_{lj} > 0 \) is positive. So \( \A^{m+1} > 0 \), and (a) follows by induction on \( m \).
+(a) Column \( j \) of \( \A^{k} \) is \( \A^{k-1} \) times column \( j \) of \( \A \) (@thm-three-views-of-product; for \( k = 1 \) read \( \A^{0} = \I \)). Since \( \A^{k} > \O \), no column of \( \A \) is zero. Now suppose \( \A^{m} > \O \) for some \( m \ge k \). Then \( (\A^{m+1})_{ij} = \sum_l (\A^{m})_{il}a_{lj} \) is a sum of non-negative terms, and the term for an \( l \) with \( a_{lj} > 0 \) is positive. So \( \A^{m+1} > \O \), and (a) follows by induction on \( m \).
 
 (b) For every ordered pair \( (j, i) \), \( (\A^{k})_{ij} > 0 \), so @lem-powers-and-walks (a) gives a walk from \( j \) to \( i \) in \( G(\A) \). So \( G(\A) \) is strongly connected (@def-strongly-connected), and \( \A \) is irreducible by @thm-irreducible-iff-strongly-connected.
 
@@ -74,7 +74,7 @@ Let \( \A \in M_n(\nR) \) be primitive, with \( \A^{k} > 0 \). Then:
 \[
 p_{\A^{k}} = (x - \lambda_1^{k})\cdots(x - \lambda_n^{k}) .
 \]
-So \( \rho(\A^{k}) = \max_i\lvert\lambda_i\rvert^{k} = \rho(\A)^{k} \). By @thm-perron applied to \( \A^{k} > 0 \), \( \rho(\A^{k}) > 0 \) is an algebraically simple eigenvalue of \( \A^{k} \), and every other eigenvalue of \( \A^{k} \) has modulus less than \( \rho(\A^{k}) \). In particular \( \rho(\A)^{k} > 0 \), so \( \rho(\A) > 0 \).
+So \( \rho(\A^{k}) = \max_i\lvert\lambda_i\rvert^{k} = \rho(\A)^{k} \). By @thm-perron applied to \( \A^{k} > \O \), \( \rho(\A^{k}) > 0 \) is an algebraically simple eigenvalue of \( \A^{k} \), and every other eigenvalue of \( \A^{k} \) has modulus less than \( \rho(\A^{k}) \). In particular \( \rho(\A)^{k} > 0 \), so \( \rho(\A) > 0 \).
 
 By (b) and @thm-perron-frobenius, \( \rho \coloneqq \rho(\A) \) is an eigenvalue of \( \A \); say \( \lambda_1 = \rho \). Suppose some \( \lambda_s \) with \( s \ge 2 \) had \( \lvert\lambda_s\rvert = \rho \) but \( \lambda_s \ne \rho \). Then \( \lambda_s^{k} \) is an eigenvalue of \( \A^{k} \) of modulus \( \rho^{k} = \rho(\A^{k}) \), so by Perron's theorem it is not an "other" eigenvalue: \( \lambda_s^{k} = \rho^{k} \). Then \( \rho^{k} \) occurs at least twice in the list \( \lambda_1^{k}, \dots, \lambda_n^{k} \), at positions \( 1 \) and \( s \), so \( a_{\A^{k}}(\rho^{k}) \ge 2 \), contradicting simplicity. Hence \( \rho \) is the only eigenvalue of modulus \( \rho \).
 :::
@@ -85,7 +85,7 @@ Part (c) is the whole spectral content of primitivity, and the rest of the secti
 
 For the swap, \( \rho = 1 \) and the powers do not converge. We now show that primitivity is exactly what makes \( (\A/\rho)^{m} \) converge, and we identify the limit. The answer involves eigenvectors on both sides.
 
-If \( \A \ge 0 \) is irreducible, then @thm-perron-frobenius (a) and @cor-left-perron-vector (a)–(c) provide \( \cvec{v} > \cvec{0} \) and \( \cvec{w} > \cvec{0} \) with \( \A\cvec{v} = \rho(\A)\cvec{v} \), \( \cvec{w}\tp\A = \rho(\A)\cvec{w}\tp \) and \( \cvec{w}\tp\cvec{v} > 0 \), and the right and left Perron vectors of @def-perron-root-and-vectors are the pair scaled so that \( \cvec{1}\tp\cvec{v} = 1 \) and \( \cvec{w}\tp\cvec{v} = 1 \). Each of \( \cvec{v}, \cvec{w} \) is determined up to a positive factor, because \( \rho(\A) \) is algebraically simple (@thm-perron-frobenius (b)), so its eigenspaces for \( \A \) and \( \A\tp \) are lines (@thm-geometric-le-algebraic, @prp-left-eigenvectors-transpose (b)).
+If \( \A \ge \O \) is irreducible, then @thm-perron-frobenius (a) and @cor-left-perron-vector (a)–(c) provide \( \cvec{v} > \cvec{0} \) and \( \cvec{w} > \cvec{0} \) with \( \A\cvec{v} = \rho(\A)\cvec{v} \), \( \cvec{w}\tp\A = \rho(\A)\cvec{w}\tp \) and \( \cvec{w}\tp\cvec{v} > 0 \), and the right and left Perron vectors of @def-perron-root-and-vectors are the pair scaled so that \( \cvec{1}\tp\cvec{v} = 1 \) and \( \cvec{w}\tp\cvec{v} = 1 \). Each of \( \cvec{v}, \cvec{w} \) is determined up to a positive factor, because \( \rho(\A) \) is algebraically simple (@thm-perron-frobenius (b)), so its eigenspaces for \( \A \) and \( \A\tp \) are lines (@thm-geometric-le-algebraic, @prp-left-eigenvectors-transpose (b)).
 
 ::: {#thm-primitive-limit}
 [Limit Theorem for Primitive Matrices]
@@ -94,7 +94,7 @@ Let \( \A \in M_n(\nR) \) be primitive, \( \rho = \rho(\A) \), and let \( \cvec{
 \[
 \Big(\frac{1}{\rho}\A\Big)^{m} \longrightarrow \frac{\cvec{v}\cvec{w}\tp}{\cvec{w}\tp\cvec{v}} \qquad (m \to \infty).
 \]
-The limit is a positive matrix of rank one, and it does not depend on how \( \cvec{v} \) and \( \cvec{w} \) are scaled. The same conclusion holds for every irreducible \( \A \ge 0 \) with \( \rho(\A) > 0 \) whose only eigenvalue of modulus \( \rho(\A) \) is \( \rho(\A) \) itself.
+The limit is a positive matrix of rank one, and it does not depend on how \( \cvec{v} \) and \( \cvec{w} \) are scaled. The same conclusion holds for every irreducible \( \A \ge \O \) with \( \rho(\A) > 0 \) whose only eigenvalue of modulus \( \rho(\A) \) is \( \rho(\A) \) itself.
 :::
 
 ::: {.idea}
@@ -104,7 +104,7 @@ Divide by \( \rho \), so that the Perron eigenvalue becomes \( 1 \) and every ot
 ::: {.proof}
 It suffices to prove the last sentence, since a primitive matrix is irreducible with \( \rho(\A) > 0 \) and has \( \rho(\A) \) as its only eigenvalue of modulus \( \rho(\A) \), by @prp-primitive-basic (b) and (c).
 
-So let \( \A \ge 0 \) be irreducible with \( \rho > 0 \) the only eigenvalue of modulus \( \rho \), and put \( \B = \rho^{-1}\A \). By @thm-spectral-mapping with \( q = x/\rho \), the eigenvalues of \( \B \) are the numbers \( \lambda/\rho \), \( \lambda \in \spec(\A) \), with the same algebraic multiplicities. So \( 1 \) is an eigenvalue of \( \B \) with \( a_{\B}(1) = a_{\A}(\rho) = 1 \) by @thm-perron-frobenius, and every other eigenvalue of \( \B \) has modulus less than \( 1 \). Since the \( 1 \)-blocks in a Jordan form of \( \B \) have total size \( a_{\B}(1) = 1 \) (@cor-jordan-invariants (a)), there is a single \( 1 \)-block, of size \( 1 \). By @thm-matrix-powers-converge, \( \B^{m} \) converges to some \( \L \in M_n(\nC) \).
+So let \( \A \ge \O \) be irreducible with \( \rho > 0 \) the only eigenvalue of modulus \( \rho \), and put \( \B = \rho^{-1}\A \). By @thm-spectral-mapping with \( q = x/\rho \), the eigenvalues of \( \B \) are the numbers \( \lambda/\rho \), \( \lambda \in \spec(\A) \), with the same algebraic multiplicities. So \( 1 \) is an eigenvalue of \( \B \) with \( a_{\B}(1) = a_{\A}(\rho) = 1 \) by @thm-perron-frobenius, and every other eigenvalue of \( \B \) has modulus less than \( 1 \). Since the \( 1 \)-blocks in a Jordan form of \( \B \) have total size \( a_{\B}(1) = 1 \) (@cor-jordan-invariants (a)), there is a single \( 1 \)-block, of size \( 1 \). By @thm-matrix-powers-converge, \( \B^{m} \) converges to some \( \L \in M_n(\nC) \).
 
 *Three identities.* By the algebra of limits, (B3) of Chapter 10 §10, applied entry by entry, \( \B^{m+1} = \B\,\B^{m} \to \B\L \) and \( \B^{m+1} = \B^{m}\B \to \L\B \); but \( (\B^{m+1}) \) is a tail of \( (\B^{m}) \), so it also tends to \( \L \). Hence \( \B\L = \L = \L\B \). Also \( \B\cvec{v} = \cvec{v} \), so \( \B^{m}\cvec{v} = \cvec{v} \) for every \( m \), and letting \( m \to \infty \) gives \( \L\cvec{v} = \cvec{v} \).
 
@@ -122,7 +122,7 @@ Note what the proof did **not** use: no eigenvector basis, no computation of the
 ::: {#exm-primitive-limit-2x2}
 [A Limit Computed Two Ways]
 
-Let \( \A = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix} \), which is primitive since \( \A^{2} > 0 \). Find \( \lim_m (\A/\rho)^{m} \) from @thm-primitive-limit, and confirm it with an exact formula for \( \A^{m} \).
+Let \( \A = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix} \), which is primitive since \( \A^{2} > \O \). Find \( \lim_m (\A/\rho)^{m} \) from @thm-primitive-limit, and confirm it with an exact formula for \( \A^{m} \).
 :::
 
 ::: {.solution}
@@ -149,7 +149,7 @@ The limit theorem also gives the converse of @prp-primitive-basic (c).
 ::: {#thm-primitive-iff-single-peripheral}
 [Primitivity from the Spectrum]
 
-Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible with \( \rho(\A) > 0 \). Then \( \A \) is primitive if and only if \( \rho(\A) \) is the only eigenvalue of \( \A \) of modulus \( \rho(\A) \).
+Let \( \A \in M_n(\nR) \), \( \A \ge \O \), be irreducible with \( \rho(\A) > 0 \). Then \( \A \) is primitive if and only if \( \rho(\A) \) is the only eigenvalue of \( \A \) of modulus \( \rho(\A) \).
 :::
 
 ::: {.idea}
@@ -159,10 +159,10 @@ One direction is already proved. For the other, the limit theorem gives a **posi
 ::: {.proof}
 \( (\imp) \) This is @prp-primitive-basic (c).
 
-\( (\impby) \) By the last sentence of @thm-primitive-limit, \( (\A/\rho)^{m} \to \L \) with \( \L > 0 \). Each of the \( n^{2} \) entries of \( (\A/\rho)^{m} \) converges to a positive number \( c_{ij} \), so it is positive for all \( m \) beyond some \( m_{ij} \): this is the definition of the limit with \( \varepsilon = c_{ij}/2 \). For \( m \) larger than the largest of these finitely many \( m_{ij} \), \( (\A/\rho)^{m} > 0 \), and hence \( \A^{m} = \rho^{m}(\A/\rho)^{m} > 0 \). So \( \A \) is primitive.
+\( (\impby) \) By the last sentence of @thm-primitive-limit, \( (\A/\rho)^{m} \to \L \) with \( \L > \O \). Each of the \( n^{2} \) entries of \( (\A/\rho)^{m} \) converges to a positive number \( c_{ij} \), so it is positive for all \( m \) beyond some \( m_{ij} \): this is the definition of the limit with \( \varepsilon = c_{ij}/2 \). For \( m \) larger than the largest of these finitely many \( m_{ij} \), \( (\A/\rho)^{m} > \O \), and hence \( \A^{m} = \rho^{m}(\A/\rho)^{m} > \O \). So \( \A \) is primitive.
 :::
 
-The hypothesis \( \rho(\A) > 0 \) excludes only the \( 1 \times 1 \) zero matrix: for \( n \ge 2 \) it holds for every irreducible \( \A \ge 0 \) by @thm-perron-frobenius (d), and for \( n = 1 \), \( \rho((a)) = a \).
+The hypothesis \( \rho(\A) > 0 \) excludes only the \( 1 \times 1 \) zero matrix: for \( n \ge 2 \) it holds for every irreducible \( \A \ge \O \) by @thm-perron-frobenius (d), and for \( n = 1 \), \( \rho((a)) = a \).
 
 ## The peripheral spectrum and the period
 
@@ -173,7 +173,7 @@ What does an irreducible, non-primitive matrix look like? The eigenvalues of mod
 ::: {#def-period}
 [Period]
 
-Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible and not the \( 1 \times 1 \) zero matrix. The **period** of \( \A \) is the greatest common divisor of the lengths of all closed walks in \( \A \).
+Let \( \A \in M_n(\nR) \), \( \A \ge \O \), be irreducible and not the \( 1 \times 1 \) zero matrix. The **period** of \( \A \) is the greatest common divisor of the lengths of all closed walks in \( \A \).
 :::
 
 There is at least one closed walk, so the definition makes sense. If \( n = 1 \), then \( \A = (a) \) with \( a > 0 \), and the loop \( 1 \to 1 \) is a closed walk of length \( 1 \). If \( n \ge 2 \), then \( G(\A) \) is strongly connected (@thm-irreducible-iff-strongly-connected), so there are walks from \( 1 \) to \( 2 \) and from \( 2 \) to \( 1 \), and one followed by the other is a closed walk. For the swap, every edge joins \( 1 \) and \( 2 \), so closed walks have even length, and \( 1 \to 2 \to 1 \) has length \( 2 \): the period is \( 2 \). For \( \W \) above, closed walks of lengths \( 3 \) and \( 2 \) give period \( 1 \). A single positive diagonal entry \( a_{ii} \) is a loop \( i \to i \), a closed walk of length \( 1 \), and forces period \( 1 \).
@@ -183,7 +183,7 @@ The main theorem of this part says that the period counts the peripheral eigenva
 ::: {#thm-peripheral-spectrum}
 [The Peripheral Spectrum]
 
-Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible and not the \( 1 \times 1 \) zero matrix. Put \( \rho = \rho(\A) \), let \( h \) be the number of **distinct** eigenvalues of \( \A \) of modulus \( \rho \), and let \( \omega = e^{2\pi i/h} \). Then:
+Let \( \A \in M_n(\nR) \), \( \A \ge \O \), be irreducible and not the \( 1 \times 1 \) zero matrix. Put \( \rho = \rho(\A) \), let \( h \) be the number of **distinct** eigenvalues of \( \A \) of modulus \( \rho \), and let \( \omega = e^{2\pi i/h} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. the eigenvalues of \( \A \) of modulus \( \rho \) are exactly \( \rho, \rho\omega, \rho\omega^{2}, \dots, \rho\omega^{h-1} \), and each is algebraically simple;
@@ -201,7 +201,7 @@ Recall that \( \rho > 0 \) (the remark after @thm-primitive-iff-single-periphera
 
 **Step 1.** *Let \( \lambda = \rho e^{i\theta} \) be an eigenvalue. Then there are real numbers \( \varphi_1, \dots, \varphi_n \) such that \( e^{i\varphi_j} = e^{i\theta}e^{i\varphi_i} \) whenever \( a_{ij} > 0 \); consequently, with \( \D = \diag(e^{i\varphi_1}, \dots, e^{i\varphi_n}) \), we have \( \D^{-1}\A\D = e^{i\theta}\A \).*
 
-Let \( \A\cvec{z} = \lambda\cvec{z} \) with \( \cvec{z} \ne \cvec{0} \). By @lem-entrywise-absolute-value (a), with \( \lvert\A\rvert = \A \) since \( \A \ge 0 \), in each row
+Let \( \A\cvec{z} = \lambda\cvec{z} \) with \( \cvec{z} \ne \cvec{0} \). By @lem-entrywise-absolute-value (a), with \( \lvert\A\rvert = \A \) since \( \A \ge \O \), in each row
 \[
 \rho\,\lvert z_i\rvert = \lvert\lambda z_i\rvert = \Big\lvert\sum_j a_{ij}z_j\Big\rvert \le \sum_j a_{ij}\lvert z_j\rvert = (\A\lvert\cvec{z}\rvert)_i .
 \]
@@ -241,7 +241,7 @@ Combining (c) with @thm-primitive-iff-single-peripheral gives a test that needs 
 ::: {#cor-primitive-iff-aperiodic}
 [Primitivity from Walks]
 
-Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible and not the \( 1 \times 1 \) zero matrix. Then \( \A \) is primitive if and only if its period is \( 1 \). In particular, an irreducible \( \A \ge 0 \) with at least one positive diagonal entry is primitive.
+Let \( \A \in M_n(\nR) \), \( \A \ge \O \), be irreducible and not the \( 1 \times 1 \) zero matrix. Then \( \A \) is primitive if and only if its period is \( 1 \). In particular, an irreducible \( \A \ge \O \) with at least one positive diagonal entry is primitive.
 :::
 
 ::: {.proof}
@@ -270,15 +270,15 @@ For \( n = 2 \) this is exactly the warning in Chapter 9 §11: the swap has the 
 
 ## How large a power is needed
 
-The definition of primitivity asks for some \( \A^{k} > 0 \) but gives no bound on \( k \), so a direct check might seem to require computing powers without end. By @lem-powers-and-walks (a), the zero pattern of \( \A^{m} \) depends only on the zero pattern of \( \A \), and there are finitely many patterns, so in principle the question is finite. The sharp answer is classical.
+The definition of primitivity asks for some \( \A^{k} > \O \) but gives no bound on \( k \), so a direct check might seem to require computing powers without end. By @lem-powers-and-walks (a), the zero pattern of \( \A^{m} \) depends only on the zero pattern of \( \A \), and there are finitely many patterns, so in principle the question is finite. The sharp answer is classical.
 
 ::: {#thm-wielandt-bound}
 [Wielandt's Bound]
 
-If \( \A \in M_n(\nR) \) is primitive, then \( \A^{(n-1)^{2}+1} > 0 \). The bound cannot be improved: for \( n \ge 2 \) the matrix \( \W_n \) with ones at the positions \( (i, i+1) \) for \( i < n \) and at \( (n, 1) \) and \( (n, 2) \), and zeros elsewhere, is primitive and \( \W_n^{(n-1)^{2}} \) has a zero entry.
+If \( \A \in M_n(\nR) \) is primitive, then \( \A^{(n-1)^{2}+1} > \O \). The bound cannot be improved: for \( n \ge 2 \) the matrix \( \W_n \) with ones at the positions \( (i, i+1) \) for \( i < n \) and at \( (n, 1) \) and \( (n, 2) \), and zeros elsewhere, is primitive and \( \W_n^{(n-1)^{2}} \) has a zero entry.
 :::
 
-This theorem is due to H. Wielandt (1950). **We state it without proof**; the proof is a careful count of walk lengths, and nothing in this book depends on it. The matrix \( \W_3 \) is the matrix \( \W \) of the examples, where we saw that \( \W^{4} \) has a zero at position \( (1, 1) \) and \( \W^{5} > 0 \); here \( (n-1)^{2} + 1 = 5 \). In the walks: a closed walk at \( 1 \) must leave by \( 1 \to 3 \) and return by \( 2 \to 1 \), so it is made of \( 3 \)-cycles \( 1 \to 3 \to 2 \to 1 \) and detours round \( 3 \to 2 \to 3 \), and its length \( 3 + 3a + 2b \), with \( a, b \ge 0 \), is never \( 4 \). For \( n = 4 \) the bound is \( 10 \), and \( \W_4^{9} \) is not positive while \( \W_4^{10} \) is.
+This theorem is due to H. Wielandt (1950). **We state it without proof**; the proof is a careful count of walk lengths, and nothing in this book depends on it. The matrix \( \W_3 \) is the matrix \( \W \) of the examples, where we saw that \( \W^{4} \) has a zero at position \( (1, 1) \) and \( \W^{5} > \O \); here \( (n-1)^{2} + 1 = 5 \). In the walks: a closed walk at \( 1 \) must leave by \( 1 \to 3 \) and return by \( 2 \to 1 \), so it is made of \( 3 \)-cycles \( 1 \to 3 \to 2 \to 1 \) and detours round \( 3 \to 2 \to 3 \), and its length \( 3 + 3a + 2b \), with \( a, b \ge 0 \), is never \( 4 \). For \( n = 4 \) the bound is \( 10 \), and \( \W_4^{9} \) is not positive while \( \W_4^{10} \) is.
 
 ::: {.remark}
 The bound is quadratic in \( n \), not \( n - 1 \) as for \( (\I + \A)^{n-1} \) in @thm-irreducible-power-positive. Adding \( \I \) puts a loop at every vertex, which lets walks wait; a primitive matrix may have no such loops, and then the walks must make up lengths from long cycles, as \( \W_n \) does with its cycles of lengths \( n \) and \( n - 1 \).
@@ -295,14 +295,14 @@ The bound is quadratic in \( n \), not \( n - 1 \) as for \( (\I + \A)^{n-1} \) 
 1. Define a primitive matrix, and state the limit theorem for primitive matrices.
 2. True or false: every primitive matrix is irreducible. Justify your answer.
 3. True or false: every irreducible non-negative matrix is primitive. Justify your answer.
-4. True or false: if \( \A \ge 0 \) is irreducible and \( a_{11} > 0 \), then \( \A \) is primitive. Justify your answer.
-5. An irreducible \( \A \ge 0 \) has \( \rho(\A) = 2 \) and period \( 4 \). Which of its eigenvalues can you name without further information?
+4. True or false: if \( \A \ge \O \) is irreducible and \( a_{11} > 0 \), then \( \A \) is primitive. Justify your answer.
+5. An irreducible \( \A \ge \O \) has \( \rho(\A) = 2 \) and period \( 4 \). Which of its eigenvalues can you name without further information?
 6. Name the two ingredients from earlier chapters that the proof of @thm-primitive-limit combines.
 :::
 ::::
 
 ::: {.solution}
-(a) \( \A \in M_n(\nR) \), \( \A \ge 0 \), is primitive if \( \A^{k} > 0 \) for some \( k \ge 1 \) (@def-primitive). @thm-primitive-limit: if \( \A \) is primitive with \( \rho = \rho(\A) \), and \( \cvec{v} > \cvec{0} \), \( \cvec{w} > \cvec{0} \) satisfy \( \A\cvec{v} = \rho\cvec{v} \) and \( \cvec{w}\tp\A = \rho\cvec{w}\tp \), then \( (\A/\rho)^{m} \to \cvec{v}\cvec{w}\tp/(\cvec{w}\tp\cvec{v}) \) entrywise.
+(a) \( \A \in M_n(\nR) \), \( \A \ge \O \), is primitive if \( \A^{k} > \O \) for some \( k \ge 1 \) (@def-primitive). @thm-primitive-limit: if \( \A \) is primitive with \( \rho = \rho(\A) \), and \( \cvec{v} > \cvec{0} \), \( \cvec{w} > \cvec{0} \) satisfy \( \A\cvec{v} = \rho\cvec{v} \) and \( \cvec{w}\tp\A = \rho\cvec{w}\tp \), then \( (\A/\rho)^{m} \to \cvec{v}\cvec{w}\tp/(\cvec{w}\tp\cvec{v}) \) entrywise.
 
 (b) True, by @prp-primitive-basic (b).
 
@@ -404,7 +404,7 @@ So \( \rho = 2 \), the peripheral eigenvalues are \( \pm 2 \), and the remaining
 :::: {#exr-primitive-matrices-c1}
 [C1: Shifting by the identity]
 
-Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible, with right and left Perron vectors \( \cvec{v}, \cvec{w} \), and let \( t > 0 \).
+Let \( \A \in M_n(\nR) \), \( \A \ge \O \), be irreducible, with right and left Perron vectors \( \cvec{v}, \cvec{w} \), and let \( t > 0 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \A + t\I \) is primitive, with \( \rho(\A + t\I) = \rho(\A) + t \) and the same Perron vectors \( \cvec{v}, \cvec{w} \).
@@ -413,7 +413,7 @@ Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible, with right and left P
 ::::
 
 ::: {.solution}
-(a) \( \A + t\I \ge 0 \) has the same off-diagonal pattern as \( \A \), so \( (\I + \A + t\I)^{n-1} \ge (\I + \A)^{n-1} > 0 \) entrywise, since each product of non-negative matrices can only grow when an entry grows; so \( \A + t\I \) is irreducible (@thm-irreducible-power-positive). Its diagonal entries are \( \ge t > 0 \), so it is primitive by @cor-primitive-iff-aperiodic. By @thm-spectral-mapping with \( q = x + t \), its eigenvalues are \( \lambda + t \), \( \lambda \in \spec(\A) \), and \( \lvert\lambda + t\rvert \le \lvert\lambda\rvert + t \le \rho(\A) + t \) by @thm-complex-triangle-inequality, with \( \rho(\A) + t \) itself an eigenvalue, since \( \rho(\A) \in \spec(\A) \). So \( \rho(\A + t\I) = \rho(\A) + t \). Finally \( (\A + t\I)\cvec{v} = (\rho(\A) + t)\cvec{v} \) and \( \cvec{w}\tp(\A + t\I) = (\rho(\A) + t)\cvec{w}\tp \), with \( \cvec{v}, \cvec{w} > \cvec{0} \).
+(a) \( \A + t\I \ge \O \) has the same off-diagonal pattern as \( \A \), so \( (\I + \A + t\I)^{n-1} \ge (\I + \A)^{n-1} > \O \) entrywise, since each product of non-negative matrices can only grow when an entry grows; so \( \A + t\I \) is irreducible (@thm-irreducible-power-positive). Its diagonal entries are \( \ge t > 0 \), so it is primitive by @cor-primitive-iff-aperiodic. By @thm-spectral-mapping with \( q = x + t \), its eigenvalues are \( \lambda + t \), \( \lambda \in \spec(\A) \), and \( \lvert\lambda + t\rvert \le \lvert\lambda\rvert + t \le \rho(\A) + t \) by @thm-complex-triangle-inequality, with \( \rho(\A) + t \) itself an eigenvalue, since \( \rho(\A) \in \spec(\A) \). So \( \rho(\A + t\I) = \rho(\A) + t \). Finally \( (\A + t\I)\cvec{v} = (\rho(\A) + t)\cvec{v} \) and \( \cvec{w}\tp(\A + t\I) = (\rho(\A) + t)\cvec{w}\tp \), with \( \cvec{v}, \cvec{w} > \cvec{0} \).
 
 (b) By (a) and @thm-primitive-limit applied to \( \A + t\I \). For the swap \( \S \), \( \rho = 1 \), and \( \cvec{1} \) is a positive right and left eigenvector, so the limit is \( \cvec{1}\cvec{1}\tp/(\cvec{1}\tp\cvec{1}) = \cvec{1}\cvec{1}\tp/2 \). Directly, \( (\S + \I)/2 = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \), whose powers are all equal to itself, in agreement.
 :::
@@ -421,7 +421,7 @@ Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), be irreducible, with right and left P
 :::: {#exr-primitive-matrices-c2}
 [C2: Traces detect the period]
 
-Let \( \A \ge 0 \) be irreducible, not the \( 1 \times 1 \) zero matrix, with period \( h \).
+Let \( \A \ge \O \) be irreducible, not the \( 1 \times 1 \) zero matrix, with period \( h \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \tr(\A^{m}) = 0 \) for every \( m \ge 1 \) that is not a multiple of \( h \), in two ways: from @thm-peripheral-spectrum (b), and from @lem-powers-and-walks (a).
@@ -443,12 +443,12 @@ Let \( \A \ge 0 \) be irreducible, not the \( 1 \times 1 \) zero matrix, with pe
 :::: {#exr-primitive-matrices-c3}
 [C3: A finite test for primitivity]
 
-Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), and let \( \Z_m \) be the zero pattern of \( \A^{m} \): the \( 0/1 \) matrix with a \( 1 \) exactly where \( \A^{m} \) is positive.
+Let \( \A \in M_n(\nR) \), \( \A \ge \O \), and let \( \Z_m \) be the zero pattern of \( \A^{m} \): the \( 0/1 \) matrix with a \( 1 \) exactly where \( \A^{m} \) is positive.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \Z_{m+1} \) is determined by \( \Z_m \) and \( \Z_1 \).
 2. Deduce that if \( \Z_a = \Z_b \) with \( a < b \), then \( \Z_{a+j} = \Z_{b+j} \) for every \( j \ge 0 \).
-3. Prove that if \( \A \) is primitive, then \( \A^{k} > 0 \) for some \( k \le 2^{n^{2}} \). Compare with @thm-wielandt-bound.
+3. Prove that if \( \A \) is primitive, then \( \A^{k} > \O \) for some \( k \le 2^{n^{2}} \). Compare with @thm-wielandt-bound.
 :::
 
 *Hint: there are only \( 2^{n^{2}} \) zero patterns; use @prp-primitive-basic (a).*
@@ -459,5 +459,5 @@ Let \( \A \in M_n(\nR) \), \( \A \ge 0 \), and let \( \Z_m \) be the zero patter
 
 (b) By induction on \( j \): the case \( j = 0 \) is the hypothesis, and if \( \Z_{a+j} = \Z_{b+j} \), then (a) applied to both gives \( \Z_{a+j+1} = \Z_{b+j+1} \).
 
-(c) Among \( \Z_1, \dots, \Z_{N+1} \), \( N = 2^{n^{2}} \), two agree, say \( \Z_a = \Z_b \) with \( a < b \le N + 1 \), so \( a \le N \). By (b), \( \Z_{a + q(b-a)} = \Z_a \) for every \( q \ge 0 \), by induction on \( q \). If \( \A^{k} > 0 \), then by @prp-primitive-basic (a) \( \A^{m} > 0 \) for all \( m \ge k \); choosing \( q \) with \( a + q(b - a) \ge k \) shows that \( \Z_a \) is the all-ones pattern, so \( \A^{a} > 0 \) with \( a \le 2^{n^{2}} \). Wielandt's bound \( (n-1)^{2} + 1 \) is enormously smaller: for \( n = 3 \) it is \( 5 \) against \( 512 \).
+(c) Among \( \Z_1, \dots, \Z_{N+1} \), \( N = 2^{n^{2}} \), two agree, say \( \Z_a = \Z_b \) with \( a < b \le N + 1 \), so \( a \le N \). By (b), \( \Z_{a + q(b-a)} = \Z_a \) for every \( q \ge 0 \), by induction on \( q \). If \( \A^{k} > \O \), then by @prp-primitive-basic (a) \( \A^{m} > \O \) for all \( m \ge k \); choosing \( q \) with \( a + q(b - a) \ge k \) shows that \( \Z_a \) is the all-ones pattern, so \( \A^{a} > \O \) with \( a \le 2^{n^{2}} \). Wielandt's bound \( (n-1)^{2} + 1 \) is enormously smaller: for \( n = 3 \) it is \( 5 \) against \( 512 \).
 :::

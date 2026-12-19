@@ -58,7 +58,7 @@ Check each against @def-convex-function.
 ::: {.enumerate options="label=(\alph*)"}
 1. An **affine function** \( a(\elem{x}) = \varphi(\elem{x}) + c \), with \( \varphi \) a linear functional on \( V \) (@def-linear-functional) and \( c \in \nR \).
 2. A norm \( \norm{\cdot} \) on \( \nR^n \).
-3. \( f(x) = x^2 \) on \( \nR \), and more generally \( q(\cvec{x}) = \cvec{x}\tp\A\cvec{x} \) on \( \nR^n \) for a symmetric \( \A \succeq 0 \).
+3. \( f(x) = x^2 \) on \( \nR \), and more generally \( q(\cvec{x}) = \cvec{x}\tp\A\cvec{x} \) on \( \nR^n \) for a symmetric \( \A \succeq \O \).
 :::
 :::
 
@@ -274,8 +274,8 @@ In several variables the second derivative is the Hessian \( \H_f(\cvec{a}) \) o
 Let \( U \subseteq \nR^n \) be a non-empty open convex set, and let \( f \colon U \to \nR \) be twice continuously differentiable.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( f \) is convex on \( U \) if and only if \( \H_f(\cvec{a}) \succeq 0 \) for every \( \cvec{a} \in U \).
-2. If \( \H_f(\cvec{a}) \succ 0 \) for every \( \cvec{a} \in U \), then \( f \) is strictly convex on \( U \).
+1. \( f \) is convex on \( U \) if and only if \( \H_f(\cvec{a}) \succeq \O \) for every \( \cvec{a} \in U \).
+2. If \( \H_f(\cvec{a}) \succ \O \) for every \( \cvec{a} \in U \), then \( f \) is strictly convex on \( U \).
 :::
 :::
 
@@ -284,7 +284,7 @@ Taylor's theorem at \( \cvec{z} \), applied at \( \cvec{z} + s\cvec{v} \) and at
 \[
 \frac{f(\cvec{z} + s\cvec{v}) + f(\cvec{z} - s\cvec{v}) - 2f(\cvec{z})}{s^2} \ \longrightarrow\ \cvec{v}\tp\H_f(\cvec{z})\cvec{v} .
 \]
-For \( (\imp) \), convexity makes the left side \( \ge 0 \), so the limit is too. For the other direction, restrict \( f \) to a segment and subtract the chord. If the difference were positive somewhere, it would have an interior maximum, and at a maximum every second difference is \( \le 0 \). That contradicts a **strictly** positive limit. So the argument handles \( \H_f \succ 0 \) first, and reaches \( \H_f \succeq 0 \) by adding \( \varepsilon\norm{\cvec{x}}^2 \) and letting \( \varepsilon \to 0 \).
+For \( (\imp) \), convexity makes the left side \( \ge 0 \), so the limit is too. For the other direction, restrict \( f \) to a segment and subtract the chord. If the difference were positive somewhere, it would have an interior maximum, and at a maximum every second difference is \( \le 0 \). That contradicts a **strictly** positive limit. So the argument handles \( \H_f \succ \O \) first, and reaches \( \H_f \succeq \O \) by adding \( \varepsilon\norm{\cvec{x}}^2 \) and letting \( \varepsilon \to 0 \).
 :::
 
 ::: {.proof}
@@ -307,7 +307,7 @@ Adding the two and subtracting \( 2f(\cvec{z}) \),
 \]
 and the bracket tends to \( 0 \) because \( \norm{\pm s\cvec{v}} \to 0 \). The same expansion shows that \( f \) is continuous: \( f(\cvec{z} + \cvec{h}) - f(\cvec{z}) = \nabla f(\cvec{z})\cdot\cvec{h} + \tfrac12\cvec{h}\tp\H(\cvec{z})\cvec{h} + \norm{\cvec{h}}^2\cdot r(\cvec{h})/\norm{\cvec{h}}^2 \), and each term tends to \( 0 \) as \( \cvec{h} \to \cvec{0} \).
 
-**Step 2: (a), \( (\imp) \).** Let \( f \) be convex, \( \cvec{a} \in U \) and \( \cvec{v} \in \nR^n \). For small \( s \ne 0 \), \( \cvec{a} = \tfrac12(\cvec{a} + s\cvec{v}) + \tfrac12(\cvec{a} - s\cvec{v}) \), so \( f(\cvec{a}) \le \tfrac12 f(\cvec{a} + s\cvec{v}) + \tfrac12 f(\cvec{a} - s\cvec{v}) \), that is, \( \Delta(\cvec{a}, \cvec{v}, s) \ge 0 \). Dividing by \( s^2 > 0 \) and letting \( s \to 0 \), Step 1 gives \( \cvec{v}\tp\H(\cvec{a})\cvec{v} \ge 0 \), since a non-strict inequality survives a limit. The matrix \( \H(\cvec{a}) \) is symmetric by Chapter 14 §06's (A1), so \( \H(\cvec{a}) \succeq 0 \) by @def-positive-semidefinite.
+**Step 2: (a), \( (\imp) \).** Let \( f \) be convex, \( \cvec{a} \in U \) and \( \cvec{v} \in \nR^n \). For small \( s \ne 0 \), \( \cvec{a} = \tfrac12(\cvec{a} + s\cvec{v}) + \tfrac12(\cvec{a} - s\cvec{v}) \), so \( f(\cvec{a}) \le \tfrac12 f(\cvec{a} + s\cvec{v}) + \tfrac12 f(\cvec{a} - s\cvec{v}) \), that is, \( \Delta(\cvec{a}, \cvec{v}, s) \ge 0 \). Dividing by \( s^2 > 0 \) and letting \( s \to 0 \), Step 1 gives \( \cvec{v}\tp\H(\cvec{a})\cvec{v} \ge 0 \), since a non-strict inequality survives a limit. The matrix \( \H(\cvec{a}) \) is symmetric by Chapter 14 §06's (A1), so \( \H(\cvec{a}) \succeq \O \) by @def-positive-semidefinite.
 
 **Step 3: a maximum principle.** Let \( \cvec{x} \ne \cvec{y} \) in \( U \), put \( \cvec{v} = \cvec{y} - \cvec{x} \), and let \( \phi \colon U \to \nR \) be continuous with the following property: for every point \( \cvec{z} = \cvec{x} + t\cvec{v} \) with \( 0 < t < 1 \), the limit \( L(\cvec{z}) = \lim_{s\to0}\bigl(\phi(\cvec{z} + s\cvec{v}) + \phi(\cvec{z} - s\cvec{v}) - 2\phi(\cvec{z})\bigr)/s^2 \) exists and is **strictly positive**. We claim
 \[
@@ -317,9 +317,9 @@ Define \( h(t) = \phi(\cvec{x} + t\cvec{v}) - (1-t)\phi(\cvec{x}) - t\phi(\cvec{
 
 Suppose \( h(t_1) \ge 0 \) for some \( t_1 \in (0, 1) \). The interval \( [0, 1] \) is closed and bounded, hence compact by fact (A3) of Chapter 16's introduction, so by the extreme value theorem, fact (A4), \( h \) attains a maximum value \( M \) at some point. Then \( M \ge h(t_1) \ge 0 \). If the maximum is attained only at \( 0 \) or \( 1 \), then \( M = 0 \le h(t_1) \), so \( t_1 \) attains it too. Either way, \( M = h(t^{*}) \) for some \( t^{*} \in (0, 1) \). For \( 0 < s < \min(t^{*}, 1 - t^{*}) \), both \( h(t^{*} \pm s) \le h(t^{*}) \), so the second difference of \( h \) at \( t^{*} \) is \( \le 0 \), and so is its limit \( L(\cvec{x} + t^{*}\cvec{v}) \). This contradicts \( L > 0 \). Hence \( h < 0 \) on \( (0, 1) \), which is the claim.
 
-**Step 4: (b).** Let \( \H(\cvec{z}) \succ 0 \) for every \( \cvec{z} \in U \). By Step 1, \( \phi = f \) has \( L(\cvec{z}) = \cvec{v}\tp\H(\cvec{z})\cvec{v} > 0 \) whenever \( \cvec{v} \ne \cvec{0} \), and it is continuous. So Step 3 gives \( f((1-t)\cvec{x} + t\cvec{y}) < (1-t)f(\cvec{x}) + tf(\cvec{y}) \) for all \( \cvec{x} \ne \cvec{y} \) in \( U \) and \( 0 < t < 1 \). Renaming \( t \) as \( 1 - t \), this is strict convexity.
+**Step 4: (b).** Let \( \H(\cvec{z}) \succ \O \) for every \( \cvec{z} \in U \). By Step 1, \( \phi = f \) has \( L(\cvec{z}) = \cvec{v}\tp\H(\cvec{z})\cvec{v} > 0 \) whenever \( \cvec{v} \ne \cvec{0} \), and it is continuous. So Step 3 gives \( f((1-t)\cvec{x} + t\cvec{y}) < (1-t)f(\cvec{x}) + tf(\cvec{y}) \) for all \( \cvec{x} \ne \cvec{y} \) in \( U \) and \( 0 < t < 1 \). Renaming \( t \) as \( 1 - t \), this is strict convexity.
 
-**Step 5: (a), \( (\impby) \).** Let \( \H(\cvec{z}) \succeq 0 \) for every \( \cvec{z} \in U \). Let \( \cvec{x} \ne \cvec{y} \) in \( U \), \( \cvec{v} = \cvec{y} - \cvec{x} \), \( 0 < t < 1 \), and \( \varepsilon > 0 \). Put \( \phi(\cvec{z}) = f(\cvec{z}) + \varepsilon\norm{\cvec{z}}^2 \), which is continuous. Expanding the norms,
+**Step 5: (a), \( (\impby) \).** Let \( \H(\cvec{z}) \succeq \O \) for every \( \cvec{z} \in U \). Let \( \cvec{x} \ne \cvec{y} \) in \( U \), \( \cvec{v} = \cvec{y} - \cvec{x} \), \( 0 < t < 1 \), and \( \varepsilon > 0 \). Put \( \phi(\cvec{z}) = f(\cvec{z}) + \varepsilon\norm{\cvec{z}}^2 \), which is continuous. Expanding the norms,
 \[
 \norm{\cvec{z} + s\cvec{v}}^2 + \norm{\cvec{z} - s\cvec{v}}^2 - 2\norm{\cvec{z}}^2 = 2s^2\norm{\cvec{v}}^2 ,
 \]
@@ -354,7 +354,7 @@ The Hessian test sees the same failure without guessing the segment. Here
 \[
 \H_f(x, y) = \begin{pmatrix} 2y^2 & 4xy \\ 4xy & 2x^2 \end{pmatrix}, \qquad \det\H_f(x, y) = -12x^2y^2 ,
 \]
-so at \( (1, 1) \) the determinant is \( -12 < 0 \). The two eigenvalues of this symmetric matrix have product \( -12 \), so one is negative, and \( \H_f(1, 1) \not\succeq 0 \). Part (a) confirms that \( f \) is not convex.
+so at \( (1, 1) \) the determinant is \( -12 < 0 \). The two eigenvalues of this symmetric matrix have product \( -12 \), so one is negative, and \( \H_f(1, 1) \not\succeq \O \). Part (a) confirms that \( f \) is not convex.
 
 ## Continuity
 
@@ -467,7 +467,7 @@ Determine which of the following functions are convex on the given domain. Justi
 \[
 \cvec{v}\tp\H\cvec{v} = 4v_1^2 - 4v_1v_2 + 2v_2^2 = 2\bigl(v_1^2 + (v_1 - v_2)^2\bigr) ,
 \]
-which is positive unless \( v_1 = 0 \) and \( v_1 = v_2 \), that is, unless \( \cvec{v} = \cvec{0} \). So \( \H \succ 0 \) at every point, and @thm-convex-second-derivative (b) applies.
+which is positive unless \( v_1 = 0 \) and \( v_1 = v_2 \), that is, unless \( \cvec{v} = \cvec{0} \). So \( \H \succ \O \) at every point, and @thm-convex-second-derivative (b) applies.
 
 (b) Not convex. Take \( \cvec{x} = (1, -1) \) and \( \cvec{y} = (-1, 1) \), with midpoint \( \cvec{0} \). Then \( f(\cvec{x}) = 1 - 4 + 1 = -2 = f(\cvec{y}) \), while \( f(\cvec{0}) = 0 > \tfrac12(-2) + \tfrac12(-2) = -2 \). The inequality of @def-convex-function fails with \( t = \tfrac12 \).
 

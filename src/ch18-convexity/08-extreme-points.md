@@ -264,7 +264,7 @@ Sums and non-negative multiples of positive semidefinite matrices are positive s
 ::: {#def-density-matrix}
 [Density Matrix]
 
-A **density matrix** of size \( n \) is a real symmetric matrix \( \X \in M_n(\nR) \) with \( \X \succeq 0 \) and \( \tr\X = 1 \). We write \( \cD_n \) for the set of them.
+A **density matrix** of size \( n \) is a real symmetric matrix \( \X \in M_n(\nR) \) with \( \X \succeq \O \) and \( \tr\X = 1 \). We write \( \cD_n \) for the set of them.
 :::
 
 The name comes from quantum mechanics, which uses the complex Hermitian version; the proofs below carry over, with \( \cvec{x}^{*} \) for \( \cvec{x}\tp \), \( \lvert\cvec{x}^{*}\cvec{y}\rvert^2 \) for \( (\cvec{x}\tp\cvec{y})^2 \), and @cor-spectral-complex-matrix for @cor-spectral-real-matrix. The set \( \cD_n \) is convex: if \( \X, \Y \in \cD_n \) and \( 0 \le t \le 1 \), then \( t\X + (1-t)\Y \) is symmetric, \( \cvec{x}\tp(t\X + (1-t)\Y)\cvec{x} = t\,\cvec{x}\tp\X\cvec{x} + (1-t)\,\cvec{x}\tp\Y\cvec{x} \ge 0 \), and the trace is \( t + (1 - t) = 1 \). It is compact in \( M_n(\nR) \): the three conditions are preserved by entrywise limits, since symmetry and trace are linear and each inequality \( \cvec{x}\tp\X_j\cvec{x} \ge 0 \) survives the limit; and it is bounded, since by @cor-spectral-real-matrix
@@ -278,7 +278,7 @@ For a unit vector \( \cvec{x} \in \nR^n \), the matrix \( \cvec{x}\cvec{x}\tp \)
 ::: {#lem-psd-form-zero}
 [A Zero of the Form Is a Null Vector]
 
-Let \( \B \in M_n(\nR) \) be symmetric with \( \B \succeq 0 \), and let \( \cvec{y} \in \nR^n \) satisfy \( \cvec{y}\tp\B\cvec{y} = 0 \). Then \( \B\cvec{y} = \cvec{0} \).
+Let \( \B \in M_n(\nR) \) be symmetric with \( \B \succeq \O \), and let \( \cvec{y} \in \nR^n \) satisfy \( \cvec{y}\tp\B\cvec{y} = 0 \). Then \( \B\cvec{y} = \cvec{0} \).
 :::
 
 ::: {.proof}
@@ -596,7 +596,7 @@ the inequality because \( \D_\pm \) multiplies each coordinate by a number of ab
 :::: {#exr-extreme-points-c3}
 [C3: The corners of the Loewner interval]
 
-Let \( \cE = \{\X \in M_n(\nR) : \X\tp = \X,\ 0 \preceq \X \preceq \I\} \), where \( \X \preceq \I \) means \( \I - \X \succeq 0 \) (@def-loewner-order).
+Let \( \cE = \{\X \in M_n(\nR) : \X\tp = \X,\ \O \preceq \X \preceq \I\} \), where \( \X \preceq \I \) means \( \I - \X \succeq \O \) (@def-loewner-order).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that every symmetric \( \P \) with \( \P^2 = \P \), that is, every orthogonal projection, is an extreme point of \( \cE \).
@@ -608,9 +608,9 @@ Let \( \cE = \{\X \in M_n(\nR) : \X\tp = \X,\ 0 \preceq \X \preceq \I\} \), wher
 ::::
 
 ::: {.solution}
-(a) First, \( \P \in \cE \): its eigenvalues satisfy \( \lambda^2 = \lambda \), so each is \( 0 \) or \( 1 \), and \( \P \) and \( \I - \P \) have eigenvalues in \( \{0, 1\} \), hence are positive semidefinite (@thm-psd-characterizations). Let \( \P = \frac12(\A + \B) \) with \( \A, \B \in \cE \). If \( \P\cvec{x} = \cvec{0} \), then \( 0 = \cvec{x}\tp\P\cvec{x} = \frac12\cvec{x}\tp\A\cvec{x} + \frac12\cvec{x}\tp\B\cvec{x} \) with both terms \( \ge 0 \), so \( \cvec{x}\tp\A\cvec{x} = 0 \) and \( \A\cvec{x} = \cvec{0} \) by @lem-psd-form-zero. If \( \P\cvec{x} = \cvec{x} \), then \( 0 = \cvec{x}\tp(\I - \P)\cvec{x} = \frac12\cvec{x}\tp(\I - \A)\cvec{x} + \frac12\cvec{x}\tp(\I - \B)\cvec{x} \), so \( \cvec{x}\tp(\I - \A)\cvec{x} = 0 \) and, since \( \I - \A \succeq 0 \), \( (\I - \A)\cvec{x} = \cvec{0} \), that is, \( \A\cvec{x} = \cvec{x} \). Every \( \cvec{v} \in \nR^n \) is \( (\cvec{v} - \P\cvec{v}) + \P\cvec{v} \), where \( \P(\cvec{v} - \P\cvec{v}) = \cvec{0} \) and \( \P(\P\cvec{v}) = \P\cvec{v} \). So \( \A\cvec{v} = \cvec{0} + \P\cvec{v} = \P\cvec{v} \) for every \( \cvec{v} \), and \( \A = \P \); then \( \B = 2\P - \A = \P \). By @lem-extreme-midpoint, \( \P \) is extreme.
+(a) First, \( \P \in \cE \): its eigenvalues satisfy \( \lambda^2 = \lambda \), so each is \( 0 \) or \( 1 \), and \( \P \) and \( \I - \P \) have eigenvalues in \( \{0, 1\} \), hence are positive semidefinite (@thm-psd-characterizations). Let \( \P = \frac12(\A + \B) \) with \( \A, \B \in \cE \). If \( \P\cvec{x} = \cvec{0} \), then \( 0 = \cvec{x}\tp\P\cvec{x} = \frac12\cvec{x}\tp\A\cvec{x} + \frac12\cvec{x}\tp\B\cvec{x} \) with both terms \( \ge 0 \), so \( \cvec{x}\tp\A\cvec{x} = 0 \) and \( \A\cvec{x} = \cvec{0} \) by @lem-psd-form-zero. If \( \P\cvec{x} = \cvec{x} \), then \( 0 = \cvec{x}\tp(\I - \P)\cvec{x} = \frac12\cvec{x}\tp(\I - \A)\cvec{x} + \frac12\cvec{x}\tp(\I - \B)\cvec{x} \), so \( \cvec{x}\tp(\I - \A)\cvec{x} = 0 \) and, since \( \I - \A \succeq \O \), \( (\I - \A)\cvec{x} = \cvec{0} \), that is, \( \A\cvec{x} = \cvec{x} \). Every \( \cvec{v} \in \nR^n \) is \( (\cvec{v} - \P\cvec{v}) + \P\cvec{v} \), where \( \P(\cvec{v} - \P\cvec{v}) = \cvec{0} \) and \( \P(\P\cvec{v}) = \P\cvec{v} \). So \( \A\cvec{v} = \cvec{0} + \P\cvec{v} = \P\cvec{v} \) for every \( \cvec{v} \), and \( \A = \P \); then \( \B = 2\P - \A = \P \). By @lem-extreme-midpoint, \( \P \) is extreme.
 
-(b) Let \( \X \in \cE \) not be idempotent. By @cor-spectral-real-matrix, \( \X = \sum_i\lambda_i\cvec{q}_i\cvec{q}_i\tp \) with \( \cvec{q}_i \) orthonormal, and every \( \lambda_i \in [0, 1] \) because \( \X \succeq 0 \) and \( \I - \X \succeq 0 \) have eigenvalues \( \lambda_i \) and \( 1 - \lambda_i \). If every \( \lambda_i \) were \( 0 \) or \( 1 \), \( \X^2 = \sum_i\lambda_i^2\cvec{q}_i\cvec{q}_i\tp = \X \); so some \( \lambda_1 \), say, lies strictly between \( 0 \) and \( 1 \). Put \( \varepsilon = \min(\lambda_1, 1 - \lambda_1) > 0 \) and \( \X_\pm = \X \pm \varepsilon\cvec{q}_1\cvec{q}_1\tp \). These have the same eigenvectors, with \( \lambda_1 \) replaced by \( \lambda_1 \pm \varepsilon \in [0, 1] \), so \( \X_\pm \in \cE \); they differ, and \( \X \) is their midpoint.
+(b) Let \( \X \in \cE \) not be idempotent. By @cor-spectral-real-matrix, \( \X = \sum_i\lambda_i\cvec{q}_i\cvec{q}_i\tp \) with \( \cvec{q}_i \) orthonormal, and every \( \lambda_i \in [0, 1] \) because \( \X \succeq \O \) and \( \I - \X \succeq \O \) have eigenvalues \( \lambda_i \) and \( 1 - \lambda_i \). If every \( \lambda_i \) were \( 0 \) or \( 1 \), \( \X^2 = \sum_i\lambda_i^2\cvec{q}_i\cvec{q}_i\tp = \X \); so some \( \lambda_1 \), say, lies strictly between \( 0 \) and \( 1 \). Put \( \varepsilon = \min(\lambda_1, 1 - \lambda_1) > 0 \) and \( \X_\pm = \X \pm \varepsilon\cvec{q}_1\cvec{q}_1\tp \). These have the same eigenvectors, with \( \lambda_1 \) replaced by \( \lambda_1 \pm \varepsilon \in [0, 1] \), so \( \X_\pm \in \cE \); they differ, and \( \X \) is their midpoint.
 
 (c) \( \cE \) is convex (both conditions survive convex combinations, as for \( \cD_n \)), closed (each condition survives limits), and bounded (its eigenvalues lie in \( [0, 1] \), so \( \norm{\X}_F^2 = \sum_i\lambda_i^2 \le n \)). By (a), (b) and @thm-minkowski-extreme, \( \cE \) is the convex hull of the orthogonal projections. For \( \X = \diag(\frac12, \frac14) \), reading off the eigenvalues in layers,
 \[

@@ -6,7 +6,7 @@ Throughout, \( F = \nR \) or \( F = \nC \), all matrices are in \( M_n(F) \), an
 
 ## Comparing two self-adjoint matrices
 
-The relation \( \A \succeq 0 \) already behaves like "\( \ge 0 \)" for numbers: it is preserved by sums, by non-negative scalars and by congruence (@prp-congruence-positivity). For real numbers, \( a \ge b \) means nothing other than \( a - b \ge 0 \). Copying that sentence is the whole definition.
+The relation \( \A \succeq \O \) already behaves like "\( \ge 0 \)" for numbers: it is preserved by sums, by non-negative scalars and by congruence (@prp-congruence-positivity). For real numbers, \( a \ge b \) means nothing other than \( a - b \ge 0 \). Copying that sentence is the whole definition.
 
 *One self-adjoint matrix dominates another when their difference is positive semidefinite.*
 
@@ -15,18 +15,18 @@ The relation \( \A \succeq 0 \) already behaves like "\( \ge 0 \)" for numbers: 
 
 Let \( \A, \B \in M_n(F) \) be Hermitian. Write
 \[
-\A \succeq \B \quad \text{to mean} \quad \A - \B \succeq 0 ,
+\A \succeq \B \quad \text{to mean} \quad \A - \B \succeq \O ,
 \]
-and \( \A \succ \B \) to mean \( \A - \B \succ 0 \). This relation on the set of Hermitian matrices is the **Loewner order**.
+and \( \A \succ \B \) to mean \( \A - \B \succ \O \). This relation on the set of Hermitian matrices is the **Loewner order**.
 :::
 
-In words: \( \A \succeq \B \) says that \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} \) for **every** \( \cvec{x} \in F^n \), since \( \inner{(\A - \B)\cvec{x}}{\cvec{x}} = \inner{\A\cvec{x}}{\cvec{x}} - \inner{\B\cvec{x}}{\cvec{x}} \). So the order compares the two quadratic forms pointwise, and it is exactly as strong as that comparison. Note also that the difference of two Hermitian matrices is Hermitian, so clause (P1) of @def-positive-semidefinite is automatic here and only (P2) has to be checked. Taking \( \B = \O \) recovers \( \A \succeq 0 \), so the notation is consistent.
+In words: \( \A \succeq \B \) says that \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} \) for **every** \( \cvec{x} \in F^n \), since \( \inner{(\A - \B)\cvec{x}}{\cvec{x}} = \inner{\A\cvec{x}}{\cvec{x}} - \inner{\B\cvec{x}}{\cvec{x}} \). So the order compares the two quadratic forms pointwise, and it is exactly as strong as that comparison. Note also that the difference of two Hermitian matrices is Hermitian, so clause (P1) of @def-positive-semidefinite is automatic here and only (P2) has to be checked. Taking \( \B = \O \) recovers \( \A \succeq \O \), so the notation is consistent.
 
 Three examples, each of which will be used later.
 
 - **Diagonal matrices.** \( \diag(a_1, \dots, a_n) \succeq \diag(b_1, \dots, b_n) \) if and only if \( a_i \ge b_i \) for every \( i \), since the difference is diagonal and a diagonal Hermitian matrix is positive semidefinite exactly when its entries, which are its eigenvalues, are \( \ge 0 \) (@thm-psd-characterizations).
 - **Eigenvalue bounds.** For Hermitian \( \A \), \( \lambda_1(\A)\I \succeq \A \succeq \lambda_n(\A)\I \). Indeed \( \lambda_1(\A)\I - \A \) is Hermitian with eigenvalues \( \lambda_1(\A) - \lambda_i(\A) \ge 0 \).
-- **Projections.** If \( \P \in M_n(F) \) is the matrix of an orthogonal projection onto a subspace of \( F^n \), then \( \I \succeq \P \succeq 0 \): it is Hermitian, and its eigenvalues are \( 0 \) and \( 1 \).
+- **Projections.** If \( \P \in M_n(F) \) is the matrix of an orthogonal projection onto a subspace of \( F^n \), then \( \I \succeq \P \succeq \O \): it is Hermitian, and its eigenvalues are \( 0 \) and \( 1 \).
 
 A **non-example by minimal change**: replace \( \diag(1, 1) \) by \( \diag(1, -1) \) in the first item. Then \( \diag(1, -1) \succeq \diag(0, 0) \) fails, and it fails only in the second coordinate — the test is coordinatewise for diagonal matrices, and one bad coordinate is enough.
 
@@ -56,11 +56,11 @@ Antisymmetry is the clause that needed an argument, and the argument is the one 
 \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} \succeq \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix},
 \qquad\text{yet the off-diagonal entries went down;}
 \]
-the difference is \( \begin{psmallmatrix} 1 & -1 \\ -1 & 1\end{psmallmatrix} \), with eigenvalues \( 0 \) and \( 2 \). Conversely \( \begin{psmallmatrix} 1 & 2 \\ 2 & 1\end{psmallmatrix} \) has every entry \( \ge 0 \) and is **not** \( \succeq 0 \), its eigenvalues being \( 3 \) and \( -1 \).
+the difference is \( \begin{psmallmatrix} 1 & -1 \\ -1 & 1\end{psmallmatrix} \), with eigenvalues \( 0 \) and \( 2 \). Conversely \( \begin{psmallmatrix} 1 & 2 \\ 2 & 1\end{psmallmatrix} \) has every entry \( \ge 0 \) and is **not** \( \succeq \O \), its eigenvalues being \( 3 \) and \( -1 \).
 :::
 
 ::: {.check}
-Is the set of Hermitian \( \A \) with \( \I \succeq \A \succeq 0 \) closed under multiplication?
+Is the set of Hermitian \( \A \) with \( \I \succeq \A \succeq \O \) closed under multiplication?
 :::
 
 ::: {.solution}
@@ -97,8 +97,8 @@ Let \( \A, \B \in M_n(F) \) be Hermitian with \( \A \succeq \B \). Then:
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \S^{*}\A\S \succeq \S^{*}\B\S \) for every \( \S \in M_{n \times m}(F) \);
 2. \( \lambda_1(\A) \ge \lambda_1(\B) \) and \( \lambda_n(\A) \ge \lambda_n(\B) \);
-3. if moreover \( \B \succeq 0 \), then \( \tr\A \ge \tr\B \) and \( \det\A \ge \det\B \);
-4. if moreover \( \B \succ 0 \), then \( \A \succ 0 \) and \( \B^{-1} \succeq \A^{-1} \).
+3. if moreover \( \B \succeq \O \), then \( \tr\A \ge \tr\B \) and \( \det\A \ge \det\B \);
+4. if moreover \( \B \succ \O \), then \( \A \succ \O \) and \( \B^{-1} \succeq \A^{-1} \).
 :::
 ::::
 
@@ -107,7 +107,7 @@ Each clause has a one-line mechanism. (a) is the substitution \( \cvec{x} = \S\c
 :::
 
 ::: {.proof}
-(a) This is @prp-congruence-positivity (a) applied to the Hermitian matrix \( \A - \B \succeq 0 \), together with \( \S^{*}\A\S - \S^{*}\B\S = \S^{*}(\A - \B)\S \).
+(a) This is @prp-congruence-positivity (a) applied to the Hermitian matrix \( \A - \B \succeq \O \), together with \( \S^{*}\A\S - \S^{*}\B\S = \S^{*}(\A - \B)\S \).
 
 (b) Let \( \cvec{x} \) be a unit eigenvector of \( \B \) for \( \lambda_1(\B) \). By @lem-extreme-eigenvalues-quadratic-form applied twice, and \( \A \succeq \B \) in between,
 \[
@@ -118,18 +118,18 @@ Now let \( \cvec{y} \) be a unit eigenvector of \( \A \) for \( \lambda_n(\A) \)
 \lambda_n(\A) = \inner{\A\cvec{y}}{\cvec{y}} \ge \inner{\B\cvec{y}}{\cvec{y}} \ge \lambda_n(\B) .
 \]
 
-(c) The matrix \( \A - \B \) is Hermitian and \( \succeq 0 \), so all its eigenvalues are \( \ge 0 \) by @thm-psd-characterizations, and \( \tr(\A - \B) \), being their sum (@thm-trace-det-eigenvalues), is \( \ge 0 \). Hence \( \tr\A \ge \tr\B \).
+(c) The matrix \( \A - \B \) is Hermitian and \( \succeq \O \), so all its eigenvalues are \( \ge 0 \) by @thm-psd-characterizations, and \( \tr(\A - \B) \), being their sum (@thm-trace-det-eigenvalues), is \( \ge 0 \). Hence \( \tr\A \ge \tr\B \).
 
-For the determinant, first note \( \A \succeq \B \succeq 0 \) gives \( \A \succeq 0 \) by @prp-loewner-partial-order, so \( \det\A \ge 0 \) and \( \det\B \ge 0 \), both being products of non-negative eigenvalues. If \( \B \) is singular then \( \det\B = 0 \le \det\A \) and we are done. Otherwise \( \B \succeq 0 \) with no zero eigenvalue means \( \B \succ 0 \) (@thm-pd-characterizations), so \( \B^{1/2} \succ 0 \) is invertible and we may set \( \C = \B^{-1/2}\A\B^{-1/2} \), where \( \B^{-1/2} = (\B^{1/2})^{-1} \) is Hermitian. By (a) with \( \S = \B^{-1/2} \),
+For the determinant, first note \( \A \succeq \B \succeq \O \) gives \( \A \succeq \O \) by @prp-loewner-partial-order, so \( \det\A \ge 0 \) and \( \det\B \ge 0 \), both being products of non-negative eigenvalues. If \( \B \) is singular then \( \det\B = 0 \le \det\A \) and we are done. Otherwise \( \B \succeq \O \) with no zero eigenvalue means \( \B \succ \O \) (@thm-pd-characterizations), so \( \B^{1/2} \succ \O \) is invertible and we may set \( \C = \B^{-1/2}\A\B^{-1/2} \), where \( \B^{-1/2} = (\B^{1/2})^{-1} \) is Hermitian. By (a) with \( \S = \B^{-1/2} \),
 \[
 \C = \B^{-1/2}\A\B^{-1/2} \ \succeq\ \B^{-1/2}\B\B^{-1/2} = \I_n ,
 \]
-so \( \C - \I \succeq 0 \) and every eigenvalue of \( \C \) is \( \ge 1 \). Hence \( \det\C \ge 1 \). Since \( \A = \B^{1/2}\C\B^{1/2} \), @thm-det-multiplicative gives
+so \( \C - \I \succeq \O \) and every eigenvalue of \( \C \) is \( \ge 1 \). Hence \( \det\C \ge 1 \). Since \( \A = \B^{1/2}\C\B^{1/2} \), @thm-det-multiplicative gives
 \[
 \det\A = \det(\B^{1/2})^2\det\C = \det\B\cdot\det\C \ \ge\ \det\B .
 \]
 
-(d) Suppose \( \B \succ 0 \). For \( \cvec{x} \ne \cvec{0} \), \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} > 0 \), so \( \A \succ 0 \) and in particular \( \A \) is invertible (@thm-pd-characterizations). Let \( \C = \B^{-1/2}\A\B^{-1/2} \succeq \I \) as in (c). Then \( \C \succ 0 \), so \( \C \) is invertible, and \( \C^{-1} \) is Hermitian with eigenvalues the reciprocals of those of \( \C \), all lying in \( (0, 1] \). Therefore \( \I - \C^{-1} \) is Hermitian with non-negative eigenvalues, that is \( \I \succeq \C^{-1} \) (@thm-psd-characterizations). Applying (a) with \( \S = \B^{-1/2} \) to this inequality,
+(d) Suppose \( \B \succ \O \). For \( \cvec{x} \ne \cvec{0} \), \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} > 0 \), so \( \A \succ \O \) and in particular \( \A \) is invertible (@thm-pd-characterizations). Let \( \C = \B^{-1/2}\A\B^{-1/2} \succeq \I \) as in (c). Then \( \C \succ \O \), so \( \C \) is invertible, and \( \C^{-1} \) is Hermitian with eigenvalues the reciprocals of those of \( \C \), all lying in \( (0, 1] \). Therefore \( \I - \C^{-1} \) is Hermitian with non-negative eigenvalues, that is \( \I \succeq \C^{-1} \) (@thm-psd-characterizations). Applying (a) with \( \S = \B^{-1/2} \) to this inequality,
 \[
 \B^{-1} = \B^{-1/2}\I\B^{-1/2} \ \succeq\ \B^{-1/2}\C^{-1}\B^{-1/2} = \B^{-1/2}\B^{1/2}\A^{-1}\B^{1/2}\B^{-1/2} = \A^{-1} ,
 \]
@@ -139,7 +139,7 @@ using \( \C^{-1} = (\B^{-1/2}\A\B^{-1/2})^{-1} = \B^{1/2}\A^{-1}\B^{1/2} \). Thi
 Clause (d) is the memorable one: **the order reverses under inversion**, exactly as \( a \ge b > 0 \) gives \( 1/b \ge 1/a \) for numbers. Clause (b) is the beginning of a longer story. The full statement is that \( \lambda_i(\A) \ge \lambda_i(\B) \) for **every** \( i \), not only for \( i = 1 \) and \( i = n \); but the intermediate eigenvalues have no description as a plain maximum over the whole unit sphere, and the min–max description that does the job is the Courant–Fischer theorem of Chapter 17. Nothing in this chapter uses the intermediate cases, so we prove the two extreme ones and leave the rest there.
 
 ::: {.remark}
-Clause (c) does not extend to \( \A \succeq \B \) without \( \B \succeq 0 \). Take \( \A = \diag(1, -1) \) and \( \B = \diag(0, -2) \): then \( \A - \B = \diag(1, 1) \succeq 0 \), so \( \A \succeq \B \), yet \( \det\A = -1 < 0 = \det\B \). The hypothesis \( \B \succeq 0 \) is what lets "bigger" be read off the eigenvalues one at a time, and so multiplied up into a determinant.
+Clause (c) does not extend to \( \A \succeq \B \) without \( \B \succeq \O \). Take \( \A = \diag(1, -1) \) and \( \B = \diag(0, -2) \): then \( \A - \B = \diag(1, 1) \succeq \O \), so \( \A \succeq \B \), yet \( \det\A = -1 < 0 = \det\B \). The hypothesis \( \B \succeq \O \) is what lets "bigger" be read off the eigenvalues one at a time, and so multiplied up into a determinant.
 :::
 
 ## What fails: squaring
@@ -154,15 +154,15 @@ Let
 \A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
 \B = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} .
 \]
-Show that \( \A \succeq \B \succeq 0 \) and that \( \A^2 \succeq \B^2 \) is false.
+Show that \( \A \succeq \B \succeq \O \) and that \( \A^2 \succeq \B^2 \) is false.
 ::::
 
 ::: {.solution}
-*The hypotheses.* Both matrices are real symmetric. \( \B \succeq 0 \): its leading principal minors are \( 1 \) and \( 0 \), and directly \( \cvec{x}\tp\B\cvec{x} = (x_1 + x_2)^2 \ge 0 \). Its eigenvalues are \( 0 \) and \( 2 \). Next,
+*The hypotheses.* Both matrices are real symmetric. \( \B \succeq \O \): its leading principal minors are \( 1 \) and \( 0 \), and directly \( \cvec{x}\tp\B\cvec{x} = (x_1 + x_2)^2 \ge 0 \). Its eigenvalues are \( 0 \) and \( 2 \). Next,
 \[
-\A - \B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \succeq 0 ,
+\A - \B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \succeq \O ,
 \]
-so \( \A \succeq \B \). (In fact \( \A \succ 0 \): \( \det\A = 1 > 0 \) and \( a_{11} = 2 > 0 \), so Sylvester's criterion applies, @thm-pd-characterizations.)
+so \( \A \succeq \B \). (In fact \( \A \succ \O \): \( \det\A = 1 > 0 \) and \( a_{11} = 2 > 0 \), so Sylvester's criterion applies, @thm-pd-characterizations.)
 
 *The squares.*
 \[
@@ -184,7 +184,7 @@ What *is* true is the same statement for the square **root**, and it is true wit
 ::: {#prp-square-root-monotone}
 [The square root is order preserving]
 
-Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq 0 \). Then \( \A^{1/2} \succeq \B^{1/2} \).
+Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq \O \). Then \( \A^{1/2} \succeq \B^{1/2} \).
 :::
 
 ::: {.idea}
@@ -192,7 +192,7 @@ Suppose not. Then \( \X - \Y \), with \( \X = \A^{1/2} \) and \( \Y = \B^{1/2} \
 :::
 
 ::: {.proof}
-Write \( \X = \A^{1/2} \) and \( \Y = \B^{1/2} \), both Hermitian and \( \succeq 0 \) with \( \X^2 = \A \) and \( \Y^2 = \B \) (@thm-psd-square-root). Then \( \X - \Y \) is Hermitian. Suppose, for a contradiction, that \( \X - \Y \not\succeq 0 \). By @thm-psd-characterizations it has a negative eigenvalue \( \mu < 0 \); choose a unit eigenvector \( \cvec{u} \), so that
+Write \( \X = \A^{1/2} \) and \( \Y = \B^{1/2} \), both Hermitian and \( \succeq \O \) with \( \X^2 = \A \) and \( \Y^2 = \B \) (@thm-psd-square-root). Then \( \X - \Y \) is Hermitian. Suppose, for a contradiction, that \( \X - \Y \not\succeq \O \). By @thm-psd-characterizations it has a negative eigenvalue \( \mu < 0 \); choose a unit eigenvector \( \cvec{u} \), so that
 \[
 \X\cvec{u} = \Y\cvec{u} + \mu\cvec{u} .
 \]
@@ -201,7 +201,7 @@ Pairing this with \( \cvec{u} \) and using \( \norm{\cvec{u}} = 1 \),
 \[
 \inner{\X\cvec{u}}{\cvec{u}} = \inner{\Y\cvec{u}}{\cvec{u}} + \mu .
 \]
-All three numbers are real (@prp-self-adjoint-immediate), and \( \inner{\X\cvec{u}}{\cvec{u}} \ge 0 \) because \( \X \succeq 0 \). Therefore
+All three numbers are real (@prp-self-adjoint-immediate), and \( \inner{\X\cvec{u}}{\cvec{u}} \ge 0 \) because \( \X \succeq \O \). Therefore
 \[
 \inner{\Y\cvec{u}}{\cvec{u}} \ \ge\ -\mu = \lvert\mu\rvert . \tag{$\ast$}
 \]
@@ -218,7 +218,7 @@ Substituting \( \mu = -\lvert\mu\rvert \) turns this into \( \lvert\mu\rvert^2 \
 \[
 \lvert\mu\rvert \ \ge\ 2\inner{\Y\cvec{u}}{\cvec{u}} . \tag{$\ast\ast$}
 \]
-Combining \( (\ast) \) and \( (\ast\ast) \), \( \lvert\mu\rvert \ge 2\lvert\mu\rvert \), so \( \lvert\mu\rvert \le 0 \) and \( \mu = 0 \), contradicting \( \mu < 0 \). Hence \( \X - \Y \succeq 0 \), which is the assertion.
+Combining \( (\ast) \) and \( (\ast\ast) \), \( \lvert\mu\rvert \ge 2\lvert\mu\rvert \), so \( \lvert\mu\rvert \le 0 \) and \( \mu = 0 \), contradicting \( \mu < 0 \). Hence \( \X - \Y \succeq \O \), which is the assertion.
 :::
 
 So among the powers \( t \mapsto t^{s} \), the exponent \( s = 1/2 \) preserves the Loewner order while \( s = 2 \) does not. The dividing line is at \( s = 1 \): the functions preserving the order are called **operator monotone**, and \( t \mapsto t^{s} \) is operator monotone on \( [0, \infty) \) exactly for \( 0 \le s \le 1 \). Chapter 21 proves this, along with the companion fact that \( t \mapsto \log t \) is operator monotone while \( t \mapsto e^{t} \) is not.
@@ -234,21 +234,21 @@ So among the powers \( t \mapsto t^{s} \), the exponent \( s = 1/2 \) preserves 
 1. Define \( \A \succeq \B \), and say on which set of matrices the relation is defined.
 2. Determine whether the following statement is correct, and justify your answer: for Hermitian \( \A, \B \), either \( \A \succeq \B \) or \( \B \succeq \A \).
 3. Determine whether the following statement is correct, and justify your answer: \( \A \succeq \B \) implies \( a_{ij} \ge b_{ij} \) for all \( i, j \).
-4. State what fails when both sides of \( \A \succeq \B \succeq 0 \) are squared, and what happens instead when both sides have their square roots taken.
+4. State what fails when both sides of \( \A \succeq \B \succeq \O \) are squared, and what happens instead when both sides have their square roots taken.
 5. Which clause of @thm-loewner-basic reverses an inequality, and what is the analogous fact about real numbers?
 :::
 ::::
 
 ::: {.solution}
-(a) For Hermitian \( \A, \B \in M_n(F) \), \( \A \succeq \B \) means \( \A - \B \succeq 0 \), equivalently \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} \) for every \( \cvec{x} \in F^n \) (@def-loewner-order). It is defined on the Hermitian matrices of a fixed size.
+(a) For Hermitian \( \A, \B \in M_n(F) \), \( \A \succeq \B \) means \( \A - \B \succeq \O \), equivalently \( \inner{\A\cvec{x}}{\cvec{x}} \ge \inner{\B\cvec{x}}{\cvec{x}} \) for every \( \cvec{x} \in F^n \) (@def-loewner-order). It is defined on the Hermitian matrices of a fixed size.
 
 (b) Incorrect: the order is partial. \( \diag(1,0) \) and \( \diag(0,1) \) are incomparable, since \( \diag(1,-1) \) and \( \diag(-1,1) \) are both indefinite.
 
 (c) Incorrect. \( \diag(2,2) \succeq \begin{psmallmatrix}1&1\\1&1\end{psmallmatrix} \), because the difference \( \begin{psmallmatrix}1&-1\\-1&1\end{psmallmatrix} \) has eigenvalues \( 0 \) and \( 2 \); yet the \( (1,2) \)-entries are \( 0 \) and \( 1 \).
 
-(d) Squaring fails: \( \A \succeq \B \succeq 0 \) does not give \( \A^2 \succeq \B^2 \) (@exm-loewner-not-monotone). Taking square roots is legitimate: \( \A^{1/2} \succeq \B^{1/2} \) (@prp-square-root-monotone).
+(d) Squaring fails: \( \A \succeq \B \succeq \O \) does not give \( \A^2 \succeq \B^2 \) (@exm-loewner-not-monotone). Taking square roots is legitimate: \( \A^{1/2} \succeq \B^{1/2} \) (@prp-square-root-monotone).
 
-(e) Clause (d): \( \A \succeq \B \succ 0 \) gives \( \B^{-1} \succeq \A^{-1} \). For real numbers, \( a \ge b > 0 \) gives \( 1/b \ge 1/a \).
+(e) Clause (d): \( \A \succeq \B \succ \O \) gives \( \B^{-1} \succeq \A^{-1} \). For real numbers, \( a \ge b > 0 \) gives \( 1/b \ge 1/a \).
 :::
 
 ### B. Practice
@@ -266,7 +266,7 @@ For each pair of real symmetric matrices, determine whether \( \A \succeq \B \),
 ::::
 
 ::: {.solution}
-(i) \( \A - \B = \begin{psmallmatrix} 2 & 1 \\ 1 & 2\end{psmallmatrix} \), with leading principal minors \( 2 \) and \( 3 \), both \( > 0 \), so \( \A - \B \succ 0 \) by @thm-pd-characterizations and \( \A \succ \B \). Then \( \B \succeq \A \) would force \( \A = \B \) by @prp-loewner-partial-order, which is false, so \( \B \not\succeq \A \).
+(i) \( \A - \B = \begin{psmallmatrix} 2 & 1 \\ 1 & 2\end{psmallmatrix} \), with leading principal minors \( 2 \) and \( 3 \), both \( > 0 \), so \( \A - \B \succ \O \) by @thm-pd-characterizations and \( \A \succ \B \). Then \( \B \succeq \A \) would force \( \A = \B \) by @prp-loewner-partial-order, which is false, so \( \B \not\succeq \A \).
 
 (ii) \( \A - \B = \begin{psmallmatrix} 1 & -1 \\ -1 & 0\end{psmallmatrix} \), with determinant \( -1 < 0 \), so it is indefinite and \( \A \not\succeq \B \). Also \( \B - \A \) has determinant \( -1 \), so \( \B \not\succeq \A \). Neither.
 
@@ -276,11 +276,11 @@ For each pair of real symmetric matrices, determine whether \( \A \succeq \B \),
 :::: {#exr-the-loewner-order-b2}
 [B2: The order reverses]
 
-Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 3\end{pmatrix} \) and \( \B = \begin{pmatrix} 2 & 1 \\ 1 & 2\end{pmatrix} \). Verify that \( \A \succeq \B \succ 0 \), compute \( \A^{-1} \) and \( \B^{-1} \), and check @thm-loewner-basic (d) directly. Check the determinant clause as well.
+Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 3\end{pmatrix} \) and \( \B = \begin{pmatrix} 2 & 1 \\ 1 & 2\end{pmatrix} \). Verify that \( \A \succeq \B \succ \O \), compute \( \A^{-1} \) and \( \B^{-1} \), and check @thm-loewner-basic (d) directly. Check the determinant clause as well.
 ::::
 
 ::: {.solution}
-\( \A - \B = \I_2 \succ 0 \), so \( \A \succ \B \). And \( \B \succ 0 \), its leading principal minors being \( 2 \) and \( 3 \). Then \( \det\A = 8 \), \( \det\B = 3 \), so
+\( \A - \B = \I_2 \succ \O \), so \( \A \succ \B \). And \( \B \succ \O \), its leading principal minors being \( 2 \) and \( 3 \). Then \( \det\A = 8 \), \( \det\B = 3 \), so
 \[
 \A^{-1} = \frac{1}{8}\begin{pmatrix} 3 & -1 \\ -1 & 3 \end{pmatrix}, \qquad
 \B^{-1} = \frac{1}{3}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix},
@@ -296,11 +296,11 @@ Its leading principal minors are \( 7/24 > 0 \) and \( (49 - 25)/576 = 1/24 > 0 
 :::: {#exr-the-loewner-order-b3}
 [B3: Another failure of squaring]
 
-Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 1\end{pmatrix} \) and \( \B = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \). Verify that \( \A \succeq \B \succeq 0 \), and exhibit a vector \( \cvec{x} \) with \( \cvec{x}\tp(\A^2 - \B^2)\cvec{x} < 0 \).
+Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 1\end{pmatrix} \) and \( \B = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \). Verify that \( \A \succeq \B \succeq \O \), and exhibit a vector \( \cvec{x} \) with \( \cvec{x}\tp(\A^2 - \B^2)\cvec{x} < 0 \).
 ::::
 
 ::: {.solution}
-\( \A - \B = \diag(2, 0) \succeq 0 \), so \( \A \succeq \B \); and \( \cvec{x}\tp\B\cvec{x} = (x_1 + x_2)^2 \ge 0 \), so \( \B \succeq 0 \). Squaring,
+\( \A - \B = \diag(2, 0) \succeq \O \), so \( \A \succeq \B \); and \( \cvec{x}\tp\B\cvec{x} = (x_1 + x_2)^2 \ge 0 \), so \( \B \succeq \O \). Squaring,
 \[
 \A^2 = \begin{pmatrix} 10 & 4 \\ 4 & 2 \end{pmatrix}, \qquad
 \B^2 = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}, \qquad
@@ -318,10 +318,10 @@ So \( \A^2 \not\succeq \B^2 \). (Any \( \cvec{x} = (1, t) \) with \( t < -2 \) w
 :::: {#exr-the-loewner-order-c1}
 [C1: When squaring does work]
 
-Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq 0 \) and \( \A\B = \B\A \).
+Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq \O \) and \( \A\B = \B\A \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that if \( \P, \Q \succeq 0 \) and \( \P\Q = \Q\P \), then \( \P\Q \succeq 0 \).
+1. Prove that if \( \P, \Q \succeq \O \) and \( \P\Q = \Q\P \), then \( \P\Q \succeq \O \).
 2. Deduce that \( \A^2 \succeq \B^2 \).
 3. Deduce that \( \A^k \succeq \B^k \) for every integer \( k \ge 1 \).
 :::
@@ -334,26 +334,26 @@ Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq 0 \) and \( \A\B = \B\
 \[
 \P\Q = \P^{1/2}\P^{1/2}\Q = \P^{1/2}\Q\P^{1/2} = (\P^{1/2})^{*}\Q\P^{1/2} ,
 \]
-which is \( \succeq 0 \) by @prp-congruence-positivity (a), since \( \Q \succeq 0 \) and \( \P^{1/2} \) is Hermitian.
+which is \( \succeq \O \) by @prp-congruence-positivity (a), since \( \Q \succeq \O \) and \( \P^{1/2} \) is Hermitian.
 
-(b) Put \( \P = \A - \B \) and \( \Q = \A + \B \). Both are \( \succeq 0 \): the first by hypothesis, the second as a sum of two matrices \( \succeq 0 \), using \( \A \succeq \B \succeq 0 \) and @prp-loewner-partial-order. They commute, because \( \A\B = \B\A \) makes \( \P\Q = \A^2 + \A\B - \B\A - \B^2 = \A^2 - \B^2 \) and \( \Q\P = \A^2 - \A\B + \B\A - \B^2 = \A^2 - \B^2 \) as well. By (a), \( \A^2 - \B^2 = \P\Q \succeq 0 \).
+(b) Put \( \P = \A - \B \) and \( \Q = \A + \B \). Both are \( \succeq \O \): the first by hypothesis, the second as a sum of two matrices \( \succeq \O \), using \( \A \succeq \B \succeq \O \) and @prp-loewner-partial-order. They commute, because \( \A\B = \B\A \) makes \( \P\Q = \A^2 + \A\B - \B\A - \B^2 = \A^2 - \B^2 \) and \( \Q\P = \A^2 - \A\B + \B\A - \B^2 = \A^2 - \B^2 \) as well. By (a), \( \A^2 - \B^2 = \P\Q \succeq \O \).
 
 (c) Induction on \( k \). The case \( k = 1 \) is the hypothesis. Assume \( \A^{k-1} \succeq \B^{k-1} \). Then
 \[
 \A^k - \B^k = \A^{k-1}(\A - \B) + (\A^{k-1} - \B^{k-1})\B ,
 \]
-and each term is \( \succeq 0 \) by (a). Indeed \( \A \succeq 0 \) is Hermitian with eigenvalues \( \ge 0 \), so \( \A^{k-1} \) is Hermitian with eigenvalues \( \ge 0 \) and hence \( \A^{k-1} \succeq 0 \) (@thm-psd-characterizations); it commutes with \( \A - \B \), since \( \A\B = \B\A \). Likewise \( \A^{k-1} - \B^{k-1} \succeq 0 \) by the induction hypothesis and it commutes with \( \B \succeq 0 \). Finally a sum of two matrices \( \succeq 0 \) is \( \succeq 0 \), directly from @def-positive-semidefinite.
+and each term is \( \succeq \O \) by (a). Indeed \( \A \succeq \O \) is Hermitian with eigenvalues \( \ge 0 \), so \( \A^{k-1} \) is Hermitian with eigenvalues \( \ge 0 \) and hence \( \A^{k-1} \succeq \O \) (@thm-psd-characterizations); it commutes with \( \A - \B \), since \( \A\B = \B\A \). Likewise \( \A^{k-1} - \B^{k-1} \succeq \O \) by the induction hypothesis and it commutes with \( \B \succeq \O \). Finally a sum of two matrices \( \succeq \O \) is \( \succeq \O \), directly from @def-positive-semidefinite.
 :::
 
 :::: {#exr-the-loewner-order-c2}
 [C2: Kernels and ranks]
 
-Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq 0 \).
+Let \( \A, \B \in M_n(F) \) with \( \A \succeq \B \succeq \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \nul(\A) \subseteq \nul(\B) \).
 2. Deduce that \( \rank\A \ge \rank\B \).
-3. Give an example with \( \A \succeq \B \succeq 0 \) and \( \rank\A = \rank\B \) but \( \A \ne \B \).
+3. Give an example with \( \A \succeq \B \succeq \O \) and \( \rank\A = \rank\B \) but \( \A \ne \B \).
 :::
 
 *Hint for (a): pair \( \A\cvec{x} = \cvec{0} \) with \( \cvec{x} \), then use \( \B^{1/2} \).*
@@ -368,7 +368,7 @@ so \( \B^{1/2}\cvec{x} = \cvec{0} \) and hence \( \B\cvec{x} = \B^{1/2}(\B^{1/2}
 
 (b) By (a), \( \nullity\A \le \nullity\B \), and by Rank–Nullity (@thm-rank-nullity) applied to both matrices on \( F^n \), \( \rank\A = n - \nullity\A \ge n - \nullity\B = \rank\B \).
 
-(c) \( \A = \diag(2, 2) \) and \( \B = \diag(1, 1) \): both have rank \( 2 \), \( \A - \B = \I_2 \succeq 0 \), and \( \A \ne \B \).
+(c) \( \A = \diag(2, 2) \) and \( \B = \diag(1, 1) \): both have rank \( 2 \), \( \A - \B = \I_2 \succeq \O \), and \( \A \ne \B \).
 :::
 
 :::: {#exr-the-loewner-order-c3}
@@ -383,7 +383,7 @@ Let \( \A, \B \in M_n(F) \) be Hermitian.
 ::::
 
 ::: {.solution}
-(a) The matrix \( \lambda_1(\A)\I - \A \) is Hermitian with eigenvalues \( \lambda_1(\A) - \lambda_i(\A) \ge 0 \), so it is \( \succeq 0 \) by @thm-psd-characterizations; that is \( \lambda_1(\A)\I \succeq \A \). Adding the same inequality for \( \B \), and using that a sum of two matrices \( \succeq 0 \) is again \( \succeq 0 \) (@exr-positive-definite-matrices-c2 (a)),
+(a) The matrix \( \lambda_1(\A)\I - \A \) is Hermitian with eigenvalues \( \lambda_1(\A) - \lambda_i(\A) \ge 0 \), so it is \( \succeq \O \) by @thm-psd-characterizations; that is \( \lambda_1(\A)\I \succeq \A \). Adding the same inequality for \( \B \), and using that a sum of two matrices \( \succeq \O \) is again \( \succeq \O \) (@exr-positive-definite-matrices-c2 (a)),
 \[
 \big(\lambda_1(\A) + \lambda_1(\B)\big)\I \ \succeq\ \A + \B .
 \]

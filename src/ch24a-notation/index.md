@@ -217,8 +217,8 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 | \( d_1 \mid d_2 \mid \dots \mid d_r \) | invariant factors, with \( d_r = m_T \); their prime powers are the elementary divisors | @def-invariant-factors |
 | \( \rho(\A) \) | spectral radius, the largest modulus in the spectrum | @def-spectral-radius |
 | \( \vPi \) | the limit \( \lim_m \A^{m} \) of a convergent matrix | @thm-matrix-powers-converge |
-| \( \A \succeq 0 \), \( \A \succ 0 \) | positive semidefinite, positive definite; Hermitian is implied | @def-positive-semidefinite |
-| \( \A \succeq \B \) | the Loewner order, \( \A - \B \succeq 0 \) | @def-loewner-order |
+| \( \A \succeq \O \), \( \A \succ \O \) | positive semidefinite, positive definite; Hermitian is implied | @def-positive-semidefinite |
+| \( \A \succeq \B \) | the Loewner order, \( \A - \B \succeq \O \) | @def-loewner-order |
 | \( \A^{1/2} \) | the unique positive semidefinite square root | @thm-psd-square-root |
 | \( \lvert \A \rvert = (\A^{*}\A)^{1/2} \) | absolute value of a matrix | @def-matrix-absolute-value |
 | \( \sigma_1(\A) \ge \dots \ge \sigma_{\min(m,n)}(\A) \) | singular values, decreasing | @def-singular-values |
@@ -243,7 +243,7 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 
 | Symbol | Meaning | Defined at |
 |:-----------|:------------------------------|:-------------|
-| \( \cvec{x} \ge \cvec{0} \), \( \A \ge 0 \), \( \A > 0 \) | the **entrywise** order; a positive matrix has every entry positive | @def-entrywise-order |
+| \( \cvec{x} \ge \cvec{0} \), \( \A \ge \O \), \( \A > \O \) | the **entrywise** order; a positive matrix has every entry positive | @def-entrywise-order |
 | \( \nR^m_{\ge 0} \) | the non-negative orthant | @def-convex-cone |
 | \( \cvec{x} \prec \cvec{y} \), \( \cvec{x} \prec_w \cvec{y} \), \( \cvec{x}^{\downarrow} \) | majorization, weak majorization, decreasing rearrangement | @def-majorization |
 | \( \conv S \), \( \operatorname{aff} S \) | convex hull; affine hull, a coset of a subspace | @def-convex-hull, @def-affine-hull |
@@ -388,6 +388,6 @@ Twenty-four chapters do not have twenty-four alphabets. Several letters carry mo
 | \( h \) | the period of an irreducible non-negative matrix (@def-period); a support function \( h_K \) (@def-support-function); a mesh width in Chapter 19 §09 | the support function always carries its convex set |
 | **simple** | a simple algebra (@def-simple-algebra); a simple \( A \)-space (@def-simple-module); a simple eigenvalue, of multiplicity one (@def-eigenvalue-condition-number); a simple tensor (@def-tensor-notation) | what the word is applied to |
 | **equivalent** | equivalent matrices \( \B = \Q\A\P \) (@def-equivalent-matrices); equivalence over \( F[x] \) (@def-polynomial-matrix-equivalence); equivalent norms (@def-equivalent-norms); equivalent representations (@def-equivalent-representations); affine equivalence of quadrics (@def-affine-equivalence) | the objects being compared |
-| **positive** | \( \A > 0 \) entrywise, every entry positive (@def-entrywise-order); \( \A \succ 0 \) positive definite (@def-positive-semidefinite) | the symbol: \( > \) is entrywise, \( \succ \) is the Loewner order. A positive matrix need not be positive definite, nor conversely |
+| **positive** | \( \A > \O \) entrywise, every entry positive (@def-entrywise-order); \( \A \succ \O \) positive definite (@def-positive-semidefinite) | the symbol: \( > \) is entrywise, \( \succ \) is the Loewner order. A positive matrix need not be positive definite, nor conversely |
 | **radical**, **contraction** | radical of a bilinear form (@def-radical) or of an algebra (@def-algebra-radical); contraction of tensor slots (@def-contraction) or a matrix of norm at most one (@def-matrix-contraction) | the argument, in both cases |
 | **signature** | the pair \( (n_+, n_-) \), and also the single integer \( n_+ - n_- \) | @def-signature says which is meant where the word appears |

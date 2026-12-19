@@ -70,12 +70,12 @@ Every entry is real and the matrix is **symmetric**, because the divided differe
 
 **Examples.** All four use the divided differences computed above.
 
-- \( f(t) = \alpha + \beta t \): every entry is \( \beta \), so \( L_f = \beta\J \), where \( \J \) is the all-ones matrix. Since \( \J = \cvec{1}\cvec{1}\tp \) is positive semidefinite, \( L_f \succeq 0 \) exactly when \( \beta \ge 0 \) — which is precisely when the affine function is operator monotone, by @prp-affine-operator-monotone one way and @prp-operator-monotone-increasing the other.
-- \( f(t) = -1/t \) on \( (0, \infty) \): the \( (i,j) \) entry is \( 1/(t_it_j) \), so \( L_f = \cvec{d}\cvec{d}\tp \) with \( \cvec{d} = (1/t_1, \dots, 1/t_n) \). A matrix of the form \( \cvec{d}\cvec{d}\tp \) is positive semidefinite, so **every** Loewner matrix of \( -1/t \) is \( \succeq 0 \), at every \( n \). Compare @prp-inverse-operator-monotone.
-- \( f(t) = -1/(t + c) \) with \( c \ge 0 \): the same computation with \( t_i + c \) in place of \( t_i \) gives the rank-one matrix with entries \( 1/((t_i+c)(t_j+c)) \), again \( \succeq 0 \). Compare @cor-shifted-inverse-operator-monotone.
+- \( f(t) = \alpha + \beta t \): every entry is \( \beta \), so \( L_f = \beta\J \), where \( \J \) is the all-ones matrix. Since \( \J = \cvec{1}\cvec{1}\tp \) is positive semidefinite, \( L_f \succeq \O \) exactly when \( \beta \ge 0 \) — which is precisely when the affine function is operator monotone, by @prp-affine-operator-monotone one way and @prp-operator-monotone-increasing the other.
+- \( f(t) = -1/t \) on \( (0, \infty) \): the \( (i,j) \) entry is \( 1/(t_it_j) \), so \( L_f = \cvec{d}\cvec{d}\tp \) with \( \cvec{d} = (1/t_1, \dots, 1/t_n) \). A matrix of the form \( \cvec{d}\cvec{d}\tp \) is positive semidefinite, so **every** Loewner matrix of \( -1/t \) is \( \succeq \O \), at every \( n \). Compare @prp-inverse-operator-monotone.
+- \( f(t) = -1/(t + c) \) with \( c \ge 0 \): the same computation with \( t_i + c \) in place of \( t_i \) gives the rank-one matrix with entries \( 1/((t_i+c)(t_j+c)) \), again \( \succeq \O \). Compare @cor-shifted-inverse-operator-monotone.
 - \( f(t) = \sqrt t \) on \( (0, \infty) \): the \( (i,j) \) entry is \( 1/(\sqrt{t_i} + \sqrt{t_j}) \). A matrix of the form \( (1/(x_i + x_j)) \) with \( x_i > 0 \) is called a **Cauchy matrix**.
 
-**Non-example by minimal change.** In the first example take \( \alpha = 0 \) and \( \beta = 1 \), so that \( f(t) = t \) and \( L_f = \J \succeq 0 \). Raise the exponent from \( 1 \) to \( 2 \), and positivity is lost at once.
+**Non-example by minimal change.** In the first example take \( \alpha = 0 \) and \( \beta = 1 \), so that \( f(t) = t \) and \( L_f = \J \succeq \O \). Raise the exponent from \( 1 \) to \( 2 \), and positivity is lost at once.
 
 :::: {#exm-loewner-matrix-square}
 [The Loewner Matrix of the Square]
@@ -124,13 +124,13 @@ so, with the alternating signs,
 \det L_f(1,4,9) = \tfrac12\cdot\tfrac{1}{600} - \tfrac13\cdot\tfrac{1}{180} + \tfrac14\cdot\tfrac{1}{240}
 = \tfrac{1}{1200} - \tfrac{1}{540} + \tfrac{1}{960} .
 \]
-Over the common denominator \( 43200 \) the three terms are \( 36 \), \( 80 \) and \( 45 \), and \( 36 - 80 + 45 = 1 \), so \( \det L_f(1,4,9) = 1/43200 \). All three leading principal minors are positive, so \( L_f(1,4,9) \succ 0 \) by Sylvester's criterion (@thm-pd-characterizations (d)), and in particular \( \succeq 0 \).
+Over the common denominator \( 43200 \) the three terms are \( 36 \), \( 80 \) and \( 45 \), and \( 36 - 80 + 45 = 1 \), so \( \det L_f(1,4,9) = 1/43200 \). All three leading principal minors are positive, so \( L_f(1,4,9) \succ \O \) by Sylvester's criterion (@thm-pd-characterizations (d)), and in particular \( \succeq \O \).
 :::
 
 The contrast between the two examples is the point of the section: \( \sqrt t \) is operator monotone and \( t^2 \) is not, and the Loewner matrices see the difference with no matrix inequality tested. The theorem below says this is no coincidence.
 
 ::: {.warning}
-**One size at a time.** A Loewner matrix is built from **one** choice of \( n \) points. Positivity for one choice says nothing about another, and positivity at all choices of \( n \) points is not by itself a statement about \( n + 1 \) points: \( f(t) = t^2 \) has \( L_f(t) = (2t) \succeq 0 \) at every point of \( [0, \infty) \), and already at two points it fails (@exm-loewner-matrix-square). The criterion below is an equivalence *size by size*: it matches the \( n \times n \) Loewner matrices with order-preservation on \( n \times n \) matrices, and operator monotonicity is the conjunction of all of these.
+**One size at a time.** A Loewner matrix is built from **one** choice of \( n \) points. Positivity for one choice says nothing about another, and positivity at all choices of \( n \) points is not by itself a statement about \( n + 1 \) points: \( f(t) = t^2 \) has \( L_f(t) = (2t) \succeq \O \) at every point of \( [0, \infty) \), and already at two points it fails (@exm-loewner-matrix-square). The criterion below is an equivalence *size by size*: it matches the \( n \times n \) Loewner matrices with order-preservation on \( n \times n \) matrices, and operator monotonicity is the conjunction of all of these.
 :::
 
 Since the criterion works one size at a time, the property it characterizes needs a name.
@@ -328,18 +328,18 @@ Let \( I \) be an interval with more than one point, let \( f \in C^1(I) \) and 
 
 ::: {.enumerate options="label=(\roman*)"}
 1. \( f \) is monotone of order \( n \) on \( I \).
-2. \( L_f(t_1, \dots, t_n) \succeq 0 \) for all \( t_1, \dots, t_n \in I \).
+2. \( L_f(t_1, \dots, t_n) \succeq \O \) for all \( t_1, \dots, t_n \in I \).
 :::
 :::
 
 ::: {.idea}
 For (ii) \( \imp \) (i): walk from \( \B \) to \( \A \) along the segment \( \B_s = \B + s(\A - \B) \), and watch the number \( \varphi(s) = \inner{f(\B_s)\cvec{x}}{\cvec{x}} \) for a fixed \( \cvec{x} \). Its derivative is, in the eigenbasis of \( \B_s \), the quadratic form of a Hadamard product of two positive semidefinite matrices: the Loewner matrix, positive by hypothesis, and the direction \( \A - \B \), positive because \( \A \succeq \B \). The Schur product theorem says that such a product is positive semidefinite, so \( \varphi' \ge 0 \), and the mean value theorem does the rest.
 
-For (i) \( \imp \) (ii): the derivative formula turns order-preservation into \( L_f \circ \H \succeq 0 \) for every \( \H \succeq 0 \). Choose the one \( \H \) that leaves \( L_f \) alone, namely the all-ones matrix \( \J = \cvec{1}\cvec{1}\tp \), which is positive semidefinite and is the identity for \( \circ \).
+For (i) \( \imp \) (ii): the derivative formula turns order-preservation into \( L_f \circ \H \succeq \O \) for every \( \H \succeq \O \). Choose the one \( \H \) that leaves \( L_f \) alone, namely the all-ones matrix \( \J = \cvec{1}\cvec{1}\tp \), which is positive semidefinite and is the identity for \( \circ \).
 :::
 
 ::: {.proof}
-**(ii) \( \imp \) (i).** Let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( I \) and \( \A \succeq \B \). Put \( \H = \A - \B \succeq 0 \) and \( \B_s = \B + s\H \) for \( s \in [0,1] \). For such \( s \), both \( \A - \B_s = (1-s)\H \) and \( \B_s - \B = s\H \) are \( \succeq 0 \), so \( \A \succeq \B_s \succeq \B \) and @cor-loewner-eigenvalue-monotone gives
+**(ii) \( \imp \) (i).** Let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( I \) and \( \A \succeq \B \). Put \( \H = \A - \B \succeq \O \) and \( \B_s = \B + s\H \) for \( s \in [0,1] \). For such \( s \), both \( \A - \B_s = (1-s)\H \) and \( \B_s - \B = s\H \) are \( \succeq \O \), so \( \A \succeq \B_s \succeq \B \) and @cor-loewner-eigenvalue-monotone gives
 \[
 \lambda_i(\B) \ \le\ \lambda_i(\B_s) \ \le\ \lambda_i(\A) \qquad (i = 1, \dots, n) .
 \]
@@ -353,7 +353,7 @@ Fix \( \cvec{x} \in F^n \) and put \( \varphi(s) = \inner{f(\B_s)\cvec{x}}{\cvec
 \[
 \C = L_f\bigl(\lambda_1(\B_s), \dots, \lambda_n(\B_s)\bigr), \qquad \M = \U^{*}\H\U .
 \]
-Then \( \C \succeq 0 \) by hypothesis (ii), since the \( \lambda_i(\B_s) \) lie in \( J \subseteq I \), and \( \M \succeq 0 \) by @prp-congruence-positivity (a). By the Schur product theorem (@thm-schur-product (a)), \( \C \circ \M \succeq 0 \). A quadratic form \( \inner{\X\cvec{x}}{\cvec{x}} \) is a fixed linear combination of the entries of \( \X \), so an entrywise derivative of a matrix-valued function differentiates it; hence \( \varphi \) is differentiable at \( s \) with
+Then \( \C \succeq \O \) by hypothesis (ii), since the \( \lambda_i(\B_s) \) lie in \( J \subseteq I \), and \( \M \succeq \O \) by @prp-congruence-positivity (a). By the Schur product theorem (@thm-schur-product (a)), \( \C \circ \M \succeq \O \). A quadratic form \( \inner{\X\cvec{x}}{\cvec{x}} \) is a fixed linear combination of the entries of \( \X \), so an entrywise derivative of a matrix-valued function differentiates it; hence \( \varphi \) is differentiable at \( s \) with
 \[
 \varphi'(s) = \inner{\U(\C \circ \M)\U^{*}\cvec{x}}{\cvec{x}} = \inner{(\C \circ \M)\cvec{y}}{\cvec{y}} \ \ge\ 0 ,
 \]
@@ -369,15 +369,15 @@ As \( \cvec{x} \) was arbitrary, \( f(\A) \succeq f(\B) \) by @def-loewner-order
 \[
 \A = \diag(t_1, \dots, t_n) , \qquad \H = \J = \cvec{1}\cvec{1}\tp ,
 \]
-so \( \H \succeq 0 \). Let \( \rho > 0 \) be small enough that \( [\min_i t_i - \rho, \max_i t_i + \rho] \subseteq (c,d) \); this is possible because \( c < \min_i t_i \le \max_i t_i < d \). Put \( s_0 = \rho/(\norm{\H}_2 + 1) \) and \( J = [\min_i t_i - \rho, \max_i t_i + \rho] \). By @cor-weyl-perturbation, \( \spec(\A + s\H) \subseteq J \subseteq I \) for \( \lvert s\rvert < s_0 \), so @thm-derivative-of-a-matrix-function applies.
+so \( \H \succeq \O \). Let \( \rho > 0 \) be small enough that \( [\min_i t_i - \rho, \max_i t_i + \rho] \subseteq (c,d) \); this is possible because \( c < \min_i t_i \le \max_i t_i < d \). Put \( s_0 = \rho/(\norm{\H}_2 + 1) \) and \( J = [\min_i t_i - \rho, \max_i t_i + \rho] \). By @cor-weyl-perturbation, \( \spec(\A + s\H) \subseteq J \subseteq I \) for \( \lvert s\rvert < s_0 \), so @thm-derivative-of-a-matrix-function applies.
 
-For \( 0 < s < s_0 \) we have \( (\A + s\H) - \A = s\H \succeq 0 \), and both matrices have spectra in \( I \), so (i) gives \( f(\A + s\H) \succeq f(\A) \), that is
+For \( 0 < s < s_0 \) we have \( (\A + s\H) - \A = s\H \succeq \O \), and both matrices have spectra in \( I \), so (i) gives \( f(\A + s\H) \succeq f(\A) \), that is
 \[
 \frac{f(\A + s\H) - f(\A)}{s} \ \succeq\ 0 .
 \]
-For each fixed \( \cvec{x} \) the number \( \inner{\,\cdot\,\cvec{x}}{\cvec{x}} \) of the left-hand side is \( \ge 0 \), and it converges as \( s \to 0^{+} \) to the quadratic form of the derivative, by @thm-derivative-of-a-matrix-function (a); a non-strict inequality survives a limit, so the derivative is \( \succeq 0 \). But the derivative is \( L_f(t_1,\dots,t_n) \circ \J = L_f(t_1, \dots, t_n) \), because every entry of \( \J \) is \( 1 \), so \( \J \) is the identity for the Hadamard product (@def-hadamard-product). Hence \( L_f(t_1,\dots,t_n) \succeq 0 \).
+For each fixed \( \cvec{x} \) the number \( \inner{\,\cdot\,\cvec{x}}{\cvec{x}} \) of the left-hand side is \( \ge 0 \), and it converges as \( s \to 0^{+} \) to the quadratic form of the derivative, by @thm-derivative-of-a-matrix-function (a); a non-strict inequality survives a limit, so the derivative is \( \succeq \O \). But the derivative is \( L_f(t_1,\dots,t_n) \circ \J = L_f(t_1, \dots, t_n) \), because every entry of \( \J \) is \( 1 \), so \( \J \) is the identity for the Hadamard product (@def-hadamard-product). Hence \( L_f(t_1,\dots,t_n) \succeq \O \).
 
-Now let \( t_1, \dots, t_n \) be arbitrary points of \( I \). Since \( I \) has more than one point, it has an interior point \( m \); put \( t_i^{(k)} = (1 - 1/k)t_i + (1/k)m \) for \( k \ge 1 \). Each \( t_i^{(k)} \) lies in \( I \), being a convex combination of two of its points, and it is an **interior** point: if \( (m - \varepsilon, m + \varepsilon) \subseteq I \), then every point within \( \varepsilon/k \) of \( t_i^{(k)} \) is of the form \( (1-1/k)t_i + (1/k)(m + u) \) with \( \lvert u\rvert < \varepsilon \), hence lies in \( I \). Also \( t_i^{(k)} \to t_i \). By the case just proved, \( L_f(t_1^{(k)}, \dots, t_n^{(k)}) \succeq 0 \) for every \( k \), and by @lem-divided-difference-continuous each entry converges to the corresponding entry of \( L_f(t_1,\dots,t_n) \). For each \( \cvec{x} \), the quadratic forms are \( \ge 0 \) and converge to the quadratic form of \( L_f(t_1,\dots,t_n) \), which is therefore \( \ge 0 \). This proves the theorem.
+Now let \( t_1, \dots, t_n \) be arbitrary points of \( I \). Since \( I \) has more than one point, it has an interior point \( m \); put \( t_i^{(k)} = (1 - 1/k)t_i + (1/k)m \) for \( k \ge 1 \). Each \( t_i^{(k)} \) lies in \( I \), being a convex combination of two of its points, and it is an **interior** point: if \( (m - \varepsilon, m + \varepsilon) \subseteq I \), then every point within \( \varepsilon/k \) of \( t_i^{(k)} \) is of the form \( (1-1/k)t_i + (1/k)(m + u) \) with \( \lvert u\rvert < \varepsilon \), hence lies in \( I \). Also \( t_i^{(k)} \to t_i \). By the case just proved, \( L_f(t_1^{(k)}, \dots, t_n^{(k)}) \succeq \O \) for every \( k \), and by @lem-divided-difference-continuous each entry converges to the corresponding entry of \( L_f(t_1,\dots,t_n) \). For each \( \cvec{x} \), the quadratic forms are \( \ge 0 \) and converge to the quadratic form of \( L_f(t_1,\dots,t_n) \), which is therefore \( \ge 0 \). This proves the theorem.
 :::
 
 ::: {.remark}
@@ -398,11 +398,11 @@ f[s,t]^2 \le f'(s)f'(t) \ \text{ for all } s, t \in I .
 :::
 
 ::: {.proof}
-By @thm-loewner-matrix-criterion with \( n = 2 \), monotonicity of order \( 2 \) is equivalent to \( L_f(s,t) \succeq 0 \) for all \( s, t \in I \). The matrix
+By @thm-loewner-matrix-criterion with \( n = 2 \), monotonicity of order \( 2 \) is equivalent to \( L_f(s,t) \succeq \O \) for all \( s, t \in I \). The matrix
 \[
 L_f(s,t) = \begin{pmatrix} f'(s) & f[s,t] \\ f[s,t] & f'(t)\end{pmatrix}
 \]
-is real symmetric, and its principal minors are the two diagonal entries \( f'(s), f'(t) \) and the determinant \( f'(s)f'(t) - f[s,t]^2 \). By @thm-psd-characterizations (e), \( L_f(s,t) \succeq 0 \) if and only if all three are \( \ge 0 \). Ranging over all \( s, t \in I \), these are exactly the two displayed conditions; the case \( s = t \) of the second is the tautology \( f'(t)^2 \le f'(t)^2 \).
+is real symmetric, and its principal minors are the two diagonal entries \( f'(s), f'(t) \) and the determinant \( f'(s)f'(t) - f[s,t]^2 \). By @thm-psd-characterizations (e), \( L_f(s,t) \succeq \O \) if and only if all three are \( \ge 0 \). Ranging over all \( s, t \in I \), these are exactly the two displayed conditions; the case \( s = t \) of the second is the tautology \( f'(t)^2 \le f'(t)^2 \).
 :::
 
 In words: **\( f \) increases, and the slope of every chord is at most the geometric mean of the slopes of the tangents at its ends.** Three of Chapter 17 §11's examples can now be re-derived, and its non-example refuted, without touching a matrix.
@@ -432,7 +432,7 @@ an inequality about the logarithm alone; @exr-loewner-matrices-c2 proves it.
 
 The criterion is an equivalence, so it reads either way. Right to left it manufactures operator monotone functions: exhibit positive semidefinite Loewner matrices at every order and the function preserves the order at every size. Left to right it refutes them cheaply, since one bad pair of points kills order \( 2 \) and hence operator monotonicity.
 
-What it does not give is the classification. The conditions "\( L_f(t_1,\dots,t_n) \succeq 0 \) for all \( n \) and all points" are still infinitely many, and turning them into the integral representation of @thm-loewner-statement is the analytic half of Loewner's theorem — the business of the next section, and the one place where the chapter spends an imported theorem. What is proved here needs no analysis beyond three items of the chapter's list: the mean value theorem (A6), which turns a non-negative derivative into monotonicity along the segment; and, inside @lem-functional-calculus-continuous, the extreme value theorem (A4), which bounds \( g \), and the compactness of a closed bounded interval (A3), which makes \( g \) uniformly continuous.
+What it does not give is the classification. The conditions "\( L_f(t_1,\dots,t_n) \succeq \O \) for all \( n \) and all points" are still infinitely many, and turning them into the integral representation of @thm-loewner-statement is the analytic half of Loewner's theorem — the business of the next section, and the one place where the chapter spends an imported theorem. What is proved here needs no analysis beyond three items of the chapter's list: the mean value theorem (A6), which turns a non-negative derivative into monotonicity along the segment; and, inside @lem-functional-calculus-continuous, the extreme value theorem (A4), which bounds \( g \), and the compactness of a closed bounded interval (A3), which makes \( g \) uniformly continuous.
 
 ## Exercises
 
@@ -445,7 +445,7 @@ What it does not give is the classification. The conditions "\( L_f(t_1,\dots,t_
 1. Define \( f[s,t] \) for \( s = t \), and say what hypothesis on \( f \) the definition needs.
 2. Write down \( L_f(t_1, t_2, t_3) \) in terms of divided differences, and say why it is Hermitian.
 3. State @thm-loewner-matrix-criterion, and say which of its two directions uses the Schur product theorem.
-4. Decide whether the following is correct, and justify your answer: if \( L_f(t_1, t_2) \succeq 0 \) for all \( t_1, t_2 \in I \), then \( f \) is operator monotone on \( I \).
+4. Decide whether the following is correct, and justify your answer: if \( L_f(t_1, t_2) \succeq \O \) for all \( t_1, t_2 \in I \), then \( f \) is operator monotone on \( I \).
 5. What does @thm-derivative-of-a-matrix-function give when \( \H \) is diagonal?
 :::
 ::::
@@ -455,7 +455,7 @@ What it does not give is the classification. The conditions "\( L_f(t_1,\dots,t_
 
 (b) It is the \( 3 \times 3 \) matrix whose \( (i,j) \) entry is \( f[t_i,t_j] \), with diagonal \( f'(t_1), f'(t_2), f'(t_3) \). It is real and symmetric, because \( f \) is real-valued and \( f[s,t] = f[t,s] \); a real symmetric matrix is Hermitian.
 
-(c) For \( f \in C^1(I) \) and \( n \ge 1 \): \( f \) is monotone of order \( n \) on \( I \) if and only if \( L_f(t_1,\dots,t_n) \succeq 0 \) for all \( t_1, \dots, t_n \in I \). The Schur product theorem (@thm-schur-product) is used in the direction (ii) \( \imp \) (i), to show that the derivative along the segment is positive semidefinite.
+(c) For \( f \in C^1(I) \) and \( n \ge 1 \): \( f \) is monotone of order \( n \) on \( I \) if and only if \( L_f(t_1,\dots,t_n) \succeq \O \) for all \( t_1, \dots, t_n \in I \). The Schur product theorem (@thm-schur-product) is used in the direction (ii) \( \imp \) (i), to show that the derivative along the segment is positive semidefinite.
 
 (d) Incorrect. Positivity of all \( 2 \times 2 \) Loewner matrices gives monotonicity of order \( 2 \) only (@cor-monotone-order-two); operator monotonicity demands every order. The warning after @exm-loewner-matrix-sqrt makes the point, and @def-operator-monotone (a) quantifies over all \( n \).
 
@@ -478,13 +478,13 @@ Compute \( L_f(1, 2) \) for each of the following, and determine whether it is p
 ::::
 
 ::: {.solution}
-(i) Every entry is \( 3 \), so \( L_f(1,2) = 3\J = \begin{psmallmatrix} 3 & 3 \\ 3 & 3\end{psmallmatrix} \). Its principal minors are \( 3, 3 \) and \( 0 \), all \( \ge 0 \), so it is \( \succeq 0 \) (@thm-psd-characterizations (e)).
+(i) Every entry is \( 3 \), so \( L_f(1,2) = 3\J = \begin{psmallmatrix} 3 & 3 \\ 3 & 3\end{psmallmatrix} \). Its principal minors are \( 3, 3 \) and \( 0 \), all \( \ge 0 \), so it is \( \succeq \O \) (@thm-psd-characterizations (e)).
 
 (ii) \( f'(t) = 2t \) and \( f[1,2] = 3 \), so \( L_f(1,2) = \begin{psmallmatrix} 2 & 3 \\ 3 & 4\end{psmallmatrix} \), with determinant \( 8 - 9 = -1 < 0 \). Not positive semidefinite.
 
 (iii) \( f'(t) = 1/t^2 \) and \( f[1,2] = 1/2 \), so \( L_f(1,2) = \begin{psmallmatrix} 1 & 1/2 \\ 1/2 & 1/4\end{psmallmatrix} \), with determinant \( \tfrac14 - \tfrac14 = 0 \) and diagonal entries \( > 0 \). Positive semidefinite, of rank one; indeed it is \( \cvec{d}\cvec{d}\tp \) with \( \cvec{d} = (1, \tfrac12) \).
 
-(iv) \( f'(t) = 1/(2\sqrt t) \) and \( f[1,4] = 1/(1+2) = \tfrac13 \), so \( L_f(1,4) = \begin{psmallmatrix} 1/2 & 1/3 \\ 1/3 & 1/4\end{psmallmatrix} \), with determinant \( \tfrac18 - \tfrac19 = \tfrac{1}{72} > 0 \) and positive diagonal. Positive definite, and in particular \( \succeq 0 \); it is the top-left corner of the matrix of @exm-loewner-matrix-sqrt.
+(iv) \( f'(t) = 1/(2\sqrt t) \) and \( f[1,4] = 1/(1+2) = \tfrac13 \), so \( L_f(1,4) = \begin{psmallmatrix} 1/2 & 1/3 \\ 1/3 & 1/4\end{psmallmatrix} \), with determinant \( \tfrac18 - \tfrac19 = \tfrac{1}{72} > 0 \) and positive diagonal. Positive definite, and in particular \( \succeq \O \); it is the top-left corner of the matrix of @exm-loewner-matrix-sqrt.
 :::
 
 :::: {#exr-loewner-matrices-b2}
@@ -528,7 +528,7 @@ For each function, use @cor-monotone-order-two to decide whether it is monotone 
 ::::
 
 ::: {.solution}
-(i) Monotone of order \( 2 \). Here \( f(t) = 1 - 1/(t+1) \), so \( f'(t) = 1/(t+1)^2 \ge 0 \) and, by the computation for \( -1/(t+c) \) with \( c = 1 \), \( f[s,t] = 1/((s+1)(t+1)) \). Hence \( f[s,t]^2 = f'(s)f'(t) \), with equality. (In fact the Loewner matrices of every order are rank one and \( \succeq 0 \), which recovers @cor-shifted-inverse-operator-monotone.)
+(i) Monotone of order \( 2 \). Here \( f(t) = 1 - 1/(t+1) \), so \( f'(t) = 1/(t+1)^2 \ge 0 \) and, by the computation for \( -1/(t+c) \) with \( c = 1 \), \( f[s,t] = 1/((s+1)(t+1)) \). Hence \( f[s,t]^2 = f'(s)f'(t) \), with equality. (In fact the Loewner matrices of every order are rank one and \( \succeq \O \), which recovers @cor-shifted-inverse-operator-monotone.)
 
 (ii) Not monotone of order \( 2 \) — indeed it fails already at order \( 1 \), since \( f'(t) = 2t - 6 < 0 \) on \( (0,1) \), so the first condition fails.
 
@@ -635,7 +635,7 @@ Let \( 1 \le m \le n \) and let \( f \colon I \to \nR \); in (b) and (c) assume 
 \]
 both Hermitian in \( M_n(F) \) with spectra in \( I \). Their difference is \( (\A - \B) \oplus \O \), whose quadratic form at \( (\cvec{x}, \cvec{y}) \) is \( \inner{(\A-\B)\cvec{x}}{\cvec{x}} \ge 0 \), so \( \widetilde{\A} \succeq \widetilde{\B} \). By hypothesis \( f(\widetilde{\A}) \succeq f(\widetilde{\B}) \). By @lem-functional-calculus-conjugation (c), \( f(\widetilde{\A}) = f(\A) \oplus f(c)\I_{n-m} \) and likewise for \( \B \), so the difference is \( (f(\A) - f(\B)) \oplus \O \). Evaluating its quadratic form at \( (\cvec{x}, \cvec{0}) \) gives \( \inner{(f(\A)-f(\B))\cvec{x}}{\cvec{x}} \ge 0 \) for every \( \cvec{x} \in F^m \), that is \( f(\A) \succeq f(\B) \).
 
-(b) If \( L_f(t_1,\dots,t_n) \succeq 0 \) for all \( t_1, \dots, t_n \in I \), then \( L_f(t_1,\dots,t_m) \succeq 0 \) for all \( t_1, \dots, t_m \in I \). Indeed, given \( t_1, \dots, t_m \), pad the list with any \( t_{m+1}, \dots, t_n \in I \); then \( L_f(t_1,\dots,t_m) \) is the leading principal \( m \times m \) submatrix of \( L_f(t_1,\dots,t_n) \), because the \( (i,j) \) entry of each is \( f[t_i,t_j] \) for \( i, j \le m \). A principal submatrix of a positive semidefinite matrix is positive semidefinite, since its quadratic form is the quadratic form of the big matrix at vectors supported on those coordinates (compare the proof of @thm-psd-characterizations).
+(b) If \( L_f(t_1,\dots,t_n) \succeq \O \) for all \( t_1, \dots, t_n \in I \), then \( L_f(t_1,\dots,t_m) \succeq \O \) for all \( t_1, \dots, t_m \in I \). Indeed, given \( t_1, \dots, t_m \), pad the list with any \( t_{m+1}, \dots, t_n \in I \); then \( L_f(t_1,\dots,t_m) \) is the leading principal \( m \times m \) submatrix of \( L_f(t_1,\dots,t_n) \), because the \( (i,j) \) entry of each is \( f[t_i,t_j] \) for \( i, j \le m \). A principal submatrix of a positive semidefinite matrix is positive semidefinite, since its quadratic form is the quadratic form of the big matrix at vectors supported on those coordinates (compare the proof of @thm-psd-characterizations).
 
-(c) By (b), a pair \( s, t \in I \) with \( L_f(s,t) \not\succeq 0 \) forces \( L_f(t_1,\dots,t_n) \not\succeq 0 \) for the padded list at every \( n \ge 2 \), so by @thm-loewner-matrix-criterion \( f \) is monotone of no order \( n \ge 2 \). Equivalently, by (a), failure at order \( 2 \) propagates upward — which is why @cor-monotone-order-two is the cheapest refutation available.
+(c) By (b), a pair \( s, t \in I \) with \( L_f(s,t) \not\succeq \O \) forces \( L_f(t_1,\dots,t_n) \not\succeq \O \) for the padded list at every \( n \ge 2 \), so by @thm-loewner-matrix-criterion \( f \) is monotone of no order \( n \ge 2 \). Equivalently, by (a), failure at order \( 2 \) propagates upward — which is why @cor-monotone-order-two is the cheapest refutation available.
 :::

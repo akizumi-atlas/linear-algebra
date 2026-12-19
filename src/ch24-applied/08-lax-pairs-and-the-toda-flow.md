@@ -340,7 +340,7 @@ That is a Lax equation, and \( \L_0 \) was only assumed symmetric. It is the *To
 :::
 
 ::: {.warning}
-**The interpolation is of \( \L \), not of \( \A \), and it needs the starting matrix to be an exponential.** @thm-toda-qr-connection starts from \( \A^{(1)} = e^{\L_0} \), so it says nothing directly about the QR algorithm run on an arbitrary matrix. The matrices it does cover are exactly the symmetric positive definite ones. On the one hand \( e^{\L_0} = \Q e^{\D}\Q\tp \) is symmetric with positive eigenvalues \( e^{\lambda_i} \), writing \( \L_0 = \Q\D\Q\tp \) by @cor-spectral-real-matrix and using @thm-exponential-properties (a) together with @cor-exponential-of-jordan-block; on the other, a symmetric \( \A \succ 0 \) with eigenvalues \( \mu_i > 0 \) is \( e^{\L_0} \) for the symmetric \( \L_0 = \Q\diag(\log\mu_1, \dots, \log\mu_n)\Q\tp \), the logarithm being the one built in Chapter 18 §11 (@lem-exp-log). A symmetric matrix with a negative eigenvalue is therefore out of reach. The right reading is not "QR is Toda" but "QR on \( e^{\L_0} \) is Toda on \( \L_0 \)".
+**The interpolation is of \( \L \), not of \( \A \), and it needs the starting matrix to be an exponential.** @thm-toda-qr-connection starts from \( \A^{(1)} = e^{\L_0} \), so it says nothing directly about the QR algorithm run on an arbitrary matrix. The matrices it does cover are exactly the symmetric positive definite ones. On the one hand \( e^{\L_0} = \Q e^{\D}\Q\tp \) is symmetric with positive eigenvalues \( e^{\lambda_i} \), writing \( \L_0 = \Q\D\Q\tp \) by @cor-spectral-real-matrix and using @thm-exponential-properties (a) together with @cor-exponential-of-jordan-block; on the other, a symmetric \( \A \succ \O \) with eigenvalues \( \mu_i > 0 \) is \( e^{\L_0} \) for the symmetric \( \L_0 = \Q\diag(\log\mu_1, \dots, \log\mu_n)\Q\tp \), the logarithm being the one built in Chapter 18 §11 (@lem-exp-log). A symmetric matrix with a negative eigenvalue is therefore out of reach. The right reading is not "QR is Toda" but "QR on \( e^{\L_0} \) is Toda on \( \L_0 \)".
 :::
 
 ## What this buys
@@ -552,5 +552,5 @@ Adding this to \( \L' = [\B, \L] \) gives \( 2\L' = [\B, \L] - [\B\tp, \L] \), w
 
 (b) Put \( \C = -\tfrac12(\B + \B\tp) \). By (a), \( [\B + \B\tp, \L] = \O \), so \( [\C, \L] = \O \), and @exr-lax-pairs-and-the-toda-flow-c2 (a) says \( (\L, \B + \C) \) is a Lax pair. But \( \B + \C = \B - \tfrac12(\B + \B\tp) = \tfrac12(\B - \B\tp) \), which is skew-symmetric. So the skew part of \( \B \) already drives the flow, and the symmetric part is inert.
 
-(c) Yes, and trivially: \( \B(\L) \) is skew-symmetric for symmetric \( \L \), so \( \B(\L) + \B(\L)\tp = 0 \), which commutes with everything. Part (b) says that this is not a lucky feature of the Toda choice but the normal form of any Lax pair with symmetric \( \L \).
+(c) Yes, and trivially: \( \B(\L) \) is skew-symmetric for symmetric \( \L \), so \( \B(\L) + \B(\L)\tp = \O \), which commutes with everything. Part (b) says that this is not a lucky feature of the Toda choice but the normal form of any Lax pair with symmetric \( \L \).
 :::

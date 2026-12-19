@@ -297,7 +297,7 @@ In particular every eigenvalue \( \lambda \) of \( \A \) satisfies the same ineq
 Let \( w = \cvec{x}^{*}\A\cvec{x} \) with \( \norm{\cvec{x}} = 1 \). By @lem-hermitian-parts, \( \operatorname{Re}w = \cvec{x}^{*}\H\cvec{x} = \inner{\H\cvec{x}}{\cvec{x}} \) and \( \operatorname{Im}w = \cvec{x}^{*}\K\cvec{x} \), and \( \H \), \( \K \) are Hermitian. By @lem-extreme-eigenvalues-quadratic-form, \( \lambda_n(\H) \le \inner{\H\cvec{x}}{\cvec{x}} \le \lambda_1(\H) \), and likewise for \( \K \). Every eigenvalue lies in \( W(\A) \) by @prp-numerical-range-basic (a).
 :::
 
-The most used consequence concerns the sign of the real parts. If \( \A + \A^{*} \succ 0 \), then \( \lambda_n(\H) > 0 \), so every eigenvalue of \( \A \) has positive real part, and in particular \( \A \) is invertible. This needs nothing about the size of the off-diagonal entries, only about their symmetric part.
+The most used consequence concerns the sign of the real parts. If \( \A + \A^{*} \succ \O \), then \( \lambda_n(\H) > 0 \), so every eigenvalue of \( \A \) has positive real part, and in particular \( \A \) is invertible. This needs nothing about the size of the off-diagonal entries, only about their symmetric part.
 
 ::: {#exm-bendixson}
 [A rectangle beats the discs]
@@ -331,7 +331,7 @@ W(\A + \E) \subseteq W(\A) + W(\E) \subseteq \{\, w + e : w \in W(\A),\ \lvert e
 and so every eigenvalue of \( \A + \E \) lies within \( \norm{\E}_2 \) of \( W(\A) \). This is only as good as \( W(\A) \) is small.
 
 ::: {.warning}
-**\( W(\A) \) can be far larger than \( \spec(\A) \), so "within \( \norm{\E}_2 \) of \( W(\A) \)" is not "within \( \norm{\E}_2 \) of an eigenvalue".** For \( \A = M\J_2(0) \) with \( M > 0 \), @prp-numerical-range-basic (b) and @exm-numerical-range-jordan give \( W(\A) = \{\lvert z\rvert \le M/2\} \), while \( \spec(\A) = \{0\} \). So the bound above allows the eigenvalues of \( \A + \E \) to lie anywhere in \( \lvert z\rvert \le M/2 + \norm{\E}_2 \), and this does not shrink as \( \E \to 0 \). The eigenvalues do move a long way: \( \A + \varepsilon\cvec{e}_2\cvec{e}_1\tp \) has characteristic polynomial \( x^2 - M\varepsilon \), so for \( \varepsilon > 0 \) its eigenvalues \( \pm\sqrt{M\varepsilon} \) have moved by \( \sqrt{M\varepsilon} \), far more than \( \varepsilon \). For a normal \( \A \), \( W(\A) = \conv\spec(\A) \) is small, but it still contains points far from every eigenvalue, such as the midpoint of two distant ones.
+**\( W(\A) \) can be far larger than \( \spec(\A) \), so "within \( \norm{\E}_2 \) of \( W(\A) \)" is not "within \( \norm{\E}_2 \) of an eigenvalue".** For \( \A = M\J_2(0) \) with \( M > 0 \), @prp-numerical-range-basic (b) and @exm-numerical-range-jordan give \( W(\A) = \{\lvert z\rvert \le M/2\} \), while \( \spec(\A) = \{0\} \). So the bound above allows the eigenvalues of \( \A + \E \) to lie anywhere in \( \lvert z\rvert \le M/2 + \norm{\E}_2 \), and this does not shrink as \( \E \to \O \). The eigenvalues do move a long way: \( \A + \varepsilon\cvec{e}_2\cvec{e}_1\tp \) has characteristic polynomial \( x^2 - M\varepsilon \), so for \( \varepsilon > 0 \) its eigenvalues \( \pm\sqrt{M\varepsilon} \) have moved by \( \sqrt{M\varepsilon} \), far more than \( \varepsilon \). For a normal \( \A \), \( W(\A) = \conv\spec(\A) \) is small, but it still contains points far from every eigenvalue, such as the midpoint of two distant ones.
 :::
 
 The genuine perturbation bounds need a different mechanism: §03 proves that eigenvalues move continuously and at what rate in general, and §04 gives Bauer–Fike's bound, in which the distance to the nearest **eigenvalue** is controlled.
@@ -347,7 +347,7 @@ The genuine perturbation bounds need a different mechanism: §03 proves that eig
 1. Define the Brauer oval \( O_{ij}(\A) \) and the numerical range \( W(\A) \), and state the Toeplitz–Hausdorff theorem.
 2. True or false: \( W(\A) = \conv\spec(\A) \) for every \( \A \in M_n(\nC) \). Justify your answer.
 3. True or false: \( W(\A) \) is contained in the union of the Gershgorin discs of \( \A \). Justify your answer.
-4. True or false: if \( \A + \A^{*} \succ 0 \), then \( \A \) is invertible. Justify your answer.
+4. True or false: if \( \A + \A^{*} \succ \O \), then \( \A \) is invertible. Justify your answer.
 5. Why does @thm-brauer-ovals require \( n \ge 2 \)?
 :::
 ::::
@@ -359,7 +359,7 @@ The genuine perturbation bounds need a different mechanism: §03 proves that eig
 
 (c) False. For \( \A = \diag(1, -1) \) the discs are the two points \( \{1\} \) and \( \{-1\} \), while \( W(\A) = [-1, 1] \) contains \( 0 \). The discs contain the spectrum, not the numerical range.
 
-(d) True. By @thm-bendixson every eigenvalue has \( \operatorname{Re}\lambda \ge \lambda_n(\H) > 0 \), with \( \H = (\A + \A^{*})/2 \succ 0 \). So \( 0 \) is not an eigenvalue, and \( \A \) is invertible (@thm-eigenvalue-characterizations).
+(d) True. By @thm-bendixson every eigenvalue has \( \operatorname{Re}\lambda \ge \lambda_n(\H) > 0 \), with \( \H = (\A + \A^{*})/2 \succ \O \). So \( 0 \) is not an eigenvalue, and \( \A \) is invertible (@thm-eigenvalue-characterizations).
 
 (e) An oval is built from two distinct indices \( i \ne j \), and the proof needs a second index \( q \ne p \). For \( n = 1 \) there are no ovals, and the union in (a) would be empty, although the matrix has an eigenvalue.
 :::

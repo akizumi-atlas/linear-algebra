@@ -398,7 +398,7 @@ Let \( \A \in M_2(F) \) satisfy \( \A^k = \O \) for some \( k \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that the constant term of \( p_{\A} \) is \( 0 \).
-2. By multiplying out, verify that \( \A^2 - (\tr \A)\A + (\det \A)\I = 0 \) for every \( \A \in M_2(F) \).
+2. By multiplying out, verify that \( \A^2 - (\tr \A)\A + (\det \A)\I = \O \) for every \( \A \in M_2(F) \).
 3. Deduce that \( \tr \A = 0 \), and hence \( p_{\A} = x^2 \) and \( \A^2 = \O \).
 4. Give an example showing that \( \A^2 = \O \) does not force \( \A = \O \).
 :::

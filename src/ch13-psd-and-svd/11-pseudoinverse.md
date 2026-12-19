@@ -368,7 +368,7 @@ Let \( \A \in M_k(F) \) and \( \C \in M_l(F) \) be self-adjoint and put
 \[
 \M = \begin{pmatrix} \A & \B \\ \B^{*} & \C \end{pmatrix} \in M_{k+l}(F) .
 \]
-Then \( \M \succeq 0 \) if and only if \( \A \succeq 0 \), every column of \( \B \) lies in \( \col(\A) \), and \( \C - \B^{*}\A^{+}\B \succeq 0 \).
+Then \( \M \succeq \O \) if and only if \( \A \succeq \O \), every column of \( \B \) lies in \( \col(\A) \), and \( \C - \B^{*}\A^{+}\B \succeq \O \).
 :::
 
 ::: {.idea}
@@ -376,13 +376,13 @@ Section 6 cleared the corner with the shear \( \begin{psmallmatrix} \I & -\A^{-1
 :::
 
 ::: {.proof}
-Suppose first that \( \M \succeq 0 \). Taking \( \cvec{v} = (\cvec{x}, \cvec{0}) \) gives \( \inner{\A\cvec{x}}{\cvec{x}} \ge 0 \), so \( \A \succeq 0 \). For the column condition, let \( \cvec{x} \in \nul(\A) \) and \( \cvec{y} \in F^l \), and put \( \cvec{v}_t = (t\cvec{x}, \cvec{y}) \) for \( t \in \nR \). Then
+Suppose first that \( \M \succeq \O \). Taking \( \cvec{v} = (\cvec{x}, \cvec{0}) \) gives \( \inner{\A\cvec{x}}{\cvec{x}} \ge 0 \), so \( \A \succeq \O \). For the column condition, let \( \cvec{x} \in \nul(\A) \) and \( \cvec{y} \in F^l \), and put \( \cvec{v}_t = (t\cvec{x}, \cvec{y}) \) for \( t \in \nR \). Then
 \[
 \inner{\M\cvec{v}_t}{\cvec{v}_t} = t^2\inner{\A\cvec{x}}{\cvec{x}} + 2t\,\realpart{\inner{\B\cvec{y}}{\cvec{x}}} + \inner{\C\cvec{y}}{\cvec{y}} = 2t\,\realpart{\inner{\B\cvec{y}}{\cvec{x}}} + \inner{\C\cvec{y}}{\cvec{y}} ,
 \]
 using \( \A\cvec{x} = \cvec{0} \). A real affine function of \( t \) that is non-negative for every \( t \) has zero slope, so \( \realpart{\inner{\B\cvec{y}}{\cvec{x}}} = 0 \) for all \( \cvec{y} \); replacing \( \cvec{y} \) by \( i\cvec{y} \) over \( \nC \) kills the imaginary part too. Hence \( \inner{\B\cvec{y}}{\cvec{x}} = 0 \) for every \( \cvec{y} \), that is \( \B^{*}\cvec{x} = \cvec{0} \). So \( \nul(\A) \subseteq \nul(\B^{*}) \), and taking orthogonal complements with @thm-four-subspaces-orthogonal gives \( \col(\B) \subseteq \col(\A) \), since \( \A \) is self-adjoint.
 
-Now assume \( \A \succeq 0 \) and \( \col(\B) \subseteq \col(\A) \); we show \( \M \succeq 0 \) is equivalent to \( \C - \B^{*}\A^{+}\B \succeq 0 \), which finishes both directions. By @thm-pseudoinverse-properties (a), \( \A\A^{+} = P_{\col(\A)} \), so \( \A\A^{+}\B = \B \); taking adjoints, and using that \( \A \) and \( \A^{+} \) are self-adjoint (@thm-pseudoinverse-properties (c)), also \( \B^{*}\A^{+}\A = \B^{*} \). Put
+Now assume \( \A \succeq \O \) and \( \col(\B) \subseteq \col(\A) \); we show \( \M \succeq \O \) is equivalent to \( \C - \B^{*}\A^{+}\B \succeq \O \), which finishes both directions. By @thm-pseudoinverse-properties (a), \( \A\A^{+} = P_{\col(\A)} \), so \( \A\A^{+}\B = \B \); taking adjoints, and using that \( \A \) and \( \A^{+} \) are self-adjoint (@thm-pseudoinverse-properties (c)), also \( \B^{*}\A^{+}\A = \B^{*} \). Put
 \[
 \S = \begin{pmatrix} \I_k & -\A^{+}\B \\ \O & \I_l \end{pmatrix},
 \]
@@ -390,14 +390,14 @@ which is invertible. Multiplying out and canceling with the two identities just 
 \[
 \S^{*}\M\S = \begin{pmatrix} \A & \O \\ \O & \C - \B^{*}\A^{+}\B \end{pmatrix} .
 \]
-Since \( \S \) is invertible, @prp-congruence-positivity (a) applied to \( \S \) and then to \( \S^{-1} \) shows that \( \M \succeq 0 \) if and only if \( \S^{*}\M\S \succeq 0 \), and a block diagonal matrix is positive semidefinite exactly when both blocks are. This shows the three conditions together are equivalent to \( \M \succeq 0 \).
+Since \( \S \) is invertible, @prp-congruence-positivity (a) applied to \( \S \) and then to \( \S^{-1} \) shows that \( \M \succeq \O \) if and only if \( \S^{*}\M\S \succeq \O \), and a block diagonal matrix is positive semidefinite exactly when both blocks are. This shows the three conditions together are equivalent to \( \M \succeq \O \).
 :::
 
 The column condition cannot be dropped. With
 \[
 \A = \begin{pmatrix} 2 & 0 \\ 0 & 0\end{pmatrix}, \qquad \C = (1),
 \]
-the choice \( \B = (1, 0)\tp \) has its column in \( \col(\A) \) and gives \( \C - \B^{*}\A^{+}\B = (\tfrac12) \succeq 0 \), so \( \M \succeq 0 \). The choice \( \B = (0, 1)\tp \) does not, and there \( \M \) is not positive semidefinite even though \( \A \succeq 0 \), \( \C \succeq 0 \) and \( \B^{*}\A^{+}\B = \O \) makes the third condition hold trivially.
+the choice \( \B = (1, 0)\tp \) has its column in \( \col(\A) \) and gives \( \C - \B^{*}\A^{+}\B = (\tfrac12) \succeq \O \), so \( \M \succeq \O \). The choice \( \B = (0, 1)\tp \) does not, and there \( \M \) is not positive semidefinite even though \( \A \succeq \O \), \( \C \succeq \O \) and \( \B^{*}\A^{+}\B = \O \) makes the third condition hold trivially.
 
 ## Exercises
 

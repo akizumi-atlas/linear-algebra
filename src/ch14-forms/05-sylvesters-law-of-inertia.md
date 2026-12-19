@@ -137,7 +137,7 @@ The same list of numbers is being counted both times, so the counts agree. This 
 
 This is what Chapter 13 promised when, having diagonalized a pencil and found \( \S\tp\B\S = \diag(-1, 3) \) while the eigenvalues of \( \B \) were \( 3 \pm 3\sqrt2 \), it observed that the signs \( (-, +) \) "match the signs of the eigenvalues of \( \B \) itself" and said that Chapter 14 would show this is no coincidence. It is not: the congruence \( \S\tp\B\S \) has the inertia of \( \B \) by @thm-sylvester-inertia, and that inertia is the sign pattern of the spectrum by @thm-inertia-from-eigenvalues. Here \( 3 + 3\sqrt2 > 0 \) and \( 3 - 3\sqrt2 < 0 \) — since \( 3\sqrt2 > 4 \) — so the inertia of \( \B \) is \( (1, 1, 0) \), and any congruent diagonal matrix must show exactly one positive and one negative entry, as \( \diag(-1,3) \) does.
 
-The same reading settles the definiteness tests of Chapter 13 in one line: \( \A \succ 0 \) means \( \cvec{x}\tp\A\cvec{x} > 0 \) for all \( \cvec{x} \ne \cvec{0} \), which by @thm-pd-characterizations is the statement that every eigenvalue is positive, which by @thm-inertia-from-eigenvalues is the statement that the inertia is \( (n, 0, 0) \). Section 6 takes that dictionary further.
+The same reading settles the definiteness tests of Chapter 13 in one line: \( \A \succ \O \) means \( \cvec{x}\tp\A\cvec{x} > 0 \) for all \( \cvec{x} \ne \cvec{0} \), which by @thm-pd-characterizations is the statement that every eigenvalue is positive, which by @thm-inertia-from-eigenvalues is the statement that the inertia is \( (n, 0, 0) \). Section 6 takes that dictionary further.
 
 ::: {.warning}
 **Congruent matrices have the same inertia and unrelated eigenvalues.** Take \( \A = \diag(1, -1) \) and \( \P = \diag(2, 3) \). Then

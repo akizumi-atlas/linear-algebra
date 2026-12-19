@@ -2,11 +2,11 @@
 
 Section 1 proved Perron's theorem (@thm-perron): a matrix with **every** entry positive has its spectral radius as a simple eigenvalue, with an eigenvector whose entries are all positive. That hypothesis is rarely met in practice. A Markov chain whose states can only step to their neighbors has a transition matrix full of zeros, and so does the matrix of almost any network. This section asks which of Perron's conclusions survive when zeros are allowed. There are two answers. For **every** non-negative matrix, the spectral radius is still an eigenvalue with a non-negative eigenvector, and of Perron's conclusions nothing more survives. For an **irreducible** matrix, in the sense of Section 2, every conclusion survives except one: other eigenvalues may reach the spectral radius in modulus. The positivity of the spectral radius also needs \( n \ge 2 \), because the \( 1 \times 1 \) zero matrix counts as irreducible.
 
-Throughout, matrices have real entries, and \( \A \ge 0 \), \( \A > 0 \), \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} > \cvec{0} \) are the entrywise order of Section 1. The spectrum is read in \( \nC \), as in @def-spectral-radius, so \( \rho(\A) \) is the largest modulus of a complex eigenvalue. We write \( \J \) for the \( n \times n \) matrix with every entry \( 1 \), and \( \cvec{1} \) for the all-ones vector.
+Throughout, matrices have real entries, and \( \A \ge \O \), \( \A > \O \), \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} > \cvec{0} \) are the entrywise order of Section 1. The spectrum is read in \( \nC \), as in @def-spectral-radius, so \( \rho(\A) \) is the largest modulus of a complex eigenvalue. We write \( \J \) for the \( n \times n \) matrix with every entry \( 1 \), and \( \cvec{1} \) for the all-ones vector.
 
 ## What survives for every non-negative matrix
 
-Start with the weakest hypothesis, \( \A \ge 0 \), and see what can be rescued. Three small matrices show at once that most of Perron's theorem is lost.
+Start with the weakest hypothesis, \( \A \ge \O \), and see what can be rescued. Three small matrices show at once that most of Perron's theorem is lost.
 
 ::: {#exm-perron-conclusions-lost}
 [Three non-negative matrices that break Perron's theorem]
@@ -34,7 +34,7 @@ In each case \( \rho \) was still an eigenvalue with a non-negative eigenvector.
 ::: {#thm-nonnegative-rho-eigenvalue}
 [The Spectral Radius of a Non-negative Matrix Is an Eigenvalue]
 
-Let \( \A \in M_n(\nR) \) with \( n \ge 1 \) and \( \A \ge 0 \). Then \( \rho(\A) \) is an eigenvalue of \( \A \), and there is a vector \( \cvec{x} \in \nR^n \) with \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} \neq \cvec{0} \) and \( \A\cvec{x} = \rho(\A)\cvec{x} \).
+Let \( \A \in M_n(\nR) \) with \( n \ge 1 \) and \( \A \ge \O \). Then \( \rho(\A) \) is an eigenvalue of \( \A \), and there is a vector \( \cvec{x} \in \nR^n \) with \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} \neq \cvec{0} \) and \( \A\cvec{x} = \rho(\A)\cvec{x} \).
 :::
 
 ::: {.idea}
@@ -42,9 +42,9 @@ Let \( \A \in M_n(\nR) \) with \( n \ge 1 \) and \( \A \ge 0 \). Then \( \rho(\A
 :::
 
 ::: {.proof}
-Let \( \rho = \rho(\A) \), and for each integer \( k \ge 1 \) put \( \A_k = \A + \frac1k\J \). Every entry of \( \A_k \) is at least \( \frac1k > 0 \), so \( \A_k > 0 \). By @thm-perron, \( \rho_k \coloneqq \rho(\A_k) \) is an eigenvalue of \( \A_k \) with an eigenvector \( \cvec{v}_k > \cvec{0} \). Dividing \( \cvec{v}_k \) by the sum of its entries, which is positive, we may assume \( \cvec{v}_k \in \Delta_n \) (@def-standard-simplex).
+Let \( \rho = \rho(\A) \), and for each integer \( k \ge 1 \) put \( \A_k = \A + \frac1k\J \). Every entry of \( \A_k \) is at least \( \frac1k > 0 \), so \( \A_k > \O \). By @thm-perron, \( \rho_k \coloneqq \rho(\A_k) \) is an eigenvalue of \( \A_k \) with an eigenvector \( \cvec{v}_k > \cvec{0} \). Dividing \( \cvec{v}_k \) by the sum of its entries, which is positive, we may assume \( \cvec{v}_k \in \Delta_n \) (@def-standard-simplex).
 
-**Step 1: \( \rho_k \) converges to some \( r \ge \rho \).** Since \( \frac{1}{k+1} < \frac1k \) and \( \J \ge 0 \), we have \( 0 \le \A \le \A_{k+1} \le \A_k \) entrywise for every \( k \). By @prp-spectral-radius-monotone (a), applied to each of these two inequalities, \( \rho \le \rho_{k+1} \le \rho_k \). So the sequence \( (-\rho_k) \) is increasing and bounded above by \( -\rho \). By monotone convergence, fact (A2) of Chapter 16's introduction, it converges to its least upper bound, which is \( \le -\rho \) because \( -\rho \) is an upper bound. Hence \( \rho_k \to r \) for some real number \( r \ge \rho \).
+**Step 1: \( \rho_k \) converges to some \( r \ge \rho \).** Since \( \frac{1}{k+1} < \frac1k \) and \( \J \ge \O \), we have \( \O \le \A \le \A_{k+1} \le \A_k \) entrywise for every \( k \). By @prp-spectral-radius-monotone (a), applied to each of these two inequalities, \( \rho \le \rho_{k+1} \le \rho_k \). So the sequence \( (-\rho_k) \) is increasing and bounded above by \( -\rho \). By monotone convergence, fact (A2) of Chapter 16's introduction, it converges to its least upper bound, which is \( \le -\rho \) because \( -\rho \) is an upper bound. Hence \( \rho_k \to r \) for some real number \( r \ge \rho \).
 
 **Step 2: a convergent subsequence.** The set \( \Delta_n \) is bounded, since every entry of a point of \( \Delta_n \) lies in \( [0, 1] \). It is closed: if points of \( \Delta_n \) converge to \( \cvec{v} \), then each entry of \( \cvec{v} \) is a limit of numbers \( \ge 0 \), hence \( \ge 0 \), and the entries of \( \cvec{v} \) add up to a limit of sums equal to \( 1 \). By the compactness of closed bounded sets, fact (A3) of Chapter 16's introduction, the sequence \( (\cvec{v}_k) \) has a subsequence \( (\cvec{v}_{k_j}) \) converging to some \( \cvec{v} \in \Delta_n \). In particular \( \cvec{v} \ge \cvec{0} \), and \( \cvec{v} \ne \cvec{0} \) because its entries add up to \( 1 \).
 
@@ -65,7 +65,7 @@ The theorem is sharp, in the sense that each of Perron's further conclusions fai
 
 ## The theorem for irreducible matrices
 
-What goes wrong in @exm-perron-conclusions-lost is visible in the zero pattern: \( \A_c \) splits into two blocks that do not talk to each other, and \( \N \) passes mass from one coordinate to the other but never back. Section 2 made "every coordinate eventually talks to every other" precise. A non-negative matrix is **irreducible** (@def-irreducible) when no simultaneous permutation of its rows and columns brings it to block upper triangular form, and by @thm-irreducible-power-positive this happens exactly when \( (\I + \A)^{n-1} > 0 \). That criterion is the bridge we need: it turns an irreducible matrix into a positive one, to which @thm-perron applies.
+What goes wrong in @exm-perron-conclusions-lost is visible in the zero pattern: \( \A_c \) splits into two blocks that do not talk to each other, and \( \N \) passes mass from one coordinate to the other but never back. Section 2 made "every coordinate eventually talks to every other" precise. A non-negative matrix is **irreducible** (@def-irreducible) when no simultaneous permutation of its rows and columns brings it to block upper triangular form, and by @thm-irreducible-power-positive this happens exactly when \( (\I + \A)^{n-1} > \O \). That criterion is the bridge we need: it turns an irreducible matrix into a positive one, to which @thm-perron applies.
 
 ::: {#thm-perron-frobenius}
 [Perron–Frobenius Theorem]
@@ -89,11 +89,11 @@ There are two ways to reach a positive matrix, and we take the one that keeps st
 
 ③ Every eigenvector of \( \A \) is an eigenvector of \( \B = q(\A) \), and the Spectral Mapping Theorem transports multiplicities. So a non-negative eigenvector of \( \A \), or a repeated \( \rho \), would be a non-negative eigenvector of \( \B \), or a repeated \( \rho(\B) \) — both of which @thm-perron controls.
 
-④ If \( \rho = 0 \), then \( \A\cvec{x} = \cvec{0} \) with \( \cvec{x} > \cvec{0} \) forces \( \A = 0 \), which is not irreducible for \( n \ge 2 \).
+④ If \( \rho = 0 \), then \( \A\cvec{x} = \cvec{0} \) with \( \cvec{x} > \cvec{0} \) forces \( \A = \O \), which is not irreducible for \( n \ge 2 \).
 :::
 
 ::: {.proof}
-Let \( q(t) = (1 + t)^{n-1} \) and \( \B = q(\A) = (\I + \A)^{n-1} \). Since \( \A \) is irreducible, \( \B > 0 \) by @thm-irreducible-power-positive.
+Let \( q(t) = (1 + t)^{n-1} \) and \( \B = q(\A) = (\I + \A)^{n-1} \). Since \( \A \) is irreducible, \( \B > \O \) by @thm-irreducible-power-positive.
 
 **Step 1: an eigenvector \( \cvec{v} > \cvec{0} \) for \( \rho \).** By @thm-nonnegative-rho-eigenvalue there is \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} \ne \cvec{0} \), with \( \A\cvec{x} = \rho\cvec{x} \). Then \( (\I + \A)\cvec{x} = (1 + \rho)\cvec{x} \), and applying this \( n - 1 \) times gives \( \B\cvec{x} = (1 + \rho)^{n-1}\cvec{x} \). Choose \( j_0 \) with \( x_{j_0} > 0 \), possible because \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} \ne \cvec{0} \). For every \( i \),
 \[
@@ -114,7 +114,7 @@ Suppose \( a_{\A}(\rho) \ge 2 \), say \( \lambda_1 = \lambda_2 = \rho \). Then \
 
 **Step 4: non-negative eigenvectors.** Let \( \cvec{y} \ge \cvec{0} \), \( \cvec{y} \ne \cvec{0} \), with \( \A\cvec{y} = \mu\cvec{y} \) for some \( \mu \in \nC \). By Step 2, \( \cvec{y} \) is a non-negative eigenvector of \( \B \), so by @thm-perron (d) it belongs to \( \rho(\B) \). So \( \cvec{y} \) and \( \cvec{v} \) both lie in the eigenspace \( E_{\rho(\B)}(\B) \). Since \( \rho(\B) \) is algebraically simple, @thm-geometric-le-algebraic gives \( \dim E_{\rho(\B)}(\B) = 1 \), so \( \cvec{y} = c\cvec{v} \) for some scalar \( c \ne 0 \). Choosing \( i \) with \( y_i > 0 \) gives \( c = y_i/v_i > 0 \). Finally \( \A\cvec{y} = c\A\cvec{v} = \rho\,c\cvec{v} = \rho\cvec{y} \), so \( \mu = \rho \). This proves (c).
 
-**Step 5: \( \rho > 0 \) when \( n \ge 2 \).** Suppose \( \rho = 0 \). Then \( \A\cvec{v} = \cvec{0} \), so for each \( i \) the sum \( \sum_j a_{ij}v_j \) of non-negative terms is \( 0 \), which forces \( a_{ij}v_j = 0 \) and hence \( a_{ij} = 0 \) for every \( j \), as \( v_j > 0 \). So \( \A = \O \) and \( \B = \I_n \). For \( n \ge 2 \) the matrix \( \I_n \) has a zero entry off the diagonal, so it is not positive, contradicting \( \B > 0 \). This proves (d), and the theorem.
+**Step 5: \( \rho > 0 \) when \( n \ge 2 \).** Suppose \( \rho = 0 \). Then \( \A\cvec{v} = \cvec{0} \), so for each \( i \) the sum \( \sum_j a_{ij}v_j \) of non-negative terms is \( 0 \), which forces \( a_{ij}v_j = 0 \) and hence \( a_{ij} = 0 \) for every \( j \), as \( v_j > 0 \). So \( \A = \O \) and \( \B = \I_n \). For \( n \ge 2 \) the matrix \( \I_n \) has a zero entry off the diagonal, so it is not positive, contradicting \( \B > \O \). This proves (d), and the theorem.
 :::
 
 The first sentence of the proof is where irreducibility did its work, and irreducibility was used only there. Note also what the theorem does **not** claim. For positive matrices, @thm-perron adds that every other eigenvalue has modulus strictly less than \( \rho \). For irreducible matrices this is false.
@@ -181,11 +181,11 @@ Let \( \A \in M_n(\nR) \) be non-negative and irreducible, with \( \rho = \rho(\
 :::
 
 ::: {.idea}
-Apply @thm-perron-frobenius to \( \A\tp \) and read the answer back as rows. Two things must be checked first: that \( \A\tp \) meets the hypotheses, which holds because the test \( (\I + \A)^{n-1} > 0 \) survives transposition, and that \( \A\tp \) has the same spectral radius, which holds because it has the same characteristic polynomial. Positivity of both vectors then makes \( \cvec{w}\tp\cvec{v} \) a sum of positive terms.
+Apply @thm-perron-frobenius to \( \A\tp \) and read the answer back as rows. Two things must be checked first: that \( \A\tp \) meets the hypotheses, which holds because the test \( (\I + \A)^{n-1} > \O \) survives transposition, and that \( \A\tp \) has the same spectral radius, which holds because it has the same characteristic polynomial. Positivity of both vectors then makes \( \cvec{w}\tp\cvec{v} \) a sum of positive terms.
 :::
 
 ::: {.proof}
-(a) The entries of \( \A\tp \) are those of \( \A \), so \( \A\tp \ge 0 \). Transposition reverses products and fixes \( \I \) (@thm-transpose-properties), so \( (\I + \A\tp)^{n-1} = \bigl((\I + \A)^{n-1}\bigr)\tp \), which is positive because \( (\I + \A)^{n-1} \) is; hence \( \A\tp \) is irreducible by @thm-irreducible-power-positive. By @prp-left-eigenvectors-transpose (b), \( p_{\A\tp} = p_{\A} \), so \( \A \) and \( \A\tp \) have the same eigenvalues and \( \rho(\A\tp) = \rho \).
+(a) The entries of \( \A\tp \) are those of \( \A \), so \( \A\tp \ge \O \). Transposition reverses products and fixes \( \I \) (@thm-transpose-properties), so \( (\I + \A\tp)^{n-1} = \bigl((\I + \A)^{n-1}\bigr)\tp \), which is positive because \( (\I + \A)^{n-1} \) is; hence \( \A\tp \) is irreducible by @thm-irreducible-power-positive. By @prp-left-eigenvectors-transpose (b), \( p_{\A\tp} = p_{\A} \), so \( \A \) and \( \A\tp \) have the same eigenvalues and \( \rho(\A\tp) = \rho \).
 
 (b) By (a) and @thm-perron-frobenius (a) applied to \( \A\tp \), there is \( \cvec{w} > \cvec{0} \) with \( \A\tp\cvec{w} = \rho\cvec{w} \), which by @prp-left-eigenvectors-transpose (a) says \( \cvec{w}\tp\A = \rho\cvec{w}\tp \). A non-negative left eigenvector of \( \A \) is a non-negative eigenvector of \( \A\tp \), hence a positive multiple of \( \cvec{w} \) by @thm-perron-frobenius (c) applied to \( \A\tp \).
 
@@ -207,7 +207,7 @@ The two normalizations are chosen for what they do. \( \cvec{1}\tp\cvec{v} = 1 \
 
 Section 5 shows that, for a large class of irreducible matrices, the powers \( (\A/\rho)^k \) converge to exactly this matrix.
 
-A positive matrix is irreducible, since then \( (\I + \A)^{n-1} \ge \I + \A > 0 \) for \( n \ge 2 \): expand \( (\I + \A)^{n-1} \) by the binomial theorem, which applies because \( \I \) and \( \A \) commute, and note that every term is \( \ge 0 \) and two of them are \( \I \) and \( (n - 1)\A \ge \A \). So this definition covers the positive matrices of Section 1. For them the Perron root and both Perron vectors are those of @def-perron-vector.
+A positive matrix is irreducible, since then \( (\I + \A)^{n-1} \ge \I + \A > \O \) for \( n \ge 2 \): expand \( (\I + \A)^{n-1} \) by the binomial theorem, which applies because \( \I \) and \( \A \) commute, and note that every term is \( \ge 0 \) and two of them are \( \I \) and \( (n - 1)\A \ge \A \). So this definition covers the positive matrices of Section 1. For them the Perron root and both Perron vectors are those of @def-perron-vector.
 
 For the matrix of @exm-perron-frobenius-3x3, the left eigenvector is \( (3, 2, 1) \): indeed \( (3, 2, 1)\A = (0 + 4 + 2,\ 3 + 0 + 1,\ 0 + 2 + 0) = (6, 4, 2) \). The right Perron vector is \( \cvec{v} = \frac15(1, 2, 2) \), and \( (3, 2, 1) \cdot \frac15(1, 2, 2) = \frac95 \), so the left Perron vector is \( \cvec{w} = \frac59(3, 2, 1) \).
 
@@ -248,15 +248,15 @@ For every irreducible stochastic matrix the same three lines apply, and they sho
 
 ::: {.enumerate options="label=(\alph*)"}
 1. State the Perron–Frobenius theorem for irreducible non-negative matrices.
-2. True or false: if \( \A \ge 0 \), then \( \rho(\A) > 0 \). Justify your answer.
-3. True or false: if \( \A \ge 0 \) is irreducible, then every eigenvalue \( \lambda \ne \rho(\A) \) has \( \lvert \lambda \rvert < \rho(\A) \). Justify your answer.
-4. True or false: if \( \A \ge 0 \) and \( \A\cvec{y} = \mu\cvec{y} \) with \( \cvec{y} \ge \cvec{0} \), \( \cvec{y} \ne \cvec{0} \), then \( \mu = \rho(\A) \). Justify your answer.
+2. True or false: if \( \A \ge \O \), then \( \rho(\A) > 0 \). Justify your answer.
+3. True or false: if \( \A \ge \O \) is irreducible, then every eigenvalue \( \lambda \ne \rho(\A) \) has \( \lvert \lambda \rvert < \rho(\A) \). Justify your answer.
+4. True or false: if \( \A \ge \O \) and \( \A\cvec{y} = \mu\cvec{y} \) with \( \cvec{y} \ge \cvec{0} \), \( \cvec{y} \ne \cvec{0} \), then \( \mu = \rho(\A) \). Justify your answer.
 5. Which positive matrix does the proof of @thm-perron-frobenius apply @thm-perron to, and why not to \( \A + \varepsilon\J \)?
 :::
 ::::
 
 ::: {.solution}
-(a) See @thm-perron-frobenius: for \( \A \ge 0 \) irreducible, \( \rho(\A) \) is an algebraically simple eigenvalue with a positive eigenvector, every non-negative eigenvector is a positive multiple of that one, and \( \rho(\A) > 0 \) when \( n \ge 2 \).
+(a) See @thm-perron-frobenius: for \( \A \ge \O \) irreducible, \( \rho(\A) \) is an algebraically simple eigenvalue with a positive eigenvector, every non-negative eigenvector is a positive multiple of that one, and \( \rho(\A) > 0 \) when \( n \ge 2 \).
 
 (b) False. \( \N = \begin{psmallmatrix} 0 & 1 \\ 0 & 0 \end{psmallmatrix} \ge 0 \) has \( \rho(\N) = 0 \) (@exm-perron-conclusions-lost). It is reducible, so this does not contradict @thm-perron-frobenius (d).
 
@@ -286,7 +286,7 @@ For each matrix, determine whether @thm-perron-frobenius applies. Where it does,
 
 (b) Non-negative, but \( (\I + \A)^1 = \begin{psmallmatrix} 2 & 2 \\ 0 & 4 \end{psmallmatrix} \) has a zero entry, so \( \A \) is reducible and the theorem does not apply. The eigenvalues are \( 1 \) and \( 3 \) (@thm-diagonal-of-triangular-form (b)), so \( \rho = 3 \). Here \( (\A - 3\I)\cvec{x} = \cvec{0} \) reads \( -2x_1 + 2x_2 = 0 \), so \( (1, 1) > \cvec{0} \) is an eigenvector for \( \rho \): conclusions (a) and (b) happen to hold. Conclusion (c) fails: \( \cvec{e}_1 \ge \cvec{0} \) is an eigenvector for \( 1 \ne \rho \).
 
-(c) Non-negative. With \( \C \) this matrix, \( \C\cvec{e}_1 = \cvec{e}_3 \), \( \C\cvec{e}_3 = \cvec{e}_2 \), \( \C\cvec{e}_2 = \cvec{e}_1 \), and \( \I + \C + \C^2 = \J \); so \( (\I + \C)^2 = \I + 2\C + \C^2 \ge \I + \C + \C^2 = \J > 0 \), and \( \C \) is irreducible. The theorem applies. \( \C^3 = \I \), and \( p_{\C}(t) = t^3 - 1 \) (expand along the first column), so the eigenvalues are the three cube roots of unity, all of modulus \( 1 \), and \( \rho = 1 \) with \( \cvec{v} = \cvec{1} \), since every row of \( \C \) has a single \( 1 \).
+(c) Non-negative. With \( \C \) this matrix, \( \C\cvec{e}_1 = \cvec{e}_3 \), \( \C\cvec{e}_3 = \cvec{e}_2 \), \( \C\cvec{e}_2 = \cvec{e}_1 \), and \( \I + \C + \C^2 = \J \); so \( (\I + \C)^2 = \I + 2\C + \C^2 \ge \I + \C + \C^2 = \J > \O \), and \( \C \) is irreducible. The theorem applies. \( \C^3 = \I \), and \( p_{\C}(t) = t^3 - 1 \) (expand along the first column), so the eigenvalues are the three cube roots of unity, all of modulus \( 1 \), and \( \rho = 1 \) with \( \cvec{v} = \cvec{1} \), since every row of \( \C \) has a single \( 1 \).
 
 (d) Not non-negative, so the theorem does not apply, and its conclusion fails: \( p(t) = t^2 + 1 \), the eigenvalues are \( \pm i \), and \( \rho = 1 \) is not an eigenvalue at all.
 :::
@@ -353,7 +353,7 @@ Show that \( \A \) is reducible. Find \( \rho(\A) \) and every non-negative eige
 :::: {#exr-perron-frobenius-c1}
 [C1: A positive eigenvector always belongs to the spectral radius]
 
-Let \( \A \in M_n(\nR) \) with \( \A \ge 0 \), **not** assumed irreducible.
+Let \( \A \in M_n(\nR) \) with \( \A \ge \O \), **not** assumed irreducible.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if \( \A\cvec{x} = \mu\cvec{x} \) with \( \cvec{x} > \cvec{0} \), then \( \mu = \rho(\A) \).
@@ -365,7 +365,7 @@ Let \( \A \in M_n(\nR) \) with \( \A \ge 0 \), **not** assumed irreducible.
 ::::
 
 ::: {.solution}
-(a) Since \( \A \) and \( \cvec{x} \) are real and \( \cvec{x} \ne \cvec{0} \), \( \mu = (\A\cvec{x})_i/x_i \) for any \( i \) is real, and it is \( \ge 0 \) because \( (\A\cvec{x})_i \ge 0 \) and \( x_i > 0 \). By @prp-left-eigenvectors-transpose (b), \( \rho(\A\tp) = \rho(\A) = \rho \), and \( \A\tp \ge 0 \), so @thm-nonnegative-rho-eigenvalue gives \( \cvec{y} \ge \cvec{0} \), \( \cvec{y} \ne \cvec{0} \), with \( \A\tp\cvec{y} = \rho\cvec{y} \), that is, \( \cvec{y}\tp\A = \rho\cvec{y}\tp \). Compute \( \cvec{y}\tp\A\cvec{x} \) two ways:
+(a) Since \( \A \) and \( \cvec{x} \) are real and \( \cvec{x} \ne \cvec{0} \), \( \mu = (\A\cvec{x})_i/x_i \) for any \( i \) is real, and it is \( \ge 0 \) because \( (\A\cvec{x})_i \ge 0 \) and \( x_i > 0 \). By @prp-left-eigenvectors-transpose (b), \( \rho(\A\tp) = \rho(\A) = \rho \), and \( \A\tp \ge \O \), so @thm-nonnegative-rho-eigenvalue gives \( \cvec{y} \ge \cvec{0} \), \( \cvec{y} \ne \cvec{0} \), with \( \A\tp\cvec{y} = \rho\cvec{y} \), that is, \( \cvec{y}\tp\A = \rho\cvec{y}\tp \). Compute \( \cvec{y}\tp\A\cvec{x} \) two ways:
 \[
 \rho\,\cvec{y}\tp\cvec{x} = (\cvec{y}\tp\A)\cvec{x} = \cvec{y}\tp(\A\cvec{x}) = \mu\,\cvec{y}\tp\cvec{x} .
 \]
@@ -403,7 +403,7 @@ since \( (1 + \varepsilon)\sqrt\varepsilon = s\sqrt{1 + \varepsilon} \) and \( \
 :::: {#exr-perron-frobenius-c3}
 [C3: Uniqueness through the left Perron vector]
 
-Let \( \A \ge 0 \) be irreducible, with left Perron vector \( \cvec{w} \) (@def-perron-root-and-vectors, @cor-left-perron-vector).
+Let \( \A \ge \O \) be irreducible, with left Perron vector \( \cvec{w} \) (@def-perron-root-and-vectors, @cor-left-perron-vector).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Using @thm-left-right-biorthogonal, give a second proof that if \( \A\cvec{y} = \mu\cvec{y} \) with \( \cvec{y} \ge \cvec{0} \), \( \cvec{y} \ne \cvec{0} \), then \( \mu = \rho(\A) \).

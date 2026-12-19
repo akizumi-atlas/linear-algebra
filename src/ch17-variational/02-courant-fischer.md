@@ -243,7 +243,7 @@ Let \( \A, \B \in M_n(F) \) be Hermitian with \( \A \succeq \B \). Then
 :::
 
 ::: {.proof}
-By @def-loewner-order, \( \A \succeq \B \) means \( \A - \B \succeq 0 \), so \( \inner{(\A-\B)\cvec{x}}{\cvec{x}} \ge 0 \) for every \( \cvec{x} \). Dividing by \( \inner{\cvec{x}}{\cvec{x}} > 0 \) for \( \cvec{x} \ne \cvec{0} \),
+By @def-loewner-order, \( \A \succeq \B \) means \( \A - \B \succeq \O \), so \( \inner{(\A-\B)\cvec{x}}{\cvec{x}} \ge 0 \) for every \( \cvec{x} \). Dividing by \( \inner{\cvec{x}}{\cvec{x}} > 0 \) for \( \cvec{x} \ne \cvec{0} \),
 \[
 R_{\A}(\cvec{x}) \ \ge\ R_{\B}(\cvec{x}) \qquad \text{for every } \cvec{x} \ne \cvec{0} .
 \]
@@ -388,7 +388,7 @@ Verify that \( \A \succeq \B \), compute both eigenvalue lists, and check @cor-l
 ::::
 
 ::: {.solution}
-\( \A - \B = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 2\end{smallmatrix}\bigr) \) is symmetric with leading principal minors \( 1 > 0 \) and \( \det = 2 - 1 = 1 > 0 \), so \( \A - \B \succ 0 \) by @thm-pd-characterizations; in particular \( \A \succeq \B \).
+\( \A - \B = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 2\end{smallmatrix}\bigr) \) is symmetric with leading principal minors \( 1 > 0 \) and \( \det = 2 - 1 = 1 > 0 \), so \( \A - \B \succ \O \) by @thm-pd-characterizations; in particular \( \A \succeq \B \).
 
 The eigenvalues: \( \A \) has \( p_{\A}(x) = (x-3)^2 - 1 \), so \( \lambda_1(\A) = 4 \), \( \lambda_2(\A) = 2 \); and \( \B \) is diagonal with \( \lambda_1(\B) = 2 \), \( \lambda_2(\B) = 1 \). Indeed \( 4 \ge 2 \) and \( 2 \ge 1 \), as @cor-loewner-eigenvalue-monotone requires.
 
@@ -400,7 +400,7 @@ For the last question, \( \A - \B \) has trace \( 3 \) and determinant \( 1 \), 
 :::: {#exr-courant-fischer-c1}
 [C1: The definite generalized eigenvalue problem]
 
-Let \( \A, \B \in M_n(F) \) be Hermitian with \( \A \succ 0 \), and recall @def-generalized-eigenvalue: \( \lambda \) is a generalized eigenvalue of the pair \( (\A,\B) \) when \( \B\cvec{x} = \lambda\A\cvec{x} \) for some \( \cvec{x} \ne \cvec{0} \). Define the **generalized Rayleigh quotient**
+Let \( \A, \B \in M_n(F) \) be Hermitian with \( \A \succ \O \), and recall @def-generalized-eigenvalue: \( \lambda \) is a generalized eigenvalue of the pair \( (\A,\B) \) when \( \B\cvec{x} = \lambda\A\cvec{x} \) for some \( \cvec{x} \ne \cvec{0} \). Define the **generalized Rayleigh quotient**
 \[
 R_{\A,\B}(\cvec{x}) = \frac{\inner{\B\cvec{x}}{\cvec{x}}}{\inner{\A\cvec{x}}{\cvec{x}}} \qquad (\cvec{x} \ne \cvec{0}) .
 \]
@@ -418,7 +418,7 @@ d_k = \min_{\dim W = n-k+1}\ \max_{\cvec{0}\ne\cvec{x}\in W}R_{\A,\B}(\cvec{x}) 
 ::::
 
 ::: {.solution}
-(a) By @thm-psd-square-root and @thm-pd-characterizations, \( \A \succ 0 \) has a positive definite square root \( \A^{1/2} \), which is invertible; write \( \A^{-1/2} \) for its inverse, again Hermitian and positive definite. For \( \cvec{x} \ne \cvec{0} \), \( \inner{\A\cvec{x}}{\cvec{x}} > 0 \) by definiteness, so the denominator is a non-zero real; the numerator is real by @prp-self-adjoint-immediate (a). So the quotient is a well-defined real number.
+(a) By @thm-psd-square-root and @thm-pd-characterizations, \( \A \succ \O \) has a positive definite square root \( \A^{1/2} \), which is invertible; write \( \A^{-1/2} \) for its inverse, again Hermitian and positive definite. For \( \cvec{x} \ne \cvec{0} \), \( \inner{\A\cvec{x}}{\cvec{x}} > 0 \) by definiteness, so the denominator is a non-zero real; the numerator is real by @prp-self-adjoint-immediate (a). So the quotient is a well-defined real number.
 
 (b) \( \C^{*} = \A^{-1/2}\B^{*}\A^{-1/2} = \C \). Since \( \A^{1/2}\C\A^{1/2} = \B \) and \( \A^{1/2}\A^{1/2} = \A \),
 \[
@@ -453,7 +453,7 @@ and minimizing both sides over all \( W \) of dimension \( n-k+1 \) gives, by @t
 ::::
 
 ::: {.solution}
-(a) Take \( \A = \diag(2, 0) \) and \( \B = \diag(0, 1) \). Then \( \lambda_1(\A) = 2 \ge 1 = \lambda_1(\B) \) and \( \lambda_2(\A) = 0 \ge 0 = \lambda_2(\B) \). But \( \A - \B = \diag(2, -1) \) has the eigenvalue \( -1 < 0 \), so \( \A - \B \not\succeq 0 \) by @thm-psd-characterizations and \( \A \not\succeq \B \). Ordering the two spectra says nothing about how the eigen*vectors* are placed relative to each other, and the Loewner order sees both.
+(a) Take \( \A = \diag(2, 0) \) and \( \B = \diag(0, 1) \). Then \( \lambda_1(\A) = 2 \ge 1 = \lambda_1(\B) \) and \( \lambda_2(\A) = 0 \ge 0 = \lambda_2(\B) \). But \( \A - \B = \diag(2, -1) \) has the eigenvalue \( -1 < 0 \), so \( \A - \B \not\succeq \O \) by @thm-psd-characterizations and \( \A \not\succeq \B \). Ordering the two spectra says nothing about how the eigen*vectors* are placed relative to each other, and the Loewner order sees both.
 
 (b) By @thm-trace-det-eigenvalues the trace is the sum of the eigenvalues with multiplicity, so
 \[
@@ -461,7 +461,7 @@ and minimizing both sides over all \( W \) of dimension \( n-k+1 \) gives, by @t
 \]
 Every summand is \( \ge 0 \) by hypothesis, and a sum of non-negative reals is zero only if each is zero. Hence \( \lambda_i(\A) = \lambda_i(\B) \) for every \( i \).
 
-(c) Put \( \C = \A - \B \), Hermitian with \( \C \succeq 0 \), so every eigenvalue of \( \C \) is \( \ge 0 \) by @thm-psd-characterizations. Also \( \tr\C = \tr\A - \tr\B = 0 \), which by @thm-trace-det-eigenvalues is the sum of those eigenvalues; a sum of non-negative reals vanishing forces each to vanish, so every eigenvalue of \( \C \) is \( 0 \). By @cor-spectral-complex-matrix (or @cor-spectral-real-matrix), \( \C = \U\D\U^{*} \) with \( \D \) the diagonal matrix of eigenvalues, which is \( \O \); hence \( \C = \O \) and \( \A = \B \). (One may also finish with (b) and @cor-loewner-eigenvalue-monotone, which give the equality of the two spectra but not yet of the matrices; the trace argument on \( \C \) is what closes the gap.)
+(c) Put \( \C = \A - \B \), Hermitian with \( \C \succeq \O \), so every eigenvalue of \( \C \) is \( \ge 0 \) by @thm-psd-characterizations. Also \( \tr\C = \tr\A - \tr\B = 0 \), which by @thm-trace-det-eigenvalues is the sum of those eigenvalues; a sum of non-negative reals vanishing forces each to vanish, so every eigenvalue of \( \C \) is \( 0 \). By @cor-spectral-complex-matrix (or @cor-spectral-real-matrix), \( \C = \U\D\U^{*} \) with \( \D \) the diagonal matrix of eigenvalues, which is \( \O \); hence \( \C = \O \) and \( \A = \B \). (One may also finish with (b) and @cor-loewner-eigenvalue-monotone, which give the equality of the two spectra but not yet of the matrices; the trace argument on \( \C \) is what closes the gap.)
 :::
 
 :::: {#exr-courant-fischer-c3}

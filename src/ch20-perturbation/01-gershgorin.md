@@ -306,7 +306,7 @@ Show that \( \K_n \) is invertible for every \( n \ge 1 \), and that its eigenva
 ::: {.solution}
 For \( n = 1 \), \( \K_1 = (2) \), with eigenvalue \( 2 \). Let \( n \ge 2 \). (Chapter 19 §09 proved invertibility by exhibiting the inverse, @prp-second-difference-inverse; here the entries alone suffice.) The only non-zero entries off the diagonal are \( a_{i,i+1} = a_{i+1,i} = -1 \), so \( G(\K_n) \) has the edges \( i \to i + 1 \) and \( i + 1 \to i \), and walking along them reaches every vertex from every vertex. So \( \K_n \) is irreducible by @thm-irreducible-iff-strongly-connected. Its rows have \( r_1 = r_n = 1 < 2 \) and, when \( n \ge 3 \), \( r_i = 2 \) for \( 1 < i < n \). So \( \lvert a_{ii}\rvert \ge r_i \) everywhere, strictly in row \( 1 \), and \( \K_n \) is invertible by @cor-irreducibly-dominant-invertible.
 
-\( \K_n \) is real symmetric, so its eigenvalues are real, and by @thm-gershgorin (a) they lie in \( \bigcup_i[2 - r_i, 2 + r_i] \subseteq [0, 4] \). The value \( 0 \) is excluded by invertibility. The value \( 4 \) satisfies \( \lvert 4 - 2\rvert = 2 \ge r_i \) for every \( i \), so if it were an eigenvalue, @thm-taussky would give \( 2 = r_1 = 1 \), which is false. Hence every eigenvalue lies in \( (0, 4) \). In particular \( \K_n \succ 0 \), which Chapter 19 §09 obtained from its M-matrix structure.
+\( \K_n \) is real symmetric, so its eigenvalues are real, and by @thm-gershgorin (a) they lie in \( \bigcup_i[2 - r_i, 2 + r_i] \subseteq [0, 4] \). The value \( 0 \) is excluded by invertibility. The value \( 4 \) satisfies \( \lvert 4 - 2\rvert = 2 \ge r_i \) for every \( i \), so if it were an eigenvalue, @thm-taussky would give \( 2 = r_1 = 1 \), which is false. Hence every eigenvalue lies in \( (0, 4) \). In particular \( \K_n \succ \O \), which Chapter 19 §09 obtained from its M-matrix structure.
 :::
 
 ::: {.check}
@@ -389,7 +389,7 @@ Let \( \A = \begin{pmatrix} 5 & 1 & -1 \\ 1 & 3 & 1 \\ -1 & 1 & 6 \end{pmatrix} 
 ::: {.solution}
 (a) \( \A \) is real symmetric, so its eigenvalues are real. The radii are \( 2, 2, 2 \), so the discs meet \( \nR \) in \( [3, 7] \), \( [1, 5] \), \( [4, 8] \), whose union is \( [1, 8] \). By @thm-gershgorin (a), every eigenvalue lies in \( [1, 8] \). The largest absolute row sum is \( \norm{\A}_{\infty} = 8 \), so Chapter 16's bound gives only \( [-8, 8] \); the upper ends agree, but only the discs see that the eigenvalues are positive.
 
-(b) Every eigenvalue is at least \( 1 > 0 \), so \( \A \succ 0 \) by @thm-pd-characterizations. The determinant is the product of the three eigenvalues, each in \( [1, 8] \), so \( 1 \le \det\A \le 8^3 = 512 \). (In fact \( \det\A = 74 \).)
+(b) Every eigenvalue is at least \( 1 > 0 \), so \( \A \succ \O \) by @thm-pd-characterizations. The determinant is the product of the three eigenvalues, each in \( [1, 8] \), so \( 1 \le \det\A \le 8^3 = 512 \). (In fact \( \det\A = 74 \).)
 :::
 
 :::: {#exr-gershgorin-b3}
@@ -436,7 +436,7 @@ so \( 7 \) is an eigenvalue. For \( d = 3 \) the first scaled disc is \( \lvert 
 ::: {.solution}
 (a) The diagonal entries of a Hermitian matrix are real, and so are its eigenvalues (@thm-self-adjoint-real-eigenvalues). By @thm-gershgorin (a), each eigenvalue \( \lambda \) lies in some \( D_k(\A) \), so \( \lambda \ge a_{kk} - \lvert\lambda - a_{kk}\rvert \ge a_{kk} - r_k(\A) > 0 \). A Hermitian matrix with only positive eigenvalues is positive definite (@thm-pd-characterizations).
 
-(b) As in (a), every eigenvalue satisfies \( \lambda \ge a_{kk} - r_k(\A) \ge 0 \) for some \( k \), so it is enough to show that \( 0 \) is not an eigenvalue. The hypothesis gives \( \lvert 0 - a_{ii}\rvert = a_{ii} \ge r_i(\A) \) for every \( i \), since \( a_{ii} \ge r_i(\A) \ge 0 \). If \( 0 \) were an eigenvalue, @thm-taussky would give \( a_{ii} = r_i(\A) \) for every \( i \), contradicting the strict row. Hence all eigenvalues are positive and \( \A \succ 0 \). (This is also @cor-irreducibly-dominant-invertible, together with the sign information from (a).)
+(b) As in (a), every eigenvalue satisfies \( \lambda \ge a_{kk} - r_k(\A) \ge 0 \) for some \( k \), so it is enough to show that \( 0 \) is not an eigenvalue. The hypothesis gives \( \lvert 0 - a_{ii}\rvert = a_{ii} \ge r_i(\A) \) for every \( i \), since \( a_{ii} \ge r_i(\A) \ge 0 \). If \( 0 \) were an eigenvalue, @thm-taussky would give \( a_{ii} = r_i(\A) \) for every \( i \), contradicting the strict row. Hence all eigenvalues are positive and \( \A \succ \O \). (This is also @cor-irreducibly-dominant-invertible, together with the sign information from (a).)
 
 (c) The matrix is real symmetric, and it differs from \( \K_n \) only in the \( (1,1) \) entry, which is \( 2 + t \). The graph is unchanged, so for \( n \ge 2 \) it is irreducible, as shown in @exm-second-difference-taussky. Its rows satisfy \( a_{ii} \ge r_i \), with \( 2 + t > 1 \) in row \( 1 \). By (b), it is positive definite. For \( n = 1 \) the matrix is \( (2 + t) \) with \( 2 + t > 0 \).
 :::

@@ -2,7 +2,7 @@
 
 Two inequalities about numbers refuse to die: \( \lvert \conj{a}b\rvert^2 \le \lvert a\rvert^2\lvert b\rvert^2 \), and \( 2\lvert \conj{a}b \rvert \le \lvert a\rvert^2 + \lvert b\rvert^2 \). For matrices the products do not commute and the absolute values are matrices themselves, so it is not obvious what either statement should say. Sections 4 and 6 have given the right language: measure a matrix by a unitarily invariant norm, and compare two matrices by weak majorization of their singular values. In that language both inequalities survive, for **every** unitarily invariant norm at once. The second half of the section then builds a genuine geometric mean of two positive definite matrices, which is where two order facts from the earlier chapters pay off again: the operator monotonicity of \( t \mapsto t^{1/2} \) from Chapter 13 §05 and that of \( t \mapsto -1/t \) from Chapter 17 §11.
 
-**Throughout, \( F = \nR \) or \( F = \nC \) and all matrices are \( n \times n \) over \( F \)**, with \( \uinorm{\cdot} \) an arbitrary unitarily invariant norm on \( M_n(F) \) (@def-unitarily-invariant-norm). As always \( \sigma_1(\A) \ge \dots \ge \sigma_n(\A) \ge 0 \) are the singular values in decreasing order and \( \lambda_1(\A) \ge \dots \ge \lambda_n(\A) \) the eigenvalues of a Hermitian \( \A \); for \( \A \succeq 0 \) the two lists agree. The order \( \succeq \) is the Loewner order (@def-loewner-order).
+**Throughout, \( F = \nR \) or \( F = \nC \) and all matrices are \( n \times n \) over \( F \)**, with \( \uinorm{\cdot} \) an arbitrary unitarily invariant norm on \( M_n(F) \) (@def-unitarily-invariant-norm). As always \( \sigma_1(\A) \ge \dots \ge \sigma_n(\A) \ge 0 \) are the singular values in decreasing order and \( \lambda_1(\A) \ge \dots \ge \lambda_n(\A) \) the eigenvalues of a Hermitian \( \A \); for \( \A \succeq \O \) the two lists agree. The order \( \succeq \) is the Loewner order (@def-loewner-order).
 
 ## An off-diagonal block is small
 
@@ -27,11 +27,11 @@ Put \( \S = \I_k \oplus (-\I_l) \), which is Hermitian and unitary. By @thm-bloc
 \[
 \S^{*}\M\S = \begin{pmatrix} \P & -\X \\ -\X^{*} & \Q\end{pmatrix} ,
 \]
-and \( \S^{*}\M\S \succeq 0 \) because a congruence by an invertible matrix preserves positive semidefiniteness (@prp-congruence-positivity (a)). Subtracting,
+and \( \S^{*}\M\S \succeq \O \) because a congruence by an invertible matrix preserves positive semidefiniteness (@prp-congruence-positivity (a)). Subtracting,
 \[
 \tfrac12\bigl(\M - \S^{*}\M\S\bigr) = \begin{pmatrix} \O & \X \\ \X^{*} & \O\end{pmatrix} = \cH(\X) ,
 \]
-the Hermitian dilation of \( \X \) (@prp-hermitian-dilation). Since \( \tfrac12\S^{*}\M\S \succeq 0 \), this says
+the Hermitian dilation of \( \X \) (@prp-hermitian-dilation). Since \( \tfrac12\S^{*}\M\S \succeq \O \), this says
 \[
 \cH(\X) = \tfrac12\M - \tfrac12\S^{*}\M\S \ \preceq\ \tfrac12\M .
 \]
@@ -68,7 +68,7 @@ Let \( \D = (\A \ \ \B) \in M_{n \times 2n}(F) \), the block row with \( \A \) t
 \qquad
 \D\D^{*} = \A\A^{*} + \B\B^{*} .
 \]
-The matrix \( \D^{*}\D \) is Hermitian and satisfies \( \cvec{x}^{*}\D^{*}\D\cvec{x} = \norm{\D\cvec{x}}^2 \ge 0 \) for every \( \cvec{x} \in F^{2n} \), so \( \D^{*}\D \succeq 0 \) (@def-positive-semidefinite). Its off-diagonal block is \( \A^{*}\B \), so @lem-off-diagonal-block-bound with \( k = l = n \) gives
+The matrix \( \D^{*}\D \) is Hermitian and satisfies \( \cvec{x}^{*}\D^{*}\D\cvec{x} = \norm{\D\cvec{x}}^2 \ge 0 \) for every \( \cvec{x} \in F^{2n} \), so \( \D^{*}\D \succeq \O \) (@def-positive-semidefinite). Its off-diagonal block is \( \A^{*}\B \), so @lem-off-diagonal-block-bound with \( k = l = n \) gives
 \[
 2\sigma_j(\A^{*}\B) \ \le\ \lambda_j(\D^{*}\D) \qquad (j = 1, \dots, n) .
 \]
@@ -128,7 +128,7 @@ Three familiar inequalities are special cases. With \( \uinorm{\cdot} = \norm{\c
 
 ## The geometric mean of two positive definite matrices
 
-The inequalities above were about *norms* of products. The rest of the section is about an operation: given \( \A, \B \succ 0 \), produce a positive definite matrix that deserves the name \( \sqrt{\A\B} \).
+The inequalities above were about *norms* of products. The rest of the section is about an operation: given \( \A, \B \succ \O \), produce a positive definite matrix that deserves the name \( \sqrt{\A\B} \).
 
 The arithmetic mean gives no trouble: \( \tfrac12(\A + \B) \) is positive definite, symmetric in the two arguments, and monotone in each. The geometric mean is the problem. The naive candidate is \( (\A\B)^{1/2} \), and it does not exist: \( \A\B \) need not be Hermitian, so @thm-psd-square-root has nothing to say about it. The next candidate, \( \A^{1/2}\B^{1/2} \), is a matrix, but usually not a Hermitian one. What works is to measure \( \B \) in the coordinates that make \( \A \) the identity, take the square root there, and translate back.
 
@@ -137,7 +137,7 @@ The arithmetic mean gives no trouble: \( \tfrac12(\A + \B) \) is positive defini
 :::: {#def-geometric-mean}
 [Geometric Mean of Positive Definite Matrices]
 
-Let \( \A, \B \in M_n(F) \) with \( \A \succ 0 \) and \( \B \succ 0 \). Their **geometric mean** is
+Let \( \A, \B \in M_n(F) \) with \( \A \succ \O \) and \( \B \succ \O \). Their **geometric mean** is
 \[
 \A \# \B \ \coloneqq\ \A^{1/2}\bigl(\A^{-1/2}\B\A^{-1/2}\bigr)^{1/2}\A^{1/2} ,
 \]
@@ -146,12 +146,12 @@ where \( \A^{1/2} \) is the positive square root of @thm-psd-square-root, \( \A^
 
 In words: conjugate \( \B \) by \( \A^{-1/2} \) — this is the **whitening** move of Chapter 13 §05, which replaces the pair \( (\A, \B) \) by \( (\I, \C) \) with \( \C = \A^{-1/2}\B\A^{-1/2} \) — take the positive square root of \( \C \), and undo the conjugation.
 
-**Everything in the definition makes sense.** \( \A \succ 0 \) gives \( \A^{1/2} \succ 0 \) (its eigenvalues are the positive square roots of those of \( \A \), by @thm-psd-square-root), so \( \A^{1/2} \) is invertible and \( \A^{-1/2} \) is Hermitian. Hence \( \C = \A^{-1/2}\B\A^{-1/2} = (\A^{-1/2})^{*}\B\A^{-1/2} \) is a congruence of \( \B \succ 0 \) by an invertible matrix and is therefore \( \succ 0 \) (@prp-congruence-positivity (b)); so \( \C^{1/2} \) exists, is unique, and is \( \succ 0 \). Finally \( \A\#\B = (\A^{1/2})^{*}\C^{1/2}\A^{1/2} \) is another such congruence, so \( \A\#\B \succ 0 \). In particular \( \A\#\B \) is Hermitian, which \( \A^{1/2}\B^{1/2} \) is not.
+**Everything in the definition makes sense.** \( \A \succ \O \) gives \( \A^{1/2} \succ \O \) (its eigenvalues are the positive square roots of those of \( \A \), by @thm-psd-square-root), so \( \A^{1/2} \) is invertible and \( \A^{-1/2} \) is Hermitian. Hence \( \C = \A^{-1/2}\B\A^{-1/2} = (\A^{-1/2})^{*}\B\A^{-1/2} \) is a congruence of \( \B \succ \O \) by an invertible matrix and is therefore \( \succ \O \) (@prp-congruence-positivity (b)); so \( \C^{1/2} \) exists, is unique, and is \( \succ \O \). Finally \( \A\#\B = (\A^{1/2})^{*}\C^{1/2}\A^{1/2} \) is another such congruence, so \( \A\#\B \succ \O \). In particular \( \A\#\B \) is Hermitian, which \( \A^{1/2}\B^{1/2} \) is not.
 
 **Examples.**
 
 - **Numbers.** For \( n = 1 \) with \( \A = (a) \), \( \B = (b) \) and \( a, b > 0 \), the formula reads \( \sqrt a\,(b/a)^{1/2}\sqrt a = \sqrt{ab} \). This is where the name comes from.
-- **One argument the identity.** \( \A\#\I = \A^{1/2}(\A^{-1})^{1/2}\A^{1/2} = \A^{1/2}\A^{-1/2}\A^{1/2} = \A^{1/2} \), using \( (\A^{-1})^{1/2} = \A^{-1/2} \), which holds because \( (\A^{-1/2})^2 = \A^{-1} \) and \( \A^{-1/2} \succ 0 \), so uniqueness in @thm-psd-square-root applies. Likewise \( \A\#\A = \A^{1/2}\I\A^{1/2} = \A \).
+- **One argument the identity.** \( \A\#\I = \A^{1/2}(\A^{-1})^{1/2}\A^{1/2} = \A^{1/2}\A^{-1/2}\A^{1/2} = \A^{1/2} \), using \( (\A^{-1})^{1/2} = \A^{-1/2} \), which holds because \( (\A^{-1/2})^2 = \A^{-1} \) and \( \A^{-1/2} \succ \O \), so uniqueness in @thm-psd-square-root applies. Likewise \( \A\#\A = \A^{1/2}\I\A^{1/2} = \A \).
 - **Commuting arguments.** If \( \A\B = \B\A \) then \( \A\#\B = (\A\B)^{1/2} \). Indeed \( \A^{1/2} \) commutes with \( \B \) (@thm-psd-square-root (b)), hence so does \( \A^{-1/2} \), so \( \C = \B\A^{-1} \) commutes with \( \A \), and \( \C^{1/2} \), being a polynomial in \( \C \) (@thm-psd-square-root (a)), commutes with \( \A \) too. Therefore
 \[
 \begin{aligned}
@@ -160,7 +160,7 @@ In words: conjugate \( \B \) by \( \A^{-1/2} \) — this is the **whitening** mo
  &= \A^{1/2}\A\B\A^{-1}\A^{1/2} = \A^{1/2}\B\A^{1/2} = \A\B ,
 \end{aligned}
 \]
-using \( \C = \B\A^{-1} \) and \( \A\B = \B\A \) once more; and \( \A\#\B \succ 0 \), so it is the positive square root of \( \A\B \). For instance \( \diag(4,1)\#\diag(1,9) = \diag(2,3) \).
+using \( \C = \B\A^{-1} \) and \( \A\B = \B\A \) once more; and \( \A\#\B \succ \O \), so it is the positive square root of \( \A\B \). For instance \( \diag(4,1)\#\diag(1,9) = \diag(2,3) \).
 - **A non-commuting pair, exactly.** Let
 \[
 \A = \begin{pmatrix} 5 & 4 \\ 4 & 5\end{pmatrix},
@@ -177,7 +177,7 @@ Here \( \A\B \ne \B\A \), as the \( (1,2) \) entries \( 118 \) and \( 82 \) show
 \[
 \A^{1/2}\B^{1/2} = \begin{pmatrix}4&2\\1&2\end{pmatrix} ,
 \]
-which is not Hermitian, so it is not \( \succ 0 \) and is not a mean of anything. Its square is \( \begin{psmallmatrix}18&12\\6&6\end{psmallmatrix} \), not \( \A\B = \begin{psmallmatrix}20&16\\4&5\end{psmallmatrix} \).
+which is not Hermitian, so it is not \( \succ \O \) and is not a mean of anything. Its square is \( \begin{psmallmatrix}18&12\\6&6\end{psmallmatrix} \), not \( \A\B = \begin{psmallmatrix}20&16\\4&5\end{psmallmatrix} \).
 
 ::: {.warning}
 **Half of \( \A \) times half of \( \B \) is not a mean.** \( \A^{1/2}\B^{1/2} \) is Hermitian only when \( \A \) and \( \B \) commute: \( (\A^{1/2}\B^{1/2})^{*} = \B^{1/2}\A^{1/2} \), and if this equals \( \A^{1/2}\B^{1/2} \), then squaring gives \( \A\B = \B\A \). The sandwich in @def-geometric-mean exists precisely to repair this, and the price is that the formula no longer *looks* symmetric in \( \A \) and \( \B \). It is; that is the content of @thm-geometric-mean-properties (b), and it is the one property here that needs an argument.
@@ -218,25 +218,25 @@ this holds for \( \X = \A\#\B \), and every Hermitian \( \X \) for which it hold
 ::::
 
 ::: {.idea}
-Everything rests on (a), and (a) rests on whitening. With \( \A \succ 0 \) the block test @thm-block-psd-schur turns the block condition into \( \B - \X\A^{-1}\X \succeq 0 \); substituting \( \X = \A^{1/2}\Y\A^{1/2} \) and conjugating by \( \A^{-1/2} \) turns *that* into \( \Y^2 \preceq \C \), with \( \C = \A^{-1/2}\B\A^{-1/2} \). The largest Hermitian \( \Y \) with \( \Y^2 \preceq \C \) is \( \C^{1/2} \), because \( \Y \preceq \lvert\Y\rvert = (\Y^2)^{1/2} \) and the square root is operator monotone. Once (a) is available, (b), (c) and (d) are all statements about the *set* of admissible \( \X \), and they read off the symmetry, the congruence-invariance and the monotonicity of that set without any further computation.
+Everything rests on (a), and (a) rests on whitening. With \( \A \succ \O \) the block test @thm-block-psd-schur turns the block condition into \( \B - \X\A^{-1}\X \succeq \O \); substituting \( \X = \A^{1/2}\Y\A^{1/2} \) and conjugating by \( \A^{-1/2} \) turns *that* into \( \Y^2 \preceq \C \), with \( \C = \A^{-1/2}\B\A^{-1/2} \). The largest Hermitian \( \Y \) with \( \Y^2 \preceq \C \) is \( \C^{1/2} \), because \( \Y \preceq \lvert\Y\rvert = (\Y^2)^{1/2} \) and the square root is operator monotone. Once (a) is available, (b), (c) and (d) are all statements about the *set* of admissible \( \X \), and they read off the symmetry, the congruence-invariance and the monotonicity of that set without any further computation.
 :::
 
 ::: {.proof}
-Write \( \C = \A^{-1/2}\B\A^{-1/2} \succ 0 \), so that \( \A\#\B = \A^{1/2}\C^{1/2}\A^{1/2} \), and for Hermitian \( \X \) put
+Write \( \C = \A^{-1/2}\B\A^{-1/2} \succ \O \), so that \( \A\#\B = \A^{1/2}\C^{1/2}\A^{1/2} \), and for Hermitian \( \X \) put
 \[
 \M(\X) = \begin{pmatrix} \A & \X \\ \X & \B\end{pmatrix} ,
 \]
-which is Hermitian because \( \X^{*} = \X \). Call \( \X \) **admissible** for \( (\A, \B) \) when \( \M(\X) \succeq 0 \).
+which is Hermitian because \( \X^{*} = \X \). Call \( \X \) **admissible** for \( (\A, \B) \) when \( \M(\X) \succeq \O \).
 
-**(a).** Since \( \A \succ 0 \), @thm-block-psd-schur (b) says that \( \X \) is admissible exactly when the Schur complement \( \B - \X\A^{-1}\X \) is \( \succeq 0 \). Every Hermitian \( \X \) is uniquely \( \X = \A^{1/2}\Y\A^{1/2} \) with \( \Y = \A^{-1/2}\X\A^{-1/2} \) Hermitian, and then
+**(a).** Since \( \A \succ \O \), @thm-block-psd-schur (b) says that \( \X \) is admissible exactly when the Schur complement \( \B - \X\A^{-1}\X \) is \( \succeq \O \). Every Hermitian \( \X \) is uniquely \( \X = \A^{1/2}\Y\A^{1/2} \) with \( \Y = \A^{-1/2}\X\A^{-1/2} \) Hermitian, and then
 \[
 \X\A^{-1}\X = \A^{1/2}\Y\A^{1/2}\A^{-1}\A^{1/2}\Y\A^{1/2} = \A^{1/2}\Y^{2}\A^{1/2} .
 \]
 Conjugating by the invertible Hermitian \( \A^{-1/2} \) and using @prp-congruence-positivity (a) in both directions,
 \[
-\B - \A^{1/2}\Y^2\A^{1/2} \succeq 0
+\B - \A^{1/2}\Y^2\A^{1/2} \succeq \O
 \quad\Longleftrightarrow\quad
-\C - \Y^{2} \succeq 0 .
+\C - \Y^{2} \succeq \O .
 \]
 
 ::: {.claim}
@@ -244,14 +244,14 @@ If \( \Y \) is Hermitian and \( \Y^2 \preceq \C \), then \( \Y \preceq \C^{1/2} 
 :::
 
 ::: {.proof}
-Let \( \Y = \sum_j\mu_j\P_j \) be the spectral resolution (@thm-spectral-resolution), so that \( \Y^2 = \sum_j\mu_j^2\P_j \) and the matrix \( \sum_j\lvert\mu_j\rvert\P_j \) is \( \succeq 0 \) with square \( \Y^2 \); by uniqueness in @thm-psd-square-root it is \( (\Y^2)^{1/2} \). Then
+Let \( \Y = \sum_j\mu_j\P_j \) be the spectral resolution (@thm-spectral-resolution), so that \( \Y^2 = \sum_j\mu_j^2\P_j \) and the matrix \( \sum_j\lvert\mu_j\rvert\P_j \) is \( \succeq \O \) with square \( \Y^2 \); by uniqueness in @thm-psd-square-root it is \( (\Y^2)^{1/2} \). Then
 \[
 (\Y^2)^{1/2} - \Y = \sum_j\bigl(\lvert\mu_j\rvert - \mu_j\bigr)\P_j \ \succeq\ 0 ,
 \]
-because \( \cvec{x}^{*}\P_j\cvec{x} = \norm{\P_j\cvec{x}}^2 \ge 0 \) and every coefficient is \( \ge 0 \). So \( \Y \preceq (\Y^2)^{1/2} \). Also \( \Y^2 \preceq \C \) with \( \Y^2 \succeq 0 \), so @prp-square-root-monotone gives \( (\Y^2)^{1/2} \preceq \C^{1/2} \). Chaining the two (@prp-loewner-partial-order) gives \( \Y \preceq \C^{1/2} \).
+because \( \cvec{x}^{*}\P_j\cvec{x} = \norm{\P_j\cvec{x}}^2 \ge 0 \) and every coefficient is \( \ge 0 \). So \( \Y \preceq (\Y^2)^{1/2} \). Also \( \Y^2 \preceq \C \) with \( \Y^2 \succeq \O \), so @prp-square-root-monotone gives \( (\Y^2)^{1/2} \preceq \C^{1/2} \). Chaining the two (@prp-loewner-partial-order) gives \( \Y \preceq \C^{1/2} \).
 :::
 
-The choice \( \Y = \C^{1/2} \) itself satisfies \( \C - \Y^2 = \O \succeq 0 \). So among the Hermitian \( \Y \) with \( \C - \Y^2 \succeq 0 \) the largest is \( \C^{1/2} \). Translating back by the order-preserving bijection \( \Y \mapsto \A^{1/2}\Y\A^{1/2} \) (again @prp-congruence-positivity (a), in both directions), the largest admissible \( \X \) is \( \A^{1/2}\C^{1/2}\A^{1/2} = \A\#\B \).
+The choice \( \Y = \C^{1/2} \) itself satisfies \( \C - \Y^2 = \O \succeq \O \). So among the Hermitian \( \Y \) with \( \C - \Y^2 \succeq \O \) the largest is \( \C^{1/2} \). Translating back by the order-preserving bijection \( \Y \mapsto \A^{1/2}\Y\A^{1/2} \) (again @prp-congruence-positivity (a), in both directions), the largest admissible \( \X \) is \( \A^{1/2}\C^{1/2}\A^{1/2} = \A\#\B \).
 
 **(b).** Let \( \W = \begin{psmallmatrix} \O & \I \\ \I & \O\end{psmallmatrix} \), which is Hermitian and unitary, hence invertible. By @thm-block-multiplication,
 \[
@@ -263,7 +263,7 @@ so by @prp-congruence-positivity (a), applied to \( \W \) and to \( \W^{-1} \), 
 \[
 \T^{*}\begin{pmatrix} \A & \X \\ \X & \B\end{pmatrix}\T = \begin{pmatrix} \S^{*}\A\S & \S^{*}\X\S \\ \S^{*}\X\S & \S^{*}\B\S\end{pmatrix} ,
 \]
-and \( \T \) is invertible, so \( \X \) is admissible for \( (\A, \B) \) exactly when \( \S^{*}\X\S \) is admissible for \( (\S^{*}\A\S, \S^{*}\B\S) \) (@prp-congruence-positivity (a), both ways). The map \( \X \mapsto \S^{*}\X\S \) is a bijection of the Hermitian matrices that preserves \( \preceq \) in both directions, so it carries the largest element of one admissible set to the largest element of the other. Both \( \S^{*}\A\S \) and \( \S^{*}\B\S \) are \( \succ 0 \) by @prp-congruence-positivity (b), so (a) applies to them, and the claim follows.
+and \( \T \) is invertible, so \( \X \) is admissible for \( (\A, \B) \) exactly when \( \S^{*}\X\S \) is admissible for \( (\S^{*}\A\S, \S^{*}\B\S) \) (@prp-congruence-positivity (a), both ways). The map \( \X \mapsto \S^{*}\X\S \) is a bijection of the Hermitian matrices that preserves \( \preceq \) in both directions, so it carries the largest element of one admissible set to the largest element of the other. Both \( \S^{*}\A\S \) and \( \S^{*}\B\S \) are \( \succ \O \) by @prp-congruence-positivity (b), so (a) applies to them, and the claim follows.
 
 **(d).** Let \( \X \) be admissible for \( (\A', \B') \). Then
 \[
@@ -273,7 +273,7 @@ and \( \T \) is invertible, so \( \X \) is admissible for \( (\A, \B) \) exactly
 \]
 a sum of two positive semidefinite matrices — the second because its quadratic form is \( \cvec{y}_1^{*}(\A - \A')\cvec{y}_1 + \cvec{y}_2^{*}(\B - \B')\cvec{y}_2 \ge 0 \). So \( \X \) is admissible for \( (\A, \B) \). Taking \( \X = \A'\#\B' \), which is admissible for \( (\A', \B') \) by (a), gives \( \A'\#\B' \preceq \A\#\B \) by the maximality in (a).
 
-**(e).** Since \( \C^{1/2} \) is Hermitian, \( (\I - \C^{1/2})^2 \succeq 0 \) by @thm-psd-characterizations (c), and \( (\C^{1/2})^2 = \C \) gives
+**(e).** Since \( \C^{1/2} \) is Hermitian, \( (\I - \C^{1/2})^2 \succeq \O \) by @thm-psd-characterizations (c), and \( (\C^{1/2})^2 = \C \) gives
 \[
 \tfrac12(\I + \C) - \C^{1/2} = \tfrac12\bigl(\I - \C^{1/2}\bigr)^{2} \ \succeq\ 0 .
 \]
@@ -285,13 +285,13 @@ by @prp-congruence-positivity (a). For the inversion formula, \( \A\#\B = \A^{1/
 \[
 \A^{-1}\#\B^{-1} = \A^{-1/2}\bigl(\A^{1/2}\B^{-1}\A^{1/2}\bigr)^{1/2}\A^{-1/2} ,
 \]
-and \( \A^{1/2}\B^{-1}\A^{1/2} = (\A^{-1/2}\B\A^{-1/2})^{-1} = \C^{-1} \), whose positive square root is \( \C^{-1/2} \), since \( (\C^{-1/2})^2 = \C^{-1} \) and \( \C^{-1/2} \succ 0 \). So \( \A^{-1}\#\B^{-1} = \A^{-1/2}\C^{-1/2}\A^{-1/2} = (\A\#\B)^{-1} \).
+and \( \A^{1/2}\B^{-1}\A^{1/2} = (\A^{-1/2}\B\A^{-1/2})^{-1} = \C^{-1} \), whose positive square root is \( \C^{-1/2} \), since \( (\C^{-1/2})^2 = \C^{-1} \) and \( \C^{-1/2} \succ \O \). So \( \A^{-1}\#\B^{-1} = \A^{-1/2}\C^{-1/2}\A^{-1/2} = (\A\#\B)^{-1} \).
 :::
 
 Part (a) is the statement to remember, because it is the one with no square roots in it: \( \A\#\B \) is the best Hermitian matrix that can sit in the off-diagonal corner above \( \A \) and \( \B \). Read beside @lem-off-diagonal-block-bound, which says that such a corner cannot be too large in singular value, part (a) says exactly how large it can be in the Loewner order.
 
 ::: {.check}
-Take \( \B = \A \). Part (a) then says that \( \A \) is the largest Hermitian \( \X \) with \( \begin{psmallmatrix}\A&\X\\\X&\A\end{psmallmatrix} \succeq 0 \). Check by hand that \( \X = \A \) is admissible and that \( \X = 2\A \) is not.
+Take \( \B = \A \). Part (a) then says that \( \A \) is the largest Hermitian \( \X \) with \( \begin{psmallmatrix}\A&\X\\\X&\A\end{psmallmatrix} \succeq \O \). Check by hand that \( \X = \A \) is admissible and that \( \X = 2\A \) is not.
 :::
 
 ::: {.solution}
@@ -299,7 +299,7 @@ For \( \X = \A \) the quadratic form at \( (\cvec{y}_1, \cvec{y}_2) \) is
 \[
 \cvec{y}_1^{*}\A\cvec{y}_1 + \cvec{y}_1^{*}\A\cvec{y}_2 + \cvec{y}_2^{*}\A\cvec{y}_1 + \cvec{y}_2^{*}\A\cvec{y}_2 = (\cvec{y}_1 + \cvec{y}_2)^{*}\A(\cvec{y}_1 + \cvec{y}_2) \ \ge\ 0 ,
 \]
-so \( \X = \A \) is admissible — as it must be, since \( \A\#\A = \A \) by the second example after @def-geometric-mean. For \( \X = 2\A \) take \( \cvec{y}_2 = -\cvec{y}_1 \): the four terms give \( \cvec{y}_1^{*}\A\cvec{y}_1 - 4\cvec{y}_1^{*}\A\cvec{y}_1 + \cvec{y}_1^{*}\A\cvec{y}_1 = -2\cvec{y}_1^{*}\A\cvec{y}_1 \), which is \( < 0 \) for \( \cvec{y}_1 \ne \cvec{0} \) because \( \A \succ 0 \). So \( 2\A \) is not admissible.
+so \( \X = \A \) is admissible — as it must be, since \( \A\#\A = \A \) by the second example after @def-geometric-mean. For \( \X = 2\A \) take \( \cvec{y}_2 = -\cvec{y}_1 \): the four terms give \( \cvec{y}_1^{*}\A\cvec{y}_1 - 4\cvec{y}_1^{*}\A\cvec{y}_1 + \cvec{y}_1^{*}\A\cvec{y}_1 = -2\cvec{y}_1^{*}\A\cvec{y}_1 \), which is \( < 0 \) for \( \cvec{y}_1 \ne \cvec{0} \) because \( \A \succ \O \). So \( 2\A \) is not admissible.
 :::
 
 ## The chain of three means
@@ -362,9 +362,9 @@ The geometric mean is the first genuinely non-commutative *average* in the book,
 ::::
 
 ::: {.solution}
-(a) \( \A\#\B = \A^{1/2}(\A^{-1/2}\B\A^{-1/2})^{1/2}\A^{1/2} \) (@def-geometric-mean). The outer square root exists because \( \A \succ 0 \) (@thm-psd-square-root), and \( \A^{1/2} \succ 0 \) is invertible; the inner one because \( \A^{-1/2}\B\A^{-1/2} \) is a congruence of \( \B \succ 0 \) by an invertible matrix, hence \( \succ 0 \) (@prp-congruence-positivity (b)).
+(a) \( \A\#\B = \A^{1/2}(\A^{-1/2}\B\A^{-1/2})^{1/2}\A^{1/2} \) (@def-geometric-mean). The outer square root exists because \( \A \succ \O \) (@thm-psd-square-root), and \( \A^{1/2} \succ \O \) is invertible; the inner one because \( \A^{-1/2}\B\A^{-1/2} \) is a congruence of \( \B \succ \O \) by an invertible matrix, hence \( \succ \O \) (@prp-congruence-positivity (b)).
 
-(b) It is the largest Hermitian \( \X \) with \( \begin{psmallmatrix}\A&\X\\\X&\B\end{psmallmatrix} \succeq 0 \) (@thm-geometric-mean-properties (a)). Swapping the two diagonal blocks is a congruence by the unitary \( \begin{psmallmatrix}\O&\I\\\I&\O\end{psmallmatrix} \), which changes neither the condition nor \( \X \), so \( (\A,\B) \) and \( (\B,\A) \) have the same admissible set and therefore the same largest element.
+(b) It is the largest Hermitian \( \X \) with \( \begin{psmallmatrix}\A&\X\\\X&\B\end{psmallmatrix} \succeq \O \) (@thm-geometric-mean-properties (a)). Swapping the two diagonal blocks is a congruence by the unitary \( \begin{psmallmatrix}\O&\I\\\I&\O\end{psmallmatrix} \), which changes neither the condition nor \( \X \), so \( (\A,\B) \) and \( (\B,\A) \) have the same admissible set and therefore the same largest element.
 
 (c) Incorrect. It need not even be Hermitian: with \( \A = \diag(4,1) \) and \( \B = \begin{psmallmatrix}5&4\\4&5\end{psmallmatrix} \), \( \A^{1/2}\B^{1/2} = \begin{psmallmatrix}4&2\\1&2\end{psmallmatrix} \). It is Hermitian exactly when \( \A\B = \B\A \).
 
@@ -393,7 +393,7 @@ Let
 ::::
 
 ::: {.solution}
-(a) \( \begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}^2 = \begin{psmallmatrix}5&4\\4&5\end{psmallmatrix} = \A \), and \( \begin{psmallmatrix}2&1\\1&2\end{psmallmatrix} \) has eigenvalues \( 3 \) and \( 1 \), both positive, so it is \( \succ 0 \) and is the positive square root (@thm-psd-square-root). Its determinant is \( 3 \), so \( \A^{-1/2} = \tfrac13\begin{psmallmatrix}2&-1\\-1&2\end{psmallmatrix} \). Then
+(a) \( \begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}^2 = \begin{psmallmatrix}5&4\\4&5\end{psmallmatrix} = \A \), and \( \begin{psmallmatrix}2&1\\1&2\end{psmallmatrix} \) has eigenvalues \( 3 \) and \( 1 \), both positive, so it is \( \succ \O \) and is the positive square root (@thm-psd-square-root). Its determinant is \( 3 \), so \( \A^{-1/2} = \tfrac13\begin{psmallmatrix}2&-1\\-1&2\end{psmallmatrix} \). Then
 \[
 \A^{-1/2}\B = \tfrac13\begin{pmatrix} 6 & 3 \\ 27 & 54\end{pmatrix} = \begin{pmatrix}2&1\\9&18\end{pmatrix},
 \]
@@ -406,13 +406,13 @@ and multiplying on the right by \( \A^{-1/2} \) gives \( \C = \tfrac13\begin{psm
 \[
 \tfrac12(\A+\B) - \A\#\B = \begin{pmatrix}2&4\\4&8\end{pmatrix} = 2\begin{pmatrix}1\\2\end{pmatrix}\begin{pmatrix}1&2\end{pmatrix} ,
 \]
-of trace \( 10 \) and determinant \( 16 - 16 = 0 \), so its eigenvalues are \( 10 \) and \( 0 \) and it is \( \succeq 0 \) (@thm-psd-characterizations (b)). The inequality holds, with the difference singular.
+of trace \( 10 \) and determinant \( 16 - 16 = 0 \), so its eigenvalues are \( 10 \) and \( 0 \) and it is \( \succeq \O \) (@thm-psd-characterizations (b)). The inequality holds, with the difference singular.
 
 (c) \( \det\A = 9 \), so \( \A^{-1} = \tfrac19\begin{psmallmatrix}5&-4\\-4&5\end{psmallmatrix} \). With \( \X = \begin{psmallmatrix}7&8\\8&13\end{psmallmatrix} \),
 \[
 \X\A^{-1} = \tfrac19\begin{pmatrix}3&12\\-12&33\end{pmatrix} = \tfrac13\begin{pmatrix}1&4\\-4&11\end{pmatrix},
 \]
-and \( \X\A^{-1}\X = \tfrac13\begin{psmallmatrix}39&60\\60&111\end{psmallmatrix} = \begin{psmallmatrix}13&20\\20&37\end{psmallmatrix} = \B \). So the Schur complement is \( \O \), which is \( \succeq 0 \): \( \X \) is admissible, and the block matrix is singular, as it must be at the largest admissible \( \X \).
+and \( \X\A^{-1}\X = \tfrac13\begin{psmallmatrix}39&60\\60&111\end{psmallmatrix} = \begin{psmallmatrix}13&20\\20&37\end{psmallmatrix} = \B \). So the Schur complement is \( \O \), which is \( \succeq \O \): \( \X \) is admissible, and the block matrix is singular, as it must be at the largest admissible \( \X \).
 :::
 
 :::: {#exr-matrix-means-and-inequalities-b2}
@@ -445,7 +445,7 @@ The matrices commute, so \( \A\#\B = (\A\B)^{1/2} = \diag(\sqrt{a_ib_i}) \) by t
 \[
 \Bigl(\frac{\A^{-1}+\B^{-1}}{2}\Bigr)^{-1} = \diag\Bigl(\frac{2a_ib_i}{a_i+b_i}\Bigr) .
 \]
-A diagonal matrix is \( \succeq 0 \) exactly when its entries are \( \ge 0 \), so @cor-harmonic-geometric-arithmetic says precisely
+A diagonal matrix is \( \succeq \O \) exactly when its entries are \( \ge 0 \), so @cor-harmonic-geometric-arithmetic says precisely
 \[
 \frac{2a_ib_i}{a_i+b_i} \ \le\ \sqrt{a_ib_i} \ \le\ \frac{a_i+b_i}{2}
 \]
@@ -472,7 +472,7 @@ Let \( \A, \B \in M_n(F) \) be positive definite.
 \[
 \det(\A\#\B) = \det(\A^{1/2})^2\det(\C^{1/2}) = \det\A\cdot\det(\C^{1/2}) .
 \]
-Now \( (\C^{1/2})^2 = \C \) gives \( \det(\C^{1/2})^2 = \det\C \), and \( \det(\C^{1/2}) > 0 \) because \( \C^{1/2} \succ 0 \) has positive eigenvalues, so \( \det(\C^{1/2}) = \sqrt{\det\C} \). Finally \( \det\C = \det(\A^{-1/2})^2\det\B = \det\B/\det\A \). Hence
+Now \( (\C^{1/2})^2 = \C \) gives \( \det(\C^{1/2})^2 = \det\C \), and \( \det(\C^{1/2}) > 0 \) because \( \C^{1/2} \succ \O \) has positive eigenvalues, so \( \det(\C^{1/2}) = \sqrt{\det\C} \). Finally \( \det\C = \det(\A^{-1/2})^2\det\B = \det\B/\det\A \). Hence
 \[
 \det(\A\#\B) = \det\A\cdot\sqrt{\det\B/\det\A} = \sqrt{\det\A\,\det\B} .
 \]
@@ -492,9 +492,9 @@ Let \( \A, \B \in M_n(F) \) be positive definite.
 ::::
 
 ::: {.solution}
-(a) Write \( \C = \A^{-1/2}\B\A^{-1/2} \). A positive definite \( \X \) may be written uniquely as \( \X = \A^{1/2}\Y\A^{1/2} \) with \( \Y = \A^{-1/2}\X\A^{-1/2} \), and \( \Y \succ 0 \) by @prp-congruence-positivity (b). As computed in the proof of @thm-geometric-mean-properties (a), \( \X\A^{-1}\X = \A^{1/2}\Y^2\A^{1/2} \). So \( \X\A^{-1}\X = \B \) is equivalent to \( \A^{1/2}\Y^2\A^{1/2} = \A^{1/2}\C\A^{1/2} \), that is to \( \Y^2 = \C \), since \( \A^{1/2} \) is invertible. By the uniqueness of the positive square root (@thm-psd-square-root), the only positive definite solution is \( \Y = \C^{1/2} \), that is \( \X = \A\#\B \).
+(a) Write \( \C = \A^{-1/2}\B\A^{-1/2} \). A positive definite \( \X \) may be written uniquely as \( \X = \A^{1/2}\Y\A^{1/2} \) with \( \Y = \A^{-1/2}\X\A^{-1/2} \), and \( \Y \succ \O \) by @prp-congruence-positivity (b). As computed in the proof of @thm-geometric-mean-properties (a), \( \X\A^{-1}\X = \A^{1/2}\Y^2\A^{1/2} \). So \( \X\A^{-1}\X = \B \) is equivalent to \( \A^{1/2}\Y^2\A^{1/2} = \A^{1/2}\C\A^{1/2} \), that is to \( \Y^2 = \C \), since \( \A^{1/2} \) is invertible. By the uniqueness of the positive square root (@thm-psd-square-root), the only positive definite solution is \( \Y = \C^{1/2} \), that is \( \X = \A\#\B \).
 
-(b) Let \( \X = \A\#\B \), so \( \X\A^{-1}\X = \B \) by (a) and \( \X \succ 0 \) is invertible. Multiplying that identity on the left and on the right by \( \X^{-1} \) gives \( \A^{-1} = \X^{-1}\B\X^{-1} \), and inverting both sides gives \( \A = \X\B^{-1}\X \). So \( \X \) is a positive definite solution of \( \X\B^{-1}\X = \A \), which by (a), with the roles of \( \A \) and \( \B \) exchanged, has \( \B\#\A \) as its only positive definite solution. Hence \( \A\#\B = \B\#\A \).
+(b) Let \( \X = \A\#\B \), so \( \X\A^{-1}\X = \B \) by (a) and \( \X \succ \O \) is invertible. Multiplying that identity on the left and on the right by \( \X^{-1} \) gives \( \A^{-1} = \X^{-1}\B\X^{-1} \), and inverting both sides gives \( \A = \X\B^{-1}\X \). So \( \X \) is a positive definite solution of \( \X\B^{-1}\X = \A \), which by (a), with the roles of \( \A \) and \( \B \) exchanged, has \( \B\#\A \) as its only positive definite solution. Hence \( \A\#\B = \B\#\A \).
 :::
 
 :::: {#exr-matrix-means-and-inequalities-c3}

@@ -73,7 +73,7 @@ Let \( f \) and \( g \) be operator convex on \( I \).
 \[
 D_h \coloneqq \theta h(\A) + (1-\theta)h(\B) - h(\C)
 \]
-satisfies \( D_{f + g} = D_f + D_g \) and \( D_{cf} = c\,D_f \). Both \( D_f \) and \( D_g \) are \( \succeq 0 \) by hypothesis, so for every \( \cvec{x} \) the quadratic forms add and scale to something \( \ge 0 \), giving \( D_{f+g} \succeq 0 \) and \( D_{cf} \succeq 0 \). Adding an affine function changes nothing, since \( D_h = \O \) for affine \( h \) by @prp-affine-operator-monotone.
+satisfies \( D_{f + g} = D_f + D_g \) and \( D_{cf} = c\,D_f \). Both \( D_f \) and \( D_g \) are \( \succeq \O \) by hypothesis, so for every \( \cvec{x} \) the quadratic forms add and scale to something \( \ge 0 \), giving \( D_{f+g} \succeq \O \) and \( D_{cf} \succeq \O \). Adding an affine function changes nothing, since \( D_h = \O \) for affine \( h \) by @prp-affine-operator-monotone.
 
 (b) Let \( g(t) = f(t + s) \) and let \( \A, \B \) be Hermitian with spectra in \( I - s \). Then \( \A + s\I \) and \( \B + s\I \) have spectra in \( I \), and \( \theta(\A + s\I) + (1-\theta)(\B + s\I) = \C + s\I \). By @lem-functional-calculus-conjugation (a) applied three times,
 \[
@@ -101,25 +101,25 @@ Only (c) is new. For numbers, \( 1/t \) is convex because \( 1/t \) is the small
 ::: {.proof}
 (a) is @prp-affine-operator-monotone and (b) is @prp-square-operator-convex. Restricting to a smaller interval only shrinks the supply of matrices, so both persist on every interval.
 
-(c) **Claim.** For every \( \G \succ 0 \) in \( M_n(F) \), the Hermitian block matrix
+(c) **Claim.** For every \( \G \succ \O \) in \( M_n(F) \), the Hermitian block matrix
 \[
 \M_{\G} = \begin{pmatrix} \G & \I_n \\ \I_n & \G^{-1} \end{pmatrix}
 \]
 is positive semidefinite.
 
 ::: {.proof}
-The inverse of a Hermitian invertible matrix is Hermitian, since \( (\G^{-1})^{*} = (\G^{*})^{-1} = \G^{-1} \), so \( \M_{\G} \) is Hermitian. Its corner \( \G \) is \( \succ 0 \), and its Schur complement is \( \M_{\G}/\G = \G^{-1} - \I_n\G^{-1}\I_n = \O \succeq 0 \). By @thm-block-psd-schur (b), \( \M_{\G} \succeq 0 \).
+The inverse of a Hermitian invertible matrix is Hermitian, since \( (\G^{-1})^{*} = (\G^{*})^{-1} = \G^{-1} \), so \( \M_{\G} \) is Hermitian. Its corner \( \G \) is \( \succ \O \), and its Schur complement is \( \M_{\G}/\G = \G^{-1} - \I_n\G^{-1}\I_n = \O \succeq \O \). By @thm-block-psd-schur (b), \( \M_{\G} \succeq \O \).
 :::
 
-Now let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( (0, \infty) \), so \( \A \succ 0 \) and \( \B \succ 0 \) by @thm-pd-characterizations (b), and let \( \theta \in [0, 1] \). Put \( \C = \theta\A + (1 - \theta)\B \). For \( \cvec{x} \ne \cvec{0} \),
+Now let \( \A, \B \in M_n(F) \) be Hermitian with spectra in \( (0, \infty) \), so \( \A \succ \O \) and \( \B \succ \O \) by @thm-pd-characterizations (b), and let \( \theta \in [0, 1] \). Put \( \C = \theta\A + (1 - \theta)\B \). For \( \cvec{x} \ne \cvec{0} \),
 \[
 \inner{\C\cvec{x}}{\cvec{x}} = \theta\inner{\A\cvec{x}}{\cvec{x}} + (1-\theta)\inner{\B\cvec{x}}{\cvec{x}} > 0 ,
 \]
-since both terms are \( \ge 0 \) and at least one coefficient is positive; hence \( \C \succ 0 \). By the Claim, \( \M_{\A} \succeq 0 \) and \( \M_{\B} \succeq 0 \), so their convex combination
+since both terms are \( \ge 0 \) and at least one coefficient is positive; hence \( \C \succ \O \). By the Claim, \( \M_{\A} \succeq \O \) and \( \M_{\B} \succeq \O \), so their convex combination
 \[
 \theta\M_{\A} + (1-\theta)\M_{\B} = \begin{pmatrix} \C & \I_n \\ \I_n & \theta\A^{-1} + (1-\theta)\B^{-1} \end{pmatrix}
 \]
-has non-negative quadratic form at every vector and is therefore \( \succeq 0 \). Its corner \( \C \) is \( \succ 0 \), so @thm-block-psd-schur (b) applies in the other direction and gives
+has non-negative quadratic form at every vector and is therefore \( \succeq \O \). Its corner \( \C \) is \( \succ \O \), so @thm-block-psd-schur (b) applies in the other direction and gives
 \[
 \theta\A^{-1} + (1-\theta)\B^{-1} - \C^{-1} \ \succeq\ 0 .
 \]
@@ -143,11 +143,11 @@ Let
 \[
 \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \qquad \B = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} .
 \]
-Show that \( \A \succeq 0 \) and \( \B \succ 0 \), and that with \( \theta = \tfrac12 \) the inequality required of \( f(t) = t^3 \) on \( [0, \infty) \) fails.
+Show that \( \A \succeq \O \) and \( \B \succ \O \), and that with \( \theta = \tfrac12 \) the inequality required of \( f(t) = t^3 \) on \( [0, \infty) \) fails.
 ::::
 
 ::: {.solution}
-\( \A \) is diagonal with non-negative entries, so \( \A \succeq 0 \) with spectrum \( \{0, 1\} \). \( \B \) is real symmetric with leading principal minors \( 2 \) and \( 2 - 1 = 1 \), both positive, so \( \B \succ 0 \) by Sylvester's criterion (@thm-pd-characterizations (d)). Both spectra lie in \( [0, \infty) \), and so does that of \( \tfrac12(\A + \B) \), a convex combination of two positive semidefinite matrices.
+\( \A \) is diagonal with non-negative entries, so \( \A \succeq \O \) with spectrum \( \{0, 1\} \). \( \B \) is real symmetric with leading principal minors \( 2 \) and \( 2 - 1 = 1 \), both positive, so \( \B \succ \O \) by Sylvester's criterion (@thm-pd-characterizations (d)). Both spectra lie in \( [0, \infty) \), and so does that of \( \tfrac12(\A + \B) \), a convex combination of two positive semidefinite matrices.
 
 Now compute. \( \A^3 = \A \). From \( \B^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2\end{psmallmatrix} \) we get \( \B^3 = \begin{psmallmatrix} 13 & 8 \\ 8 & 5\end{psmallmatrix} \). Also \( \A + \B = \begin{psmallmatrix} 3 & 1 \\ 1 & 1\end{psmallmatrix} \), whose square is \( \begin{psmallmatrix} 10 & 4 \\ 4 & 2\end{psmallmatrix} \) and whose cube is \( \begin{psmallmatrix} 34 & 14 \\ 14 & 6\end{psmallmatrix} \). Hence, clearing the denominator by a factor \( 8 \),
 \[
@@ -201,7 +201,7 @@ Let \( \V \in M_{n \times m}(F) \) be a contraction, and set
 \[
 \D_1 = (\I_m - \V^{*}\V)^{1/2}, \qquad \D_2 = (\I_n - \V\V^{*})^{1/2} .
 \]
-Then \( \I_m - \V^{*}\V \succeq 0 \) and \( \I_n - \V\V^{*} \succeq 0 \), so both square roots exist, and the \( (n + m) \times (n + m) \) matrix
+Then \( \I_m - \V^{*}\V \succeq \O \) and \( \I_n - \V\V^{*} \succeq \O \), so both square roots exist, and the \( (n + m) \times (n + m) \) matrix
 \[
 \U = \begin{pmatrix} \V & \D_2 \\ \D_1 & -\V^{*} \end{pmatrix}
 \]
@@ -213,11 +213,11 @@ Only one of the four block identities needs an idea: \( \V^{*}\D_2 = \D_1\V^{*} 
 :::
 
 ::: {.proof}
-Write \( \M = \I_m - \V^{*}\V \) and \( \N = \I_n - \V\V^{*} \). By hypothesis \( \M \succeq 0 \), which says \( \norm{\V\cvec{x}} \le \norm{\cvec{x}} \) for every \( \cvec{x} \in F^m \). For \( \N \), fix \( \cvec{y} \in F^n \) and put \( \cvec{z} = \V^{*}\cvec{y} \). Then, by Cauchy–Schwarz (@thm-cauchy-schwarz) and the contraction property applied to \( \cvec{z} \),
+Write \( \M = \I_m - \V^{*}\V \) and \( \N = \I_n - \V\V^{*} \). By hypothesis \( \M \succeq \O \), which says \( \norm{\V\cvec{x}} \le \norm{\cvec{x}} \) for every \( \cvec{x} \in F^m \). For \( \N \), fix \( \cvec{y} \in F^n \) and put \( \cvec{z} = \V^{*}\cvec{y} \). Then, by Cauchy–Schwarz (@thm-cauchy-schwarz) and the contraction property applied to \( \cvec{z} \),
 \[
 \norm{\cvec{z}}^2 = \inner{\V\cvec{z}}{\cvec{y}} \ \le\ \norm{\V\cvec{z}}\,\norm{\cvec{y}} \ \le\ \norm{\cvec{z}}\,\norm{\cvec{y}} ,
 \]
-the first equality because \( \inner{\V\cvec{z}}{\cvec{y}} = \cvec{y}^{*}\V\V^{*}\cvec{y} = \norm{\V^{*}\cvec{y}}^2 \). If \( \cvec{z} \ne \cvec{0} \) we may divide by \( \norm{\cvec{z}} > 0 \) to get \( \norm{\V^{*}\cvec{y}} \le \norm{\cvec{y}} \), and if \( \cvec{z} = \cvec{0} \) that inequality is immediate. Hence \( \inner{\N\cvec{y}}{\cvec{y}} = \norm{\cvec{y}}^2 - \norm{\V^{*}\cvec{y}}^2 \ge 0 \) for every \( \cvec{y} \), so \( \N \succeq 0 \). Both square roots now exist and are Hermitian, by @thm-psd-square-root.
+the first equality because \( \inner{\V\cvec{z}}{\cvec{y}} = \cvec{y}^{*}\V\V^{*}\cvec{y} = \norm{\V^{*}\cvec{y}}^2 \). If \( \cvec{z} \ne \cvec{0} \) we may divide by \( \norm{\cvec{z}} > 0 \) to get \( \norm{\V^{*}\cvec{y}} \le \norm{\cvec{y}} \), and if \( \cvec{z} = \cvec{0} \) that inequality is immediate. Hence \( \inner{\N\cvec{y}}{\cvec{y}} = \norm{\cvec{y}}^2 - \norm{\V^{*}\cvec{y}}^2 \ge 0 \) for every \( \cvec{y} \), so \( \N \succeq \O \). Both square roots now exist and are Hermitian, by @thm-psd-square-root.
 
 **Claim.** \( \V^{*}\N^{1/2} = \M^{1/2}\V^{*} \).
 
@@ -273,7 +273,7 @@ Dilate. Once \( \V \) sits in the corner of a unitary \( \U \), the matrix \( \V
 \[
 \mu = \inner{\A\V\cvec{x}}{\V\cvec{x}} = \tau\inner{\A\cvec{y}}{\cvec{y}} .
 \]
-By @lem-extreme-eigenvalues-quadratic-form, \( \inner{\A\cvec{y}}{\cvec{y}} \) lies between \( \lambda_n(\A) \) and \( \lambda_1(\A) \), hence in \( I \), since \( I \) is an interval containing the spectrum. Then \( \mu = \tau\inner{\A\cvec{y}}{\cvec{y}} + (1 - \tau)\cdot 0 \) is a convex combination of two points of \( I \), so \( \mu \in I \). The same argument applies to \( \D_2 = (\I_n - \V\V^{*})^{1/2} \): it is Hermitian with \( \D_2^{*}\D_2 = \I_n - \V\V^{*} \preceq \I_n \), because \( \V\V^{*} \succeq 0 \), so it is a contraction. Hence \( \spec(\D_2\A\D_2) \subseteq I \).
+By @lem-extreme-eigenvalues-quadratic-form, \( \inner{\A\cvec{y}}{\cvec{y}} \) lies between \( \lambda_n(\A) \) and \( \lambda_1(\A) \), hence in \( I \), since \( I \) is an interval containing the spectrum. Then \( \mu = \tau\inner{\A\cvec{y}}{\cvec{y}} + (1 - \tau)\cdot 0 \) is a convex combination of two points of \( I \), so \( \mu \in I \). The same argument applies to \( \D_2 = (\I_n - \V\V^{*})^{1/2} \): it is Hermitian with \( \D_2^{*}\D_2 = \I_n - \V\V^{*} \preceq \I_n \), because \( \V\V^{*} \succeq \O \), so it is a contraction. Hence \( \spec(\D_2\A\D_2) \subseteq I \).
 
 **The two conjugates.** Let \( \U \) be the dilation of @lem-block-dilation and put
 \[
@@ -303,7 +303,7 @@ f(\V^{*}\A\V) \oplus f(\D_2\A\D_2) \ \preceq\ \bigl(\V^{*}f(\A)\V + f(0)\D_1^2\b
 \]
 for some Hermitian \( \Z \). The difference of the two sides is positive semidefinite, so its top-left \( m \times m \) block is too, by @thm-block-psd-schur (a). Since \( \D_1^2 = \I_m - \V^{*}\V \), that block inequality is the displayed statement of the theorem.
 
-(a) If \( f(0) \le 0 \), then \( f(0)(\I_m - \V^{*}\V) \preceq 0 \), because \( \I_m - \V^{*}\V \succeq 0 \) and a non-positive multiple of a positive semidefinite matrix has non-positive quadratic form. Adding it can only decrease, so \( \V^{*}f(\A)\V + f(0)(\I_m - \V^{*}\V) \preceq \V^{*}f(\A)\V \), and transitivity of \( \preceq \) (@prp-loewner-partial-order) finishes.
+(a) If \( f(0) \le 0 \), then \( f(0)(\I_m - \V^{*}\V) \preceq \O \), because \( \I_m - \V^{*}\V \succeq \O \) and a non-positive multiple of a positive semidefinite matrix has non-positive quadratic form. Adding it can only decrease, so \( \V^{*}f(\A)\V + f(0)(\I_m - \V^{*}\V) \preceq \V^{*}f(\A)\V \), and transitivity of \( \preceq \) (@prp-loewner-partial-order) finishes.
 
 (b) If \( \V^{*}\V = \I_m \) the extra term is \( \O \).
 :::
@@ -412,7 +412,7 @@ Let \( \V = \begin{pmatrix} \tfrac12 & 0 \\ 0 & 0 \end{pmatrix} \).
 ::::
 
 ::: {.solution}
-(a) \( \V^{*}\V = \V\V^{*} = \diag(\tfrac14, 0) \), so \( \I_2 - \V^{*}\V = \diag(\tfrac34, 1) \succeq 0 \), and \( \V \) is a contraction. Both \( \I_2 - \V^{*}\V \) and \( \I_2 - \V\V^{*} \) equal \( \diag(\tfrac34, 1) \), a diagonal matrix with non-negative entries, so
+(a) \( \V^{*}\V = \V\V^{*} = \diag(\tfrac14, 0) \), so \( \I_2 - \V^{*}\V = \diag(\tfrac34, 1) \succeq \O \), and \( \V \) is a contraction. Both \( \I_2 - \V^{*}\V \) and \( \I_2 - \V\V^{*} \) equal \( \diag(\tfrac34, 1) \), a diagonal matrix with non-negative entries, so
 \[
 \D_1 = \D_2 = \diag\bigl(\tfrac{\sqrt3}{2},\, 1\bigr) ,
 \]
@@ -468,9 +468,9 @@ Let \( \A \in M_n(F) \) be Hermitian and let \( \V \in M_{n \times m}(F) \) be a
 \[
 \V^{*}\A^2\V - (\V^{*}\A\V)^2 = \V^{*}\A\A\V - \V^{*}\A\V\V^{*}\A\V = \V^{*}\A(\I_n - \V\V^{*})\A\V .
 \]
-As in the proof of @lem-block-dilation, \( \I_n - \V\V^{*} \succeq 0 \) because \( \V \) is a contraction. Writing \( \S = \A\V \), the right-hand side is \( \S^{*}(\I_n - \V\V^{*})\S \), which is \( \succeq 0 \) by @prp-congruence-positivity (a). Hence \( (\V^{*}\A\V)^2 \preceq \V^{*}\A^2\V \).
+As in the proof of @lem-block-dilation, \( \I_n - \V\V^{*} \succeq \O \) because \( \V \) is a contraction. Writing \( \S = \A\V \), the right-hand side is \( \S^{*}(\I_n - \V\V^{*})\S \), which is \( \succeq \O \) by @prp-congruence-positivity (a). Hence \( (\V^{*}\A\V)^2 \preceq \V^{*}\A^2\V \).
 
-(b) It uses the contraction hypothesis, in the single step \( \I_n - \V\V^{*} \succeq 0 \). It does not use \( f(0) \le 0 \) — but it does not need to, since \( f(t) = t^2 \) has \( f(0) = 0 \).
+(b) It uses the contraction hypothesis, in the single step \( \I_n - \V\V^{*} \succeq \O \). It does not use \( f(0) \le 0 \) — but it does not need to, since \( f(t) = t^2 \) has \( f(0) = 0 \).
 :::
 
 :::: {#exr-operator-convexity-c2}
@@ -493,7 +493,7 @@ Let \( I \) be an interval with \( 0 \in I \), let \( f \) be operator convex on
 f(\theta\A) = f(\V^{*}\A\V) \ \preceq\ \V^{*}f(\A)\V = \theta f(\A) .
 \]
 
-(b) Take \( f(t) = t^2 + 1 \), operator convex on \( \nR \) by @prp-operator-convex-cone (a), with \( f(0) = 1 > 0 \). At \( \theta = 0 \) the claim reads \( f(\O) \preceq \O \), that is \( \I_n \preceq \O \), which is false. In fact it fails at every \( \theta < 1 \): the claim is \( \theta^2\A^2 + \I \preceq \theta\A^2 + \theta\I \), which rearranges to \( (1 - \theta)\I \preceq (\theta - \theta^2)\A^2 \), and for \( \A = \O \) the right-hand side is \( \O \) while the left-hand side is \( \succ 0 \).
+(b) Take \( f(t) = t^2 + 1 \), operator convex on \( \nR \) by @prp-operator-convex-cone (a), with \( f(0) = 1 > 0 \). At \( \theta = 0 \) the claim reads \( f(\O) \preceq \O \), that is \( \I_n \preceq \O \), which is false. In fact it fails at every \( \theta < 1 \): the claim is \( \theta^2\A^2 + \I \preceq \theta\A^2 + \theta\I \), which rearranges to \( (1 - \theta)\I \preceq (\theta - \theta^2)\A^2 \), and for \( \A = \O \) the right-hand side is \( \O \) while the left-hand side is \( \succ \O \).
 
 (c) A unit column \( \V \) satisfies \( \V^{*}\V = (1) = \I_1 \), so it is an isometry and (b) of the theorem applies with no condition on \( g(0) = 1 \). It says \( g(\V^{*}\A\V) \preceq \V^{*}g(\A)\V \), which for \( 1 \times 1 \) matrices is the number inequality \( (\V^{*}\A\V)^2 + 1 \le \V^{*}(\A^2 + \I)\V \). With \( \V = \cvec{e}_1 \): \( \cvec{e}_1^{*}\A\cvec{e}_1 = 2 \), so the left side is \( 5 \); and \( \A^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2\end{psmallmatrix} \), so the right side is \( 5 + 1 = 6 \). Indeed \( 5 \le 6 \).
 :::
@@ -515,5 +515,5 @@ Let \( \A = \diag(1, 0) \) and \( \B = \begin{psmallmatrix} 2 & 1 \\ 1 & 1 \end{
 
 (b) A Hermitian \( 2 \times 2 \) matrix can have positive trace and a negative eigenvalue; the trace only sees the **sum** of the eigenvalues, and here they are approximately \( 4.55 \) and \( -0.055 \).
 
-(c) Take \( g(t) = t^2 \). By @prp-square-operator-convex the defect equals \( \tfrac14(\A - \B)^2 \), a non-negative multiple of the square of a Hermitian matrix, hence \( \succeq 0 \). Explicitly \( \A - \B = \begin{psmallmatrix} -1 & -1 \\ -1 & -1\end{psmallmatrix} \), so the defect is \( \tfrac14\begin{psmallmatrix} 2 & 2 \\ 2 & 2\end{psmallmatrix} = \begin{psmallmatrix} 1/2 & 1/2 \\ 1/2 & 1/2\end{psmallmatrix} \succeq 0 \).
+(c) Take \( g(t) = t^2 \). By @prp-square-operator-convex the defect equals \( \tfrac14(\A - \B)^2 \), a non-negative multiple of the square of a Hermitian matrix, hence \( \succeq \O \). Explicitly \( \A - \B = \begin{psmallmatrix} -1 & -1 \\ -1 & -1\end{psmallmatrix} \), so the defect is \( \tfrac14\begin{psmallmatrix} 2 & 2 \\ 2 & 2\end{psmallmatrix} = \begin{psmallmatrix} 1/2 & 1/2 \\ 1/2 & 1/2\end{psmallmatrix} \succeq \O \).
 :::

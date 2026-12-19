@@ -22,7 +22,7 @@ Clause by clause. Every eigenvalue is counted, so \( n_+ + n_- + n_0 = n \) alwa
 
 For \( F = \nR \) this is not a new object. @thm-inertia-from-eigenvalues says precisely that the numbers of positive, negative and zero *eigenvalues* of a real symmetric \( \A \) are the numbers of positive, negative and zero *diagonal entries* after any congruence to diagonal form — that is, the inertia of @def-signature. So \( \operatorname{In}(\A) \) is the old triple, freshly abbreviated.
 
-A few values, and the dictionary with definiteness. \( \operatorname{In}(\O_n) = (0, 0, n) \), and \( \operatorname{In}(\diag(1,-1)) = (1,1,0) \). By @thm-psd-characterizations, \( \A \succeq 0 \) exactly when every eigenvalue is \( \ge 0 \), that is when \( n_-(\A) = 0 \); by @thm-pd-characterizations, \( \A \succ 0 \) exactly when \( \operatorname{In}(\A) = (n, 0, 0) \). Definiteness is the extreme case of inertia, and everything below degenerates to a known statement about definiteness when the triple is extreme.
+A few values, and the dictionary with definiteness. \( \operatorname{In}(\O_n) = (0, 0, n) \), and \( \operatorname{In}(\diag(1,-1)) = (1,1,0) \). By @thm-psd-characterizations, \( \A \succeq \O \) exactly when every eigenvalue is \( \ge 0 \), that is when \( n_-(\A) = 0 \); by @thm-pd-characterizations, \( \A \succ \O \) exactly when \( \operatorname{In}(\A) = (n, 0, 0) \). Definiteness is the extreme case of inertia, and everything below degenerates to a known statement about definiteness when the triple is extreme.
 
 ## Sylvester's law, proved again
 
@@ -256,7 +256,7 @@ the matrix of @exm-inertia-by-elimination, using @thm-haynsworth with the leadin
 :::
 
 ::: {.solution}
-Take \( \A = \begin{psmallmatrix} 1 & 1 \\ 1 & 2\end{psmallmatrix} \), \( \B = (2, 3)\tp \) and \( \D = (1) \). Then \( \det\A = 1 \ne 0 \), so \( \A \) is invertible with \( \A^{-1} = \begin{psmallmatrix} 2 & -1 \\ -1 & 1\end{psmallmatrix} \). Its leading principal minors are \( 1 \) and \( 1 \), both positive, so \( \A \succ 0 \) by @thm-pd-characterizations and \( \operatorname{In}(\A) = (2, 0, 0) \).
+Take \( \A = \begin{psmallmatrix} 1 & 1 \\ 1 & 2\end{psmallmatrix} \), \( \B = (2, 3)\tp \) and \( \D = (1) \). Then \( \det\A = 1 \ne 0 \), so \( \A \) is invertible with \( \A^{-1} = \begin{psmallmatrix} 2 & -1 \\ -1 & 1\end{psmallmatrix} \). Its leading principal minors are \( 1 \) and \( 1 \), both positive, so \( \A \succ \O \) by @thm-pd-characterizations and \( \operatorname{In}(\A) = (2, 0, 0) \).
 
 For the Schur complement, \( \B\tp\A^{-1} = (2, 3)\begin{psmallmatrix} 2 & -1 \\ -1 & 1\end{psmallmatrix} = (1, 1) \), so \( \B\tp\A^{-1}\B = (1,1)\cdot(2,3) = 5 \) and
 \[
@@ -309,22 +309,22 @@ The positive definite case of Haynsworth is a theorem Chapter 13 proved by hand,
 ::: {#cor-block-psd-by-inertia}
 [Block Definiteness, a Second Proof]
 
-Let \( 1 \le k \le n - 1 \) and let \( \M = \begin{psmallmatrix} \A & \B \\ \B^{*} & \D\end{psmallmatrix} \in M_n(F) \) be Hermitian with \( \A \in M_k(F) \) and \( \A \succ 0 \). Then
+Let \( 1 \le k \le n - 1 \) and let \( \M = \begin{psmallmatrix} \A & \B \\ \B^{*} & \D\end{psmallmatrix} \in M_n(F) \) be Hermitian with \( \A \in M_k(F) \) and \( \A \succ \O \). Then
 \[
-\M \succ 0 \eqv \M/\A \succ 0 ,
+\M \succ \O \eqv \M/\A \succ \O ,
 \qquad
-\M \succeq 0 \eqv \M/\A \succeq 0 .
+\M \succeq \O \eqv \M/\A \succeq \O .
 \]
 :::
 
 ::: {.proof}
-\( \A \succ 0 \) is invertible (@thm-pd-characterizations) with \( \operatorname{In}(\A) = (k, 0, 0) \), so @thm-haynsworth gives
+\( \A \succ \O \) is invertible (@thm-pd-characterizations) with \( \operatorname{In}(\A) = (k, 0, 0) \), so @thm-haynsworth gives
 \[
 \operatorname{In}(\M) = (k, 0, 0) + \operatorname{In}(\M/\A) .
 \]
 Comparing entries, \( n_+(\M) = k + n_+(\M/\A) \) and \( n_-(\M) = n_-(\M/\A) \), while \( \M/\A \in M_{n-k}(F) \).
 
-Now \( \M \succ 0 \) means \( n_+(\M) = n \) (@thm-pd-characterizations), that is \( n_+(\M/\A) = n - k \), that is \( \M/\A \succ 0 \). And \( \M \succeq 0 \) means \( n_-(\M) = 0 \) (@thm-psd-characterizations), that is \( n_-(\M/\A) = 0 \), that is \( \M/\A \succeq 0 \). This proves the corollary.
+Now \( \M \succ \O \) means \( n_+(\M) = n \) (@thm-pd-characterizations), that is \( n_+(\M/\A) = n - k \), that is \( \M/\A \succ \O \). And \( \M \succeq \O \) means \( n_-(\M) = 0 \) (@thm-psd-characterizations), that is \( n_-(\M/\A) = 0 \), that is \( \M/\A \succeq \O \). This proves the corollary.
 :::
 
 This is @thm-block-psd-schur (b). Chapter 13 §06 proved it with the very same congruence, and then read positivity directly off the split quadratic form \( \cvec{y}_1^{*}\A\cvec{y}_1 + \cvec{y}_2^{*}(\M/\A)\cvec{y}_2 \), with no eigenvalue in sight. The two proofs share their first step and differ in the second: Chapter 13's is shorter and needs nothing beyond @prp-congruence-positivity, while the one above reads the verdict off a count, and so shows the definite case as the extreme instance of an equality that holds for every Hermitian \( \M \) with \( \A \) invertible, definite or not.
@@ -371,7 +371,7 @@ Find the inertia of each of the following, using @thm-haynsworth with the leadin
 ::::
 
 ::: {.solution}
-(a) \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \) has leading principal minors \( 2 \) and \( 1 \), both positive, so \( \A \succ 0 \) (@thm-pd-characterizations) and \( \operatorname{In}(\A) = (2,0,0) \); also \( \A^{-1} = \begin{psmallmatrix} 1 & -1 \\ -1 & 2\end{psmallmatrix} \). With \( \B = (1, 0)\tp \) and \( \D = (-1) \),
+(a) \( \A = \begin{psmallmatrix} 2 & 1 \\ 1 & 1\end{psmallmatrix} \) has leading principal minors \( 2 \) and \( 1 \), both positive, so \( \A \succ \O \) (@thm-pd-characterizations) and \( \operatorname{In}(\A) = (2,0,0) \); also \( \A^{-1} = \begin{psmallmatrix} 1 & -1 \\ -1 & 2\end{psmallmatrix} \). With \( \B = (1, 0)\tp \) and \( \D = (-1) \),
 \[
 \B\tp\A^{-1}\B = (1, 0)\begin{pmatrix} 1 & -1 \\ -1 & 2\end{pmatrix}\begin{pmatrix} 1 \\ 0\end{pmatrix} = 1 ,
 \]
@@ -472,7 +472,7 @@ Each \( \cvec{z}^{*}\A\cvec{x}_j = 0 \), because \( \cvec{z} \) lies in the span
 \]
 Hence \( \inner{\A\cvec{x}}{\cvec{x}} = 0 \) for every \( \cvec{x} \in W \), and \( W \) is totally isotropic of dimension \( n_0 + \min(n_+, n_-) \).
 
-(c) By (a) and (b) the largest totally isotropic dimension is \( n_0 + \min(n_+, n_-) \), which equals \( n_0 \) exactly when \( \min(n_+, n_-) = 0 \), that is when \( n_- = 0 \) or \( n_+ = 0 \), that is when \( \A \succeq 0 \) or \( -\A \succeq 0 \) (@thm-psd-characterizations).
+(c) By (a) and (b) the largest totally isotropic dimension is \( n_0 + \min(n_+, n_-) \), which equals \( n_0 \) exactly when \( \min(n_+, n_-) = 0 \), that is when \( n_- = 0 \) or \( n_+ = 0 \), that is when \( \A \succeq \O \) or \( -\A \succeq \O \) (@thm-psd-characterizations).
 :::
 
 :::: {#exr-inertia-revisited-c2}
@@ -524,7 +524,7 @@ and the last term is \( (1,0,0) \) or \( (0,1,0) \) according to the sign of the
 \[
 \operatorname{In}(\M) = \operatorname{In}(\M_n) = \bigl(\#\{k : d_k/d_{k-1} > 0\},\ \#\{k : d_k/d_{k-1} < 0\},\ 0\bigr) ,
 \]
-and \( d_k/d_{k-1} < 0 \) says exactly that \( d_{k-1} \) and \( d_k \) have opposite signs. (Taking \( n_- = 0 \) here recovers the leading-minor criterion of @thm-pd-characterizations: all \( d_k > 0 \) if and only if \( \M \succ 0 \).)
+and \( d_k/d_{k-1} < 0 \) says exactly that \( d_{k-1} \) and \( d_k \) have opposite signs. (Taking \( n_- = 0 \) here recovers the leading-minor criterion of @thm-pd-characterizations: all \( d_k > 0 \) if and only if \( \M \succ \O \).)
 
 (c) For \( \M = \begin{psmallmatrix} 1 & 1 & 2 \\ 1 & 2 & 3 \\ 2 & 3 & 1\end{psmallmatrix} \) the leading minors are \( d_1 = 1 \), \( d_2 = 2 - 1 = 1 \) and \( d_3 = -4 \), all non-zero, so (b) applies. The sequence \( d_0, d_1, d_2, d_3 = 1, 1, 1, -4 \) has exactly one sign change, at the last step. Hence \( n_- = 1 \), \( n_+ = 2 \) and \( \operatorname{In}(\M) = (2,1,0) \), agreeing with @exm-haynsworth-3x3 and with @exm-inertia-by-elimination.
 :::

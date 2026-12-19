@@ -142,7 +142,7 @@ Let \( F \) be a field of **characteristic \( 0 \)**, let \( n \ge 1 \), and let
 :::
 
 ::: {.idea}
-Induction on \( n \). If \( \A \) is scalar, \( \A = \lambda \I_n \) with \( n\lambda = 0 \), and characteristic \( 0 \) forces \( \lambda = 0 \): then \( \A = 0 \) already has zero diagonal. Otherwise, @lem-nonscalar-similar-zero-diagonal-entry puts a \( 0 \) in the corner and leaves a trace-zero block \( \A_1 \) of size \( n - 1 \). The induction hypothesis conjugates \( \A_1 \) by some \( \Q \) into zero diagonal. Conjugating the whole matrix by the block diagonal matrix \( (1) \oplus \Q \) does this to the lower block without disturbing the corner.
+Induction on \( n \). If \( \A \) is scalar, \( \A = \lambda \I_n \) with \( n\lambda = 0 \), and characteristic \( 0 \) forces \( \lambda = 0 \): then \( \A = \O \) already has zero diagonal. Otherwise, @lem-nonscalar-similar-zero-diagonal-entry puts a \( 0 \) in the corner and leaves a trace-zero block \( \A_1 \) of size \( n - 1 \). The induction hypothesis conjugates \( \A_1 \) by some \( \Q \) into zero diagonal. Conjugating the whole matrix by the block diagonal matrix \( (1) \oplus \Q \) does this to the lower block without disturbing the corner.
 :::
 
 ::: {.proof}
@@ -150,7 +150,7 @@ We use induction on \( n \) (@thm-induction). For \( n = 1 \), \( \A = (\tr \A) 
 
 Let \( n \ge 2 \), and assume the statement for trace-zero matrices of size \( n - 1 \).
 
-*Case 1: \( \A \) is scalar,* say \( \A = \lambda \I_n \). Then \( 0 = \tr \A = n \cdot \lambda = (n \cdot 1)\lambda \) by @def-trace and @lem-integer-multiples. Since \( F \) has characteristic \( 0 \) and \( n \ge 1 \), \( n \cdot 1 \ne 0 \) (@def-characteristic), so \( \lambda = 0 \). Hence \( \A = 0 \), which has zero diagonal and is similar to itself.
+*Case 1: \( \A \) is scalar,* say \( \A = \lambda \I_n \). Then \( 0 = \tr \A = n \cdot \lambda = (n \cdot 1)\lambda \) by @def-trace and @lem-integer-multiples. Since \( F \) has characteristic \( 0 \) and \( n \ge 1 \), \( n \cdot 1 \ne 0 \) (@def-characteristic), so \( \lambda = 0 \). Hence \( \A = \O \), which has zero diagonal and is similar to itself.
 
 *Case 2: \( \A \) is not scalar.* By @lem-nonscalar-similar-zero-diagonal-entry there is an invertible \( \P \) with
 \[

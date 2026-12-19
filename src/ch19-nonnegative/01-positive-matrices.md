@@ -17,7 +17,7 @@ Let \( \A = (a_{ij}) \) and \( \B = (b_{ij}) \) be real \( m \times n \) matrice
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A \ge \B \) means \( a_{ij} \ge b_{ij} \) for **every** \( i, j \), and \( \A > \B \) means \( a_{ij} > b_{ij} \) for **every** \( i, j \). We write \( \B \le \A \) and \( \B < \A \) for the same statements.
-2. \( \A \) is **non-negative** if \( \A \ge 0 \), and **positive** if \( \A > 0 \), where \( 0 \) is the zero matrix of the same shape.
+2. \( \A \) is **non-negative** if \( \A \ge \O \), and **positive** if \( \A > \O \), where \( 0 \) is the zero matrix of the same shape.
 3. For a complex \( m \times n \) matrix \( \M = (m_{ij}) \), the **entrywise absolute value** is the real matrix \( \lvert\M\rvert \coloneqq (\lvert m_{ij}\rvert) \).
 :::
 
@@ -36,10 +36,10 @@ Some examples, simplest first.
 **Non-example by minimal change.** Take the positive matrix \( \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix} \) and change its \( (1,2) \) entry to \( 0 \). The result \( \begin{pmatrix} 1 & 0 \\ 3 & 2 \end{pmatrix} \) is still non-negative and still \( \ge \I_2 \), but it is not positive: the clause "**every** entry \( > 0 \)" fails in one position. That one zero is enough to lose a conclusion of this section. The new matrix is triangular, with eigenvalues \( 1 \) and \( 2 \). Its eigenvectors for \( 2 \) are the multiples of \( \cvec{e}_2 \), and those for \( 1 \) the multiples of \( (1, -3) \). So the dominant eigenvalue \( 2 \) has a non-negative eigenvector, but **no** positive one. Perron's theorem below says this cannot happen for a positive matrix.
 
 ::: {.warning}
-**Positive is not positive definite, and positive definite is not positive.** The two words sound alike and measure different things. The entrywise order looks at entries; positive definiteness (@def-positive-semidefinite) looks at the quadratic form. The matrix \( \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \) is positive, and symmetric, but its eigenvalues are \( 3 \) and \( -1 \), so it is not positive definite: \( \cvec{x} = (1, -1) \) gives \( \cvec{x}\tp\A\cvec{x} = -2 \). The matrix \( \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix} \) is positive definite, with eigenvalues \( 1 \) and \( 3 \), but it has negative entries, so it is not even non-negative. In this book \( \A \ge 0 \) and \( \A > 0 \) always mean the entrywise order, and the Loewner order is always written \( \A \succeq 0 \), \( \A \succ 0 \).
+**Positive is not positive definite, and positive definite is not positive.** The two words sound alike and measure different things. The entrywise order looks at entries; positive definiteness (@def-positive-semidefinite) looks at the quadratic form. The matrix \( \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \) is positive, and symmetric, but its eigenvalues are \( 3 \) and \( -1 \), so it is not positive definite: \( \cvec{x} = (1, -1) \) gives \( \cvec{x}\tp\A\cvec{x} = -2 \). The matrix \( \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix} \) is positive definite, with eigenvalues \( 1 \) and \( 3 \), but it has negative entries, so it is not even non-negative. In this book \( \A \ge \O \) and \( \A > \O \) always mean the entrywise order, and the Loewner order is always written \( \A \succeq \O \), \( \A \succ \O \).
 :::
 
-**Why this definition.** The order is entrywise because the only operations the theory needs are sums and products of entries, and a sum or product of non-negative numbers is non-negative. The hypothesis is not coordinate-free: a change of basis destroys it at once. That is also why this chapter, unlike most of the book, cares about the **standard** basis: the hypothesis \( \A \ge 0 \) is a statement about the matrix, not about the operator \( T_{\A} \). The only changes of basis that preserve it are the ones that rearrange coordinates and rescale them by positive numbers, and §02 uses the first kind throughout.
+**Why this definition.** The order is entrywise because the only operations the theory needs are sums and products of entries, and a sum or product of non-negative numbers is non-negative. The hypothesis is not coordinate-free: a change of basis destroys it at once. That is also why this chapter, unlike most of the book, cares about the **standard** basis: the hypothesis \( \A \ge \O \) is a statement about the matrix, not about the operator \( T_{\A} \). The only changes of basis that preserve it are the ones that rearrange coordinates and rescale them by positive numbers, and §02 uses the first kind throughout.
 
 The first facts are the ones used in every argument below. They are the three rules of arithmetic with non-negative numbers, carried to matrices.
 
@@ -49,9 +49,9 @@ The first facts are the ones used in every argument below. They are the three ru
 Let \( \A, \B \in M_{m \times n}(\nR) \), \( \C, \D \in M_{n \times p}(\nR) \) and \( \cvec{x}, \cvec{y} \in \nR^n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( 0 \le \A \le \B \) and \( \cvec{0} \le \cvec{x} \le \cvec{y} \), then \( \cvec{0} \le \A\cvec{x} \le \B\cvec{y} \).
-2. If \( \A > 0 \), \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} \ne \cvec{0} \), then \( \A\cvec{x} > \cvec{0} \).
-3. If \( 0 \le \A \le \B \) and \( 0 \le \C \le \D \), then \( 0 \le \A\C \le \B\D \). In particular, for square \( 0 \le \A \le \B \), \( 0 \le \A^{k} \le \B^{k} \) for every \( k \ge 0 \).
+1. If \( \O \le \A \le \B \) and \( \cvec{0} \le \cvec{x} \le \cvec{y} \), then \( \cvec{0} \le \A\cvec{x} \le \B\cvec{y} \).
+2. If \( \A > \O \), \( \cvec{x} \ge \cvec{0} \) and \( \cvec{x} \ne \cvec{0} \), then \( \A\cvec{x} > \cvec{0} \).
+3. If \( \O \le \A \le \B \) and \( \O \le \C \le \D \), then \( \O \le \A\C \le \B\D \). In particular, for square \( \O \le \A \le \B \), \( \O \le \A^{k} \le \B^{k} \) for every \( k \ge 0 \).
 :::
 :::
 
@@ -60,7 +60,7 @@ Each entry of a product is a sum of products of entries, so every rule comes dow
 :::
 
 ::: {.proof}
-(a) Each entry \( (\A\cvec{x})_i = \sum_j a_{ij}x_j \) is a sum of products of non-negative numbers, so \( \A\cvec{x} \ge \cvec{0} \). Next, \( \B\cvec{y} - \A\cvec{x} = \B(\cvec{y} - \cvec{x}) + (\B - \A)\cvec{x} \), and both terms are non-negative by what was just shown, because \( \B \ge 0 \), \( \cvec{y} - \cvec{x} \ge \cvec{0} \), \( \B - \A \ge 0 \) and \( \cvec{x} \ge \cvec{0} \).
+(a) Each entry \( (\A\cvec{x})_i = \sum_j a_{ij}x_j \) is a sum of products of non-negative numbers, so \( \A\cvec{x} \ge \cvec{0} \). Next, \( \B\cvec{y} - \A\cvec{x} = \B(\cvec{y} - \cvec{x}) + (\B - \A)\cvec{x} \), and both terms are non-negative by what was just shown, because \( \B \ge \O \), \( \cvec{y} - \cvec{x} \ge \cvec{0} \), \( \B - \A \ge \O \) and \( \cvec{x} \ge \cvec{0} \).
 
 (b) Since \( \cvec{x} \ne \cvec{0} \) and \( \cvec{x} \ge \cvec{0} \), some entry \( x_k \) is positive. For every \( i \), \( (\A\cvec{x})_i = \sum_j a_{ij}x_j \ge a_{ik}x_k > 0 \), because the other terms are \( \ge 0 \) and \( a_{ik} > 0 \).
 
@@ -132,7 +132,7 @@ A first payoff joins the entrywise order to Chapter 16. Enlarging the entries of
 [Monotonicity of the Spectral Radius]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( \A, \B \in M_n(\nR) \) and \( 0 \le \A \le \B \), then \( \rho(\A) \le \rho(\B) \).
+1. If \( \A, \B \in M_n(\nR) \) and \( \O \le \A \le \B \), then \( \rho(\A) \le \rho(\B) \).
 2. More generally, if \( \A \in M_n(\nC) \), \( \B \in M_n(\nR) \) and \( \lvert\A\rvert \le \B \), then \( \rho(\A) \le \rho(\lvert\A\rvert) \le \rho(\B) \).
 :::
 :::
@@ -142,16 +142,16 @@ Eigenvalues do not see the entries directly, but Gelfand's formula (@thm-gelfand
 :::
 
 ::: {.proof}
-(b) First, \( \lvert\A^{k}\rvert \le \lvert\A\rvert^{k} \le \B^{k} \) for every \( k \ge 1 \): the first inequality is @lem-entrywise-absolute-value (c), and the second is @lem-entrywise-order-rules (c) applied to \( 0 \le \lvert\A\rvert \le \B \). By @thm-operator-norm-formulas (b), \( \norm{\M}_{\infty} \) is the largest absolute row sum of \( \M \), so it depends only on \( \lvert\M\rvert \) and does not decrease when the entries of \( \lvert\M\rvert \) increase. Hence
+(b) First, \( \lvert\A^{k}\rvert \le \lvert\A\rvert^{k} \le \B^{k} \) for every \( k \ge 1 \): the first inequality is @lem-entrywise-absolute-value (c), and the second is @lem-entrywise-order-rules (c) applied to \( \O \le \lvert\A\rvert \le \B \). By @thm-operator-norm-formulas (b), \( \norm{\M}_{\infty} \) is the largest absolute row sum of \( \M \), so it depends only on \( \lvert\M\rvert \) and does not decrease when the entries of \( \lvert\M\rvert \) increase. Hence
 \[
 \norm{\A^{k}}_{\infty} \le \norm{\lvert\A\rvert^{k}}_{\infty} \le \norm{\B^{k}}_{\infty} \qquad (k \ge 1) .
 \]
 The \( k \)-th root is increasing on the non-negative reals, so the same inequalities hold between the \( k \)-th roots. The operator norm \( \norm{\cdot}_{\infty} \) is a matrix norm (@thm-operator-norm-properties (d)), so by @thm-gelfand the three sequences of \( k \)-th roots converge to \( \rho(\A) \), \( \rho(\lvert\A\rvert) \) and \( \rho(\B) \). A non-strict inequality survives a limit, which gives \( \rho(\A) \le \rho(\lvert\A\rvert) \le \rho(\B) \).
 
-(a) If \( 0 \le \A \le \B \), then \( \lvert\A\rvert = \A \), and (b) gives \( \rho(\A) \le \rho(\B) \).
+(a) If \( \O \le \A \le \B \), then \( \lvert\A\rvert = \A \), and (b) gives \( \rho(\A) \le \rho(\B) \).
 :::
 
-The inequality need not be strict, even when \( \A \ne \B \): \( \diag(1, 0) \le \I_2 \) and both have spectral radius \( 1 \). For positive matrices it is strict, which is Exercise C3. The hypothesis \( 0 \le \A \) cannot be dropped from (a): \( \diag(-3, 0) \le 0 \) entrywise, yet \( \rho(\diag(-3, 0)) = 3 > 0 = \rho(0) \).
+The inequality need not be strict, even when \( \A \ne \B \): \( \diag(1, 0) \le \I_2 \) and both have spectral radius \( 1 \). For positive matrices it is strict, which is Exercise C3. The hypothesis \( \O \le \A \) cannot be dropped from (a): \( \diag(-3, 0) \le 0 \) entrywise, yet \( \rho(\diag(-3, 0)) = 3 > 0 = \rho(0) \).
 
 ::: {#exm-spectral-radius-monotone}
 [Enlarging one entry]
@@ -160,7 +160,7 @@ Let \( \A = \begin{pmatrix} 1 & 2 \\ 1 & 0 \end{pmatrix} \) and \( \B = \begin{p
 :::
 
 ::: {.solution}
-\( 0 \le \A \le \B \), with a difference only in the \( (2,2) \) entry. By the \( 2 \times 2 \) formula \( p(x) = x^2 - (\tr)x + \det \), \( p_{\A}(x) = x^2 - x - 2 = (x - 2)(x + 1) \), so \( \rho(\A) = 2 \), and \( p_{\B}(x) = x^2 - 2x - 1 \), with roots \( 1 \pm \sqrt2 \), so \( \rho(\B) = 1 + \sqrt2 \approx 2.414 \). Indeed \( \rho(\A) \le \rho(\B) \). In both cases the eigenvalue of largest modulus is positive, which Perron's theorem below (@thm-perron) guarantees for the positive \( \B \).
+\( \O \le \A \le \B \), with a difference only in the \( (2,2) \) entry. By the \( 2 \times 2 \) formula \( p(x) = x^2 - (\tr)x + \det \), \( p_{\A}(x) = x^2 - x - 2 = (x - 2)(x + 1) \), so \( \rho(\A) = 2 \), and \( p_{\B}(x) = x^2 - 2x - 1 \), with roots \( 1 \pm \sqrt2 \), so \( \rho(\B) = 1 + \sqrt2 \approx 2.414 \). Indeed \( \rho(\A) \le \rho(\B) \). In both cases the eigenvalue of largest modulus is positive, which Perron's theorem below (@thm-perron) guarantees for the positive \( \B \).
 :::
 
 ## Perron's theorem
@@ -170,7 +170,7 @@ Here is the theorem this section is built around.
 ::: {#thm-perron}
 [Perron's Theorem]
 
-Let \( n \ge 1 \) and let \( \A \in M_n(\nR) \) be **positive**, \( \A > 0 \). Write \( r = \rho(\A) \). Then:
+Let \( n \ge 1 \) and let \( \A \in M_n(\nR) \) be **positive**, \( \A > \O \). Write \( r = \rho(\A) \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( r > 0 \), and \( r \) is an eigenvalue of \( \A \) with an eigenvector \( \cvec{v} > \cvec{0} \);
@@ -192,7 +192,7 @@ The quotient itself is awkward on the boundary of the simplex. Where some \( x_i
 Here is the proof, following the roadmap.
 
 ::: {.proof}
-Let \( \A > 0 \) be \( n \times n \). By @def-standard-simplex, \( \Delta_n \) is the set of probability vectors in \( \nR^n \). Define
+Let \( \A > \O \) be \( n \times n \). By @def-standard-simplex, \( \Delta_n \) is the set of probability vectors in \( \nR^n \). Define
 \[
 S = \bigl\{(\cvec{x}, t) \in \nR^n \times \nR : \cvec{x} \in \Delta_n,\ t \ge 0,\ \A\cvec{x} \ge t\cvec{x}\bigr\} .
 \]
@@ -211,7 +211,7 @@ By fact (A3) of Chapter 16's introduction, the closed bounded set \( S \subseteq
 \[
 \A\cvec{z} \ge r\cvec{z}, \qquad\text{and } t \le r \text{ for every } (\cvec{x}, t) \in S .
 \]
-Moreover \( r > 0 \). Indeed, let \( s \) be the smallest row sum of \( \A \), which is positive as \( \A > 0 \). The vector \( \cvec{x} = \frac1n\cvec{1} \in \Delta_n \) satisfies \( (\A\cvec{x})_i = \frac1n\sum_j a_{ij} \ge \frac{s}{n} = s\,x_i \), so \( (\frac1n\cvec{1}, s) \in S \) and \( r \ge s > 0 \).
+Moreover \( r > 0 \). Indeed, let \( s \) be the smallest row sum of \( \A \), which is positive as \( \A > \O \). The vector \( \cvec{x} = \frac1n\cvec{1} \in \Delta_n \) satisfies \( (\A\cvec{x})_i = \frac1n\sum_j a_{ij} \ge \frac{s}{n} = s\,x_i \), so \( (\frac1n\cvec{1}, s) \in S \) and \( r \ge s > 0 \).
 
 **Step 2: the push-up claim.**
 
@@ -311,7 +311,7 @@ The swap \( \S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) is non-negative
 :::
 
 ::: {.solution}
-\( \S \) has eigenvalues \( 1 \) and \( -1 \), with eigenvectors \( (1, 1) \) and \( (1, -1) \). So \( \rho(\S) = 1 \) is an eigenvalue with a positive eigenvector, it is simple, and the only non-negative eigenvectors are the positive multiples of \( (1,1) \): (a), (b), (d) and (e) hold. Part (c) fails, since \( -1 \ne 1 \) and \( \lvert -1\rvert = 1 = \rho(\S) \). The hypothesis that fails is \( \S > 0 \): two entries are \( 0 \). This is the matrix whose powers do not converge in the warning of Chapter 9 §11, and (c) is exactly what was missing there.
+\( \S \) has eigenvalues \( 1 \) and \( -1 \), with eigenvectors \( (1, 1) \) and \( (1, -1) \). So \( \rho(\S) = 1 \) is an eigenvalue with a positive eigenvector, it is simple, and the only non-negative eigenvectors are the positive multiples of \( (1,1) \): (a), (b), (d) and (e) hold. Part (c) fails, since \( -1 \ne 1 \) and \( \lvert -1\rvert = 1 = \rho(\S) \). The hypothesis that fails is \( \S > \O \): two entries are \( 0 \). This is the matrix whose powers do not converge in the warning of Chapter 9 §11, and (c) is exactly what was missing there.
 :::
 
 The positive eigenvector is so useful that it gets a name.
@@ -348,7 +348,7 @@ Here is the payoff for Chapter 9. A stochastic matrix has \( \cvec{1}\tp\A = \cv
 2. State @thm-perron.
 3. True or false: a positive symmetric matrix is positive definite. Justify your answer.
 4. True or false: a positive matrix has no negative eigenvalue. Justify your answer.
-5. True or false: if \( 0 \le \A \le \B \) and \( \A \ne \B \), then \( \rho(\A) < \rho(\B) \). Justify your answer.
+5. True or false: if \( \O \le \A \le \B \) and \( \A \ne \B \), then \( \rho(\A) < \rho(\B) \). Justify your answer.
 6. In the proof of @thm-perron, which step uses compactness, and why is the quotient \( \min_i(\A\cvec{x})_i/x_i \) not maximized directly?
 :::
 ::::
@@ -356,7 +356,7 @@ Here is the payoff for Chapter 9. A stochastic matrix has \( \cvec{1}\tp\A = \cv
 ::: {.solution}
 (a) \( \A \) is non-negative if every entry is \( \ge 0 \), and positive if every entry is \( > 0 \) (@def-entrywise-order). \( \lvert\M\rvert \) is the real matrix whose \( (i,j) \) entry is \( \lvert m_{ij}\rvert \).
 
-(b) If \( \A \in M_n(\nR) \) and \( \A > 0 \), then \( r = \rho(\A) > 0 \) is an eigenvalue of \( \A \) with a positive eigenvector \( \cvec{v} \); it is algebraically simple; every other eigenvalue has modulus less than \( r \); every non-negative eigenvector is a positive multiple of \( \cvec{v} \); and the same holds for \( \A\tp \), which gives a positive left eigenvector.
+(b) If \( \A \in M_n(\nR) \) and \( \A > \O \), then \( r = \rho(\A) > 0 \) is an eigenvalue of \( \A \) with a positive eigenvector \( \cvec{v} \); it is algebraically simple; every other eigenvalue has modulus less than \( r \); every non-negative eigenvector is a positive multiple of \( \cvec{v} \); and the same holds for \( \A\tp \), which gives a positive left eigenvector.
 
 (c) False. \( \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \) is positive and symmetric with the eigenvalue \( -1 \); the warning after @def-entrywise-order computes \( \cvec{x}\tp\A\cvec{x} = -2 \) for \( \cvec{x} = (1, -1) \).
 
@@ -431,7 +431,7 @@ For a real symmetric \( 2 \times 2 \) matrix, positive definite means both eigen
 ::: {.solution}
 (a) \( \J\cvec{1} = n\cvec{1} \), so \( n \) is an eigenvalue of \( \J \). Also \( \J^2 = n\J \), since every entry of \( \J^2 \) is a sum of \( n \) ones. If \( \J\cvec{x} = \lambda\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \), then \( \lambda^2\cvec{x} = \J^2\cvec{x} = n\J\cvec{x} = n\lambda\cvec{x} \), so \( \lambda^2 = n\lambda \) and \( \lambda \in \{0, n\} \). Hence \( \rho(\J) = n \), and \( \rho(c\J) = c\,\rho(\J) = nc \) because the eigenvalues of \( c\J \) are \( c \) times those of \( \J \).
 
-(b) The hypothesis says \( 0 \le a\J \le \A \le b\J \). By @prp-spectral-radius-monotone (a), applied twice, \( \rho(a\J) \le \rho(\A) \le \rho(b\J) \), and by (a) this reads \( na \le \rho(\A) \le nb \).
+(b) The hypothesis says \( \O \le a\J \le \A \le b\J \). By @prp-spectral-radius-monotone (a), applied twice, \( \rho(a\J) \le \rho(\A) \le \rho(b\J) \), and by (a) this reads \( na \le \rho(\A) \le nb \).
 
 (c) The entries lie between \( 1 \) and \( 3 \) and \( n = 3 \), so \( 3 \le \rho(\A) \le 9 \). In fact every row sums to \( 6 \), so \( \A\cvec{1} = 6\,\cvec{1} \), and @thm-perron (d) says the positive eigenvector \( \cvec{1} \) belongs to \( \rho(\A) \). Hence \( \rho(\A) = 6 \).
 :::
@@ -441,12 +441,12 @@ For a real symmetric \( 2 \times 2 \) matrix, positive definite means both eigen
 :::: {#exr-positive-matrices-c1}
 [C1: Symmetry passes to the Perron vector]
 
-Let \( \A > 0 \) be \( n \times n \) with Perron vector \( \cvec{v} \), and let \( \P \) be a permutation matrix with \( \P\tp\A\P = \A \).
+Let \( \A > \O \) be \( n \times n \) with Perron vector \( \cvec{v} \), and let \( \P \) be a permutation matrix with \( \P\tp\A\P = \A \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \P\cvec{v} = \cvec{v} \).
 2. Deduce that the Perron vector of \( \A = \begin{pmatrix} 1 & 1 & 3 \\ 1 & 1 & 3 \\ 1 & 1 & 1 \end{pmatrix} \) has equal first and second entries, and find it.
-3. Deduce that if \( \A > 0 \) commutes with the cyclic permutation matrix of \( 1 \to 2 \to \dots \to n \to 1 \), then its Perron vector is \( \frac1n\cvec{1} \).
+3. Deduce that if \( \A > \O \) commutes with the cyclic permutation matrix of \( 1 \to 2 \to \dots \to n \to 1 \), then its Perron vector is \( \frac1n\cvec{1} \).
 :::
 
 *Hint: for (a), \( \P\cvec{v} \) is a positive vector in \( \Delta_n \).*
@@ -485,22 +485,22 @@ It is block upper triangular with diagonal blocks \( \begin{pmatrix} 0 & 1 \\ 1 
 :::: {#exr-positive-matrices-c3}
 [C3: The Perron root is strictly monotone]
 
-Let \( \A, \B \in M_n(\nR) \) with \( 0 < \A \le \B \) and \( \A \ne \B \).
+Let \( \A, \B \in M_n(\nR) \) with \( \O < \A \le \B \) and \( \A \ne \B \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \rho(\A) < \rho(\B) \).
-2. Show by an example that the conclusion fails if \( \A > 0 \) is weakened to \( \A \ge 0 \).
+2. Show by an example that the conclusion fails if \( \A > \O \) is weakened to \( \A \ge \O \).
 :::
 
 *Hint: pair \( \B\cvec{v} \) with a positive left eigenvector of \( \B \), where \( \cvec{v} \) is the Perron vector of \( \A \).*
 ::::
 
 ::: {.solution}
-(a) \( \B \ge \A > 0 \), so \( \B \) is positive too. Let \( \cvec{v} > \cvec{0} \) be the Perron vector of \( \A \), and by @thm-perron (e) let \( \cvec{w} > \cvec{0} \) satisfy \( \cvec{w}\tp\B = \rho(\B)\cvec{w}\tp \). Then
+(a) \( \B \ge \A > \O \), so \( \B \) is positive too. Let \( \cvec{v} > \cvec{0} \) be the Perron vector of \( \A \), and by @thm-perron (e) let \( \cvec{w} > \cvec{0} \) satisfy \( \cvec{w}\tp\B = \rho(\B)\cvec{w}\tp \). Then
 \[
 \rho(\B)\,\cvec{w}\tp\cvec{v} = \cvec{w}\tp\B\cvec{v} = \cvec{w}\tp\A\cvec{v} + \cvec{w}\tp(\B - \A)\cvec{v} = \rho(\A)\,\cvec{w}\tp\cvec{v} + \cvec{w}\tp(\B - \A)\cvec{v} .
 \]
 The matrix \( \B - \A \) is non-negative and non-zero, say \( b_{kl} - a_{kl} > 0 \), so \( \cvec{w}\tp(\B - \A)\cvec{v} \ge w_k(b_{kl} - a_{kl})v_l > 0 \), every other term being \( \ge 0 \). Since \( \cvec{w}\tp\cvec{v} > 0 \), dividing gives \( \rho(\B) > \rho(\A) \).
 
-(b) \( \A = \diag(1, 0) \) and \( \B = \I_2 \) satisfy \( 0 \le \A \le \B \) and \( \A \ne \B \), with \( \rho(\A) = \rho(\B) = 1 \). In the argument of (a), the Perron vector of \( \A \) is replaced by \( \cvec{e}_1 \), and \( (\B - \A)\cvec{e}_1 = \cvec{0} \): the extra mass sits where the eigenvector does not look.
+(b) \( \A = \diag(1, 0) \) and \( \B = \I_2 \) satisfy \( \O \le \A \le \B \) and \( \A \ne \B \), with \( \rho(\A) = \rho(\B) = 1 \). In the argument of (a), the Perron vector of \( \A \) is replaced by \( \cvec{e}_1 \), and \( (\B - \A)\cvec{e}_1 = \cvec{0} \): the extra mass sits where the eigenvector does not look.
 :::

@@ -83,11 +83,11 @@ Now the lemma the whole section is for.
 ::: {#lem-integral-preserves-loewner}
 [The Integral of a Positive Semidefinite Integrand]
 
-Let \( \M \colon [a, b] \to M_n(\nC) \) be continuous with \( \M(s) \succeq 0 \) for every \( s \in [a, b] \). Then
+Let \( \M \colon [a, b] \to M_n(\nC) \) be continuous with \( \M(s) \succeq \O \) for every \( s \in [a, b] \). Then
 \[
 \int_a^b \M(s)\,\dd s \ \succeq\ 0 .
 \]
-The same conclusion holds for a **convergent improper** integral of a continuous integrand that is \( \succeq 0 \) at every point of the interval.
+The same conclusion holds for a **convergent improper** integral of a continuous integrand that is \( \succeq \O \) at every point of the interval.
 :::
 
 ::: {.proof}
@@ -95,21 +95,21 @@ Let \( \cvec{x} \in \nC^n \). For a tagged partition \( P \),
 \[
 \cvec{x}^{*}S(\M, P)\cvec{x} = \sum_{i=1}^{N}\bigl(\cvec{x}^{*}\M(\tau_i)\cvec{x}\bigr)(s_i - s_{i-1}) ,
 \]
-a sum of products of two non-negative real numbers, since \( \M(\tau_i) \succeq 0 \) (@def-positive-semidefinite) and the interval lengths are positive. Hence \( \cvec{x}^{*}S(\M, P)\cvec{x} \ge 0 \) for every \( P \). Taking any sequence of tagged partitions with meshes tending to \( 0 \) and using @prp-riemann-sums-converge, \( \cvec{x}^{*}S(\M, P_k)\cvec{x} \to \cvec{x}^{*}\bigl(\int_a^b\M\bigr)\cvec{x} \); a non-strict inequality survives a limit, so that number is \( \ge 0 \).
+a sum of products of two non-negative real numbers, since \( \M(\tau_i) \succeq \O \) (@def-positive-semidefinite) and the interval lengths are positive. Hence \( \cvec{x}^{*}S(\M, P)\cvec{x} \ge 0 \) for every \( P \). Taking any sequence of tagged partitions with meshes tending to \( 0 \) and using @prp-riemann-sums-converge, \( \cvec{x}^{*}S(\M, P_k)\cvec{x} \to \cvec{x}^{*}\bigl(\int_a^b\M\bigr)\cvec{x} \); a non-strict inequality survives a limit, so that number is \( \ge 0 \).
 
-It remains to check that \( \int_a^b\M \) is Hermitian. Each \( \M(s) \) is Hermitian, so each Riemann sum is, and the entrywise limit of Hermitian matrices is Hermitian: \( \conj{(\int m_{ji})} = \int\conj{m_{ji}} = \int m_{ij} \), since conjugation is continuous and commutes with sums. So \( \int_a^b\M \succeq 0 \).
+It remains to check that \( \int_a^b\M \) is Hermitian. Each \( \M(s) \) is Hermitian, so each Riemann sum is, and the entrywise limit of Hermitian matrices is Hermitian: \( \conj{(\int m_{ji})} = \int\conj{m_{ji}} = \int m_{ij} \), since conjugation is continuous and commutes with sums. So \( \int_a^b\M \succeq \O \).
 
-For the improper case, each proper integral \( \int_{\alpha}^{\beta}\M \) is \( \succeq 0 \) by what has just been proved, and \( \cvec{x}^{*}\bigl(\int_a^b\M\bigr)\cvec{x} \) is the limit of the numbers \( \cvec{x}^{*}\bigl(\int_{\alpha}^{\beta}\M\bigr)\cvec{x} \ge 0 \), and the limit is Hermitian for the same reason.
+For the improper case, each proper integral \( \int_{\alpha}^{\beta}\M \) is \( \succeq \O \) by what has just been proved, and \( \cvec{x}^{*}\bigl(\int_a^b\M\bigr)\cvec{x} \) is the limit of the numbers \( \cvec{x}^{*}\bigl(\int_{\alpha}^{\beta}\M\bigr)\cvec{x} \ge 0 \), and the limit is Hermitian for the same reason.
 :::
 
 That is the whole of the promised analysis. Nothing in it is deep: the positive semidefinite matrices are closed under sums and under multiplication by non-negative numbers, and they are closed under limits, so a limit of sums of them stays inside.
 
 ::: {.check}
-Let \( \M(t) = \begin{psmallmatrix} 1 & t \\ t & t^2\end{psmallmatrix} \) for \( t \in [0, 1] \). Is \( \M(t) \succeq 0 \) for each \( t \)? Compute \( \int_0^1\M(t)\,\dd t \) and check that the answer is \( \succeq 0 \). Does it have rank \( 1 \)?
+Let \( \M(t) = \begin{psmallmatrix} 1 & t \\ t & t^2\end{psmallmatrix} \) for \( t \in [0, 1] \). Is \( \M(t) \succeq \O \) for each \( t \)? Compute \( \int_0^1\M(t)\,\dd t \) and check that the answer is \( \succeq \O \). Does it have rank \( 1 \)?
 :::
 
 ::: {.solution}
-For each \( t \), \( \M(t) = \cvec{v}(t)\cvec{v}(t)\tp \) with \( \cvec{v}(t) = (1, t) \), so \( \cvec{x}\tp\M(t)\cvec{x} = (x_1 + tx_2)^2 \ge 0 \) and \( \M(t) \succeq 0 \). Integrating entrywise, and using \( \int_0^1 t\,\dd t = \tfrac12 \) and \( \int_0^1 t^2\,\dd t = \tfrac13 \) (for a continuous integrand these can be read off the Riemann sums \( N^{-2}\sum_{i\le N} i \) and \( N^{-3}\sum_{i \le N}i^2 \)),
+For each \( t \), \( \M(t) = \cvec{v}(t)\cvec{v}(t)\tp \) with \( \cvec{v}(t) = (1, t) \), so \( \cvec{x}\tp\M(t)\cvec{x} = (x_1 + tx_2)^2 \ge 0 \) and \( \M(t) \succeq \O \). Integrating entrywise, and using \( \int_0^1 t\,\dd t = \tfrac12 \) and \( \int_0^1 t^2\,\dd t = \tfrac13 \) (for a continuous integrand these can be read off the Riemann sums \( N^{-2}\sum_{i\le N} i \) and \( N^{-3}\sum_{i \le N}i^2 \)),
 \[
 \int_0^1\M(t)\,\dd t = \begin{pmatrix} 1 & \tfrac12 \\[2pt] \tfrac12 & \tfrac13\end{pmatrix} ,
 \]
@@ -184,7 +184,7 @@ Three steps, in a cycle.
 \[
 \R(s) \coloneqq g_s(\A) - g_s(\B) = (\B + s\I)^{-1} - (\A + s\I)^{-1}
 \]
-satisfies \( \R(s) \succeq 0 \) for every \( s \ge 0 \); the identification of \( g_s(\A) \) with \( -(\A + s\I)^{-1} \) is @def-function-of-normal-operator applied to the spectral resolution of \( \A \).
+satisfies \( \R(s) \succeq \O \) for every \( s \ge 0 \); the identification of \( g_s(\A) \) with \( -(\A + s\I)^{-1} \) is @def-function-of-normal-operator applied to the spectral resolution of \( \A \).
 
 Write \( \A = \sum_j\mu_j\P_j \) for that resolution (@thm-spectral-resolution). By @def-function-of-normal-operator and the hypothesis (ii),
 \[
@@ -208,7 +208,7 @@ Let \( \cvec{x} \in F^n \). Pairing passes inside the integral, so
 \]
 because \( \beta \ge 0 \), \( \cvec{x}^{*}(\A-\B)\cvec{x} \ge 0 \), and the integrand \( \cvec{x}^{*}\R(s)\cvec{x} \) is non-negative for every \( s \). This last step is @lem-integral-preserves-loewner when \( \dd\nu(s) = w(s)\dd s \) with \( w \) continuous, and in general uses only the linearity and positivity of the integral against a positive measure, as recorded with @thm-pick-nevanlinna. Hence \( f(\A) \succeq f(\B) \). The size \( n \) was arbitrary, so \( f \) is operator monotone (@def-operator-monotone (a)).
 
-**Step 2: (i) \( \imp \) (iii).** Let \( f \) be operator monotone on \( (0, \infty) \). By @thm-pick-nevanlinna (c), \( f \) is continuously differentiable there. Fix \( n \ge 1 \) and \( t_1, \dots, t_n \in (0, \infty) \). Being operator monotone, \( f \) is in particular monotone of order \( n \), so @thm-loewner-matrix-criterion gives \( L_f(t_1, \dots, t_n) \succeq 0 \). As \( n \) and the points were arbitrary, the hypothesis of @thm-pick-nevanlinna (a) holds with \( I = (0, \infty) \). Since \( \nR \setminus (0, \infty) = (-\infty, 0] \), that clause produces an analytic function on \( \nC \setminus (-\infty, 0] \) restricting to \( f \) and mapping the upper half-plane into its closure. That is (iii).
+**Step 2: (i) \( \imp \) (iii).** Let \( f \) be operator monotone on \( (0, \infty) \). By @thm-pick-nevanlinna (c), \( f \) is continuously differentiable there. Fix \( n \ge 1 \) and \( t_1, \dots, t_n \in (0, \infty) \). Being operator monotone, \( f \) is in particular monotone of order \( n \), so @thm-loewner-matrix-criterion gives \( L_f(t_1, \dots, t_n) \succeq \O \). As \( n \) and the points were arbitrary, the hypothesis of @thm-pick-nevanlinna (a) holds with \( I = (0, \infty) \). Since \( \nR \setminus (0, \infty) = (-\infty, 0] \), that clause produces an analytic function on \( \nC \setminus (-\infty, 0] \) restricting to \( f \) and mapping the upper half-plane into its closure. That is (iii).
 
 **Step 3: (iii) \( \imp \) (ii).** This is @thm-pick-nevanlinna (b).
 
@@ -307,7 +307,7 @@ Let \( \A \succeq \B \) be Hermitian of the same size with spectra in \( I \), w
 ::: {#cor-power-operator-monotone}
 [The Operator Monotone Powers]
 
-Let \( p \in \nR \). The function \( t \mapsto t^{p} \) is operator monotone on \( (0, \infty) \) **if and only if** \( 0 \le p \le 1 \). For those \( p \) the statement extends to \( [0, \infty) \): if \( \A \succeq \B \succeq 0 \) are Hermitian of the same size, then \( \A^{p} \succeq \B^{p} \).
+Let \( p \in \nR \). The function \( t \mapsto t^{p} \) is operator monotone on \( (0, \infty) \) **if and only if** \( 0 \le p \le 1 \). For those \( p \) the statement extends to \( [0, \infty) \): if \( \A \succeq \B \succeq \O \) are Hermitian of the same size, then \( \A^{p} \succeq \B^{p} \).
 :::
 
 ::: {.idea}
@@ -331,7 +331,7 @@ the last equality by @def-function-of-normal-operator. The same holds for \( \B 
 \[
 \A^{p} - \B^{p} = \frac{1}{K_p}\int_0^{\infty}s^{p-1}\bigl(\C(s) - \Y(s)\bigr)\dd s ,
 \]
-with \( \C(s) = \A(\A + s\I)^{-1} \) and \( \Y(s) = \B(\B + s\I)^{-1} \). Fix \( s > 0 \). The function \( t \mapsto t/(t+s) \) is operator monotone on \( (0, \infty) \) by @cor-shifted-inverse-operator-monotone, and it sends \( \A \) to \( \C(s) \) and \( \B \) to \( \Y(s) \); hence \( \C(s) - \Y(s) \succeq 0 \), and multiplying by the positive number \( s^{p-1} \) keeps it so. The integrand is continuous in \( s \) on \( (0, \infty) \) and the integral converges, so @lem-integral-preserves-loewner in its improper form gives \( \A^{p} - \B^{p} \succeq 0 \). As \( K_p > 0 \) and \( n \) was arbitrary, \( t \mapsto t^{p} \) is operator monotone on \( (0, \infty) \).
+with \( \C(s) = \A(\A + s\I)^{-1} \) and \( \Y(s) = \B(\B + s\I)^{-1} \). Fix \( s > 0 \). The function \( t \mapsto t/(t+s) \) is operator monotone on \( (0, \infty) \) by @cor-shifted-inverse-operator-monotone, and it sends \( \A \) to \( \C(s) \) and \( \B \) to \( \Y(s) \); hence \( \C(s) - \Y(s) \succeq \O \), and multiplying by the positive number \( s^{p-1} \) keeps it so. The integrand is continuous in \( s \) on \( (0, \infty) \) and the integral converges, so @lem-integral-preserves-loewner in its improper form gives \( \A^{p} - \B^{p} \succeq \O \). As \( K_p > 0 \) and \( n \) was arbitrary, \( t \mapsto t^{p} \) is operator monotone on \( (0, \infty) \).
 
 **The case \( p > 1 \).** Suppose, for a contradiction, that \( t \mapsto t^{p} \) is operator monotone on \( (0, \infty) \) for some \( p > 1 \). It maps \( (0, \infty) \) into itself, so by @lem-operator-monotone-composite it may be composed with itself: \( t \mapsto t^{p^{k}} \) is operator monotone for every \( k \ge 1 \). Choose \( k \) with \( p^{k} \ge 2 \) and put \( q = 2/p^{k} \in (0, 1] \). By the cases already proved, \( t \mapsto t^{q} \) is operator monotone on \( (0, \infty) \) and maps it into itself, so @lem-operator-monotone-composite applied to \( g(t) = t^{q} \) and \( h(u) = u^{p^{k}} \) makes
 \[
@@ -339,13 +339,13 @@ t \longmapsto (t^{q})^{p^{k}} = t^{\,qp^{k}} = t^{2}
 \]
 operator monotone on \( (0, \infty) \).
 
-Now let \( \A \succeq \B \succeq 0 \) be Hermitian and let \( \varepsilon > 0 \). Then \( \A + \varepsilon\I \succeq \B + \varepsilon\I \succ 0 \), both with spectra in \( (0, \infty) \), so \( (\A + \varepsilon\I)^2 \succeq (\B + \varepsilon\I)^2 \). Expanding both squares, that says
+Now let \( \A \succeq \B \succeq \O \) be Hermitian and let \( \varepsilon > 0 \). Then \( \A + \varepsilon\I \succeq \B + \varepsilon\I \succ \O \), both with spectra in \( (0, \infty) \), so \( (\A + \varepsilon\I)^2 \succeq (\B + \varepsilon\I)^2 \). Expanding both squares, that says
 \[
 \A^2 - \B^2 + 2\varepsilon(\A - \B) \ \succeq\ 0 .
 \]
-Fix \( \cvec{x} \) and let \( \varepsilon \to 0^{+} \): the number \( \cvec{x}^{*}(\A^2 - \B^2)\cvec{x} + 2\varepsilon\,\cvec{x}^{*}(\A - \B)\cvec{x} \) is \( \ge 0 \) for every \( \varepsilon > 0 \), so its limit \( \cvec{x}^{*}(\A^2 - \B^2)\cvec{x} \) is \( \ge 0 \). Hence \( \A^2 \succeq \B^2 \) whenever \( \A \succeq \B \succeq 0 \), contradicting @exm-loewner-not-monotone. So no \( p > 1 \) works.
+Fix \( \cvec{x} \) and let \( \varepsilon \to 0^{+} \): the number \( \cvec{x}^{*}(\A^2 - \B^2)\cvec{x} + 2\varepsilon\,\cvec{x}^{*}(\A - \B)\cvec{x} \) is \( \ge 0 \) for every \( \varepsilon > 0 \), so its limit \( \cvec{x}^{*}(\A^2 - \B^2)\cvec{x} \) is \( \ge 0 \). Hence \( \A^2 \succeq \B^2 \) whenever \( \A \succeq \B \succeq \O \), contradicting @exm-loewner-not-monotone. So no \( p > 1 \) works.
 
-**Extension to \( [0, \infty) \) for \( 0 \le p \le 1 \).** Let \( \A \succeq \B \succeq 0 \) and \( \varepsilon > 0 \). As above \( \A + \varepsilon\I \succeq \B + \varepsilon\I \succ 0 \), so \( (\A + \varepsilon\I)^{p} \succeq (\B + \varepsilon\I)^{p} \). If \( \A = \sum_j\mu_j\P_j \) is the spectral resolution, then \( \A + \varepsilon\I = \sum_j(\mu_j + \varepsilon)\P_j \) is the spectral resolution of \( \A + \varepsilon\I \) (@thm-spectral-resolution-unique, as the shifted eigenvalues are still distinct), so
+**Extension to \( [0, \infty) \) for \( 0 \le p \le 1 \).** Let \( \A \succeq \B \succeq \O \) and \( \varepsilon > 0 \). As above \( \A + \varepsilon\I \succeq \B + \varepsilon\I \succ \O \), so \( (\A + \varepsilon\I)^{p} \succeq (\B + \varepsilon\I)^{p} \). If \( \A = \sum_j\mu_j\P_j \) is the spectral resolution, then \( \A + \varepsilon\I = \sum_j(\mu_j + \varepsilon)\P_j \) is the spectral resolution of \( \A + \varepsilon\I \) (@thm-spectral-resolution-unique, as the shifted eigenvalues are still distinct), so
 \[
 (\A + \varepsilon\I)^{p} = \sum_j(\mu_j + \varepsilon)^{p}\P_j \ \longrightarrow\ \sum_j\mu_j^{p}\P_j = \A^{p}
 \]
@@ -428,7 +428,7 @@ where \( \sum_j\P_j = \I \) is @thm-spectral-resolution (c) and the identificati
 &\quad = \int_0^{\infty}\bigl(\theta(\A+s\I)^{-1} + (1-\theta)(\B+s\I)^{-1} - (\C+s\I)^{-1}\bigr)\dd s .
 \end{aligned}
 \]
-Fix \( s > 0 \) and put \( g_s(t) = 1/(t+s) \), so that \( g_s(\A) = (\A + s\I)^{-1} \) by @def-function-of-normal-operator. By @thm-operator-convex-examples (d), \( g_s \) is operator convex on \( (0, \infty) \), so the integrand is \( \theta g_s(\A) + (1-\theta)g_s(\B) - g_s(\C) \succeq 0 \). It is continuous in \( s \) on \( (0, \infty) \) and the integral converges, so @lem-integral-preserves-loewner in its improper form makes the left side \( \succeq 0 \). Since \( n \), the two matrices and \( \theta \) were arbitrary, \( -\log t \) is operator convex on \( (0, \infty) \).
+Fix \( s > 0 \) and put \( g_s(t) = 1/(t+s) \), so that \( g_s(\A) = (\A + s\I)^{-1} \) by @def-function-of-normal-operator. By @thm-operator-convex-examples (d), \( g_s \) is operator convex on \( (0, \infty) \), so the integrand is \( \theta g_s(\A) + (1-\theta)g_s(\B) - g_s(\C) \succeq \O \). It is continuous in \( s \) on \( (0, \infty) \) and the integral converges, so @lem-integral-preserves-loewner in its improper form makes the left side \( \succeq \O \). Since \( n \), the two matrices and \( \theta \) were arbitrary, \( -\log t \) is operator convex on \( (0, \infty) \).
 
 **The function \( t\log t \).** Its functional calculus at \( \A \) is \( \A\log\A \), the product of \( \A \) and \( \log\A \), by @thm-functional-calculus-properties (b). The same substitution, now with the second display, gives
 \[
@@ -441,7 +441,7 @@ its entries again convergent, and likewise for \( \B \) and \( \C \). Forming th
 &\quad = \int_0^{\infty}\bigl(\theta h_s(\A) + (1-\theta)h_s(\B) - h_s(\C)\bigr)\dd s ,
 \end{aligned}
 \]
-where \( h_s(t) = -t/(t+s) \) and \( h_s(\A) = -\A(\A + s\I)^{-1} \). By @thm-operator-convex-examples (d) the function \( t/(t+s) \) is operator concave on \( (0, \infty) \), so \( h_s \) is operator convex and each integrand is \( \succeq 0 \). By @lem-integral-preserves-loewner again the left side is \( \succeq 0 \), and \( t\log t \) is operator convex on \( (0, \infty) \).
+where \( h_s(t) = -t/(t+s) \) and \( h_s(\A) = -\A(\A + s\I)^{-1} \). By @thm-operator-convex-examples (d) the function \( t/(t+s) \) is operator concave on \( (0, \infty) \), so \( h_s \) is operator convex and each integrand is \( \succeq \O \). By @lem-integral-preserves-loewner again the left side is \( \succeq \O \), and \( t\log t \) is operator convex on \( (0, \infty) \).
 :::
 
 Both proofs quote the fundamental theorem of calculus once, through the representation of \( \log t \) that the remark verified with it; nothing else outside Chapters 1–20 enters, and in particular @thm-pick-nevanlinna does not. With this, the two functions §08 left over are on its list.
@@ -474,7 +474,7 @@ Subtracting the series for \( e^{-1} \) from that for \( e \) leaves only the od
 \qquad
 \B = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} ,
 \]
-so that \( \A - \B = \begin{psmallmatrix}1&1\\1&1\end{psmallmatrix} \succeq 0 \) and \( \A \succeq \B \). Write \( \A = \I + \N \) with \( \N = \begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix} \). Then \( \N^2 = 2\I \), so \( \N^{2m} = 2^{m}\I \) and \( \N^{2m+1} = 2^{m}\N \), and summing the series of @def-matrix-exponential in two halves,
+so that \( \A - \B = \begin{psmallmatrix}1&1\\1&1\end{psmallmatrix} \succeq \O \) and \( \A \succeq \B \). Write \( \A = \I + \N \) with \( \N = \begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix} \). Then \( \N^2 = 2\I \), so \( \N^{2m} = 2^{m}\I \) and \( \N^{2m+1} = 2^{m}\N \), and summing the series of @def-matrix-exponential in two halves,
 \[
 e^{\N} = (\cosh\sqrt2)\,\I + \frac{\sinh\sqrt2}{\sqrt2}\,\N .
 \]
@@ -526,17 +526,17 @@ Let
 \[
 \M(t) = \begin{pmatrix} 2 + t & 1 \\ 1 & 2 - t\end{pmatrix}, \qquad t \in [-1, 1] .
 \]
-Show that \( \M(t) \succeq 0 \) for every \( t \in [-1,1] \), compute \( \int_{-1}^{1}\M(t)\,\dd t \), and confirm the conclusion of @lem-integral-preserves-loewner for it.
+Show that \( \M(t) \succeq \O \) for every \( t \in [-1,1] \), compute \( \int_{-1}^{1}\M(t)\,\dd t \), and confirm the conclusion of @lem-integral-preserves-loewner for it.
 ::::
 
 ::: {.solution}
-\( \M(t) \) is real symmetric. Its leading entry is \( 2 + t \ge 1 > 0 \) and its determinant is \( (2+t)(2-t) - 1 = 3 - t^2 \ge 2 > 0 \) for \( \lvert t\rvert \le 1 \), so \( \M(t) \succ 0 \) by Sylvester's criterion (@thm-pd-characterizations (d)); in particular \( \M(t) \succeq 0 \).
+\( \M(t) \) is real symmetric. Its leading entry is \( 2 + t \ge 1 > 0 \) and its determinant is \( (2+t)(2-t) - 1 = 3 - t^2 \ge 2 > 0 \) for \( \lvert t\rvert \le 1 \), so \( \M(t) \succ \O \) by Sylvester's criterion (@thm-pd-characterizations (d)); in particular \( \M(t) \succeq \O \).
 
 Integrating entrywise, \( \int_{-1}^{1}(2 \pm t)\,\dd t = 4 \) since \( \int_{-1}^{1}t\,\dd t = 0 \), and \( \int_{-1}^{1}1\,\dd t = 2 \). So
 \[
 \int_{-1}^{1}\M(t)\,\dd t = \begin{pmatrix} 4 & 2 \\ 2 & 4\end{pmatrix} ,
 \]
-whose eigenvalues are \( 6 \) and \( 2 \), both positive; so it is \( \succeq 0 \) by @thm-psd-characterizations (b), as @lem-integral-preserves-loewner predicts.
+whose eigenvalues are \( 6 \) and \( 2 \), both positive; so it is \( \succeq \O \) by @thm-psd-characterizations (b), as @lem-integral-preserves-loewner predicts.
 :::
 
 :::: {#exr-loewners-theorem-b2}
@@ -598,7 +598,7 @@ Determine which of the following are operator monotone on \( (0, \infty) \). Jus
 
 (v) Operator monotone. The affine map \( g(t) = t + 1 \) is operator monotone on \( (0, \infty) \) (@prp-affine-operator-monotone) with image \( (1, \infty) \subseteq (0, \infty) \), and \( \log \) is operator monotone on \( (0, \infty) \); apply @lem-operator-monotone-composite.
 
-(vi) Not operator monotone, by @exm-exp-not-monotone. (The witness there has spectra in \( \nR \), not \( (0,\infty) \); restrict it by replacing \( \A \) and \( \B \) with \( \A + 2\I \) and \( \B + 2\I \), which are \( \succ 0 \) and satisfy \( e^{\A + 2\I} = e^{2}e^{\A} \), so the same determinant is negative after multiplication by \( e^{4} > 0 \).)
+(vi) Not operator monotone, by @exm-exp-not-monotone. (The witness there has spectra in \( \nR \), not \( (0,\infty) \); restrict it by replacing \( \A \) and \( \B \) with \( \A + 2\I \) and \( \B + 2\I \), which are \( \succ \O \) and satisfy \( e^{\A + 2\I} = e^{2}e^{\A} \), so the same determinant is negative after multiplication by \( e^{4} > 0 \).)
 :::
 
 ### C. Going deeper
@@ -607,15 +607,15 @@ Determine which of the following are operator monotone on \( (0, \infty) \). Jus
 [C1: When the integral loses information]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Give a continuous \( \M \colon [0,1] \to M_2(\nR) \) with every \( \M(t) \) symmetric, \( \int_0^1\M \succeq 0 \), and \( \M(t) \not\succeq 0 \) for some \( t \). Hence the converse of @lem-integral-preserves-loewner fails.
-2. Prove that if \( \M \colon [a,b] \to M_n(\nC) \) is continuous with \( \M(t) \succeq 0 \) for every \( t \) and \( \int_a^b\M = \O \), then \( \M(t) = \O \) for every \( t \).
+1. Give a continuous \( \M \colon [0,1] \to M_2(\nR) \) with every \( \M(t) \) symmetric, \( \int_0^1\M \succeq \O \), and \( \M(t) \not\succeq \O \) for some \( t \). Hence the converse of @lem-integral-preserves-loewner fails.
+2. Prove that if \( \M \colon [a,b] \to M_n(\nC) \) is continuous with \( \M(t) \succeq \O \) for every \( t \) and \( \int_a^b\M = \O \), then \( \M(t) = \O \) for every \( t \).
 :::
 
 *Hint for (b): a continuous non-negative scalar function with zero integral is zero.*
 ::::
 
 ::: {.solution}
-(a) Take \( \M(t) = \diag(1, 2t - 1) \). It is continuous and symmetric, \( \M(0) = \diag(1,-1) \) is indefinite, and \( \int_0^1\M = \diag(1, 0) \succeq 0 \).
+(a) Take \( \M(t) = \diag(1, 2t - 1) \). It is continuous and symmetric, \( \M(0) = \diag(1,-1) \) is indefinite, and \( \int_0^1\M = \diag(1, 0) \succeq \O \).
 
 (b) Fix \( \cvec{x} \in \nC^n \) and put \( g(t) = \cvec{x}^{*}\M(t)\cvec{x} \), a continuous real-valued function with \( g \ge 0 \). Because pairing passes inside the integral, \( \int_a^b g = \cvec{x}^{*}\bigl(\int_a^b\M\bigr)\cvec{x} = 0 \). Suppose \( g(t_0) > 0 \) for some \( t_0 \in [a,b] \). By continuity there is a subinterval \( [c,d] \subseteq [a,b] \) with \( d > c \) on which \( g \ge g(t_0)/2 \). By interval additivity, \( \int_a^b g = \int_a^c g + \int_c^d g + \int_d^b g \), with the outer terms absent if \( c = a \) or \( d = b \); each outer term is \( \ge 0 \), because \( g \ge 0 \) and so every Riemann sum over that piece is \( \ge 0 \). On \( [c, d] \) every Riemann sum of \( g \) is at least \( \tfrac12g(t_0)(d - c) \), since each tag value is at least \( \tfrac12g(t_0) \) and the interval lengths sum to \( d - c \); a non-strict inequality survives a limit, so \( \int_c^d g \) is at least that too. Hence
 \[
@@ -642,7 +642,7 @@ so \( L_f(t_1,t_2) \) has diagonal \( (3t_1^2, 3t_2^2) \) and off-diagonal \( t_
 \[
 \det L_f(1,2) = 3\cdot 12 - 7^2 = 36 - 49 = -13 < 0 .
 \]
-So \( L_f(1,2) \not\succeq 0 \), and by @thm-loewner-matrix-criterion \( t \mapsto t^3 \) is not monotone of order \( 2 \), hence not operator monotone on \( (0, \infty) \). This agrees with @cor-power-operator-monotone, since \( 3 > 1 \).
+So \( L_f(1,2) \not\succeq \O \), and by @thm-loewner-matrix-criterion \( t \mapsto t^3 \) is not monotone of order \( 2 \), hence not operator monotone on \( (0, \infty) \). This agrees with @cor-power-operator-monotone, since \( 3 > 1 \).
 
 (b) For \( f(t) = t^{1/2} \), \( f'(t) = \tfrac12 t^{-1/2} \) and
 \[
@@ -654,20 +654,20 @@ At \( t_1 = 1 \), \( t_2 = 4 \) the matrix is \( \begin{psmallmatrix} 1/2 & 1/3 
 :::: {#exr-loewners-theorem-c3}
 [C3: Half of the representation, by hand]
 
-Let \( 0 < p < 1 \), let \( \A \succeq \B \succ 0 \) be Hermitian in \( M_n(F) \), and let \( 0 < \delta < R \). Put
+Let \( 0 < p < 1 \), let \( \A \succeq \B \succ \O \) be Hermitian in \( M_n(F) \), and let \( 0 < \delta < R \). Put
 \[
 \Z(\delta, R) = \int_{\delta}^{R}s^{p-1}\bigl(\A(\A+s\I)^{-1} - \B(\B+s\I)^{-1}\bigr)\dd s .
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \Z(\delta, R) \succeq 0 \) for every such \( \delta, R \), **without** any statement about improper integrals.
+1. Prove that \( \Z(\delta, R) \succeq \O \) for every such \( \delta, R \), **without** any statement about improper integrals.
 2. Deduce \( \A^{p} \succeq \B^{p} \) from (a) and the convergence statement of @lem-power-integral.
 3. Explain why the same argument does not show \( \A^{2} \succeq \B^{2} \), by pointing at the step that fails.
 :::
 ::::
 
 ::: {.solution}
-(a) For each \( s \in [\delta, R] \), the function \( t \mapsto t/(t+s) \) is operator monotone on \( (0,\infty) \) by @cor-shifted-inverse-operator-monotone, and it sends \( \A \) to \( \A(\A+s\I)^{-1} \) and \( \B \) to \( \B(\B+s\I)^{-1} \) (@def-function-of-normal-operator). So the bracket is \( \succeq 0 \), and \( s^{p-1} > 0 \) keeps it so. The integrand is continuous on the compact interval \( [\delta, R] \), because each entry is a rational function of \( s \) with non-vanishing denominator times \( s^{p-1} \). Hence @lem-integral-preserves-loewner gives \( \Z(\delta, R) \succeq 0 \).
+(a) For each \( s \in [\delta, R] \), the function \( t \mapsto t/(t+s) \) is operator monotone on \( (0,\infty) \) by @cor-shifted-inverse-operator-monotone, and it sends \( \A \) to \( \A(\A+s\I)^{-1} \) and \( \B \) to \( \B(\B+s\I)^{-1} \) (@def-function-of-normal-operator). So the bracket is \( \succeq \O \), and \( s^{p-1} > 0 \) keeps it so. The integrand is continuous on the compact interval \( [\delta, R] \), because each entry is a rational function of \( s \) with non-vanishing denominator times \( s^{p-1} \). Hence @lem-integral-preserves-loewner gives \( \Z(\delta, R) \succeq \O \).
 
 (b) By @lem-power-integral and the diagonalization in the proof of @cor-power-operator-monotone, \( \Z(\delta, R) \to K_p(\A^{p} - \B^{p}) \) entrywise as \( \delta \to 0^{+} \) and \( R \to \infty \). For each \( \cvec{x} \), the numbers \( \cvec{x}^{*}\Z(\delta,R)\cvec{x} \) are \( \ge 0 \) by (a), and a non-strict inequality survives a limit, so \( K_p\,\cvec{x}^{*}(\A^{p}-\B^{p})\cvec{x} \ge 0 \); as \( K_p > 0 \), \( \A^{p} \succeq \B^{p} \).
 

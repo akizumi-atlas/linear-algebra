@@ -12,7 +12,7 @@ Let \( \A \in M_{m \times n}(F) \). There is exactly one square matrix that can 
 \inner{\A^{*}\A\cvec{x}}{\cvec{x}} = \inner{\A\cvec{x}}{\A\cvec{x}} = \norm{\A\cvec{x}}^2 \ge 0 .
 \]{#eq-svd-psd}
 
-So \( \A^{*}\A \succeq 0 \), and @thm-psd-characterizations says its eigenvalues are non-negative real numbers, while the spectral theorem supplies an orthonormal basis of \( F^n \) consisting of its eigenvectors. Those eigenvalues are attached to \( \A \), they exist for every shape of \( \A \), and @eq-svd-psd says what they measure: how much \( \A \) stretches.
+So \( \A^{*}\A \succeq \O \), and @thm-psd-characterizations says its eigenvalues are non-negative real numbers, while the spectral theorem supplies an orthonormal basis of \( F^n \) consisting of its eigenvectors. Those eigenvalues are attached to \( \A \), they exist for every shape of \( \A \), and @eq-svd-psd says what they measure: how much \( \A \) stretches.
 
 *A rectangular matrix has no eigenvalues of its own, but \( \A^{*}\A \) does, and their square roots are the stretching factors of \( \A \).*
 
@@ -36,10 +36,10 @@ Four examples, simplest first.
 
 1. **The identity.** \( \A = \I_n \) gives \( \A^{*}\A = \I_n \), so every \( \sigma_i = 1 \). More generally a unitary \( \U \in M_n(F) \) has \( \U^{*}\U = \I \), so all its singular values are \( 1 \). A unitary matrix stretches nothing in any direction, and the list of singular values says exactly that.
 2. **A rectangular diagonal matrix.** If \( \A \in M_{m \times n}(F) \) has \( a_{ii} = d_i \) for \( i \le p \) and all other entries \( 0 \), then \( \A^{*}\A = \diag(\lvert d_1\rvert^2, \dots) \) and the singular values are \( \lvert d_1 \rvert, \dots, \lvert d_p \rvert \) **sorted downwards**. The absolute value matters: the singular values of \( \diag(1, -2) \) are \( 2, 1 \).
-3. **A positive semidefinite matrix.** If \( \A \succeq 0 \) then \( \A^{*}\A = \A^2 \), whose eigenvalues are \( \lambda_i(\A)^2 \) with \( \lambda_i(\A) \ge 0 \), so \( \sigma_i(\A) = \lambda_i(\A) \). For the matrices this chapter started with, singular values and eigenvalues coincide.
+3. **A positive semidefinite matrix.** If \( \A \succeq \O \) then \( \A^{*}\A = \A^2 \), whose eigenvalues are \( \lambda_i(\A)^2 \) with \( \lambda_i(\A) \ge 0 \), so \( \sigma_i(\A) = \lambda_i(\A) \). For the matrices this chapter started with, singular values and eigenvalues coincide.
 4. **A single row.** For \( \A = \cvec{a}^{*} \in M_{1 \times n}(F) \) with \( \cvec{a} \ne \cvec{0} \), \( p = 1 \) and \( \A^{*}\A = \cvec{a}\cvec{a}^{*} \), whose non-zero eigenvalue is \( \norm{\cvec{a}}^2 \). So \( \sigma_1 = \norm{\cvec{a}} \). The degenerate case \( \A = \O \) has every \( \sigma_i = 0 \), and it matters: it is the only matrix with \( \sigma_1 = 0 \), since \( \sigma_1 = 0 \) forces \( \A^{*}\A = \O \) and then \( \norm{\A\cvec{x}}^2 = 0 \) for every \( \cvec{x} \) by @eq-svd-psd.
 
-Now the non-example, by minimal change. Replace "square roots of the eigenvalues of \( \A^{*}\A \)" by "absolute values of the eigenvalues of \( \A \)". For \( \A \succeq 0 \), and more generally for any normal \( \A \), the two agree (@exr-singular-value-decomposition-c3). But the second recipe is undefined for a non-square matrix, and for
+Now the non-example, by minimal change. Replace "square roots of the eigenvalues of \( \A^{*}\A \)" by "absolute values of the eigenvalues of \( \A \)". For \( \A \succeq \O \), and more generally for any normal \( \A \), the two agree (@exr-singular-value-decomposition-c3). But the second recipe is undefined for a non-square matrix, and for
 \[
 \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}
 \]
@@ -54,7 +54,7 @@ What are the singular values of an orthogonal projection \( \P \in M_n(F) \) ont
 :::
 
 ::: {.solution}
-\( \P^{*}\P = \P^2 = \P \), because an orthogonal projection is self-adjoint and idempotent. So the eigenvalues of \( \P^{*}\P \) are those of \( \P \), namely \( 1 \) with multiplicity \( r \) and \( 0 \) with multiplicity \( n - r \). Sorted downwards, the singular values are \( \sigma_1 = \dots = \sigma_r = 1 \) and \( \sigma_{r+1} = \dots = \sigma_n = 0 \). This is also Example 3 above, since \( \P \succeq 0 \).
+\( \P^{*}\P = \P^2 = \P \), because an orthogonal projection is self-adjoint and idempotent. So the eigenvalues of \( \P^{*}\P \) are those of \( \P \), namely \( 1 \) with multiplicity \( r \) and \( 0 \) with multiplicity \( n - r \). Sorted downwards, the singular values are \( \sigma_1 = \dots = \sigma_r = 1 \) and \( \sigma_{r+1} = \dots = \sigma_n = 0 \). This is also Example 3 above, since \( \P \succeq \O \).
 :::
 
 ## The theorem
@@ -453,7 +453,7 @@ Determine which of the following statements are correct. For those that are corr
 
 (b) Correct. \( (c\A)^{*}(c\A) = \conj{c}c\,\A^{*}\A = \lvert c\rvert^2\A^{*}\A \), whose eigenvalues are \( \lvert c\rvert^2\lambda_i \); taking square roots and noting that multiplying by \( \lvert c\rvert^2 \ge 0 \) preserves the decreasing order gives the claim.
 
-(c) Incorrect, with the same \( \N \): \( \N^2 = \O \) has both singular values \( 0 \), while \( \sigma_1(\N)^2 = 1 \). (It is correct for \( \A \succeq 0 \), and more generally for normal \( \A \), because then the singular values are the moduli of the eigenvalues and \( \A^2 \) has eigenvalues \( \lambda_i^2 \).)
+(c) Incorrect, with the same \( \N \): \( \N^2 = \O \) has both singular values \( 0 \), while \( \sigma_1(\N)^2 = 1 \). (It is correct for \( \A \succeq \O \), and more generally for normal \( \A \), because then the singular values are the moduli of the eigenvalues and \( \A^2 \) has eigenvalues \( \lambda_i^2 \).)
 
 (d) Correct. If \( \A \in M_n(F) \) then, by @thm-svd, the number of non-zero singular values is \( \rank\A \), and \( \A \) is invertible exactly when \( \rank\A = n \) (@thm-invertible-tfae-det (d)). A non-square matrix is never invertible.
 :::

@@ -45,7 +45,7 @@ Check that each of the following is a group, and decide which are abelian: \( (\
 Now non-examples, each a minimal change of an example. Replace addition on \( \nZ \) by multiplication. The operation still lands in \( \nZ \), it is associative, and \( 1 \) is an identity. But (G3) fails: there is no integer \( b \) with \( 2b = 1 \). So \( (\nZ, \cdot) \) is **not** a group. Similarly, replace \( \GL_n(F) \) by all of \( M_n(F) \) under multiplication: (G1) and (G2) still hold with \( \I_n \), but the zero matrix has no inverse, so (G3) fails. Keep \( \nN \) under \( + \): the identity \( 0 \) is there, but \( 1 \) has no inverse in \( \nN \).
 
 ::: {.warning}
-**The operation must land in the set.** \( \GL_n(F) \) under matrix **addition** is not a group: \( \I_n \) and \( -\I_n \) are invertible, but \( \I_n + (-\I_n) = 0 \) is not, so addition is not even a binary operation on \( \GL_n(F) \). Before checking (G1)–(G3), check that combining two elements of the set gives an element of the set.
+**The operation must land in the set.** \( \GL_n(F) \) under matrix **addition** is not a group: \( \I_n \) and \( -\I_n \) are invertible, but \( \I_n + (-\I_n) = \O \) is not, so addition is not even a binary operation on \( \GL_n(F) \). Before checking (G1)–(G3), check that combining two elements of the set gives an element of the set.
 :::
 
 The rules we proved separately for fields and for matrices follow from the axioms alone. It is worth proving them once:

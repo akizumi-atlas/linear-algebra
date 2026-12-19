@@ -496,7 +496,7 @@ In the language of this section, the lemma says that among non-negative vectors 
 ::: {#cor-hadamard-from-majorization}
 [Hadamard's Inequality, Second Proof]
 
-Let \( F = \nR \) or \( F = \nC \), and let \( \A \in M_n(F) \) with \( \A \succeq 0 \). Then
+Let \( F = \nR \) or \( F = \nC \), and let \( \A \in M_n(F) \) with \( \A \succeq \O \). Then
 \[
 \det \A \le a_{11}a_{22}\cdots a_{nn} ,
 \]
@@ -512,9 +512,9 @@ Suppose first that every diagonal entry equals \( 1 \). Then \( \tr\A = n \), so
 ::: {.proof}
 Each \( a_{ii} = \inner{\A\cvec{e}_i}{\cvec{e}_i} \ge 0 \) by @def-positive-semidefinite, and each \( \lambda_i(\A) \ge 0 \) by @thm-psd-characterizations (b).
 
-*Case 1: some \( a_{ii} = 0 \).* The right-hand side is \( 0 \). Suppose \( \det \A \ne 0 \). By @thm-trace-det-eigenvalues, \( \det \A = \prod_j \lambda_j(\A) \), so every \( \lambda_j(\A) \) is non-zero, hence positive. By @thm-pd-characterizations (b), \( \A \succ 0 \), so \( a_{ii} = \inner{\A\cvec{e}_i}{\cvec{e}_i} > 0 \), a contradiction. Hence \( \det \A = 0 \), and the inequality holds with equality, as the statement says it should when some \( a_{ii} = 0 \).
+*Case 1: some \( a_{ii} = 0 \).* The right-hand side is \( 0 \). Suppose \( \det \A \ne 0 \). By @thm-trace-det-eigenvalues, \( \det \A = \prod_j \lambda_j(\A) \), so every \( \lambda_j(\A) \) is non-zero, hence positive. By @thm-pd-characterizations (b), \( \A \succ \O \), so \( a_{ii} = \inner{\A\cvec{e}_i}{\cvec{e}_i} > 0 \), a contradiction. Hence \( \det \A = 0 \), and the inequality holds with equality, as the statement says it should when some \( a_{ii} = 0 \).
 
-*Case 2: every \( a_{ii} > 0 \).* Let \( \S = \diag(a_{11}^{-1/2}, \dots, a_{nn}^{-1/2}) \), a real diagonal matrix with non-zero diagonal, so \( \S^{*} = \S \) and \( \S \) is invertible. Put \( \B = \S^{*}\A\S = \S\A\S \). By @prp-congruence-positivity (a), \( \B \succeq 0 \). Its entries are \( b_{ij} = a_{ij}/\sqrt{a_{ii}a_{jj}} \), so \( b_{ii} = 1 \) for every \( i \), and \( \tr\B = n \). By @thm-trace-det-eigenvalues,
+*Case 2: every \( a_{ii} > 0 \).* Let \( \S = \diag(a_{11}^{-1/2}, \dots, a_{nn}^{-1/2}) \), a real diagonal matrix with non-zero diagonal, so \( \S^{*} = \S \) and \( \S \) is invertible. Put \( \B = \S^{*}\A\S = \S\A\S \). By @prp-congruence-positivity (a), \( \B \succeq \O \). Its entries are \( b_{ij} = a_{ij}/\sqrt{a_{ii}a_{jj}} \), so \( b_{ii} = 1 \) for every \( i \), and \( \tr\B = n \). By @thm-trace-det-eigenvalues,
 \[
 \lambda_1(\B) + \dots + \lambda_n(\B) = n .
 \]
@@ -631,7 +631,7 @@ Three distinct eigenvalues of a \( 3 \times 3 \) matrix account for the whole sp
 
 (b) \( \cvec{d}(\A) = (3, 4, 7) \), and \( \cvec{d}(\A)^{\downarrow} = (7, 4, 3) \). (M1): at \( k = 1 \), \( 7 \le 8 \); at \( k = 2 \), \( 7 + 4 = 11 \le 13 = 8 + 5 \). (M2): \( 3 + 4 + 7 = 14 = 8 + 5 + 1 \). Hence \( \cvec{d}(\A) \prec \cvec{\lambda}(\A) \), as @thm-schur-majorization requires.
 
-(c) All eigenvalues are positive, so \( \A \succ 0 \) by @thm-pd-characterizations (b), and @cor-hadamard-from-majorization applies. By @thm-trace-det-eigenvalues, \( \det \A = 8 \cdot 5 \cdot 1 = 40 \), while \( a_{11}a_{22}a_{33} = 3 \cdot 4 \cdot 7 = 84 \). Hence \( 40 \le 84 \). The inequality is strict, as it must be, since \( \A \) is not diagonal and no diagonal entry is \( 0 \).
+(c) All eigenvalues are positive, so \( \A \succ \O \) by @thm-pd-characterizations (b), and @cor-hadamard-from-majorization applies. By @thm-trace-det-eigenvalues, \( \det \A = 8 \cdot 5 \cdot 1 = 40 \), while \( a_{11}a_{22}a_{33} = 3 \cdot 4 \cdot 7 = 84 \). Hence \( 40 \le 84 \). The inequality is strict, as it must be, since \( \A \) is not diagonal and no diagonal entry is \( 0 \).
 :::
 
 :::: {#exr-majorization-and-schur-b3}
@@ -695,7 +695,7 @@ x^{\downarrow}_n &= \sum_{i=1}^{n} x_i - \sum_{i=1}^{n-1} x^{\downarrow}_i \\
 :::: {#exr-majorization-and-schur-c2}
 [C2: A weaker determinant bound]
 
-Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
+Let \( \A \in M_n(F) \) with \( \A \succeq \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \det \A \le \bigl(\tfrac1n\tr \A\bigr)^{n} \), with equality if and only if \( \A = c\I \) for some real \( c \ge 0 \).
@@ -717,7 +717,7 @@ Equality holds if and only if all \( \lambda_i(\A) \) equal a common value \( c 
 
 (b) The \( a_{ii} \) are non-negative (as in the proof of @cor-hadamard-from-majorization) and add up to \( \tr \A \). So @lem-am-gm gives \( \prod_i a_{ii} \le (\tfrac1n\tr\A)^{n} \). Combined with @cor-hadamard-from-majorization, this gives \( \det \A \le \prod_i a_{ii} \le (\tfrac1n\tr\A)^n \), so the Hadamard bound always sits between \( \det \A \) and the bound of (a). The bound in (a) sees only the total of the diagonal, while Hadamard's bound sees each entry, and so it is never worse.
 
-(c) Check the eigenvectors: \( \A(1,2,3) = (2 + 6,\ 10 + 6,\ 2 + 4 + 18) = (8, 16, 24) \); \( \A(1,-2,1) = (2 + 2,\ -10 + 2,\ 2 - 4 + 6) = (4, -8, 4) \); \( \A(-4,-1,2) = (-8 + 4,\ -5 + 4,\ -8 - 2 + 12) = (-4, -1, 2) \). So \( \cvec{\lambda}(\A) = (8, 4, 1) \), and \( \A \succ 0 \). Then
+(c) Check the eigenvectors: \( \A(1,2,3) = (2 + 6,\ 10 + 6,\ 2 + 4 + 18) = (8, 16, 24) \); \( \A(1,-2,1) = (2 + 2,\ -10 + 2,\ 2 - 4 + 6) = (4, -8, 4) \); \( \A(-4,-1,2) = (-8 + 4,\ -5 + 4,\ -8 - 2 + 12) = (-4, -1, 2) \). So \( \cvec{\lambda}(\A) = (8, 4, 1) \), and \( \A \succ \O \). Then
 \[
 \begin{aligned}
 \det \A &= 8 \cdot 4 \cdot 1 = 32, \qquad a_{11}a_{22}a_{33} = 2 \cdot 5 \cdot 6 = 60, \\

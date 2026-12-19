@@ -130,7 +130,7 @@ Let \( \A \) be Hermitian \( n \times n \) and let \( \B \) be its compression t
 :::
 
 ::: {.solution}
-The case \( i = k \) of the lower bound: \( \lambda_k(\B) \ge \lambda_{k+n-k}(\A) = \lambda_n(\A) \). If \( \A \succeq 0 \) then \( \lambda_n(\A) \ge 0 \) by @thm-psd-characterizations (b), so every eigenvalue of \( \B \) is \( \ge 0 \), and \( \B \) is Hermitian, so \( \B \succeq 0 \) by the same theorem. (A direct proof is also one line: \( \inner{\B\cvec{y}}{\cvec{y}} = \inner{\A\Q\cvec{y}}{\Q\cvec{y}} \ge 0 \). The point of the check is to locate the statement inside the interlacing.)
+The case \( i = k \) of the lower bound: \( \lambda_k(\B) \ge \lambda_{k+n-k}(\A) = \lambda_n(\A) \). If \( \A \succeq \O \) then \( \lambda_n(\A) \ge 0 \) by @thm-psd-characterizations (b), so every eigenvalue of \( \B \) is \( \ge 0 \), and \( \B \) is Hermitian, so \( \B \succeq \O \) by the same theorem. (A direct proof is also one line: \( \inner{\B\cvec{y}}{\cvec{y}} = \inner{\A\Q\cvec{y}}{\Q\cvec{y}} \ge 0 \). The point of the check is to locate the statement inside the interlacing.)
 :::
 
 ## The top eigenvalues, summed
@@ -446,7 +446,7 @@ Let \( \A, \B \in M_n(F) \) be Hermitian.
 ::::
 
 ::: {.solution}
-(a) Let \( \Q^{*}\Q = \I_k \) with columns \( \cvec{q}_1, \dots, \cvec{q}_k \). Since \( \A - \B \succeq 0 \), clause (P2) of @def-positive-semidefinite gives \( \inner{(\A-\B)\cvec{q}_i}{\cvec{q}_i} \ge 0 \) for each \( i \), that is, \( \inner{\A\cvec{q}_i}{\cvec{q}_i} \ge \inner{\B\cvec{q}_i}{\cvec{q}_i} \). Summing over \( i \),
+(a) Let \( \Q^{*}\Q = \I_k \) with columns \( \cvec{q}_1, \dots, \cvec{q}_k \). Since \( \A - \B \succeq \O \), clause (P2) of @def-positive-semidefinite gives \( \inner{(\A-\B)\cvec{q}_i}{\cvec{q}_i} \ge 0 \) for each \( i \), that is, \( \inner{\A\cvec{q}_i}{\cvec{q}_i} \ge \inner{\B\cvec{q}_i}{\cvec{q}_i} \). Summing over \( i \),
 \[
 \tr(\Q^{*}\A\Q) \ \ge\ \tr(\Q^{*}\B\Q) .
 \]
@@ -456,7 +456,7 @@ Now take \( \Q \) to be a maximizer for \( \B \) in @thm-ky-fan. Then
 \]
 the last step because \( \Q \) is one competitor in the maximization for \( \A \).
 
-(b) Take \( \A = \diag(2, 0) \) and \( \B = \diag(1, 1) \). The partial sums are \( 2 \ge 1 \) for \( k = 1 \) and \( 2 \ge 2 \) for \( k = 2 \). But \( \A - \B = \diag(1, -1) \) has a negative eigenvalue, so \( \A - \B \not\succeq 0 \) by @thm-psd-characterizations (b), and \( \A \not\succeq \B \). Concretely, \( \inner{(\A-\B)\cvec{e}_2}{\cvec{e}_2} = -1 < 0 \).
+(b) Take \( \A = \diag(2, 0) \) and \( \B = \diag(1, 1) \). The partial sums are \( 2 \ge 1 \) for \( k = 1 \) and \( 2 \ge 2 \) for \( k = 2 \). But \( \A - \B = \diag(1, -1) \) has a negative eigenvalue, so \( \A - \B \not\succeq \O \) by @thm-psd-characterizations (b), and \( \A \not\succeq \B \). Concretely, \( \inner{(\A-\B)\cvec{e}_2}{\cvec{e}_2} = -1 < 0 \).
 :::
 
 :::: {#exr-poincare-and-ky-fan-c2}

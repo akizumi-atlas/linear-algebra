@@ -537,7 +537,7 @@ Let
   &= \cvec{0} .
 \end{aligned}
 \]
-Hence \( \M\cvec{m}_3 = -\M\cvec{m}_2 = \cvec{0} \) and \( \M\cvec{m}_4 = \M\cvec{m}_1 = \cvec{0} \), so \( \M^2 = 0 \). Also \( \im \M = \Span(\cvec{m}_1, \cvec{m}_2) \) by the relations among the columns, and \( \cvec{m}_1, \cvec{m}_2 \) are not proportional, so \( \rank \M = 2 \).
+Hence \( \M\cvec{m}_3 = -\M\cvec{m}_2 = \cvec{0} \) and \( \M\cvec{m}_4 = \M\cvec{m}_1 = \cvec{0} \), so \( \M^2 = \O \). Also \( \im \M = \Span(\cvec{m}_1, \cvec{m}_2) \) by the relations among the columns, and \( \cvec{m}_1, \cvec{m}_2 \) are not proportional, so \( \rank \M = 2 \).
 
 (b) \( r_0, r_1, r_2 = 4, 2, 0 \). Chains of length \( 1 \): \( r_0 - 2r_1 + r_2 = 4 - 4 + 0 = 0 \); of length \( 2 \): \( r_1 - 2r_2 + r_3 = 2 \). So the partition is \( (2, 2) \): two chains of length \( 2 \).
 
@@ -571,7 +571,7 @@ Let \( \A \in M_n(F) \) be nilpotent.
 ::::
 
 ::: {.solution}
-(a) \( (\A^{\tp})^{j} = (\A^{j})^{\tp} \) (@thm-transpose-properties), so \( (\A^{\tp})^{n} = (\A^n)^{\tp} = 0 \) by @prp-nilpotent-basic (a), and \( \A^{\tp} \) is nilpotent. A matrix and its transpose have the same rank (@thm-row-rank-equals-column-rank), so \( \rank(\A^{\tp})^j = \rank (\A^j)^{\tp} = \rank \A^j \).
+(a) \( (\A^{\tp})^{j} = (\A^{j})^{\tp} \) (@thm-transpose-properties), so \( (\A^{\tp})^{n} = (\A^n)^{\tp} = \O \) by @prp-nilpotent-basic (a), and \( \A^{\tp} \) is nilpotent. A matrix and its transpose have the same rank (@thm-row-rank-equals-column-rank), so \( \rank(\A^{\tp})^j = \rank (\A^j)^{\tp} = \rank \A^j \).
 
 (b) Both matrices are nilpotent with equal ranks of all powers, so @cor-nilpotent-similar-iff-ranks gives \( \A \sim \A^{\tp} \).
 

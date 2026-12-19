@@ -101,7 +101,7 @@ What is the polar decomposition of a unitary matrix? Of a positive semidefinite 
 :::
 
 ::: {.solution}
-If \( \A \) is unitary then \( \A^{*}\A = \I \), so \( \lvert\A\rvert = \I \) and \( \W = \A \): all rotation, no stretch. If \( \A \succeq 0 \) then \( \A^{*}\A = \A^2 \) and \( \A \) is itself a positive semidefinite square root of \( \A^2 \), so \( \lvert\A\rvert = \A \) by uniqueness (@thm-psd-square-root) and \( \W = \I \) whenever \( \A \) is invertible: all stretch, no rotation.
+If \( \A \) is unitary then \( \A^{*}\A = \I \), so \( \lvert\A\rvert = \I \) and \( \W = \A \): all rotation, no stretch. If \( \A \succeq \O \) then \( \A^{*}\A = \A^2 \) and \( \A \) is itself a positive semidefinite square root of \( \A^2 \), so \( \lvert\A\rvert = \A \) by uniqueness (@thm-psd-square-root) and \( \W = \I \) whenever \( \A \) is invertible: all stretch, no rotation.
 :::
 
 ## The nearest unitary matrix
@@ -186,7 +186,7 @@ Four steps, and the first two are the polar decomposition doing the work. ① Sy
 :::
 
 ::: {.proof}
-We prove the theorem for **invertible** \( \A \). Throughout, \( \A\tp = \A \), so \( \A^{*} = \conj{\A\tp} = \conj{\A} \). Write \( \M \coloneqq \A^{*}\A = \conj{\A}\A \) and \( \P \coloneqq \lvert\A\rvert = \M^{1/2} \). Since \( \A \) is invertible, so are \( \M \) and \( \P \), and \( \M \succ 0 \).
+We prove the theorem for **invertible** \( \A \). Throughout, \( \A\tp = \A \), so \( \A^{*} = \conj{\A\tp} = \conj{\A} \). Write \( \M \coloneqq \A^{*}\A = \conj{\A}\A \) and \( \P \coloneqq \lvert\A\rvert = \M^{1/2} \). Since \( \A \) is invertible, so are \( \M \) and \( \P \), and \( \M \succ \O \).
 
 **Step 1: \( \A\M = \conj{\M}\A \) and \( \A\P = \conj{\P}\A \).** For the first, \( \conj{\M} = \conj{\conj{\A}\A} = \A\conj{\A} \), so
 \[
@@ -248,7 +248,7 @@ Three observations. First, \( \B\tp = \B \): using \( (\conj{\V})\tp = \V^{*} \)
 \[
 \B\tp = (\conj{\V})\tp\,\A\tp\,(\V^{*})\tp = \V^{*}\A\conj{\V} = \B .
 \]
-Second, \( \B \succ 0 \): since \( \A = \W\P = \V\V\tp\P \) and \( \V^{*}\V = \I \),
+Second, \( \B \succ \O \): since \( \A = \W\P = \V\V\tp\P \) and \( \V^{*}\V = \I \),
 \[
 \B = \V^{*}\V\V\tp\P\conj{\V} = \V\tp\P\conj{\V} = (\conj{\V})^{*}\,\P\,(\conj{\V}) ,
 \]
@@ -404,7 +404,7 @@ No real \( \U \) works: a real \( \U \) with \( \U^{*}\U = \I \) is orthogonal, 
 Let \( \A \in M_n(\nC) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Suppose \( \A = \Q\P \) with \( \Q \) unitary and \( \P \succeq 0 \). Prove that \( \P = \lvert\A\rvert \). (Invertibility is **not** assumed.)
+1. Suppose \( \A = \Q\P \) with \( \Q \) unitary and \( \P \succeq \O \). Prove that \( \P = \lvert\A\rvert \). (Invertibility is **not** assumed.)
 2. Deduce that \( \A \) is unitary if and only if \( \lvert\A\rvert = \I \).
 :::
 :::
@@ -412,7 +412,7 @@ Let \( \A \in M_n(\nC) \).
 ::: {.solution}
 (a) From \( \A = \Q\P \) we get \( \A^{*}\A = \P^{*}\Q^{*}\Q\P = \P^{*}\P = \P^2 \), using \( \Q^{*}\Q = \I \) and \( \P^{*} = \P \). So \( \P \) is a positive semidefinite square root of \( \A^{*}\A \). Such a square root is unique (@thm-psd-square-root), and \( \lvert\A\rvert \) is one by definition (@def-matrix-absolute-value). Hence \( \P = \lvert\A\rvert \).
 
-(b) \( (\imp) \) If \( \A \) is unitary then \( \A^{*}\A = \I \), and \( \I \succeq 0 \) with \( \I^2 = \I \), so \( \lvert\A\rvert = \I \) by uniqueness. \( (\impby) \) If \( \lvert\A\rvert = \I \) then \( \A^{*}\A = \lvert\A\rvert^2 = \I \), which for a square matrix says \( \A \) is unitary (@def-unitary-orthogonal).
+(b) \( (\imp) \) If \( \A \) is unitary then \( \A^{*}\A = \I \), and \( \I \succeq \O \) with \( \I^2 = \I \), so \( \lvert\A\rvert = \I \) by uniqueness. \( (\impby) \) If \( \lvert\A\rvert = \I \) then \( \A^{*}\A = \lvert\A\rvert^2 = \I \), which for a square matrix says \( \A \) is unitary (@def-unitary-orthogonal).
 :::
 
 ::: {#exr-polar-decomposition-c2}
@@ -458,7 +458,7 @@ Let \( \A \in M_n(\nC) \) be symmetric and invertible.
 \]
 using \( (\vSigma^{1/2})\tp = \vSigma^{1/2} \) and \( (\U\tp)\tp = \U \).
 
-(b) Over \( \nR \), if \( \A = \B\tp\B \) with \( \B \in M_n(\nR) \) then \( \cvec{x}\tp\A\cvec{x} = \norm{\B\cvec{x}}^2 \ge 0 \) for every \( \cvec{x} \), so \( \A \succeq 0 \), and \( \A \succ 0 \) when \( \B \) is invertible. So no real \( \A \) with a negative eigenvalue is of this form: for \( n = 1 \), \( \A = (-1) \) is symmetric and invertible but \( b^2 = -1 \) has no real solution.
+(b) Over \( \nR \), if \( \A = \B\tp\B \) with \( \B \in M_n(\nR) \) then \( \cvec{x}\tp\A\cvec{x} = \norm{\B\cvec{x}}^2 \ge 0 \) for every \( \cvec{x} \), so \( \A \succeq \O \), and \( \A \succ \O \) when \( \B \) is invertible. So no real \( \A \) with a negative eigenvalue is of this form: for \( n = 1 \), \( \A = (-1) \) is symmetric and invertible but \( b^2 = -1 \) has no real solution.
 
 (c) The factor \( \B \) produced in (a) is complex, and over \( \nC \) the quantity \( \cvec{x}\tp\A\cvec{x} \) is not a sum of squared lengths — the transpose carries no conjugation, so \( \B\tp\B \) says nothing about positivity. Indeed \( b = i \) solves \( b^2 = -1 \).
 :::

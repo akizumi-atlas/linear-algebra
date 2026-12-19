@@ -64,7 +64,7 @@ For (a) there is nothing to do but write down the eigenvalue equation: an eigenv
 ::: {.proof}
 (a) Let \( \lambda \in \spec(\A) \) and let \( \cvec{x} \ne \cvec{0} \) with \( \A\cvec{x} = \lambda\cvec{x} \). Then \( \norm{\A\cvec{x}} = \lvert\lambda\rvert\,\norm{\cvec{x}} \) by homogeneity, while \( \norm{\A\cvec{x}} \le \norm{\A}\norm{\cvec{x}} \) by @thm-operator-norm-properties (a). Since \( \cvec{x} \ne \cvec{0} \) we have \( \norm{\cvec{x}} > 0 \) and may divide, giving \( \lvert\lambda\rvert \le \norm{\A} \). This holds for every eigenvalue, so it holds for the largest modulus.
 
-(b) Let \( \lambda \) and \( \cvec{x} \) be as above, and let \( \X \in M_n(\nC) \) be the matrix all of whose \( n \) columns equal \( \cvec{x} \). Then \( \X \ne 0 \), so \( \norm{\X} > 0 \). Computing column by column, \( \A\X \) has every column equal to \( \A\cvec{x} = \lambda\cvec{x} \), that is,
+(b) Let \( \lambda \) and \( \cvec{x} \) be as above, and let \( \X \in M_n(\nC) \) be the matrix all of whose \( n \) columns equal \( \cvec{x} \). Then \( \X \ne \O \), so \( \norm{\X} > 0 \). Computing column by column, \( \A\X \) has every column equal to \( \A\cvec{x} = \lambda\cvec{x} \), that is,
 
 \[
 \A\X = \lambda\X .
@@ -107,11 +107,11 @@ The bound \( \rho(\A) \le \norm{\A}_2 = \sigma_1(\A) \) is the same crude inequa
 ::: {#exm-cheap-spectral-bound}
 [Bounding a spectrum without finding it]
 
-Let \( \A = \tfrac{1}{10}\begin{pmatrix} 2 & 5 & 1 \\ 3 & 1 & 4 \\ 1 & 2 & 5 \end{pmatrix} \). Show that \( \rho(\A) \le \tfrac45 \), and hence that \( \A^{m} \to 0 \).
+Let \( \A = \tfrac{1}{10}\begin{pmatrix} 2 & 5 & 1 \\ 3 & 1 & 4 \\ 1 & 2 & 5 \end{pmatrix} \). Show that \( \rho(\A) \le \tfrac45 \), and hence that \( \A^{m} \to \O \).
 :::
 
 ::: {.solution}
-Every row of \( \A \) sums to \( \tfrac{8}{10} = \tfrac45 \), so \( \norm{\A}_{\infty} = \tfrac45 \) by @thm-operator-norm-formulas (b), and \( \rho(\A) \le \tfrac45 \) by @cor-spectral-radius-row-column-bound. Since \( \tfrac45 < 1 \), every eigenvalue has modulus less than \( 1 \) and \( \A^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero. No characteristic polynomial was computed.
+Every row of \( \A \) sums to \( \tfrac{8}{10} = \tfrac45 \), so \( \norm{\A}_{\infty} = \tfrac45 \) by @thm-operator-norm-formulas (b), and \( \rho(\A) \le \tfrac45 \) by @cor-spectral-radius-row-column-bound. Since \( \tfrac45 < 1 \), every eigenvalue has modulus less than \( 1 \) and \( \A^{m} \to \O \) by @thm-matrix-powers-converge-to-zero. No characteristic polynomial was computed.
 
 The column sums are \( \tfrac{6}{10} \), \( \tfrac{8}{10} \) and \( 1 \), so \( \norm{\A}_1 = 1 \) and the column bound gives nothing. It is worth computing both and keeping the smaller. In fact \( \rho(\A) = \tfrac45 \) exactly, because the constant row sums make \( \cvec{1} \) an eigenvector with eigenvalue \( \tfrac45 \), so the row bound here is attained.
 :::
@@ -224,7 +224,7 @@ By @thm-spectral-radius-le-norm (b) applied to \( \A^{k} \), \( \rho(\A)^{k} = \
 \rho(\B) = \frac{\rho(\A)}{\rho(\A) + \varepsilon} < 1 .
 \]
 
-By @thm-matrix-powers-converge-to-zero, \( \B^{k} \to 0 \) entrywise. Entrywise convergence of matrices is convergence in **every** norm on \( M_n(\nC) \), by @cor-entrywise-convergence-is-the-convergence, so \( \norm{\B^{k}} \to 0 \). A real sequence tending to \( 0 \) is eventually below \( 1 \): there is \( K \) with \( \norm{\B^{k}} \le 1 \) for all \( k \ge K \). Since \( \B^{k} = s^{-k}\A^{k} \), homogeneity gives \( \norm{\A^{k}} \le s^{k} \), that is,
+By @thm-matrix-powers-converge-to-zero, \( \B^{k} \to \O \) entrywise. Entrywise convergence of matrices is convergence in **every** norm on \( M_n(\nC) \), by @cor-entrywise-convergence-is-the-convergence, so \( \norm{\B^{k}} \to 0 \). A real sequence tending to \( 0 \) is eventually below \( 1 \): there is \( K \) with \( \norm{\B^{k}} \le 1 \) for all \( k \ge K \). Since \( \B^{k} = s^{-k}\A^{k} \), homogeneity gives \( \norm{\A^{k}} \le s^{k} \), that is,
 
 \[
 \norm{\A^{k}}^{1/k} \le \rho(\A) + \varepsilon \qquad (k \ge K) .
@@ -276,7 +276,7 @@ At \( k = 1 \) this is \( 10.5 \), which overestimates \( \rho(\A) = \tfrac12 \)
 Let \( \A \in M_n(\nC) \) and let \( \norm{\cdot} \) be any matrix norm on \( M_n(\nC) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A^{k} \to 0 \) if and only if \( \rho(\A) < 1 \), and this holds if and only if \( \norm{\A^{k}} \to 0 \).
+1. \( \A^{k} \to \O \) if and only if \( \rho(\A) < 1 \), and this holds if and only if \( \norm{\A^{k}} \to 0 \).
 2. If \( \rho(\A) < 1 \), then for every \( q \) with \( \rho(\A) < q < 1 \) there is a constant \( C \ge 1 \), depending on \( \A \), on \( q \) and on the norm, such that \( \norm{\A^{k}} \le C\,q^{k} \) for **every** \( k \ge 0 \).
 :::
 :::
@@ -297,7 +297,7 @@ Part (a) is @thm-matrix-powers-converge-to-zero translated into norms by @cor-en
 This proves the corollary.
 :::
 
-It is worth being exact about the accounting. Part (a) is **not** new. Chapter 10 §10 proved that \( \A^{m} \to 0 \) if and only if every eigenvalue has modulus less than \( 1 \), and it proved it with the Jordan form and no norms whatsoever; all that has happened here is that the conclusion has been restated in a language where "small" is a number. What is new is part (b): a **rate**. Chapter 10 could say that the powers die; it could not say how fast, because it had nothing to measure a matrix with. Now every decaying matrix comes with a geometric envelope \( Cq^{k} \) for every \( q \) above its spectral radius, and that envelope is what later sections integrate, sum and differentiate.
+It is worth being exact about the accounting. Part (a) is **not** new. Chapter 10 §10 proved that \( \A^{m} \to \O \) if and only if every eigenvalue has modulus less than \( 1 \), and it proved it with the Jordan form and no norms whatsoever; all that has happened here is that the conclusion has been restated in a language where "small" is a number. What is new is part (b): a **rate**. Chapter 10 could say that the powers die; it could not say how fast, because it had nothing to measure a matrix with. Now every decaying matrix comes with a geometric envelope \( Cq^{k} \) for every \( q \) above its spectral radius, and that envelope is what later sections integrate, sum and differentiate.
 
 Two honest limitations of the envelope deserve saying out loud.
 
@@ -332,7 +332,7 @@ For normal \( \A \), among others. If \( \A \) is normal then so is \( \A^{k} \)
 2. State @thm-spectral-radius-le-norm and @thm-gelfand.
 3. Determine whether the following statement is correct, and justify your answer: \( \rho \) is a matrix norm on \( M_n(\nC) \).
 4. Determine whether the following statement is correct, and justify your answer: if \( \rho(\A) < 1 \) then \( \norm{\A}_2 < 1 \).
-5. Chapter 10 §10 already proved that \( \A^{m} \to 0 \) exactly when \( \rho(\A) < 1 \). What does @cor-powers-converge-iff-rho-lt-one add to that?
+5. Chapter 10 §10 already proved that \( \A^{m} \to \O \) exactly when \( \rho(\A) < 1 \). What does @cor-powers-converge-iff-rho-lt-one add to that?
 :::
 ::::
 
@@ -384,7 +384,7 @@ For even \( k = 2l \), \( \norm{\A^{k}}_{\infty}^{1/k} = (2^{-l})^{1/(2l)} = 2^{
 :::: {#exr-spectral-radius-b3}
 [B3: Deciding convergence without eigenvalues]
 
-For each matrix, decide whether \( \A^{m} \to 0 \), using only @cor-spectral-radius-row-column-bound and @thm-matrix-powers-converge-to-zero.
+For each matrix, decide whether \( \A^{m} \to \O \), using only @cor-spectral-radius-row-column-bound and @thm-matrix-powers-converge-to-zero.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A = \tfrac{1}{4}\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 2 & 0 & 1 \end{pmatrix} \).
@@ -393,7 +393,7 @@ For each matrix, decide whether \( \A^{m} \to 0 \), using only @cor-spectral-rad
 ::::
 
 ::: {.solution}
-(a) The absolute row sums are \( \tfrac34 \), \( \tfrac12 \) and \( \tfrac34 \), so \( \norm{\A}_{\infty} = \tfrac34 \) and \( \rho(\A) \le \tfrac34 < 1 \). By @thm-matrix-powers-converge-to-zero, \( \A^{m} \to 0 \).
+(a) The absolute row sums are \( \tfrac34 \), \( \tfrac12 \) and \( \tfrac34 \), so \( \norm{\A}_{\infty} = \tfrac34 \) and \( \rho(\A) \le \tfrac34 < 1 \). By @thm-matrix-powers-converge-to-zero, \( \A^{m} \to \O \).
 
 (b) Here the row sums are \( \tfrac72 \) and \( 2 \) and the column sums are \( \tfrac12 \) and \( 5 \), so the bounds give only \( \rho(\A) \le \tfrac72 \) and decide nothing. But the bound is an upper bound, and here the matrix is triangular, so the eigenvalues are visible: \( \tfrac12 \) and \( 2 \), giving \( \rho(\A) = 2 > 1 \). By @thm-matrix-powers-converge-to-zero the powers do **not** tend to \( 0 \). The moral is that @cor-spectral-radius-row-column-bound can only ever certify convergence, never rule it out.
 :::
@@ -406,18 +406,18 @@ For each matrix, decide whether \( \A^{m} \to 0 \), using only @cor-spectral-rad
 Let \( \A \in M_n(\nC) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that if \( \norm{\A} < 1 \) for **some** matrix norm, then \( \A^{k} \to 0 \).
-2. Give a matrix with \( \A^{k} \to 0 \) and \( \norm{\A}_2 > 1 \), so that the converse of (a) fails for a fixed norm.
+1. Prove that if \( \norm{\A} < 1 \) for **some** matrix norm, then \( \A^{k} \to \O \).
+2. Give a matrix with \( \A^{k} \to \O \) and \( \norm{\A}_2 > 1 \), so that the converse of (a) fails for a fixed norm.
 3. Prove that the converse of (a) nevertheless holds if the norm is allowed to depend on \( \A \).
 :::
 ::::
 
 ::: {.solution}
-(a) Submultiplicativity gives \( \norm{\A^{k}} \le \norm{\A}^{k} \) by induction on \( k \). With \( r = \norm{\A} < 1 \) the right-hand side tends to \( 0 \), so \( \norm{\A^{k}} \to 0 \), and by @cor-entrywise-convergence-is-the-convergence this is the same as \( \A^{k} \to 0 \) entrywise.
+(a) Submultiplicativity gives \( \norm{\A^{k}} \le \norm{\A}^{k} \) by induction on \( k \). With \( r = \norm{\A} < 1 \) the right-hand side tends to \( 0 \), so \( \norm{\A^{k}} \to 0 \), and by @cor-entrywise-convergence-is-the-convergence this is the same as \( \A^{k} \to \O \) entrywise.
 
 (b) \( \A = \begin{psmallmatrix} 0 & 10 \\ 0 & 0\end{psmallmatrix} \) satisfies \( \A^2 = \O \), so certainly \( \A^{k} \to \O \); but \( \norm{\A}_2 = 10 > 1 \). The same happens for \( \begin{psmallmatrix} 1/2 & 10 \\ 0 & 1/2\end{psmallmatrix} \), which is not even nilpotent.
 
-(c) Suppose \( \A^{k} \to 0 \). By @thm-matrix-powers-converge-to-zero, \( \rho(\A) < 1 \). Apply @thm-norm-close-to-spectral-radius with \( \varepsilon = \tfrac12(1 - \rho(\A)) > 0 \): it produces an induced matrix norm \( \norm{\cdot}_t \) with
+(c) Suppose \( \A^{k} \to \O \). By @thm-matrix-powers-converge-to-zero, \( \rho(\A) < 1 \). Apply @thm-norm-close-to-spectral-radius with \( \varepsilon = \tfrac12(1 - \rho(\A)) > 0 \): it produces an induced matrix norm \( \norm{\cdot}_t \) with
 
 \[
 \norm{\A}_t \le \rho(\A) + \varepsilon = \tfrac12\bigl(1 + \rho(\A)\bigr) < 1 .

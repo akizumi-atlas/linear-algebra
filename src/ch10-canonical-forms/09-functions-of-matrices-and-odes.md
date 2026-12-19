@@ -619,11 +619,11 @@ Let \( \A \in M_n(\nC) \). Prove that the following are equivalent:
 ::::
 
 ::: {.solution}
-(ii) \( \imp \) (i). By @thm-linear-ode-solution every solution is \( \cvec{x}(t) = e^{t\A}\cvec{x}_0 \), so it suffices to show \( e^{t\A} \to 0 \) entrywise. Write \( \A = \P \J \P^{-1} \) with \( \J = \bigoplus_i \J_{k_i}(\lambda_i) \) (@thm-jordan-canonical-form). Each entry of \( e^{t\A} = \P e^{t\J}\P^{-1} \) is a fixed linear combination of entries of \( e^{t\J} \), so by (A3) it is enough that \( e^{t\J} \to 0 \). By @cor-exponential-of-jordan-block, the non-zero entries of \( e^{t\J_k(\lambda)} \) are
+(ii) \( \imp \) (i). By @thm-linear-ode-solution every solution is \( \cvec{x}(t) = e^{t\A}\cvec{x}_0 \), so it suffices to show \( e^{t\A} \to \O \) entrywise. Write \( \A = \P \J \P^{-1} \) with \( \J = \bigoplus_i \J_{k_i}(\lambda_i) \) (@thm-jordan-canonical-form). Each entry of \( e^{t\A} = \P e^{t\J}\P^{-1} \) is a fixed linear combination of entries of \( e^{t\J} \), so by (A3) it is enough that \( e^{t\J} \to \O \). By @cor-exponential-of-jordan-block, the non-zero entries of \( e^{t\J_k(\lambda)} \) are
 \[
 \frac{t^{j}e^{\lambda t}}{j!} \qquad (0 \le j \le k-1).
 \]
-Writing \( \lambda = c + i\omega \) with \( c = \operatorname{Re}\lambda < 0 \), we get \( |t^{j}e^{\lambda t}| = t^{j}e^{ct}|e^{i\omega t}| = t^{j}e^{ct} \) for \( t \ge 0 \), since \( |e^{i\omega t}| = |\cos\omega t + i\sin\omega t| = 1 \) by (A1). By (A5) this tends to \( 0 \), and a complex sequence tends to \( 0 \) exactly when its moduli do. Hence \( e^{t\J} \to 0 \).
+Writing \( \lambda = c + i\omega \) with \( c = \operatorname{Re}\lambda < 0 \), we get \( |t^{j}e^{\lambda t}| = t^{j}e^{ct}|e^{i\omega t}| = t^{j}e^{ct} \) for \( t \ge 0 \), since \( |e^{i\omega t}| = |\cos\omega t + i\sin\omega t| = 1 \) by (A1). By (A5) this tends to \( 0 \), and a complex sequence tends to \( 0 \) exactly when its moduli do. Hence \( e^{t\J} \to \O \).
 
 (i) \( \imp \) (ii). Suppose some eigenvalue \( \lambda \) has \( \operatorname{Re}\lambda = c \ge 0 \), and let \( \cvec{v} \ne \cvec{0} \) be an eigenvector. Then \( \cvec{x}(t) = e^{\lambda t}\cvec{v} \) is a solution: it is differentiable with \( \cvec{x}'(t) = \lambda e^{\lambda t}\cvec{v} = e^{\lambda t}\A\cvec{v} = \A\cvec{x}(t) \), and \( \cvec{x}(0) = \cvec{v} \). Pick a coordinate with \( v_r \ne 0 \); then
 \[

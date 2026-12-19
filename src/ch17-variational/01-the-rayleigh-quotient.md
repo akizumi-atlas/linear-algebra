@@ -322,7 +322,7 @@ The value does not: it is \( \lambda_k(\A) \), a number attached to \( \A \) alo
 
 The cost is not merely aesthetic. The whole point of turning an eigenvalue into an optimization is to compare the eigenvalues of **different** matrices: to say that \( \A \succeq \B \) forces \( \lambda_i(\A) \ge \lambda_i(\B) \), or that perturbing \( \A \) moves \( \lambda_i \) only a little. A comparison needs the two optimizations to run over the *same* set. Deflation gives \( \lambda_i(\A) \) as a maximum over the orthogonal complement of \( \A \)'s top eigenvectors, and \( \lambda_i(\B) \) as a maximum over the orthogonal complement of \( \B \)'s top eigenvectors, and those two subspaces have nothing to do with each other. Nothing can be concluded.
 
-Chapter 13 §12 promised that "Chapter 17 characterizes the eigenvalues of a Hermitian matrix as maxima and minima of \( \inner{\A\cvec{x}}{\cvec{x}} \) — at which point the test becomes the theory". @prp-rayleigh-basic and @prp-rayleigh-deflation are the first installment of that, and they show that the promise can be kept. The test has already become a statement about a single number: \( \A \succ 0 \) exactly when \( \lambda_n(\A) = \min_{\cvec{x}\ne\cvec{0}}R_{\A}(\cvec{x}) \) is positive, and \( \A \succeq 0 \) exactly when it is non-negative, which is the eigenvalue criterion of @thm-pd-characterizations and @thm-psd-characterizations read through @prp-rayleigh-basic. The rest of it is the removal of the eigenvectors from the statement, which §02 achieves by a device that looks extravagant and is exactly right: keep the maximum over a subspace, but let the subspace vary over **all** subspaces of the appropriate dimension, and take the minimum of what comes out.
+Chapter 13 §12 promised that "Chapter 17 characterizes the eigenvalues of a Hermitian matrix as maxima and minima of \( \inner{\A\cvec{x}}{\cvec{x}} \) — at which point the test becomes the theory". @prp-rayleigh-basic and @prp-rayleigh-deflation are the first installment of that, and they show that the promise can be kept. The test has already become a statement about a single number: \( \A \succ \O \) exactly when \( \lambda_n(\A) = \min_{\cvec{x}\ne\cvec{0}}R_{\A}(\cvec{x}) \) is positive, and \( \A \succeq \O \) exactly when it is non-negative, which is the eigenvalue criterion of @thm-pd-characterizations and @thm-psd-characterizations read through @prp-rayleigh-basic. The rest of it is the removal of the eigenvectors from the statement, which §02 achieves by a device that looks extravagant and is exactly right: keep the maximum over a subspace, but let the subspace vary over **all** subspaces of the appropriate dimension, and take the minimum of what comes out.
 
 ## Exercises
 
@@ -504,7 +504,7 @@ so that \( \M = \A + \B \) with \( \A^{*} = \A \) and \( \B^{*} = -\B \).
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \operatorname{Re}\inner{\M\cvec{x}}{\cvec{x}} = \inner{\A\cvec{x}}{\cvec{x}} \) for every \( \cvec{x} \in F^n \).
 2. Deduce that over \( \nR \), the function \( \cvec{x} \mapsto \inner{\M\cvec{x}}{\cvec{x}} \) determines \( \A \) and nothing whatever about \( \B \). Give two distinct real \( 2\times2 \) matrices with the same such function.
-3. Over \( \nC \), determine whether \( \inner{\M\cvec{x}}{\cvec{x}} = 0 \) for all \( \cvec{x} \) forces \( \M = 0 \). Justify your answer.
+3. Over \( \nC \), determine whether \( \inner{\M\cvec{x}}{\cvec{x}} = 0 \) for all \( \cvec{x} \) forces \( \M = \O \). Justify your answer.
 :::
 ::::
 

@@ -72,14 +72,14 @@ The matrix \( \M \) is diagonal with positive entries, hence positive definite. 
 ::: {#def-mass-spring-system}
 [Mass–spring system]
 
-A **mass–spring system** with \( n \) degrees of freedom is a pair of real symmetric matrices \( \M, \K \in M_n(\nR) \) with **\( \M \succ 0 \)** and **\( \K \succeq 0 \)**, called the **mass matrix** and the **stiffness matrix**. A **motion** of the system is a twice-differentiable function \( \cvec{x} \colon \nR \to \nR^n \) with
+A **mass–spring system** with \( n \) degrees of freedom is a pair of real symmetric matrices \( \M, \K \in M_n(\nR) \) with **\( \M \succ \O \)** and **\( \K \succeq \O \)**, called the **mass matrix** and the **stiffness matrix**. A **motion** of the system is a twice-differentiable function \( \cvec{x} \colon \nR \to \nR^n \) with
 \[
 \M\cvec{x}''(t) = -\K\cvec{x}(t) \qquad \text{for every } t \in \nR .
 \]{#eq-mass-spring}
 The same equation is read for a function \( \cvec{x} \colon \nR \to \nC^n \) whenever a complex trial solution is convenient; a **motion** without qualification is real.
 :::
 
-In words: \( \M \succ 0 \) says every direction of motion costs some inertia, so no coordinate is massless; \( \K \succeq 0 \) says no deformation releases energy, so the rest state \( \cvec{x} = \cvec{0} \) is not a hilltop. The quantities \( \tfrac12(\cvec{x}')\tp\M\cvec{x}' \) and \( \tfrac12\cvec{x}\tp\K\cvec{x} \) are what the model calls the kinetic and potential energy of the state \( (\cvec{x}, \cvec{x}') \) — a third physical identification, on the same footing as (P1) and (P2) of @def-mass-spring-model and used nowhere in a proof — and the two definiteness hypotheses say exactly that the first is positive and the second non-negative away from rest.
+In words: \( \M \succ \O \) says every direction of motion costs some inertia, so no coordinate is massless; \( \K \succeq \O \) says no deformation releases energy, so the rest state \( \cvec{x} = \cvec{0} \) is not a hilltop. The quantities \( \tfrac12(\cvec{x}')\tp\M\cvec{x}' \) and \( \tfrac12\cvec{x}\tp\K\cvec{x} \) are what the model calls the kinetic and potential energy of the state \( (\cvec{x}, \cvec{x}') \) — a third physical identification, on the same footing as (P1) and (P2) of @def-mass-spring-model and used nowhere in a proof — and the two definiteness hypotheses say exactly that the first is positive and the second non-negative away from rest.
 
 For the chain, positive semidefiniteness of \( \K \) is a factorization. Number the springs \( 1, \dots, n+1 \) from left to right and let \( \B \in M_{(n+1) \times n}(\nR) \) be the matrix whose row \( e \) records how much spring \( e \) is stretched: for the chain above,
 \[
@@ -93,7 +93,7 @@ where \( \D_k = \diag(k_1, \dots, k_{n+1}) \). Multiplying out confirms the seco
 \[
 \cvec{x}\tp\K\cvec{x} = (\B\cvec{x})\tp\D_k(\B\cvec{x}) = \sum_{e} k_e\,(\B\cvec{x})_e^2 \ \ge\ 0 ,
 \]
-a sum of squares weighted by the stiffnesses: the potential energy stored in the springs. Together with \( \K\tp = \K \) this is @def-positive-semidefinite, so \( \K \succeq 0 \) with no computation of eigenvalues. (The matrix \( \B \) is, up to a transpose and the deletion of the two wall rows, the incidence matrix of Chapter 3 §07, @def-incidence-matrix, of the chain together with a choice of orientation for each spring: the orientation is what fixes the sign pattern of the rows, and it is what @def-incidence-matrix records as the head and the tail of an edge. The last section of this chapter takes that observation seriously.)
+a sum of squares weighted by the stiffnesses: the potential energy stored in the springs. Together with \( \K\tp = \K \) this is @def-positive-semidefinite, so \( \K \succeq \O \) with no computation of eigenvalues. (The matrix \( \B \) is, up to a transpose and the deletion of the two wall rows, the incidence matrix of Chapter 3 §07, @def-incidence-matrix, of the chain together with a choice of orientation for each spring: the orientation is what fixes the sign pattern of the rows, and it is what @def-incidence-matrix records as the head and the tail of an edge. The last section of this chapter takes that observation seriously.)
 
 Three instances, simplest first.
 
@@ -103,13 +103,13 @@ Three instances, simplest first.
 ::: {.enumerate options="label=(\alph*)"}
 1. \( n = 1 \): one mass \( m \) between two walls with springs \( k_1, k_2 \). Then \( \M = (m) \) and \( \K = (k_1 + k_2) \), both \( 1 \times 1 \).
 2. \( n = 3 \) with all masses equal to \( m \) and all four stiffnesses equal to \( k \). Then \( \M = m\I_3 \) and \( \K = k\K_3 \), where \( \K_3 \) is the second-difference matrix met in @prp-second-difference-inverse.
-3. The **free** chain: the same three masses joined to each other by \( k_2, k_3 \) but with **no walls**, so \( k_1 = k_4 = 0 \). Then \( \K \) is still symmetric and still \( \B\tp\D_k\B \), hence \( \succeq 0 \), but now \( \K\cvec{1} = \cvec{0} \): sliding the whole chain sideways stretches nothing.
+3. The **free** chain: the same three masses joined to each other by \( k_2, k_3 \) but with **no walls**, so \( k_1 = k_4 = 0 \). Then \( \K \) is still symmetric and still \( \B\tp\D_k\B \), hence \( \succeq \O \), but now \( \K\cvec{1} = \cvec{0} \): sliding the whole chain sideways stretches nothing.
 :::
 :::
 
-Case (c) is the degenerate one, and it is not a pathology to be excluded: it is why the definition asks only for \( \K \succeq 0 \). A system with a direction of zero stiffness has a motion that is not a vibration at all, and the theorem below will produce it.
+Case (c) is the degenerate one, and it is not a pathology to be excluded: it is why the definition asks only for \( \K \succeq \O \). A system with a direction of zero stiffness has a motion that is not a vibration at all, and the theorem below will produce it.
 
-Change one clause and the definition stops describing this situation. If a cart also feels friction proportional to its velocity, the equation becomes \( \M\cvec{x}'' = -\K\cvec{x} - \C\cvec{x}' \) with \( \C \succeq 0 \) the damping matrix; the right-hand side is no longer a function of \( \cvec{x} \) alone, @eq-mass-spring fails, and the analysis of this section does not apply to it. The models differ in exactly one term, and everything below uses the absence of that term.
+Change one clause and the definition stops describing this situation. If a cart also feels friction proportional to its velocity, the equation becomes \( \M\cvec{x}'' = -\K\cvec{x} - \C\cvec{x}' \) with \( \C \succeq \O \) the damping matrix; the right-hand side is no longer a function of \( \cvec{x} \) alone, @eq-mass-spring fails, and the analysis of this section does not apply to it. The models differ in exactly one term, and everything below uses the absence of that term.
 
 ::: {.warning}
 **The natural frequencies are not the eigenvalues of \( \K \) divided by the eigenvalues of \( \M \).** Take \( \M = \diag(1, 4) \) and \( \K = \begin{psmallmatrix} 2 & -1 \\ -1 & 2\end{psmallmatrix} \). The eigenvalues of \( \K \) are \( 3 \) and \( 1 \), those of \( \M \) are \( 4 \) and \( 1 \), so the four available quotients are \( 3, 3/4, 1 \) and \( 1/4 \). The squared natural frequencies, computed from \( \det(\K - \lambda\M) = 4\lambda^2 - 10\lambda + 3 \), are
@@ -182,7 +182,7 @@ The numbers \( \omega_j \) do not depend on the construction in (b): by @thm-gen
 :::
 
 ::: {.idea}
-Part (a) is one differentiation. Part (b) is Chapter 13 §04 verbatim: \( \M \succ 0 \) is the hypothesis of @thm-simultaneous-congruence, and the columns of the congruence it produces are \( \M \)-orthonormal generalized eigenvectors by @thm-generalized-eigenvalues-real; all that has to be added is that the generalized eigenvalues are \( \ge 0 \), which is where \( \K \succeq 0 \) is spent. Part (c) then costs nothing: expanding \( \cvec{x} \) in the basis \( (\cvec{v}_j) \) turns @eq-mass-spring into \( n \) *separate* scalar equations, one per mode, and @lem-scalar-oscillator solves each.
+Part (a) is one differentiation. Part (b) is Chapter 13 §04 verbatim: \( \M \succ \O \) is the hypothesis of @thm-simultaneous-congruence, and the columns of the congruence it produces are \( \M \)-orthonormal generalized eigenvectors by @thm-generalized-eigenvalues-real; all that has to be added is that the generalized eigenvalues are \( \ge 0 \), which is where \( \K \succeq \O \) is spent. Part (c) then costs nothing: expanding \( \cvec{x} \) in the basis \( (\cvec{v}_j) \) turns @eq-mass-spring into \( n \) *separate* scalar equations, one per mode, and @lem-scalar-oscillator solves each.
 :::
 
 ::: {.proof}
@@ -192,7 +192,7 @@ Part (a) is one differentiation. Part (b) is Chapter 13 §04 verbatim: \( \M \su
 \]
 Since \( e^{i\omega t} \ne 0 \) for every \( t \), the left side vanishes for every \( t \) if and only if \( \K\cvec{v} = \omega^2\M\cvec{v} \).
 
-(b) The matrices \( \M \) and \( \K \) are real symmetric and \( \M \succ 0 \), so @thm-simultaneous-congruence gives a real invertible \( \S \) with \( \S\tp\M\S = \I_n \) and \( \S\tp\K\S = \D = \diag(d_1, \dots, d_n) \), the \( d_j \) real. Let \( \cvec{s}_1, \dots, \cvec{s}_n \) be the columns of \( \S \). By @thm-generalized-eigenvalues-real (a), \( \K\cvec{s}_j = d_j\M\cvec{s}_j \) and \( \cvec{s}_i\tp\M\cvec{s}_j = \delta_{ij} \). Each \( d_j \) is non-negative: the \( (j,j) \) entry of \( \S\tp\K\S \) is \( d_j = \cvec{s}_j\tp\K\cvec{s}_j \ge 0 \), because \( \K \succeq 0 \). Put \( \omega_j = \sqrt{d_j} \ge 0 \), and relabel the columns so that \( \omega_1 \le \dots \le \omega_n \); relabeling preserves both displayed properties. The list \( (\cvec{v}_1, \dots, \cvec{v}_n) \) obtained is the list of columns of an invertible matrix, hence a basis of \( \nR^n \).
+(b) The matrices \( \M \) and \( \K \) are real symmetric and \( \M \succ \O \), so @thm-simultaneous-congruence gives a real invertible \( \S \) with \( \S\tp\M\S = \I_n \) and \( \S\tp\K\S = \D = \diag(d_1, \dots, d_n) \), the \( d_j \) real. Let \( \cvec{s}_1, \dots, \cvec{s}_n \) be the columns of \( \S \). By @thm-generalized-eigenvalues-real (a), \( \K\cvec{s}_j = d_j\M\cvec{s}_j \) and \( \cvec{s}_i\tp\M\cvec{s}_j = \delta_{ij} \). Each \( d_j \) is non-negative: the \( (j,j) \) entry of \( \S\tp\K\S \) is \( d_j = \cvec{s}_j\tp\K\cvec{s}_j \ge 0 \), because \( \K \succeq \O \). Put \( \omega_j = \sqrt{d_j} \ge 0 \), and relabel the columns so that \( \omega_1 \le \dots \le \omega_n \); relabeling preserves both displayed properties. The list \( (\cvec{v}_1, \dots, \cvec{v}_n) \) obtained is the list of columns of an invertible matrix, hence a basis of \( \nR^n \).
 
 (c) *Every such function is a motion.* Let \( c_j \) be as displayed. By @lem-scalar-oscillator, \( c_j'' = -\omega_j^2c_j \). Hence, differentiating the sum termwise,
 \[
@@ -276,7 +276,7 @@ Let \( (\M, \K) \) be a mass–spring system. Its **generalized Rayleigh quotien
 defined for every \( \cvec{v} \in \nR^n \) with **\( \cvec{v} \ne \cvec{0} \)**, and at no other vector.
 :::
 
-The denominator is non-zero exactly because \( \M \succ 0 \), which is the role definiteness played in @def-rayleigh-quotient; for \( \M = \I \) the two definitions agree. Physically \( \rho(\cvec{v}) \) is the potential energy of the deformation \( \cvec{v} \) divided by the kinetic energy of the velocity \( \cvec{v} \): the stiffness-to-inertia ratio of the shape \( \cvec{v} \). It is unchanged by scaling, since both numerator and denominator pick up \( c^2 \).
+The denominator is non-zero exactly because \( \M \succ \O \), which is the role definiteness played in @def-rayleigh-quotient; for \( \M = \I \) the two definitions agree. Physically \( \rho(\cvec{v}) \) is the potential energy of the deformation \( \cvec{v} \) divided by the kinetic energy of the velocity \( \cvec{v} \): the stiffness-to-inertia ratio of the shape \( \cvec{v} \). It is unchanged by scaling, since both numerator and denominator pick up \( c^2 \).
 
 ::: {#cor-rayleigh-frequency-bounds}
 [Frequencies from the Rayleigh Quotient]
@@ -364,16 +364,16 @@ Let \( (\M, \K) \) and \( (\M', \K') \) be mass–spring systems with \( n \) de
 :::
 
 ::: {.idea}
-Both are the same one-line observation: the hypothesis makes \( \rho' \) compare with \( \rho \) at **every** vector, and a min–max of a larger function is larger. In (b) the numerator must be non-negative before enlarging the denominator helps, and that is exactly the hypothesis \( \K \succeq 0 \) from @def-mass-spring-system.
+Both are the same one-line observation: the hypothesis makes \( \rho' \) compare with \( \rho \) at **every** vector, and a min–max of a larger function is larger. In (b) the numerator must be non-negative before enlarging the denominator helps, and that is exactly the hypothesis \( \K \succeq \O \) from @def-mass-spring-system.
 :::
 
 ::: {.proof}
 (a) Let \( \cvec{v} \ne \cvec{0} \). By @def-loewner-order, \( \cvec{v}\tp\K'\cvec{v} \ge \cvec{v}\tp\K\cvec{v} \), and the two quotients have the same positive denominator \( \cvec{v}\tp\M\cvec{v} \), so \( \rho'(\cvec{v}) \ge \rho(\cvec{v}) \). Fix \( j \) and a subspace \( W \) of dimension \( j \). Then \( \max_{\cvec{0}\ne\cvec{v}\in W}\rho'(\cvec{v}) \ge \max_{\cvec{0}\ne\cvec{v}\in W}\rho(\cvec{v}) \), since the maximum of the larger function over the same set is larger; taking the minimum over all such \( W \) preserves the inequality. By @cor-rayleigh-frequency-bounds applied to each system, the two sides are \( (\omega_j')^2 \) and \( \omega_j^2 \). Both frequencies are \( \ge 0 \), so \( \omega_j' \ge \omega_j \).
 
-(b) Let \( \cvec{v} \ne \cvec{0} \). Now \( \cvec{v}\tp\M'\cvec{v} \ge \cvec{v}\tp\M\cvec{v} > 0 \) by @def-loewner-order and \( \M \succ 0 \), while the common numerator satisfies \( \cvec{v}\tp\K\cvec{v} \ge 0 \) because \( \K \succeq 0 \). Increasing a positive denominator does not increase a non-negative fraction, so \( \rho'(\cvec{v}) \le \rho(\cvec{v}) \), and the argument of (a) runs in reverse. This proves the proposition.
+(b) Let \( \cvec{v} \ne \cvec{0} \). Now \( \cvec{v}\tp\M'\cvec{v} \ge \cvec{v}\tp\M\cvec{v} > 0 \) by @def-loewner-order and \( \M \succ \O \), while the common numerator satisfies \( \cvec{v}\tp\K\cvec{v} \ge 0 \) because \( \K \succeq \O \). Increasing a positive denominator does not increase a non-negative fraction, so \( \rho'(\cvec{v}) \le \rho(\cvec{v}) \), and the argument of (a) runs in reverse. This proves the proposition.
 :::
 
-Part (b) needs \( \K \succeq 0 \) and not merely \( \K = \K\tp \): for a \( 1 \times 1 \) system with \( \K = (-1) \), replacing \( \M = (1) \) by \( \M' = (4) \) moves the quotient from \( -1 \) up to \( -1/4 \). Such a \( \K \) is not a stiffness matrix, and the definition excludes it for this reason among others.
+Part (b) needs \( \K \succeq \O \) and not merely \( \K = \K\tp \): for a \( 1 \times 1 \) system with \( \K = (-1) \), replacing \( \M = (1) \) by \( \M' = (4) \) moves the quotient from \( -1 \) up to \( -1/4 \). Such a \( \K \) is not a stiffness matrix, and the definition excludes it for this reason among others.
 
 The third change is to hold one mass still — to **pin** it. Constraining \( x_p = 0 \) leaves a system with \( n - 1 \) degrees of freedom whose matrices are obtained by deleting row and column \( p \).
 
@@ -398,7 +398,7 @@ Let \( H = \{\cvec{v} \in \nR^n : v_p = 0\} \) and let \( \varphi \colon H \to \
 \qquad
 \cvec{v}\tp\K\cvec{v} = \cvec{y}\tp\K'\cvec{y} ,
 \]
-Both \( \M' \) and \( \K' \) are symmetric, being principal submatrices of symmetric matrices, and the displays give \( \cvec{y}\tp\M'\cvec{y} > 0 \) for \( \cvec{y} \ne \cvec{0} \) and \( \cvec{y}\tp\K'\cvec{y} \ge 0 \) for all \( \cvec{y} \), since \( \varphi \) is onto and \( \varphi^{-1}(\cvec{y}) \ne \cvec{0} \) for \( \cvec{y} \ne \cvec{0} \); so \( \M' \succ 0 \) and \( \K' \succeq 0 \) by @def-positive-semidefinite, and \( (\M', \K') \) is a mass–spring system. Writing \( \rho \) and \( \rho' \) for the two generalized Rayleigh quotients, the two displays give
+Both \( \M' \) and \( \K' \) are symmetric, being principal submatrices of symmetric matrices, and the displays give \( \cvec{y}\tp\M'\cvec{y} > 0 \) for \( \cvec{y} \ne \cvec{0} \) and \( \cvec{y}\tp\K'\cvec{y} \ge 0 \) for all \( \cvec{y} \), since \( \varphi \) is onto and \( \varphi^{-1}(\cvec{y}) \ne \cvec{0} \) for \( \cvec{y} \ne \cvec{0} \); so \( \M' \succ \O \) and \( \K' \succeq \O \) by @def-positive-semidefinite, and \( (\M', \K') \) is a mass–spring system. Writing \( \rho \) and \( \rho' \) for the two generalized Rayleigh quotients, the two displays give
 \[
 \rho(\cvec{v}) = \rho'(\varphi(\cvec{v})) \qquad \text{for } \cvec{0} \ne \cvec{v} \in H .
 \]
@@ -443,7 +443,7 @@ Three sentences summarize the section. A structure's frequencies are the general
 ::::
 
 ::: {.solution}
-(a) \( \M \succ 0 \) and \( \K \succeq 0 \), both symmetric. It is \( \M \succ 0 \) that makes the denominator \( \cvec{v}\tp\M\cvec{v} \) non-zero, hence positive, for every \( \cvec{v} \ne \cvec{0} \).
+(a) \( \M \succ \O \) and \( \K \succeq \O \), both symmetric. It is \( \M \succ \O \) that makes the denominator \( \cvec{v}\tp\M\cvec{v} \) non-zero, hence positive, for every \( \cvec{v} \ne \cvec{0} \).
 
 (b) There are \( 0 \le \omega_1 \le \dots \le \omega_n \) and a basis \( \cvec{v}_1, \dots, \cvec{v}_n \) of \( \nR^n \) with \( \K\cvec{v}_j = \omega_j^2\M\cvec{v}_j \) and \( \cvec{v}_i\tp\M\cvec{v}_j = \delta_{ij} \): the eigenvectors are orthonormal for the \( \M \)-inner product, not for the standard one.
 
@@ -475,7 +475,7 @@ A cart of mass \( 2 \) is joined to a wall by a spring of stiffness \( 2 \), and
 \qquad
 \K = \begin{pmatrix} 3 & -1 \\ -1 & 1\end{pmatrix} .
 \]
-Both are symmetric, \( \M \succ 0 \), and \( \K \succ 0 \) since its leading minors are \( 3 \) and \( 2 \) (@thm-pd-characterizations).
+Both are symmetric, \( \M \succ \O \), and \( \K \succ \O \) since its leading minors are \( 3 \) and \( 2 \) (@thm-pd-characterizations).
 
 (b) Expanding the determinant of the pencil,
 \[
@@ -561,7 +561,7 @@ an oscillation superposed on a uniform drift of the whole chain. The drift is th
 ::::
 
 ::: {.solution}
-(a) The matrix \( t\cvec{e}_p\cvec{e}_p\tp \) is symmetric with \( \cvec{v}\tp(t\cvec{e}_p\cvec{e}_p\tp)\cvec{v} = tv_p^2 \ge 0 \), so it is positive semidefinite and \( \M + t\cvec{e}_p\cvec{e}_p\tp \succeq \M \). By @prp-frequency-monotonicity (b), \( \omega_j'(t) \le \omega_j \) for every \( j \). For monotonicity in \( t \), if \( 0 < s \le t \) then \( \M + t\cvec{e}_p\cvec{e}_p\tp \succeq \M + s\cvec{e}_p\cvec{e}_p\tp \), because the difference is \( (t-s)\cvec{e}_p\cvec{e}_p\tp \succeq 0 \), and applying (b) again to these two systems gives \( \omega_j'(t) \le \omega_j'(s) \).
+(a) The matrix \( t\cvec{e}_p\cvec{e}_p\tp \) is symmetric with \( \cvec{v}\tp(t\cvec{e}_p\cvec{e}_p\tp)\cvec{v} = tv_p^2 \ge 0 \), so it is positive semidefinite and \( \M + t\cvec{e}_p\cvec{e}_p\tp \succeq \M \). By @prp-frequency-monotonicity (b), \( \omega_j'(t) \le \omega_j \) for every \( j \). For monotonicity in \( t \), if \( 0 < s \le t \) then \( \M + t\cvec{e}_p\cvec{e}_p\tp \succeq \M + s\cvec{e}_p\cvec{e}_p\tp \), because the difference is \( (t-s)\cvec{e}_p\cvec{e}_p\tp \succeq \O \), and applying (b) again to these two systems gives \( \omega_j'(t) \le \omega_j'(s) \).
 
 (b) Here \( n = 1 \), \( \M = (1 + t) \) and \( \K = (2) \), so the single squared frequency is \( \rho(1) = 2/(1+t) \) and \( \omega_1'(t) = \sqrt{2/(1+t)} \). It is decreasing in \( t \) and tends to \( 0 \): an infinitely heavy cart does not move.
 

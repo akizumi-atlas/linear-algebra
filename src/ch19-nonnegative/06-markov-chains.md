@@ -2,7 +2,7 @@
 
 Chapter 9 §11 proved that a Markov chain settles down to a unique steady state, but only under three hypotheses on the eigenvalues of its transition matrix, one of them diagonalizability. It closed with a promise: the Perron–Frobenius theorem would give the same conclusions "for every stochastic matrix with some power having all entries positive, without assuming diagonalizability and without computing eigenvalues". This section keeps that promise, using the limit theorem of §05. It then asks what happens when no power is positive. Irreducible chains still have a unique steady state, and they approach it on average even when they oscillate. Reducible chains can have many steady states, and among them the absorbing chains, which end in a trap, have an exact theory built on the Neumann series.
 
-**Conventions.** Stochastic means **column**-stochastic, as in @def-stochastic-matrix: \( \A \ge 0 \) and every column sums to \( 1 \), that is, \( \cvec{1}\tp\A = \cvec{1}\tp \). The entry \( a_{ij} \) is the probability of moving **to** state \( i \) **from** state \( j \), and a Markov chain is \( \cvec{x}_{k+1} = \A\cvec{x}_k \) (@def-markov-chain). Many books use rows and the transposed matrix; we never do. The order \( \ge \) is entrywise.
+**Conventions.** Stochastic means **column**-stochastic, as in @def-stochastic-matrix: \( \A \ge \O \) and every column sums to \( 1 \), that is, \( \cvec{1}\tp\A = \cvec{1}\tp \). The entry \( a_{ij} \) is the probability of moving **to** state \( i \) **from** state \( j \), and a Markov chain is \( \cvec{x}_{k+1} = \A\cvec{x}_k \) (@def-markov-chain). Many books use rows and the transposed matrix; we never do. The order \( \ge \) is entrywise.
 
 ## Steady states and the Perron root
 
@@ -45,7 +45,7 @@ The "more" is primitivity. Here are the three conclusions of @thm-markov-limit-d
 ::: {#thm-markov-limit-primitive}
 [Long-Run Behavior of a Markov Chain]
 
-Let \( \A \in M_n(\nR) \) be stochastic, and suppose that \( \A^{k} > 0 \) for some \( k \ge 1 \). Then:
+Let \( \A \in M_n(\nR) \) be stochastic, and suppose that \( \A^{k} > \O \) for some \( k \ge 1 \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A \) has exactly one steady state \( \cvec{v} \), and \( \cvec{v} > \cvec{0} \);
@@ -237,7 +237,7 @@ Number the states so that the \( t \ge 1 \) transient states come first and the 
 \[
 \A = \begin{pmatrix} \Q & \O \\ \R & \I_r \end{pmatrix}, \qquad \Q \in M_t(\nR), \quad \R \in M_{r \times t}(\nR),
 \]
-with \( \Q, \R \ge 0 \) and \( \cvec{1}\tp\Q + \cvec{1}\tp\R = \cvec{1}\tp \). Multiplying blocks and inducting on \( m \),
+with \( \Q, \R \ge \O \) and \( \cvec{1}\tp\Q + \cvec{1}\tp\R = \cvec{1}\tp \). Multiplying blocks and inducting on \( m \),
 \[
 \A^{m} = \begin{pmatrix} \Q^{m} & \O \\ \R_m & \I_r \end{pmatrix}, \qquad \R_m = \R\big(\I + \Q + \dots + \Q^{m-1}\big) ,
 \]
@@ -246,7 +246,7 @@ since \( \A^{m+1} = \A\A^{m} \) has lower-left block \( \R\Q^{m} + \R_m = \R_{m+
 ::: {#lem-absorbing-transient-decay}
 [Transient Mass Dies Out]
 
-If \( \A \) is absorbing, with \( \Q \) as above, then every eigenvalue of \( \Q \) has modulus less than \( 1 \), and \( \Q^{m} \to 0 \).
+If \( \A \) is absorbing, with \( \Q \) as above, then every eigenvalue of \( \Q \) has modulus less than \( 1 \), and \( \Q^{m} \to \O \).
 :::
 
 ::: {.idea}
@@ -254,7 +254,7 @@ Every column of \( \Q \) sums to at most \( 1 \), which only gives \( \rho(\Q) \
 :::
 
 ::: {.proof}
-For absorbing \( i \) and any \( j \), \( (\A^{m+1})_{ij} = \sum_l a_{il}(\A^{m})_{lj} \ge a_{ii}(\A^{m})_{ij} = (\A^{m})_{ij} \), since all terms are non-negative; so the probability of being at \( i \) never decreases. Fix a transient \( j \). By @def-absorbing-chain there are an absorbing \( i \) and \( m_j \) with \( (\A^{m_j})_{ij} > 0 \), and then \( (\A^{m})_{ij} > 0 \) for every \( m \ge m_j \). Let \( M \) be the largest of the \( m_j \) over the transient \( j \). Column \( j \) of \( \A^{M} \) sums to \( 1 \) (@prp-stochastic-properties (b)) and has a positive entry \( (\A^{M})_{ij} \) in the absorbing rows, so column \( j \) of \( \Q^{M} \) sums to less than \( 1 \). Since \( \Q^{M} \ge 0 \), its largest absolute column sum is some \( c < 1 \), and by @cor-spectral-radius-row-column-bound, \( \rho(\Q^{M}) \le c < 1 \). By @thm-spectral-mapping with \( q = x^{M} \), the eigenvalues of \( \Q^{M} \) are the \( M \)-th powers of those of \( \Q \), so \( \rho(\Q)^{M} = \rho(\Q^{M}) < 1 \) and \( \rho(\Q) < 1 \). Finally \( \Q^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero.
+For absorbing \( i \) and any \( j \), \( (\A^{m+1})_{ij} = \sum_l a_{il}(\A^{m})_{lj} \ge a_{ii}(\A^{m})_{ij} = (\A^{m})_{ij} \), since all terms are non-negative; so the probability of being at \( i \) never decreases. Fix a transient \( j \). By @def-absorbing-chain there are an absorbing \( i \) and \( m_j \) with \( (\A^{m_j})_{ij} > 0 \), and then \( (\A^{m})_{ij} > 0 \) for every \( m \ge m_j \). Let \( M \) be the largest of the \( m_j \) over the transient \( j \). Column \( j \) of \( \A^{M} \) sums to \( 1 \) (@prp-stochastic-properties (b)) and has a positive entry \( (\A^{M})_{ij} \) in the absorbing rows, so column \( j \) of \( \Q^{M} \) sums to less than \( 1 \). Since \( \Q^{M} \ge \O \), its largest absolute column sum is some \( c < 1 \), and by @cor-spectral-radius-row-column-bound, \( \rho(\Q^{M}) \le c < 1 \). By @thm-spectral-mapping with \( q = x^{M} \), the eigenvalues of \( \Q^{M} \) are the \( M \)-th powers of those of \( \Q \), so \( \rho(\Q)^{M} = \rho(\Q^{M}) < 1 \) and \( \rho(\Q) < 1 \). Finally \( \Q^{m} \to \O \) by @thm-matrix-powers-converge-to-zero.
 :::
 
 The Neumann series now does all the work.
@@ -265,7 +265,7 @@ The Neumann series now does all the work.
 Let \( \A = \begin{pmatrix} \Q & \O \\ \R & \I_r \end{pmatrix} \) be absorbing, in the block form above. Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \I - \Q \) is invertible, and the **fundamental matrix** \( \N \coloneqq (\I - \Q)^{-1} = \sum_{k \ge 0}\Q^{k} \) satisfies \( \N \ge 0 \);
+1. \( \I - \Q \) is invertible, and the **fundamental matrix** \( \N \coloneqq (\I - \Q)^{-1} = \sum_{k \ge 0}\Q^{k} \) satisfies \( \N \ge \O \);
 2. \( \A^{m} \to \begin{pmatrix} 0 & 0 \\ \R\N & \I_r \end{pmatrix} \) entrywise;
 3. every column of the \( r \times t \) matrix \( \B \coloneqq \R\N \) is a probability vector.
 :::
@@ -276,11 +276,11 @@ The lemma gives \( \rho(\Q) < 1 \), which is exactly what the Neumann series nee
 :::
 
 ::: {.proof}
-(a) By @lem-absorbing-transient-decay and @thm-neumann-series-spectral, \( \sum_k\Q^{k} \) converges and equals \( (\I - \Q)^{-1} \). Each partial sum is \( \ge 0 \), and a limit of non-negative numbers is non-negative, since a non-strict inequality survives a limit (the elementary algebra of limits, recalled in the introduction to Chapter 16); so \( \N \ge 0 \).
+(a) By @lem-absorbing-transient-decay and @thm-neumann-series-spectral, \( \sum_k\Q^{k} \) converges and equals \( (\I - \Q)^{-1} \). Each partial sum is \( \ge 0 \), and a limit of non-negative numbers is non-negative, since a non-strict inequality survives a limit (the elementary algebra of limits, recalled in the introduction to Chapter 16); so \( \N \ge \O \).
 
-(b) By the block formula, the upper-left block of \( \A^{m} \) is \( \Q^{m} \to 0 \) (@lem-absorbing-transient-decay), and the lower-left block is \( \R_m = \R\sum_{k<m}\Q^{k} \). Each entry of \( \R_m \) is a fixed linear combination of entries of the partial sum, so \( \R_m \to \R\N \) by the algebra of limits, (B3) of Chapter 10 §10. The other two blocks do not depend on \( m \).
+(b) By the block formula, the upper-left block of \( \A^{m} \) is \( \Q^{m} \to \O \) (@lem-absorbing-transient-decay), and the lower-left block is \( \R_m = \R\sum_{k<m}\Q^{k} \). Each entry of \( \R_m \) is a fixed linear combination of entries of the partial sum, so \( \R_m \to \R\N \) by the algebra of limits, (B3) of Chapter 10 §10. The other two blocks do not depend on \( m \).
 
-(c) Every column of \( \A^{m} \) sums to \( 1 \), and so does every column of the limit in (b). For a transient \( j \), column \( j \) of the limit is \( (\cvec{0}, \B\cvec{e}_j) \), so the entries of \( \B\cvec{e}_j \) sum to \( 1 \); they are non-negative because \( \R, \N \ge 0 \).
+(c) Every column of \( \A^{m} \) sums to \( 1 \), and so does every column of the limit in (b). For a transient \( j \), column \( j \) of the limit is \( (\cvec{0}, \B\cvec{e}_j) \), so the entries of \( \B\cvec{e}_j \) sum to \( 1 \); they are non-negative because \( \R, \N \ge \O \).
 :::
 
 **Reading the answer.** The theorem is pure algebra; its meaning comes from reading entries as probabilities. The \( (i, j) \)-entry of the limit in (b), for absorbing \( i \) and transient \( j \), is the limit of the non-decreasing probabilities of being at \( i \) after \( m \) steps from \( j \): the **probability of being absorbed at \( i \)**. So \( \B = \R\N \) is the matrix of absorption probabilities. Two further readings use a fact from probability that this book does not develop, **linearity of expectation**: the expected number of steps at which an event occurs is the sum over the steps of the probabilities of that event. With it, since \( (\Q^{k})_{ij} \) is the probability of being at transient \( i \) at step \( k \) from \( j \),
@@ -339,7 +339,7 @@ The matrix \( \Q \) of this example has eigenvalues \( 0 \) and \( \pm\frac{1}{\
 ::::
 
 ::: {.solution}
-(a) If \( \A \) is stochastic and \( \A^{k} > 0 \) for some \( k \), then \( \A \) has exactly one steady state \( \cvec{v} \), it is positive, \( \A^{m} \to \cvec{v}\cvec{1}\tp \), and every chain \( \A^{m}\cvec{x}_0 \) converges to \( \cvec{v} \). It no longer assumes that \( \A \) is diagonalizable, that \( a_{\A}(1) = 1 \), or that every other eigenvalue has modulus less than \( 1 \).
+(a) If \( \A \) is stochastic and \( \A^{k} > \O \) for some \( k \), then \( \A \) has exactly one steady state \( \cvec{v} \), it is positive, \( \A^{m} \to \cvec{v}\cvec{1}\tp \), and every chain \( \A^{m}\cvec{x}_0 \) converges to \( \cvec{v} \). It no longer assumes that \( \A \) is diagonalizable, that \( a_{\A}(1) = 1 \), or that every other eigenvalue has modulus less than \( 1 \).
 
 (b) True, by @prp-stochastic-perron (c); moreover the steady state is positive.
 
@@ -347,7 +347,7 @@ The matrix \( \Q \) of this example has eigenvalues \( 0 \) and \( \pm\frac{1}{\
 
 (d) True. If \( \cvec{u} \ne \cvec{u}' \) are steady states, then \( c\cvec{u} + (1 - c)\cvec{u}' \) for \( 0 \le c \le 1 \) is non-negative, has entries summing to \( 1 \), and is fixed by \( \A \); different \( c \) give different vectors, since \( \cvec{u} - \cvec{u}' \ne \cvec{0} \).
 
-(e) The column sum \( (\cvec{1}\tp\N)_j \) is the expected number of steps before absorption from transient state \( j \). The columns of \( \R\N \) sum to \( 1 \) because the columns of \( \A^{m} \) do and \( \Q^{m} \to 0 \) (@thm-absorbing-chain (c)): absorption is certain.
+(e) The column sum \( (\cvec{1}\tp\N)_j \) is the expected number of steps before absorption from transient state \( j \). The columns of \( \R\N \) sum to \( 1 \) because the columns of \( \A^{m} \) do and \( \Q^{m} \to \O \) (@thm-absorbing-chain (c)): absorption is certain.
 :::
 
 ### B. Practice
@@ -378,7 +378,7 @@ For each stochastic matrix, determine whether @thm-markov-limit-primitive applie
 Let \( \A = \begin{pmatrix} 1/2 & 1/4 & 0 \\ 1/2 & 1/2 & 1/2 \\ 0 & 1/4 & 1/2 \end{pmatrix} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( \A \) is stochastic and that \( \A^{2} > 0 \).
+1. Show that \( \A \) is stochastic and that \( \A^{2} > \O \).
 2. Find the steady state, and hence \( \lim_m \A^{m} \) and the long-run distribution of every chain with this transition matrix.
 :::
 ::::
@@ -429,13 +429,13 @@ Let \( \A \in M_n(\nR) \) be stochastic and irreducible, with steady state \( \c
 ::::
 
 ::: {.solution}
-(a) \( \M \ge 0 \), and \( \cvec{1}\tp\M = \frac12(\cvec{1}\tp + \cvec{1}\tp\A) = \cvec{1}\tp \), so \( \M \) is stochastic. By @exr-primitive-matrices-c1 (a) with \( t = 1 \), \( \A + \I \) is primitive, say \( (\A + \I)^{k} > 0 \); then \( \M^{k} = 2^{-k}(\A + \I)^{k} > 0 \), so \( \M \) is primitive. Also \( \M\cvec{v} = \frac12(\cvec{v} + \cvec{v}) = \cvec{v} \). By @thm-markov-limit-primitive (a), \( \M \) has exactly one steady state, so it is \( \cvec{v} \), and by part (b) of that theorem \( \M^{m} \to \cvec{v}\cvec{1}\tp \).
+(a) \( \M \ge \O \), and \( \cvec{1}\tp\M = \frac12(\cvec{1}\tp + \cvec{1}\tp\A) = \cvec{1}\tp \), so \( \M \) is stochastic. By @exr-primitive-matrices-c1 (a) with \( t = 1 \), \( \A + \I \) is primitive, say \( (\A + \I)^{k} > \O \); then \( \M^{k} = 2^{-k}(\A + \I)^{k} > \O \), so \( \M \) is primitive. Also \( \M\cvec{v} = \frac12(\cvec{v} + \cvec{v}) = \cvec{v} \). By @thm-markov-limit-primitive (a), \( \M \) has exactly one steady state, so it is \( \cvec{v} \), and by part (b) of that theorem \( \M^{m} \to \cvec{v}\cvec{1}\tp \).
 
 (b) With \( \A \) as in @exm-reflecting-walk,
 \[
 \M = \frac12\begin{pmatrix} 1 & 1/2 & 0 \\ 1 & 1 & 1 \\ 0 & 1/2 & 1 \end{pmatrix} = \begin{pmatrix} 1/2 & 1/4 & 0 \\ 1/2 & 1/2 & 1/2 \\ 0 & 1/4 & 1/2 \end{pmatrix} ,
 \]
-the matrix of @exr-markov-chains-b2, and \( \cvec{v} = (\frac14, \frac12, \frac14) \). Put \( \L = \cvec{v}\cvec{1}\tp \), every column equal to \( \cvec{v} \). Then \( \L^{2} = \cvec{v}(\cvec{1}\tp\cvec{v})\cvec{1}\tp = \L \); \( \cvec{1}\tp\F = \cvec{0}\tp \), since each column of \( \F \) sums to \( 0 \), so \( \L\F = \cvec{v}(\cvec{1}\tp\F) = 0 \); and \( \F\cvec{v} = \frac12(\frac14 - \frac14,\ 0,\ -\frac14 + \frac14) = \cvec{0} \), so \( \F\L = (\F\cvec{v})\cvec{1}\tp = 0 \). Also \( \F^{2} = \frac14\begin{pmatrix} 2 & 0 & -2 \\ 0 & 0 & 0 \\ -2 & 0 & 2 \end{pmatrix} = \F \). Subtracting, \( \M - \L = \frac14\begin{pmatrix} 1 & 0 & -1 \\ 0 & 0 & 0 \\ -1 & 0 & 1 \end{pmatrix} = \frac12\F \), so \( \M = \L + \frac12\F \). If \( \M^{m} = \L + 2^{-m}\F \), then
+the matrix of @exr-markov-chains-b2, and \( \cvec{v} = (\frac14, \frac12, \frac14) \). Put \( \L = \cvec{v}\cvec{1}\tp \), every column equal to \( \cvec{v} \). Then \( \L^{2} = \cvec{v}(\cvec{1}\tp\cvec{v})\cvec{1}\tp = \L \); \( \cvec{1}\tp\F = \cvec{0}\tp \), since each column of \( \F \) sums to \( 0 \), so \( \L\F = \cvec{v}(\cvec{1}\tp\F) = \O \); and \( \F\cvec{v} = \frac12(\frac14 - \frac14,\ 0,\ -\frac14 + \frac14) = \cvec{0} \), so \( \F\L = (\F\cvec{v})\cvec{1}\tp = \O \). Also \( \F^{2} = \frac14\begin{pmatrix} 2 & 0 & -2 \\ 0 & 0 & 0 \\ -2 & 0 & 2 \end{pmatrix} = \F \). Subtracting, \( \M - \L = \frac14\begin{pmatrix} 1 & 0 & -1 \\ 0 & 0 & 0 \\ -1 & 0 & 1 \end{pmatrix} = \frac12\F \), so \( \M = \L + \frac12\F \). If \( \M^{m} = \L + 2^{-m}\F \), then
 \[
 \begin{aligned}
 \M^{m+1} &= \Big(\L + \frac12\F\Big)\big(\L + 2^{-m}\F\big) \\
@@ -457,7 +457,7 @@ Let \( \A \in M_n(\nR) \) be stochastic.
 ::::
 
 ::: {.solution}
-(a) The limit \( \cvec{v}\cvec{1}\tp \) has \( (i, j) \)-entry \( v_i > 0 \). Each of the \( n^{2} \) entries of \( \A^{m} \) converges to a positive number, so it is positive for all \( m \) beyond some \( m_{ij} \); for \( m \) larger than all the \( m_{ij} \), \( \A^{m} > 0 \). So \( \A \) is primitive.
+(a) The limit \( \cvec{v}\cvec{1}\tp \) has \( (i, j) \)-entry \( v_i > 0 \). Each of the \( n^{2} \) entries of \( \A^{m} \) converges to a positive number, so it is positive for all \( m \) beyond some \( m_{ij} \); for \( m \) larger than all the \( m_{ij} \), \( \A^{m} > \O \). So \( \A \) is primitive.
 
 (b) \( \A = \begin{pmatrix} 1 & 1/2 \\ 0 & 1/2 \end{pmatrix} \). By induction \( \A^{m} = \begin{pmatrix} 1 & 1 - 2^{-m} \\ 0 & 2^{-m} \end{pmatrix} \): indeed \( \A\A^{m} \) has first row \( (1,\ 1 - 2^{-m} + 2^{-m-1}) = (1,\ 1 - 2^{-(m+1)}) \) and second row \( (0,\ 2^{-(m+1)}) \). So \( \A^{m} \to \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} = \cvec{e}_1\cvec{1}\tp \), while every power has \( (2,1) \)-entry \( 0 \). The responsible entry is \( v_2 = 0 \): (a) fails exactly because \( \cvec{v} \) is not positive.
 :::

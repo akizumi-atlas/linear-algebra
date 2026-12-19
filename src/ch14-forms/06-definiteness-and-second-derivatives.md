@@ -26,7 +26,7 @@ Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \), wit
 The same five words apply to a real symmetric matrix \( \A \), through the form \( \beta(\cvec{x},\cvec{y}) = \cvec{x}\tp\A\cvec{y} \) on \( \nR^n \).
 :::
 
-The small words carry the weight. In (a) and (c) the inequality is **strict** and the vector must be **non-zero**; in (b) and (d) it is weak and \( \elem{v} = \elem{0} \) is allowed, where \( q(\elem{0}) = 0 \) makes the condition automatic. Definite implies semidefinite of the same sign. Clause (e) is not the negation of (b): \( q(x_1,x_2) = -x_1^2 \) is neither positive semidefinite nor indefinite. For matrices, (a) and (b) are @def-positive-semidefinite restricted to \( F = \nR \), so \( \A \succ 0 \) and \( \A \succeq 0 \) keep their meanings, and the negative versions are the positive ones for \( -\A \).
+The small words carry the weight. In (a) and (c) the inequality is **strict** and the vector must be **non-zero**; in (b) and (d) it is weak and \( \elem{v} = \elem{0} \) is allowed, where \( q(\elem{0}) = 0 \) makes the condition automatic. Definite implies semidefinite of the same sign. Clause (e) is not the negation of (b): \( q(x_1,x_2) = -x_1^2 \) is neither positive semidefinite nor indefinite. For matrices, (a) and (b) are @def-positive-semidefinite restricted to \( F = \nR \), so \( \A \succ \O \) and \( \A \succeq \O \) keep their meanings, and the negative versions are the positive ones for \( -\A \).
 
 Four examples on \( \nR^2 \), all diagonal so that \( q \) can be read off @eq-diagonal-quadratic-form: \( x_1^2 + x_2^2 \) is positive definite; \( x_1^2 \) is positive semidefinite but not definite, since it vanishes at \( \cvec{e}_2 \ne \cvec{0} \); \( -x_1^2 - x_2^2 \) is negative definite; \( x_1^2 - x_2^2 \) is indefinite. The zero form is the degenerate case, satisfying (b) and (d) and nothing else — which is why the five classes overlap rather than partition. Changing one sign in the third gives the non-example \( -x_1^2 + x_2^2 \): it is no longer negative semidefinite, and the clause that fails is (d) at \( \cvec{v} = \cvec{e}_2 \), where \( q = 1 > 0 \).
 
@@ -79,7 +79,7 @@ Let \( \beta \) be a symmetric bilinear form on an \( n \)-dimensional real vect
 :::
 
 ::: {.proof}
-(a) By @def-form-matrix and @thm-form-matrix-determines, \( q(\elem{v}) = \cvec{x}\tp\A\cvec{x} \) where \( \cvec{x} = \coord{\elem{v}}{\cB} \), and \( \elem{v} \ne \elem{0} \) exactly when \( \cvec{x} \ne \cvec{0} \). So \( \beta \) is positive definite exactly when \( \A \succ 0 \), and the two stated tests are @thm-pd-characterizations (b) and (d), the second being Sylvester's criterion.
+(a) By @def-form-matrix and @thm-form-matrix-determines, \( q(\elem{v}) = \cvec{x}\tp\A\cvec{x} \) where \( \cvec{x} = \coord{\elem{v}}{\cB} \), and \( \elem{v} \ne \elem{0} \) exactly when \( \cvec{x} \ne \cvec{0} \). So \( \beta \) is positive definite exactly when \( \A \succ \O \), and the two stated tests are @thm-pd-characterizations (b) and (d), the second being Sylvester's criterion.
 
 (b) Apply (a) to \( -\beta \), whose matrix is \( -\A \). The eigenvalues of \( -\A \) are the negatives of those of \( \A \), and \( (-\A)_k = -\A_k \) has \( \det(-\A_k) = (-1)^k\det\A_k \), since scaling each of the \( k \) rows by \( -1 \) multiplies the determinant by \( -1 \) once per row (@thm-det-row-operations (b)). This proves the proposition.
 :::
