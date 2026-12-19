@@ -4,7 +4,7 @@ Chapter 11 §08 brought a square matrix to upper Hessenberg form with reflection
 
 ## Factor and multiply back
 
-Section 4 iterated a matrix against a **vector**: the power method drives \( \x^{(k)} = \A\x^{(k-1)} \) towards the dominant eigenvector, one eigenvalue at a time. The whole spectrum at once needs an iteration on **matrices**, and it must be an iteration by similarity, or the spectrum would not survive it. Chapter 11's reflections already gave us a supply of similarities that cost little: \( \A \mapsto \Q^{*}\A\Q \) with \( \Q \) unitary. The question is which \( \Q \) to take.
+Section 4 iterated a matrix against a **vector**: the power method drives \( \cvec{x}^{(k)} = \A\cvec{x}^{(k-1)} \) towards the dominant eigenvector, one eigenvalue at a time. The whole spectrum at once needs an iteration on **matrices**, and it must be an iteration by similarity, or the spectrum would not survive it. Chapter 11's reflections already gave us a supply of similarities that cost little: \( \A \mapsto \Q^{*}\A\Q \) with \( \Q \) unitary. The question is which \( \Q \) to take.
 
 Here is the answer, and it looks like sleight of hand. Factor \( \A = \Q\R \) and then multiply the two factors back **in the other order**. Since \( \Q^{*}\Q = \I \), the product \( \R\Q \) is \( \Q^{*}(\Q\R)\Q = \Q^{*}\A\Q \), so nothing has been lost; and the reversal shifts weight from the upper triangle into the lower one in a way that, repeated, empties the lower triangle altogether.
 
@@ -111,9 +111,9 @@ since \( \T_{k+1} = \R^{(k+1)}\T_k \) by definition. As \( \U_{k+1} \) is unitar
 
 The consequence to keep is about the **first column**. Comparing first columns in \( \A^{k} = \U_k\T_k \) and writing \( \tau_k = (\T_k)_{11} \), we get
 \[
-\A^{k}\e_1 = \U_k\T_k\e_1 = \tau_k\,\U_k\e_1 ,
+\A^{k}\cvec{e}_1 = \U_k\T_k\cvec{e}_1 = \tau_k\,\U_k\cvec{e}_1 ,
 \]{#eq-qr-first-column}
-because the first column of an upper triangular matrix is \( \tau_k\e_1 \). So whenever \( \tau_k \neq 0 \), which the Quick check just below records for invertible \( \A \), the first column of \( \U_k \) is the normalized vector \( \A^{k}\e_1/\norm{\A^{k}\e_1} \), up to a scalar of modulus one — which is precisely the \( k \)-th iterate of the power method (@thm-power-method) started at \( \e_1 \). The QR algorithm runs the power method in its first column, and, as the next theorem shows, that alone forces the first column of \( \A^{(k+1)} \) to converge.
+because the first column of an upper triangular matrix is \( \tau_k\cvec{e}_1 \). So whenever \( \tau_k \neq 0 \), which the Quick check just below records for invertible \( \A \), the first column of \( \U_k \) is the normalized vector \( \A^{k}\cvec{e}_1/\norm{\A^{k}\cvec{e}_1} \), up to a scalar of modulus one — which is precisely the \( k \)-th iterate of the power method (@thm-power-method) started at \( \cvec{e}_1 \). The QR algorithm runs the power method in its first column, and, as the next theorem shows, that alone forces the first column of \( \A^{(k+1)} \) to converge.
 
 ::: {.check}
 Why is \( \tau_k \neq 0 \) when \( \A \) is invertible?
@@ -128,63 +128,63 @@ Each \( \A^{(j)} \) is similar to \( \A \) (@prp-qr-iteration-similar), hence in
 ::: {#thm-qr-convergence}
 [Convergence of the First Column]
 
-Let \( \A \in M_n(\nC) \) be invertible and diagonalizable, say \( \A = \X\vLambda\X^{-1} \) with \( \vLambda = \diag(\lambda_1, \dots, \lambda_n) \) and with \( \v_1, \dots, \v_n \) the columns of \( \X \). Assume a **single dominant eigenvalue**,
+Let \( \A \in M_n(\nC) \) be invertible and diagonalizable, say \( \A = \X\vLambda\X^{-1} \) with \( \vLambda = \diag(\lambda_1, \dots, \lambda_n) \) and with \( \cvec{v}_1, \dots, \cvec{v}_n \) the columns of \( \X \). Assume a **single dominant eigenvalue**,
 \[
 \lvert\lambda_1\rvert > \lvert\lambda_2\rvert \ge \dots \ge \lvert\lambda_n\rvert > 0 ,
 \]
-and write \( \e_1 = c_1\v_1 + \dots + c_n\v_n \), assuming \( c_1 \neq 0 \). Put \( t = \lvert\lambda_2/\lambda_1\rvert < 1 \). Then there is a constant \( C \), depending on \( \A \) and \( \X \) but not on \( k \), such that the unshifted QR iterates satisfy
+and write \( \cvec{e}_1 = c_1\cvec{v}_1 + \dots + c_n\cvec{v}_n \), assuming \( c_1 \neq 0 \). Put \( t = \lvert\lambda_2/\lambda_1\rvert < 1 \). Then there is a constant \( C \), depending on \( \A \) and \( \X \) but not on \( k \), such that the unshifted QR iterates satisfy
 \[
-\norm{\A^{(k+1)}\e_1 - \lambda_1\e_1}_2 \le C\,t^{k} \qquad (k \ge 1) .
+\norm{\A^{(k+1)}\cvec{e}_1 - \lambda_1\cvec{e}_1}_2 \le C\,t^{k} \qquad (k \ge 1) .
 \]
 In particular \( a^{(k)}_{11} \to \lambda_1 \) and \( a^{(k)}_{i1} \to 0 \) for every \( i \ge 2 \), each at the rate \( t^{k} \). For \( n = 2 \) this says that the iterates converge to upper triangular form, with \( a^{(k)}_{11} \to \lambda_1 \) and \( a^{(k)}_{22} \to \lambda_2 \).
 :::
 
 ::: {.idea}
-By @eq-qr-first-column the first column \( \u_1 \) of \( \U_k \) is the power-method iterate, so it is close to the dominant eigenvector, and the vector \( \A\u_1 - \lambda_1\u_1 \) is small. Now read \( \A^{(k+1)} = \U_k^{*}\A\U_k \) column by column: its first column is \( \U_k^{*}\A\u_1 \), and subtracting \( \lambda_1\e_1 = \U_k^{*}(\lambda_1\u_1) \) leaves \( \U_k^{*}(\A\u_1 - \lambda_1\u_1) \). A unitary matrix does not change lengths, so the whole error in the first column *equals* the length of that small vector. Nothing else is needed.
+By @eq-qr-first-column the first column \( \cvec{u}_1 \) of \( \U_k \) is the power-method iterate, so it is close to the dominant eigenvector, and the vector \( \A\cvec{u}_1 - \lambda_1\cvec{u}_1 \) is small. Now read \( \A^{(k+1)} = \U_k^{*}\A\U_k \) column by column: its first column is \( \U_k^{*}\A\cvec{u}_1 \), and subtracting \( \lambda_1\cvec{e}_1 = \U_k^{*}(\lambda_1\cvec{u}_1) \) leaves \( \U_k^{*}(\A\cvec{u}_1 - \lambda_1\cvec{u}_1) \). A unitary matrix does not change lengths, so the whole error in the first column *equals* the length of that small vector. Nothing else is needed.
 :::
 
 ::: {.proof}
-Write \( \u_1 = \U_k\e_1 \) for the first column of \( \U_k \), suppressing \( k \) from the notation.
+Write \( \cvec{u}_1 = \U_k\cvec{e}_1 \) for the first column of \( \U_k \), suppressing \( k \) from the notation.
 
 **Step 1: the error in the first column is a residual.** Since \( \U_k \) is unitary and \( \A^{(k+1)} = \U_k^{*}\A\U_k \) by @thm-qr-is-orthogonal-iteration,
 \[
-\A^{(k+1)}\e_1 - \lambda_1\e_1 = \U_k^{*}\A\u_1 - \lambda_1\U_k^{*}\u_1 = \U_k^{*}\bigl(\A\u_1 - \lambda_1\u_1\bigr),
+\A^{(k+1)}\cvec{e}_1 - \lambda_1\cvec{e}_1 = \U_k^{*}\A\cvec{u}_1 - \lambda_1\U_k^{*}\cvec{u}_1 = \U_k^{*}\bigl(\A\cvec{u}_1 - \lambda_1\cvec{u}_1\bigr),
 \]
-using \( \u_1 = \U_k\e_1 \) twice. A unitary matrix preserves the Euclidean norm (@thm-isometry-characterizations), so
+using \( \cvec{u}_1 = \U_k\cvec{e}_1 \) twice. A unitary matrix preserves the Euclidean norm (@thm-isometry-characterizations), so
 \[
-\norm{\A^{(k+1)}\e_1 - \lambda_1\e_1}_2 = \norm{\A\u_1 - \lambda_1\u_1}_2 .
+\norm{\A^{(k+1)}\cvec{e}_1 - \lambda_1\cvec{e}_1}_2 = \norm{\A\cvec{u}_1 - \lambda_1\cvec{u}_1}_2 .
 \tag{$\ast$}
 \]
 
-**Step 2: \( \u_1 \) is a power-method iterate.** By @eq-qr-first-column, \( \A^{k}\e_1 = \tau_k\u_1 \) with \( \tau_k \neq 0 \), as the Quick check above records. Since \( \A\v_i = \lambda_i\v_i \),
+**Step 2: \( \cvec{u}_1 \) is a power-method iterate.** By @eq-qr-first-column, \( \A^{k}\cvec{e}_1 = \tau_k\cvec{u}_1 \) with \( \tau_k \neq 0 \), as the Quick check above records. Since \( \A\cvec{v}_i = \lambda_i\cvec{v}_i \),
 \[
-\A^{k}\e_1 = \sum_{i=1}^{n} c_i\lambda_i^{k}\v_i = c_1\lambda_1^{k}\bigl(\v_1 + \z_k\bigr),
+\A^{k}\cvec{e}_1 = \sum_{i=1}^{n} c_i\lambda_i^{k}\cvec{v}_i = c_1\lambda_1^{k}\bigl(\cvec{v}_1 + \cvec{z}_k\bigr),
 \qquad
-\z_k = \sum_{i \ge 2}\frac{c_i}{c_1}\Bigl(\frac{\lambda_i}{\lambda_1}\Bigr)^{k}\v_i ,
+\cvec{z}_k = \sum_{i \ge 2}\frac{c_i}{c_1}\Bigl(\frac{\lambda_i}{\lambda_1}\Bigr)^{k}\cvec{v}_i ,
 \]
 which is legitimate because \( c_1 \neq 0 \) and \( \lambda_1 \neq 0 \). Every ratio obeys \( \lvert\lambda_i/\lambda_1\rvert \le t \), so
 \[
-\norm{\z_k}_2 \le M t^{k}, \qquad M = \sum_{i\ge2}\frac{\lvert c_i\rvert}{\lvert c_1\rvert}\norm{\v_i}_2 ,
+\norm{\cvec{z}_k}_2 \le M t^{k}, \qquad M = \sum_{i\ge2}\frac{\lvert c_i\rvert}{\lvert c_1\rvert}\norm{\cvec{v}_i}_2 ,
 \]
-by the triangle inequality (@cor-triangle-inequality). Put \( \y_k = \v_1 + \z_k \). Then \( \u_1 = \A^{k}\e_1/\tau_k = \omega_k\,\y_k/\norm{\y_k}_2 \) for the scalar \( \omega_k = c_1\lambda_1^{k}\norm{\y_k}_2/\tau_k \), and \( \lvert\omega_k\rvert = 1 \) because \( \norm{\u_1}_2 = 1 \).
+by the triangle inequality (@cor-triangle-inequality). Put \( \cvec{y}_k = \cvec{v}_1 + \cvec{z}_k \). Then \( \cvec{u}_1 = \A^{k}\cvec{e}_1/\tau_k = \omega_k\,\cvec{y}_k/\norm{\cvec{y}_k}_2 \) for the scalar \( \omega_k = c_1\lambda_1^{k}\norm{\cvec{y}_k}_2/\tau_k \), and \( \lvert\omega_k\rvert = 1 \) because \( \norm{\cvec{u}_1}_2 = 1 \).
 
-**Step 3: the residual is small.** Since \( \A\v_1 = \lambda_1\v_1 \), the vector \( \v_1 \) drops out of \( (\A - \lambda_1\I)\y_k \), leaving
+**Step 3: the residual is small.** Since \( \A\cvec{v}_1 = \lambda_1\cvec{v}_1 \), the vector \( \cvec{v}_1 \) drops out of \( (\A - \lambda_1\I)\cvec{y}_k \), leaving
 \[
 \begin{aligned}
-\A\u_1 - \lambda_1\u_1
-&= \omega_k\,\frac{(\A - \lambda_1\I)\z_k}{\norm{\y_k}_2},\\
+\A\cvec{u}_1 - \lambda_1\cvec{u}_1
+&= \omega_k\,\frac{(\A - \lambda_1\I)\cvec{z}_k}{\norm{\cvec{y}_k}_2},\\
 \text{so}\qquad
-\norm{\A\u_1 - \lambda_1\u_1}_2
-&\le \frac{\bigl(\norm{\A}_2 + \lvert\lambda_1\rvert\bigr)M\,t^{k}}{\norm{\y_k}_2} .
+\norm{\A\cvec{u}_1 - \lambda_1\cvec{u}_1}_2
+&\le \frac{\bigl(\norm{\A}_2 + \lvert\lambda_1\rvert\bigr)M\,t^{k}}{\norm{\cvec{y}_k}_2} .
 \end{aligned}
 \]
-Choose \( k_0 \) with \( Mt^{k_0} \le \tfrac12\norm{\v_1}_2 \), possible because \( t < 1 \). For \( k \ge k_0 \) the triangle inequality gives \( \norm{\y_k}_2 \ge \norm{\v_1}_2 - Mt^{k} \ge \tfrac12\norm{\v_1}_2 > 0 \), whence
+Choose \( k_0 \) with \( Mt^{k_0} \le \tfrac12\norm{\cvec{v}_1}_2 \), possible because \( t < 1 \). For \( k \ge k_0 \) the triangle inequality gives \( \norm{\cvec{y}_k}_2 \ge \norm{\cvec{v}_1}_2 - Mt^{k} \ge \tfrac12\norm{\cvec{v}_1}_2 > 0 \), whence
 \[
-\norm{\A\u_1 - \lambda_1\u_1}_2 \le C_1 t^{k},
+\norm{\A\cvec{u}_1 - \lambda_1\cvec{u}_1}_2 \le C_1 t^{k},
 \qquad
-C_1 = \frac{2\bigl(\norm{\A}_2 + \lvert\lambda_1\rvert\bigr)M}{\norm{\v_1}_2} .
+C_1 = \frac{2\bigl(\norm{\A}_2 + \lvert\lambda_1\rvert\bigr)M}{\norm{\cvec{v}_1}_2} .
 \]
-For the finitely many \( k < k_0 \) the crude bound \( \norm{\A\u_1 - \lambda_1\u_1}_2 \le \norm{\A}_2 + \lvert\lambda_1\rvert \) holds, since \( \norm{\u_1}_2 = 1 \). So the displayed estimate holds for all \( k \ge 1 \) with
+For the finitely many \( k < k_0 \) the crude bound \( \norm{\A\cvec{u}_1 - \lambda_1\cvec{u}_1}_2 \le \norm{\A}_2 + \lvert\lambda_1\rvert \) holds, since \( \norm{\cvec{u}_1}_2 = 1 \). So the displayed estimate holds for all \( k \ge 1 \) with
 \[
 C = \max\Bigl\{\,C_1,\ \bigl(\norm{\A}_2 + \lvert\lambda_1\rvert\bigr)t^{-k_0}\,\Bigr\} ,
 \]
@@ -208,7 +208,7 @@ Let \( \B = \begin{pmatrix} 0 & -1 \\ 1 & 0\end{pmatrix} \). Explain why no unsh
 :::
 
 ::: {.solution}
-By @exm-qr-fixed-points, \( \B^{(k)} = \B \) for every \( k \): the iteration is stationary, and \( \B \) is as far from triangular as a \( 2 \times 2 \) matrix can be, with \( b_{21} = 1 \). The eigenvalues are \( \pm i \), so \( \lvert\lambda_1\rvert = \lvert\lambda_2\rvert = 1 \) and the hypothesis \( \lvert\lambda_1\rvert > \lvert\lambda_2\rvert \) fails. The failure is not an artifact of the proof. Over \( \nR \) the matrix is orthogonally similar to no real triangular matrix at all, since a real triangular matrix has real eigenvalues; and over \( \nC \) the power method has nothing to converge to, because \( \B^{k}\e_1 \) simply rotates around the plane forever (@thm-power-method).
+By @exm-qr-fixed-points, \( \B^{(k)} = \B \) for every \( k \): the iteration is stationary, and \( \B \) is as far from triangular as a \( 2 \times 2 \) matrix can be, with \( b_{21} = 1 \). The eigenvalues are \( \pm i \), so \( \lvert\lambda_1\rvert = \lvert\lambda_2\rvert = 1 \) and the hypothesis \( \lvert\lambda_1\rvert > \lvert\lambda_2\rvert \) fails. The failure is not an artifact of the proof. Over \( \nR \) the matrix is orthogonally similar to no real triangular matrix at all, since a real triangular matrix has real eigenvalues; and over \( \nC \) the power method has nothing to converge to, because \( \B^{k}\cvec{e}_1 \) simply rotates around the plane forever (@thm-power-method).
 :::
 
 ::: {.warning}
@@ -239,17 +239,17 @@ For \( 1 \le i \le n-1 \) let \( \G_i = \G(i, i+1; c_i, s_i) \) be a Givens rota
 is upper triangular, and \( \Z = \Q\R \) with \( \Q = \G_1\tp\G_2\tp\cdots\G_{n-1}\tp \), orthogonal as a product of orthogonal matrices.
 
 ::: {.claim}
-\( \P_m = \G_1\tp\cdots\G_m\tp \) is upper Hessenberg for \( 1 \le m \le n-1 \), and its columns \( m+2, \dots, n \) are \( \e_{m+2}, \dots, \e_n \).
+\( \P_m = \G_1\tp\cdots\G_m\tp \) is upper Hessenberg for \( 1 \le m \le n-1 \), and its columns \( m+2, \dots, n \) are \( \cvec{e}_{m+2}, \dots, \cvec{e}_n \).
 :::
 
 ::: {.proof}
-Induction on \( m \). Each \( \G_i\tp \) fixes \( \e_j \) for \( j \notin \{i, i+1\} \), so \( \P_m\e_j = \e_j \) whenever \( j > m+1 \), which is the second assertion. For \( m = 1 \), \( \P_1 = \G_1\tp \) differs from \( \I_n \) only in rows and columns \( 1, 2 \), so its only non-zero entry below the diagonal is in position \( (2,1) \), and it is upper Hessenberg. Let \( m \ge 2 \) and suppose the claim holds for \( m-1 \). Right multiplication by \( \G_m\tp \) changes only columns \( m \) and \( m+1 \), replacing them by the two combinations
+Induction on \( m \). Each \( \G_i\tp \) fixes \( \cvec{e}_j \) for \( j \notin \{i, i+1\} \), so \( \P_m\cvec{e}_j = \cvec{e}_j \) whenever \( j > m+1 \), which is the second assertion. For \( m = 1 \), \( \P_1 = \G_1\tp \) differs from \( \I_n \) only in rows and columns \( 1, 2 \), so its only non-zero entry below the diagonal is in position \( (2,1) \), and it is upper Hessenberg. Let \( m \ge 2 \) and suppose the claim holds for \( m-1 \). Right multiplication by \( \G_m\tp \) changes only columns \( m \) and \( m+1 \), replacing them by the two combinations
 \[
-c_m\,\P_{m-1}\e_m + s_m\,\P_{m-1}\e_{m+1}
+c_m\,\P_{m-1}\cvec{e}_m + s_m\,\P_{m-1}\cvec{e}_{m+1}
 \quad\text{and}\quad
--s_m\,\P_{m-1}\e_m + c_m\,\P_{m-1}\e_{m+1} .
+-s_m\,\P_{m-1}\cvec{e}_m + c_m\,\P_{m-1}\cvec{e}_{m+1} .
 \]
-By the inductive hypothesis \( \P_{m-1}\e_m \) has zero entries in rows \( m+2, \dots, n \), being column \( m \) of an upper Hessenberg matrix, and \( \P_{m-1}\e_{m+1} = \e_{m+1} \) since \( m+1 > (m-1)+1 \). So both combinations vanish in rows \( m+2, \dots, n \). Column \( m \) of \( \P_m \) therefore vanishes below row \( m+1 \), as an upper Hessenberg matrix requires; and column \( m+1 \) vanishes below row \( m+1 \), which is more than required. All other columns are unchanged, so \( \P_m \) is upper Hessenberg.
+By the inductive hypothesis \( \P_{m-1}\cvec{e}_m \) has zero entries in rows \( m+2, \dots, n \), being column \( m \) of an upper Hessenberg matrix, and \( \P_{m-1}\cvec{e}_{m+1} = \cvec{e}_{m+1} \) since \( m+1 > (m-1)+1 \). So both combinations vanish in rows \( m+2, \dots, n \). Column \( m \) of \( \P_m \) therefore vanishes below row \( m+1 \), as an upper Hessenberg matrix requires; and column \( m+1 \) vanishes below row \( m+1 \), which is more than required. All other columns are unchanged, so \( \P_m \) is upper Hessenberg.
 :::
 
 By the Claim, \( \Q = \P_{n-1} \) is upper Hessenberg. Finally,
@@ -264,7 +264,7 @@ has a non-zero term only when \( k \ge p \), because \( \R \) is upper triangula
 So the reduction is done once, for \( O(n^3) \), and every subsequent step costs \( O(n^2) \) — a saving of a factor of \( n \) on each of the many steps. That is the whole reason every implementation begins with @thm-hessenberg-form.
 
 ::: {.remark}
-The proposition is stated over \( \nR \) because @def-givens-rotation is. Over \( \nC \) one uses the complex rotations described in Chapter 11 §08 and the argument is unchanged. The conclusion also does not depend on which QR factorization is used, as long as \( \Z \) is invertible: two factorizations then differ by \( \Q \mapsto \Q\D \) and \( \R \mapsto \D^{*}\R \) with \( \D \) unitary diagonal, and \( (\D^{*}\R)(\Q\D) = \D^{*}(\R\Q)\D \) has exactly the same pattern of zeros as \( \R\Q \). Invertibility is doing work there: for \( \Z = \e_1\e_3\tp \in M_3(\nR) \), which is upper Hessenberg and singular, the reversal permutation \( \Q \) (with \( \Q\e_j = \e_{4-j} \)) and \( \R = \e_3\e_3\tp \) give an orthogonal \( \Q \), an upper triangular \( \R \) and \( \Q\R = \Z \), while \( \R\Q = \e_3\e_1\tp \) has a non-zero \( (3,1) \) entry and is not upper Hessenberg.
+The proposition is stated over \( \nR \) because @def-givens-rotation is. Over \( \nC \) one uses the complex rotations described in Chapter 11 §08 and the argument is unchanged. The conclusion also does not depend on which QR factorization is used, as long as \( \Z \) is invertible: two factorizations then differ by \( \Q \mapsto \Q\D \) and \( \R \mapsto \D^{*}\R \) with \( \D \) unitary diagonal, and \( (\D^{*}\R)(\Q\D) = \D^{*}(\R\Q)\D \) has exactly the same pattern of zeros as \( \R\Q \). Invertibility is doing work there: for \( \Z = \cvec{e}_1\cvec{e}_3\tp \in M_3(\nR) \), which is upper Hessenberg and singular, the reversal permutation \( \Q \) (with \( \Q\cvec{e}_j = \cvec{e}_{4-j} \)) and \( \R = \cvec{e}_3\cvec{e}_3\tp \) give an orthogonal \( \Q \), an upper triangular \( \R \) and \( \Q\R = \Z \), while \( \R\Q = \cvec{e}_3\cvec{e}_1\tp \) has a non-zero \( (3,1) \) entry and is not upper Hessenberg.
 :::
 
 ::: {.check}
@@ -286,14 +286,14 @@ The **shifted QR step** is
 \]
 and it is still a unitary similarity: \( \R^{(k)}\Q^{(k)} = (\Q^{(k)})^{*}(\A^{(k)} - \mu_k\I)\Q^{(k)} \), so adding \( \mu_k\I \) back gives \( \A^{(k+1)} = (\Q^{(k)})^{*}\A^{(k)}\Q^{(k)} \) exactly as in @prp-qr-iteration-similar. The shift may be changed at every step, which is why the ratio can be driven down as the information improves. And since \( \A^{(k)} - \mu_k\I \) is Hessenberg whenever \( \A^{(k)} \) is, @prp-hessenberg-preserved applies to the shifted step: as it stands for a real \( \mu_k \), and in the complex form recorded in the Remark after it for a \( \mu_k \) off the real line, which the second of the two shifts below produces.
 
-Two shifts are standard. The **Rayleigh shift** takes \( \mu_k = a^{(k)}_{nn} \), the trailing diagonal entry; when \( \A \) is Hermitian this is the Rayleigh quotient \( R_{\A^{(k)}}(\e_n) \) of @def-rayleigh-quotient, hence a good eigenvalue estimate as soon as \( \e_n \) is nearly an eigenvector. The **Wilkinson shift** takes \( \mu_k \) to be the eigenvalue of the trailing \( 2 \times 2 \) block of \( \A^{(k)} \) nearer to \( a^{(k)}_{nn} \); it costs one quadratic formula and, unlike the Rayleigh shift, it can leave the real line, which is what lets it break the deadlock of a rotation.
+Two shifts are standard. The **Rayleigh shift** takes \( \mu_k = a^{(k)}_{nn} \), the trailing diagonal entry; when \( \A \) is Hermitian this is the Rayleigh quotient \( R_{\A^{(k)}}(\cvec{e}_n) \) of @def-rayleigh-quotient, hence a good eigenvalue estimate as soon as \( \cvec{e}_n \) is nearly an eigenvector. The **Wilkinson shift** takes \( \mu_k \) to be the eigenvalue of the trailing \( 2 \times 2 \) block of \( \A^{(k)} \) nearer to \( a^{(k)}_{nn} \); it costs one quadratic formula and, unlike the Rayleigh shift, it can leave the real line, which is what lets it break the deadlock of a rotation.
 
 The extreme case says exactly why shifting works.
 
 ::: {#prp-exact-shift-deflates}
 [An Exact Shift Deflates in One Step]
 
-Let \( \Z \in M_n(F) \) be upper Hessenberg, \( n \ge 2 \), with all its subdiagonal entries \( z_{i+1,i} \) **non-zero** — such a matrix is called **unreduced**, the word @lem-tridiagonal-eigenvector-ends used for the tridiagonal case. Let \( \mu \in F \) be an eigenvalue of \( \Z \). Let \( \Z - \mu\I = \Q\R \) with \( \Q \) unitary and \( \R \) upper triangular, and put \( \Z' = \R\Q + \mu\I \). Then the last row of \( \R \) is zero, and the last row of \( \Z' \) is \( \mu\,\e_n\tp \). In particular \( z'_{n,n-1} = 0 \) and \( z'_{nn} = \mu \).
+Let \( \Z \in M_n(F) \) be upper Hessenberg, \( n \ge 2 \), with all its subdiagonal entries \( z_{i+1,i} \) **non-zero** — such a matrix is called **unreduced**, the word @lem-tridiagonal-eigenvector-ends used for the tridiagonal case. Let \( \mu \in F \) be an eigenvalue of \( \Z \). Let \( \Z - \mu\I = \Q\R \) with \( \Q \) unitary and \( \R \) upper triangular, and put \( \Z' = \R\Q + \mu\I \). Then the last row of \( \R \) is zero, and the last row of \( \Z' \) is \( \mu\,\cvec{e}_n\tp \). In particular \( z'_{n,n-1} = 0 \) and \( z'_{nn} = \mu \).
 :::
 
 ::: {.idea}
@@ -303,13 +303,13 @@ An unreduced Hessenberg matrix cannot lose more than one dimension of rank: its 
 ::: {.proof}
 Write \( \B = \Z - \mu\I \), again upper Hessenberg with the same non-zero subdiagonal entries.
 
-First, the columns \( \b_1, \dots, \b_{n-1} \) of \( \B \) are linearly independent. Delete the first row: what remains is the \( (n-1) \times (n-1) \) matrix with entries \( b_{i+1,j} \) for \( 1 \le i, j \le n-1 \), which is **lower** triangular, since \( b_{i+1,j} = 0 \) for \( i + 1 > j + 1 \), that is for \( i > j \); and its diagonal entries \( b_{j+1,j} \) are non-zero. A triangular matrix with non-zero diagonal is invertible (@lem-triangular-invertible), so those \( n-1 \) truncated columns are independent, and the full columns are independent a fortiori.
+First, the columns \( \cvec{b}_1, \dots, \cvec{b}_{n-1} \) of \( \B \) are linearly independent. Delete the first row: what remains is the \( (n-1) \times (n-1) \) matrix with entries \( b_{i+1,j} \) for \( 1 \le i, j \le n-1 \), which is **lower** triangular, since \( b_{i+1,j} = 0 \) for \( i + 1 > j + 1 \), that is for \( i > j \); and its diagonal entries \( b_{j+1,j} \) are non-zero. A triangular matrix with non-zero diagonal is invertible (@lem-triangular-invertible), so those \( n-1 \) truncated columns are independent, and the full columns are independent a fortiori.
 
 Second, \( \rank\B = n-1 \): it is at least \( n-1 \) by the previous paragraph and at most \( n - 1 \) because \( \B \) is singular, \( \mu \) being an eigenvalue of \( \Z \).
 
-Now \( \B = \Q\R \) with \( \Q \) invertible, so \( \rank\R = \rank\B = n-1 \) and the columns \( \R\e_1, \dots, \R\e_{n-1} \) are independent, being \( \Q^{*}\b_1, \dots, \Q^{*}\b_{n-1} \). Since \( \R \) is upper triangular, its last row has the single possibly non-zero entry \( r_{nn} \); if \( r_{nn} \neq 0 \), then \( \R \) would be invertible (@lem-triangular-invertible applied after noting that independence of the first \( n-1 \) columns forces \( r_{11}, \dots, r_{n-1,n-1} \neq 0 \)), contradicting \( \rank\R = n-1 \). Hence \( r_{nn} = 0 \) and the last row of \( \R \) is zero.
+Now \( \B = \Q\R \) with \( \Q \) invertible, so \( \rank\R = \rank\B = n-1 \) and the columns \( \R\cvec{e}_1, \dots, \R\cvec{e}_{n-1} \) are independent, being \( \Q^{*}\cvec{b}_1, \dots, \Q^{*}\cvec{b}_{n-1} \). Since \( \R \) is upper triangular, its last row has the single possibly non-zero entry \( r_{nn} \); if \( r_{nn} \neq 0 \), then \( \R \) would be invertible (@lem-triangular-invertible applied after noting that independence of the first \( n-1 \) columns forces \( r_{11}, \dots, r_{n-1,n-1} \neq 0 \)), contradicting \( \rank\R = n-1 \). Hence \( r_{nn} = 0 \) and the last row of \( \R \) is zero.
 
-A matrix with zero last row keeps it under multiplication on the right: \( (\R\Q)_{nj} = \sum_k r_{nk}q_{kj} = 0 \). So the last row of \( \R\Q \) is zero and the last row of \( \Z' = \R\Q + \mu\I \) is \( \mu\,\e_n\tp \), as claimed.
+A matrix with zero last row keeps it under multiplication on the right: \( (\R\Q)_{nj} = \sum_k r_{nk}q_{kj} = 0 \). So the last row of \( \R\Q \) is zero and the last row of \( \Z' = \R\Q + \mu\I \) is \( \mu\,\cvec{e}_n\tp \), as claimed.
 :::
 
 The proposition is the ideal case, and it explains the practice: the closer \( \mu_k \) is to an eigenvalue, the smaller \( z'_{n,n-1} \) is observed to become, and the algorithm watches that one entry. When it falls below a tolerance it is set to zero, the matrix splits into a smaller Hessenberg block and a known eigenvalue, and the iteration restarts on the block. This is **deflation**, and with it the algorithm is observed to finish after \( O(n) \) steps in total rather than converging forever.
@@ -328,7 +328,7 @@ The proposition is the ideal case, and it explains the practice: the closer \( \
 \[
 \B - i\I = \begin{pmatrix} -i & -1 \\ 1 & -i\end{pmatrix},
 \]
-whose second column is \( -i \) times the first, so the matrix has rank \( 1 \). Its first column has norm \( \sqrt2 \), so take \( \q_1 = \tfrac{1}{\sqrt2}(-i, 1) \) and \( \q_2 = \tfrac{1}{\sqrt2}(1, -i) \), which is a unit vector orthogonal to \( \q_1 \) since \( \conj{(-i)}\cdot 1 + \conj{1}\cdot(-i) = i - i = 0 \). With \( \Q = (\q_1 \mid \q_2) \) one computes \( \R = \Q^{*}(\B - i\I) \), which is
+whose second column is \( -i \) times the first, so the matrix has rank \( 1 \). Its first column has norm \( \sqrt2 \), so take \( \cvec{q}_1 = \tfrac{1}{\sqrt2}(-i, 1) \) and \( \cvec{q}_2 = \tfrac{1}{\sqrt2}(1, -i) \), which is a unit vector orthogonal to \( \cvec{q}_1 \) since \( \conj{(-i)}\cdot 1 + \conj{1}\cdot(-i) = i - i = 0 \). With \( \Q = (\cvec{q}_1 \mid \cvec{q}_2) \) one computes \( \R = \Q^{*}(\B - i\I) \), which is
 \[
 \R = \begin{pmatrix} \sqrt2 & -i\sqrt2 \\ 0 & 0 \end{pmatrix},
 \]
@@ -344,7 +344,7 @@ One step, and the eigenvalues are on the diagonal. The unshifted iteration would
 \qquad
 \A - 2\I = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0\end{pmatrix},
 \]
-and \( 2 \) is an eigenvalue of \( \A \), since \( (\A - 2\I)(1,0,-1) = \0 \). Two Givens rotations triangularize \( \A - 2\I \), as in the proof of @prp-hessenberg-preserved. The first uses the entries \( 0 \) and \( 1 \) in positions \( (1,1) \) and \( (2,1) \), so \( r = 1 \), \( c_1 = 0 \), \( s_1 = 1 \), and \( \G_1 \) exchanges rows \( 1 \) and \( 2 \) with a sign, producing rows \( (1,0,1) \), \( (0,-1,0) \), \( (0,1,0) \). The second uses the entries \( -1 \) and \( 1 \) now in positions \( (2,2) \) and \( (3,2) \), so \( r = \sqrt2 \), \( c_2 = -1/\sqrt2 \), \( s_2 = 1/\sqrt2 \), and it turns those two rows into \( (0, \sqrt2, 0) \) and \( \0 \). Hence
+and \( 2 \) is an eigenvalue of \( \A \), since \( (\A - 2\I)(1,0,-1) = \cvec{0} \). Two Givens rotations triangularize \( \A - 2\I \), as in the proof of @prp-hessenberg-preserved. The first uses the entries \( 0 \) and \( 1 \) in positions \( (1,1) \) and \( (2,1) \), so \( r = 1 \), \( c_1 = 0 \), \( s_1 = 1 \), and \( \G_1 \) exchanges rows \( 1 \) and \( 2 \) with a sign, producing rows \( (1,0,1) \), \( (0,-1,0) \), \( (0,1,0) \). The second uses the entries \( -1 \) and \( 1 \) now in positions \( (2,2) \) and \( (3,2) \), so \( r = \sqrt2 \), \( c_2 = -1/\sqrt2 \), \( s_2 = 1/\sqrt2 \), and it turns those two rows into \( (0, \sqrt2, 0) \) and \( \cvec{0} \). Hence
 \[
 \R = \begin{pmatrix} 1 & 0 & 1 \\ 0 & \sqrt2 & 0 \\ 0 & 0 & 0\end{pmatrix},
 \qquad
@@ -370,25 +370,25 @@ whose eigenvalues are \( 2 + \sqrt2 \), \( 2 \) and \( 2 - \sqrt2 \). Carry out 
 :::
 
 ::: {.solution}
-*Step one, by hand.* Apply @thm-gram-schmidt to the columns \( \a_1 = (2,1,0) \), \( \a_2 = (1,2,1) \), \( \a_3 = (0,1,2) \).
+*Step one, by hand.* Apply @thm-gram-schmidt to the columns \( \cvec{a}_1 = (2,1,0) \), \( \cvec{a}_2 = (1,2,1) \), \( \cvec{a}_3 = (0,1,2) \).
 
-From \( \a_1 \): \( r_{11} = \norm{\a_1} = \sqrt5 \) and \( \q_1 = \tfrac{1}{\sqrt5}(2,1,0) \).
+From \( \cvec{a}_1 \): \( r_{11} = \norm{\cvec{a}_1} = \sqrt5 \) and \( \cvec{q}_1 = \tfrac{1}{\sqrt5}(2,1,0) \).
 
-From \( \a_2 \): \( r_{12} = \inner{\a_2}{\q_1} = 4/\sqrt5 \), and
+From \( \cvec{a}_2 \): \( r_{12} = \inner{\cvec{a}_2}{\cvec{q}_1} = 4/\sqrt5 \), and
 \[
-\w_2 = \a_2 - \tfrac45(2,1,0) = \tfrac15(-3, 6, 5),
+\cvec{w}_2 = \cvec{a}_2 - \tfrac45(2,1,0) = \tfrac15(-3, 6, 5),
 \qquad
-r_{22} = \norm{\w_2} = \sqrt{14/5},
+r_{22} = \norm{\cvec{w}_2} = \sqrt{14/5},
 \]
-since \( 9 + 36 + 25 = 70 \) and \( \sqrt{70}/5 = \sqrt{14/5} \); so \( \q_2 = \tfrac{1}{\sqrt{70}}(-3,6,5) \).
+since \( 9 + 36 + 25 = 70 \) and \( \sqrt{70}/5 = \sqrt{14/5} \); so \( \cvec{q}_2 = \tfrac{1}{\sqrt{70}}(-3,6,5) \).
 
-From \( \a_3 \): \( r_{13} = 1/\sqrt5 \) and \( r_{23} = 16/\sqrt{70} \), and
+From \( \cvec{a}_3 \): \( r_{13} = 1/\sqrt5 \) and \( r_{23} = 16/\sqrt{70} \), and
 \[
-\w_3 = \a_3 - \tfrac15(2,1,0) - \tfrac{16}{70}(-3,6,5) = \tfrac27(1,-2,3),
+\cvec{w}_3 = \cvec{a}_3 - \tfrac15(2,1,0) - \tfrac{16}{70}(-3,6,5) = \tfrac27(1,-2,3),
 \qquad
 r_{33} = \tfrac{2\sqrt{14}}{7} ,
 \]
-so \( \q_3 = \tfrac{1}{\sqrt{14}}(1,-2,3) \). Now \( \A^{(2)} = \R\Q \). Its \( (1,1) \) entry is the first row of \( \R \) against the first column of \( \Q \), namely
+so \( \cvec{q}_3 = \tfrac{1}{\sqrt{14}}(1,-2,3) \). Now \( \A^{(2)} = \R\Q \). Its \( (1,1) \) entry is the first row of \( \R \) against the first column of \( \Q \), namely
 \[
 \sqrt5\cdot\tfrac{2}{\sqrt5} + \tfrac{4}{\sqrt5}\cdot\tfrac{1}{\sqrt5} + \tfrac{1}{\sqrt5}\cdot 0 = 2 + \tfrac45 = \tfrac{14}{5},
 \]
@@ -439,7 +439,7 @@ The predicted asymptotic factors are \( \lvert\lambda_2/\lambda_1\rvert = 2/(2+\
 ::: {.solution}
 (a) Unshifted: \( \A^{(k)} = \Q\R \), \( \A^{(k+1)} = \R\Q \); then \( \R\Q = \Q^{*}\Q\R\Q = \Q^{*}\A^{(k)}\Q \). Shifted: \( \A^{(k)} - \mu\I = \Q\R \), \( \A^{(k+1)} = \R\Q + \mu\I \); then \( \R\Q + \mu\I = \Q^{*}(\A^{(k)} - \mu\I)\Q + \mu\Q^{*}\Q = \Q^{*}\A^{(k)}\Q \).
 
-(b) It says \( \A^{k} = \U_k\T_k \) with \( \U_k = \Q^{(1)}\cdots\Q^{(k)} \) unitary and \( \T_k = \R^{(k)}\cdots\R^{(1)} \) upper triangular, and that \( \A^{(k+1)} = \U_k^{*}\A\U_k \). Comparing first columns, the first column of \( \U_k \) is \( \A^{k}\e_1 \) normalized, which is the \( k \)-th power-method iterate started at \( \e_1 \).
+(b) It says \( \A^{k} = \U_k\T_k \) with \( \U_k = \Q^{(1)}\cdots\Q^{(k)} \) unitary and \( \T_k = \R^{(k)}\cdots\R^{(1)} \) upper triangular, and that \( \A^{(k+1)} = \U_k^{*}\A\U_k \). Comparing first columns, the first column of \( \U_k \) is \( \A^{k}\cvec{e}_1 \) normalized, which is the \( k \)-th power-method iterate started at \( \cvec{e}_1 \).
 
 (c) False. The rotation \( \begin{pmatrix} 0 & -1 \\ 1 & 0\end{pmatrix} \) is a fixed point of the unshifted iteration (@exm-qr-fixed-points) and is not triangular; its two eigenvalues have the same modulus, which is exactly the hypothesis @thm-qr-convergence needs.
 
@@ -457,11 +457,11 @@ Let \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \). Compute the QR fact
 :::
 
 ::: {.solution}
-The columns are \( \a_1 = (2,1) \) and \( \a_2 = (1,2) \). Then \( r_{11} = \sqrt5 \), \( \q_1 = \tfrac{1}{\sqrt5}(2,1) \), \( r_{12} = \inner{\a_2}{\q_1} = 4/\sqrt5 \), and
+The columns are \( \cvec{a}_1 = (2,1) \) and \( \cvec{a}_2 = (1,2) \). Then \( r_{11} = \sqrt5 \), \( \cvec{q}_1 = \tfrac{1}{\sqrt5}(2,1) \), \( r_{12} = \inner{\cvec{a}_2}{\cvec{q}_1} = 4/\sqrt5 \), and
 \[
-\w_2 = (1,2) - \tfrac45(2,1) = \tfrac35(-1, 2),
+\cvec{w}_2 = (1,2) - \tfrac45(2,1) = \tfrac35(-1, 2),
 \qquad r_{22} = \tfrac{3}{\sqrt5},
-\qquad \q_2 = \tfrac{1}{\sqrt5}(-1,2) .
+\qquad \cvec{q}_2 = \tfrac{1}{\sqrt5}(-1,2) .
 \]
 So
 \[
@@ -513,7 +513,7 @@ The characteristic polynomial is \( x^2 - 5x - 2 \), with roots \( \mu_{\pm} = (
 \[
 \Z - \mu\I = \begin{pmatrix} 1 - \mu & 2 \\ 3 & 4 - \mu\end{pmatrix}
 \]
-is singular, of rank \( 1 \) since it is non-zero. Its first column has norm \( r = \sqrt{(1-\mu)^2 + 9} \neq 0 \), so a QR factorization has \( \q_1 = \tfrac1r(1-\mu, 3) \) and \( r_{11} = r \neq 0 \). Because the rank is \( 1 \), the second column of \( \R \) is a multiple of \( \e_1 \), so \( r_{22} = 0 \) and the last row of \( \R \) vanishes. Then the last row of \( \R\Q \) vanishes too, and \( \Z' = \R\Q + \mu\I \) has last row \( (0, \mu) \). Its \( (1,1) \) entry is then \( \tr\Z - \mu = 5 - \mu = \mu_- \), since the trace is preserved. One step produced both eigenvalues exactly.
+is singular, of rank \( 1 \) since it is non-zero. Its first column has norm \( r = \sqrt{(1-\mu)^2 + 9} \neq 0 \), so a QR factorization has \( \cvec{q}_1 = \tfrac1r(1-\mu, 3) \) and \( r_{11} = r \neq 0 \). Because the rank is \( 1 \), the second column of \( \R \) is a multiple of \( \cvec{e}_1 \), so \( r_{22} = 0 \) and the last row of \( \R \) vanishes. Then the last row of \( \R\Q \) vanishes too, and \( \Z' = \R\Q + \mu\I \) has last row \( (0, \mu) \). Its \( (1,1) \) entry is then \( \tr\Z - \mu = 5 - \mu = \mu_- \), since the trace is preserved. One step produced both eigenvalues exactly.
 :::
 
 ### C. Going deeper
@@ -547,7 +547,7 @@ Let \( \A \in M_n(\nC) \) be Hermitian and let \( \A^{(k)} \) be its unshifted Q
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that every \( \A^{(k)} \) is Hermitian with the same eigenvalues as \( \A \).
-2. Prove that \( a^{(k)}_{nn} = R_{\A}(\u_n^{(k)}) \), where \( \u_n^{(k)} \) is the last column of \( \U_{k-1} \) and \( R_{\A} \) is the Rayleigh quotient of @def-rayleigh-quotient.
+2. Prove that \( a^{(k)}_{nn} = R_{\A}(\cvec{u}_n^{(k)}) \), where \( \cvec{u}_n^{(k)} \) is the last column of \( \U_{k-1} \) and \( R_{\A} \) is the Rayleigh quotient of @def-rayleigh-quotient.
 3. Hence explain, citing @thm-hermitian-residual-bound, why the Rayleigh shift \( \mu_k = a^{(k)}_{nn} \) is a certified eigenvalue estimate, and say what the certificate is.
 :::
 :::
@@ -555,13 +555,13 @@ Let \( \A \in M_n(\nC) \) be Hermitian and let \( \A^{(k)} \) be its unshifted Q
 ::: {.solution}
 (a) By @thm-qr-is-orthogonal-iteration, \( \A^{(k)} = \U_{k-1}^{*}\A\U_{k-1} \), with \( \U_0 = \I \) at \( k = 1 \), so \( (\A^{(k)})^{*} = \U_{k-1}^{*}\A^{*}\U_{k-1} = \A^{(k)} \), and unitary similarity preserves eigenvalues.
 
-(b) Writing \( \u_n = \U_{k-1}\e_n \), which is a unit vector since \( \U_{k-1} \) is unitary,
+(b) Writing \( \cvec{u}_n = \U_{k-1}\cvec{e}_n \), which is a unit vector since \( \U_{k-1} \) is unitary,
 \[
-a^{(k)}_{nn} = \e_n^{*}\A^{(k)}\e_n = \e_n^{*}\U_{k-1}^{*}\A\U_{k-1}\e_n = \u_n^{*}\A\u_n = R_{\A}(\u_n),
+a^{(k)}_{nn} = \cvec{e}_n^{*}\A^{(k)}\cvec{e}_n = \cvec{e}_n^{*}\U_{k-1}^{*}\A\U_{k-1}\cvec{e}_n = \cvec{u}_n^{*}\A\cvec{u}_n = R_{\A}(\cvec{u}_n),
 \]
-the last equality because \( R_{\A}(\x) = \x^{*}\A\x/\x^{*}\x \) and \( \u_n^{*}\u_n = 1 \).
+the last equality because \( R_{\A}(\cvec{x}) = \cvec{x}^{*}\A\cvec{x}/\cvec{x}^{*}\cvec{x} \) and \( \cvec{u}_n^{*}\cvec{u}_n = 1 \).
 
-(c) Put \( \mu = a^{(k)}_{nn} \) and \( \r = \A\u_n - \mu\u_n \). Then \( \mu \) is real, \( \A \) being Hermitian, and @thm-hermitian-residual-bound says that \( \A \) has an eigenvalue in \( [\mu - \norm{\r}_2, \mu + \norm{\r}_2] \). The certificate is \( \norm{\r}_2 \), and it costs nothing extra: by the computation in (b), \( \U_{k-1}^{*}\r = \A^{(k)}\e_n - \mu\e_n \) is the last column of \( \A^{(k)} \) with its diagonal entry removed, so \( \norm{\r}_2 \) is the Euclidean norm of the entries of that column other than the diagonal one. If \( \A \) was first reduced to Hessenberg form, so that every \( \A^{(k)} \) is Hermitian and upper Hessenberg, hence tridiagonal, that norm is the single entry \( \lvert a^{(k)}_{n-1,n}\rvert \). The algorithm is already watching that number.
+(c) Put \( \mu = a^{(k)}_{nn} \) and \( \cvec{r} = \A\cvec{u}_n - \mu\cvec{u}_n \). Then \( \mu \) is real, \( \A \) being Hermitian, and @thm-hermitian-residual-bound says that \( \A \) has an eigenvalue in \( [\mu - \norm{\cvec{r}}_2, \mu + \norm{\cvec{r}}_2] \). The certificate is \( \norm{\cvec{r}}_2 \), and it costs nothing extra: by the computation in (b), \( \U_{k-1}^{*}\cvec{r} = \A^{(k)}\cvec{e}_n - \mu\cvec{e}_n \) is the last column of \( \A^{(k)} \) with its diagonal entry removed, so \( \norm{\cvec{r}}_2 \) is the Euclidean norm of the entries of that column other than the diagonal one. If \( \A \) was first reduced to Hessenberg form, so that every \( \A^{(k)} \) is Hermitian and upper Hessenberg, hence tridiagonal, that norm is the single entry \( \lvert a^{(k)}_{n-1,n}\rvert \). The algorithm is already watching that number.
 :::
 
 ::: {#exr-the-qr-algorithm-c3}
@@ -570,7 +570,7 @@ the last equality because \( R_{\A}(\x) = \x^{*}\A\x/\x^{*}\x \) and \( \u_n^{*}
 Let \( \A \in M_n(\nC) \) be invertible, with unshifted QR iterates as in @def-qr-iteration.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that for \( 1 \le j \le n \), the subspace spanned by the first \( j \) columns of \( \U_k \) equals \( \A^{k}(\Span(\e_1, \dots, \e_j)) \).
+1. Prove that for \( 1 \le j \le n \), the subspace spanned by the first \( j \) columns of \( \U_k \) equals \( \A^{k}(\Span(\cvec{e}_1, \dots, \cvec{e}_j)) \).
 2. Deduce that if the first \( j \) columns of \( \U_k \) converge to a basis of an \( \A \)-invariant subspace \( W \), then the entries of \( \A^{(k+1)} \) in rows \( j+1, \dots, n \) of columns \( 1, \dots, j \) tend to \( 0 \).
 :::
 
@@ -578,20 +578,20 @@ Let \( \A \in M_n(\nC) \) be invertible, with unshifted QR iterates as in @def-q
 :::
 
 ::: {.solution}
-(a) By @thm-qr-is-orthogonal-iteration, \( \A^{k} = \U_k\T_k \) with \( \T_k \) upper triangular and invertible (Quick check above), so \( \A^{k}\e_i = \U_k\T_k\e_i \) lies in \( \Span(\U_k\e_1, \dots, \U_k\e_i) \) for each \( i \), since \( \T_k\e_i \) has zeros below row \( i \). Hence \( \A^{k}(\Span(\e_1,\dots,\e_j)) \subseteq \Span(\U_k\e_1,\dots,\U_k\e_j) \). Both sides have dimension \( j \): the left because \( \A^{k} \) is invertible, the right because the columns of a unitary matrix are independent. One inclusion plus equal dimension gives equality.
+(a) By @thm-qr-is-orthogonal-iteration, \( \A^{k} = \U_k\T_k \) with \( \T_k \) upper triangular and invertible (Quick check above), so \( \A^{k}\cvec{e}_i = \U_k\T_k\cvec{e}_i \) lies in \( \Span(\U_k\cvec{e}_1, \dots, \U_k\cvec{e}_i) \) for each \( i \), since \( \T_k\cvec{e}_i \) has zeros below row \( i \). Hence \( \A^{k}(\Span(\cvec{e}_1,\dots,\cvec{e}_j)) \subseteq \Span(\U_k\cvec{e}_1,\dots,\U_k\cvec{e}_j) \). Both sides have dimension \( j \): the left because \( \A^{k} \) is invertible, the right because the columns of a unitary matrix are independent. One inclusion plus equal dimension gives equality.
 
-(b) Write \( \u_i = \U_k\e_i \). For \( p > j \ge q \),
+(b) Write \( \cvec{u}_i = \U_k\cvec{e}_i \). For \( p > j \ge q \),
 \[
-a^{(k+1)}_{pq} = \e_p^{*}\U_k^{*}\A\U_k\e_q = \u_p^{*}\A\u_q = \inner{\A\u_q}{\u_p} .
+a^{(k+1)}_{pq} = \cvec{e}_p^{*}\U_k^{*}\A\U_k\cvec{e}_q = \cvec{u}_p^{*}\A\cvec{u}_q = \inner{\A\cvec{u}_q}{\cvec{u}_p} .
 \]
-Suppose \( \u_1, \dots, \u_j \) converge to an orthonormal basis \( \w_1, \dots, \w_j \) of an \( \A \)-invariant subspace \( W \), let \( P \) be the orthogonal projection onto \( W \) (@def-orthogonal-projection) and put \( \delta_k = \max_{q \le j}\norm{\u_q - \w_q}_2 \), so \( \delta_k \to 0 \). Since \( \A\w_q \in W \), we have \( (\I - P)\A\w_q = \0 \) and hence \( \norm{(\I - P)\A\u_q}_2 = \norm{(\I-P)\A(\u_q - \w_q)}_2 \le \norm{\A}_2\delta_k \). Since \( \inner{\u_p}{\u_q} = 0 \) for \( q \le j < p \), we have \( \lvert\inner{\u_p}{\w_q}\rvert = \lvert\inner{\u_p}{\w_q - \u_q}\rvert \le \delta_k \) by Cauchy–Schwarz (@thm-cauchy-schwarz), so \( \norm{P\u_p}_2 \le j\,\delta_k \). Splitting \( \u_p \) and using that \( P \) is self-adjoint,
+Suppose \( \cvec{u}_1, \dots, \cvec{u}_j \) converge to an orthonormal basis \( \cvec{w}_1, \dots, \cvec{w}_j \) of an \( \A \)-invariant subspace \( W \), let \( P \) be the orthogonal projection onto \( W \) (@def-orthogonal-projection) and put \( \delta_k = \max_{q \le j}\norm{\cvec{u}_q - \cvec{w}_q}_2 \), so \( \delta_k \to 0 \). Since \( \A\cvec{w}_q \in W \), we have \( (\I - P)\A\cvec{w}_q = \cvec{0} \) and hence \( \norm{(\I - P)\A\cvec{u}_q}_2 = \norm{(\I-P)\A(\cvec{u}_q - \cvec{w}_q)}_2 \le \norm{\A}_2\delta_k \). Since \( \inner{\cvec{u}_p}{\cvec{u}_q} = 0 \) for \( q \le j < p \), we have \( \lvert\inner{\cvec{u}_p}{\cvec{w}_q}\rvert = \lvert\inner{\cvec{u}_p}{\cvec{w}_q - \cvec{u}_q}\rvert \le \delta_k \) by Cauchy–Schwarz (@thm-cauchy-schwarz), so \( \norm{P\cvec{u}_p}_2 \le j\,\delta_k \). Splitting \( \cvec{u}_p \) and using that \( P \) is self-adjoint,
 \[
 \begin{aligned}
-\lvert\inner{\A\u_q}{\u_p}\rvert
-&= \bigl\lvert\inner{(\I-P)\A\u_q}{\u_p} + \inner{\A\u_q}{P\u_p}\bigr\rvert \\
-&\le \norm{(\I-P)\A\u_q}_2 + \norm{\A}_2\norm{P\u_p}_2
+\lvert\inner{\A\cvec{u}_q}{\cvec{u}_p}\rvert
+&= \bigl\lvert\inner{(\I-P)\A\cvec{u}_q}{\cvec{u}_p} + \inner{\A\cvec{u}_q}{P\cvec{u}_p}\bigr\rvert \\
+&\le \norm{(\I-P)\A\cvec{u}_q}_2 + \norm{\A}_2\norm{P\cvec{u}_p}_2
 \ \le\ (1 + j)\norm{\A}_2\,\delta_k ,
 \end{aligned}
 \]
-by Cauchy–Schwarz again and \( \norm{\u_p}_2 = \norm{\u_q}_2 = 1 \). The right-hand side tends to \( 0 \), so \( a^{(k+1)}_{pq} \to 0 \). This is @thm-qr-convergence for \( j = 1 \), read as a statement about invariant subspaces rather than about eigenvectors, and it is the form in which the general convergence theorem quoted above is proved.
+by Cauchy–Schwarz again and \( \norm{\cvec{u}_p}_2 = \norm{\cvec{u}_q}_2 = 1 \). The right-hand side tends to \( 0 \), so \( a^{(k+1)}_{pq} \to 0 \). This is @thm-qr-convergence for \( j = 1 \), read as a statement about invariant subspaces rather than about eigenvectors, and it is the form in which the general convergence theorem quoted above is proved.
 :::
