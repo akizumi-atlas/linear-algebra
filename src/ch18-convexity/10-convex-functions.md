@@ -6,7 +6,7 @@ The chapter so far has studied convex **sets**. Convex **functions** have been i
 
 ## Convex functions and their epigraphs
 
-Look again at three inequalities the book has already proved. For a norm, (N2) and (N3) of @def-norm give \( \norm{t\x + (1-t)\y} \le t\norm{\x} + (1-t)\norm{\y} \) for \( 0 \le t \le 1 \). For the top partial sum \( s_k(\A) = \sum_{i \le k}\lambda_i(\A) \) of a Hermitian matrix, Chapter 17 §06 derived \( s_k(t\A + (1-t)\B) \le ts_k(\A) + (1-t)s_k(\B) \) from @cor-ky-fan-subadditive. And the case \( n = 1 \) of operator convexity in @def-operator-monotone (b) reads \( f(t a + (1-t)b) \le tf(a) + (1-t)f(b) \) for numbers \( a, b \). It is the same inequality three times, and it deserves a name.
+Look again at three inequalities the book has already proved. For a norm, (N2) and (N3) of @def-norm give \( \norm{t\elem{x} + (1-t)\elem{y}} \le t\norm{\elem{x}} + (1-t)\norm{\elem{y}} \) for \( 0 \le t \le 1 \). For the top partial sum \( s_k(\A) = \sum_{i \le k}\lambda_i(\A) \) of a Hermitian matrix, Chapter 17 §06 derived \( s_k(t\A + (1-t)\B) \le ts_k(\A) + (1-t)s_k(\B) \) from @cor-ky-fan-subadditive. And the case \( n = 1 \) of operator convexity in @def-operator-monotone (b) reads \( f(t a + (1-t)b) \le tf(a) + (1-t)f(b) \) for numbers \( a, b \). It is the same inequality three times, and it deserves a name.
 
 *A function is convex when, on every segment of its domain, its graph lies on or below the chord.*
 
@@ -15,19 +15,19 @@ Look again at three inequalities the book has already proved. For a norm, (N2) a
 
 Let \( C \) be a **non-empty convex** subset of a real vector space \( V \), and let \( f \colon C \to \nR \). Then \( f \) is **convex** if
 \[
-f\bigl(t\x + (1-t)\y\bigr) \ \le\ tf(\x) + (1-t)f(\y)
+f\bigl(t\elem{x} + (1-t)\elem{y}\bigr) \ \le\ tf(\elem{x}) + (1-t)f(\elem{y})
 \]
-for **all** \( \x, \y \in C \) and **all** real \( t \) with \( 0 \le t \le 1 \). It is **strictly convex** if the inequality is **strict** whenever \( \x \ne \y \) and \( 0 < t < 1 \). It is **concave**, or **strictly concave**, if \( -f \) is convex, or strictly convex.
+for **all** \( \elem{x}, \elem{y} \in C \) and **all** real \( t \) with \( 0 \le t \le 1 \). It is **strictly convex** if the inequality is **strict** whenever \( \elem{x} \ne \elem{y} \) and \( 0 < t < 1 \). It is **concave**, or **strictly concave**, if \( -f \) is convex, or strictly convex.
 
 The **epigraph** of \( f \) is the subset of the real vector space \( V \times \nR \), with componentwise operations,
 \[
-\operatorname{epi} f = \{ (\x, s) \in V \times \nR : \x \in C,\ s \ge f(\x) \} .
+\operatorname{epi} f = \{ (\elem{x}, s) \in V \times \nR : \elem{x} \in C,\ s \ge f(\elem{x}) \} .
 \]
 :::
 
-In words: take any two points \( \x \) and \( \y \) of the domain and any point \( t\x + (1-t)\y \) between them. The left side is the value of \( f \) there. The right side is the value, at the same place, of the straight line through \( (\x, f(\x)) \) and \( (\y, f(\y)) \). So the condition says the chord is never below the graph. Strict convexity forbids the graph to touch the chord anywhere strictly between two distinct points. The epigraph is everything on or above the graph.
+In words: take any two points \( \elem{x} \) and \( \elem{y} \) of the domain and any point \( t\elem{x} + (1-t)\elem{y} \) between them. The left side is the value of \( f \) there. The right side is the value, at the same place, of the straight line through \( (\elem{x}, f(\elem{x})) \) and \( (\elem{y}, f(\elem{y})) \). So the condition says the chord is never below the graph. Strict convexity forbids the graph to touch the chord anywhere strictly between two distinct points. The epigraph is everything on or above the graph.
 
-**The domain must be convex, and this is the only thing to check.** The point \( t\x + (1-t)\y \) must lie in \( C \), or \( f \) is not defined there. That is exactly what @def-convex-set guarantees.
+**The domain must be convex, and this is the only thing to check.** The point \( t\elem{x} + (1-t)\elem{y} \) must lie in \( C \), or \( f \) is not defined there. That is exactly what @def-convex-set guarantees.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
@@ -56,24 +56,24 @@ The picture shows \( f(x) = 0.35x^2 \) on \( \nR \): the dashed chord lies above
 Check each against @def-convex-function.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. An **affine function** \( a(\x) = \varphi(\x) + c \), with \( \varphi \) a linear functional on \( V \) (@def-linear-functional) and \( c \in \nR \).
+1. An **affine function** \( a(\elem{x}) = \varphi(\elem{x}) + c \), with \( \varphi \) a linear functional on \( V \) (@def-linear-functional) and \( c \in \nR \).
 2. A norm \( \norm{\cdot} \) on \( \nR^n \).
-3. \( f(x) = x^2 \) on \( \nR \), and more generally \( q(\x) = \x\tp\A\x \) on \( \nR^n \) for a symmetric \( \A \succeq 0 \).
+3. \( f(x) = x^2 \) on \( \nR \), and more generally \( q(\cvec{x}) = \cvec{x}\tp\A\cvec{x} \) on \( \nR^n \) for a symmetric \( \A \succeq 0 \).
 :::
 :::
 
 ::: {.solution}
 (a) Since \( \varphi \) is linear and \( c = tc + (1-t)c \),
 \[
-a\bigl(t\x + (1-t)\y\bigr) = t\varphi(\x) + (1-t)\varphi(\y) + tc + (1-t)c = ta(\x) + (1-t)a(\y) .
+a\bigl(t\elem{x} + (1-t)\elem{y}\bigr) = t\varphi(\elem{x}) + (1-t)\varphi(\elem{y}) + tc + (1-t)c = ta(\elem{x}) + (1-t)a(\elem{y}) .
 \]
 Equality holds, so \( a \) is convex, and so is \( -a \): an affine function is both convex and concave, and neither strictly. The constant functions are the degenerate case \( \varphi = 0 \). They matter because they show that convexity by itself forces no growth at all.
 
 (b) By (N3) and then (N2) of @def-norm, with \( \lvert t \rvert = t \) and \( \lvert 1 - t\rvert = 1 - t \) for \( 0 \le t \le 1 \),
 \[
-\norm{t\x + (1-t)\y} \le \norm{t\x} + \norm{(1-t)\y} = t\norm{\x} + (1-t)\norm{\y} .
+\norm{t\cvec{x} + (1-t)\cvec{y}} \le \norm{t\cvec{x}} + \norm{(1-t)\cvec{y}} = t\norm{\cvec{x}} + (1-t)\norm{\cvec{y}} .
 \]
-A norm is not strictly convex: on the ray through a non-zero \( \x \), \( \norm{s\x} = s\norm{\x} \) is linear in \( s \ge 0 \), so the chord between \( \x \) and \( 2\x \) lies on the graph.
+A norm is not strictly convex: on the ray through a non-zero \( \cvec{x} \), \( \norm{s\cvec{x}} = s\norm{\cvec{x}} \) is linear in \( s \ge 0 \), so the chord between \( \cvec{x} \) and \( 2\cvec{x} \) lies on the graph.
 
 (c) Expanding and collecting terms,
 \[
@@ -81,9 +81,9 @@ tx^2 + (1-t)y^2 - \bigl(tx + (1-t)y\bigr)^2 = t(1-t)(x - y)^2 \ \ge\ 0 ,
 \]
 and the right side is strictly positive when \( x \ne y \) and \( 0 < t < 1 \). So \( x^2 \) is strictly convex. The same expansion with \( \A \) symmetric gives
 \[
-tq(\x) + (1-t)q(\y) - q\bigl(t\x + (1-t)\y\bigr) = t(1-t)\,q(\x - \y) ,
+tq(\cvec{x}) + (1-t)q(\cvec{y}) - q\bigl(t\cvec{x} + (1-t)\cvec{y}\bigr) = t(1-t)\,q(\cvec{x} - \cvec{y}) ,
 \]
-and \( q(\x - \y) = \inner{\A(\x - \y)}{\x - \y} \ge 0 \) by (P2) of @def-positive-semidefinite. So \( q \) is convex. The case \( n = 1 \), \( \A = (1) \), is \( x^2 \).
+and \( q(\cvec{x} - \cvec{y}) = \inner{\A(\cvec{x} - \cvec{y})}{\cvec{x} - \cvec{y}} \ge 0 \) by (P2) of @def-positive-semidefinite. So \( q \) is convex. The case \( n = 1 \), \( \A = (1) \), is \( x^2 \).
 :::
 
 **A non-example by minimal change.** Replace \( x^2 \) by \( x^3 \) on \( \nR \). With \( x = -2 \), \( y = 0 \) and \( t = \tfrac12 \), the left side is \( (-1)^3 = -1 \) and the right side is \( \tfrac12(-8) + \tfrac12 \cdot 0 = -4 \), and \( -1 \le -4 \) is false. What fails is the inequality for this pair, on the negative half-line, where the graph bends downward. On the convex domain \( (0, \infty) \) the same function is convex, as the one-variable test below shows. So convexity depends on the domain.
@@ -97,20 +97,20 @@ Let \( C \subseteq V \) be non-empty and convex, and let \( f \colon C \to \nR \
 :::
 
 ::: {.idea}
-A point \( (\x, s) \) lies in the epigraph exactly when \( s \ge f(\x) \). So the chord inequality for \( f \) and the statement that segments between points of the epigraph stay in it are one inequality, read in two directions.
+A point \( (\elem{x}, s) \) lies in the epigraph exactly when \( s \ge f(\elem{x}) \). So the chord inequality for \( f \) and the statement that segments between points of the epigraph stay in it are one inequality, read in two directions.
 :::
 
 ::: {.proof}
-\( (\imp) \) Let \( (\x, s), (\y, u) \in \operatorname{epi} f \) and \( 0 \le t \le 1 \). The point \( t\x + (1-t)\y \) lies in \( C \), since \( C \) is convex, and
+\( (\imp) \) Let \( (\elem{x}, s), (\elem{y}, u) \in \operatorname{epi} f \) and \( 0 \le t \le 1 \). The point \( t\elem{x} + (1-t)\elem{y} \) lies in \( C \), since \( C \) is convex, and
 \[
-f\bigl(t\x + (1-t)\y\bigr) \le tf(\x) + (1-t)f(\y) \le ts + (1-t)u ,
+f\bigl(t\elem{x} + (1-t)\elem{y}\bigr) \le tf(\elem{x}) + (1-t)f(\elem{y}) \le ts + (1-t)u ,
 \]
-the second step because \( f(\x) \le s \), \( f(\y) \le u \) and \( t, 1-t \ge 0 \). So \( t(\x, s) + (1-t)(\y, u) \in \operatorname{epi} f \).
+the second step because \( f(\elem{x}) \le s \), \( f(\elem{y}) \le u \) and \( t, 1-t \ge 0 \). So \( t(\elem{x}, s) + (1-t)(\elem{y}, u) \in \operatorname{epi} f \).
 
-\( (\impby) \) Let \( \x, \y \in C \) and \( 0 \le t \le 1 \). The points \( (\x, f(\x)) \) and \( (\y, f(\y)) \) lie in \( \operatorname{epi} f \), so by convexity so does \( \bigl(t\x + (1-t)\y,\ tf(\x) + (1-t)f(\y)\bigr) \). By the definition of the epigraph this says \( f(t\x + (1-t)\y) \le tf(\x) + (1-t)f(\y) \). This proves the proposition.
+\( (\impby) \) Let \( \elem{x}, \elem{y} \in C \) and \( 0 \le t \le 1 \). The points \( (\elem{x}, f(\elem{x})) \) and \( (\elem{y}, f(\elem{y})) \) lie in \( \operatorname{epi} f \), so by convexity so does \( \bigl(t\elem{x} + (1-t)\elem{y},\ tf(\elem{x}) + (1-t)f(\elem{y})\bigr) \). By the definition of the epigraph this says \( f(t\elem{x} + (1-t)\elem{y}) \le tf(\elem{x}) + (1-t)f(\elem{y}) \). This proves the proposition.
 :::
 
-The same one-line argument shows that every **sublevel set** \( \{\x \in C : f(\x) \le c\} \) of a convex \( f \) is convex: if \( f(\x) \le c \) and \( f(\y) \le c \), then \( f(t\x + (1-t)\y) \le tc + (1-t)c = c \).
+The same one-line argument shows that every **sublevel set** \( \{\elem{x} \in C : f(\elem{x}) \le c\} \) of a convex \( f \) is convex: if \( f(\elem{x}) \le c \) and \( f(\elem{y}) \le c \), then \( f(t\elem{x} + (1-t)\elem{y}) \le tc + (1-t)c = c \).
 
 ::: {.check}
 Every sublevel set of a convex function is convex. Is the converse true? Is a function \( f \colon \nR \to \nR \) whose sublevel sets are all convex necessarily convex?
@@ -131,39 +131,39 @@ The definition speaks of two points. Induction extends it to any finite convex c
 ::: {#thm-jensen}
 [Jensen's Inequality]
 
-Let \( C \subseteq V \) be non-empty and convex, and let \( f \colon C \to \nR \) be convex. Let \( \x_1, \dots, \x_m \in C \), and let \( w_1, \dots, w_m \ge 0 \) with \( w_1 + \dots + w_m = 1 \). Then \( \sum_i w_i\x_i \in C \) and
+Let \( C \subseteq V \) be non-empty and convex, and let \( f \colon C \to \nR \) be convex. Let \( \elem{x}_1, \dots, \elem{x}_m \in C \), and let \( w_1, \dots, w_m \ge 0 \) with \( w_1 + \dots + w_m = 1 \). Then \( \sum_i w_i\elem{x}_i \in C \) and
 \[
-f\Bigl(\sum_{i=1}^{m} w_i\x_i\Bigr) \ \le\ \sum_{i=1}^{m} w_if(\x_i) .
+f\Bigl(\sum_{i=1}^{m} w_i\elem{x}_i\Bigr) \ \le\ \sum_{i=1}^{m} w_if(\elem{x}_i) .
 \]
-If \( f \) is **strictly** convex and every \( w_i > 0 \), equality holds only when \( \x_1 = \x_2 = \dots = \x_m \).
+If \( f \) is **strictly** convex and every \( w_i > 0 \), equality holds only when \( \elem{x}_1 = \elem{x}_2 = \dots = \elem{x}_m \).
 :::
 
 ::: {.idea}
-Split off the last point. The remaining weights add up to \( s = 1 - w_m \), and after dividing by \( s \) they are the weights of a convex combination \( \y \) of \( m - 1 \) points, to which induction applies. The whole combination is then \( s\y + w_m\x_m \), a combination of **two** points, which is where the definition applies.
+Split off the last point. The remaining weights add up to \( s = 1 - w_m \), and after dividing by \( s \) they are the weights of a convex combination \( \elem{y} \) of \( m - 1 \) points, to which induction applies. The whole combination is then \( s\elem{y} + w_m\elem{x}_m \), a combination of **two** points, which is where the definition applies.
 :::
 
 ::: {.proof}
-We prove both statements by induction on \( m \ge 1 \). For \( m = 1 \) the weight is \( w_1 = 1 \), both sides equal \( f(\x_1) \), and the equality clause is empty.
+We prove both statements by induction on \( m \ge 1 \). For \( m = 1 \) the weight is \( w_1 = 1 \), both sides equal \( f(\elem{x}_1) \), and the equality clause is empty.
 
-Let \( m \ge 2 \) and assume both statements for \( m - 1 \) points. If \( w_m = 1 \), every other weight is \( 0 \), both sides equal \( f(\x_m) \), and the equality clause does not apply since \( w_1 = 0 \). Otherwise \( s = 1 - w_m = w_1 + \dots + w_{m-1} > 0 \). The numbers \( w_i/s \) for \( i < m \) are non-negative with sum \( 1 \), so by the inductive hypothesis \( \y = \sum_{i<m}(w_i/s)\x_i \) lies in \( C \) and
+Let \( m \ge 2 \) and assume both statements for \( m - 1 \) points. If \( w_m = 1 \), every other weight is \( 0 \), both sides equal \( f(\elem{x}_m) \), and the equality clause does not apply since \( w_1 = 0 \). Otherwise \( s = 1 - w_m = w_1 + \dots + w_{m-1} > 0 \). The numbers \( w_i/s \) for \( i < m \) are non-negative with sum \( 1 \), so by the inductive hypothesis \( \elem{y} = \sum_{i<m}(w_i/s)\elem{x}_i \) lies in \( C \) and
 \[
-f(\y) \le \sum_{i<m}\frac{w_i}{s}f(\x_i) .
+f(\elem{y}) \le \sum_{i<m}\frac{w_i}{s}f(\elem{x}_i) .
 \tag{1}
 \]
-Now \( \sum_{i=1}^m w_i\x_i = s\y + w_m\x_m \) with \( s + w_m = 1 \), so this point lies in \( C \) because \( C \) is convex, and @def-convex-function gives
+Now \( \sum_{i=1}^m w_i\elem{x}_i = s\elem{y} + w_m\elem{x}_m \) with \( s + w_m = 1 \), so this point lies in \( C \) because \( C \) is convex, and @def-convex-function gives
 \[
 \begin{aligned}
-f(s\y + w_m\x_m) &\le sf(\y) + w_mf(\x_m) \\
-&\le \sum_{i<m}w_if(\x_i) + w_mf(\x_m) ,
+f(s\elem{y} + w_m\elem{x}_m) &\le sf(\elem{y}) + w_mf(\elem{x}_m) \\
+&\le \sum_{i<m}w_if(\elem{x}_i) + w_mf(\elem{x}_m) ,
 \end{aligned}
 \tag{2}
 \]
 where the second step multiplies (1) by \( s > 0 \). This proves the inequality.
 
-For the equality clause, let \( f \) be strictly convex and every \( w_i > 0 \), so that \( 0 < w_m < 1 \) and \( 0 < s < 1 \). If equality holds in the theorem, both inequalities in (2) are equalities. The second is \( s \) times (1), so (1) is an equality, and the inductive hypothesis gives \( \x_1 = \dots = \x_{m-1} \); then \( \y \) equals this common point. The first is the two-point inequality with weights strictly between \( 0 \) and \( 1 \), so strict convexity forces \( \y = \x_m \). Hence all \( m \) points are equal, as claimed.
+For the equality clause, let \( f \) be strictly convex and every \( w_i > 0 \), so that \( 0 < w_m < 1 \) and \( 0 < s < 1 \). If equality holds in the theorem, both inequalities in (2) are equalities. The second is \( s \) times (1), so (1) is an equality, and the inductive hypothesis gives \( \elem{x}_1 = \dots = \elem{x}_{m-1} \); then \( \elem{y} \) equals this common point. The first is the two-point inequality with weights strictly between \( 0 \) and \( 1 \), so strict convexity forces \( \elem{y} = \elem{x}_m \). Hence all \( m \) points are equal, as claimed.
 :::
 
-In the language of §01, the points \( (\x_i, f(\x_i)) \) lie in the convex set \( \operatorname{epi} f \), and Jensen's inequality says that their convex combinations stay there. That is @thm-convex-hull-combinations read inside the epigraph.
+In the language of §01, the points \( (\elem{x}_i, f(\elem{x}_i)) \) lie in the convex set \( \operatorname{epi} f \), and Jensen's inequality says that their convex combinations stay there. That is @thm-convex-hull-combinations read inside the epigraph.
 
 ## Suprema of affine functions
 
@@ -172,33 +172,33 @@ Chapter 17 §06 showed that \( s_k(\A) = \sum_{i\le k}\lambda_i(\A) \) is the la
 ::: {#prp-sup-of-affine-convex}
 [A Supremum of Affine Functions Is Convex]
 
-Let \( C \subseteq V \) be non-empty and convex, and let \( (a_i)_{i \in I} \) be a non-empty family of affine functions on \( V \). Suppose that for every \( \x \in C \) the set \( \{a_i(\x) : i \in I\} \) is bounded above, and put
+Let \( C \subseteq V \) be non-empty and convex, and let \( (a_i)_{i \in I} \) be a non-empty family of affine functions on \( V \). Suppose that for every \( \elem{x} \in C \) the set \( \{a_i(\elem{x}) : i \in I\} \) is bounded above, and put
 \[
-g(\x) = \sup_{i \in I} a_i(\x) \qquad (\x \in C) .
+g(\elem{x}) = \sup_{i \in I} a_i(\elem{x}) \qquad (\elem{x} \in C) .
 \]
 Then \( g \colon C \to \nR \) is convex.
 :::
 
 ::: {.idea}
-Each \( a_i \) meets its own chord inequality with equality, and each lies below \( g \). So at a point between \( \x \) and \( \y \), every \( a_i \) is at most the chord of \( g \), and therefore so is their supremum.
+Each \( a_i \) meets its own chord inequality with equality, and each lies below \( g \). So at a point between \( \elem{x} \) and \( \elem{y} \), every \( a_i \) is at most the chord of \( g \), and therefore so is their supremum.
 :::
 
 ::: {.proof}
-The supremum exists for each \( \x \in C \) by completeness, fact (A1) of Chapter 16's introduction. Let \( \x, \y \in C \) and \( 0 \le t \le 1 \). For each \( i \in I \), by @exm-first-convex-functions (a) and then \( a_i \le g \) at \( \x \) and at \( \y \),
+The supremum exists for each \( \elem{x} \in C \) by completeness, fact (A1) of Chapter 16's introduction. Let \( \elem{x}, \elem{y} \in C \) and \( 0 \le t \le 1 \). For each \( i \in I \), by @exm-first-convex-functions (a) and then \( a_i \le g \) at \( \elem{x} \) and at \( \elem{y} \),
 \[
-a_i\bigl(t\x + (1-t)\y\bigr) = ta_i(\x) + (1-t)a_i(\y) \le tg(\x) + (1-t)g(\y) ,
+a_i\bigl(t\elem{x} + (1-t)\elem{y}\bigr) = ta_i(\elem{x}) + (1-t)a_i(\elem{y}) \le tg(\elem{x}) + (1-t)g(\elem{y}) ,
 \]
-where the inequality uses \( t \ge 0 \) and \( 1 - t \ge 0 \). So the right side is an upper bound for the set \( \{a_i(t\x + (1-t)\y) : i \in I\} \), and it is therefore at least that set's least upper bound, \( g(t\x + (1-t)\y) \). This proves the proposition.
+where the inequality uses \( t \ge 0 \) and \( 1 - t \ge 0 \). So the right side is an upper bound for the set \( \{a_i(t\elem{x} + (1-t)\elem{y}) : i \in I\} \), and it is therefore at least that set's least upper bound, \( g(t\elem{x} + (1-t)\elem{y}) \). This proves the proposition.
 :::
 
 The proof never used that the \( a_i \) are affine beyond the fact that each is convex. So the same argument shows that **a pointwise supremum of convex functions is convex**, whenever it is finite. In particular the maximum of two convex functions is convex. The minimum need not be: \( \min(x, -x) = -\lvert x\rvert \) is concave and not convex.
 
 **Instances.** Many convex functions of this chapter are suprema of linear functions, and this proposition proves their convexity at a stroke.
 
-- \( \lvert x\rvert = \max(x, -x) \); \( \norm{\x}_\infty = \max_i\max(x_i, -x_i) \); and \( \norm{\x}_1 = \max\{\inner{\vepsilon}{\x} : \vepsilon \in \{\pm1\}^n\} \), the maximum being attained at the vector of signs of \( \x \).
-- The support function \( h_K(\y) \) of @def-support-function is the supremum over \( \x \in K \) of the linear functions \( \y \mapsto \inner{\x}{\y} \). So it is convex wherever it is finite, and in particular the dual norm of @def-dual-norm is convex.
-- Every norm is the maximum of \( \x \mapsto \inner{\x}{\y} \) over \( \norm{\y}_* \le 1 \) (@cor-norm-as-max). This describes the norm; it is not a new proof of its convexity, since §04 derived the corollary from the triangle inequality.
-- The largest eigenvalue: by @lem-extreme-eigenvalues-quadratic-form, \( \lambda_1(\A) = \max_{\norm{\x} = 1}\inner{\A\x}{\x} \), and each \( \A \mapsto \inner{\A\x}{\x} \) is linear.
+- \( \lvert x\rvert = \max(x, -x) \); \( \norm{\cvec{x}}_\infty = \max_i\max(x_i, -x_i) \); and \( \norm{\cvec{x}}_1 = \max\{\inner{\cvec{\epsilon}}{\cvec{x}} : \cvec{\epsilon} \in \{\pm1\}^n\} \), the maximum being attained at the vector of signs of \( \cvec{x} \).
+- The support function \( h_K(\cvec{y}) \) of @def-support-function is the supremum over \( \cvec{x} \in K \) of the linear functions \( \cvec{y} \mapsto \inner{\cvec{x}}{\cvec{y}} \). So it is convex wherever it is finite, and in particular the dual norm of @def-dual-norm is convex.
+- Every norm is the maximum of \( \cvec{x} \mapsto \inner{\cvec{x}}{\cvec{y}} \) over \( \norm{\cvec{y}}_* \le 1 \) (@cor-norm-as-max). This describes the norm; it is not a new proof of its convexity, since §04 derived the corollary from the triangle inequality.
+- The largest eigenvalue: by @lem-extreme-eigenvalues-quadratic-form, \( \lambda_1(\A) = \max_{\norm{\cvec{x}} = 1}\inner{\A\cvec{x}}{\cvec{x}} \), and each \( \A \mapsto \inner{\A\cvec{x}}{\cvec{x}} \) is linear.
 - The Ky Fan sums \( s_k \), the case that prompted the promise. They are the subject of the next subsection.
 
 ## Convex functions of a Hermitian matrix
@@ -266,7 +266,7 @@ For the last sentence, let \( a < b \) in \( I \). Fact (A6) applied to \( g' \)
 
 Derivatives of polynomials, here and below, come from Chapter 10 §09: a polynomial is a power series with finitely many non-zero coefficients, so it converges for every real argument and that section's fact (A2) differentiates it term by term, while its fact (A3), the linearity of differentiation, handles sums and constant multiples; a partial derivative is such a derivative with the other variables fixed. For instance, \( g(x) = x^4 \) has \( g'(x) = 4x^3 \), which is strictly increasing (the Quick check after @prp-epigraph-convex), so \( x^4 \) is strictly convex on \( \nR \). Likewise \( x^3 \), with \( g'' = 6x \ge 0 \) on \( (0, \infty) \), is convex there, which is the claim made after the non-example.
 
-In several variables the second derivative is the Hessian \( \H_f(\a) \) of @def-hessian, and "\( g'' \ge 0 \)" becomes "positive semidefinite". Chapter 14 §06 read the Hessian at a single critical point, where its definiteness decides a local extremum (@thm-second-derivative-test). Here the Hessian is asked to be positive semidefinite at **every** point, and what it decides is global. Restricting \( f \) to lines would need a chain rule the book has not imported, so the proof below uses only Chapter 14 §06's (A1), that \( \H_f(\a) \) is symmetric, and its (A2), Taylor's theorem with a remainder \( r(\h) \) satisfying \( r(\h)/\norm{\h}^2 \to 0 \). It works with **second differences**, which (A2) controls directly.
+In several variables the second derivative is the Hessian \( \H_f(\cvec{a}) \) of @def-hessian, and "\( g'' \ge 0 \)" becomes "positive semidefinite". Chapter 14 §06 read the Hessian at a single critical point, where its definiteness decides a local extremum (@thm-second-derivative-test). Here the Hessian is asked to be positive semidefinite at **every** point, and what it decides is global. Restricting \( f \) to lines would need a chain rule the book has not imported, so the proof below uses only Chapter 14 §06's (A1), that \( \H_f(\cvec{a}) \) is symmetric, and its (A2), Taylor's theorem with a remainder \( r(\cvec{h}) \) satisfying \( r(\cvec{h})/\norm{\cvec{h}}^2 \to 0 \). It works with **second differences**, which (A2) controls directly.
 
 ::: {#thm-convex-second-derivative}
 [Convexity from the Hessian]
@@ -274,64 +274,64 @@ In several variables the second derivative is the Hessian \( \H_f(\a) \) of @def
 Let \( U \subseteq \nR^n \) be a non-empty open convex set, and let \( f \colon U \to \nR \) be twice continuously differentiable.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( f \) is convex on \( U \) if and only if \( \H_f(\a) \succeq 0 \) for every \( \a \in U \).
-2. If \( \H_f(\a) \succ 0 \) for every \( \a \in U \), then \( f \) is strictly convex on \( U \).
+1. \( f \) is convex on \( U \) if and only if \( \H_f(\cvec{a}) \succeq 0 \) for every \( \cvec{a} \in U \).
+2. If \( \H_f(\cvec{a}) \succ 0 \) for every \( \cvec{a} \in U \), then \( f \) is strictly convex on \( U \).
 :::
 :::
 
 ::: {.idea}
-Taylor's theorem at \( \z \), applied at \( \z + s\v \) and at \( \z - s\v \) and added, kills the gradient term:
+Taylor's theorem at \( \cvec{z} \), applied at \( \cvec{z} + s\cvec{v} \) and at \( \cvec{z} - s\cvec{v} \) and added, kills the gradient term:
 \[
-\frac{f(\z + s\v) + f(\z - s\v) - 2f(\z)}{s^2} \ \longrightarrow\ \v\tp\H_f(\z)\v .
+\frac{f(\cvec{z} + s\cvec{v}) + f(\cvec{z} - s\cvec{v}) - 2f(\cvec{z})}{s^2} \ \longrightarrow\ \cvec{v}\tp\H_f(\cvec{z})\cvec{v} .
 \]
-For \( (\imp) \), convexity makes the left side \( \ge 0 \), so the limit is too. For the other direction, restrict \( f \) to a segment and subtract the chord. If the difference were positive somewhere, it would have an interior maximum, and at a maximum every second difference is \( \le 0 \). That contradicts a **strictly** positive limit. So the argument handles \( \H_f \succ 0 \) first, and reaches \( \H_f \succeq 0 \) by adding \( \varepsilon\norm{\x}^2 \) and letting \( \varepsilon \to 0 \).
+For \( (\imp) \), convexity makes the left side \( \ge 0 \), so the limit is too. For the other direction, restrict \( f \) to a segment and subtract the chord. If the difference were positive somewhere, it would have an interior maximum, and at a maximum every second difference is \( \le 0 \). That contradicts a **strictly** positive limit. So the argument handles \( \H_f \succ 0 \) first, and reaches \( \H_f \succeq 0 \) by adding \( \varepsilon\norm{\cvec{x}}^2 \) and letting \( \varepsilon \to 0 \).
 :::
 
 ::: {.proof}
-Write \( \H(\z) = \H_f(\z) \). For \( \z \in U \), \( \v \in \nR^n \) and real \( s \ne 0 \) small enough that \( \z \pm s\v \in U \), put
+Write \( \H(\cvec{z}) = \H_f(\cvec{z}) \). For \( \cvec{z} \in U \), \( \cvec{v} \in \nR^n \) and real \( s \ne 0 \) small enough that \( \cvec{z} \pm s\cvec{v} \in U \), put
 \[
-\Delta(\z, \v, s) = f(\z + s\v) + f(\z - s\v) - 2f(\z) .
+\Delta(\cvec{z}, \cvec{v}, s) = f(\cvec{z} + s\cvec{v}) + f(\cvec{z} - s\cvec{v}) - 2f(\cvec{z}) .
 \]
 
-**Step 1: the second difference.** We claim \( \Delta(\z, \v, s)/s^2 \to \v\tp\H(\z)\v \) as \( s \to 0 \). If \( \v = \0 \) both sides are \( 0 \). Otherwise Chapter 14 §06's (A2) at \( \z \), with \( \h = s\v \) and with \( \h = -s\v \), gives
+**Step 1: the second difference.** We claim \( \Delta(\cvec{z}, \cvec{v}, s)/s^2 \to \cvec{v}\tp\H(\cvec{z})\cvec{v} \) as \( s \to 0 \). If \( \cvec{v} = \cvec{0} \) both sides are \( 0 \). Otherwise Chapter 14 §06's (A2) at \( \cvec{z} \), with \( \cvec{h} = s\cvec{v} \) and with \( \cvec{h} = -s\cvec{v} \), gives
 \[
-f(\z \pm s\v) = f(\z) \pm s\,\nabla f(\z)\cdot\v + \tfrac12 s^2\,\v\tp\H(\z)\v + r(\pm s\v) .
+f(\cvec{z} \pm s\cvec{v}) = f(\cvec{z}) \pm s\,\nabla f(\cvec{z})\cdot\cvec{v} + \tfrac12 s^2\,\cvec{v}\tp\H(\cvec{z})\cvec{v} + r(\pm s\cvec{v}) .
 \]
-Adding the two and subtracting \( 2f(\z) \),
-\[
-\begin{aligned}
-\frac{\Delta(\z, \v, s)}{s^2}
-&= \v\tp\H(\z)\v \\
-&\qquad + \norm{\v}^2\Bigl(\frac{r(s\v)}{\norm{s\v}^2} + \frac{r(-s\v)}{\norm{s\v}^2}\Bigr) ,
-\end{aligned}
-\]
-and the bracket tends to \( 0 \) because \( \norm{\pm s\v} \to 0 \). The same expansion shows that \( f \) is continuous: \( f(\z + \h) - f(\z) = \nabla f(\z)\cdot\h + \tfrac12\h\tp\H(\z)\h + \norm{\h}^2\cdot r(\h)/\norm{\h}^2 \), and each term tends to \( 0 \) as \( \h \to \0 \).
-
-**Step 2: (a), \( (\imp) \).** Let \( f \) be convex, \( \a \in U \) and \( \v \in \nR^n \). For small \( s \ne 0 \), \( \a = \tfrac12(\a + s\v) + \tfrac12(\a - s\v) \), so \( f(\a) \le \tfrac12 f(\a + s\v) + \tfrac12 f(\a - s\v) \), that is, \( \Delta(\a, \v, s) \ge 0 \). Dividing by \( s^2 > 0 \) and letting \( s \to 0 \), Step 1 gives \( \v\tp\H(\a)\v \ge 0 \), since a non-strict inequality survives a limit. The matrix \( \H(\a) \) is symmetric by Chapter 14 §06's (A1), so \( \H(\a) \succeq 0 \) by @def-positive-semidefinite.
-
-**Step 3: a maximum principle.** Let \( \x \ne \y \) in \( U \), put \( \v = \y - \x \), and let \( \phi \colon U \to \nR \) be continuous with the following property: for every point \( \z = \x + t\v \) with \( 0 < t < 1 \), the limit \( L(\z) = \lim_{s\to0}\bigl(\phi(\z + s\v) + \phi(\z - s\v) - 2\phi(\z)\bigr)/s^2 \) exists and is **strictly positive**. We claim
-\[
-\phi\bigl(\x + t\v\bigr) < (1-t)\phi(\x) + t\phi(\y) \qquad (0 < t < 1) .
-\]
-Define \( h(t) = \phi(\x + t\v) - (1-t)\phi(\x) - t\phi(\y) \) on \( [0, 1] \). Every point of the segment lies in \( U \), since \( U \) is convex. So \( h \) is continuous, and \( h(0) = h(1) = 0 \). The subtracted part is affine in \( t \), so its second differences vanish, and \( h(t+s) + h(t-s) - 2h(t) = \phi(\z + s\v) + \phi(\z - s\v) - 2\phi(\z) \) with \( \z = \x + t\v \).
-
-Suppose \( h(t_1) \ge 0 \) for some \( t_1 \in (0, 1) \). The interval \( [0, 1] \) is closed and bounded, hence compact by fact (A3) of Chapter 16's introduction, so by the extreme value theorem, fact (A4), \( h \) attains a maximum value \( M \) at some point. Then \( M \ge h(t_1) \ge 0 \). If the maximum is attained only at \( 0 \) or \( 1 \), then \( M = 0 \le h(t_1) \), so \( t_1 \) attains it too. Either way, \( M = h(t^{*}) \) for some \( t^{*} \in (0, 1) \). For \( 0 < s < \min(t^{*}, 1 - t^{*}) \), both \( h(t^{*} \pm s) \le h(t^{*}) \), so the second difference of \( h \) at \( t^{*} \) is \( \le 0 \), and so is its limit \( L(\x + t^{*}\v) \). This contradicts \( L > 0 \). Hence \( h < 0 \) on \( (0, 1) \), which is the claim.
-
-**Step 4: (b).** Let \( \H(\z) \succ 0 \) for every \( \z \in U \). By Step 1, \( \phi = f \) has \( L(\z) = \v\tp\H(\z)\v > 0 \) whenever \( \v \ne \0 \), and it is continuous. So Step 3 gives \( f((1-t)\x + t\y) < (1-t)f(\x) + tf(\y) \) for all \( \x \ne \y \) in \( U \) and \( 0 < t < 1 \). Renaming \( t \) as \( 1 - t \), this is strict convexity.
-
-**Step 5: (a), \( (\impby) \).** Let \( \H(\z) \succeq 0 \) for every \( \z \in U \). Let \( \x \ne \y \) in \( U \), \( \v = \y - \x \), \( 0 < t < 1 \), and \( \varepsilon > 0 \). Put \( \phi(\z) = f(\z) + \varepsilon\norm{\z}^2 \), which is continuous. Expanding the norms,
-\[
-\norm{\z + s\v}^2 + \norm{\z - s\v}^2 - 2\norm{\z}^2 = 2s^2\norm{\v}^2 ,
-\]
-so by Step 1 the limit for \( \phi \) is \( L(\z) = \v\tp\H(\z)\v + 2\varepsilon\norm{\v}^2 \ge 2\varepsilon\norm{\v}^2 > 0 \). Step 3 applies. With \( \w = (1-t)\x + t\y \), it gives
+Adding the two and subtracting \( 2f(\cvec{z}) \),
 \[
 \begin{aligned}
-f(\w) + \varepsilon\norm{\w}^2
-&< (1-t)\bigl(f(\x) + \varepsilon\norm{\x}^2\bigr) \\
-&\qquad + t\bigl(f(\y) + \varepsilon\norm{\y}^2\bigr) .
+\frac{\Delta(\cvec{z}, \cvec{v}, s)}{s^2}
+&= \cvec{v}\tp\H(\cvec{z})\cvec{v} \\
+&\qquad + \norm{\cvec{v}}^2\Bigl(\frac{r(s\cvec{v})}{\norm{s\cvec{v}}^2} + \frac{r(-s\cvec{v})}{\norm{s\cvec{v}}^2}\Bigr) ,
 \end{aligned}
 \]
-Let \( \varepsilon \to 0 \) through \( \varepsilon = 1/k \). The inequality survives as a non-strict one, and gives \( f(\w) \le (1-t)f(\x) + tf(\y) \). The cases \( \x = \y \), \( t = 0 \) and \( t = 1 \) are equalities. So \( f \) is convex. This proves the theorem.
+and the bracket tends to \( 0 \) because \( \norm{\pm s\cvec{v}} \to 0 \). The same expansion shows that \( f \) is continuous: \( f(\cvec{z} + \cvec{h}) - f(\cvec{z}) = \nabla f(\cvec{z})\cdot\cvec{h} + \tfrac12\cvec{h}\tp\H(\cvec{z})\cvec{h} + \norm{\cvec{h}}^2\cdot r(\cvec{h})/\norm{\cvec{h}}^2 \), and each term tends to \( 0 \) as \( \cvec{h} \to \cvec{0} \).
+
+**Step 2: (a), \( (\imp) \).** Let \( f \) be convex, \( \cvec{a} \in U \) and \( \cvec{v} \in \nR^n \). For small \( s \ne 0 \), \( \cvec{a} = \tfrac12(\cvec{a} + s\cvec{v}) + \tfrac12(\cvec{a} - s\cvec{v}) \), so \( f(\cvec{a}) \le \tfrac12 f(\cvec{a} + s\cvec{v}) + \tfrac12 f(\cvec{a} - s\cvec{v}) \), that is, \( \Delta(\cvec{a}, \cvec{v}, s) \ge 0 \). Dividing by \( s^2 > 0 \) and letting \( s \to 0 \), Step 1 gives \( \cvec{v}\tp\H(\cvec{a})\cvec{v} \ge 0 \), since a non-strict inequality survives a limit. The matrix \( \H(\cvec{a}) \) is symmetric by Chapter 14 §06's (A1), so \( \H(\cvec{a}) \succeq 0 \) by @def-positive-semidefinite.
+
+**Step 3: a maximum principle.** Let \( \cvec{x} \ne \cvec{y} \) in \( U \), put \( \cvec{v} = \cvec{y} - \cvec{x} \), and let \( \phi \colon U \to \nR \) be continuous with the following property: for every point \( \cvec{z} = \cvec{x} + t\cvec{v} \) with \( 0 < t < 1 \), the limit \( L(\cvec{z}) = \lim_{s\to0}\bigl(\phi(\cvec{z} + s\cvec{v}) + \phi(\cvec{z} - s\cvec{v}) - 2\phi(\cvec{z})\bigr)/s^2 \) exists and is **strictly positive**. We claim
+\[
+\phi\bigl(\cvec{x} + t\cvec{v}\bigr) < (1-t)\phi(\cvec{x}) + t\phi(\cvec{y}) \qquad (0 < t < 1) .
+\]
+Define \( h(t) = \phi(\cvec{x} + t\cvec{v}) - (1-t)\phi(\cvec{x}) - t\phi(\cvec{y}) \) on \( [0, 1] \). Every point of the segment lies in \( U \), since \( U \) is convex. So \( h \) is continuous, and \( h(0) = h(1) = 0 \). The subtracted part is affine in \( t \), so its second differences vanish, and \( h(t+s) + h(t-s) - 2h(t) = \phi(\cvec{z} + s\cvec{v}) + \phi(\cvec{z} - s\cvec{v}) - 2\phi(\cvec{z}) \) with \( \cvec{z} = \cvec{x} + t\cvec{v} \).
+
+Suppose \( h(t_1) \ge 0 \) for some \( t_1 \in (0, 1) \). The interval \( [0, 1] \) is closed and bounded, hence compact by fact (A3) of Chapter 16's introduction, so by the extreme value theorem, fact (A4), \( h \) attains a maximum value \( M \) at some point. Then \( M \ge h(t_1) \ge 0 \). If the maximum is attained only at \( 0 \) or \( 1 \), then \( M = 0 \le h(t_1) \), so \( t_1 \) attains it too. Either way, \( M = h(t^{*}) \) for some \( t^{*} \in (0, 1) \). For \( 0 < s < \min(t^{*}, 1 - t^{*}) \), both \( h(t^{*} \pm s) \le h(t^{*}) \), so the second difference of \( h \) at \( t^{*} \) is \( \le 0 \), and so is its limit \( L(\cvec{x} + t^{*}\cvec{v}) \). This contradicts \( L > 0 \). Hence \( h < 0 \) on \( (0, 1) \), which is the claim.
+
+**Step 4: (b).** Let \( \H(\cvec{z}) \succ 0 \) for every \( \cvec{z} \in U \). By Step 1, \( \phi = f \) has \( L(\cvec{z}) = \cvec{v}\tp\H(\cvec{z})\cvec{v} > 0 \) whenever \( \cvec{v} \ne \cvec{0} \), and it is continuous. So Step 3 gives \( f((1-t)\cvec{x} + t\cvec{y}) < (1-t)f(\cvec{x}) + tf(\cvec{y}) \) for all \( \cvec{x} \ne \cvec{y} \) in \( U \) and \( 0 < t < 1 \). Renaming \( t \) as \( 1 - t \), this is strict convexity.
+
+**Step 5: (a), \( (\impby) \).** Let \( \H(\cvec{z}) \succeq 0 \) for every \( \cvec{z} \in U \). Let \( \cvec{x} \ne \cvec{y} \) in \( U \), \( \cvec{v} = \cvec{y} - \cvec{x} \), \( 0 < t < 1 \), and \( \varepsilon > 0 \). Put \( \phi(\cvec{z}) = f(\cvec{z}) + \varepsilon\norm{\cvec{z}}^2 \), which is continuous. Expanding the norms,
+\[
+\norm{\cvec{z} + s\cvec{v}}^2 + \norm{\cvec{z} - s\cvec{v}}^2 - 2\norm{\cvec{z}}^2 = 2s^2\norm{\cvec{v}}^2 ,
+\]
+so by Step 1 the limit for \( \phi \) is \( L(\cvec{z}) = \cvec{v}\tp\H(\cvec{z})\cvec{v} + 2\varepsilon\norm{\cvec{v}}^2 \ge 2\varepsilon\norm{\cvec{v}}^2 > 0 \). Step 3 applies. With \( \cvec{w} = (1-t)\cvec{x} + t\cvec{y} \), it gives
+\[
+\begin{aligned}
+f(\cvec{w}) + \varepsilon\norm{\cvec{w}}^2
+&< (1-t)\bigl(f(\cvec{x}) + \varepsilon\norm{\cvec{x}}^2\bigr) \\
+&\qquad + t\bigl(f(\cvec{y}) + \varepsilon\norm{\cvec{y}}^2\bigr) .
+\end{aligned}
+\]
+Let \( \varepsilon \to 0 \) through \( \varepsilon = 1/k \). The inequality survives as a non-strict one, and gives \( f(\cvec{w}) \le (1-t)f(\cvec{x}) + tf(\cvec{y}) \). The cases \( \cvec{x} = \cvec{y} \), \( t = 0 \) and \( t = 1 \) are equalities. So \( f \) is convex. This proves the theorem.
 :::
 
 For \( n = 1 \), part (a) says that a twice continuously differentiable \( g \) on an open interval is convex exactly when \( g'' \ge 0 \), and its "if" half is @lem-convex-one-variable again.
@@ -344,10 +344,10 @@ The function \( f(x) = x^4 \) is strictly convex on \( \nR \). Is its Hessian, t
 No. \( f''(x) = 12x^2 \) vanishes at \( x = 0 \), so the \( 1 \times 1 \) matrix \( (0) \) is positive semidefinite but not positive definite. Yet \( f \) is strictly convex, as shown after @lem-convex-one-variable. So the converse of part (b) fails: strict convexity does not force a positive definite Hessian.
 :::
 
-Convexity is tested segment by segment, so \( f \) is convex exactly when its restriction \( t \mapsto f(\x + t\v) \) to every line is convex. The phrase *every line* matters.
+Convexity is tested segment by segment, so \( f \) is convex exactly when its restriction \( t \mapsto f(\cvec{x} + t\cvec{v}) \) to every line is convex. The phrase *every line* matters.
 
 ::: {.warning}
-**Convex along every line through one point is not enough.** Let \( f(x, y) = x^2y^2 \) on \( \nR^2 \). On each line through the origin, \( f(t\v) = t^4\,v_1^2v_2^2 \), a non-negative multiple of the convex \( t^4 \), so each such restriction is convex. But \( f \) is not convex. On the segment from \( (1, 0) \) to \( (0, 1) \), a line that misses the origin, \( f(1 - t, t) = t^2(1-t)^2 \) is \( 0 \) at both ends and \( \tfrac1{16} \) at the midpoint. So the value at the midpoint exceeds the average \( 0 \) of the end values.
+**Convex along every line through one point is not enough.** Let \( f(x, y) = x^2y^2 \) on \( \nR^2 \). On each line through the origin, \( f(t\cvec{v}) = t^4\,v_1^2v_2^2 \), a non-negative multiple of the convex \( t^4 \), so each such restriction is convex. But \( f \) is not convex. On the segment from \( (1, 0) \) to \( (0, 1) \), a line that misses the origin, \( f(1 - t, t) = t^2(1-t)^2 \) is \( 0 \) at both ends and \( \tfrac1{16} \) at the midpoint. So the value at the midpoint exceeds the average \( 0 \) of the end values.
 :::
 
 The Hessian test sees the same failure without guessing the segment. Here
@@ -363,44 +363,44 @@ The warning about \( \lvert x \rvert \) shows that convexity does not buy differ
 ::: {#thm-convex-continuous}
 [Convex Functions Are Continuous]
 
-Let \( U \subseteq \nR^n \) be a non-empty open convex set and let \( f \colon U \to \nR \) be convex. Then \( f \) is continuous on \( U \). More precisely, for every \( \a \in U \) there are \( \delta > 0 \) and \( L \ge 0 \) with
+Let \( U \subseteq \nR^n \) be a non-empty open convex set and let \( f \colon U \to \nR \) be convex. Then \( f \) is continuous on \( U \). More precisely, for every \( \cvec{a} \in U \) there are \( \delta > 0 \) and \( L \ge 0 \) with
 \[
-\lvert f(\a + \h) - f(\a)\rvert \le L\norm{\h} \qquad \text{whenever } \norm{\h} \le \delta .
+\lvert f(\cvec{a} + \cvec{h}) - f(\cvec{a})\rvert \le L\norm{\cvec{h}} \qquad \text{whenever } \norm{\cvec{h}} \le \delta .
 \]
 :::
 
 ::: {.idea}
-① Bound \( f \) above on a small ball around \( \a \). The ball sits inside the "diamond" spanned by the \( 2n \) points \( \a \pm \rho\e_i \), and Jensen bounds \( f \) on the diamond by its largest value at those points. ② Turn an upper bound into a two-sided linear bound. Walk from \( \a \) toward \( \a + \h \) and on to the edge of the ball: convexity makes the rise over the short step at most a fraction of the rise over the whole way. Then walk the other way for the lower bound.
+① Bound \( f \) above on a small ball around \( \cvec{a} \). The ball sits inside the "diamond" spanned by the \( 2n \) points \( \cvec{a} \pm \rho\cvec{e}_i \), and Jensen bounds \( f \) on the diamond by its largest value at those points. ② Turn an upper bound into a two-sided linear bound. Walk from \( \cvec{a} \) toward \( \cvec{a} + \cvec{h} \) and on to the edge of the ball: convexity makes the rise over the short step at most a fraction of the rise over the whole way. Then walk the other way for the lower bound.
 :::
 
 ::: {.proof}
-Fix \( \a \in U \). Since \( U \) is open, @prp-closed-open-basics (a) gives \( r > 0 \) such that every point within distance \( r \) of \( \a \) lies in \( U \). Put \( \rho = r/2 \). The \( 2n + 1 \) points \( \a \) and \( \a \pm \rho\e_i \) lie in \( U \), so let \( M \) be the largest value of \( f \) at them.
+Fix \( \cvec{a} \in U \). Since \( U \) is open, @prp-closed-open-basics (a) gives \( r > 0 \) such that every point within distance \( r \) of \( \cvec{a} \) lies in \( U \). Put \( \rho = r/2 \). The \( 2n + 1 \) points \( \cvec{a} \) and \( \cvec{a} \pm \rho\cvec{e}_i \) lie in \( U \), so let \( M \) be the largest value of \( f \) at them.
 
-**Step 1: an upper bound.** Let \( \h = \sum_i h_i\e_i \) with \( \norm{\h}_1 \le \rho \), and let \( \sigma_i = 1 \) if \( h_i \ge 0 \) and \( \sigma_i = -1 \) otherwise, so that \( \lvert h_i\rvert\sigma_i = h_i \). Then
+**Step 1: an upper bound.** Let \( \cvec{h} = \sum_i h_i\cvec{e}_i \) with \( \norm{\cvec{h}}_1 \le \rho \), and let \( \sigma_i = 1 \) if \( h_i \ge 0 \) and \( \sigma_i = -1 \) otherwise, so that \( \lvert h_i\rvert\sigma_i = h_i \). Then
 \[
-\a + \h = \sum_{i=1}^{n}\frac{\lvert h_i\rvert}{\rho}\,(\a + \rho\sigma_i\e_i) + \Bigl(1 - \frac{\norm{\h}_1}{\rho}\Bigr)\a ,
+\cvec{a} + \cvec{h} = \sum_{i=1}^{n}\frac{\lvert h_i\rvert}{\rho}\,(\cvec{a} + \rho\sigma_i\cvec{e}_i) + \Bigl(1 - \frac{\norm{\cvec{h}}_1}{\rho}\Bigr)\cvec{a} ,
 \]
-a convex combination: the weights are non-negative and add up to \( 1 \). By @thm-jensen, \( f(\a + \h) \le M \). Put \( \delta = \rho/\sqrt n \). If \( \norm{\h} \le \delta \), then \( \norm{\h}_1 \le \sqrt n\norm{\h} \le \rho \) by @prp-p-norm-inequalities, so \( f(\a + \h) \le M \).
+a convex combination: the weights are non-negative and add up to \( 1 \). By @thm-jensen, \( f(\cvec{a} + \cvec{h}) \le M \). Put \( \delta = \rho/\sqrt n \). If \( \norm{\cvec{h}} \le \delta \), then \( \norm{\cvec{h}}_1 \le \sqrt n\norm{\cvec{h}} \le \rho \) by @prp-p-norm-inequalities, so \( f(\cvec{a} + \cvec{h}) \le M \).
 
-**Step 2: the linear bound.** Put \( L = (M - f(\a))/\delta \), which is \( \ge 0 \) because \( \a \) is one of the points defining \( M \). Let \( 0 < \norm{\h} \le \delta \); for \( \h = \0 \) there is nothing to prove. Put \( s = \norm{\h}/\delta \in (0, 1] \) and \( \u = \h/s \), so that \( \norm{\u} = \delta \) and \( s\u = \h \). First,
+**Step 2: the linear bound.** Put \( L = (M - f(\cvec{a}))/\delta \), which is \( \ge 0 \) because \( \cvec{a} \) is one of the points defining \( M \). Let \( 0 < \norm{\cvec{h}} \le \delta \); for \( \cvec{h} = \cvec{0} \) there is nothing to prove. Put \( s = \norm{\cvec{h}}/\delta \in (0, 1] \) and \( \cvec{u} = \cvec{h}/s \), so that \( \norm{\cvec{u}} = \delta \) and \( s\cvec{u} = \cvec{h} \). First,
 \[
-\a + \h = (1 - s)\a + s(\a + \u) ,
+\cvec{a} + \cvec{h} = (1 - s)\cvec{a} + s(\cvec{a} + \cvec{u}) ,
 \]
-so convexity gives \( f(\a + \h) \le (1-s)f(\a) + sf(\a + \u) \), that is,
+so convexity gives \( f(\cvec{a} + \cvec{h}) \le (1-s)f(\cvec{a}) + sf(\cvec{a} + \cvec{u}) \), that is,
 \[
-f(\a + \h) - f(\a) \le s\bigl(f(\a + \u) - f(\a)\bigr) \le s\bigl(M - f(\a)\bigr) ,
+f(\cvec{a} + \cvec{h}) - f(\cvec{a}) \le s\bigl(f(\cvec{a} + \cvec{u}) - f(\cvec{a})\bigr) \le s\bigl(M - f(\cvec{a})\bigr) ,
 \]
-using Step 1 at \( \u \). Second,
+using Step 1 at \( \cvec{u} \). Second,
 \[
-\a = \frac{1}{1+s}(\a + \h) + \frac{s}{1+s}(\a - \u) ,
+\cvec{a} = \frac{1}{1+s}(\cvec{a} + \cvec{h}) + \frac{s}{1+s}(\cvec{a} - \cvec{u}) ,
 \]
-as one checks by multiplying out and using \( s\u = \h \). Here \( \a - \u \) lies in \( U \), and convexity gives \( (1+s)f(\a) \le f(\a + \h) + sf(\a - \u) \), that is,
+as one checks by multiplying out and using \( s\cvec{u} = \cvec{h} \). Here \( \cvec{a} - \cvec{u} \) lies in \( U \), and convexity gives \( (1+s)f(\cvec{a}) \le f(\cvec{a} + \cvec{h}) + sf(\cvec{a} - \cvec{u}) \), that is,
 \[
-f(\a) - f(\a + \h) \le s\bigl(f(\a - \u) - f(\a)\bigr) \le s\bigl(M - f(\a)\bigr) ,
+f(\cvec{a}) - f(\cvec{a} + \cvec{h}) \le s\bigl(f(\cvec{a} - \cvec{u}) - f(\cvec{a})\bigr) \le s\bigl(M - f(\cvec{a})\bigr) ,
 \]
-using Step 1 at \( -\u \). Together, \( \lvert f(\a + \h) - f(\a)\rvert \le s(M - f(\a)) = L\norm{\h} \).
+using Step 1 at \( -\cvec{u} \). Together, \( \lvert f(\cvec{a} + \cvec{h}) - f(\cvec{a})\rvert \le s(M - f(\cvec{a})) = L\norm{\cvec{h}} \).
 
-**Step 3: continuity.** If \( \x_k \to \a \), then \( \norm{\x_k - \a} \le \delta \) for all large \( k \), and for those \( k \) Step 2 gives \( \lvert f(\x_k) - f(\a)\rvert \le L\norm{\x_k - \a} \to 0 \). So \( f \) is continuous at \( \a \), in the sequential sense of Chapter 16's introduction. As \( \a \) was arbitrary, this proves the theorem.
+**Step 3: continuity.** If \( \cvec{x}_k \to \cvec{a} \), then \( \norm{\cvec{x}_k - \cvec{a}} \le \delta \) for all large \( k \), and for those \( k \) Step 2 gives \( \lvert f(\cvec{x}_k) - f(\cvec{a})\rvert \le L\norm{\cvec{x}_k - \cvec{a}} \to 0 \). So \( f \) is continuous at \( \cvec{a} \), in the sequential sense of Chapter 16's introduction. As \( \cvec{a} \) was arbitrary, this proves the theorem.
 :::
 
 By @thm-norm-equivalence the choice of the Euclidean norm is immaterial: every norm on \( \nR^n \) gives the same continuous functions. Both hypotheses of the theorem are needed.
@@ -433,7 +433,7 @@ The basic theory is now in place. A convex function is one with a convex epigrap
 ::::
 
 ::: {.solution}
-(a) Let \( C \) be a non-empty convex subset of a real vector space. Then \( f \colon C \to \nR \) is convex if \( f(t\x + (1-t)\y) \le tf(\x) + (1-t)f(\y) \) for all \( \x, \y \in C \) and all \( t \in [0, 1] \) (@def-convex-function). The left side evaluates \( f \) at \( t\x + (1-t)\y \), and this point is in the domain for every choice exactly when \( C \) is convex.
+(a) Let \( C \) be a non-empty convex subset of a real vector space. Then \( f \colon C \to \nR \) is convex if \( f(t\elem{x} + (1-t)\elem{y}) \le tf(\elem{x}) + (1-t)f(\elem{y}) \) for all \( \elem{x}, \elem{y} \in C \) and all \( t \in [0, 1] \) (@def-convex-function). The left side evaluates \( f \) at \( t\elem{x} + (1-t)\elem{y} \), and this point is in the domain for every choice exactly when \( C \) is convex.
 
 (b) Correct. Adding the inequalities for \( f \) and for \( g \) gives the inequality for \( f + g \). For the maximum, the remark after @prp-sup-of-affine-convex applies: its proof works for any family of convex functions, and here the family is \( \{f, g\} \).
 
@@ -463,13 +463,13 @@ Determine which of the following functions are convex on the given domain. Justi
 ::::
 
 ::: {.solution}
-(a) Convex, indeed strictly convex. \( f \) is a polynomial, so twice continuously differentiable, with constant Hessian \( \H = \begin{psmallmatrix} 4 & -2 \\ -2 & 2 \end{psmallmatrix} \), which is symmetric. For \( \v = (v_1, v_2) \),
+(a) Convex, indeed strictly convex. \( f \) is a polynomial, so twice continuously differentiable, with constant Hessian \( \H = \begin{psmallmatrix} 4 & -2 \\ -2 & 2 \end{psmallmatrix} \), which is symmetric. For \( \cvec{v} = (v_1, v_2) \),
 \[
-\v\tp\H\v = 4v_1^2 - 4v_1v_2 + 2v_2^2 = 2\bigl(v_1^2 + (v_1 - v_2)^2\bigr) ,
+\cvec{v}\tp\H\cvec{v} = 4v_1^2 - 4v_1v_2 + 2v_2^2 = 2\bigl(v_1^2 + (v_1 - v_2)^2\bigr) ,
 \]
-which is positive unless \( v_1 = 0 \) and \( v_1 = v_2 \), that is, unless \( \v = \0 \). So \( \H \succ 0 \) at every point, and @thm-convex-second-derivative (b) applies.
+which is positive unless \( v_1 = 0 \) and \( v_1 = v_2 \), that is, unless \( \cvec{v} = \cvec{0} \). So \( \H \succ 0 \) at every point, and @thm-convex-second-derivative (b) applies.
 
-(b) Not convex. Take \( \x = (1, -1) \) and \( \y = (-1, 1) \), with midpoint \( \0 \). Then \( f(\x) = 1 - 4 + 1 = -2 = f(\y) \), while \( f(\0) = 0 > \tfrac12(-2) + \tfrac12(-2) = -2 \). The inequality of @def-convex-function fails with \( t = \tfrac12 \).
+(b) Not convex. Take \( \cvec{x} = (1, -1) \) and \( \cvec{y} = (-1, 1) \), with midpoint \( \cvec{0} \). Then \( f(\cvec{x}) = 1 - 4 + 1 = -2 = f(\cvec{y}) \), while \( f(\cvec{0}) = 0 > \tfrac12(-2) + \tfrac12(-2) = -2 \). The inequality of @def-convex-function fails with \( t = \tfrac12 \).
 
 (c) Convex. The three functions \( 2x + 1 \), \( -x \) and the constant \( 3 \) are affine, and \( f \) is their maximum, so @prp-sup-of-affine-convex applies.
 
@@ -487,10 +487,10 @@ so \( g'(x) = -1/x^2 \). If \( 0 < a < b \) then \( 1/a^2 > 1/b^2 \), so \( -1/a
 :::: {#exr-convex-functions-c1}
 [C1: Subadditive and homogeneous]
 
-Let \( g \colon V \to \nR \) be **positively homogeneous**: \( g(t\x) = tg(\x) \) for every \( \x \in V \) and every real \( t \ge 0 \).
+Let \( g \colon V \to \nR \) be **positively homogeneous**: \( g(t\elem{x}) = tg(\elem{x}) \) for every \( \elem{x} \in V \) and every real \( t \ge 0 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( g \) is convex if and only if \( g(\x + \y) \le g(\x) + g(\y) \) for all \( \x, \y \in V \).
+1. Prove that \( g \) is convex if and only if \( g(\elem{x} + \elem{y}) \le g(\elem{x}) + g(\elem{y}) \) for all \( \elem{x}, \elem{y} \in V \).
 2. Deduce that every norm on \( \nR^n \) is convex, and that @cor-ky-fan-subadditive and @cor-eigenvalue-sums-convex are equivalent statements about \( s_k \).
 :::
 ::::
@@ -498,11 +498,11 @@ Let \( g \colon V \to \nR \) be **positively homogeneous**: \( g(t\x) = tg(\x) \
 ::: {.solution}
 (a) \( (\imp) \) Let \( g \) be convex. By homogeneity with \( t = 2 \) and then convexity with \( t = \tfrac12 \),
 \[
-g(\x + \y) = 2g\bigl(\tfrac12\x + \tfrac12\y\bigr) \le 2\bigl(\tfrac12g(\x) + \tfrac12g(\y)\bigr) = g(\x) + g(\y) .
+g(\elem{x} + \elem{y}) = 2g\bigl(\tfrac12\elem{x} + \tfrac12\elem{y}\bigr) \le 2\bigl(\tfrac12g(\elem{x}) + \tfrac12g(\elem{y})\bigr) = g(\elem{x}) + g(\elem{y}) .
 \]
 \( (\impby) \) Let \( g \) be subadditive, and let \( 0 \le t \le 1 \). By subadditivity and then homogeneity with the non-negative numbers \( t \) and \( 1 - t \),
 \[
-g\bigl(t\x + (1-t)\y\bigr) \le g(t\x) + g\bigl((1-t)\y\bigr) = tg(\x) + (1-t)g(\y) .
+g\bigl(t\elem{x} + (1-t)\elem{y}\bigr) \le g(t\elem{x}) + g\bigl((1-t)\elem{y}\bigr) = tg(\elem{x}) + (1-t)g(\elem{y}) .
 \]
 
 (b) A norm is positively homogeneous by (N2) of @def-norm, since \( \lvert t \rvert = t \) for \( t \ge 0 \), and subadditive by (N3); so it is convex by (a). This is a second proof of @exm-first-convex-functions (b). The function \( s_k \) is positively homogeneous on the Hermitian matrices, since multiplying by \( t \ge 0 \) multiplies each eigenvalue by \( t \) and keeps their order. So by (a), subadditivity of \( s_k \), which is @cor-ky-fan-subadditive, holds exactly when \( s_k \) is convex, which is @cor-eigenvalue-sums-convex.
@@ -535,13 +535,13 @@ The fraction is a difference quotient of \( g \) at \( x \) with step \( s(y - x
 [C3: Where a convex function is largest]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( f \colon \nR^n \to \nR \) be convex, and let \( P \) be the convex hull \( \conv\{\x_1, \dots, \x_m\} \). Prove that \( \max_{\x \in P}f(\x) = \max_i f(\x_i) \).
+1. Let \( f \colon \nR^n \to \nR \) be convex, and let \( P \) be the convex hull \( \conv\{\cvec{x}_1, \dots, \cvec{x}_m\} \). Prove that \( \max_{\cvec{x} \in P}f(\cvec{x}) = \max_i f(\cvec{x}_i) \).
 2. Let \( f(x, y) = x^2 - xy + y^2 \) and let \( P \) be the triangle \( \conv\{(2, 0), (0, 2), (-2, -2)\} \). Find the maximum and the minimum of \( f \) on \( P \), and say where each is attained.
 :::
 ::::
 
 ::: {.solution}
-(a) Each \( \x_i \) lies in \( P \), so the maximum over \( P \), if it exists, is at least \( \max_if(\x_i) \). Conversely, let \( \x \in P \). By @thm-convex-hull-combinations, \( \x = \sum_iw_i\x_i \) for some weights \( w_i \ge 0 \) with sum \( 1 \), and @thm-jensen gives \( f(\x) \le \sum_iw_if(\x_i) \le \max_if(\x_i) \). So \( \max_if(\x_i) \) is an upper bound for \( f \) on \( P \) that is attained, hence the maximum. Compare @cor-linear-max-at-extreme, which says the same for a linear function on any compact convex set, with extreme points in place of the \( \x_i \).
+(a) Each \( \cvec{x}_i \) lies in \( P \), so the maximum over \( P \), if it exists, is at least \( \max_if(\cvec{x}_i) \). Conversely, let \( \cvec{x} \in P \). By @thm-convex-hull-combinations, \( \cvec{x} = \sum_iw_i\cvec{x}_i \) for some weights \( w_i \ge 0 \) with sum \( 1 \), and @thm-jensen gives \( f(\cvec{x}) \le \sum_iw_if(\cvec{x}_i) \le \max_if(\cvec{x}_i) \). So \( \max_if(\cvec{x}_i) \) is an upper bound for \( f \) on \( P \) that is attained, hence the maximum. Compare @cor-linear-max-at-extreme, which says the same for a linear function on any compact convex set, with extreme points in place of the \( \cvec{x}_i \).
 
 (b) The Hessian is the constant symmetric matrix \( \begin{psmallmatrix} 2 & -1 \\ -1 & 2 \end{psmallmatrix} \), and \( 2v_1^2 - 2v_1v_2 + 2v_2^2 = v_1^2 + v_2^2 + (v_1 - v_2)^2 \ge 0 \), so it is positive semidefinite and \( f \) is convex by @thm-convex-second-derivative (a). By (a) the maximum is the largest vertex value: \( f(2, 0) = 4 \), \( f(0, 2) = 4 \) and \( f(-2, -2) = 4 - 4 + 4 = 4 \). So the maximum is \( 4 \), attained at all three vertices. For the minimum, \( f(x, y) = \tfrac12\bigl(x^2 + y^2 + (x - y)^2\bigr) \ge 0 \), with equality only at \( (0, 0) \). And \( (0, 0) = \tfrac13(2, 0) + \tfrac13(0, 2) + \tfrac13(-2, -2) \) lies in \( P \). So the minimum is \( 0 \), attained only at the interior point \( (0, 0) \). The maximum of a convex function sits at vertices; its minimum need not.
 :::

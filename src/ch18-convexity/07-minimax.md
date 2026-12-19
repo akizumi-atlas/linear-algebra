@@ -4,7 +4,7 @@ Chapter 17 was built on a min–max formula: the Courant–Fischer theorem descr
 
 The two theorems are easy to confuse, and a reader who has just finished Chapter 17 will be tempted to. So the section also says precisely how they differ. Courant–Fischer is a statement about **subspaces**, and its equality comes from a **dimension count**. The minimax theorem is a statement about **simplices**, and its equality comes from **convexity**.
 
-**Throughout, the field is \( \nR \)**, \( \1 \) is the all-ones vector of whatever length the context requires, and \( \J = \1\1\tp \) is the all-ones matrix. Inequalities between vectors are entrywise, as in §05.
+**Throughout, the field is \( \nR \)**, \( \cvec{1} \) is the all-ones vector of whatever length the context requires, and \( \J = \cvec{1}\cvec{1}\tp \) is the all-ones matrix. Inequalities between vectors are entrywise, as in §05.
 
 ## Matrix games
 
@@ -49,7 +49,7 @@ the row minima are \( 1 \) and \( 0 \), whose maximum is \( 1 \), and the column
 
 The way to be unpredictable is to randomize. Row chooses row \( i \) with probability \( x_i \), and Column chooses column \( j \) with probability \( y_j \), independently. The probabilities of the \( m \) rows form a vector with non-negative entries summing to \( 1 \), that is, a point of the standard simplex of @def-standard-simplex,
 \[
-\Delta_m = \{ \x \in \nR^m : \x \ge \0 \text{ and } x_1 + \dots + x_m = 1 \} .
+\Delta_m = \{ \cvec{x} \in \nR^m : \cvec{x} \ge \cvec{0} \text{ and } x_1 + \dots + x_m = 1 \} .
 \]
 
 *A mixed strategy is a probability distribution over the pure strategies, and the simplex is the set of all of them.*
@@ -57,22 +57,22 @@ The way to be unpredictable is to randomize. Row chooses row \( i \) with probab
 ::: {#def-mixed-strategy}
 [Mixed Strategy]
 
-In the game with payoff matrix \( \A \in M_{m \times n}(\nR) \), a **mixed strategy** for Row is a vector \( \x \in \Delta_m \), a mixed strategy for Column is a vector \( \y \in \Delta_n \), and the **expected payoff** is
+In the game with payoff matrix \( \A \in M_{m \times n}(\nR) \), a **mixed strategy** for Row is a vector \( \cvec{x} \in \Delta_m \), a mixed strategy for Column is a vector \( \cvec{y} \in \Delta_n \), and the **expected payoff** is
 \[
-\x\tp\A\y = \sum_{i=1}^{m}\sum_{j=1}^{n} x_i\,a_{ij}\,y_j .
+\cvec{x}\tp\A\cvec{y} = \sum_{i=1}^{m}\sum_{j=1}^{n} x_i\,a_{ij}\,y_j .
 \]
 :::
 
-In words: a mixed strategy assigns to each pure strategy a weight that is **non-negative**, and the weights **sum to exactly** \( 1 \). The payoff \( a_{ij} \) occurs with probability \( x_iy_j \), since the two choices are independent, so \( \x\tp\A\y \) is the average payoff over many plays. The pure strategy "row \( i \)" is the mixed strategy \( \e_i \), a vertex of the simplex, and \( \e_i\tp\A\e_j = a_{ij} \). So mixed strategies extend pure ones, and the expected payoff extends the payoff.
+In words: a mixed strategy assigns to each pure strategy a weight that is **non-negative**, and the weights **sum to exactly** \( 1 \). The payoff \( a_{ij} \) occurs with probability \( x_iy_j \), since the two choices are independent, so \( \cvec{x}\tp\A\cvec{y} \) is the average payoff over many plays. The pure strategy "row \( i \)" is the mixed strategy \( \cvec{e}_i \), a vertex of the simplex, and \( \cvec{e}_i\tp\A\cvec{e}_j = a_{ij} \). So mixed strategies extend pure ones, and the expected payoff extends the payoff.
 
-**Examples.** \( \Delta_2 \) is the segment from \( (1, 0) \) to \( (0, 1) \) in the plane, whose points \( (p, 1 - p) \) with \( 0 \le p \le 1 \) mean "row 1 with probability \( p \)". \( \Delta_3 \) is the triangle with vertices \( \e_1, \e_2, \e_3 \) in \( \nR^3 \), and its center \( \tfrac13\1 \) is the uniform strategy. The degenerate case is \( \Delta_1 = \{1\} \): a player with only one pure strategy has no choice, and the game is a single row or a single column.
+**Examples.** \( \Delta_2 \) is the segment from \( (1, 0) \) to \( (0, 1) \) in the plane, whose points \( (p, 1 - p) \) with \( 0 \le p \le 1 \) mean "row 1 with probability \( p \)". \( \Delta_3 \) is the triangle with vertices \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \) in \( \nR^3 \), and its center \( \tfrac13\cvec{1} \) is the uniform strategy. The degenerate case is \( \Delta_1 = \{1\} \): a player with only one pure strategy has no choice, and the game is a single row or a single column.
 
 **Non-examples by minimal change.** \( \bigl(\tfrac12, \tfrac12, \tfrac12\bigr) \) has non-negative entries, but they sum to \( \tfrac32 \), so it is not a probability distribution. \( \bigl(\tfrac32, -\tfrac12\bigr) \) sums to \( 1 \), but it has a negative entry. It lies on the line through \( \Delta_2 \), outside the segment.
 
-**Why this definition.** \( \Delta_n \) is exactly the set of convex combinations of \( \e_1, \dots, \e_n \), since \( \x = \sum x_j\e_j \). So it is the convex hull of the pure strategies, by @thm-convex-hull-combinations, and in particular it is a convex set (@def-convex-set). That convexity is what makes the theorem below true. The convention of @def-standard-simplex, \( n \) weights for \( n \) pure strategies, is the one a game needs. The payoff \( \x\tp\A\y \) is linear in \( \y \) for fixed \( \x \), and linear in \( \x \) for fixed \( \y \), so a mixture of strategies earns the same mixture of payoffs.
+**Why this definition.** \( \Delta_n \) is exactly the set of convex combinations of \( \cvec{e}_1, \dots, \cvec{e}_n \), since \( \cvec{x} = \sum x_j\cvec{e}_j \). So it is the convex hull of the pure strategies, by @thm-convex-hull-combinations, and in particular it is a convex set (@def-convex-set). That convexity is what makes the theorem below true. The convention of @def-standard-simplex, \( n \) weights for \( n \) pure strategies, is the one a game needs. The payoff \( \cvec{x}\tp\A\cvec{y} \) is linear in \( \cvec{y} \) for fixed \( \cvec{x} \), and linear in \( \cvec{x} \) for fixed \( \cvec{y} \), so a mixture of strategies earns the same mixture of payoffs.
 
 ::: {.warning}
-**A mixed strategy is not a compromise move.** Playing \( \bigl(\tfrac12, \tfrac12\bigr) \) in the matching game does not mean playing "half of row 1 and half of row 2" in a single round. Each round Row plays one actual row, chosen at random, and \( \x\tp\A\y \) is an average over rounds. In the matching game with \( \x = \y = \bigl(\tfrac12, \tfrac12\bigr) \), the expected payoff is \( 0 \), yet every single round pays \( +1 \) or \( -1 \), never \( 0 \).
+**A mixed strategy is not a compromise move.** Playing \( \bigl(\tfrac12, \tfrac12\bigr) \) in the matching game does not mean playing "half of row 1 and half of row 2" in a single round. Each round Row plays one actual row, chosen at random, and \( \cvec{x}\tp\A\cvec{y} \) is an average over rounds. In the matching game with \( \cvec{x} = \cvec{y} = \bigl(\tfrac12, \tfrac12\bigr) \), the expected payoff is \( 0 \), yet every single round pays \( +1 \) or \( -1 \), never \( 0 \).
 :::
 
 Against a fixed mixed strategy, the opponent never needs to randomize. That observation turns every "min over a simplex" into a min over finitely many numbers.
@@ -80,51 +80,51 @@ Against a fixed mixed strategy, the opponent never needs to randomize. That obse
 ::: {#lem-pure-best-response}
 [A Pure Best Response Exists]
 
-Let \( \A \in M_{m \times n}(\nR) \). For every \( \x \in \Delta_m \),
+Let \( \A \in M_{m \times n}(\nR) \). For every \( \cvec{x} \in \Delta_m \),
 \[
-\min_{\y \in \Delta_n} \x\tp\A\y = \min_{1 \le j \le n} (\A\tp\x)_j ,
+\min_{\cvec{y} \in \Delta_n} \cvec{x}\tp\A\cvec{y} = \min_{1 \le j \le n} (\A\tp\cvec{x})_j ,
 \]
-and the minimum on the left is attained at \( \y = \e_j \) for any \( j \) attaining the minimum on the right. Likewise, for every \( \y \in \Delta_n \), \( \max_{\x \in \Delta_m}\x\tp\A\y = \max_{1 \le i \le m}(\A\y)_i \), attained at a vertex \( \e_i \).
+and the minimum on the left is attained at \( \cvec{y} = \cvec{e}_j \) for any \( j \) attaining the minimum on the right. Likewise, for every \( \cvec{y} \in \Delta_n \), \( \max_{\cvec{x} \in \Delta_m}\cvec{x}\tp\A\cvec{y} = \max_{1 \le i \le m}(\A\cvec{y})_i \), attained at a vertex \( \cvec{e}_i \).
 :::
 
 ::: {.idea}
-For fixed \( \x \), the payoff \( \x\tp\A\y \) is an average of the entries of \( \A\tp\x \) with weights \( y_j \), and an average is never below the smallest entry, which the vertex \( \e_j \) attains.
+For fixed \( \cvec{x} \), the payoff \( \cvec{x}\tp\A\cvec{y} \) is an average of the entries of \( \A\tp\cvec{x} \) with weights \( y_j \), and an average is never below the smallest entry, which the vertex \( \cvec{e}_j \) attains.
 :::
 
 ::: {.proof}
-Write \( \w = \A\tp\x \in \nR^n \) and \( \mu = \min_j w_j \), a minimum of finitely many numbers. For \( \y \in \Delta_n \),
+Write \( \cvec{w} = \A\tp\cvec{x} \in \nR^n \) and \( \mu = \min_j w_j \), a minimum of finitely many numbers. For \( \cvec{y} \in \Delta_n \),
 \[
-\x\tp\A\y = \w\tp\y = \sum_{j=1}^{n} y_jw_j \ \ge\ \sum_{j=1}^{n} y_j\mu = \mu ,
+\cvec{x}\tp\A\cvec{y} = \cvec{w}\tp\cvec{y} = \sum_{j=1}^{n} y_jw_j \ \ge\ \sum_{j=1}^{n} y_j\mu = \mu ,
 \]
-because every \( y_j \ge 0 \) and \( \sum_j y_j = 1 \). If \( w_{j_0} = \mu \), then \( \e_{j_0} \in \Delta_n \) gives \( \x\tp\A\e_{j_0} = w_{j_0} = \mu \). So \( \mu \) is a value of \( \y \mapsto \x\tp\A\y \) on \( \Delta_n \) and a lower bound for all its values, hence its minimum. The second statement is the same argument applied to \( \A\y \) with the inequality reversed.
+because every \( y_j \ge 0 \) and \( \sum_j y_j = 1 \). If \( w_{j_0} = \mu \), then \( \cvec{e}_{j_0} \in \Delta_n \) gives \( \cvec{x}\tp\A\cvec{e}_{j_0} = w_{j_0} = \mu \). So \( \mu \) is a value of \( \cvec{y} \mapsto \cvec{x}\tp\A\cvec{y} \) on \( \Delta_n \) and a lower bound for all its values, hence its minimum. The second statement is the same argument applied to \( \A\cvec{y} \) with the inequality reversed.
 :::
 
-So once Row fixes \( \x \), the amount Row can **guarantee** is
+So once Row fixes \( \cvec{x} \), the amount Row can **guarantee** is
 \[
-g(\x) = \min_{\y \in \Delta_n}\x\tp\A\y = \min_j (\A\tp\x)_j ,
+g(\cvec{x}) = \min_{\cvec{y} \in \Delta_n}\cvec{x}\tp\A\cvec{y} = \min_j (\A\tp\cvec{x})_j ,
 \]
-the smallest entry of \( \A\tp\x \). Column, in the same way, guarantees by the second half of the lemma to pay at most \( h(\y) = \max_{\x \in \Delta_m}\x\tp\A\y = \max_i(\A\y)_i \). In the matching game, \( \x = \bigl(\tfrac12, \tfrac12\bigr) \) gives \( \A\tp\x = (0, 0) \) and \( g(\x) = 0 \), and the same holds for Column's \( h \). With mixing, both players can guarantee \( 0 \), and the gap of \( 2 \) has closed. The theorem says this always happens.
+the smallest entry of \( \A\tp\cvec{x} \). Column, in the same way, guarantees by the second half of the lemma to pay at most \( h(\cvec{y}) = \max_{\cvec{x} \in \Delta_m}\cvec{x}\tp\A\cvec{y} = \max_i(\A\cvec{y})_i \). In the matching game, \( \cvec{x} = \bigl(\tfrac12, \tfrac12\bigr) \) gives \( \A\tp\cvec{x} = (0, 0) \) and \( g(\cvec{x}) = 0 \), and the same holds for Column's \( h \). With mixing, both players can guarantee \( 0 \), and the gap of \( 2 \) has closed. The theorem says this always happens.
 
 ## The minimax theorem
 
 ::: {#thm-von-neumann-minimax}
 [Von Neumann's Minimax Theorem]
 
-Let \( \A \in M_{m \times n}(\nR) \). There are \( \x^{\star} \in \Delta_m \), \( \y^{\star} \in \Delta_n \) and \( v \in \nR \) such that
+Let \( \A \in M_{m \times n}(\nR) \). There are \( \cvec{x}^{\star} \in \Delta_m \), \( \cvec{y}^{\star} \in \Delta_n \) and \( v \in \nR \) such that
 \[
-\x\tp\A\y^{\star} \ \le\ v \ \le\ \x^{\star\top}\A\y \qquad \text{for all } \x \in \Delta_m,\ \y \in \Delta_n .
+\cvec{x}\tp\A\cvec{y}^{\star} \ \le\ v \ \le\ \cvec{x}^{\star\top}\A\cvec{y} \qquad \text{for all } \cvec{x} \in \Delta_m,\ \cvec{y} \in \Delta_n .
 \]{#eq-minimax-saddle}
 Consequently
 \[
-\max_{\x \in \Delta_m}\ \min_{\y \in \Delta_n}\ \x\tp\A\y
+\max_{\cvec{x} \in \Delta_m}\ \min_{\cvec{y} \in \Delta_n}\ \cvec{x}\tp\A\cvec{y}
 \ =\ v\ =\
-\min_{\y \in \Delta_n}\ \max_{\x \in \Delta_m}\ \x\tp\A\y ,
+\min_{\cvec{y} \in \Delta_n}\ \max_{\cvec{x} \in \Delta_m}\ \cvec{x}\tp\A\cvec{y} ,
 \]
-where the outer maximum is attained at \( \x^{\star} \) and the outer minimum at \( \y^{\star} \).
+where the outer maximum is attained at \( \cvec{x}^{\star} \) and the outer minimum at \( \cvec{y}^{\star} \).
 :::
 
 ::: {.idea}
-Row wants the \( \x \in \Delta_m \) that maximizes the smallest entry of \( \A\tp\x \). If every entry of \( \A \) is positive, this can be rescaled into a linear program. Put \( \p = \x/v \), where \( v \) is the guaranteed amount. Then "\( \A\tp\x \ge v\1 \) with \( \1\tp\x = 1 \), \( v \) as large as possible" becomes "\( \A\tp\p \ge \1 \), \( \p \ge \0 \), \( \1\tp\p \) as small as possible". Column's problem becomes the dual of that program, by the same substitution. Strong duality (§06) says the two optimal values agree, and that common value is \( 1/v \). The plan:
+Row wants the \( \cvec{x} \in \Delta_m \) that maximizes the smallest entry of \( \A\tp\cvec{x} \). If every entry of \( \A \) is positive, this can be rescaled into a linear program. Put \( \cvec{p} = \cvec{x}/v \), where \( v \) is the guaranteed amount. Then "\( \A\tp\cvec{x} \ge v\cvec{1} \) with \( \cvec{1}\tp\cvec{x} = 1 \), \( v \) as large as possible" becomes "\( \A\tp\cvec{p} \ge \cvec{1} \), \( \cvec{p} \ge \cvec{0} \), \( \cvec{1}\tp\cvec{p} \) as small as possible". Column's problem becomes the dual of that program, by the same substitution. Strong duality (§06) says the two optimal values agree, and that common value is \( 1/v \). The plan:
 
 ① shift the entries by a constant to make them positive, which changes every payoff by the same constant;
 ② write down the two linear programs, check that both are feasible, and apply @thm-strong-duality;
@@ -132,61 +132,61 @@ Row wants the \( \x \in \Delta_m \) that maximizes the smallest entry of \( \A\t
 :::
 
 ::: {.proof}
-**Step 1. We may assume every \( a_{ij} > 0 \).** Choose \( c \in \nR \) with \( a_{ij} + c > 0 \) for all \( i, j \), and put \( \B = \A + c\J \). For \( \x \in \Delta_m \) and \( \y \in \Delta_n \),
+**Step 1. We may assume every \( a_{ij} > 0 \).** Choose \( c \in \nR \) with \( a_{ij} + c > 0 \) for all \( i, j \), and put \( \B = \A + c\J \). For \( \cvec{x} \in \Delta_m \) and \( \cvec{y} \in \Delta_n \),
 \[
-\x\tp\J\y = (\x\tp\1)(\1\tp\y) = 1 ,
+\cvec{x}\tp\J\cvec{y} = (\cvec{x}\tp\cvec{1})(\cvec{1}\tp\cvec{y}) = 1 ,
 \qquad\text{so}\qquad
-\x\tp\B\y = \x\tp\A\y + c .
+\cvec{x}\tp\B\cvec{y} = \cvec{x}\tp\A\cvec{y} + c .
 \]
-Hence if \( \x^{\star}, \y^{\star}, w \) satisfy @eq-minimax-saddle for \( \B \), then \( \x^{\star}, \y^{\star}, w - c \) satisfy it for \( \A \). So it suffices to prove @eq-minimax-saddle when every entry of \( \A \) is positive, and we assume this from now on. Let \( \mu = \min_{i,j}a_{ij} > 0 \).
+Hence if \( \cvec{x}^{\star}, \cvec{y}^{\star}, w \) satisfy @eq-minimax-saddle for \( \B \), then \( \cvec{x}^{\star}, \cvec{y}^{\star}, w - c \) satisfy it for \( \A \). So it suffices to prove @eq-minimax-saddle when every entry of \( \A \) is positive, and we assume this from now on. Let \( \mu = \min_{i,j}a_{ij} > 0 \).
 
 **Step 2. Two linear programs.** Consider
 \[
 \begin{aligned}
-\text{(P)}\quad & \text{maximize } \1\tp\q \ \text{ subject to } \ \A\q \le \1,\ \q \ge \0 \quad (\q \in \nR^n), \\
-\text{(D)}\quad & \text{minimize } \1\tp\p \ \text{ subject to } \ \A\tp\p \ge \1,\ \p \ge \0 \quad (\p \in \nR^m) .
+\text{(P)}\quad & \text{maximize } \cvec{1}\tp\cvec{q} \ \text{ subject to } \ \A\cvec{q} \le \cvec{1},\ \cvec{q} \ge \cvec{0} \quad (\cvec{q} \in \nR^n), \\
+\text{(D)}\quad & \text{minimize } \cvec{1}\tp\cvec{p} \ \text{ subject to } \ \A\tp\cvec{p} \ge \cvec{1},\ \cvec{p} \ge \cvec{0} \quad (\cvec{p} \in \nR^m) .
 \end{aligned}
 \]
-(P) is a linear program in the inequality form of @def-linear-program, with data \( (\A, \1, \1) \), and (D) is its dual (@def-dual-program). (P) is feasible, with \( \q = \0 \). (D) is feasible, with \( \p = \mu^{-1}\1 \): the \( j \)-th entry of \( \A\tp\p \) is \( \mu^{-1}\sum_i a_{ij} \ge \mu^{-1}a_{1j} \ge 1 \). By @thm-strong-duality (a), there are optimal \( \q^{\star} \) and \( \p^{\star} \) with equal values; call the common value \( \omega \), so that
+(P) is a linear program in the inequality form of @def-linear-program, with data \( (\A, \cvec{1}, \cvec{1}) \), and (D) is its dual (@def-dual-program). (P) is feasible, with \( \cvec{q} = \cvec{0} \). (D) is feasible, with \( \cvec{p} = \mu^{-1}\cvec{1} \): the \( j \)-th entry of \( \A\tp\cvec{p} \) is \( \mu^{-1}\sum_i a_{ij} \ge \mu^{-1}a_{1j} \ge 1 \). By @thm-strong-duality (a), there are optimal \( \cvec{q}^{\star} \) and \( \cvec{p}^{\star} \) with equal values; call the common value \( \omega \), so that
 \[
-\1\tp\q^{\star} = \1\tp\p^{\star} = \omega .
+\cvec{1}\tp\cvec{q}^{\star} = \cvec{1}\tp\cvec{p}^{\star} = \omega .
 \]
-Moreover \( \omega > 0 \). Since \( \A\tp\p^{\star} \ge \1 \), we have \( \p^{\star} \ne \0 \), and a non-zero vector with non-negative entries has a positive entry sum.
+Moreover \( \omega > 0 \). Since \( \A\tp\cvec{p}^{\star} \ge \cvec{1} \), we have \( \cvec{p}^{\star} \ne \cvec{0} \), and a non-zero vector with non-negative entries has a positive entry sum.
 
 **Step 3. Strategies from the programs.** Put
 \[
-\x^{\star} = \omega^{-1}\p^{\star}, \qquad \y^{\star} = \omega^{-1}\q^{\star}, \qquad v = \omega^{-1} .
+\cvec{x}^{\star} = \omega^{-1}\cvec{p}^{\star}, \qquad \cvec{y}^{\star} = \omega^{-1}\cvec{q}^{\star}, \qquad v = \omega^{-1} .
 \]
-Then \( \x^{\star} \ge \0 \) with \( \1\tp\x^{\star} = \omega^{-1}\omega = 1 \), so \( \x^{\star} \in \Delta_m \), and likewise \( \y^{\star} \in \Delta_n \). The constraints of the two programs give
+Then \( \cvec{x}^{\star} \ge \cvec{0} \) with \( \cvec{1}\tp\cvec{x}^{\star} = \omega^{-1}\omega = 1 \), so \( \cvec{x}^{\star} \in \Delta_m \), and likewise \( \cvec{y}^{\star} \in \Delta_n \). The constraints of the two programs give
 \[
-\A\tp\x^{\star} = \omega^{-1}\A\tp\p^{\star} \ge v\1 ,
+\A\tp\cvec{x}^{\star} = \omega^{-1}\A\tp\cvec{p}^{\star} \ge v\cvec{1} ,
 \qquad
-\A\y^{\star} = \omega^{-1}\A\q^{\star} \le v\1 .
+\A\cvec{y}^{\star} = \omega^{-1}\A\cvec{q}^{\star} \le v\cvec{1} .
 \]
-For every \( \y \in \Delta_n \), therefore, \( \x^{\star\top}\A\y = \sum_j y_j(\A\tp\x^{\star})_j \ge v\sum_j y_j = v \). For every \( \x \in \Delta_m \), \( \x\tp\A\y^{\star} = \sum_i x_i(\A\y^{\star})_i \le v \). This is @eq-minimax-saddle.
+For every \( \cvec{y} \in \Delta_n \), therefore, \( \cvec{x}^{\star\top}\A\cvec{y} = \sum_j y_j(\A\tp\cvec{x}^{\star})_j \ge v\sum_j y_j = v \). For every \( \cvec{x} \in \Delta_m \), \( \cvec{x}\tp\A\cvec{y}^{\star} = \sum_i x_i(\A\cvec{y}^{\star})_i \le v \). This is @eq-minimax-saddle.
 
-**Step 4. The two extrema.** For \( \x \in \Delta_m \) let \( g(\x) = \min_{\y \in \Delta_n}\x\tp\A\y \), which exists by @lem-pure-best-response. By @eq-minimax-saddle, \( g(\x^{\star}) \ge v \), since every value of \( \y \mapsto \x^{\star\top}\A\y \) is at least \( v \). And \( g(\x) \le \x\tp\A\y^{\star} \le v \) for every \( \x \). So \( v \) is a value of \( g \) and an upper bound for all its values: \( \max_{\x}g(\x) \) exists, equals \( v \), and is attained at \( \x^{\star} \). In the same way \( h(\y) = \max_{\x}\x\tp\A\y \) satisfies \( h(\y^{\star}) \le v \le \x^{\star\top}\A\y \le h(\y) \) for every \( \y \), so \( \min_{\y}h(\y) = v \), attained at \( \y^{\star} \). This proves the theorem.
+**Step 4. The two extrema.** For \( \cvec{x} \in \Delta_m \) let \( g(\cvec{x}) = \min_{\cvec{y} \in \Delta_n}\cvec{x}\tp\A\cvec{y} \), which exists by @lem-pure-best-response. By @eq-minimax-saddle, \( g(\cvec{x}^{\star}) \ge v \), since every value of \( \cvec{y} \mapsto \cvec{x}^{\star\top}\A\cvec{y} \) is at least \( v \). And \( g(\cvec{x}) \le \cvec{x}\tp\A\cvec{y}^{\star} \le v \) for every \( \cvec{x} \). So \( v \) is a value of \( g \) and an upper bound for all its values: \( \max_{\cvec{x}}g(\cvec{x}) \) exists, equals \( v \), and is attained at \( \cvec{x}^{\star} \). In the same way \( h(\cvec{y}) = \max_{\cvec{x}}\cvec{x}\tp\A\cvec{y} \) satisfies \( h(\cvec{y}^{\star}) \le v \le \cvec{x}^{\star\top}\A\cvec{y} \le h(\cvec{y}) \) for every \( \cvec{y} \), so \( \min_{\cvec{y}}h(\cvec{y}) = v \), attained at \( \cvec{y}^{\star} \). This proves the theorem.
 :::
 
 ::: {#def-value-of-game}
 [Value and Optimal Strategies]
 
-The number \( v \) of @thm-von-neumann-minimax is the **value** of the game with payoff matrix \( \A \), written \( v(\A) \). A strategy \( \x \in \Delta_m \) is **optimal for Row** if it guarantees the value, \( \min_{\y}\x\tp\A\y = v(\A) \), and \( \y \in \Delta_n \) is **optimal for Column** if \( \max_{\x}\x\tp\A\y = v(\A) \).
+The number \( v \) of @thm-von-neumann-minimax is the **value** of the game with payoff matrix \( \A \), written \( v(\A) \). A strategy \( \cvec{x} \in \Delta_m \) is **optimal for Row** if it guarantees the value, \( \min_{\cvec{y}}\cvec{x}\tp\A\cvec{y} = v(\A) \), and \( \cvec{y} \in \Delta_n \) is **optimal for Column** if \( \max_{\cvec{x}}\cvec{x}\tp\A\cvec{y} = v(\A) \).
 :::
 
-The value is well defined: it equals the max–min, and that depends only on \( \A \). A strategy \( \x \) is optimal for Row exactly when every entry of \( \A\tp\x \) is at least \( v(\A) \), and \( \y \) is optimal for Column exactly when every entry of \( \A\y \) is at most \( v(\A) \); both statements are @lem-pure-best-response. These are linear conditions, so each player's set of optimal strategies is a convex subset of the simplex. Inequality @eq-minimax-saddle says that \( (\x^{\star}, \y^{\star}) \) is a **saddle point in mixed strategies**. If Row plays \( \x^{\star} \), Column cannot push the expected payment below \( v \). If Column plays \( \y^{\star} \), Row cannot push it above \( v \). Neither player gains by deviating alone, and announcing an optimal strategy in advance costs nothing.
+The value is well defined: it equals the max–min, and that depends only on \( \A \). A strategy \( \cvec{x} \) is optimal for Row exactly when every entry of \( \A\tp\cvec{x} \) is at least \( v(\A) \), and \( \cvec{y} \) is optimal for Column exactly when every entry of \( \A\cvec{y} \) is at most \( v(\A) \); both statements are @lem-pure-best-response. These are linear conditions, so each player's set of optimal strategies is a convex subset of the simplex. Inequality @eq-minimax-saddle says that \( (\cvec{x}^{\star}, \cvec{y}^{\star}) \) is a **saddle point in mixed strategies**. If Row plays \( \cvec{x}^{\star} \), Column cannot push the expected payment below \( v \). If Column plays \( \cvec{y}^{\star} \), Row cannot push it above \( v \). Neither player gains by deviating alone, and announcing an optimal strategy in advance costs nothing.
 
-Alternatively, the theorem can be proved with no linear programming, by separation. The key fact is an alternative in the style of Farkas: either some \( \y \in \Delta_n \) has \( \A\y \le \0 \), or some \( \x \in \Delta_m \) has \( \A\tp\x > \0 \). To prove it, separate the origin from the closed convex set \( \{ \A\y + \z : \y \in \Delta_n,\ \z \ge \0 \} \) using §03, and apply the result to \( \A - t\J \) for every real \( t \). That route shows most directly that the theorem is about convexity. It also needs the compactness of \( \Delta_n \), (A3) of Chapter 16's introduction, to know that the set being separated is closed. The route taken above hides all of the analysis inside Farkas's lemma.
+Alternatively, the theorem can be proved with no linear programming, by separation. The key fact is an alternative in the style of Farkas: either some \( \cvec{y} \in \Delta_n \) has \( \A\cvec{y} \le \cvec{0} \), or some \( \cvec{x} \in \Delta_m \) has \( \A\tp\cvec{x} > \cvec{0} \). To prove it, separate the origin from the closed convex set \( \{ \A\cvec{y} + \cvec{z} : \cvec{y} \in \Delta_n,\ \cvec{z} \ge \cvec{0} \} \) using §03, and apply the result to \( \A - t\J \) for every real \( t \). That route shows most directly that the theorem is about convexity. It also needs the compactness of \( \Delta_n \), (A3) of Chapter 16's introduction, to know that the set being separated is closed. The route taken above hides all of the analysis inside Farkas's lemma.
 
 ## Two min–max theorems
 
 @thm-von-neumann-minimax and the Courant–Fischer theorem of Chapter 17 (@thm-courant-fischer) both have "min" and "max" in them, and both are called min–max theorems. They are different theorems, with different proofs. Put side by side, for a Hermitian \( \A \in M_n(F) \) (\( F = \nR \) or \( \nC \)) and a real \( \B \in M_{m \times n}(\nR) \):
 \[
 \begin{aligned}
-\lambda_k(\A) &= \min_{\dim W = n-k+1}\ \max_{\0 \ne \x \in W} R_{\A}(\x) \\
-&= \max_{\dim W = k}\ \min_{\0 \ne \x \in W} R_{\A}(\x) , \\[4pt]
-v(\B) &= \min_{\y \in \Delta_n}\ \max_{\x \in \Delta_m} \x\tp\B\y \\
-&= \max_{\x \in \Delta_m}\ \min_{\y \in \Delta_n} \x\tp\B\y .
+\lambda_k(\A) &= \min_{\dim W = n-k+1}\ \max_{\cvec{0} \ne \cvec{x} \in W} R_{\A}(\cvec{x}) \\
+&= \max_{\dim W = k}\ \min_{\cvec{0} \ne \cvec{x} \in W} R_{\A}(\cvec{x}) , \\[4pt]
+v(\B) &= \min_{\cvec{y} \in \Delta_n}\ \max_{\cvec{x} \in \Delta_m} \cvec{x}\tp\B\cvec{y} \\
+&= \max_{\cvec{x} \in \Delta_m}\ \min_{\cvec{y} \in \Delta_n} \cvec{x}\tp\B\cvec{y} .
 \end{aligned}
 \]
 
@@ -194,11 +194,11 @@ v(\B) &= \min_{\y \in \Delta_n}\ \max_{\x \in \Delta_m} \x\tp\B\y \\
 
 **What the theorem asserts.** Von Neumann's theorem is an **exchange of order**: the same function, with the max and the min taken in both orders, gives the same number. Courant–Fischer exchanges nothing. Its two forms use different dimensions, \( n - k + 1 \) and \( k \), and swapping the order while keeping the dimension gives \( \lambda_{n+1-k}(\A) \), which differs from \( \lambda_k(\A) \) unless \( n = 2k - 1 \) or the two eigenvalues happen to be equal (the warning after @thm-courant-fischer). The sharpest contrast is in the inequality between the two forms. In von Neumann's theorem, "max–min \( \le \) min–max" is @lem-max-min-le-min-max, and it is free for every function. In Courant–Fischer the corresponding inequality
 \[
-\max_{\dim W = k}\ \min_{\0 \ne \x \in W} R_{\A}(\x)
+\max_{\dim W = k}\ \min_{\cvec{0} \ne \cvec{x} \in W} R_{\A}(\cvec{x})
 \ \le\
-\min_{\dim W' = n-k+1}\ \max_{\0 \ne \x \in W'} R_{\A}(\x)
+\min_{\dim W' = n-k+1}\ \max_{\cvec{0} \ne \cvec{x} \in W'} R_{\A}(\cvec{x})
 \]
-is **not** free: it is exactly the dimension count. Since \( k + (n - k + 1) > n \), any \( W \) of dimension \( k \) meets any \( W' \) of dimension \( n - k + 1 \) in a non-zero vector \( \x \) (@lem-subspace-intersection), and then \( \min_{W} R_{\A} \le R_{\A}(\x) \le \max_{W'} R_{\A} \).
+is **not** free: it is exactly the dimension count. Since \( k + (n - k + 1) > n \), any \( W \) of dimension \( k \) meets any \( W' \) of dimension \( n - k + 1 \) in a non-zero vector \( \cvec{x} \) (@lem-subspace-intersection), and then \( \min_{W} R_{\A} \le R_{\A}(\cvec{x}) \le \max_{W'} R_{\A} \).
 
 **Where the equality comes from.** In Courant–Fischer it is a **dimension count**. Any subspace of dimension \( n - k + 1 \) must meet the span of the top \( k \) eigenvectors, by @lem-subspace-intersection, and on the shared vector the Rayleigh quotient is pinned. Convexity plays no role: the subspaces of dimension \( n - k + 1 \) do not form a convex set in any sense used here, and \( R_{\A} \) is not linear. In von Neumann's theorem it is **convexity**. The strategy sets are simplices, the payoff is linear in each variable separately, and the equality is linear programming duality, which is Farkas's lemma, which is a separating hyperplane. No dimension is counted anywhere.
 
@@ -220,9 +220,9 @@ Find the value and optimal strategies for the game with payoff matrix
 ::: {.solution}
 *No saddle point.* The row minima are \( -1 \) and \( -2 \), so \( \max_i\min_j a_{ij} = -1 \). The column maxima are \( 3, 4, 2 \), so \( \min_j\max_i a_{ij} = 2 \). The two differ, so both players must mix.
 
-*Row's side.* Write \( \x = (p, 1 - p) \) with \( 0 \le p \le 1 \). Then
+*Row's side.* Write \( \cvec{x} = (p, 1 - p) \) with \( 0 \le p \le 1 \). Then
 \[
-\A\tp\x = \bigl(5p - 2,\ 4 - 5p,\ 2p\bigr) ,
+\A\tp\cvec{x} = \bigl(5p - 2,\ 4 - 5p,\ 2p\bigr) ,
 \]
 and by @lem-pure-best-response Row guarantees \( g(p) = \min\{5p - 2,\ 4 - 5p,\ 2p\} \). The graph of \( g \) is the lower envelope of three lines.
 
@@ -246,25 +246,25 @@ and by @lem-pure-best-response Row guarantees \( g(p) = \min\{5p - 2,\ 4 - 5p,\ 
 \end{tikzpicture}
 \end{center}
 
-For \( p \le \tfrac35 \) the first line is the lowest: \( 5p - 2 \le 4 - 5p \) exactly when \( p \le \tfrac35 \), and \( 5p - 2 \le 2p \) exactly when \( p \le \tfrac23 \). For \( p \ge \tfrac35 \) the second line is the lowest: \( 4 - 5p \le 2p \) exactly when \( p \ge \tfrac47 \), which holds since \( \tfrac35 > \tfrac47 \). So \( g(p) = 5p - 2 \) on \( [0, \tfrac35] \) and \( g(p) = 4 - 5p \) on \( [\tfrac35, 1] \). With slopes \( 5 \) and \( -5 \), \( g \) **strictly** increases on the first interval and **strictly** decreases on the second, so its maximum \( g\bigl(\tfrac35\bigr) = 1 \) is attained at \( p = \tfrac35 \) and nowhere else. The only optimal strategy for Row is \( \x^{\star} = \bigl(\tfrac35, \tfrac25\bigr) \), and \( \A\tp\x^{\star} = \bigl(1, 1, \tfrac65\bigr) \).
+For \( p \le \tfrac35 \) the first line is the lowest: \( 5p - 2 \le 4 - 5p \) exactly when \( p \le \tfrac35 \), and \( 5p - 2 \le 2p \) exactly when \( p \le \tfrac23 \). For \( p \ge \tfrac35 \) the second line is the lowest: \( 4 - 5p \le 2p \) exactly when \( p \ge \tfrac47 \), which holds since \( \tfrac35 > \tfrac47 \). So \( g(p) = 5p - 2 \) on \( [0, \tfrac35] \) and \( g(p) = 4 - 5p \) on \( [\tfrac35, 1] \). With slopes \( 5 \) and \( -5 \), \( g \) **strictly** increases on the first interval and **strictly** decreases on the second, so its maximum \( g\bigl(\tfrac35\bigr) = 1 \) is attained at \( p = \tfrac35 \) and nowhere else. The only optimal strategy for Row is \( \cvec{x}^{\star} = \bigl(\tfrac35, \tfrac25\bigr) \), and \( \A\tp\cvec{x}^{\star} = \bigl(1, 1, \tfrac65\bigr) \).
 
-*Column's side.* Against \( \x^{\star} \), column 3 costs Column \( \tfrac65 \), which is more than the value, so we expect Column never to use it. Try \( \y = (q, 1 - q, 0) \): then \( \A\y = (4q - 1,\ 4 - 6q) \), and the two entries are equal when \( q = \tfrac12 \). So \( \y^{\star} = \bigl(\tfrac12, \tfrac12, 0\bigr) \), with \( \A\y^{\star} = (1, 1) \).
+*Column's side.* Against \( \cvec{x}^{\star} \), column 3 costs Column \( \tfrac65 \), which is more than the value, so we expect Column never to use it. Try \( \cvec{y} = (q, 1 - q, 0) \): then \( \A\cvec{y} = (4q - 1,\ 4 - 6q) \), and the two entries are equal when \( q = \tfrac12 \). So \( \cvec{y}^{\star} = \bigl(\tfrac12, \tfrac12, 0\bigr) \), with \( \A\cvec{y}^{\star} = (1, 1) \).
 
-*Verification.* \( \A\tp\x^{\star} = \bigl(1, 1, \tfrac65\bigr) \ge 1\cdot\1 \) and \( \A\y^{\star} = (1, 1) \le 1\cdot\1 \). As in Step 3 of the proof, these two inequalities give @eq-minimax-saddle with \( v = 1 \). So the value is \( v(\A) = 1 \), Row's optimal strategy is \( \bigl(\tfrac35, \tfrac25\bigr) \), and \( \bigl(\tfrac12, \tfrac12, 0\bigr) \) is optimal for Column.
+*Verification.* \( \A\tp\cvec{x}^{\star} = \bigl(1, 1, \tfrac65\bigr) \ge 1\cdot\cvec{1} \) and \( \A\cvec{y}^{\star} = (1, 1) \le 1\cdot\cvec{1} \). As in Step 3 of the proof, these two inequalities give @eq-minimax-saddle with \( v = 1 \). So the value is \( v(\A) = 1 \), Row's optimal strategy is \( \bigl(\tfrac35, \tfrac25\bigr) \), and \( \bigl(\tfrac12, \tfrac12, 0\bigr) \) is optimal for Column.
 
-*Column's optimal strategy is unique too.* If \( \y \) is optimal for Column, then \( \A\y \le \1 \), so \( \x^{\star\top}\A\y \le 1 \). But \( \x^{\star\top}\A\y = y_1 + y_2 + \tfrac65y_3 = 1 + \tfrac15y_3 \), so \( y_3 = 0 \). With \( \y = (q, 1-q, 0) \), the conditions \( 4q - 1 \le 1 \) and \( 4 - 6q \le 1 \) give \( q \le \tfrac12 \) and \( q \ge \tfrac12 \). This is complementary slackness (@thm-complementary-slackness) in the language of games: a column whose payoff against an optimal \( \x \) exceeds the value is never used.
+*Column's optimal strategy is unique too.* If \( \cvec{y} \) is optimal for Column, then \( \A\cvec{y} \le \cvec{1} \), so \( \cvec{x}^{\star\top}\A\cvec{y} \le 1 \). But \( \cvec{x}^{\star\top}\A\cvec{y} = y_1 + y_2 + \tfrac65y_3 = 1 + \tfrac15y_3 \), so \( y_3 = 0 \). With \( \cvec{y} = (q, 1-q, 0) \), the conditions \( 4q - 1 \le 1 \) and \( 4 - 6q \le 1 \) give \( q \le \tfrac12 \) and \( q \ge \tfrac12 \). This is complementary slackness (@thm-complementary-slackness) in the language of games: a column whose payoff against an optimal \( \cvec{x} \) exceeds the value is never used.
 :::
 
 ::: {.check}
-In the game of @exm-game-two-by-three, is \( \x = \bigl(\tfrac12, \tfrac12\bigr) \) an optimal strategy for Row? What does Column do against it?
+In the game of @exm-game-two-by-three, is \( \cvec{x} = \bigl(\tfrac12, \tfrac12\bigr) \) an optimal strategy for Row? What does Column do against it?
 :::
 
 ::: {.solution}
-No. \( \A\tp\x = \bigl(\tfrac12, \tfrac32, 1\bigr) \), so \( g(\x) = \tfrac12 < 1 = v(\A) \). Column answers with column 1 and pays only \( \tfrac12 \) on average. The symmetric-looking strategy is not the safe one.
+No. \( \A\tp\cvec{x} = \bigl(\tfrac12, \tfrac32, 1\bigr) \), so \( g(\cvec{x}) = \tfrac12 < 1 = v(\A) \). Column answers with column 1 and pays only \( \tfrac12 \) on average. The symmetric-looking strategy is not the safe one.
 :::
 
 ::: {.warning}
-**"Make the opponent indifferent between all columns" is not a method.** In @exm-game-two-by-three, no \( \x \in \Delta_2 \) makes all three entries of \( \A\tp\x \) equal: the first two are equal only at \( p = \tfrac35 \), where the third is \( \tfrac65 \), not \( 1 \). The optimal \( \x \) equalizes only the columns that Column actually uses. Deciding **which** columns those are is the real content of solving the game, and it is what the linear program decides. Equalizing the wrong set of columns produces a strategy that is not optimal, or a "solution" with negative probabilities.
+**"Make the opponent indifferent between all columns" is not a method.** In @exm-game-two-by-three, no \( \cvec{x} \in \Delta_2 \) makes all three entries of \( \A\tp\cvec{x} \) equal: the first two are equal only at \( p = \tfrac35 \), where the third is \( \tfrac65 \), not \( 1 \). The optimal \( \cvec{x} \) equalizes only the columns that Column actually uses. Deciding **which** columns those are is the real content of solving the game, and it is what the linear program decides. Equalizing the wrong set of columns produces a strategy that is not optimal, or a "solution" with negative probabilities.
 :::
 
 Finally, optimal strategies need not be unique, although in the example both were. @exr-minimax-b3 gives a game in which Row has a whole segment of optimal strategies, which is what the convexity of the optimal set allows.
@@ -280,19 +280,19 @@ Finally, optimal strategies need not be unique, although in the example both wer
 1. Define the standard simplex \( \Delta_n \), a mixed strategy, and the value of a matrix game.
 2. State von Neumann's minimax theorem.
 3. Determine whether the following is correct, and justify your answer: every matrix game has a saddle point in pure strategies.
-4. Explain in two sentences why \( \max_{\x}\min_{\y} f(\x, \y) \le \min_{\y}\max_{\x} f(\x, \y) \) for every function \( f \) for which the extrema exist.
+4. Explain in two sentences why \( \max_{\cvec{x}}\min_{\cvec{y}} f(\cvec{x}, \cvec{y}) \le \min_{\cvec{y}}\max_{\cvec{x}} f(\cvec{x}, \cvec{y}) \) for every function \( f \) for which the extrema exist.
 5. Name the mechanism that produces the equality in @thm-courant-fischer and the one that produces it in @thm-von-neumann-minimax.
 :::
 ::::
 
 ::: {.solution}
-(a) \( \Delta_n = \{ \x \in \nR^n : \x \ge \0,\ \sum_i x_i = 1 \} \). In a game with payoff matrix \( \A \in M_{m \times n}(\nR) \), a mixed strategy for Row is an \( \x \in \Delta_m \) and one for Column is a \( \y \in \Delta_n \). The value is \( v(\A) = \max_{\x \in \Delta_m}\min_{\y \in \Delta_n}\x\tp\A\y \).
+(a) \( \Delta_n = \{ \cvec{x} \in \nR^n : \cvec{x} \ge \cvec{0},\ \sum_i x_i = 1 \} \). In a game with payoff matrix \( \A \in M_{m \times n}(\nR) \), a mixed strategy for Row is an \( \cvec{x} \in \Delta_m \) and one for Column is a \( \cvec{y} \in \Delta_n \). The value is \( v(\A) = \max_{\cvec{x} \in \Delta_m}\min_{\cvec{y} \in \Delta_n}\cvec{x}\tp\A\cvec{y} \).
 
-(b) For every \( \A \in M_{m \times n}(\nR) \), \( \max_{\x \in \Delta_m}\min_{\y \in \Delta_n}\x\tp\A\y = \min_{\y \in \Delta_n}\max_{\x \in \Delta_m}\x\tp\A\y \), both extrema being attained. Equivalently, there are \( \x^{\star}, \y^{\star} \) and \( v \) with \( \x\tp\A\y^{\star} \le v \le \x^{\star\top}\A\y \) for all \( \x, \y \).
+(b) For every \( \A \in M_{m \times n}(\nR) \), \( \max_{\cvec{x} \in \Delta_m}\min_{\cvec{y} \in \Delta_n}\cvec{x}\tp\A\cvec{y} = \min_{\cvec{y} \in \Delta_n}\max_{\cvec{x} \in \Delta_m}\cvec{x}\tp\A\cvec{y} \), both extrema being attained. Equivalently, there are \( \cvec{x}^{\star}, \cvec{y}^{\star} \) and \( v \) with \( \cvec{x}\tp\A\cvec{y}^{\star} \le v \le \cvec{x}^{\star\top}\A\cvec{y} \) for all \( \cvec{x}, \cvec{y} \).
 
 (c) Incorrect. In the matching game with \( \A = \begin{psmallmatrix} 1 & -1 \\ -1 & 1\end{psmallmatrix} \), \( \max_i\min_j a_{ij} = -1 < 1 = \min_j\max_i a_{ij} \). An entry that is smallest in its row and largest in its column would make these equal.
 
-(d) For any \( \x_0, \y_0 \), \( \min_{\y} f(\x_0, \y) \le f(\x_0, \y_0) \le \max_{\x} f(\x, \y_0) \). The left side does not involve \( \y_0 \) and the right side does not involve \( \x_0 \), so we may maximize the left over \( \x_0 \) and minimize the right over \( \y_0 \).
+(d) For any \( \cvec{x}_0, \cvec{y}_0 \), \( \min_{\cvec{y}} f(\cvec{x}_0, \cvec{y}) \le f(\cvec{x}_0, \cvec{y}_0) \le \max_{\cvec{x}} f(\cvec{x}, \cvec{y}_0) \). The left side does not involve \( \cvec{y}_0 \) and the right side does not involve \( \cvec{x}_0 \), so we may maximize the left over \( \cvec{x}_0 \) and minimize the right over \( \cvec{y}_0 \).
 
 (e) For Courant–Fischer, a dimension count: @lem-subspace-intersection forces every competing subspace to meet a span of eigenvectors. For von Neumann, convexity: the strategy sets are simplices and the payoff is linear in each variable, and the equality is linear programming duality, which rests on separation.
 :::
@@ -313,17 +313,17 @@ Let \( \A = \begin{pmatrix} 2 & -3 \\ -1 & 1 \end{pmatrix} \).
 ::: {.solution}
 (a) The row minima are \( -3 \) and \( -1 \), so \( \max_i\min_j a_{ij} = -1 \). The column maxima are \( 2 \) and \( 1 \), so \( \min_j\max_i a_{ij} = 1 \). These differ, so no entry is both smallest in its row and largest in its column.
 
-(b) For \( \x = (p, 1 - p) \), \( \A\tp\x = (3p - 1,\ 1 - 4p) \). The first entry increases and the second decreases in \( p \), so their minimum is largest where they are equal: \( 3p - 1 = 1 - 4p \), that is, \( p = \tfrac27 \), with common value \( -\tfrac17 \). For \( \y = (q, 1 - q) \), \( \A\y = (5q - 3,\ 1 - 2q) \), and the entries are equal when \( q = \tfrac47 \), with common value \( -\tfrac17 \). So take \( \x^{\star} = \bigl(\tfrac27, \tfrac57\bigr) \), \( \y^{\star} = \bigl(\tfrac47, \tfrac37\bigr) \) and \( v = -\tfrac17 \). Then \( \A\tp\x^{\star} = -\tfrac17\1 \) and \( \A\y^{\star} = -\tfrac17\1 \). For every \( \y \in \Delta_2 \), \( \x^{\star\top}\A\y = -\tfrac17(y_1 + y_2) = -\tfrac17 \), and, since \( \A\y^{\star} = -\tfrac17\1 \), for every \( \x \in \Delta_2 \) we have \( \x\tp\A\y^{\star} = -\tfrac17(x_1 + x_2) = -\tfrac17 \). So @eq-minimax-saddle holds with equality throughout, and \( v(\A) = -\tfrac17 \). The game slightly favors Column.
+(b) For \( \cvec{x} = (p, 1 - p) \), \( \A\tp\cvec{x} = (3p - 1,\ 1 - 4p) \). The first entry increases and the second decreases in \( p \), so their minimum is largest where they are equal: \( 3p - 1 = 1 - 4p \), that is, \( p = \tfrac27 \), with common value \( -\tfrac17 \). For \( \cvec{y} = (q, 1 - q) \), \( \A\cvec{y} = (5q - 3,\ 1 - 2q) \), and the entries are equal when \( q = \tfrac47 \), with common value \( -\tfrac17 \). So take \( \cvec{x}^{\star} = \bigl(\tfrac27, \tfrac57\bigr) \), \( \cvec{y}^{\star} = \bigl(\tfrac47, \tfrac37\bigr) \) and \( v = -\tfrac17 \). Then \( \A\tp\cvec{x}^{\star} = -\tfrac17\cvec{1} \) and \( \A\cvec{y}^{\star} = -\tfrac17\cvec{1} \). For every \( \cvec{y} \in \Delta_2 \), \( \cvec{x}^{\star\top}\A\cvec{y} = -\tfrac17(y_1 + y_2) = -\tfrac17 \), and, since \( \A\cvec{y}^{\star} = -\tfrac17\cvec{1} \), for every \( \cvec{x} \in \Delta_2 \) we have \( \cvec{x}\tp\A\cvec{y}^{\star} = -\tfrac17(x_1 + x_2) = -\tfrac17 \). So @eq-minimax-saddle holds with equality throughout, and \( v(\A) = -\tfrac17 \). The game slightly favors Column.
 :::
 
 :::: {#exr-minimax-b2}
 [B2: A saddle point]
 
-Let \( \A = \begin{pmatrix} 3 & 1 & 4 \\ 2 & 0 & 1 \end{pmatrix} \), the second game of this section. Show that \( \x^{\star} = \e_1 \), \( \y^{\star} = \e_2 \) satisfy @eq-minimax-saddle with \( v = 1 \), and deduce the value of the game.
+Let \( \A = \begin{pmatrix} 3 & 1 & 4 \\ 2 & 0 & 1 \end{pmatrix} \), the second game of this section. Show that \( \cvec{x}^{\star} = \cvec{e}_1 \), \( \cvec{y}^{\star} = \cvec{e}_2 \) satisfy @eq-minimax-saddle with \( v = 1 \), and deduce the value of the game.
 ::::
 
 ::: {.solution}
-For \( \x \in \Delta_2 \), \( \x\tp\A\e_2 = x_1\cdot 1 + x_2\cdot 0 = x_1 \le 1 \), since \( x_1 \le x_1 + x_2 = 1 \). For \( \y \in \Delta_3 \), \( \e_1\tp\A\y = 3y_1 + y_2 + 4y_3 \ge y_1 + y_2 + y_3 = 1 \). So \( \x\tp\A\e_2 \le 1 \le \e_1\tp\A\y \) for all \( \x, \y \), which is @eq-minimax-saddle with \( v = 1 \). By Step 4 of the proof of @thm-von-neumann-minimax (whose argument uses only @eq-minimax-saddle), the max–min and the min–max both equal \( 1 \), so \( v(\A) = 1 \). A pure saddle point is a special case of a mixed one.
+For \( \cvec{x} \in \Delta_2 \), \( \cvec{x}\tp\A\cvec{e}_2 = x_1\cdot 1 + x_2\cdot 0 = x_1 \le 1 \), since \( x_1 \le x_1 + x_2 = 1 \). For \( \cvec{y} \in \Delta_3 \), \( \cvec{e}_1\tp\A\cvec{y} = 3y_1 + y_2 + 4y_3 \ge y_1 + y_2 + y_3 = 1 \). So \( \cvec{x}\tp\A\cvec{e}_2 \le 1 \le \cvec{e}_1\tp\A\cvec{y} \) for all \( \cvec{x}, \cvec{y} \), which is @eq-minimax-saddle with \( v = 1 \). By Step 4 of the proof of @thm-von-neumann-minimax (whose argument uses only @eq-minimax-saddle), the max–min and the min–max both equal \( 1 \), so \( v(\A) = 1 \). A pure saddle point is a special case of a mixed one.
 :::
 
 :::: {#exr-minimax-b3}
@@ -339,14 +339,14 @@ Let \( \A = \begin{pmatrix} 4 & 0 & 1 \\ -1 & 3 & 1 \end{pmatrix} \).
 ::::
 
 ::: {.solution}
-(a) Column can play \( \e_3 \), which gives \( \x\tp\A\e_3 = x_1 + x_2 = 1 \) for every \( \x \). Hence
+(a) Column can play \( \cvec{e}_3 \), which gives \( \cvec{x}\tp\A\cvec{e}_3 = x_1 + x_2 = 1 \) for every \( \cvec{x} \). Hence
 \[
-\min_{\y}\max_{\x}\x\tp\A\y \le \max_{\x}\x\tp\A\e_3 = 1 .
-\] Row can play \( \x = \bigl(\tfrac12, \tfrac12\bigr) \), with \( \A\tp\x = \bigl(\tfrac32, \tfrac32, 1\bigr) \ge \1 \), so \( \max_{\x}\min_{\y}\x\tp\A\y \ge 1 \) by @lem-pure-best-response. By @thm-von-neumann-minimax both equal \( v(\A) \), which is therefore \( 1 \).
+\min_{\cvec{y}}\max_{\cvec{x}}\cvec{x}\tp\A\cvec{y} \le \max_{\cvec{x}}\cvec{x}\tp\A\cvec{e}_3 = 1 .
+\] Row can play \( \cvec{x} = \bigl(\tfrac12, \tfrac12\bigr) \), with \( \A\tp\cvec{x} = \bigl(\tfrac32, \tfrac32, 1\bigr) \ge \cvec{1} \), so \( \max_{\cvec{x}}\min_{\cvec{y}}\cvec{x}\tp\A\cvec{y} \ge 1 \) by @lem-pure-best-response. By @thm-von-neumann-minimax both equal \( v(\A) \), which is therefore \( 1 \).
 
-(b) By the remark after @def-value-of-game, \( \x = (p, 1 - p) \) is optimal exactly when \( \A\tp\x = (5p - 1,\ 3 - 3p,\ 1) \ge \1 \), that is, \( p \ge \tfrac25 \) and \( p \le \tfrac23 \). So the optimal strategies for Row are the whole segment \( \bigl\{ (p, 1 - p) : \tfrac25 \le p \le \tfrac23 \bigr\} \).
+(b) By the remark after @def-value-of-game, \( \cvec{x} = (p, 1 - p) \) is optimal exactly when \( \A\tp\cvec{x} = (5p - 1,\ 3 - 3p,\ 1) \ge \cvec{1} \), that is, \( p \ge \tfrac25 \) and \( p \le \tfrac23 \). So the optimal strategies for Row are the whole segment \( \bigl\{ (p, 1 - p) : \tfrac25 \le p \le \tfrac23 \bigr\} \).
 
-(c) \( \y = (a, b, c) \in \Delta_3 \) is optimal exactly when \( \A\y \le \1 \): \( 4a + c \le 1 \) and \( -a + 3b + c \le 1 \). Substituting \( c = 1 - a - b \), these become \( 3a \le b \) and \( 2b \le 2a \). Hence \( 3a \le b \le a \), so \( a \le 0 \), and with \( a \ge 0 \) we get \( a = 0 \) and then \( b = 0 \). So \( \y = \e_3 \) is the unique optimal strategy for Column.
+(c) \( \cvec{y} = (a, b, c) \in \Delta_3 \) is optimal exactly when \( \A\cvec{y} \le \cvec{1} \): \( 4a + c \le 1 \) and \( -a + 3b + c \le 1 \). Substituting \( c = 1 - a - b \), these become \( 3a \le b \) and \( 2b \le 2a \). Hence \( 3a \le b \le a \), so \( a \le 0 \), and with \( a \ge 0 \) we get \( a = 0 \) and then \( b = 0 \). So \( \cvec{y} = \cvec{e}_3 \) is the unique optimal strategy for Column.
 :::
 
 ### C. Going deeper
@@ -357,26 +357,26 @@ Let \( \A = \begin{pmatrix} 4 & 0 & 1 \\ -1 & 3 & 1 \end{pmatrix} \).
 Let \( \A \in M_n(\nR) \) be skew-symmetric, \( \A\tp = -\A \). Such a game is **symmetric**: the two players have the same options, and swapping their roles swaps the payoff's sign.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \x\tp\A\x = 0 \) for every \( \x \in \nR^n \), and deduce that \( v(\A) = 0 \).
-2. Prove that \( \x \) is optimal for Row if and only if it is optimal for Column.
+1. Prove that \( \cvec{x}\tp\A\cvec{x} = 0 \) for every \( \cvec{x} \in \nR^n \), and deduce that \( v(\A) = 0 \).
+2. Prove that \( \cvec{x} \) is optimal for Row if and only if it is optimal for Column.
 3. In rock–paper–scissors, with the pure strategies in that order and payoff \( 1 \) for a win, \( -1 \) for a loss and \( 0 \) for a tie,
 \[
 \A = \begin{pmatrix} 0 & -1 & 1 \\ 1 & 0 & -1 \\ -1 & 1 & 0 \end{pmatrix} .
 \]
-Prove that the uniform strategy \( \tfrac13\1 \) is the **only** optimal strategy.
+Prove that the uniform strategy \( \tfrac13\cvec{1} \) is the **only** optimal strategy.
 :::
 ::::
 
 ::: {.solution}
-(a) \( \x\tp\A\x \) is a \( 1 \times 1 \) matrix, so it equals its transpose: \( \x\tp\A\x = \x\tp\A\tp\x = -\x\tp\A\x \). Hence \( \x\tp\A\x = 0 \). Let \( \x^{\star}, \y^{\star}, v \) be as in @thm-von-neumann-minimax. Taking \( \y = \x^{\star} \) in the right half of @eq-minimax-saddle gives \( v \le \x^{\star\top}\A\x^{\star} = 0 \). Taking \( \x = \y^{\star} \) in the left half gives \( 0 = \y^{\star\top}\A\y^{\star} \le v \). So \( v(\A) = 0 \).
+(a) \( \cvec{x}\tp\A\cvec{x} \) is a \( 1 \times 1 \) matrix, so it equals its transpose: \( \cvec{x}\tp\A\cvec{x} = \cvec{x}\tp\A\tp\cvec{x} = -\cvec{x}\tp\A\cvec{x} \). Hence \( \cvec{x}\tp\A\cvec{x} = 0 \). Let \( \cvec{x}^{\star}, \cvec{y}^{\star}, v \) be as in @thm-von-neumann-minimax. Taking \( \cvec{y} = \cvec{x}^{\star} \) in the right half of @eq-minimax-saddle gives \( v \le \cvec{x}^{\star\top}\A\cvec{x}^{\star} = 0 \). Taking \( \cvec{x} = \cvec{y}^{\star} \) in the left half gives \( 0 = \cvec{y}^{\star\top}\A\cvec{y}^{\star} \le v \). So \( v(\A) = 0 \).
 
-(b) By the remark after @def-value-of-game and (a), \( \x \) is optimal for Row exactly when \( \A\tp\x \ge \0 \), and optimal for Column exactly when \( \A\x \le \0 \). Since \( \A\tp\x = -\A\x \), the two conditions are the same.
+(b) By the remark after @def-value-of-game and (a), \( \cvec{x} \) is optimal for Row exactly when \( \A\tp\cvec{x} \ge \cvec{0} \), and optimal for Column exactly when \( \A\cvec{x} \le \cvec{0} \). Since \( \A\tp\cvec{x} = -\A\cvec{x} \), the two conditions are the same.
 
-(c) With \( \x = (x_1, x_2, x_3) \in \Delta_3 \), the condition \( \A\tp\x \ge \0 \) reads
+(c) With \( \cvec{x} = (x_1, x_2, x_3) \in \Delta_3 \), the condition \( \A\tp\cvec{x} \ge \cvec{0} \) reads
 \[
 x_2 - x_3 \ge 0, \qquad x_3 - x_1 \ge 0, \qquad x_1 - x_2 \ge 0 .
 \]
-So \( x_2 \ge x_3 \ge x_1 \ge x_2 \), all three are equal, and since they sum to \( 1 \), each is \( \tfrac13 \). By (a) and (b), \( \tfrac13\1 \) is the unique optimal strategy for either player, and the value is \( 0 \).
+So \( x_2 \ge x_3 \ge x_1 \ge x_2 \), all three are equal, and since they sum to \( 1 \), each is \( \tfrac13 \). By (a) and (b), \( \tfrac13\cvec{1} \) is the unique optimal strategy for either player, and the value is \( 0 \).
 :::
 
 :::: {#exr-minimax-c2}
@@ -391,11 +391,11 @@ For \( \A, \B \in M_{m \times n}(\nR) \), put \( \varepsilon = \max_{i,j}\lvert 
 ::::
 
 ::: {.solution}
-(a) For \( \x \in \Delta_m \) and \( \y \in \Delta_n \),
+(a) For \( \cvec{x} \in \Delta_m \) and \( \cvec{y} \in \Delta_n \),
 \[
-\lvert \x\tp\A\y - \x\tp\B\y \rvert \le \sum_{i,j} x_iy_j\lvert a_{ij} - b_{ij}\rvert \le \varepsilon\sum_{i,j}x_iy_j = \varepsilon ,
+\lvert \cvec{x}\tp\A\cvec{y} - \cvec{x}\tp\B\cvec{y} \rvert \le \sum_{i,j} x_iy_j\lvert a_{ij} - b_{ij}\rvert \le \varepsilon\sum_{i,j}x_iy_j = \varepsilon ,
 \]
-since \( \sum_{i,j}x_iy_j = (\sum_i x_i)(\sum_j y_j) = 1 \). So \( \x\tp\A\y \le \x\tp\B\y + \varepsilon \) for all \( \x, \y \). Taking the minimum over \( \y \) preserves this inequality between two functions of \( \y \), and so does taking the maximum over \( \x \). By @thm-von-neumann-minimax the resulting max–mins are the values, so \( v(\A) \le v(\B) + \varepsilon \). Exchanging \( \A \) and \( \B \) gives \( v(\B) \le v(\A) + \varepsilon \).
+since \( \sum_{i,j}x_iy_j = (\sum_i x_i)(\sum_j y_j) = 1 \). So \( \cvec{x}\tp\A\cvec{y} \le \cvec{x}\tp\B\cvec{y} + \varepsilon \) for all \( \cvec{x}, \cvec{y} \). Taking the minimum over \( \cvec{y} \) preserves this inequality between two functions of \( \cvec{y} \), and so does taking the maximum over \( \cvec{x} \). By @thm-von-neumann-minimax the resulting max–mins are the values, so \( v(\A) \le v(\B) + \varepsilon \). Exchanging \( \A \) and \( \B \) gives \( v(\B) \le v(\A) + \varepsilon \).
 
-(b) If \( a_{ij} \ge b_{ij} \), then \( \x\tp\A\y \ge \x\tp\B\y \) for all strategies, since every \( x_iy_j \ge 0 \), and the same two steps give \( v(\A) \ge v(\B) \). For the shift, \( \x\tp(\A + c\J)\y = \x\tp\A\y + c \) for all strategies, as in Step 1 of the proof of @thm-von-neumann-minimax, and adding a constant to a function adds it to every minimum and maximum. So \( v(\A + c\J) = v(\A) + c \).
+(b) If \( a_{ij} \ge b_{ij} \), then \( \cvec{x}\tp\A\cvec{y} \ge \cvec{x}\tp\B\cvec{y} \) for all strategies, since every \( x_iy_j \ge 0 \), and the same two steps give \( v(\A) \ge v(\B) \). For the shift, \( \cvec{x}\tp(\A + c\J)\cvec{y} = \cvec{x}\tp\A\cvec{y} + c \) for all strategies, as in Step 1 of the proof of @thm-von-neumann-minimax, and adding a constant to a function adds it to every minimum and maximum. So \( v(\A + c\J) = v(\A) + c \).
 :::
