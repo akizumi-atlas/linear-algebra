@@ -8,7 +8,7 @@ Everything here is proved with linear algebra, and mostly with the linear algebr
 
 ## Conventions
 
-- **Points are not bold.** \( P, Q, R \) are points of an affine space \( \cA \), and \( \overrightarrow{PQ} \in V \) is the vector from \( P \) to \( Q \); vectors keep the book's bold, \( \elem{v} \), \( \elem{x} \). We write \( \nA^n \) for affine \( n \)-space, the set \( F^n \) with its origin deliberately forgotten.
+- **Points are not bold.** \( P, Q, R \) are points of an affine space \( \cA \), and \( \overrightarrow{PQ} \in V \) is the vector from \( P \) to \( Q \); vectors of \( V \) are lowercase, \( \elem{v} \), \( \elem{x} \), and bold only as coordinate vectors in \( F^n \), \( \cvec{x} \). We write \( \nA^n \) for affine \( n \)-space, the set \( F^n \) with its origin deliberately forgotten.
 - **A flat is an affine subspace**, and \( \vec{A} \) is its direction space, a subspace of \( V \). The join \( A \vee B \) is the smallest flat containing both, the affine counterpart of \( U + W \).
 - **\( \nP(V) \) is the projective space of \( V \)**, of dimension \( \dim V - 1 \), with \( \nP^n(F) = \nP(F^{n+1}) \); \( [\cvec{x}] = [x_0 : x_1 : \dots : x_n] \) is the point determined by \( \cvec{x} \ne \cvec{0} \). The empty projective space has dimension \( -1 \), and that convention is used, not merely tolerated. The projective linear group is \( \operatorname{PGL}(V) \).
 - **The cross-ratio \( (A, B; C, D) \) is a point of \( \nP^1(F) \)**, not a scalar. Over a field where the affine chart applies it is the familiar number, and Section 7 gives the formula; keeping it projective is what lets it take the value \( [1:0] \) without apology.

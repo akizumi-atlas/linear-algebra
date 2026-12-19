@@ -58,7 +58,9 @@ class TestParseMacros(unittest.TestCase):
         if not macros_file.exists():
             self.skipTest("no latex/macros.tex")
         macros = mathjax_macros(macros_file)
-        self.assertEqual(macros["v"], r"\mathbf{v}")
+        self.assertEqual(macros["A"], r"\mathbf{A}")
+        self.assertNotIn("v", macros)                                 # retired: \elem / \cvec
+        self.assertEqual(macros["cvec"][1], 1)                        # from sms
         self.assertEqual(macros["nQ"], r"\mathbb{Q}")
         self.assertEqual(macros["norm"][1], 1)
 

@@ -20,8 +20,9 @@
 % V (was \cL(V, W), \cL(V)); \cL stays the script letter, as in \cL_G(V, W) (Ch 23).
 % Vectors are typed by what they are (math-atlas 02): \cvec{x} for a coordinate vector in
 % F^n (bold, Greek too: \cvec{\lambda}), \elem{v} for an element of an abstract space
-% (plain). The single-letter bold macros \a ... \z and \0 below are being retired chapter by
-% chapter; matrices \A ... \Z stay bold.
+% (plain), \O for the zero matrix. The single-letter bold macros \a ... \z, \0, \1 and the
+% lowercase bold Greek \valpha ... \vvarphi were retired on 2026-12-19, so \i, \v, \t ... are
+% LaTeX's own again. Matrices \A ... \Z and the uppercase \vLambda ... \vOmega stay bold.
 \usepackage{sms}
 
 % Number sets. \mathbb (amssymb/msbm10), not bbm's \mathbb: bbm ships no Type 1 face in
@@ -51,32 +52,6 @@
 \def \nX {\ensuremath{\mathbb{X}}}
 \def \nY {\ensuremath{\mathbb{Y}}}
 
-\def \a {\mathbf{a}}
-\def \b {\mathbf{b}}
-\def \c {\mathbf{c}}
-\def \d {\mathbf{d}}
-\def \e {\mathbf{e}}
-\def \f {\mathbf{f}}
-\def \g {\mathbf{g}}
-\def \h {\mathbf{h}}
-\def \i {\mathbf{i}}
-\def \j {\mathbf{j}}
-\def \k {\mathbf{k}}
-\def \l {\mathbf{l}}
-\def \m {\mathbf{m}}
-\def \n {\mathbf{n}}
-\def \o {\mathbf{o}}
-\def \p {\mathbf{p}}
-\def \q {\mathbf{q}}
-\def \r {\mathbf{r}}
-\def \s {\mathbf{s}}
-\def \t {\mathbf{t}}
-\def \u {\mathbf{u}}
-\def \v {\mathbf{v}}
-\def \w {\mathbf{w}}
-\def \x {\mathbf{x}}
-\def \y {\mathbf{y}}
-\def \z {\mathbf{z}}
 \def \A {\mathbf{A}}
 \def \B {\mathbf{B}}
 \def \C {\mathbf{C}}
@@ -103,39 +78,8 @@
 \def \Y {\mathbf{Y}}
 \def \Z {\mathbf{Z}}
 
-\def\0{\mathbf{0}}
-\def\1{\mathbf{1}}
 
-% vector and matrix notation
-\def \valpha {\bm{\upalpha}}
-\def \vbeta {\bm{\upbeta}}
-\def \vgamma {\bm{\upgamma}}
-\def \vdelta {\bm{\updelta}}
-\def \vepsilon {\bm{\upepsilon}}
-\def \vzeta {\bm{\upzeta}}
-\def \veta {\bm{\upeta}}
-\def \vtheta {\bm{\uptheta}}
-\def \viota {\bm{\upiota}}
-\def \vkappa {\bm{\upkappa}}
-\def \vlambda {\bm{\uplambda}}
-\def \vmu {\bm{\upmu}}
-\def \vnu {\bm{\upnu}}
-\def \vxi {\bm{\upxi}}
-\def \vpi {\bm{\uppi}}
-\def \vrho {\bm{\uprho}}
-\def \vsigma {\bm{\upsigma}}
-\def \vtau {\bm{\uptau}}
-\def \vupsilon {\bm{\upupsilon}}
-\def \vphi {\bm{\upphi}}
-\def \vchi {\bm{\upchi}}
-\def \vpsi {\bm{\uppsi}}
-\def \vomega {\bm{\upomega}}
-\def \vvarepsilon {\bm{\upvarepsilon}}
-\def \vvartheta {\bm{\upvartheta}}
-\def \vvarpi {\bm{\upvarpi}}
-\def \vvarrho {\bm{\upvarrho}}
-\def \vvarsigma {\bm{\upvarsigma}}
-\def \vvarphi {\bm{\upvarphi}}
+% bold Greek matrices
 \def \vGamma {\bm{\Gamma}}
 \def \vDelta {\bm{\Delta}}
 \def \vTheta {\bm{\Theta}}
@@ -176,37 +120,6 @@
 \def\distMult{\operatorname{Mult}}
 \def\distWishart{\operatorname{Wishart}}
 \def\distInvWishart{\operatorname{InvWishart}}
-
-% ======================================================================================
-% VECTOR NOTATION
-% ======================================================================================
-
-% Bold lowercase vectors
-\def\a{\mathbf{a}}
-\def\b{\mathbf{b}}
-\def\c{\mathbf{c}}
-\def\d{\mathbf{d}}
-\def\e{\mathbf{e}}
-\def\f{\mathbf{f}}
-\def\g{\mathbf{g}}
-\def\h{\mathbf{h}}
-\def\i{\mathbf{i}}
-\def\j{\mathbf{j}}
-\def\k{\mathbf{k}}
-\def\l{\mathbf{l}}
-\def\m{\mathbf{m}}
-\def\n{\mathbf{n}}
-\def\p{\mathbf{p}}
-\def\q{\mathbf{q}}
-\def\r{\mathbf{r}}
-\def\s{\mathbf{s}}
-\def\t{\mathbf{t}}
-\def\u{\mathbf{u}}
-\def\v{\mathbf{v}}
-\def\w{\mathbf{w}}
-\def\x{\mathbf{x}}
-\def\y{\mathbf{y}}
-\def\z{\mathbf{z}}
 
 % ======================================================================================
 % CALLIGRAPHIC NOTATION

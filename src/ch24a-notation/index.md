@@ -12,7 +12,7 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 
 **The field.** \( F \) is an arbitrary field throughout, and \( \nF_p \) is the field with \( p \) elements (@def-field). Chapters 11 to 13 and much of Part V need \( \nR \) or \( \nC \), and say so where they do. Vector spaces are \( V, U, W \), plain italic, and are finite-dimensional unless the statement says otherwise.
 
-**Bold is for matrices and vectors, never for maps or spaces.** A matrix is a bold upright capital, \( \A \); a vector is a bold lowercase letter, \( \elem{v} \); an operator or linear map is plain italic, \( T \); a space is plain italic, \( V \). Entries stay plain: \( a_{ij} \), or \( (\A)_{ij} \). A Greek letter naming a matrix is bold too, as \( \vLambda \) or \( \vSigma \).
+**Bold is for matrices and coordinate vectors, never for maps, spaces or abstract vectors.** A matrix is a bold upright capital, \( \A \); a coordinate vector in \( F^n \) is a bold lowercase letter, \( \cvec{x} \); an element of an abstract vector space is plain italic, \( \elem{v} \); an operator or linear map is plain italic, \( T \); a space is plain italic, \( V \). Entries stay plain: \( a_{ij} \), or \( (\A)_{ij} \). A Greek letter naming a matrix is bold too, as \( \vLambda \) or \( \vSigma \).
 
 **Maps and composition.** Linear maps are \( T, S \colon V \to W \), never \( f \). Composition is written \( ST \), and it means: first \( T \), then \( S \). For functions in general the book writes \( g \circ f \).
 
@@ -82,8 +82,8 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 
 | Symbol | Meaning | Defined at |
 |:-----------|:------------------------------|:-------------|
-| \( \elem{v}, \elem{u}, \elem{w}, \elem{x}, \elem{y} \) | vectors: bold lowercase | @def-vectors-scalars |
-| \( \elem{0} \), \( \cvec{1} \) | the zero vector; the all-ones vector | @def-vectors-scalars, @def-stochastic-matrix |
+| \( \elem{v}, \elem{u}, \elem{w} \); \( \cvec{x}, \cvec{y} \) | vectors: plain italic in an abstract space, bold for coordinate vectors in \( F^n \) | @def-vectors-scalars |
+| \( \elem{0} \), \( \cvec{0} \), \( \cvec{1} \) | the zero vector, plain in an abstract space and bold in \( F^n \); the all-ones vector | @def-vectors-scalars, @def-stochastic-matrix |
 | \( \cvec{e}_1, \dots, \cvec{e}_n \) | the standard basis of \( F^n \) | @exm-standard-bases |
 | \( \E_{ij} \) | matrix unit: \( 1 \) in entry \( (i,j) \), zeros elsewhere | @exm-standard-bases |
 | \( \A, \B, \C \), \( a_{ij} \) | matrices, bold upright capitals; their entries, plain | @def-matrix |
@@ -305,7 +305,7 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 | Symbol | Meaning | Defined at |
 |:-----------|:------------------------------|:-------------|
 | \( \cA, \cB, \cC \) | affine spaces, plain calligraphic | @def-affine-space |
-| \( P, Q, R \), \( \overrightarrow{PQ} \), \( P + \elem{v} \) | points of an affine space, **not bold**; the vector between two points; translation of a point | @def-affine-space |
+| \( P, Q, R \), \( \overrightarrow{PQ} \), \( P + \elem{v} \) | points of an affine space, capital letters; the vector between two points; translation of a point | @def-affine-space |
 | \( \nA^n(F) \) | affine \( n \)-space: \( F^n \) with its origin forgotten | @def-affine-space |
 | \( \theta_O \) | the choice-of-origin bijection \( \cA \to V \), \( P \mapsto \overrightarrow{OP} \) | @prp-choice-of-origin |
 | \( \vec f \), \( \widehat f \) | linear part of an affine map; its block matrix, homogenizing coordinate **last** | @thm-affine-map-is-linear-plus-translation, @prp-affine-map-block-matrix |
@@ -384,7 +384,7 @@ Twenty-four chapters do not have twenty-four alphabets. Several letters carry mo
 | \( \E \), \( E \) | the perturbation in \( \A + \E \); a matrix unit \( \E_{ij} \) (@exm-standard-bases); an elementary matrix (@def-elementary-matrix); an eigenspace \( E_\lambda(T) \) (@def-eigenspace); the Euclidean group \( \operatorname{E}(n) \) (@def-euclidean-motion) | subscripts again: two indices give a matrix unit, an eigenvalue gives an eigenspace, a bare \( \E \) is the perturbation |
 | \( \D \), \( D \) | a diagonal matrix (@def-diagonal-matrix); the elementary scaling \( \D_i(c) \) (@def-elementary-matrix); the twiddle matrix \( \D_m \) (@def-butterfly-and-twiddle); the degree matrix in \( \L = \D - \A \) (@def-graph-laplacian); a Gershgorin disc \( D_i(\A) \) (@def-gershgorin-discs); density matrices \( \cD_n \) (@def-density-matrix) | the Gershgorin disc is plain italic, since the bold letter is a diagonal matrix |
 | \( \M \), \( M \) | a block matrix, as in the Schur complement \( \M/\A \) (@def-schur-complement); the mass matrix (@def-mass-spring-system); the plane reflection \( \M_\theta \) (@thm-orthogonal-2x2); a minor \( M_{ij} \) (@def-minor-cofactor); the space \( M_n(F) \) (@def-matrix); an M-matrix (@def-m-matrix) | plain italic with two indices is a minor; \( M_n(F) \) always carries its size and field |
-| \( u \) | the unit roundoff (@def-floating-point-model); bold \( \cvec{u} \) is a vector | the typeface; Chapter 24 §01 warns about the pair |
+| \( u \) | the unit roundoff (@def-floating-point-model); bold \( \cvec{u} \) is a coordinate vector | the typeface; Chapter 24 §01 warns about the pair |
 | \( h \) | the period of an irreducible non-negative matrix (@def-period); a support function \( h_K \) (@def-support-function); a mesh width in Chapter 19 §09 | the support function always carries its convex set |
 | **simple** | a simple algebra (@def-simple-algebra); a simple \( A \)-space (@def-simple-module); a simple eigenvalue, of multiplicity one (@def-eigenvalue-condition-number); a simple tensor (@def-tensor-notation) | what the word is applied to |
 | **equivalent** | equivalent matrices \( \B = \Q\A\P \) (@def-equivalent-matrices); equivalence over \( F[x] \) (@def-polynomial-matrix-equivalence); equivalent norms (@def-equivalent-norms); equivalent representations (@def-equivalent-representations); affine equivalence of quadrics (@def-affine-equivalence) | the objects being compared |
