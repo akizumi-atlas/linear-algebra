@@ -23,7 +23,7 @@ One more ingredient is needed before the recursion can run: after cutting \( V \
 ::: {#thm-simultaneous-unitary-diagonalization}
 [One Orthonormal Eigenbasis for a Commuting Family]
 
-Let \( V \neq \{\0\} \) be a finite-dimensional **complex** inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family of **normal** operators. Then \( V \) has an orthonormal basis \( \cB \) each of whose vectors is an eigenvector of every \( T \in \cF \); equivalently, \( \mtx{T}{\cB}{\cB} \) is diagonal for every \( T \in \cF \).
+Let \( V \neq \{\elem{0}\} \) be a finite-dimensional **complex** inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family of **normal** operators. Then \( V \) has an orthonormal basis \( \cB \) each of whose vectors is an eigenvector of every \( T \in \cF \); equivalently, \( \mtx{T}{\cB}{\cB} \) is diagonal for every \( T \in \cF \).
 
 Conversely, if some orthonormal basis \( \cB \) makes every \( \mtx{T}{\cB}{\cB} \) diagonal, then \( \cF \) is commuting and every member of \( \cF \) is normal.
 :::
@@ -35,15 +35,15 @@ Induction on \( \dim V \), with the two cases that every such induction has. If 
 ::: {.proof}
 Induction on \( n = \dim V \ge 1 \).
 
-If \( n = 1 \), any unit vector \( \v \) of \( V \) is a basis, and \( T\v \in V = \Span(\v) \) makes \( \v \) an eigenvector of every \( T \in \Lin{V} \).
+If \( n = 1 \), any unit vector \( \elem{v} \) of \( V \) is a basis, and \( T\elem{v} \in V = \Span(\elem{v}) \) makes \( \elem{v} \) an eigenvector of every \( T \in \Lin{V} \).
 
 Let \( n \ge 2 \) and assume the theorem for all complex inner product spaces of dimension less than \( n \).
 
 **Case 1: every \( T \in \cF \) is a scalar multiple of \( \id_V \).** Then every non-zero vector is an eigenvector of every \( T \in \cF \), and \( V \) has an orthonormal basis by @thm-gram-schmidt.
 
-**Case 2: some \( T_0 \in \cF \) is not a scalar multiple of \( \id_V \).** Since \( T_0 \) is normal, @thm-spectral-complex gives an orthonormal basis \( \cC = (\c_1, \dots, \c_n) \) of \( V \) with \( T_0\c_j = \mu_j\c_j \). Let \( \lambda_1, \dots, \lambda_k \) be the distinct values among \( \mu_1, \dots, \mu_n \), and put
+**Case 2: some \( T_0 \in \cF \) is not a scalar multiple of \( \id_V \).** Since \( T_0 \) is normal, @thm-spectral-complex gives an orthonormal basis \( \cC = (\elem{c}_1, \dots, \elem{c}_n) \) of \( V \) with \( T_0\elem{c}_j = \mu_j\elem{c}_j \). Let \( \lambda_1, \dots, \lambda_k \) be the distinct values among \( \mu_1, \dots, \mu_n \), and put
 \[
-V_i = \Span\{\c_j : \mu_j = \lambda_i\}, \qquad i = 1, \dots, k .
+V_i = \Span\{\elem{c}_j : \mu_j = \lambda_i\}, \qquad i = 1, \dots, k .
 \]
 The \( V_i \) are spanned by disjoint sub-lists of an orthonormal basis, so they are pairwise orthogonal, \( V = V_1 \oplus \cdots \oplus V_k \), and \( \dim V_1 + \cdots + \dim V_k = n \).
 
@@ -51,7 +51,7 @@ The \( V_i \) are spanned by disjoint sub-lists of an orthonormal basis, so they
 \( V_i = E_{\lambda_i}(T_0) \) for each \( i \).
 
 ::: {.proof}
-The inclusion \( V_i \subseteq E_{\lambda_i}(T_0) \) holds because every spanning vector \( \c_j \) of \( V_i \) satisfies \( T_0\c_j = \lambda_i\c_j \). Conversely let \( \v \in E_{\lambda_i}(T_0) \) and write \( \v = \v_1 + \cdots + \v_k \) with \( \v_j \in V_j \). Applying \( T_0 \), which acts as \( \lambda_j \) on \( V_j \), gives \( \sum_j \lambda_j\v_j = T_0\v = \lambda_i\v = \sum_j \lambda_i\v_j \), so \( \sum_j (\lambda_j - \lambda_i)\v_j = \0 \). The sum being direct, each term vanishes, and \( \lambda_j \neq \lambda_i \) for \( j \neq i \) forces \( \v_j = \0 \). Hence \( \v = \v_i \in V_i \).
+The inclusion \( V_i \subseteq E_{\lambda_i}(T_0) \) holds because every spanning vector \( \elem{c}_j \) of \( V_i \) satisfies \( T_0\elem{c}_j = \lambda_i\elem{c}_j \). Conversely let \( \elem{v} \in E_{\lambda_i}(T_0) \) and write \( \elem{v} = \elem{v}_1 + \cdots + \elem{v}_k \) with \( \elem{v}_j \in V_j \). Applying \( T_0 \), which acts as \( \lambda_j \) on \( V_j \), gives \( \sum_j \lambda_j\elem{v}_j = T_0\elem{v} = \lambda_i\elem{v} = \sum_j \lambda_i\elem{v}_j \), so \( \sum_j (\lambda_j - \lambda_i)\elem{v}_j = \elem{0} \). The sum being direct, each term vanishes, and \( \lambda_j \neq \lambda_i \) for \( j \neq i \) forces \( \elem{v}_j = \elem{0} \). Hence \( \elem{v} = \elem{v}_i \in V_i \).
 :::
 :::
 
@@ -63,7 +63,7 @@ Fix \( i \) and let \( S \in \cF \). By @thm-commuting-preserves-eigenspaces, \(
 \]
 is commuting, since \( (S|_{V_i})(T|_{V_i}) = (ST)|_{V_i} = (TS)|_{V_i} = (T|_{V_i})(S|_{V_i}) \) for \( S, T \in \cF \), all four restrictions being defined because \( V_i \) is invariant.
 
-By the inductive hypothesis applied to \( V_i \neq \{\0\} \) and \( \cF_i \), there is an orthonormal basis \( \cB_i \) of \( V_i \) whose vectors are eigenvectors of every \( S|_{V_i} \); such a vector \( \v \in V_i \) satisfies \( S\v = (S|_{V_i})\v = \mu\v \), so it is an eigenvector of \( S \) itself. Let \( \cB \) be the concatenation \( \cB_1, \dots, \cB_k \). It is orthonormal, because each \( \cB_i \) is and because \( V_i \perp V_j \) for \( i \neq j \), and it has \( \sum_i \dim V_i = n \) vectors, so it is an orthonormal basis of \( V \) (@thm-orthogonal-independent and @thm-right-size-basis). Every vector of \( \cB \) is an eigenvector of every \( T \in \cF \). This completes the induction.
+By the inductive hypothesis applied to \( V_i \neq \{\elem{0}\} \) and \( \cF_i \), there is an orthonormal basis \( \cB_i \) of \( V_i \) whose vectors are eigenvectors of every \( S|_{V_i} \); such a vector \( \elem{v} \in V_i \) satisfies \( S\elem{v} = (S|_{V_i})\elem{v} = \mu\elem{v} \), so it is an eigenvector of \( S \) itself. Let \( \cB \) be the concatenation \( \cB_1, \dots, \cB_k \). It is orthonormal, because each \( \cB_i \) is and because \( V_i \perp V_j \) for \( i \neq j \), and it has \( \sum_i \dim V_i = n \) vectors, so it is an orthonormal basis of \( V \) (@thm-orthogonal-independent and @thm-right-size-basis). Every vector of \( \cB \) is an eigenvector of every \( T \in \cF \). This completes the induction.
 
 For the converse, suppose every \( \mtx{T}{\cB}{\cB} \) is diagonal with \( \cB \) orthonormal. Diagonal matrices commute, so \( \mtx{ST}{\cB}{\cB} = \mtx{TS}{\cB}{\cB} \) and hence \( ST = TS \) (@thm-linear-maps-isomorphic-to-matrices). And \( \mtx{T^{*}}{\cB}{\cB} = (\mtx{T}{\cB}{\cB})^{*} \) by @thm-matrix-of-adjoint is diagonal as well, so \( \mtx{T^{*}T}{\cB}{\cB} \) and \( \mtx{TT^{*}}{\cB}{\cB} \) are products of diagonal matrices in the two orders, hence equal; so \( T \) is normal. This proves the theorem.
 :::
@@ -111,7 +111,7 @@ Check that \( \A\B = \B\A \) and find \( \Q \in \Orth(3) \) with \( \Q\tp\A\Q \)
 \]
 Both matrices are symmetric, so @cor-simultaneous-orthogonal-real applies.
 
-*Diagonalize \( \A \).* Each row of \( \A \) sums to \( 2 \), so \( \A(1,1,1) = (2,2,2) \) and \( 2 \) is an eigenvalue with eigenvector \( (1,1,1) \). Also \( \A = \1\1\tp - \I_3 \), where \( \1 = (1,1,1) \); any \( \v \) with \( \1\tp\v = 0 \), that is with \( v_1 + v_2 + v_3 = 0 \), satisfies \( \A\v = -\v \). So \( E_2(\A) = \Span((1,1,1)) \) and \( E_{-1}(\A) \) is the plane \( v_1 + v_2 + v_3 = 0 \), and these account for all of \( \nR^3 \).
+*Diagonalize \( \A \).* Each row of \( \A \) sums to \( 2 \), so \( \A(1,1,1) = (2,2,2) \) and \( 2 \) is an eigenvalue with eigenvector \( (1,1,1) \). Also \( \A = \cvec{1}\cvec{1}\tp - \I_3 \), where \( \cvec{1} = (1,1,1) \); any \( \cvec{v} \) with \( \cvec{1}\tp\cvec{v} = 0 \), that is with \( v_1 + v_2 + v_3 = 0 \), satisfies \( \A\cvec{v} = -\cvec{v} \). So \( E_2(\A) = \Span((1,1,1)) \) and \( E_{-1}(\A) \) is the plane \( v_1 + v_2 + v_3 = 0 \), and these account for all of \( \nR^3 \).
 
 *The one-dimensional eigenspace.* By @thm-commuting-preserves-eigenspaces the line \( E_2(\A) \) is \( \B \)-invariant, so its spanning vector must already be an eigenvector of \( \B \). Indeed \( \B(1,1,1) = (2,2,2) \).
 
@@ -135,7 +135,7 @@ the diagonal entries being the eigenvalues found above, column by column. Neithe
 ::: {.warning}
 **Neither hypothesis can be dropped.**
 
-*Commuting is not enough.* The matrices \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) and \( \B = \begin{pmatrix} 1 & 3 \\ 0 & 4 \end{pmatrix} \) satisfy \( \A\B = \begin{pmatrix} 1 & 7 \\ 0 & 8 \end{pmatrix} = \B\A \), and each is diagonalizable, having two distinct eigenvalues. They even share the eigenbasis \( \e_1, (1,1) \): \( \A(1,1) = 2(1,1) \) and \( \B(1,1) = 4(1,1) \). But that basis is not orthogonal, and no orthonormal one exists, because an orthonormal eigenbasis would make \( \A \) normal (@cor-spectral-complex-matrix), whereas
+*Commuting is not enough.* The matrices \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) and \( \B = \begin{pmatrix} 1 & 3 \\ 0 & 4 \end{pmatrix} \) satisfy \( \A\B = \begin{pmatrix} 1 & 7 \\ 0 & 8 \end{pmatrix} = \B\A \), and each is diagonalizable, having two distinct eigenvalues. They even share the eigenbasis \( \cvec{e}_1, (1,1) \): \( \A(1,1) = 2(1,1) \) and \( \B(1,1) = 4(1,1) \). But that basis is not orthogonal, and no orthonormal one exists, because an orthonormal eigenbasis would make \( \A \) normal (@cor-spectral-complex-matrix), whereas
 \[
 \A^{*}\A = \begin{pmatrix} 1 & 1 \\ 1 & 5 \end{pmatrix} \neq \begin{pmatrix} 2 & 2 \\ 2 & 4 \end{pmatrix} = \A\A^{*} .
 \]
@@ -144,7 +144,7 @@ the diagonal entries being the eigenvalues found above, column by column. Neithe
 \[
 \X\Z = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \neq \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = \Z\X .
 \]
-In fact they share no eigenvector at all: the eigenvectors of \( \Z \) are the multiples of \( \e_1 \) and of \( \e_2 \), and \( \X\e_1 = \e_2 \) is a multiple of neither.
+In fact they share no eigenvector at all: the eigenvectors of \( \Z \) are the multiples of \( \cvec{e}_1 \) and of \( \cvec{e}_2 \), and \( \X\cvec{e}_1 = \cvec{e}_2 \) is a multiple of neither.
 :::
 
 ## Sums and products stay normal
@@ -158,7 +158,7 @@ Let \( V \) be a finite-dimensional complex inner product space and let \( S, T 
 :::
 
 ::: {.proof}
-If \( V = \{\0\} \) there is nothing to prove. Otherwise apply @thm-simultaneous-unitary-diagonalization to the family \( \{S, T\} \): there is an orthonormal basis \( \cB \) with \( \mtx{S}{\cB}{\cB} = \D \) and \( \mtx{T}{\cB}{\cB} = \D' \) both diagonal. Then \( \mtx{S+T}{\cB}{\cB} = \D + \D' \) and \( \mtx{ST}{\cB}{\cB} = \D\D' \) are diagonal, so every vector of \( \cB \) is an eigenvector of both operators, and both are normal by @thm-spectral-complex.
+If \( V = \{\elem{0}\} \) there is nothing to prove. Otherwise apply @thm-simultaneous-unitary-diagonalization to the family \( \{S, T\} \): there is an orthonormal basis \( \cB \) with \( \mtx{S}{\cB}{\cB} = \D \) and \( \mtx{T}{\cB}{\cB} = \D' \) both diagonal. Then \( \mtx{S+T}{\cB}{\cB} = \D + \D' \) and \( \mtx{ST}{\cB}{\cB} = \D\D' \) are diagonal, so every vector of \( \cB \) is an eigenvector of both operators, and both are normal by @thm-spectral-complex.
 :::
 
 ::: {.remark}
@@ -186,26 +186,26 @@ If we ask only for triangular matrices, normality may be dropped entirely. Chapt
 ::: {#thm-simultaneous-unitary-triangularization}
 [Simultaneous Unitary Triangularization]
 
-Let \( V \neq \{\0\} \) be a finite-dimensional complex inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family. Then there is an orthonormal basis \( \cB \) of \( V \) such that \( \mtx{T}{\cB}{\cB} \) is upper triangular for **every** \( T \in \cF \). In particular, if \( \A_1, \dots, \A_r \in M_n(\nC) \) commute pairwise, there is \( \U \in \Unit(n) \) with every \( \U^{*}\A_i\U \) upper triangular.
+Let \( V \neq \{\elem{0}\} \) be a finite-dimensional complex inner product space and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family. Then there is an orthonormal basis \( \cB \) of \( V \) such that \( \mtx{T}{\cB}{\cB} \) is upper triangular for **every** \( T \in \cF \). In particular, if \( \A_1, \dots, \A_r \in M_n(\nC) \) commute pairwise, there is \( \U \in \Unit(n) \) with every \( \U^{*}\A_i\U \) upper triangular.
 :::
 
 ::: {.idea}
-The same swap that proves Schur's theorem (@thm-schur-triangularization). A common eigenvector \( \v \) of \( \cF \) gives an invariant line, but \( \Span(\v)^{\perp} \) need not be invariant, so the recursion has nowhere to go. Take instead a common eigenvector \( \u \) of the **adjoints** \( T^{*} \): they commute too, and \( \Span(\u)^{\perp} \) *is* invariant under every \( T \in \cF \). Recurse there, and put \( \u \) at the **end** of the basis, where an upper triangular matrix allows an arbitrary column.
+The same swap that proves Schur's theorem (@thm-schur-triangularization). A common eigenvector \( \elem{v} \) of \( \cF \) gives an invariant line, but \( \Span(\elem{v})^{\perp} \) need not be invariant, so the recursion has nowhere to go. Take instead a common eigenvector \( \elem{u} \) of the **adjoints** \( T^{*} \): they commute too, and \( \Span(\elem{u})^{\perp} \) *is* invariant under every \( T \in \cF \). Recurse there, and put \( \elem{u} \) at the **end** of the basis, where an upper triangular matrix allows an arbitrary column.
 :::
 
 ::: {.proof}
 Induction on \( n = \dim V \ge 1 \). For \( n = 1 \) every \( 1 \times 1 \) matrix is upper triangular, and a unit vector is an orthonormal basis.
 
-Let \( n \ge 2 \) and assume the theorem in dimension \( n - 1 \). The family \( \cF^{*} = \{T^{*} : T \in \cF\} \) is commuting: for \( S, T \in \cF \), \( S^{*}T^{*} = (TS)^{*} = (ST)^{*} = T^{*}S^{*} \) by @thm-adjoint-properties. Since \( V \) is a complex space, @thm-commuting-common-eigenvector provides \( \u \neq \0 \) with \( T^{*}\u = \nu_T\u \) for every \( T \in \cF \); dividing by \( \norm{\u} \), take \( \norm{\u} = 1 \).
+Let \( n \ge 2 \) and assume the theorem in dimension \( n - 1 \). The family \( \cF^{*} = \{T^{*} : T \in \cF\} \) is commuting: for \( S, T \in \cF \), \( S^{*}T^{*} = (TS)^{*} = (ST)^{*} = T^{*}S^{*} \) by @thm-adjoint-properties. Since \( V \) is a complex space, @thm-commuting-common-eigenvector provides \( \elem{u} \neq \elem{0} \) with \( T^{*}\elem{u} = \nu_T\elem{u} \) for every \( T \in \cF \); dividing by \( \norm{\elem{u}} \), take \( \norm{\elem{u}} = 1 \).
 
-Put \( W = \Span(\u) \) and \( U = W^{\perp} \), of dimension \( n - 1 \) by @thm-orthogonal-decomposition (c). For each \( T \in \cF \) the line \( W \) is \( T^{*} \)-invariant, since \( T^{*}\u = \nu_T\u \), so \( U \) is \( T \)-invariant by @lem-adjoint-eigenline-complement. The family \( \{T|_U : T \in \cF\} \) is commuting, by the same computation on restrictions as in the proof of @thm-simultaneous-unitary-diagonalization. By the inductive hypothesis there is an orthonormal basis \( \cB_U = (\v_1, \dots, \v_{n-1}) \) of \( U \) such that \( \mtx{T|_U}{\cB_U}{\cB_U} \) is upper triangular for every \( T \in \cF \).
+Put \( W = \Span(\elem{u}) \) and \( U = W^{\perp} \), of dimension \( n - 1 \) by @thm-orthogonal-decomposition (c). For each \( T \in \cF \) the line \( W \) is \( T^{*} \)-invariant, since \( T^{*}\elem{u} = \nu_T\elem{u} \), so \( U \) is \( T \)-invariant by @lem-adjoint-eigenline-complement. The family \( \{T|_U : T \in \cF\} \) is commuting, by the same computation on restrictions as in the proof of @thm-simultaneous-unitary-diagonalization. By the inductive hypothesis there is an orthonormal basis \( \cB_U = (\elem{v}_1, \dots, \elem{v}_{n-1}) \) of \( U \) such that \( \mtx{T|_U}{\cB_U}{\cB_U} \) is upper triangular for every \( T \in \cF \).
 
-Let \( \cB = (\v_1, \dots, \v_{n-1}, \u) \). It is orthonormal, since \( \u \) is a unit vector orthogonal to \( U \), and it has \( n \) vectors, so it is an orthonormal basis of \( V \). Fix \( T \in \cF \). For \( j \le n-1 \), \( T\v_j = T|_U\v_j \in \Span(\v_1, \dots, \v_j) \), because \( \mtx{T|_U}{\cB_U}{\cB_U} \) is upper triangular; so the \( j \)-th column of \( \mtx{T}{\cB}{\cB} \) has zeros below row \( j \). The last column is unconstrained, and an upper triangular matrix permits any entries there. Hence \( \mtx{T}{\cB}{\cB} \) is upper triangular, which completes the induction.
+Let \( \cB = (\elem{v}_1, \dots, \elem{v}_{n-1}, \elem{u}) \). It is orthonormal, since \( \elem{u} \) is a unit vector orthogonal to \( U \), and it has \( n \) vectors, so it is an orthonormal basis of \( V \). Fix \( T \in \cF \). For \( j \le n-1 \), \( T\elem{v}_j = T|_U\elem{v}_j \in \Span(\elem{v}_1, \dots, \elem{v}_j) \), because \( \mtx{T|_U}{\cB_U}{\cB_U} \) is upper triangular; so the \( j \)-th column of \( \mtx{T}{\cB}{\cB} \) has zeros below row \( j \). The last column is unconstrained, and an upper triangular matrix permits any entries there. Hence \( \mtx{T}{\cB}{\cB} \) is upper triangular, which completes the induction.
 
 For the matrix statement, apply this to the operators \( T_{\A_i} \) on \( \nC^n \) and let \( \U \) have the vectors of \( \cB \) as columns, as in @cor-simultaneous-unitary-matrix.
 :::
 
-The order matters: the common eigenvector of the adjoints goes last, and the triangular shape is built from the bottom right corner upward. Running the same recursion with a common eigenvector of \( \cF \) itself and putting it first would work only if \( \Span(\v)^{\perp} \) were invariant, which is the extra fact that normality supplies and a bare commuting family does not.
+The order matters: the common eigenvector of the adjoints goes last, and the triangular shape is built from the bottom right corner upward. Running the same recursion with a common eigenvector of \( \cF \) itself and putting it first would work only if \( \Span(\elem{v})^{\perp} \) were invariant, which is the extra fact that normality supplies and a bare commuting family does not.
 
 ## Exercises
 
@@ -225,11 +225,11 @@ The order matters: the common eigenvector of the adjoints goes last, and the tri
 :::
 
 ::: {.solution}
-(a) Let \( V \neq \{\0\} \) be a finite-dimensional **complex** inner product space and \( \cF \subseteq \Lin{V} \) a **non-empty** family of **normal** operators that **commute pairwise**. Then \( V \) has an orthonormal basis of common eigenvectors.
+(a) Let \( V \neq \{\elem{0}\} \) be a finite-dimensional **complex** inner product space and \( \cF \subseteq \Lin{V} \) a **non-empty** family of **normal** operators that **commute pairwise**. Then \( V \) has an orthonormal basis of common eigenvectors.
 
 (b) @thm-commuting-preserves-eigenspaces: if \( ST = TS \), then \( E_\lambda(T) \) is \( S \)-invariant. The only hypothesis is that the two operators commute.
 
-(c) @prp-normal-invariant-reducing: in an orthonormal basis adapted to \( U \) the matrix of a normal \( T \) is \( \A = \begin{pmatrix} \B & \C \\ \0 & \D \end{pmatrix} \), and comparing the traces of the \( (1,1) \) blocks of \( \A^{*}\A \) and \( \A\A^{*} \) forces \( \C = \0 \); the matrix is then block diagonal and its first block is normal. For a subspace that is not invariant the zero block below is absent and the argument collapses: the Section 3 warning compresses the \( 3 \times 3 \) cyclic shift to \( \Span(\e_1, \e_2) \) and gets a non-normal \( 2 \times 2 \) matrix.
+(c) @prp-normal-invariant-reducing: in an orthonormal basis adapted to \( U \) the matrix of a normal \( T \) is \( \A = \begin{pmatrix} \B & \C \\ \O & \D \end{pmatrix} \), and comparing the traces of the \( (1,1) \) blocks of \( \A^{*}\A \) and \( \A\A^{*} \) forces \( \C = \O \); the matrix is then block diagonal and its first block is normal. For a subspace that is not invariant the zero block below is absent and the argument collapses: the Section 3 warning compresses the \( 3 \times 3 \) cyclic shift to \( \Span(\cvec{e}_1, \cvec{e}_2) \) and gets a non-normal \( 2 \times 2 \) matrix.
 
 (d) False. \( \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) and \( \begin{pmatrix} 1 & 3 \\ 0 & 4 \end{pmatrix} \) commute and are diagonalizable, but the first is not normal, so it has no orthonormal eigenbasis at all (@cor-spectral-complex-matrix). Simultaneous diagonalization by an invertible matrix is all that Chapter 9 promises (@thm-simultaneous-diagonalization).
 
@@ -258,16 +258,16 @@ Let
 :::
 
 ::: {.solution}
-(a) Both are equal to their transposes by inspection. Each row of \( \B \) sums to \( 0 \) and each column too, so \( \1\1\tp\B = \0 = \B\1\1\tp \) where \( \1 = (1,1,1) \). Since \( \A = \1\1\tp + \I_3 \), we get \( \A\B = \B = \B\A \). (Direct multiplication confirms \( \A\B = \B \).)
+(a) Both are equal to their transposes by inspection. Each row of \( \B \) sums to \( 0 \) and each column too, so \( \cvec{1}\cvec{1}\tp\B = \O = \B\cvec{1}\cvec{1}\tp \) where \( \cvec{1} = (1,1,1) \). Since \( \A = \cvec{1}\cvec{1}\tp + \I_3 \), we get \( \A\B = \B = \B\A \). (Direct multiplication confirms \( \A\B = \B \).)
 
-(b) The eigenvectors of \( \A = \1\1\tp + \I_3 \) are \( \1 \), with \( \A\1 = 3\1 + \1 = 4\1 \), and every \( \v \) with \( v_1 + v_2 + v_3 = 0 \), with \( \A\v = \v \). Inside that plane we search with \( \B \):
+(b) The eigenvectors of \( \A = \cvec{1}\cvec{1}\tp + \I_3 \) are \( \cvec{1} \), with \( \A\cvec{1} = 3\cvec{1} + \cvec{1} = 4\cvec{1} \), and every \( \cvec{v} \) with \( v_1 + v_2 + v_3 = 0 \), with \( \A\cvec{v} = \cvec{v} \). Inside that plane we search with \( \B \):
 \[
 \begin{aligned}
 \B(1,-1,0) &= (2,-2,0) = 2(1,-1,0), \\
 \B(1,1,-2) &= (6,6,-12) = 6(1,1,-2),
 \end{aligned}
 \]
-and both vectors have coordinate sum \( 0 \). Also \( \B\1 = \0 \). The three vectors \( \1 \), \( (1,-1,0) \), \( (1,1,-2) \) are pairwise orthogonal, as one checks from \( 1 - 1 + 0 = 0 \), \( 1 + 1 - 2 = 0 \) and \( 1 - 1 + 0 = 0 \). Normalizing,
+and both vectors have coordinate sum \( 0 \). Also \( \B\cvec{1} = \cvec{0} \). The three vectors \( \cvec{1} \), \( (1,-1,0) \), \( (1,1,-2) \) are pairwise orthogonal, as one checks from \( 1 - 1 + 0 = 0 \), \( 1 + 1 - 2 = 0 \) and \( 1 - 1 + 0 = 0 \). Normalizing,
 \[
 \Q = \begin{pmatrix}
  1/\sqrt3 & 1/\sqrt2 & 1/\sqrt6 \\
@@ -290,7 +290,7 @@ and \( \Q\tp\A\Q = \diag(4, 1, 1) \), \( \Q\tp\B\Q = \diag(0, 2, 6) \).
 :::
 
 ::: {.solution}
-(a) The common eigenvectors are \( \e_1 \) (eigenvalues \( 1 \) and \( 1 \)) and \( (1,1) \) (eigenvalues \( 2 \) and \( 4 \)): \( \A(1,1) = (2,2) \) and \( \B(1,1) = (4,4) \). So \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) works, with \( \P^{-1}\A\P = \diag(1,2) \) and \( \P^{-1}\B\P = \diag(1,4) \). If a unitary \( \P \) did the same, then \( \A = \P\D\P^{*} \) with \( \D \) diagonal would be normal by @cor-spectral-complex-matrix; but \( \A^{*}\A = \begin{pmatrix} 1&1\\1&5 \end{pmatrix} \) and \( \A\A^{*} = \begin{pmatrix} 2&2\\2&4 \end{pmatrix} \) differ in every entry.
+(a) The common eigenvectors are \( \cvec{e}_1 \) (eigenvalues \( 1 \) and \( 1 \)) and \( (1,1) \) (eigenvalues \( 2 \) and \( 4 \)): \( \A(1,1) = (2,2) \) and \( \B(1,1) = (4,4) \). So \( \P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) works, with \( \P^{-1}\A\P = \diag(1,2) \) and \( \P^{-1}\B\P = \diag(1,4) \). If a unitary \( \P \) did the same, then \( \A = \P\D\P^{*} \) with \( \D \) diagonal would be normal by @cor-spectral-complex-matrix; but \( \A^{*}\A = \begin{pmatrix} 1&1\\1&5 \end{pmatrix} \) and \( \A\A^{*} = \begin{pmatrix} 2&2\\2&4 \end{pmatrix} \) differ in every entry.
 
 (b) \( \X \) has eigenvectors \( (1,1) \) and \( (1,-1) \) for the eigenvalues \( 1 \) and \( -1 \), so \( \Q_1 = \tfrac1{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \) gives \( \Q_1\tp\X\Q_1 = \diag(1,-1) \). \( \Z \) is already diagonal, so \( \Q_2 = \I_2 \). No single invertible \( \P \) diagonalizes both: if it did, then \( \P^{-1}\X\P \) and \( \P^{-1}\Z\P \) would be diagonal, hence commuting, and multiplying by \( \P \) and \( \P^{-1} \) would give \( \X\Z = \Z\X \). But \( \X\Z = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) and \( \Z\X = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \).
 :::
@@ -310,7 +310,7 @@ Let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) and \( \B = \begin{p
 ::: {.solution}
 (a) \( \A\B = \begin{pmatrix} 2 & 5 \\ 0 & 2 \end{pmatrix} = \B\A \).
 
-(b) No. If one basis made both diagonal, then \( \A \) alone would be diagonalizable; but \( p_{\A} = (x-1)^2 \) and \( \A - \I_2 = \begin{pmatrix} 0&1\\0&0 \end{pmatrix} \neq \0 \), so \( \A \) has the single eigenvalue \( 1 \) with a one-dimensional eigenspace, and is not diagonalizable. This is the hypothesis that @thm-simultaneous-diagonalization needs and that commuting does not supply.
+(b) No. If one basis made both diagonal, then \( \A \) alone would be diagonalizable; but \( p_{\A} = (x-1)^2 \) and \( \A - \I_2 = \begin{pmatrix} 0&1\\0&0 \end{pmatrix} \neq \O \), so \( \A \) has the single eigenvalue \( 1 \) with a one-dimensional eigenspace, and is not diagonalizable. This is the hypothesis that @thm-simultaneous-diagonalization needs and that commuting does not supply.
 
 (c) \( \U = \I_2 \): both matrices are already upper triangular in the standard basis, which is orthonormal. The content of the theorem is that such a basis always exists, not that it is hard to find in this example.
 :::
@@ -352,7 +352,7 @@ which differ. Here it is \( T \), not \( S \), that fails to be normal, and that
 ::: {#exr-commuting-normal-families-c2}
 [C2: A commuting family of orthogonal projections]
 
-Let \( V \neq \{\0\} \) be a finite-dimensional inner product space over \( F = \nR \) or \( \nC \), and let \( P_1, \dots, P_r \in \Lin{V} \) be the orthogonal projections onto subspaces \( U_1, \dots, U_r \), pairwise commuting.
+Let \( V \neq \{\elem{0}\} \) be a finite-dimensional inner product space over \( F = \nR \) or \( \nC \), and let \( P_1, \dots, P_r \in \Lin{V} \) be the orthogonal projections onto subspaces \( U_1, \dots, U_r \), pairwise commuting.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that there is an orthonormal basis \( \cB \) of \( V \) such that every vector of \( \cB \) lies in \( U_i \) or in \( U_i^{\perp} \), for every \( i \).
@@ -364,9 +364,9 @@ Let \( V \neq \{\0\} \) be a finite-dimensional inner product space over \( F = 
 :::
 
 ::: {.solution}
-(a) Each \( P_i \) is self-adjoint, by @exm-adjoint-matrix-maps (d). Over \( \nR \), @cor-simultaneous-orthogonal-real applies directly to the commuting family \( \{P_1, \dots, P_r\} \); over \( \nC \) a self-adjoint operator is normal, since \( P^{*}P = P^2 = PP^{*} \), so @thm-simultaneous-unitary-diagonalization applies. Either way there is an orthonormal basis \( \cB \) of common eigenvectors. Let \( \v \in \cB \) and fix \( i \). If \( P_i\v = \mu\v \), then \( \mu^2\v = P_i^2\v = P_i\v = \mu\v \), so \( \mu \in \{0, 1\} \), since \( \v \neq \0 \). If \( \mu = 1 \) then \( \v = P_i\v \in \im P_i = U_i \); if \( \mu = 0 \) then \( \v \in \ker P_i = U_i^{\perp} \) (@def-orthogonal-projection).
+(a) Each \( P_i \) is self-adjoint, by @exm-adjoint-matrix-maps (d). Over \( \nR \), @cor-simultaneous-orthogonal-real applies directly to the commuting family \( \{P_1, \dots, P_r\} \); over \( \nC \) a self-adjoint operator is normal, since \( P^{*}P = P^2 = PP^{*} \), so @thm-simultaneous-unitary-diagonalization applies. Either way there is an orthonormal basis \( \cB \) of common eigenvectors. Let \( \elem{v} \in \cB \) and fix \( i \). If \( P_i\elem{v} = \mu\elem{v} \), then \( \mu^2\elem{v} = P_i^2\elem{v} = P_i\elem{v} = \mu\elem{v} \), so \( \mu \in \{0, 1\} \), since \( \elem{v} \neq \elem{0} \). If \( \mu = 1 \) then \( \elem{v} = P_i\elem{v} \in \im P_i = U_i \); if \( \mu = 0 \) then \( \elem{v} \in \ker P_i = U_i^{\perp} \) (@def-orthogonal-projection).
 
-(b) Write \( \cB = (\v_1, \dots, \v_n) \) and let \( W = U_i \cap U_j \). By (a) each \( \v_t \) satisfies \( P_i\v_t = a_t\v_t \) and \( P_j\v_t = b_t\v_t \) with \( a_t, b_t \in \{0,1\} \), so \( P_iP_j\v_t = a_tb_t\v_t \), which is \( \v_t \) when \( \v_t \in U_i \cap U_j \) and \( \0 \) otherwise. Let \( L = \Span\{\v_t : a_tb_t = 1\} \); then \( L \subseteq W \). Conversely, if \( \w \in W \), expand \( \w = \sum_t c_t\v_t \); applying \( P_i \) gives \( \w = \sum_t a_tc_t\v_t \), so \( c_t = a_tc_t \) and hence \( c_t = 0 \) whenever \( a_t = 0 \), and likewise for \( b_t \). So \( \w \in L \) and \( W = L \). Now \( P_iP_j \) fixes each \( \v_t \in L \) and kills the rest, and by @thm-projection-formula (a) with the orthonormal basis \( \{\v_t : a_tb_t = 1\} \) of \( W \), so does \( P_W \); two operators agreeing on a basis are equal, so \( P_iP_j = P_W \).
+(b) Write \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) and let \( W = U_i \cap U_j \). By (a) each \( \elem{v}_t \) satisfies \( P_i\elem{v}_t = a_t\elem{v}_t \) and \( P_j\elem{v}_t = b_t\elem{v}_t \) with \( a_t, b_t \in \{0,1\} \), so \( P_iP_j\elem{v}_t = a_tb_t\elem{v}_t \), which is \( \elem{v}_t \) when \( \elem{v}_t \in U_i \cap U_j \) and \( \elem{0} \) otherwise. Let \( L = \Span\{\elem{v}_t : a_tb_t = 1\} \); then \( L \subseteq W \). Conversely, if \( \elem{w} \in W \), expand \( \elem{w} = \sum_t c_t\elem{v}_t \); applying \( P_i \) gives \( \elem{w} = \sum_t a_tc_t\elem{v}_t \), so \( c_t = a_tc_t \) and hence \( c_t = 0 \) whenever \( a_t = 0 \), and likewise for \( b_t \). So \( \elem{w} \in L \) and \( W = L \). Now \( P_iP_j \) fixes each \( \elem{v}_t \in L \) and kills the rest, and by @thm-projection-formula (a) with the orthonormal basis \( \{\elem{v}_t : a_tb_t = 1\} \) of \( W \), so does \( P_W \); two operators agreeing on a basis are equal, so \( P_iP_j = P_W \).
 
 (c) Write \( Q = P_i + P_j \).
 
@@ -374,7 +374,7 @@ Let \( V \neq \{\0\} \) be a finite-dimensional inner product space over \( F = 
 \[
 P_i + P_j = Q^2 = P_i^2 + P_iP_j + P_jP_i + P_j^2 = P_i + P_j + 2P_iP_j ,
 \]
-using \( P_i^2 = P_i \), \( P_j^2 = P_j \) and \( P_jP_i = P_iP_j \). Hence \( 2P_iP_j = 0 \), so \( P_iP_j = 0 \). Now let \( \v \in U_j \); then \( P_i\v = P_i(P_j\v) = \0 \), so \( \v \in \ker P_i = U_i^{\perp} \). Therefore \( U_j \subseteq U_i^{\perp} \), which says \( U_i \perp U_j \).
+using \( P_i^2 = P_i \), \( P_j^2 = P_j \) and \( P_jP_i = P_iP_j \). Hence \( 2P_iP_j = 0 \), so \( P_iP_j = 0 \). Now let \( \elem{v} \in U_j \); then \( P_i\elem{v} = P_i(P_j\elem{v}) = \elem{0} \), so \( \elem{v} \in \ker P_i = U_i^{\perp} \). Therefore \( U_j \subseteq U_i^{\perp} \), which says \( U_i \perp U_j \).
 
-\( (\impby) \) Suppose \( U_i \perp U_j \), so \( U_j \subseteq U_i^{\perp} = \ker P_i \) and \( U_i \subseteq \ker P_j \). For \( \v \in U_i \) we get \( Q\v = \v + \0 = \v \), and symmetrically \( Q\v = \v \) for \( \v \in U_j \), so \( Q \) is the identity on \( U_i \oplus U_j \). For \( \v \in (U_i \oplus U_j)^{\perp} = U_i^{\perp} \cap U_j^{\perp} \) we get \( Q\v = \0 + \0 = \0 \). Since \( V = (U_i \oplus U_j) \oplus (U_i \oplus U_j)^{\perp} \) by @thm-orthogonal-decomposition (a), \( Q \) agrees with \( P_{U_i \oplus U_j} \) on both summands, hence everywhere. So \( P_i + P_j = P_{U_i \oplus U_j} \).
+\( (\impby) \) Suppose \( U_i \perp U_j \), so \( U_j \subseteq U_i^{\perp} = \ker P_i \) and \( U_i \subseteq \ker P_j \). For \( \elem{v} \in U_i \) we get \( Q\elem{v} = \elem{v} + \elem{0} = \elem{v} \), and symmetrically \( Q\elem{v} = \elem{v} \) for \( \elem{v} \in U_j \), so \( Q \) is the identity on \( U_i \oplus U_j \). For \( \elem{v} \in (U_i \oplus U_j)^{\perp} = U_i^{\perp} \cap U_j^{\perp} \) we get \( Q\elem{v} = \elem{0} + \elem{0} = \elem{0} \). Since \( V = (U_i \oplus U_j) \oplus (U_i \oplus U_j)^{\perp} \) by @thm-orthogonal-decomposition (a), \( Q \) agrees with \( P_{U_i \oplus U_j} \) on both summands, hence everywhere. So \( P_i + P_j = P_{U_i \oplus U_j} \).
 :::

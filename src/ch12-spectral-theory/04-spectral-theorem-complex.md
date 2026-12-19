@@ -80,13 +80,13 @@ Let \( V \) be a finite-dimensional inner product space over \( \nC \) and let \
 :::
 
 ::: {.proof}
-\( (\impby) \) Suppose \( \cB = (\e_1, \dots, \e_n) \) is an orthonormal basis with \( T\e_j = \lambda_j\e_j \) for each \( j \). Then \( \D \coloneqq \mtx{T}{\cB}{\cB} = \diag(\lambda_1, \dots, \lambda_n) \), and since \( \cB \) is orthonormal, \( \mtx{T^{*}}{\cB}{\cB} = \D^{*} = \diag(\conj{\lambda_1}, \dots, \conj{\lambda_n}) \) by @thm-matrix-of-adjoint. Both products are the same diagonal matrix:
+\( (\impby) \) Suppose \( \cB = (\elem{e}_1, \dots, \elem{e}_n) \) is an orthonormal basis with \( T\elem{e}_j = \lambda_j\elem{e}_j \) for each \( j \). Then \( \D \coloneqq \mtx{T}{\cB}{\cB} = \diag(\lambda_1, \dots, \lambda_n) \), and since \( \cB \) is orthonormal, \( \mtx{T^{*}}{\cB}{\cB} = \D^{*} = \diag(\conj{\lambda_1}, \dots, \conj{\lambda_n}) \) by @thm-matrix-of-adjoint. Both products are the same diagonal matrix:
 \[
 \D^{*}\D = \D\D^{*} = \diag\bigl(\lvert\lambda_1\rvert^2, \dots, \lvert\lambda_n\rvert^2\bigr) .
 \]
 Taking the matrix of an operator in a fixed basis turns composition into matrix multiplication and is injective (@thm-matrix-of-composition, @thm-linear-maps-isomorphic-to-matrices), so \( T^{*}T = TT^{*} \).
 
-\( (\imp) \) Suppose \( T \) is normal. By Schur's theorem (@thm-schur-triangularization) there is an orthonormal basis \( \cB = (\e_1, \dots, \e_n) \) of \( V \) in which \( \T \coloneqq \mtx{T}{\cB}{\cB} \) is upper triangular. Because \( \cB \) is orthonormal, @thm-matrix-of-adjoint gives \( \mtx{T^{*}}{\cB}{\cB} = \T^{*} \), so the equation \( T^{*}T = TT^{*} \) reads \( \T^{*}\T = \T\T^{*} \): the matrix \( \T \) is normal. By @lem-triangular-normal-diagonal, \( \T \) is diagonal, say \( \T = \diag(\lambda_1, \dots, \lambda_n) \). Reading off the \( j \)-th column (@def-matrix-of-linear-map), \( T\e_j = \lambda_j\e_j \), and \( \e_j \neq \0 \) because \( \norm{\e_j} = 1 \). So \( \cB \) is an orthonormal basis of eigenvectors of \( T \). This proves the theorem.
+\( (\imp) \) Suppose \( T \) is normal. By Schur's theorem (@thm-schur-triangularization) there is an orthonormal basis \( \cB = (\elem{e}_1, \dots, \elem{e}_n) \) of \( V \) in which \( \T \coloneqq \mtx{T}{\cB}{\cB} \) is upper triangular. Because \( \cB \) is orthonormal, @thm-matrix-of-adjoint gives \( \mtx{T^{*}}{\cB}{\cB} = \T^{*} \), so the equation \( T^{*}T = TT^{*} \) reads \( \T^{*}\T = \T\T^{*} \): the matrix \( \T \) is normal. By @lem-triangular-normal-diagonal, \( \T \) is diagonal, say \( \T = \diag(\lambda_1, \dots, \lambda_n) \). Reading off the \( j \)-th column (@def-matrix-of-linear-map), \( T\elem{e}_j = \lambda_j\elem{e}_j \), and \( \elem{e}_j \neq \elem{0} \) because \( \norm{\elem{e}_j} = 1 \). So \( \cB \) is an orthonormal basis of eigenvectors of \( T \). This proves the theorem.
 :::
 
 ::: {#cor-spectral-complex-matrix}
@@ -102,7 +102,7 @@ A matrix admitting such a factorization is called **unitarily diagonalizable**. 
 ::: {.proof}
 Apply @thm-spectral-complex to the operator \( T_{\A} \) on \( \nC^n \) with its standard inner product, for which the standard basis is orthonormal.
 
-\( (\imp) \) Let \( (\u_1, \dots, \u_n) \) be an orthonormal basis of eigenvectors, \( \A\u_j = \lambda_j\u_j \), and let \( \U \) be the matrix with these columns; it is unitary because its columns are orthonormal (@thm-isometry-characterizations (f)). Then \( \A\U \) has \( j \)-th column \( \lambda_j\u_j \), which is the \( j \)-th column of \( \U\D \) for \( \D = \diag(\lambda_1, \dots, \lambda_n) \). So \( \A\U = \U\D \) and \( \A = \U\D\U^{-1} = \U\D\U^{*} \).
+\( (\imp) \) Let \( (\cvec{u}_1, \dots, \cvec{u}_n) \) be an orthonormal basis of eigenvectors, \( \A\cvec{u}_j = \lambda_j\cvec{u}_j \), and let \( \U \) be the matrix with these columns; it is unitary because its columns are orthonormal (@thm-isometry-characterizations (f)). Then \( \A\U \) has \( j \)-th column \( \lambda_j\cvec{u}_j \), which is the \( j \)-th column of \( \U\D \) for \( \D = \diag(\lambda_1, \dots, \lambda_n) \). So \( \A\U = \U\D \) and \( \A = \U\D\U^{-1} = \U\D\U^{*} \).
 
 \( (\impby) \) If \( \A = \U\D\U^{*} \) then \( \A^{*} = \U\D^{*}\U^{*} \), and
 \[
@@ -133,14 +133,14 @@ x^2 - (\tr \A)x + \det \A
 \]
 since \( (1-i)(1+i) = 1 - i^2 = 2 \). So the eigenvalues are \( 4 \) and \( 1 \), both real as @thm-self-adjoint-real-eigenvalues promises.
 
-For \( \lambda = 4 \), the first row of \( \A - 4\I = \begin{pmatrix} -2 & 1-i \\ 1+i & -1 \end{pmatrix} \) gives \( -2z_1 + (1-i)z_2 = 0 \); taking \( z_2 = 2 \) gives \( \u = (1 - i,\, 2) \), with \( \norm{\u}^2 = 2 + 4 = 6 \).
+For \( \lambda = 4 \), the first row of \( \A - 4\I = \begin{pmatrix} -2 & 1-i \\ 1+i & -1 \end{pmatrix} \) gives \( -2z_1 + (1-i)z_2 = 0 \); taking \( z_2 = 2 \) gives \( \cvec{u} = (1 - i,\, 2) \), with \( \norm{\cvec{u}}^2 = 2 + 4 = 6 \).
 
-For \( \lambda = 1 \), the first row of \( \A - \I = \begin{pmatrix} 1 & 1-i \\ 1+i & 2 \end{pmatrix} \) gives \( z_1 = -(1-i)z_2 \); taking \( z_2 = 1 \) gives \( \w = (-1 + i,\, 1) \), with \( \norm{\w}^2 = 2 + 1 = 3 \).
+For \( \lambda = 1 \), the first row of \( \A - \I = \begin{pmatrix} 1 & 1-i \\ 1+i & 2 \end{pmatrix} \) gives \( z_1 = -(1-i)z_2 \); taking \( z_2 = 1 \) gives \( \cvec{w} = (-1 + i,\, 1) \), with \( \norm{\cvec{w}}^2 = 2 + 1 = 3 \).
 
 The two are orthogonal, as @cor-normal-orthogonal-eigenspaces predicts:
 \[
 \begin{aligned}
-\inner{\u}{\w}
+\inner{\cvec{u}}{\cvec{w}}
 &= (1-i)\conj{(-1+i)} + 2 \cdot \conj{1} \\
 &= (1-i)(-1-i) + 2 = -2 + 2 = 0 .
 \end{aligned}
@@ -166,29 +166,29 @@ Let \( T \in \Lin{V} \) be normal on a finite-dimensional complex inner product 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is self-adjoint if and only if every eigenvalue of \( T \) is real.
 2. \( T \) is unitary if and only if every eigenvalue of \( T \) has modulus \( 1 \).
-3. \( \inner{T\v}{\v} \) is a non-negative real number for every \( \v \in V \) if and only if every eigenvalue of \( T \) is a non-negative real.
+3. \( \inner{T\elem{v}}{\elem{v}} \) is a non-negative real number for every \( \elem{v} \in V \) if and only if every eigenvalue of \( T \) is a non-negative real.
 :::
 :::
 
 ::: {.idea}
-By @thm-spectral-complex there is an orthonormal basis \( (\e_1, \dots, \e_n) \) with \( T\e_j = \lambda_j\e_j \), and then \( T^{*}\e_j = \conj{\lambda_j}\e_j \) by @thm-normal-eigenvector-shared. Two operators that agree on a basis are equal, so each of the three conditions can be tested one basis vector at a time, where it becomes a statement about the single number \( \lambda_j \).
+By @thm-spectral-complex there is an orthonormal basis \( (\elem{e}_1, \dots, \elem{e}_n) \) with \( T\elem{e}_j = \lambda_j\elem{e}_j \), and then \( T^{*}\elem{e}_j = \conj{\lambda_j}\elem{e}_j \) by @thm-normal-eigenvector-shared. Two operators that agree on a basis are equal, so each of the three conditions can be tested one basis vector at a time, where it becomes a statement about the single number \( \lambda_j \).
 :::
 
 ::: {.proof}
-Fix an orthonormal basis \( (\e_1, \dots, \e_n) \) of eigenvectors, \( T\e_j = \lambda_j\e_j \) (@thm-spectral-complex), and recall \( T^{*}\e_j = \conj{\lambda_j}\e_j \) (@thm-normal-eigenvector-shared). Every eigenvalue of \( T \) occurs among \( \lambda_1, \dots, \lambda_n \), because \( \diag(\lambda_1, \dots, \lambda_n) \) is the matrix of \( T \) and its characteristic polynomial is \( \prod_j (x - \lambda_j) \).
+Fix an orthonormal basis \( (\elem{e}_1, \dots, \elem{e}_n) \) of eigenvectors, \( T\elem{e}_j = \lambda_j\elem{e}_j \) (@thm-spectral-complex), and recall \( T^{*}\elem{e}_j = \conj{\lambda_j}\elem{e}_j \) (@thm-normal-eigenvector-shared). Every eigenvalue of \( T \) occurs among \( \lambda_1, \dots, \lambda_n \), because \( \diag(\lambda_1, \dots, \lambda_n) \) is the matrix of \( T \) and its characteristic polynomial is \( \prod_j (x - \lambda_j) \).
 
-(a) \( T = T^{*} \) holds if and only if \( T\e_j = T^{*}\e_j \) for every \( j \) (@thm-linear-transform-basis), that is \( \lambda_j\e_j = \conj{\lambda_j}\e_j \), that is \( \lambda_j = \conj{\lambda_j} \) since \( \e_j \neq \0 \). A complex number equals its conjugate exactly when it is real.
+(a) \( T = T^{*} \) holds if and only if \( T\elem{e}_j = T^{*}\elem{e}_j \) for every \( j \) (@thm-linear-transform-basis), that is \( \lambda_j\elem{e}_j = \conj{\lambda_j}\elem{e}_j \), that is \( \lambda_j = \conj{\lambda_j} \) since \( \elem{e}_j \neq \elem{0} \). A complex number equals its conjugate exactly when it is real.
 
-(b) \( T^{*}T\e_j = T^{*}(\lambda_j\e_j) = \lambda_j\conj{\lambda_j}\e_j = \lvert\lambda_j\rvert^2\e_j \), so \( T^{*}T = \id_V \) if and only if \( \lvert\lambda_j\rvert^2 = 1 \) for every \( j \). That is what it means for \( T \) to be unitary (@def-unitary-orthogonal): the equation \( T^{*}T = \id_V \) makes \( T \) injective, hence invertible on a finite-dimensional space (@thm-invertible-operator-tfae), with \( T^{-1} = T^{*} \) and therefore \( TT^{*} = \id_V \) as well.
+(b) \( T^{*}T\elem{e}_j = T^{*}(\lambda_j\elem{e}_j) = \lambda_j\conj{\lambda_j}\elem{e}_j = \lvert\lambda_j\rvert^2\elem{e}_j \), so \( T^{*}T = \id_V \) if and only if \( \lvert\lambda_j\rvert^2 = 1 \) for every \( j \). That is what it means for \( T \) to be unitary (@def-unitary-orthogonal): the equation \( T^{*}T = \id_V \) makes \( T \) injective, hence invertible on a finite-dimensional space (@thm-invertible-operator-tfae), with \( T^{-1} = T^{*} \) and therefore \( TT^{*} = \id_V \) as well.
 
-(c) Write \( \v = \sum_j c_j\e_j \). Expanding both slots and using \( \inner{\e_j}{\e_i} = \delta_{ij} \),
+(c) Write \( \elem{v} = \sum_j c_j\elem{e}_j \). Expanding both slots and using \( \inner{\elem{e}_j}{\elem{e}_i} = \delta_{ij} \),
 \[
-\inner{T\v}{\v} = \Bigl\langle \sum_j c_j\lambda_j\e_j, \sum_i c_i\e_i \Bigr\rangle = \sum_j \lambda_j\lvert c_j\rvert^2 .
+\inner{T\elem{v}}{\elem{v}} = \Bigl\langle \sum_j c_j\lambda_j\elem{e}_j, \sum_i c_i\elem{e}_i \Bigr\rangle = \sum_j \lambda_j\lvert c_j\rvert^2 .
 \]
-\( (\impby) \) If every \( \lambda_j \) is a non-negative real, this is a sum of non-negative reals. \( (\imp) \) Taking \( \v = \e_j \) gives \( \inner{T\e_j}{\e_j} = \lambda_j \), which is then a non-negative real by hypothesis.
+\( (\impby) \) If every \( \lambda_j \) is a non-negative real, this is a sum of non-negative reals. \( (\imp) \) Taking \( \elem{v} = \elem{e}_j \) gives \( \inner{T\elem{e}_j}{\elem{e}_j} = \lambda_j \), which is then a non-negative real by hypothesis.
 :::
 
-Part (c) names a class that Chapter 13 takes as its subject: the **positive** operators. Over \( \nC \) the hypothesis of normality is not really needed in (c), because \( \inner{T\v}{\v} \) real for every \( \v \) already forces \( T = T^{*} \): apply @thm-complex-zero-test to the operator \( T - T^{*} \), for which \( \inner{(T - T^{*})\v}{\v} = \inner{T\v}{\v} - \conj{\inner{T\v}{\v}} = 0 \). Over \( \nR \) that shortcut is unavailable, and Section 5 shows the quarter turn defeating it.
+Part (c) names a class that Chapter 13 takes as its subject: the **positive** operators. Over \( \nC \) the hypothesis of normality is not really needed in (c), because \( \inner{T\elem{v}}{\elem{v}} \) real for every \( \elem{v} \) already forces \( T = T^{*} \): apply @thm-complex-zero-test to the operator \( T - T^{*} \), for which \( \inner{(T - T^{*})\elem{v}}{\elem{v}} = \inner{T\elem{v}}{\elem{v}} - \conj{\inner{T\elem{v}}{\elem{v}}} = 0 \). Over \( \nR \) that shortcut is unavailable, and Section 5 shows the quarter turn defeating it.
 
 The next corollary is a small shock. The adjoint is defined through the inner product and has nothing to do with polynomials. For a normal operator it is one anyway.
 
@@ -203,7 +203,7 @@ The scalars \( \lambda_1, \dots, \lambda_k \) are distinct, so by Lagrange inter
 \[
 p(\lambda_i) = \conj{\lambda_i} \qquad (i = 1, \dots, k) .
 \]
-Let \( (\e_1, \dots, \e_n) \) be an orthonormal basis of eigenvectors (@thm-spectral-complex), with \( T\e_j = \mu_j\e_j \) where each \( \mu_j \) is one of the \( \lambda_i \). Then \( p(T)\e_j = p(\mu_j)\e_j = \conj{\mu_j}\e_j = T^{*}\e_j \), the first equality because \( T^{i}\e_j = \mu_j^{i}\e_j \) for every \( i \ge 0 \), by induction from \( T\e_j = \mu_j\e_j \), and the last by @thm-normal-eigenvector-shared. The operators \( p(T) \) and \( T^{*} \) agree on a basis, hence are equal (@thm-linear-transform-basis).
+Let \( (\elem{e}_1, \dots, \elem{e}_n) \) be an orthonormal basis of eigenvectors (@thm-spectral-complex), with \( T\elem{e}_j = \mu_j\elem{e}_j \) where each \( \mu_j \) is one of the \( \lambda_i \). Then \( p(T)\elem{e}_j = p(\mu_j)\elem{e}_j = \conj{\mu_j}\elem{e}_j = T^{*}\elem{e}_j \), the first equality because \( T^{i}\elem{e}_j = \mu_j^{i}\elem{e}_j \) for every \( i \ge 0 \), by induction from \( T\elem{e}_j = \mu_j\elem{e}_j \), and the last by @thm-normal-eigenvector-shared. The operators \( p(T) \) and \( T^{*} \) agree on a basis, hence are equal (@thm-linear-transform-basis).
 :::
 
 One consequence is worth stating on its own. Any operator \( S \) that commutes with \( T \) also commutes with every polynomial in \( T \), hence with \( T^{*} \). So for normal operators the apparently stronger requirement "commutes with \( T \) and with \( T^{*} \)" is no requirement at all, and Section 7 will use this to diagonalize whole commuting families at once. The polynomial depends on \( T \) and not only on its size: for \( T = \id_V \) one may take the constant \( p = 1 \), while for the matrix \( \diag(1, i) \) the conditions \( p(1) = 1 \) and \( p(i) = -i \) are met by
@@ -229,7 +229,7 @@ The matrix \( \A = \diag(1, 1, 2) \) is normal. Write down two different unitary
 :::
 
 ::: {.solution}
-Take \( \U_1 = \I_3 \) and \( \U_2 = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix} \); more generally \( \R \oplus (1) \) works for **any** \( \R \in \Unit(2) \), because \( \A = \I_2 \oplus (2) \) and \( \R^{*}\I_2\R = \I_2 \). The freedom comes from the two-dimensional eigenspace \( E_1(\A) = \Span(\e_1, \e_2) \), inside which every orthonormal basis is as good as any other. For \( \diag(1,2,3) \) each eigenspace is a line, and a line has exactly two unit vectors over \( \nR \) and a circle of them over \( \nC \); the residual freedom is only the scalar factor of modulus \( 1 \) in each column, which changes \( \U \) but not the decomposition into eigenspaces.
+Take \( \U_1 = \I_3 \) and \( \U_2 = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix} \); more generally \( \R \oplus (1) \) works for **any** \( \R \in \Unit(2) \), because \( \A = \I_2 \oplus (2) \) and \( \R^{*}\I_2\R = \I_2 \). The freedom comes from the two-dimensional eigenspace \( E_1(\A) = \Span(\cvec{e}_1, \cvec{e}_2) \), inside which every orthonormal basis is as good as any other. For \( \diag(1,2,3) \) each eigenspace is a line, and a line has exactly two unit vectors over \( \nR \) and a circle of them over \( \nC \); the residual freedom is only the scalar factor of modulus \( 1 \) in each column, which changes \( \U \) but not the decomposition into eigenspaces.
 :::
 
 ::: {.warning}
@@ -284,7 +284,7 @@ so \( \A \) is not normal and no such \( \Q \) exists. The obstruction is visibl
 
 (d) No. The eigenspace \( E_2(\A) \) is two-dimensional, and replacing its orthonormal basis by any other one changes \( \U \) while leaving \( \D \) alone. What is determined: \( \spec(\A) = \{2, -1\} \), the eigenspaces \( E_2(\A) \) and \( E_{-1}(\A) \), their dimensions \( 2 \) and \( 1 \), and their mutual orthogonality.
 
-(e) By @thm-normal-eigenvector-shared, \( T\v = \lambda\v \) gives \( T^{*}\v = \conj{\lambda}\v \), while \( T^{*} = T^3 \) gives \( T^{*}\v = \lambda^3\v \). Hence \( \conj{\lambda} = \lambda^3 \). Taking moduli, \( \lvert\lambda\rvert = \lvert\lambda\rvert^3 \), so \( \lvert\lambda\rvert \) is \( 0 \) or \( 1 \). If \( \lambda \neq 0 \), multiplying \( \conj{\lambda} = \lambda^3 \) by \( \lambda \) gives \( \lvert\lambda\rvert^2 = \lambda^4 \), that is \( \lambda^4 = 1 \). So every eigenvalue lies in \( \{0, 1, -1, i, -i\} \).
+(e) By @thm-normal-eigenvector-shared, \( T\elem{v} = \lambda\elem{v} \) gives \( T^{*}\elem{v} = \conj{\lambda}\elem{v} \), while \( T^{*} = T^3 \) gives \( T^{*}\elem{v} = \lambda^3\elem{v} \). Hence \( \conj{\lambda} = \lambda^3 \). Taking moduli, \( \lvert\lambda\rvert = \lvert\lambda\rvert^3 \), so \( \lvert\lambda\rvert \) is \( 0 \) or \( 1 \). If \( \lambda \neq 0 \), multiplying \( \conj{\lambda} = \lambda^3 \) by \( \lambda \) gives \( \lvert\lambda\rvert^2 = \lambda^4 \), that is \( \lambda^4 = 1 \). So every eigenvalue lies in \( \{0, 1, -1, i, -i\} \).
 
 (f) The lemma uses triangularity at **every** index, not at a few places: the comparison of row and column lengths at step \( j \) is informative only because the whole of column \( j \) below the diagonal is already known to vanish. Zeros in some of those positions buy nothing. The circulant \( \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix} \) is normal and has zeros in positions \( (2,1) \) and \( (3,2) \), two of the three places below its diagonal, and it is not diagonal.
 :::
@@ -305,7 +305,7 @@ For each matrix, find a unitary \( \U \) and a diagonal \( \D \) with \( \U^{*}\
 ::: {.solution}
 (a) \( \A^{*} = \A \), so \( \A \) is Hermitian and normal. Its characteristic polynomial is \( x^2 - 6x + (9 - (-i)(i)) = x^2 - 6x + 8 \), with roots \( 4 \) and \( 2 \).
 
-For \( \lambda = 4 \): \( \A - 4\I = \begin{pmatrix} -1 & -i \\ i & -1 \end{pmatrix} \), and the first row gives \( z_1 = -iz_2 \); take \( \u = (-i, 1) \), \( \norm{\u}^2 = 2 \). For \( \lambda = 2 \): \( \A - 2\I = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix} \), and the first row gives \( z_1 = iz_2 \); take \( \w = (i, 1) \), \( \norm{\w}^2 = 2 \). They are orthogonal: \( \inner{\u}{\w} = (-i)\conj{i} + 1 = (-i)(-i) + 1 = -1 + 1 = 0 \). Hence
+For \( \lambda = 4 \): \( \A - 4\I = \begin{pmatrix} -1 & -i \\ i & -1 \end{pmatrix} \), and the first row gives \( z_1 = -iz_2 \); take \( \cvec{u} = (-i, 1) \), \( \norm{\cvec{u}}^2 = 2 \). For \( \lambda = 2 \): \( \A - 2\I = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix} \), and the first row gives \( z_1 = iz_2 \); take \( \cvec{w} = (i, 1) \), \( \norm{\cvec{w}}^2 = 2 \). They are orthogonal: \( \inner{\cvec{u}}{\cvec{w}} = (-i)\conj{i} + 1 = (-i)(-i) + 1 = -1 + 1 = 0 \). Hence
 \[
 \U = \tfrac1{\sqrt2}\begin{pmatrix} -i & i \\ 1 & 1 \end{pmatrix},
 \qquad
@@ -316,7 +316,7 @@ For \( \lambda = 4 \): \( \A - 4\I = \begin{pmatrix} -1 & -i \\ i & -1 \end{pmat
 \[
 x = \frac{\sqrt2 \pm \sqrt{2 - 4}}{2} = \frac{1 \pm i}{\sqrt2},
 \]
-both of modulus \( 1 \), as @cor-normal-spectral-corollaries (b) requires. For \( \lambda = (1+i)/\sqrt2 \), the equation \( \A\z = \lambda\z \) reads \( \tfrac1{\sqrt2}(z_1 + iz_2) = \tfrac{1+i}{\sqrt2}z_1 \), that is \( iz_2 = iz_1 \), so \( \u = (1, 1) \). For \( \lambda = (1-i)/\sqrt2 \) the same line gives \( iz_2 = -iz_1 \), so \( \w = (1, -1) \). These are orthogonal, so
+both of modulus \( 1 \), as @cor-normal-spectral-corollaries (b) requires. For \( \lambda = (1+i)/\sqrt2 \), the equation \( \A\cvec{z} = \lambda\cvec{z} \) reads \( \tfrac1{\sqrt2}(z_1 + iz_2) = \tfrac{1+i}{\sqrt2}z_1 \), that is \( iz_2 = iz_1 \), so \( \cvec{u} = (1, 1) \). For \( \lambda = (1-i)/\sqrt2 \) the same line gives \( iz_2 = -iz_1 \), so \( \cvec{w} = (1, -1) \). These are orthogonal, so
 \[
 \U = \tfrac1{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
 \qquad
@@ -335,7 +335,7 @@ Let \( \omega = e^{2\pi i/3} \), so \( \omega^3 = 1 \) and \( 1 + \omega + \omeg
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Verify that \( \C \) is normal.
-2. Show that \( \f_j = \tfrac1{\sqrt3}(1, \omega^{j}, \omega^{2j}) \) is an eigenvector of \( \C \) for \( j = 0, 1, 2 \), and find the eigenvalue.
+2. Show that \( \cvec{f}_j = \tfrac1{\sqrt3}(1, \omega^{j}, \omega^{2j}) \) is an eigenvector of \( \C \) for \( j = 0, 1, 2 \), and find the eigenvalue.
 3. Deduce a unitary \( \F \) with \( \F^{*}\C\F \) diagonal, and write down the diagonal explicitly.
 :::
 :::
@@ -347,17 +347,17 @@ Let \( \omega = e^{2\pi i/3} \), so \( \omega^3 = 1 \) and \( 1 + \omega + \omeg
 \]
 (The entries are dot products of pairs of rows, respectively columns, of \( \C \); cyclic shifting makes the two lists agree.)
 
-(b) Write \( \f = (1, \omega^{j}, \omega^{2j}) \) before normalizing. Then
+(b) Write \( \cvec{f} = (1, \omega^{j}, \omega^{2j}) \) before normalizing. Then
 \[
-\C\f = \bigl(1 + \omega^{j},\ \omega^{j} + \omega^{2j},\ 1 + \omega^{2j}\bigr) .
+\C\cvec{f} = \bigl(1 + \omega^{j},\ \omega^{j} + \omega^{2j},\ 1 + \omega^{2j}\bigr) .
 \]
-Using \( \omega^{3j} = 1 \), the second entry is \( \omega^{j}(1 + \omega^{j}) \) and the third is \( \omega^{2j}(\omega^{-2j} + 1) = \omega^{2j}(\omega^{j} + 1) \), since \( \omega^{-2j} = \omega^{j} \). So \( \C\f = (1 + \omega^{j})\f \), and the eigenvalue is \( 1 + \omega^{j} \).
+Using \( \omega^{3j} = 1 \), the second entry is \( \omega^{j}(1 + \omega^{j}) \) and the third is \( \omega^{2j}(\omega^{-2j} + 1) = \omega^{2j}(\omega^{j} + 1) \), since \( \omega^{-2j} = \omega^{j} \). So \( \C\cvec{f} = (1 + \omega^{j})\cvec{f} \), and the eigenvalue is \( 1 + \omega^{j} \).
 
-(c) The three vectors \( \f_0, \f_1, \f_2 \) are orthonormal: each has norm \( \tfrac1{\sqrt3}\sqrt{3} = 1 \), and for \( j \neq l \),
+(c) The three vectors \( \cvec{f}_0, \cvec{f}_1, \cvec{f}_2 \) are orthonormal: each has norm \( \tfrac1{\sqrt3}\sqrt{3} = 1 \), and for \( j \neq l \),
 \[
-\inner{\f_j}{\f_l} = \tfrac13\sum_{m=0}^{2} \omega^{mj}\conj{\omega^{ml}} = \tfrac13\sum_{m=0}^{2} \bigl(\omega^{j-l}\bigr)^{m} = 0,
+\inner{\cvec{f}_j}{\cvec{f}_l} = \tfrac13\sum_{m=0}^{2} \omega^{mj}\conj{\omega^{ml}} = \tfrac13\sum_{m=0}^{2} \bigl(\omega^{j-l}\bigr)^{m} = 0,
 \]
-because \( \omega^{j-l} \neq 1 \) is a cube root of unity and \( 1 + z + z^2 = 0 \) for such \( z \). Taking \( \F \) with columns \( \f_0, \f_1, \f_2 \),
+because \( \omega^{j-l} \neq 1 \) is a cube root of unity and \( 1 + z + z^2 = 0 \) for such \( z \). Taking \( \F \) with columns \( \cvec{f}_0, \cvec{f}_1, \cvec{f}_2 \),
 \[
 \begin{aligned}
 \F^{*}\C\F &= \diag\bigl(2,\ 1 + \omega,\ 1 + \omega^2\bigr) \\
@@ -383,7 +383,7 @@ Determine which of the following matrices are unitarily diagonalizable over \( \
 ::: {.solution}
 (a) Unitarily diagonalizable: the matrix is skew-symmetric, hence skew-adjoint over \( \nC \) and normal, so @cor-spectral-complex-matrix applies. (Its eigenvalues are \( \pm i \).)
 
-(b) Neither. Comparing \( (1,1) \) entries, \( (\A^{*}\A)_{11} = 4 \) and \( (\A\A^{*})_{11} = 4 + 9 = 13 \), so \( \A \) is not normal. It is not even diagonalizable: the only eigenvalue is \( 2 \) and \( \A - 2\I = 3\J_2(0) \neq \0 \) has rank \( 1 \), so \( \dim E_2(\A) = 1 < 2 \) (@thm-diagonalization).
+(b) Neither. Comparing \( (1,1) \) entries, \( (\A^{*}\A)_{11} = 4 \) and \( (\A\A^{*})_{11} = 4 + 9 = 13 \), so \( \A \) is not normal. It is not even diagonalizable: the only eigenvalue is \( 2 \) and \( \A - 2\I = 3\J_2(0) \neq \O \) has rank \( 1 \), so \( \dim E_2(\A) = 1 < 2 \) (@thm-diagonalization).
 
 (c) Diagonalizable but not unitarily: the eigenvalues \( 1 \) and \( 3 \) are distinct (@cor-distinct-eigenvalues-diagonalizable), while \( (\A^{*}\A)_{11} = 1 \neq 5 = (\A\A^{*})_{11} \), so \( \A \) is not normal.
 
@@ -405,7 +405,7 @@ Let \( T \in \Lin{V} \) be normal on a finite-dimensional complex inner product 
 :::
 
 ::: {.solution}
-(a) If \( T\v = \lambda\v \) with \( \v \neq \0 \), then \( T^{k}\v = \lambda^{k}\v \) (@exr-eigenvalues-and-eigenvectors-b3 (a)) and \( T^{k}\v = \v \), so \( (\lambda^{k} - 1)\v = \0 \) and \( \lambda^{k} = 1 \).
+(a) If \( T\elem{v} = \lambda\elem{v} \) with \( \elem{v} \neq \elem{0} \), then \( T^{k}\elem{v} = \lambda^{k}\elem{v} \) (@exr-eigenvalues-and-eigenvectors-b3 (a)) and \( T^{k}\elem{v} = \elem{v} \), so \( (\lambda^{k} - 1)\elem{v} = \elem{0} \) and \( \lambda^{k} = 1 \).
 
 (b) Every \( k \)-th root of unity has modulus \( 1 \), so \( T \) is unitary by @cor-normal-spectral-corollaries (b), and it is unitarily diagonalizable by @thm-spectral-complex because it is normal.
 
@@ -432,7 +432,7 @@ Let \( \A, \B \in M_n(\nC) \) be normal, and suppose they have the same eigenval
 \]
 and \( \W \) is unitary because \( \Unit(n) \) is closed under products and inverses (@prp-orthogonal-group-properties).
 
-(b) \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \B = \0 \) both have characteristic polynomial \( x^2 \); they are not even similar, since similar matrices have equal rank. A pair that is similar but not unitarily similar: \( \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) and \( \diag(1, 2) \). In both cases the violated hypothesis is normality of one of the two matrices.
+(b) \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \B = \O \) both have characteristic polynomial \( x^2 \); they are not even similar, since similar matrices have equal rank. A pair that is similar but not unitarily similar: \( \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} \) and \( \diag(1, 2) \). In both cases the violated hypothesis is normality of one of the two matrices.
 
 (c) \( (\imp) \) A unitary similarity is a similarity. \( (\impby) \) Similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant), so if both are normal, (a) upgrades the similarity to a unitary one.
 :::
@@ -445,7 +445,7 @@ and \( \W \) is unitary because \( \Unit(n) \) is closed under products and inve
 ::: {.enumerate options="label=(\alph*)"}
 1. Give \( \A \in M_2(\nC) \) with both eigenvalues real that is not Hermitian.
 2. Give \( \A \in M_2(\nC) \) with both eigenvalues of modulus \( 1 \) that is not unitary.
-3. Over \( \nR \), give \( \A \in M_2(\nR) \) with \( \inner{\A\x}{\x} \ge 0 \) for every \( \x \in \nR^2 \) whose eigenvalues are not non-negative reals. Why does no such example exist over \( \nC \)?
+3. Over \( \nR \), give \( \A \in M_2(\nR) \) with \( \inner{\A\cvec{x}}{\cvec{x}} \ge 0 \) for every \( \cvec{x} \in \nR^2 \) whose eigenvalues are not non-negative reals. Why does no such example exist over \( \nC \)?
 :::
 :::
 
@@ -454,9 +454,9 @@ and \( \W \) is unitary because \( \Unit(n) \) is closed under products and inve
 
 (b) \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) has \( 1 \) as its only eigenvalue, of modulus \( 1 \), and is not unitary: its second column has norm \( \sqrt2 \). Again it is not normal, the \( (1,1) \) entries of \( \A^{*}\A \) and \( \A\A^{*} \) being \( 1 \) and \( 2 \).
 
-(c) Take the quarter turn \( \A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \). For every \( \x = (x_1, x_2) \in \nR^2 \),
+(c) Take the quarter turn \( \A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \). For every \( \cvec{x} = (x_1, x_2) \in \nR^2 \),
 \[
-\inner{\A\x}{\x} = -x_2x_1 + x_1x_2 = 0 \ge 0,
+\inner{\A\cvec{x}}{\cvec{x}} = -x_2x_1 + x_1x_2 = 0 \ge 0,
 \]
-yet \( \A \) has no real eigenvalue at all; over \( \nC \) its eigenvalues are \( \pm i \), which are not non-negative reals. Over \( \nC \) no such example exists: if \( \inner{T\v}{\v} = 0 \) for every \( \v \) then \( T = 0 \) by @thm-complex-zero-test, and more generally \( \inner{T\v}{\v} \) real for every \( \v \) forces \( T \) to be self-adjoint, hence normal, by applying @thm-complex-zero-test to \( T - T^{*} \). Real scalars are not enough to detect an operator over \( \nR \), and they are over \( \nC \).
+yet \( \A \) has no real eigenvalue at all; over \( \nC \) its eigenvalues are \( \pm i \), which are not non-negative reals. Over \( \nC \) no such example exists: if \( \inner{T\elem{v}}{\elem{v}} = 0 \) for every \( \elem{v} \) then \( T = 0 \) by @thm-complex-zero-test, and more generally \( \inner{T\elem{v}}{\elem{v}} \) real for every \( \elem{v} \) forces \( T \) to be self-adjoint, hence normal, by applying @thm-complex-zero-test to \( T - T^{*} \). Real scalars are not enough to detect an operator over \( \nR \), and they are over \( \nC \).
 :::
