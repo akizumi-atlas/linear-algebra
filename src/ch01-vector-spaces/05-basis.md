@@ -6,11 +6,11 @@ Spanning lists and independent lists each solve half of a problem. A spanning li
 
 Start with the plane. Every vector of \( \nR^2 \) can be written as
 \[
-(x, y) = x\e_1 + y\e_2,
+(x, y) = x\cvec{e}_1 + y\cvec{e}_2,
 \]
-and the pair \( (x, y) \) is its address. Two separate facts make this addressing system work. First, **every** vector has an address: the list \( (\e_1, \e_2) \) spans \( \nR^2 \). Second, every vector has **only one** address: if \( x\e_1 + y\e_2 = x'\e_1 + y'\e_2 \), then \( (x, y) = (x', y') \), so \( x = x' \) and \( y = y' \).
+and the pair \( (x, y) \) is its address. Two separate facts make this addressing system work. First, **every** vector has an address: the list \( (\cvec{e}_1, \cvec{e}_2) \) spans \( \nR^2 \). Second, every vector has **only one** address: if \( x\cvec{e}_1 + y\cvec{e}_2 = x'\cvec{e}_1 + y'\cvec{e}_2 \), then \( (x, y) = (x', y') \), so \( x = x' \) and \( y = y' \).
 
-Nothing about this is special to \( \e_1 \) and \( \e_2 \). Take instead the list \( ((1, 1), (1, -1)) \). To find an address for \( (x, y) \) we solve
+Nothing about this is special to \( \cvec{e}_1 \) and \( \cvec{e}_2 \). Take instead the list \( ((1, 1), (1, -1)) \). To find an address for \( (x, y) \) we solve
 \[
 a(1, 1) + b(1, -1) = (x, y), \qquad\text{that is,}\qquad a + b = x, \quad a - b = y.
 \]
@@ -43,17 +43,17 @@ Look at which property did which job. **Existence** of an address is spanning. *
 ::: {#def-basis}
 [Basis]
 
-Let \( V \) be a vector space over \( F \). A **basis** of \( V \) is a **list** \( (\v_1, \dots, \v_n) \) of vectors in \( V \) such that
+Let \( V \) be a vector space over \( F \). A **basis** of \( V \) is a **list** \( (\elem{v}_1, \dots, \elem{v}_n) \) of vectors in \( V \) such that
 
 ::: {.enumerate options="label=(B\arabic*)"}
-1. \( (\v_1, \dots, \v_n) \) is **linearly independent**, and
-2. \( (\v_1, \dots, \v_n) \) **spans** \( V \), that is, \( \Span(\v_1, \dots, \v_n) = V \).
+1. \( (\elem{v}_1, \dots, \elem{v}_n) \) is **linearly independent**, and
+2. \( (\elem{v}_1, \dots, \elem{v}_n) \) **spans** \( V \), that is, \( \Span(\elem{v}_1, \dots, \elem{v}_n) = V \).
 :::
 
-We usually name a basis with a calligraphic letter, \( \cB = (\v_1, \dots, \v_n) \), and call \( n \) its **length**. The plural of basis is **bases**.
+We usually name a basis with a calligraphic letter, \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \), and call \( n \) its **length**. The plural of basis is **bases**.
 :::
 
-In words: (B1) says that the only combination of the \( \v_i \) equal to \( \0 \) is the one with **all** coefficients zero, so no vector in the list is wasted. (B2) says that **every** vector of \( V \) is some combination of the \( \v_i \), so nothing is out of reach. The basis is a list, so its entries come in a definite order, and a basis is always a basis **of** a particular space: \( (\e_1, \e_2) \) is a basis of \( \nR^2 \), but not of \( \nR^3 \).
+In words: (B1) says that the only combination of the \( \elem{v}_i \) equal to \( \elem{0} \) is the one with **all** coefficients zero, so no vector in the list is wasted. (B2) says that **every** vector of \( V \) is some combination of the \( \elem{v}_i \), so nothing is out of reach. The basis is a list, so its entries come in a definite order, and a basis is always a basis **of** a particular space: \( (\cvec{e}_1, \cvec{e}_2) \) is a basis of \( \nR^2 \), but not of \( \nR^3 \).
 
 We start with the bases that come with the running examples.
 
@@ -63,14 +63,14 @@ We start with the bases that come with the running examples.
 Show that each of the following lists is a basis. They are called the **standard bases**.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( (\e_1, \dots, \e_n) \) in \( F^n \), where \( \e_i \) has \( 1 \) in position \( i \) and \( 0 \) elsewhere.
+1. \( (\cvec{e}_1, \dots, \cvec{e}_n) \) in \( F^n \), where \( \cvec{e}_i \) has \( 1 \) in position \( i \) and \( 0 \) elsewhere.
 2. \( (1, x, x^2, \dots, x^n) \) in \( F[x]_{\le n} \).
 3. \( (\E_{11}, \E_{12}, \dots, \E_{1n}, \E_{21}, \dots, \E_{mn}) \) in \( M_{m \times n}(F) \), where the **matrix unit** \( \E_{ij} \) has \( 1 \) in entry \( (i, j) \) and \( 0 \) elsewhere, listed row by row.
 :::
 :::
 
 ::: {.solution}
-(a) (B2): every \( (x_1, \dots, x_n) \in F^n \) equals \( x_1\e_1 + \dots + x_n\e_n \). (B1): let \( a_1\e_1 + \dots + a_n\e_n = \0 \). The left side is the column \( (a_1, \dots, a_n) \), so comparing entries gives \( a_1 = \dots = a_n = 0 \).
+(a) (B2): every \( (x_1, \dots, x_n) \in F^n \) equals \( x_1\cvec{e}_1 + \dots + x_n\cvec{e}_n \). (B1): let \( a_1\cvec{e}_1 + \dots + a_n\cvec{e}_n = \cvec{0} \). The left side is the column \( (a_1, \dots, a_n) \), so comparing entries gives \( a_1 = \dots = a_n = 0 \).
 
 (b) (B2): by @def-polynomials-bounded-degree, every element of \( F[x]_{\le n} \) has the form \( a_0 + a_1x + \dots + a_nx^n \), which is a combination of \( 1, x, \dots, x^n \). (B1): let \( a_0 \cdot 1 + a_1x + \dots + a_nx^n = 0 \). Here \( 0 \) is the zero polynomial, all of whose coefficients are \( 0 \). Two polynomials are equal exactly when their coefficients agree (@def-polynomial), so \( a_0 = a_1 = \dots = a_n = 0 \).
 
@@ -87,7 +87,7 @@ Show that each list is a basis.
 ::: {.enumerate options="label=(\alph*)"}
 1. \( ((1, 1), (1, -1)) \) in \( \nR^2 \).
 2. \( (1, i) \) in \( \nC \), regarded as a vector space **over \( \nR \)**.
-3. The empty list \( () \) in the zero space \( \{\0\} \).
+3. The empty list \( () \) in the zero space \( \{\elem{0}\} \).
 :::
 :::
 
@@ -96,7 +96,7 @@ Show that each list is a basis.
 
 (b) The scalars are now real. (B2): every complex number is \( a + bi = a \cdot 1 + b \cdot i \) with \( a, b \in \nR \) (@def-complex-numbers). (B1): let \( a \cdot 1 + b \cdot i = 0 \) with \( a, b \in \nR \). A complex number is \( 0 \) exactly when its real and imaginary parts are \( 0 \), so \( a = b = 0 \).
 
-(c) The empty list is linearly independent: there are no coefficients, so the condition "all coefficients are zero" holds vacuously. Its span is \( \{\0\} \) by the convention for the empty span. So both (B1) and (B2) hold.
+(c) The empty list is linearly independent: there are no coefficients, so the condition "all coefficients are zero" holds vacuously. Its span is \( \{\elem{0}\} \) by the convention for the empty span. So both (B1) and (B2) hold.
 :::
 
 The degenerate case (c) matters more than it looks. Without it, the zero space would be the one space with no basis, and every theorem below would need an exception for it.
@@ -107,7 +107,7 @@ The degenerate case (c) matters more than it looks. Without it, the zero space w
 \]
 with coefficients **not all zero**. The effect is exactly the loss of unique addresses: \( (3, 1) = 3(1, 0) + 1(0, 1) + 0(1, 1) = 2(1, 0) + 0(0, 1) + 1(1, 1) \).
 
-Now remove a vector instead. In \( \nR^3 \), the list \( ((1, 0, 0), (0, 1, 0)) \) is still independent, since \( a(1, 0, 0) + b(0, 1, 0) = (a, b, 0) = \0 \) forces \( a = b = 0 \). But (B2) fails: every combination \( (a, b, 0) \) has third entry \( 0 \), so \( (0, 0, 1) \) is out of reach.
+Now remove a vector instead. In \( \nR^3 \), the list \( ((1, 0, 0), (0, 1, 0)) \) is still independent, since \( a(1, 0, 0) + b(0, 1, 0) = (a, b, 0) = \cvec{0} \) forces \( a = b = 0 \). But (B2) fails: every combination \( (a, b, 0) \) has third entry \( 0 \), so \( (0, 0, 1) \) is out of reach.
 
 ::: {.check}
 Is \( ((1, 2), (2, 1), (0, 0)) \) a basis of \( \nR^2 \)? If not, which of (B1) and (B2) fails?
@@ -120,7 +120,7 @@ No. (B2) holds: \( (1, 2) \) and \( (2, 1) \) already span \( \nR^2 \), because 
 **Why this definition.** Drop (B1), and addresses stop being unique, as the list \( ((1, 0), (0, 1), (1, 1)) \) showed. Drop (B2), and some vectors have no address at all. Keeping both is exactly what an addressing system needs. The name comes from the everyday word: the basis is what everything else is built on.
 
 ::: {.remark}
-Why a list and not a set? Two reasons. Coordinates, defined below, are a column of numbers, and a column needs to know which scalar comes first. And a set would hide repeats: the list \( ((1, 0), (1, 0), (0, 1)) \) is dependent, since \( 1(1, 0) - 1(1, 0) = \0 \), but as a set \( \{(1, 0), (1, 0), (0, 1)\} = \{(1, 0), (0, 1)\} \) it would look like the standard basis.
+Why a list and not a set? Two reasons. Coordinates, defined below, are a column of numbers, and a column needs to know which scalar comes first. And a set would hide repeats: the list \( ((1, 0), (1, 0), (0, 1)) \) is dependent, since \( 1(1, 0) - 1(1, 0) = \cvec{0} \), but as a set \( \{(1, 0), (1, 0), (0, 1)\} = \{(1, 0), (0, 1)\} \) it would look like the standard basis.
 :::
 
 ::: {.warning}
@@ -134,21 +134,21 @@ We found the definition by asking for addresses that exist and are unique. The f
 ::: {#thm-unique-representation}
 [Unique Representation]
 
-Let \( V \) be a vector space over \( F \), and let \( \cB = (\v_1, \dots, \v_n) \) be a list in \( V \). Then \( \cB \) is a basis of \( V \) if and only if every \( \v \in V \) can be written as
+Let \( V \) be a vector space over \( F \), and let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a list in \( V \). Then \( \cB \) is a basis of \( V \) if and only if every \( \elem{v} \in V \) can be written as
 \[
-\v = a_1\v_1 + \dots + a_n\v_n \qquad (a_1, \dots, a_n \in F)
+\elem{v} = a_1\elem{v}_1 + \dots + a_n\elem{v}_n \qquad (a_1, \dots, a_n \in F)
 \]
 in **exactly one** way.
 :::
 
 ::: {.proof}
-\( (\imp) \) Let \( \v \in V \). Since \( \cB \) spans \( V \), there are scalars with \( \v = a_1\v_1 + \dots + a_n\v_n \). Suppose also \( \v = b_1\v_1 + \dots + b_n\v_n \). Subtracting the two expressions and regrouping with the vector space axioms,
+\( (\imp) \) Let \( \elem{v} \in V \). Since \( \cB \) spans \( V \), there are scalars with \( \elem{v} = a_1\elem{v}_1 + \dots + a_n\elem{v}_n \). Suppose also \( \elem{v} = b_1\elem{v}_1 + \dots + b_n\elem{v}_n \). Subtracting the two expressions and regrouping with the vector space axioms,
 \[
-(a_1 - b_1)\v_1 + \dots + (a_n - b_n)\v_n = \v - \v = \0.
+(a_1 - b_1)\elem{v}_1 + \dots + (a_n - b_n)\elem{v}_n = \elem{v} - \elem{v} = \elem{0}.
 \]
 Since \( \cB \) is linearly independent, \( a_i - b_i = 0 \) for every \( i \). Hence the two expressions are the same.
 
-\( (\impby) \) Every \( \v \in V \) is a combination of \( \cB \), so \( \cB \) spans \( V \). For independence, let \( a_1\v_1 + \dots + a_n\v_n = \0 \). We also have \( \0 = 0\v_1 + \dots + 0\v_n \). By uniqueness of the expression for the vector \( \0 \), all \( a_i = 0 \). Hence \( \cB \) is linearly independent, and \( \cB \) is a basis.
+\( (\impby) \) Every \( \elem{v} \in V \) is a combination of \( \cB \), so \( \cB \) spans \( V \). For independence, let \( a_1\elem{v}_1 + \dots + a_n\elem{v}_n = \elem{0} \). We also have \( \elem{0} = 0\elem{v}_1 + \dots + 0\elem{v}_n \). By uniqueness of the expression for the vector \( \elem{0} \), all \( a_i = 0 \). Hence \( \cB \) is linearly independent, and \( \cB \) is a basis.
 :::
 
 This is @thm-independence-unique-combination in the special case where the span is the whole space. The theorem also gives a second way to check that a list is a basis: solve for the coefficients of a general vector, and see that there is always exactly one solution. We did exactly that for \( ((1, 1), (1, -1)) \).
@@ -158,11 +158,11 @@ Whenever something exists and is unique, it deserves a name.
 ::: {#def-coordinates}
 [Coordinates]
 
-Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \), and let \( \v \in V \). The unique scalars \( a_1, \dots, a_n \) with \( \v = a_1\v_1 + \dots + a_n\v_n \) are the **coordinates** of \( \v \) **with respect to** \( \cB \). The column
+Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of a vector space \( V \) over \( F \), and let \( \elem{v} \in V \). The unique scalars \( a_1, \dots, a_n \) with \( \elem{v} = a_1\elem{v}_1 + \dots + a_n\elem{v}_n \) are the **coordinates** of \( \elem{v} \) **with respect to** \( \cB \). The column
 \[
-\coord{\v}{\cB} \coloneqq \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix} \in F^n
+\coord{\elem{v}}{\cB} \coloneqq \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix} \in F^n
 \]
-is the **coordinate vector** of \( \v \) with respect to \( \cB \).
+is the **coordinate vector** of \( \elem{v} \) with respect to \( \cB \).
 :::
 
 In the standard basis of \( F^n \), the coordinate vector of \( (x_1, \dots, x_n) \) is the column \( (x_1, \dots, x_n) \) itself. That is why we rarely notice coordinates in \( F^n \). In other bases and other spaces they carry real information.
@@ -192,7 +192,7 @@ Check: \( 4 - 3(1 + x) + 2(1 + x + x^2) = (4 - 3 + 2) + (-3 + 2)x + 2x^2 = 3 - x
 :::
 
 ::: {.warning}
-Coordinates depend on the basis **and on its order**. Take \( \v = (3, 1) \in \nR^2 \). With respect to the standard basis \( \cE = (\e_1, \e_2) \), \( \coord{\v}{\cE} = (3, 1) \). With respect to \( \cB = ((1, 1), (1, -1)) \), \( \coord{\v}{\cB} = (2, 1) \). With respect to \( \cB' = ((1, -1), (1, 1)) \), the same two vectors in the other order, \( \coord{\v}{\cB'} = (1, 2) \). A column of numbers means nothing until you say which ordered basis it refers to.
+Coordinates depend on the basis **and on its order**. Take \( \cvec{v} = (3, 1) \in \nR^2 \). With respect to the standard basis \( \cE = (\cvec{e}_1, \cvec{e}_2) \), \( \coord{\cvec{v}}{\cE} = (3, 1) \). With respect to \( \cB = ((1, 1), (1, -1)) \), \( \coord{\cvec{v}}{\cB} = (2, 1) \). With respect to \( \cB' = ((1, -1), (1, 1)) \), the same two vectors in the other order, \( \coord{\cvec{v}}{\cB'} = (1, 2) \). A column of numbers means nothing until you say which ordered basis it refers to.
 :::
 
 The point of coordinates is that they turn computations in \( V \) into computations with columns. That works because they respect the two operations.
@@ -200,24 +200,24 @@ The point of coordinates is that they turn computations in \( V \) into computat
 ::: {#thm-coordinates-linear}
 [Coordinates Respect the Operations]
 
-Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of a vector space \( V \) over \( F \). Then for all \( \u, \v \in V \) and \( c \in F \),
+Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of a vector space \( V \) over \( F \). Then for all \( \elem{u}, \elem{v} \in V \) and \( c \in F \),
 \[
-\coord{\u + \v}{\cB} = \coord{\u}{\cB} + \coord{\v}{\cB}, \qquad \coord{c\v}{\cB} = c\,\coord{\v}{\cB}.
+\coord{\elem{u} + \elem{v}}{\cB} = \coord{\elem{u}}{\cB} + \coord{\elem{v}}{\cB}, \qquad \coord{c\elem{v}}{\cB} = c\,\coord{\elem{v}}{\cB}.
 \]
-Moreover, every column \( (a_1, \dots, a_n) \in F^n \) is the coordinate vector of exactly one vector of \( V \), namely \( a_1\v_1 + \dots + a_n\v_n \).
+Moreover, every column \( (a_1, \dots, a_n) \in F^n \) is the coordinate vector of exactly one vector of \( V \), namely \( a_1\elem{v}_1 + \dots + a_n\elem{v}_n \).
 :::
 
 ::: {.proof}
-Let \( \coord{\u}{\cB} = (a_1, \dots, a_n) \) and \( \coord{\v}{\cB} = (b_1, \dots, b_n) \). By the vector space axioms,
+Let \( \coord{\elem{u}}{\cB} = (a_1, \dots, a_n) \) and \( \coord{\elem{v}}{\cB} = (b_1, \dots, b_n) \). By the vector space axioms,
 \[
-\u + \v = \sum_{i=1}^n a_i\v_i + \sum_{i=1}^n b_i\v_i = \sum_{i=1}^n (a_i + b_i)\v_i, \qquad c\v = c\sum_{i=1}^n b_i\v_i = \sum_{i=1}^n (cb_i)\v_i.
+\elem{u} + \elem{v} = \sum_{i=1}^n a_i\elem{v}_i + \sum_{i=1}^n b_i\elem{v}_i = \sum_{i=1}^n (a_i + b_i)\elem{v}_i, \qquad c\elem{v} = c\sum_{i=1}^n b_i\elem{v}_i = \sum_{i=1}^n (cb_i)\elem{v}_i.
 \]
-By @thm-unique-representation these are the only expressions of \( \u + \v \) and \( c\v \) in \( \cB \), so their coefficients are the coordinates: \( \coord{\u + \v}{\cB} = (a_i + b_i)_i \) and \( \coord{c\v}{\cB} = (cb_i)_i \), as claimed.
+By @thm-unique-representation these are the only expressions of \( \elem{u} + \elem{v} \) and \( c\elem{v} \) in \( \cB \), so their coefficients are the coordinates: \( \coord{\elem{u} + \elem{v}}{\cB} = (a_i + b_i)_i \) and \( \coord{c\elem{v}}{\cB} = (cb_i)_i \), as claimed.
 
-For the last statement, let \( (a_1, \dots, a_n) \in F^n \) and \( \w = a_1\v_1 + \dots + a_n\v_n \). By @def-coordinates, \( \coord{\w}{\cB} = (a_1, \dots, a_n) \). If also \( \coord{\w'}{\cB} = (a_1, \dots, a_n) \), then by definition \( \w' = a_1\v_1 + \dots + a_n\v_n = \w \).
+For the last statement, let \( (a_1, \dots, a_n) \in F^n \) and \( \elem{w} = a_1\elem{v}_1 + \dots + a_n\elem{v}_n \). By @def-coordinates, \( \coord{\elem{w}}{\cB} = (a_1, \dots, a_n) \). If also \( \coord{\elem{w}'}{\cB} = (a_1, \dots, a_n) \), then by definition \( \elem{w}' = a_1\elem{v}_1 + \dots + a_n\elem{v}_n = \elem{w} \).
 :::
 
-So a basis of length \( n \) sets up a one-to-one correspondence \( \v \mapsto \coord{\v}{\cB} \) between \( V \) and \( F^n \) that respects addition and scaling. Any question about sums and multiples in \( V \) can be answered in \( F^n \) instead. In Chapter 2 we will call such a correspondence an **isomorphism**.
+So a basis of length \( n \) sets up a one-to-one correspondence \( \elem{v} \mapsto \coord{\elem{v}}{\cB} \) between \( V \) and \( F^n \) that respects addition and scaling. Any question about sums and multiples in \( V \) can be answered in \( F^n \) instead. In Chapter 2 we will call such a correspondence an **isomorphism**.
 
 ## Every finite spanning list contains a basis
 
@@ -230,78 +230,78 @@ First, a small lemma that tells us when a kept list stays independent.
 ::: {#lem-append-independent}
 [Appending a Vector to an Independent List]
 
-Let \( (\u_1, \dots, \u_k) \) be a linearly independent list in a vector space \( V \), and let \( \v \in V \). Then \( (\u_1, \dots, \u_k, \v) \) is linearly independent **if and only if** \( \v \notin \Span(\u_1, \dots, \u_k) \).
+Let \( (\elem{u}_1, \dots, \elem{u}_k) \) be a linearly independent list in a vector space \( V \), and let \( \elem{v} \in V \). Then \( (\elem{u}_1, \dots, \elem{u}_k, \elem{v}) \) is linearly independent **if and only if** \( \elem{v} \notin \Span(\elem{u}_1, \dots, \elem{u}_k) \).
 :::
 
 ::: {.proof}
-\( (\imp) \) Suppose \( \v \in \Span(\u_1, \dots, \u_k) \), say \( \v = c_1\u_1 + \dots + c_k\u_k \). Then \( c_1\u_1 + \dots + c_k\u_k + (-1)\v = \0 \), with the coefficient \( -1 \ne 0 \). So the longer list is dependent. This proves \( (\imp) \) by contraposition.
+\( (\imp) \) Suppose \( \elem{v} \in \Span(\elem{u}_1, \dots, \elem{u}_k) \), say \( \elem{v} = c_1\elem{u}_1 + \dots + c_k\elem{u}_k \). Then \( c_1\elem{u}_1 + \dots + c_k\elem{u}_k + (-1)\elem{v} = \elem{0} \), with the coefficient \( -1 \ne 0 \). So the longer list is dependent. This proves \( (\imp) \) by contraposition.
 
-\( (\impby) \) Suppose \( \v \notin \Span(\u_1, \dots, \u_k) \), and let \( a_1\u_1 + \dots + a_k\u_k + b\v = \0 \). If \( b \ne 0 \), then \( b^{-1} \) exists and
+\( (\impby) \) Suppose \( \elem{v} \notin \Span(\elem{u}_1, \dots, \elem{u}_k) \), and let \( a_1\elem{u}_1 + \dots + a_k\elem{u}_k + b\elem{v} = \elem{0} \). If \( b \ne 0 \), then \( b^{-1} \) exists and
 \[
-\v = -b^{-1}a_1\u_1 - \dots - b^{-1}a_k\u_k \in \Span(\u_1, \dots, \u_k),
+\elem{v} = -b^{-1}a_1\elem{u}_1 - \dots - b^{-1}a_k\elem{u}_k \in \Span(\elem{u}_1, \dots, \elem{u}_k),
 \]
-a contradiction. Hence \( b = 0 \). Then \( a_1\u_1 + \dots + a_k\u_k = \0 \), and the independence of \( (\u_1, \dots, \u_k) \) gives \( a_1 = \dots = a_k = 0 \). So all coefficients are zero, and the longer list is independent.
+a contradiction. Hence \( b = 0 \). Then \( a_1\elem{u}_1 + \dots + a_k\elem{u}_k = \elem{0} \), and the independence of \( (\elem{u}_1, \dots, \elem{u}_k) \) gives \( a_1 = \dots = a_k = 0 \). So all coefficients are zero, and the longer list is independent.
 :::
 
-The direction \( (\impby) \) is @exr-independence-c2. When \( k = 0 \), the lemma says that the one-vector list \( (\v) \) is independent exactly when \( \v \notin \Span() = \{\0\} \), that is, when \( \v \ne \0 \), in agreement with @exm-independence-degenerate.
+The direction \( (\impby) \) is @exr-independence-c2. When \( k = 0 \), the lemma says that the one-vector list \( (\elem{v}) \) is independent exactly when \( \elem{v} \notin \Span() = \{\elem{0}\} \), that is, when \( \elem{v} \ne \elem{0} \), in agreement with @exm-independence-degenerate.
 
-Now the procedure. Given a list \( (\v_1, \dots, \v_m) \) in \( V \), **sifting** it means the following.
+Now the procedure. Given a list \( (\elem{v}_1, \dots, \elem{v}_m) \) in \( V \), **sifting** it means the following.
 
 ::: {.algorithm}
 Start with the empty list \( S_0 = () \). For \( r = 1, 2, \dots, m \) in turn:
 
-- if \( \v_r \notin \Span(S_{r-1}) \), **keep** it: \( S_r = (S_{r-1}, \v_r) \);
-- if \( \v_r \in \Span(S_{r-1}) \), **discard** it: \( S_r = S_{r-1} \).
+- if \( \elem{v}_r \notin \Span(S_{r-1}) \), **keep** it: \( S_r = (S_{r-1}, \elem{v}_r) \);
+- if \( \elem{v}_r \in \Span(S_{r-1}) \), **discard** it: \( S_r = S_{r-1} \).
 
-The final list \( S_m \) is the **sifted list** of \( (\v_1, \dots, \v_m) \).
+The final list \( S_m \) is the **sifted list** of \( (\elem{v}_1, \dots, \elem{v}_m) \).
 :::
 
-Here \( (S_{r-1}, \v_r) \) means the list \( S_{r-1} \) with \( \v_r \) appended at the end. Each \( S_r \) is a **sub-list** of \( (\v_1, \dots, \v_m) \): it is obtained by deleting some entries and keeping the rest in their original order.
+Here \( (S_{r-1}, \elem{v}_r) \) means the list \( S_{r-1} \) with \( \elem{v}_r \) appended at the end. Each \( S_r \) is a **sub-list** of \( (\elem{v}_1, \dots, \elem{v}_m) \): it is obtained by deleting some entries and keeping the rest in their original order.
 
 ::: {#thm-sift}
 [Sifting Theorem]
 
-Let \( (\v_1, \dots, \v_m) \) be a list in a vector space \( V \), and let \( S_m \) be its sifted list. Then \( S_m \) is linearly independent and
+Let \( (\elem{v}_1, \dots, \elem{v}_m) \) be a list in a vector space \( V \), and let \( S_m \) be its sifted list. Then \( S_m \) is linearly independent and
 \[
-\Span(S_m) = \Span(\v_1, \dots, \v_m).
+\Span(S_m) = \Span(\elem{v}_1, \dots, \elem{v}_m).
 \]
 In particular, every finite list that spans \( V \) contains a sub-list that is a basis of \( V \).
 :::
 
 ::: {.idea}
-Sifting protects two things at every step. A vector is kept only when it lies outside the span of what was kept before, so by @lem-append-independent the kept list stays independent. A vector is discarded only when it is already in that span, so by @thm-span-absorb discarding it loses nothing. We turn "at every step" into an induction on \( r \), the number of vectors read so far, with the invariant: \( S_r \) is independent and has the same span as \( \v_1, \dots, \v_r \).
+Sifting protects two things at every step. A vector is kept only when it lies outside the span of what was kept before, so by @lem-append-independent the kept list stays independent. A vector is discarded only when it is already in that span, so by @thm-span-absorb discarding it loses nothing. We turn "at every step" into an induction on \( r \), the number of vectors read so far, with the invariant: \( S_r \) is independent and has the same span as \( \elem{v}_1, \dots, \elem{v}_r \).
 :::
 
 ::: {.proof}
 We prove by induction on \( r \in \{0, 1, \dots, m\} \) the statement
 
-> \( P(r) \): the list \( S_r \) is linearly independent and \( \Span(S_r) = \Span(\v_1, \dots, \v_r) \).
+> \( P(r) \): the list \( S_r \) is linearly independent and \( \Span(S_r) = \Span(\elem{v}_1, \dots, \elem{v}_r) \).
 
 *Base case.* \( S_0 \) is the empty list, which is linearly independent, and both sides of the span equation are the span of the empty list. So \( P(0) \) holds.
 
-*Inductive step.* Let \( 1 \le r \le m \) and suppose \( P(r - 1) \) holds. Put \( W = \Span(S_{r-1}) \), so that \( W = \Span(\v_1, \dots, \v_{r-1}) \) by \( P(r - 1) \).
+*Inductive step.* Let \( 1 \le r \le m \) and suppose \( P(r - 1) \) holds. Put \( W = \Span(S_{r-1}) \), so that \( W = \Span(\elem{v}_1, \dots, \elem{v}_{r-1}) \) by \( P(r - 1) \).
 
-*Case 1: \( \v_r \in W \).* Then \( S_r = S_{r-1} \), which is independent. Since \( \v_r \in \Span(\v_1, \dots, \v_{r-1}) \), @thm-span-absorb gives \( \Span(\v_1, \dots, \v_r) = \Span(\v_1, \dots, \v_{r-1}) = W = \Span(S_r) \).
+*Case 1: \( \elem{v}_r \in W \).* Then \( S_r = S_{r-1} \), which is independent. Since \( \elem{v}_r \in \Span(\elem{v}_1, \dots, \elem{v}_{r-1}) \), @thm-span-absorb gives \( \Span(\elem{v}_1, \dots, \elem{v}_r) = \Span(\elem{v}_1, \dots, \elem{v}_{r-1}) = W = \Span(S_r) \).
 
-*Case 2: \( \v_r \notin W \).* Then \( S_r = (S_{r-1}, \v_r) \). Since \( S_{r-1} \) is independent and \( \v_r \notin \Span(S_{r-1}) \), @lem-append-independent shows that \( S_r \) is independent. For the spans, recall from @thm-span-subspace that the span of a list is a subspace, and is contained in every subspace containing the entries of the list. Every entry of \( S_r \) is one of \( \v_1, \dots, \v_r \), so \( \Span(S_r) \subseteq \Span(\v_1, \dots, \v_r) \). Conversely, \( \Span(S_r) \) is a subspace containing the entries of \( S_{r-1} \), so it contains \( W \), and with it \( \v_1, \dots, \v_{r-1} \); it also contains \( \v_r \). Hence \( \Span(\v_1, \dots, \v_r) \subseteq \Span(S_r) \).
+*Case 2: \( \elem{v}_r \notin W \).* Then \( S_r = (S_{r-1}, \elem{v}_r) \). Since \( S_{r-1} \) is independent and \( \elem{v}_r \notin \Span(S_{r-1}) \), @lem-append-independent shows that \( S_r \) is independent. For the spans, recall from @thm-span-subspace that the span of a list is a subspace, and is contained in every subspace containing the entries of the list. Every entry of \( S_r \) is one of \( \elem{v}_1, \dots, \elem{v}_r \), so \( \Span(S_r) \subseteq \Span(\elem{v}_1, \dots, \elem{v}_r) \). Conversely, \( \Span(S_r) \) is a subspace containing the entries of \( S_{r-1} \), so it contains \( W \), and with it \( \elem{v}_1, \dots, \elem{v}_{r-1} \); it also contains \( \elem{v}_r \). Hence \( \Span(\elem{v}_1, \dots, \elem{v}_r) \subseteq \Span(S_r) \).
 
 In both cases \( P(r) \) holds. By induction \( P(m) \) holds, which is the first statement.
 
-Finally, suppose \( (\v_1, \dots, \v_m) \) spans \( V \). Then \( S_m \) is a sub-list of it that is independent and satisfies \( \Span(S_m) = V \). So \( S_m \) is a basis of \( V \).
+Finally, suppose \( (\elem{v}_1, \dots, \elem{v}_m) \) spans \( V \). Then \( S_m \) is a sub-list of it that is independent and satisfies \( \Span(S_m) = V \). So \( S_m \) is a basis of \( V \).
 :::
 
 Alternatively, one can delete instead of keep. As long as the list is dependent, the Linear Dependence Lemma (@thm-linear-dependence-lemma) locates an entry lying in the span of the entries before it, and deleting that entry does not change the span. Each deletion shortens the list, so the process stops after at most \( m \) steps. Sifting performs the same idea in a single left-to-right pass.
 
-The decision "is \( \v_r \) in the span of the kept vectors?" is a small system of equations. For now we solve these systems by hand; Chapter 3 gives a systematic method.
+The decision "is \( \elem{v}_r \) in the span of the kept vectors?" is a small system of equations. For now we solve these systems by hand; Chapter 3 gives a systematic method.
 
 ::: {#exm-sifting}
 [Sifting a List in \( \nR^3 \)]
 
-Sift the list \( (\v_1, \dots, \v_6) \) in \( \nR^3 \), where
+Sift the list \( (\cvec{v}_1, \dots, \cvec{v}_6) \) in \( \nR^3 \), where
 \[
 \begin{aligned}
-&\v_1 = (1, 1, 1), \quad \v_2 = (2, 2, 2), \quad \v_3 = (1, 0, 0), \\
-&\v_4 = (3, 2, 2), \quad \v_5 = (1, 1, 0), \quad \v_6 = (0, 0, 1).
+&\cvec{v}_1 = (1, 1, 1), \quad \cvec{v}_2 = (2, 2, 2), \quad \cvec{v}_3 = (1, 0, 0), \\
+&\cvec{v}_4 = (3, 2, 2), \quad \cvec{v}_5 = (1, 1, 0), \quad \cvec{v}_6 = (0, 0, 1).
 \end{aligned}
 \]
 Hence find a basis of \( \nR^3 \) inside the list.
@@ -310,14 +310,14 @@ Hence find a basis of \( \nR^3 \) inside the list.
 ::: {.solution}
 We go through the list once, comparing each vector with the vectors kept so far.
 
-- \( \v_1 \): the kept list is empty, with span \( \{\0\} \). Since \( \v_1 \ne \0 \), **keep** \( \v_1 \).
-- \( \v_2 \): \( \v_2 = 2\v_1 \in \Span(\v_1) \). **Discard.**
-- \( \v_3 \): if \( (1, 0, 0) = a(1, 1, 1) = (a, a, a) \), the first entry gives \( a = 1 \) and the second gives \( a = 0 \), a contradiction. So \( \v_3 \notin \Span(\v_1) \). **Keep.**
-- \( \v_4 \): \( 2\v_1 + \v_3 = (2, 2, 2) + (1, 0, 0) = (3, 2, 2) = \v_4 \), so \( \v_4 \in \Span(\v_1, \v_3) \). **Discard.**
-- \( \v_5 \): suppose \( (1, 1, 0) = a(1, 1, 1) + b(1, 0, 0) = (a + b, a, a) \). The second entry gives \( a = 1 \) and the third gives \( a = 0 \), a contradiction. So \( \v_5 \notin \Span(\v_1, \v_3) \). **Keep.**
-- \( \v_6 \): \( \v_1 - \v_5 = (1, 1, 1) - (1, 1, 0) = (0, 0, 1) = \v_6 \), so \( \v_6 \in \Span(\v_1, \v_3, \v_5) \). **Discard.**
+- \( \cvec{v}_1 \): the kept list is empty, with span \( \{\cvec{0}\} \). Since \( \cvec{v}_1 \ne \cvec{0} \), **keep** \( \cvec{v}_1 \).
+- \( \cvec{v}_2 \): \( \cvec{v}_2 = 2\cvec{v}_1 \in \Span(\cvec{v}_1) \). **Discard.**
+- \( \cvec{v}_3 \): if \( (1, 0, 0) = a(1, 1, 1) = (a, a, a) \), the first entry gives \( a = 1 \) and the second gives \( a = 0 \), a contradiction. So \( \cvec{v}_3 \notin \Span(\cvec{v}_1) \). **Keep.**
+- \( \cvec{v}_4 \): \( 2\cvec{v}_1 + \cvec{v}_3 = (2, 2, 2) + (1, 0, 0) = (3, 2, 2) = \cvec{v}_4 \), so \( \cvec{v}_4 \in \Span(\cvec{v}_1, \cvec{v}_3) \). **Discard.**
+- \( \cvec{v}_5 \): suppose \( (1, 1, 0) = a(1, 1, 1) + b(1, 0, 0) = (a + b, a, a) \). The second entry gives \( a = 1 \) and the third gives \( a = 0 \), a contradiction. So \( \cvec{v}_5 \notin \Span(\cvec{v}_1, \cvec{v}_3) \). **Keep.**
+- \( \cvec{v}_6 \): \( \cvec{v}_1 - \cvec{v}_5 = (1, 1, 1) - (1, 1, 0) = (0, 0, 1) = \cvec{v}_6 \), so \( \cvec{v}_6 \in \Span(\cvec{v}_1, \cvec{v}_3, \cvec{v}_5) \). **Discard.**
 
-The sifted list is \( (\v_1, \v_3, \v_5) = ((1, 1, 1), (1, 0, 0), (1, 1, 0)) \). By @thm-sift it is independent and has the same span as the original list. That span is all of \( \nR^3 \), since it contains \( \e_1 = \v_3 \), \( \e_2 = \v_5 - \v_3 \) and \( \e_3 = \v_6 \), and hence every combination of them. So \( (\v_1, \v_3, \v_5) \) is a basis of \( \nR^3 \).
+The sifted list is \( (\cvec{v}_1, \cvec{v}_3, \cvec{v}_5) = ((1, 1, 1), (1, 0, 0), (1, 1, 0)) \). By @thm-sift it is independent and has the same span as the original list. That span is all of \( \nR^3 \), since it contains \( \cvec{e}_1 = \cvec{v}_3 \), \( \cvec{e}_2 = \cvec{v}_5 - \cvec{v}_3 \) and \( \cvec{e}_3 = \cvec{v}_6 \), and hence every combination of them. So \( (\cvec{v}_1, \cvec{v}_3, \cvec{v}_5) \) is a basis of \( \nR^3 \).
 :::
 
 Sifting has no memory of the future, so its output depends on the order of the input.
@@ -329,11 +329,11 @@ Sift \( ((1, 0), (0, 1), (1, 1)) \) and \( ((1, 1), (1, 0), (0, 1)) \) in \( \nR
 :::
 
 ::: {.solution}
-For the first list: \( (1, 0) \ne \0 \), so keep it. Every multiple of \( (1, 0) \) has second entry \( 0 \), so \( (0, 1) \notin \Span((1, 0)) \); keep it. Then \( (1, 1) = (1, 0) + (0, 1) \); discard it. The result is \( ((1, 0), (0, 1)) \).
+For the first list: \( (1, 0) \ne \cvec{0} \), so keep it. Every multiple of \( (1, 0) \) has second entry \( 0 \), so \( (0, 1) \notin \Span((1, 0)) \); keep it. Then \( (1, 1) = (1, 0) + (0, 1) \); discard it. The result is \( ((1, 0), (0, 1)) \).
 
-For the second list: \( (1, 1) \ne \0 \), so keep it. If \( (1, 0) = a(1, 1) = (a, a) \), then \( a = 1 \) and \( a = 0 \), which is impossible; keep \( (1, 0) \). Then \( (0, 1) = (1, 1) - (1, 0) \); discard it. The result is \( ((1, 1), (1, 0)) \).
+For the second list: \( (1, 1) \ne \cvec{0} \), so keep it. If \( (1, 0) = a(1, 1) = (a, a) \), then \( a = 1 \) and \( a = 0 \), which is impossible; keep \( (1, 0) \). Then \( (0, 1) = (1, 1) - (1, 0) \); discard it. The result is \( ((1, 1), (1, 0)) \).
 
-Both results are bases of \( \nR^2 \) (the lists span \( \nR^2 \) because they contain \( \e_1 \) and \( \e_2 \)), but they are different bases. A zero vector, by contrast, is discarded wherever it stands, because \( \0 \) lies in every span.
+Both results are bases of \( \nR^2 \) (the lists span \( \nR^2 \) because they contain \( \cvec{e}_1 \) and \( \cvec{e}_2 \)), but they are different bases. A zero vector, by contrast, is discarded wherever it stands, because \( \cvec{0} \) lies in every span.
 :::
 
 ::: {.check}
@@ -356,7 +356,7 @@ Every finite-dimensional vector space has a basis.
 Let \( V \) be finite-dimensional. By @def-finite-dimensional, \( V \) is spanned by some finite list. By @thm-sift, that list contains a sub-list that is a basis of \( V \).
 :::
 
-For \( V = \{\0\} \) the proof still works: \( \{\0\} \) is spanned by the empty list, and sifting it returns the empty list, which is the basis found in @exm-more-bases.
+For \( V = \{\elem{0}\} \) the proof still works: \( \{\elem{0}\} \) is spanned by the empty list, and sifting it returns the empty list, which is the basis found in @exm-more-bases.
 
 We now know that bases exist, and we can find one inside any finite spanning list. But a space has many bases. The next section proves the fact that makes them measurable: all bases of the same space have the same length.
 
@@ -368,27 +368,27 @@ We now know that bases exist, and we can find one inside any finite spanning lis
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Define what it means for a list \( (\v_1, \dots, \v_n) \) to be a basis of a vector space \( V \) over \( F \).
+1. Define what it means for a list \( (\elem{v}_1, \dots, \elem{v}_n) \) to be a basis of a vector space \( V \) over \( F \).
 2. True or false: every list that spans \( \nR^2 \) is a basis of \( \nR^2 \). Justify your answer.
 3. True or false: \( ((1, 0), (0, 1)) \) and \( ((0, 1), (1, 0)) \) are the same basis of \( \nR^2 \). Justify your answer.
-4. What is a basis of the zero space \( \{\0\} \)?
-5. When sifting a list, under what condition is the vector \( \v_r \) discarded?
-6. True or false: if \( \cB \) is a basis of \( V \) and \( \coord{\u}{\cB} = \coord{\v}{\cB} \), then \( \u = \v \). Justify your answer.
+4. What is a basis of the zero space \( \{\elem{0}\} \)?
+5. When sifting a list, under what condition is the vector \( \elem{v}_r \) discarded?
+6. True or false: if \( \cB \) is a basis of \( V \) and \( \coord{\elem{u}}{\cB} = \coord{\elem{v}}{\cB} \), then \( \elem{u} = \elem{v} \). Justify your answer.
 :::
 :::
 
 ::: {.solution}
 (a) See @def-basis: the list is linearly independent and spans \( V \).
 
-(b) False. \( ((1, 0), (0, 1), (1, 1)) \) spans \( \nR^2 \), but it is dependent, since \( (1, 0) + (0, 1) - (1, 1) = \0 \).
+(b) False. \( ((1, 0), (0, 1), (1, 1)) \) spans \( \nR^2 \), but it is dependent, since \( (1, 0) + (0, 1) - (1, 1) = \cvec{0} \).
 
 (c) False. A basis is a list, and the two lists have their entries in different orders. The difference is visible in coordinates: \( (3, 1) \) has coordinate vector \( (3, 1) \) in the first basis and \( (1, 3) \) in the second.
 
 (d) The empty list \( () \), by @exm-more-bases (c).
 
-(e) When \( \v_r \) lies in the span of the vectors kept before it, that is, \( \v_r \in \Span(S_{r-1}) \).
+(e) When \( \elem{v}_r \) lies in the span of the vectors kept before it, that is, \( \elem{v}_r \in \Span(S_{r-1}) \).
 
-(f) True. If both coordinate vectors equal \( (a_1, \dots, a_n) \), then \( \u = a_1\v_1 + \dots + a_n\v_n = \v \) by @def-coordinates, where \( \cB = (\v_1, \dots, \v_n) \).
+(f) True. If both coordinate vectors equal \( (a_1, \dots, a_n) \), then \( \elem{u} = a_1\elem{v}_1 + \dots + a_n\elem{v}_n = \elem{v} \) by @def-coordinates, where \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \).
 :::
 
 ### B. Practice
@@ -396,7 +396,7 @@ We now know that bases exist, and we can find one inside any finite spanning lis
 ::: {#exr-basis-b1}
 [B1: A Basis of \( \nR^3 \) and Coordinates]
 
-Let \( \cB = ((1, 1, 0), (0, 1, 1), (1, 0, 1)) \). Show that \( \cB \) is a basis of \( \nR^3 \). Hence find \( \coord{\v}{\cB} \) for \( \v = (2, 3, 5) \).
+Let \( \cB = ((1, 1, 0), (0, 1, 1), (1, 0, 1)) \). Show that \( \cB \) is a basis of \( \nR^3 \). Hence find \( \coord{\cvec{v}}{\cB} \) for \( \cvec{v} = (2, 3, 5) \).
 :::
 
 ::: {.solution}
@@ -410,7 +410,7 @@ b = \frac{-p + q + r}{2}, \qquad c = \frac{p - q + r}{2}, \qquad a = \frac{p + q
 \]
 Conversely, these values satisfy the three equations: for instance \( a + c = \frac{2p}{2} = p \), and the other two are checked the same way. So every vector of \( \nR^3 \) has exactly one expression in \( \cB \), and \( \cB \) is a basis by @thm-unique-representation.
 
-For \( (p, q, r) = (2, 3, 5) \): \( a = \frac{2 + 3 - 5}{2} = 0 \), \( b = \frac{-2 + 3 + 5}{2} = 3 \), \( c = \frac{2 - 3 + 5}{2} = 2 \). Check: \( 0(1, 1, 0) + 3(0, 1, 1) + 2(1, 0, 1) = (2, 3, 5) \). Hence \( \coord{\v}{\cB} = (0, 3, 2) \).
+For \( (p, q, r) = (2, 3, 5) \): \( a = \frac{2 + 3 - 5}{2} = 0 \), \( b = \frac{-2 + 3 + 5}{2} = 3 \), \( c = \frac{2 - 3 + 5}{2} = 2 \). Check: \( 0(1, 1, 0) + 3(0, 1, 1) + 2(1, 0, 1) = (2, 3, 5) \). Hence \( \coord{\cvec{v}}{\cB} = (0, 3, 2) \).
 :::
 
 ::: {#exr-basis-b2}
@@ -506,23 +506,23 @@ Hence the list is a basis of \( U \).
 ::: {#exr-basis-c3}
 [C3: Rescaling a Basis]
 
-Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \) over \( F \), and let \( c_1, \dots, c_n \in F \) be **non-zero**.
+Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of \( V \) over \( F \), and let \( c_1, \dots, c_n \in F \) be **non-zero**.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \cB' = (c_1\v_1, \dots, c_n\v_n) \) is a basis of \( V \).
-2. Express \( \coord{\v}{\cB'} \) in terms of \( \coord{\v}{\cB} \).
+1. Prove that \( \cB' = (c_1\elem{v}_1, \dots, c_n\elem{v}_n) \) is a basis of \( V \).
+2. Express \( \coord{\elem{v}}{\cB'} \) in terms of \( \coord{\elem{v}}{\cB} \).
 3. Explain why the conclusion of (a) can fail if some \( c_i = 0 \).
 :::
 :::
 
 ::: {.solution}
-(a) Let \( \v \in V \) and \( \coord{\v}{\cB} = (a_1, \dots, a_n) \). Since each \( c_i \ne 0 \), \( c_i^{-1} \) exists, and
+(a) Let \( \elem{v} \in V \) and \( \coord{\elem{v}}{\cB} = (a_1, \dots, a_n) \). Since each \( c_i \ne 0 \), \( c_i^{-1} \) exists, and
 \[
-\v = \sum_{i=1}^n a_i\v_i = \sum_{i=1}^n (a_ic_i^{-1})(c_i\v_i).
+\elem{v} = \sum_{i=1}^n a_i\elem{v}_i = \sum_{i=1}^n (a_ic_i^{-1})(c_i\elem{v}_i).
 \]
-So \( \v \) has an expression in \( \cB' \). Suppose \( \v = \sum_i b_i(c_i\v_i) = \sum_i (b_ic_i)\v_i \). By uniqueness of the expression in \( \cB \) (@thm-unique-representation), \( b_ic_i = a_i \) for each \( i \), so \( b_i = a_ic_i^{-1} \). Hence the expression in \( \cB' \) is unique, and \( \cB' \) is a basis by @thm-unique-representation.
+So \( \elem{v} \) has an expression in \( \cB' \). Suppose \( \elem{v} = \sum_i b_i(c_i\elem{v}_i) = \sum_i (b_ic_i)\elem{v}_i \). By uniqueness of the expression in \( \cB \) (@thm-unique-representation), \( b_ic_i = a_i \) for each \( i \), so \( b_i = a_ic_i^{-1} \). Hence the expression in \( \cB' \) is unique, and \( \cB' \) is a basis by @thm-unique-representation.
 
-(b) By (a), \( \coord{\v}{\cB'} = (a_1c_1^{-1}, \dots, a_nc_n^{-1}) \): divide the \( i \)-th coordinate by \( c_i \).
+(b) By (a), \( \coord{\elem{v}}{\cB'} = (a_1c_1^{-1}, \dots, a_nc_n^{-1}) \): divide the \( i \)-th coordinate by \( c_i \).
 
-(c) If \( c_1 = 0 \), then \( \cB' \) contains \( 0\v_1 = \0 \), and \( 1 \cdot \0 + 0 \cdot c_2\v_2 + \dots + 0 \cdot c_n\v_n = \0 \) is a combination with a non-zero coefficient. So \( \cB' \) is dependent and is not a basis.
+(c) If \( c_1 = 0 \), then \( \cB' \) contains \( 0\elem{v}_1 = \elem{0} \), and \( 1 \cdot \elem{0} + 0 \cdot c_2\elem{v}_2 + \dots + 0 \cdot c_n\elem{v}_n = \elem{0} \) is a combination with a non-zero coefficient. So \( \cB' \) is dependent and is not a basis.
 :::

@@ -21,7 +21,7 @@ The second half of the chapter answers a question that sounds innocent: how big 
 ## Named moves
 
 - **The three-check subspace test.** Zero vector, closed under addition, closed under scaling, each check ending with its own sentence.
-- **"Let \( a_1\v_1 + \dots + a_k\v_k = \0 \)."** The first line of every independence proof; the goal is then to show every \( a_i \) is zero.
+- **"Let \( a_1\elem{v}_1 + \dots + a_k\elem{v}_k = \elem{0} \)."** The first line of every independence proof; the goal is then to show every \( a_i \) is zero.
 - **Exchange one vector at a time.** Swap a vector of an independent list into a spanning list without losing the span.
 - **Count instead of check.** In a space of dimension \( n \), an independent list of length \( n \) is automatically a basis, and so is a spanning list of length \( n \).
 - **Basis of the smallest space, then extend.** For any dimension formula, start from a basis of the smallest subspace in sight, extend it, and count.
