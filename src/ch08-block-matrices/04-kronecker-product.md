@@ -1,6 +1,6 @@
 # The Kronecker Product
 
-So far the unknown in a matrix equation has been a vector: \( \A\x = \b \). Many natural questions have a matrix as the unknown instead. Which matrices commute with a given \( \A \)? Which \( \X \) solve \( \A \X + \X \B = \C \)? Such an equation is still linear in the entries of \( \X \), so in principle it is an ordinary linear system. The trouble is bookkeeping: we need to know what the coefficient matrix of that system is. This section builds it from \( \A \) and \( \B \) with one operation, the Kronecker product, and turns matrix equations into systems we already know how to solve.
+So far the unknown in a matrix equation has been a vector: \( \A\cvec{x} = \cvec{b} \). Many natural questions have a matrix as the unknown instead. Which matrices commute with a given \( \A \)? Which \( \X \) solve \( \A \X + \X \B = \C \)? Such an equation is still linear in the entries of \( \X \), so in principle it is an ordinary linear system. The trouble is bookkeeping: we need to know what the coefficient matrix of that system is. This section builds it from \( \A \) and \( \B \) with one operation, the Kronecker product, and turns matrix equations into systems we already know how to solve.
 
 ## From a matrix equation to a linear system
 
@@ -48,7 +48,7 @@ To work with single entries we need to know where each product \( a_{ij}b_{kl} \
 \A \otimes \B = \begin{pmatrix} 1\B & 2\B \\ 3\B & 4\B \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 & 2 \\ 1 & 0 & 2 & 0 \\ 0 & 3 & 0 & 4 \\ 3 & 0 & 4 & 0 \end{pmatrix}.
 \]
 Check one entry against \( (\ast) \): row \( 3 = (2-1)\cdot 2 + 1 \) and column \( 2 = (1-1)\cdot 2 + 2 \) give \( a_{21}b_{12} = 3 \cdot 1 = 3 \), as displayed.
-2. **Vectors.** For column vectors \( \u \in F^m \) and \( \v \in F^p \) (so \( n = q = 1 \)), \( \u \otimes \v \in F^{mp} \) lists all products \( u_iv_k \) in dictionary order. In particular, for standard basis vectors, \( \e_i \otimes \e_k = \e_{(i-1)p+k} \in F^{mp} \): the only non-zero product is \( 1 \cdot 1 \) in position \( (i-1)p + k \). For a column \( \u \in F^m \) and a row \( \v\tp \), \( \u \otimes \v\tp \) is the \( m \times p \) matrix with entries \( u_iv_k \), which is the outer product \( \u\v\tp \) of @cor-outer-product-expansion.
+2. **Vectors.** For column vectors \( \cvec{u} \in F^m \) and \( \cvec{v} \in F^p \) (so \( n = q = 1 \)), \( \cvec{u} \otimes \cvec{v} \in F^{mp} \) lists all products \( u_iv_k \) in dictionary order. In particular, for standard basis vectors, \( \cvec{e}_i \otimes \cvec{e}_k = \cvec{e}_{(i-1)p+k} \in F^{mp} \): the only non-zero product is \( 1 \cdot 1 \) in position \( (i-1)p + k \). For a column \( \cvec{u} \in F^m \) and a row \( \cvec{v}\tp \), \( \cvec{u} \otimes \cvec{v}\tp \) is the \( m \times p \) matrix with entries \( u_iv_k \), which is the outer product \( \cvec{u}\cvec{v}\tp \) of @cor-outer-product-expansion.
 3. **Identity blocks.** \( \I_n \otimes \B \) has \( \B \) in each diagonal block and zero blocks elsewhere, so it is the block diagonal matrix \( \B \oplus \dots \oplus \B \) with \( n \) copies of \( \B \) (@def-block-diagonal). By contrast, \( \A \otimes \I_m \) replaces each entry \( a_{ij} \) by the \( m \times m \) block \( a_{ij}\I_m \). Taking both, \( \I_n \otimes \I_m = \I_{nm} \): by \( (\ast) \) its entries are \( \delta_{ij}\delta_{kl} \), which is \( 1 \) exactly when the row and column labels \( (i, k) \) and \( (j, l) \) agree.
 4. **The degenerate case \( 1 \times 1 \).** If \( \A = (a) \) is \( 1 \times 1 \), then \( \A \otimes \B = a\B \); if \( \B = (b) \), then \( \A \otimes \B = b\A \). So a \( 1 \times 1 \) factor behaves like a scalar, and \( (1) \otimes \B = \B \). This case is worth keeping in mind: it shows that the Kronecker product extends scalar multiplication, which is why it is bilinear below.
 
@@ -121,11 +121,11 @@ while the rule needs only two \( 2 \times 2 \) products, \( \A \C = \begin{pmatr
 
 The warning said that \( \A \otimes \B \) and \( \B \otimes \A \) differ. They differ only in the order in which rows and columns are labeled: \( \A \otimes \B \) uses (index of \( \A \), index of \( \B \)) in dictionary order, \( \B \otimes \A \) the reverse order. Relabeling rows and columns by the same permutation is conjugation by a permutation matrix, and that is what the next result makes precise.
 
-First, a fact about permutation matrices. Recall that for \( \sigma \in S_N \), the permutation matrix \( \P_\sigma \) has \( j \)-th column \( \e_{\sigma(j)} \), and \( \P_\sigma^{-1} = \P_\sigma\tp \) (@def-permutation-matrix, @lem-permutation-matrices). For every \( \M \in M_N(F) \),
+First, a fact about permutation matrices. Recall that for \( \sigma \in S_N \), the permutation matrix \( \P_\sigma \) has \( j \)-th column \( \cvec{e}_{\sigma(j)} \), and \( \P_\sigma^{-1} = \P_\sigma\tp \) (@def-permutation-matrix, @lem-permutation-matrices). For every \( \M \in M_N(F) \),
 \[
 \big(\P_\sigma\tp \M \P_\sigma\big)_{rs} = \M_{\sigma(r)\,\sigma(s)} \qquad (1 \le r, s \le N). \tag{$\dagger$}
 \]
-Indeed, by @thm-three-views-of-product column \( s \) of \( \M \P_\sigma \) is \( \M\e_{\sigma(s)} \), which is column \( \sigma(s) \) of \( \M \). Row \( r \) of \( \P_\sigma\tp \) is \( \e_{\sigma(r)}\tp \), so by the same theorem row \( r \) of \( \P_\sigma\tp \L \) is row \( \sigma(r) \) of \( \L \), for any \( \L \in M_N(F) \). Combining the two gives \( (\dagger) \).
+Indeed, by @thm-three-views-of-product column \( s \) of \( \M \P_\sigma \) is \( \M\cvec{e}_{\sigma(s)} \), which is column \( \sigma(s) \) of \( \M \). Row \( r \) of \( \P_\sigma\tp \) is \( \cvec{e}_{\sigma(r)}\tp \), so by the same theorem row \( r \) of \( \P_\sigma\tp \L \) is row \( \sigma(r) \) of \( \L \), for any \( \L \in M_N(F) \). Combining the two gives \( (\dagger) \).
 
 ::: {#prp-kronecker-swap-similar}
 [Swapping the Factors Is a Permutation Similarity]
@@ -174,7 +174,7 @@ For rank, bring both factors to rank normal form, \( \A = \Q \N_r\P \) and \( \B
 \]
 The outer factors are invertible by @thm-kronecker-properties (e), so \( \rank(\A \otimes \B) = \rank(\N_r \otimes \N_s) \) by @thm-rank-product-inequality.
 
-By \( (\ast) \), the entry of \( \N_r \otimes \N_s \) in position \( ((i-1)p + k, (j-1)q + l) \) is \( 1 \) if \( i = j \le r \) and \( k = l \le s \), and \( 0 \) otherwise. So for each of the \( rs \) pairs \( (i, k) \) with \( i \le r \), \( k \le s \), column \( (i-1)q + k \) equals \( \e_{(i-1)p+k} \), and every other column is zero. Distinct pairs give distinct standard basis vectors, so these \( rs \) columns are linearly independent and span the column space. Hence \( \rank(\N_r \otimes \N_s) = rs \) by @def-rank-matrix, which proves (a). (If \( r = 0 \) or \( s = 0 \), the matrix is zero and both sides are \( 0 \).)
+By \( (\ast) \), the entry of \( \N_r \otimes \N_s \) in position \( ((i-1)p + k, (j-1)q + l) \) is \( 1 \) if \( i = j \le r \) and \( k = l \le s \), and \( 0 \) otherwise. So for each of the \( rs \) pairs \( (i, k) \) with \( i \le r \), \( k \le s \), column \( (i-1)q + k \) equals \( \cvec{e}_{(i-1)p+k} \), and every other column is zero. Distinct pairs give distinct standard basis vectors, so these \( rs \) columns are linearly independent and span the column space. Hence \( \rank(\N_r \otimes \N_s) = rs \) by @def-rank-matrix, which proves (a). (If \( r = 0 \) or \( s = 0 \), the matrix is zero and both sides are \( 0 \).)
 
 (b) By \( (\ast) \) with \( p = q = m \), the diagonal entries of \( \A \otimes \B \) are those with \( (i-1)m + k = (j-1)m + l \), that is \( i = j \) and \( k = l \) by uniqueness of division with remainder, and they equal \( a_{ii}b_{kk} \). By @def-trace,
 \[
@@ -210,14 +210,14 @@ We return to the question of the opening: turning a matrix equation into a linea
 ::: {#def-vec-operator}
 [Vectorization]
 
-Let \( \X = (x_{ij}) \in M_{m \times n}(F) \) have columns \( \x_1, \dots, \x_n \in F^m \). Its **vectorization** is the column vector
+Let \( \X = (x_{ij}) \in M_{m \times n}(F) \) have columns \( \cvec{x}_1, \dots, \cvec{x}_n \in F^m \). Its **vectorization** is the column vector
 \[
-\vecop \X \coloneqq \begin{pmatrix} \x_1 \\ \x_2 \\ \vdots \\ \x_n \end{pmatrix} \in F^{mn},
+\vecop \X \coloneqq \begin{pmatrix} \cvec{x}_1 \\ \cvec{x}_2 \\ \vdots \\ \cvec{x}_n \end{pmatrix} \in F^{mn},
 \]
 whose entry in position \( (j-1)m + i \) is \( x_{ij} \), for \( 1 \le i \le m \), \( 1 \le j \le n \).
 :::
 
-For example, \( \vecop\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} = (1, 3, 2, 4) \), read down the first column and then down the second. For a column \( \x \in F^m \) (the case \( n = 1 \)), \( \vecop \x = \x \). The map \( \vecop \colon M_{m \times n}(F) \to F^{mn} \) is linear, since each entry of \( \vecop \X \) is an entry of \( \X \), and bijective, since it only rearranges entries; so it is an isomorphism. It sends the matrix unit \( \E_{ij} \) to \( \e_{(j-1)m+i} = \e_j \otimes \e_i \) (Example 2, with the index of the column first). More generally, \( \vecop(\u\v\tp) = \v \otimes \u \) for \( \u \in F^m \) and \( \v \in F^n \): column \( j \) of \( \u\v\tp \) is \( v_j\u \).
+For example, \( \vecop\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} = (1, 3, 2, 4) \), read down the first column and then down the second. For a column \( \cvec{x} \in F^m \) (the case \( n = 1 \)), \( \vecop \cvec{x} = \cvec{x} \). The map \( \vecop \colon M_{m \times n}(F) \to F^{mn} \) is linear, since each entry of \( \vecop \X \) is an entry of \( \X \), and bijective, since it only rearranges entries; so it is an isomorphism. It sends the matrix unit \( \E_{ij} \) to \( \cvec{e}_{(j-1)m+i} = \cvec{e}_j \otimes \cvec{e}_i \) (Example 2, with the index of the column first). More generally, \( \vecop(\cvec{u}\cvec{v}\tp) = \cvec{v} \otimes \cvec{u} \) for \( \cvec{u} \in F^m \) and \( \cvec{v} \in F^n \): column \( j \) of \( \cvec{u}\cvec{v}\tp \) is \( v_j\cvec{u} \).
 
 Two conventions are in use, and they differ. Some books stack the **rows** instead, which exchanges the roles of the two factors in the next theorem. We always stack columns.
 
@@ -290,10 +290,10 @@ The coefficient matrix is upper triangular with non-zero diagonal entries \( 2, 
 In this example the coefficient matrix came out triangular, with diagonal entries \( a_{ii} + b_{jj} \). That is no accident when \( \A \) is upper triangular and \( \B \) lower triangular, as @exr-kronecker-product-c2 below shows. In general, whether \( \I_n \otimes \A + \B\tp \otimes \I_m \) is invertible depends on the eigenvalues of \( \A \) and \( \B \): over \( \nC \), the equation \( \A \X - \X \B = \C \) is uniquely solvable for every \( \C \) exactly when \( \A \) and \( \B \) have no common eigenvalue. That criterion needs eigenvalues and is proved in Chapter 12, and its quantitative form appears in Chapter 20.
 
 ::: {.warning}
-**Keep the order and the transpose in \( \vecop(\A \X \B) = (\B\tp \otimes \A)\vecop \X \).** Both \( \A \otimes \B\tp \) and \( \B \otimes \A \) look plausible, and both are wrong. With \( \X = \E_{11} \in M_2(F) \), \( \A = \I_2 \) and \( \B = \E_{21} \), we get \( \A \X \B = \E_{11}\E_{21} = 0 \), and indeed \( (\B\tp \otimes \I_2)\,\e_1 = (\E_{12} \otimes \I_2)\e_1 = \0 \), because the first column of \( \E_{12} \otimes \I_2 \) is zero. But \( (\B \otimes \I_2)\,\e_1 = (\E_{21} \otimes \I_2)\e_1 = \e_3 \ne \0 \). So \( \B \otimes \A \) fails. A similar test with \( \A = \E_{12} \), \( \X = \E_{21} \), \( \B = \I_2 \) refutes \( \A \otimes \B\tp \). If a formula is in doubt, test it on matrix units.
+**Keep the order and the transpose in \( \vecop(\A \X \B) = (\B\tp \otimes \A)\vecop \X \).** Both \( \A \otimes \B\tp \) and \( \B \otimes \A \) look plausible, and both are wrong. With \( \X = \E_{11} \in M_2(F) \), \( \A = \I_2 \) and \( \B = \E_{21} \), we get \( \A \X \B = \E_{11}\E_{21} = 0 \), and indeed \( (\B\tp \otimes \I_2)\,\cvec{e}_1 = (\E_{12} \otimes \I_2)\cvec{e}_1 = \cvec{0} \), because the first column of \( \E_{12} \otimes \I_2 \) is zero. But \( (\B \otimes \I_2)\,\cvec{e}_1 = (\E_{21} \otimes \I_2)\cvec{e}_1 = \cvec{e}_3 \ne \cvec{0} \). So \( \B \otimes \A \) fails. A similar test with \( \A = \E_{12} \), \( \X = \E_{21} \), \( \B = \I_2 \) refutes \( \A \otimes \B\tp \). If a formula is in doubt, test it on matrix units.
 :::
 
-The Kronecker product is the coordinate shadow of a basis-free construction: the tensor product of linear maps, in Chapter 15, whose matrix in suitable bases is exactly \( \A \otimes \B \). The dictionary order in \( (\ast) \) will reappear there as an ordering of a basis \( \v_i \otimes \w_k \).
+The Kronecker product is the coordinate shadow of a basis-free construction: the tensor product of linear maps, in Chapter 15, whose matrix in suitable bases is exactly \( \A \otimes \B \). The dictionary order in \( (\ast) \) will reappear there as an ordering of a basis \( \elem{v}_i \otimes \elem{w}_k \).
 
 ## Exercises
 
@@ -377,9 +377,9 @@ Let \( \A \in M_m(F) \) and \( \C \in M_{m \times n}(F) \), and consider \( \A \
 ::: {.solution}
 (a) By @thm-vec-identity with \( \B = \I_n \), \( \vecop(\A \X) = (\I_n \otimes \A)\vecop \X \), so \( \M = \I_n \otimes \A = \A \oplus \dots \oplus \A \), with \( n \) blocks.
 
-(b) Write \( \vecop \X \) and \( \vecop \C \) as stacks of the columns \( \x_j \) and \( \c_j \). By @thm-block-multiplication, \( (\A \oplus \dots \oplus \A)\vecop \X \) is the stack of the \( \A\x_j \). So the system says \( \A\x_j = \c_j \) for \( j = 1, \dots, n \), and the unknowns of different columns never meet.
+(b) Write \( \vecop \X \) and \( \vecop \C \) as stacks of the columns \( \cvec{x}_j \) and \( \cvec{c}_j \). By @thm-block-multiplication, \( (\A \oplus \dots \oplus \A)\vecop \X \) is the stack of the \( \A\cvec{x}_j \). So the system says \( \A\cvec{x}_j = \cvec{c}_j \) for \( j = 1, \dots, n \), and the unknowns of different columns never meet.
 
-(c) \( (\impby) \) If \( \A \) is invertible, then \( \A \X = \C \) forces \( \X = \A^{-1}\C \), and this \( \X \) is a solution. \( (\imp) \) Suppose \( \A \X = \C \) is solvable for every \( \C \). Given \( \c \in F^m \), take \( \C \) with every column equal to \( \c \); by (b), a solution gives \( \x \) with \( \A\x = \c \). So \( \A\x = \c \) is solvable for every \( \c \), and \( \A \) is invertible by @thm-invertible-tfae ((e) \( \imp \) (a)).
+(c) \( (\impby) \) If \( \A \) is invertible, then \( \A \X = \C \) forces \( \X = \A^{-1}\C \), and this \( \X \) is a solution. \( (\imp) \) Suppose \( \A \X = \C \) is solvable for every \( \C \). Given \( \cvec{c} \in F^m \), take \( \C \) with every column equal to \( \cvec{c} \); by (b), a solution gives \( \cvec{x} \) with \( \A\cvec{x} = \cvec{c} \). So \( \A\cvec{x} = \cvec{c} \) is solvable for every \( \cvec{c} \), and \( \A \) is invertible by @thm-invertible-tfae ((e) \( \imp \) (a)).
 
 (d) By @thm-vec-identity with the left factor \( \I_2 \), \( \vecop(\X \A) = (\A\tp \otimes \I_2)\vecop \X \). With \( \A\tp = \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix} \), \( \vecop \X = (x_{11}, x_{21}, x_{12}, x_{22}) \) and \( \vecop \C = (3, 0, 7, 1) \), the system is
 \[

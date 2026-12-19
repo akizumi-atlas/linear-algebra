@@ -41,7 +41,7 @@ In words: the row partition says where the horizontal lines go. Block row \( r \
 
 - **Every entry a block.** With \( m_r = 1 \) and \( n_s = 1 \) for all \( r, s \), the block \( \A_{rs} \) is the \( 1 \times 1 \) matrix \( (a_{rs}) \). A matrix is its own finest block matrix.
 - **One block.** With \( a = b = 1 \), the single block is \( \A \) itself. This degenerate partition matters because a statement about block matrices then says something about ordinary matrices, and the statement must not break.
-- **Columns as blocks.** Row partition \( m \), column partition \( 1, 1, \dots, 1 \). The blocks are the \( n \) columns of \( \A \): \( \A = \begin{pmatrix} \a_1 & \cdots & \a_n \end{pmatrix} \), as in Chapter 0.
+- **Columns as blocks.** Row partition \( m \), column partition \( 1, 1, \dots, 1 \). The blocks are the \( n \) columns of \( \A \): \( \A = \begin{pmatrix} \cvec{a}_1 & \cdots & \cvec{a}_n \end{pmatrix} \), as in Chapter 0.
 - **The hook.** For \( \M \) and \( \N \) above, both partitions are \( 2, 2 \), so the column partition of \( \M \) equals the row partition of \( \N \): they are conformable.
 
 **Non-example by minimal change.** Keep \( \M \) with column partition \( 2, 2 \), but cut \( \N \) with row partition \( 1, 3 \). The product \( \M \N \) is still defined, and both partitions are legitimate. What fails is conformability: the first block column of \( \M \) has \( 2 \) columns, while the first block row of \( \N \) has \( 1 \) row, so the "product" \( \A \cdot \N_{11} \) of a \( 2 \times 2 \) matrix with a \( 1 \times 2 \) matrix is undefined.
@@ -104,7 +104,7 @@ whenever the partitions are conformable. Sums and scalar multiples of matrices w
 \[
 \M = \begin{pmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 \end{pmatrix},
 \]
-and subtracting row \( 4 \) from row \( 1 \), which does not change the determinant (@thm-det-row-operations), gives the permutation matrix that swaps \( \e_1 \) and \( \e_4 \), whose determinant is \( -1 \). So \( \det \M = -1 \ne 0 \). Section 3 shows that the formula does hold when \( \C \) and \( \D \) commute; here \( \C \D = \E_{21} \ne 0 = \D \C \).
+and subtracting row \( 4 \) from row \( 1 \), which does not change the determinant (@thm-det-row-operations), gives the permutation matrix that swaps \( \cvec{e}_1 \) and \( \cvec{e}_4 \), whose determinant is \( -1 \). So \( \det \M = -1 \ne 0 \). Section 3 shows that the formula does hold when \( \C \) and \( \D \) commute; here \( \C \D = \E_{21} \ne 0 = \D \C \).
 :::
 
 Transposing a block matrix transposes each block and reflects the array of blocks.
@@ -123,25 +123,25 @@ For \( 1 \le j \le n_s \) and \( 1 \le i \le m_r \), by @def-block-partition and
 
 The finest and coarsest partitions turn @thm-block-multiplication into facts we already know, and one mixed choice gives something new.
 
-Partition \( \A \in M_{m \times n}(F) \) trivially (one block) and \( \B \in M_{n \times p}(F) \) into columns (row partition \( n \), column partition \( 1, \dots, 1 \)). These are conformable, and the theorem says that the \( k \)-th block of \( \A \B \), its \( k \)-th column, is \( \A\b_k \). That is the column view of @thm-three-views-of-product. Partitioning \( \A \) into rows and \( \B \) trivially gives the row view in the same way.
+Partition \( \A \in M_{m \times n}(F) \) trivially (one block) and \( \B \in M_{n \times p}(F) \) into columns (row partition \( n \), column partition \( 1, \dots, 1 \)). These are conformable, and the theorem says that the \( k \)-th block of \( \A \B \), its \( k \)-th column, is \( \A\cvec{b}_k \). That is the column view of @thm-three-views-of-product. Partitioning \( \A \) into rows and \( \B \) trivially gives the row view in the same way.
 
 Now cut \( \A \) into columns and \( \B \) into rows. Both middle partitions are \( 1, 1, \dots, 1 \) (with \( n \) ones), so they are conformable, and the product has a single block.
 
 ::: {#cor-outer-product-expansion}
 [Outer Product Expansion]
 
-Let \( \A \in M_{m \times n}(F) \) have columns \( \a_1, \dots, \a_n \in F^m \), and let \( \B \in M_{n \times p}(F) \) have rows \( \r_1, \dots, \r_n \in M_{1 \times p}(F) \). Then
+Let \( \A \in M_{m \times n}(F) \) have columns \( \cvec{a}_1, \dots, \cvec{a}_n \in F^m \), and let \( \B \in M_{n \times p}(F) \) have rows \( \cvec{r}_1, \dots, \cvec{r}_n \in M_{1 \times p}(F) \). Then
 \[
-\A \B = \a_1\r_1 + \a_2\r_2 + \dots + \a_n\r_n = \sum_{k=1}^{n} \a_k\r_k ,
+\A \B = \cvec{a}_1\cvec{r}_1 + \cvec{a}_2\cvec{r}_2 + \dots + \cvec{a}_n\cvec{r}_n = \sum_{k=1}^{n} \cvec{a}_k\cvec{r}_k ,
 \]
-where each \( \a_k\r_k \in M_{m \times p}(F) \) is column \( k \) of \( \A \) times row \( k \) of \( \B \).
+where each \( \cvec{a}_k\cvec{r}_k \in M_{m \times p}(F) \) is column \( k \) of \( \A \) times row \( k \) of \( \B \).
 :::
 
 ::: {.proof}
-Give \( \A \) the row partition \( m \) and the column partition \( 1, \dots, 1 \), so that its blocks are \( \A_{1k} = \a_k \); give \( \B \) the row partition \( 1, \dots, 1 \) and the column partition \( p \), so that \( \B_{k1} = \r_k \). The partitions are conformable, and by @thm-block-multiplication the single block of \( \A \B \) is \( \sum_{k} \A_{1k}\B_{k1} = \sum_k \a_k\r_k \).
+Give \( \A \) the row partition \( m \) and the column partition \( 1, \dots, 1 \), so that its blocks are \( \A_{1k} = \cvec{a}_k \); give \( \B \) the row partition \( 1, \dots, 1 \) and the column partition \( p \), so that \( \B_{k1} = \cvec{r}_k \). The partitions are conformable, and by @thm-block-multiplication the single block of \( \A \B \) is \( \sum_{k} \A_{1k}\B_{k1} = \sum_k \cvec{a}_k\cvec{r}_k \).
 :::
 
-Each term \( \a_k\r_k \) is a column times a row, an **outer product**, and it has rank at most \( 1 \): its columns are the multiples \( r_{kj}\a_k \) of the single vector \( \a_k \). So the corollary writes every product of an \( m \times n \) and an \( n \times p \) matrix as a sum of \( n \) matrices of rank at most one, in the spirit of @exr-rank-factorization-b3, which writes a matrix of rank \( r \) as a sum of \( r \) rank-one matrices. For example,
+Each term \( \cvec{a}_k\cvec{r}_k \) is a column times a row, an **outer product**, and it has rank at most \( 1 \): its columns are the multiples \( r_{kj}\cvec{a}_k \) of the single vector \( \cvec{a}_k \). So the corollary writes every product of an \( m \times n \) and an \( n \times p \) matrix as a sum of \( n \) matrices of rank at most one, in the spirit of @exr-rank-factorization-b3, which writes a matrix of rank \( r \) as a sum of \( r \) rank-one matrices. For example,
 \[
 \begin{aligned}
 &\begin{pmatrix} 1 & 2 \\ 3 & 4 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 & 2 \\ -1 & 1 & 1 \end{pmatrix} \\
@@ -178,7 +178,7 @@ In words: the same partition is used for rows and columns, so the diagonal block
 
 **Non-example by minimal change.** Change the \( (1, 3) \)-entry of the third example from \( 0 \) to \( 1 \). The partition \( 2, 1 \) still has square diagonal blocks \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) and \( (2) \), and the \( (2, 1) \) block \( \begin{pmatrix} 0 & 0 \end{pmatrix} \) is still zero. What fails is the clause that the \( (1, 2) \) block is zero: it is now \( \begin{pmatrix} 1 \\ 0 \end{pmatrix} \). The matrix is block upper triangular, which is treated below, but not block diagonal for this partition.
 
-**Why the symbol \( \oplus \).** The matrix \( \A \oplus \B \) acts on \( F^{k+l} = \Span(\e_1, \dots, \e_k) \oplus \Span(\e_{k+1}, \dots, \e_{k+l}) \) by sending each of the two summands into itself, acting as \( \A \) on the first and as \( \B \) on the second. The theorem on adapted bases below makes this precise for any operator and any direct sum, and it is the reason the same symbol is used.
+**Why the symbol \( \oplus \).** The matrix \( \A \oplus \B \) acts on \( F^{k+l} = \Span(\cvec{e}_1, \dots, \cvec{e}_k) \oplus \Span(\cvec{e}_{k+1}, \dots, \cvec{e}_{k+l}) \) by sending each of the two summands into itself, acting as \( \A \) on the first and as \( \B \) on the second. The theorem on adapted bases below makes this precise for any operator and any direct sum, and it is the reason the same symbol is used.
 
 ::: {.warning}
 **\( \A \oplus \B \) is a matrix, not a subspace, and the order matters.** For subspaces, \( U \oplus W \) and \( W \oplus U \) are the same set. For matrices, \( (1) \oplus (2) = \diag(1, 2) \) and \( (2) \oplus (1) = \diag(2, 1) \) are different matrices. They are similar (swap the two basis vectors), but they are not equal.
@@ -229,7 +229,7 @@ Let \( k, l \ge 1 \), and let \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pma
 :::
 
 ::: {.idea}
-Where does the formula come from? Solve \( \M\begin{pmatrix} \x \\ \y \end{pmatrix} = \begin{pmatrix} \f \\ \g \end{pmatrix} \) by back substitution with blocks. The second block row says \( \D\y = \g \), so \( \y = \D^{-1}\g \). The first says \( \A\x + \B\y = \f \), so \( \x = \A^{-1}\f - \A^{-1}\B \D^{-1}\g \). Reading off the coefficients of \( \f \) and \( \g \) gives the four blocks of \( \M^{-1} \). The proof only has to check the answer.
+Where does the formula come from? Solve \( \M\begin{pmatrix} \cvec{x} \\ \cvec{y} \end{pmatrix} = \begin{pmatrix} \cvec{f} \\ \cvec{g} \end{pmatrix} \) by back substitution with blocks. The second block row says \( \D\cvec{y} = \cvec{g} \), so \( \cvec{y} = \D^{-1}\cvec{g} \). The first says \( \A\cvec{x} + \B\cvec{y} = \cvec{f} \), so \( \cvec{x} = \A^{-1}\cvec{f} - \A^{-1}\B \D^{-1}\cvec{g} \). Reading off the coefficients of \( \cvec{f} \) and \( \cvec{g} \) gives the four blocks of \( \M^{-1} \). The proof only has to check the answer.
 :::
 
 ::: {.proof}
@@ -256,14 +256,14 @@ No. The theorem needs the diagonal blocks square, which means equal row and colu
 
 ## Matrices of operators in adapted bases
 
-Now the shapes pay off. For an operator \( T \in \Lin{V} \) and a subspace \( U \subseteq V \), we say that **\( T \) maps \( U \) into \( U \)** if \( T\u \in U \) for every \( \u \in U \). Then the **restriction** \( T|_U \colon U \to U \), \( \u \mapsto T\u \), is an operator on \( U \), linear because its values are those of \( T \). Such subspaces are the subject of Chapter 9; here we only ask what they do to the matrix of \( T \).
+Now the shapes pay off. For an operator \( T \in \Lin{V} \) and a subspace \( U \subseteq V \), we say that **\( T \) maps \( U \) into \( U \)** if \( T\elem{u} \in U \) for every \( \elem{u} \in U \). Then the **restriction** \( T|_U \colon U \to U \), \( \elem{u} \mapsto T\elem{u} \), is an operator on \( U \), linear because its values are those of \( T \). Such subspaces are the subject of Chapter 9; here we only ask what they do to the matrix of \( T \).
 
 When \( V = U \oplus W \) and a basis of \( U \) is followed by a basis of \( W \), the combined list is a basis of \( V \) (@thm-direct-sum-k-criteria), which we call **adapted** to the decomposition. If \( T \) maps both pieces into themselves, the matrix splits.
 
 ::: {#thm-direct-sum-block-diagonal}
 [Direct Sums Give Block Diagonal Matrices]
 
-Let \( V = U \oplus W \) be finite-dimensional with \( U \ne \{\0\} \ne W \), let \( \cB_U = (\u_1, \dots, \u_k) \) and \( \cB_W = (\w_1, \dots, \w_l) \) be bases of \( U \) and \( W \), and let \( \cB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \). For \( T \in \Lin{V} \), the following are equivalent:
+Let \( V = U \oplus W \) be finite-dimensional with \( U \ne \{\elem{0}\} \ne W \), let \( \cB_U = (\elem{u}_1, \dots, \elem{u}_k) \) and \( \cB_W = (\elem{w}_1, \dots, \elem{w}_l) \) be bases of \( U \) and \( W \), and let \( \cB = (\elem{u}_1, \dots, \elem{u}_k, \elem{w}_1, \dots, \elem{w}_l) \). For \( T \in \Lin{V} \), the following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) maps \( U \) into \( U \) and \( W \) into \( W \);
@@ -274,11 +274,11 @@ In that case \( \mtx{T}{\cB}{\cB} = \mtx{T|_U}{\cB_U}{\cB_U} \oplus \mtx{T|_W}{\
 :::
 
 ::: {.proof}
-By @thm-direct-sum-k-criteria, \( \cB \) is a basis of \( V \). By @def-matrix-of-linear-map, column \( j \le k \) of \( \mtx{T}{\cB}{\cB} \) holds the coordinates of \( T\u_j \), and column \( k + q \) those of \( T\w_q \).
+By @thm-direct-sum-k-criteria, \( \cB \) is a basis of \( V \). By @def-matrix-of-linear-map, column \( j \le k \) of \( \mtx{T}{\cB}{\cB} \) holds the coordinates of \( T\elem{u}_j \), and column \( k + q \) those of \( T\elem{w}_q \).
 
-(a) \( \imp \) (b). Since \( T\u_j \in U = \Span(\cB_U) \), write \( T\u_j = \sum_{i} a_{ij}\u_i \). By uniqueness of coordinates (@thm-unique-representation), the last \( l \) entries of column \( j \) are \( 0 \) and the first \( k \) are \( a_{1j}, \dots, a_{kj} \), which is column \( j \) of \( \mtx{T|_U}{\cB_U}{\cB_U} \). In the same way \( T\w_q = \sum_p d_{pq}\w_p \), so column \( k + q \) is \( 0 \) in its first \( k \) entries and equals column \( q \) of \( \mtx{T|_W}{\cB_W}{\cB_W} \) in its last \( l \). This shows \( \mtx{T}{\cB}{\cB} = \mtx{T|_U}{\cB_U}{\cB_U} \oplus \mtx{T|_W}{\cB_W}{\cB_W} \).
+(a) \( \imp \) (b). Since \( T\elem{u}_j \in U = \Span(\cB_U) \), write \( T\elem{u}_j = \sum_{i} a_{ij}\elem{u}_i \). By uniqueness of coordinates (@thm-unique-representation), the last \( l \) entries of column \( j \) are \( 0 \) and the first \( k \) are \( a_{1j}, \dots, a_{kj} \), which is column \( j \) of \( \mtx{T|_U}{\cB_U}{\cB_U} \). In the same way \( T\elem{w}_q = \sum_p d_{pq}\elem{w}_p \), so column \( k + q \) is \( 0 \) in its first \( k \) entries and equals column \( q \) of \( \mtx{T|_W}{\cB_W}{\cB_W} \) in its last \( l \). This shows \( \mtx{T}{\cB}{\cB} = \mtx{T|_U}{\cB_U}{\cB_U} \oplus \mtx{T|_W}{\cB_W}{\cB_W} \).
 
-(b) \( \imp \) (a). If the \( (2, 1) \) block is zero, then the coordinates of each \( T\u_j \) vanish in the last \( l \) places, so \( T\u_j \in \Span(\cB_U) = U \). For \( \u = \sum_j c_j\u_j \in U \), linearity gives \( T\u = \sum_j c_jT\u_j \in U \), since \( U \) is a subspace. The \( (1, 2) \) block being zero gives \( T\w_q \in W \) in the same way, and hence \( T \) maps \( W \) into \( W \).
+(b) \( \imp \) (a). If the \( (2, 1) \) block is zero, then the coordinates of each \( T\elem{u}_j \) vanish in the last \( l \) places, so \( T\elem{u}_j \in \Span(\cB_U) = U \). For \( \elem{u} = \sum_j c_j\elem{u}_j \in U \), linearity gives \( T\elem{u} = \sum_j c_jT\elem{u}_j \in U \), since \( U \) is a subspace. The \( (1, 2) \) block being zero gives \( T\elem{w}_q \in W \) in the same way, and hence \( T \) maps \( W \) into \( W \).
 :::
 
 For example, let \( T = \frac{d^2}{dx^2} \) on \( \nR[x]_{\le 3} = U \oplus W \) with \( U = \Span(1, x^2) \) (even polynomials) and \( W = \Span(x, x^3) \) (odd polynomials). Since \( T(1) = 0 \), \( T(x^2) = 2 \), \( T(x) = 0 \) and \( T(x^3) = 6x \), \( T \) maps each piece into itself, and in the basis \( \cB = (1, x^2, x, x^3) \)
@@ -292,56 +292,56 @@ If \( T \) maps only one subspace \( U \) into itself, we can still take a basis
 ::: {#thm-invariant-subspace-block-triangular}
 [Subspaces Mapped into Themselves Give Block Triangular Matrices]
 
-Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\0\} \ne U \ne V \). Let \( \cB_U = (\u_1, \dots, \u_k) \) be a basis of \( U \), extended to a basis \( \cB = (\u_1, \dots, \u_k, \w_1, \dots, \w_l) \) of \( V \).
+Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a subspace with \( \{\elem{0}\} \ne U \ne V \). Let \( \cB_U = (\elem{u}_1, \dots, \elem{u}_k) \) be a basis of \( U \), extended to a basis \( \cB = (\elem{u}_1, \dots, \elem{u}_k, \elem{w}_1, \dots, \elem{w}_l) \) of \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) maps \( U \) into \( U \) if and only if the lower-left \( l \times k \) block of \( \mtx{T}{\cB}{\cB} \) is zero.
-2. In that case the rule \( \bar T(\v + U) = T\v + U \) defines an operator \( \bar T \) on \( V/U \), and
+2. In that case the rule \( \bar T(\elem{v} + U) = T\elem{v} + U \) defines an operator \( \bar T \) on \( V/U \), and
 \[
 \mtx{T}{\cB}{\cB} = \begin{pmatrix} \mtx{T|_U}{\cB_U}{\cB_U} & \B \\ 0 & \mtx{\bar T}{\bar\cB}{\bar\cB} \end{pmatrix}
 \]
-for some \( \B \in M_{k \times l}(F) \), where \( \bar\cB = (\w_1 + U, \dots, \w_l + U) \) is a basis of \( V/U \).
+for some \( \B \in M_{k \times l}(F) \), where \( \bar\cB = (\elem{w}_1 + U, \dots, \elem{w}_l + U) \) is a basis of \( V/U \).
 :::
 :::
 
 ::: {.idea}
-Read the matrix one column at a time. The first \( k \) columns describe \( T\u_j \), which lie in \( U \) exactly when their \( \w \)-coordinates vanish. The last \( l \) columns describe \( T\w_q \), which may have any \( \u \)-part; passing to \( V/U \) erases that part and leaves precisely the \( \w \)-coordinates, which are the lower-right block.
+Read the matrix one column at a time. The first \( k \) columns describe \( T\elem{u}_j \), which lie in \( U \) exactly when their \( \elem{w} \)-coordinates vanish. The last \( l \) columns describe \( T\elem{w}_q \), which may have any \( \elem{u} \)-part; passing to \( V/U \) erases that part and leaves precisely the \( \elem{w} \)-coordinates, which are the lower-right block.
 :::
 
 ::: {.proof}
-(a) Column \( j \le k \) of \( \mtx{T}{\cB}{\cB} \) is the coordinate vector of \( T\u_j \) (@def-matrix-of-linear-map), and by @thm-unique-representation its last \( l \) entries vanish if and only if \( T\u_j \in \Span(\u_1, \dots, \u_k) = U \). If \( T \) maps \( U \) into \( U \), this holds for every \( j \). Conversely, if it holds for every \( j \), then for \( \u = \sum_j c_j\u_j \in U \) we get \( T\u = \sum_j c_jT\u_j \in U \), because \( U \) is a subspace.
+(a) Column \( j \le k \) of \( \mtx{T}{\cB}{\cB} \) is the coordinate vector of \( T\elem{u}_j \) (@def-matrix-of-linear-map), and by @thm-unique-representation its last \( l \) entries vanish if and only if \( T\elem{u}_j \in \Span(\elem{u}_1, \dots, \elem{u}_k) = U \). If \( T \) maps \( U \) into \( U \), this holds for every \( j \). Conversely, if it holds for every \( j \), then for \( \elem{u} = \sum_j c_j\elem{u}_j \in U \) we get \( T\elem{u} = \sum_j c_jT\elem{u}_j \in U \), because \( U \) is a subspace.
 
-(b) Let \( \pi \colon V \to V/U \) be the quotient map, linear with kernel \( U \) (@thm-quotient-space-operations-well-defined). The composite \( \pi T \) is linear (@thm-composition-linear), and for \( \u \in U \), \( \pi(T\u) = \0 \) because \( T\u \in U \). So \( U \subseteq \ker(\pi T) \), and by @thm-quotient-universal-property (a) there is exactly one linear \( \bar T \colon V/U \to V/U \) with \( \bar T(\v + U) = T\v + U \). By @thm-dimension-quotient, \( \bar\cB \) is a basis of \( V/U \).
+(b) Let \( \pi \colon V \to V/U \) be the quotient map, linear with kernel \( U \) (@thm-quotient-space-operations-well-defined). The composite \( \pi T \) is linear (@thm-composition-linear), and for \( \elem{u} \in U \), \( \pi(T\elem{u}) = \elem{0} \) because \( T\elem{u} \in U \). So \( U \subseteq \ker(\pi T) \), and by @thm-quotient-universal-property (a) there is exactly one linear \( \bar T \colon V/U \to V/U \) with \( \bar T(\elem{v} + U) = T\elem{v} + U \). By @thm-dimension-quotient, \( \bar\cB \) is a basis of \( V/U \).
 
-By (a), the lower-left block is zero, and as in the proof of @thm-direct-sum-block-diagonal, the upper-left block is \( \mtx{T|_U}{\cB_U}{\cB_U} \). For \( 1 \le q \le l \), write \( T\w_q = \sum_{i=1}^{k} b_{iq}\u_i + \sum_{p=1}^{l} d_{pq}\w_p \), so that column \( k + q \) of \( \mtx{T}{\cB}{\cB} \) is \( (b_{1q}, \dots, b_{kq}, d_{1q}, \dots, d_{lq}) \). Applying the linear map \( \pi \), and using \( \pi(\u_i) = \0 \),
+By (a), the lower-left block is zero, and as in the proof of @thm-direct-sum-block-diagonal, the upper-left block is \( \mtx{T|_U}{\cB_U}{\cB_U} \). For \( 1 \le q \le l \), write \( T\elem{w}_q = \sum_{i=1}^{k} b_{iq}\elem{u}_i + \sum_{p=1}^{l} d_{pq}\elem{w}_p \), so that column \( k + q \) of \( \mtx{T}{\cB}{\cB} \) is \( (b_{1q}, \dots, b_{kq}, d_{1q}, \dots, d_{lq}) \). Applying the linear map \( \pi \), and using \( \pi(\elem{u}_i) = \elem{0} \),
 \[
-\bar T(\w_q + U) = \pi(T\w_q) = \sum_{p=1}^{l} d_{pq}\,(\w_p + U) .
+\bar T(\elem{w}_q + U) = \pi(T\elem{w}_q) = \sum_{p=1}^{l} d_{pq}\,(\elem{w}_p + U) .
 \]
 By @def-matrix-of-linear-map, column \( q \) of \( \mtx{\bar T}{\bar\cB}{\bar\cB} \) is \( (d_{1q}, \dots, d_{lq}) \), which is the lower-right part of column \( k + q \) of \( \mtx{T}{\cB}{\cB} \). This proves (b), with \( \B = (b_{iq}) \).
 :::
 
-The upper-left block depends only on the basis \( \cB_U \), and the lower-right block only on the cosets \( \w_1 + U, \dots, \w_l + U \). So replacing each \( \w_q \) by \( \w_q + \u'_q \) with \( \u'_q \in U \) can change the top-right block \( \B \), but leaves both diagonal blocks unchanged. The theorem splits \( T \) into two smaller operators, and every quantity that sees only diagonal blocks splits with it. By @thm-det-block-triangular, \( \det T = \det(T|_U)\det\bar T \). Applied over \( F[x] \) (Chapter 7 §8 notes that the block triangular determinant holds over any commutative ring), \( x\I - \mtx{T}{\cB}{\cB} = \begin{pmatrix} x\I_k - \mtx{T|_U}{\cB_U}{\cB_U} & -\B \\ 0 & x\I_l - \mtx{\bar T}{\bar\cB}{\bar\cB} \end{pmatrix} \) gives \( p_T = p_{T|_U}\,p_{\bar T} \). Chapter 9 builds on exactly this factorization.
+The upper-left block depends only on the basis \( \cB_U \), and the lower-right block only on the cosets \( \elem{w}_1 + U, \dots, \elem{w}_l + U \). So replacing each \( \elem{w}_q \) by \( \elem{w}_q + \elem{u}'_q \) with \( \elem{u}'_q \in U \) can change the top-right block \( \B \), but leaves both diagonal blocks unchanged. The theorem splits \( T \) into two smaller operators, and every quantity that sees only diagonal blocks splits with it. By @thm-det-block-triangular, \( \det T = \det(T|_U)\det\bar T \). Applied over \( F[x] \) (Chapter 7 §8 notes that the block triangular determinant holds over any commutative ring), \( x\I - \mtx{T}{\cB}{\cB} = \begin{pmatrix} x\I_k - \mtx{T|_U}{\cB_U}{\cB_U} & -\B \\ 0 & x\I_l - \mtx{\bar T}{\bar\cB}{\bar\cB} \end{pmatrix} \) gives \( p_T = p_{T|_U}\,p_{\bar T} \). Chapter 9 builds on exactly this factorization.
 
 ::: {#exm-cyclic-shift-block-triangular}
 [A Plane Mapped into Itself]
 
-Let \( T \colon \nR^3 \to \nR^3 \), \( T(x, y, z) = (y, z, x) \), and \( U = \{ (x, y, z) : x + y + z = 0 \} \). Show that \( T \) maps \( U \) into \( U \), find \( \mtx{T}{\cB}{\cB} \) for the basis \( \cB = (\u_1, \u_2, \e_3) \) with \( \u_1 = (1, -1, 0) \), \( \u_2 = (0, 1, -1) \), and interpret the lower-right block.
+Let \( T \colon \nR^3 \to \nR^3 \), \( T(x, y, z) = (y, z, x) \), and \( U = \{ (x, y, z) : x + y + z = 0 \} \). Show that \( T \) maps \( U \) into \( U \), find \( \mtx{T}{\cB}{\cB} \) for the basis \( \cB = (\cvec{u}_1, \cvec{u}_2, \cvec{e}_3) \) with \( \cvec{u}_1 = (1, -1, 0) \), \( \cvec{u}_2 = (0, 1, -1) \), and interpret the lower-right block.
 :::
 
 ::: {.solution}
-If \( x + y + z = 0 \), then the entries of \( T(x, y, z) = (y, z, x) \) also sum to \( 0 \), so \( T \) maps \( U \) into \( U \). The vectors \( \u_1, \u_2 \) lie in \( U \) and are independent (look at the first entries, then the last), and \( \dim U = 2 \) since \( U \) is the kernel of the non-zero functional \( (x, y, z) \mapsto x + y + z \) (@thm-rank-nullity). So \( (\u_1, \u_2) \) is a basis of \( U \) (@thm-right-size-basis), and \( \cB \) is a basis of \( \nR^3 \): in a relation \( a\u_1 + b\u_2 + c\e_3 = \0 \), the entries sum to \( c = 0 \), and then \( a = b = 0 \), so \( \cB \) is an independent list of \( 3 \) vectors (@thm-right-size-basis). Now
+If \( x + y + z = 0 \), then the entries of \( T(x, y, z) = (y, z, x) \) also sum to \( 0 \), so \( T \) maps \( U \) into \( U \). The vectors \( \cvec{u}_1, \cvec{u}_2 \) lie in \( U \) and are independent (look at the first entries, then the last), and \( \dim U = 2 \) since \( U \) is the kernel of the non-zero functional \( (x, y, z) \mapsto x + y + z \) (@thm-rank-nullity). So \( (\cvec{u}_1, \cvec{u}_2) \) is a basis of \( U \) (@thm-right-size-basis), and \( \cB \) is a basis of \( \nR^3 \): in a relation \( a\cvec{u}_1 + b\cvec{u}_2 + c\cvec{e}_3 = \cvec{0} \), the entries sum to \( c = 0 \), and then \( a = b = 0 \), so \( \cB \) is an independent list of \( 3 \) vectors (@thm-right-size-basis). Now
 \[
 \begin{aligned}
-T\u_1 &= (-1, 0, 1) = -\u_1 - \u_2, \\
-T\u_2 &= (1, -1, 0) = \u_1, \\
-T\e_3 &= (0, 1, 0) = \u_2 + \e_3,
+T\cvec{u}_1 &= (-1, 0, 1) = -\cvec{u}_1 - \cvec{u}_2, \\
+T\cvec{u}_2 &= (1, -1, 0) = \cvec{u}_1, \\
+T\cvec{e}_3 &= (0, 1, 0) = \cvec{u}_2 + \cvec{e}_3,
 \end{aligned}
 \]
 so
 \[
 \mtx{T}{\cB}{\cB} = \left(\begin{array}{cc|c} -1 & 1 & 0 \\ -1 & 0 & 1 \\ \hline 0 & 0 & 1 \end{array}\right).
 \]
-The lower-left block is zero, as @thm-invariant-subspace-block-triangular predicts. The lower-right block \( (1) \) says \( \bar T(\e_3 + U) = \e_3 + U \), so \( \bar T \) is the identity on the line \( \nR^3/U \). Indeed \( T\v - \v = (y - x, z - y, x - z) \) has entries summing to \( 0 \), so \( T\v + U = \v + U \) for every \( \v \): \( T \) moves vectors, but never changes the sum of their coordinates, and that sum is all that \( \nR^3/U \) remembers.
+The lower-left block is zero, as @thm-invariant-subspace-block-triangular predicts. The lower-right block \( (1) \) says \( \bar T(\cvec{e}_3 + U) = \cvec{e}_3 + U \), so \( \bar T \) is the identity on the line \( \nR^3/U \). Indeed \( T\cvec{v} - \cvec{v} = (y - x, z - y, x - z) \) has entries summing to \( 0 \), so \( T\cvec{v} + U = \cvec{v} + U \) for every \( \cvec{v} \): \( T \) moves vectors, but never changes the sum of their coordinates, and that sum is all that \( \nR^3/U \) remembers.
 :::
 
 ## Exercises
@@ -393,15 +393,15 @@ both with row and column partition \( 2, 1 \).
 ::::
 
 ::: {.solution}
-(a) Write \( \M = \begin{pmatrix} \A & \b \\ \c & d \end{pmatrix} \) and \( \N = \begin{pmatrix} \E & \f \\ \g & h \end{pmatrix} \) with \( \A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \), \( \b = \begin{pmatrix} 1 \\ -1 \end{pmatrix} \), \( \c = \begin{pmatrix} 2 & 0 \end{pmatrix} \), \( d = (3) \), \( \E = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \), \( \f = \begin{pmatrix} 0 \\ 2 \end{pmatrix} \), \( \g = \begin{pmatrix} 1 & -1 \end{pmatrix} \), \( h = (1) \). The partitions are conformable (both middle partitions are \( 2, 1 \)), so by @thm-block-multiplication
+(a) Write \( \M = \begin{pmatrix} \A & \cvec{b} \\ \cvec{c} & d \end{pmatrix} \) and \( \N = \begin{pmatrix} \E & \cvec{f} \\ \cvec{g} & h \end{pmatrix} \) with \( \A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \), \( \cvec{b} = \begin{pmatrix} 1 \\ -1 \end{pmatrix} \), \( \cvec{c} = \begin{pmatrix} 2 & 0 \end{pmatrix} \), \( d = (3) \), \( \E = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \), \( \cvec{f} = \begin{pmatrix} 0 \\ 2 \end{pmatrix} \), \( \cvec{g} = \begin{pmatrix} 1 & -1 \end{pmatrix} \), \( h = (1) \). The partitions are conformable (both middle partitions are \( 2, 1 \)), so by @thm-block-multiplication
 \[
 \begin{aligned}
-\A \E + \b\g &= \begin{pmatrix} 3 & 2 \\ 1 & 1 \end{pmatrix} + \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 4 & 1 \\ 0 & 2 \end{pmatrix}, \\
-\A\f + \b h &= \begin{pmatrix} 4 \\ 2 \end{pmatrix} + \begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 5 \\ 1 \end{pmatrix},
+\A \E + \cvec{b}\cvec{g} &= \begin{pmatrix} 3 & 2 \\ 1 & 1 \end{pmatrix} + \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 4 & 1 \\ 0 & 2 \end{pmatrix}, \\
+\A\cvec{f} + \cvec{b} h &= \begin{pmatrix} 4 \\ 2 \end{pmatrix} + \begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 5 \\ 1 \end{pmatrix},
 \end{aligned}
 \]
 \[
-\c \E + d\g = \begin{pmatrix} 2 & 0 \end{pmatrix} + \begin{pmatrix} 3 & -3 \end{pmatrix} = \begin{pmatrix} 5 & -3 \end{pmatrix}, \qquad \c\f + dh = (0) + (3) = (3).
+\cvec{c} \E + d\cvec{g} = \begin{pmatrix} 2 & 0 \end{pmatrix} + \begin{pmatrix} 3 & -3 \end{pmatrix} = \begin{pmatrix} 5 & -3 \end{pmatrix}, \qquad \cvec{c}\cvec{f} + dh = (0) + (3) = (3).
 \]
 Hence
 \[
@@ -445,19 +445,19 @@ as it must be.
 :::: {#exr-block-multiplication-b3}
 [B3: A projection in an adapted basis]
 
-Let \( \P = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \in M_3(\nR) \), \( U = \Span((1, 1, 0), (0, 1, 1)) \) and \( W = \Span(\e_1) \).
+Let \( \P = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \in M_3(\nR) \), \( U = \Span((1, 1, 0), (0, 1, 1)) \) and \( W = \Span(\cvec{e}_1) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( \P^2 = \P \), that \( \P\u = \u \) for \( \u \in U \) and \( \P\e_1 = \0 \), and that \( \nR^3 = U \oplus W \).
-2. Let \( \cB = ((1, 1, 0), (0, 1, 1), \e_1) \). Use @thm-direct-sum-block-diagonal to write down \( \mtx{T_{\P}}{\cB}{\cB} \) without computing, and confirm it as \( \S^{-1}\P \S \), where \( \S \) has the vectors of \( \cB \) as columns.
+1. Show that \( \P^2 = \P \), that \( \P\cvec{u} = \cvec{u} \) for \( \cvec{u} \in U \) and \( \P\cvec{e}_1 = \cvec{0} \), and that \( \nR^3 = U \oplus W \).
+2. Let \( \cB = ((1, 1, 0), (0, 1, 1), \cvec{e}_1) \). Use @thm-direct-sum-block-diagonal to write down \( \mtx{T_{\P}}{\cB}{\cB} \) without computing, and confirm it as \( \S^{-1}\P \S \), where \( \S \) has the vectors of \( \cB \) as columns.
 3. Hence find \( \P^{100} \) and \( \tr \P \).
 :::
 ::::
 
 ::: {.solution}
-(a) Multiplying, \( \P^2 \) has rows \( (0, 1, -1) \), \( (0, 1, 0) \), \( (0, 0, 1) \), so \( \P^2 = \P \). Also \( \P(1, 1, 0) = (1, 1, 0) \), \( \P(0, 1, 1) = (0, 1, 1) \) and \( \P\e_1 = \0 \) (the first column is zero), so \( \P \) fixes every vector of \( U \) by linearity. The three vectors of \( \cB \) are the columns of \( \S = \begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 0 \end{pmatrix} \), and expanding along the last column, \( \det \S = 1 \cdot (1 - 0) = 1 \ne 0 \). So \( \S \) is invertible (@thm-det-nonzero-iff-invertible), its columns form a basis of \( \nR^3 \) (@thm-invertible-tfae), and \( \nR^3 = U \oplus W \) by @thm-direct-sum-k-criteria.
+(a) Multiplying, \( \P^2 \) has rows \( (0, 1, -1) \), \( (0, 1, 0) \), \( (0, 0, 1) \), so \( \P^2 = \P \). Also \( \P(1, 1, 0) = (1, 1, 0) \), \( \P(0, 1, 1) = (0, 1, 1) \) and \( \P\cvec{e}_1 = \cvec{0} \) (the first column is zero), so \( \P \) fixes every vector of \( U \) by linearity. The three vectors of \( \cB \) are the columns of \( \S = \begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 0 \end{pmatrix} \), and expanding along the last column, \( \det \S = 1 \cdot (1 - 0) = 1 \ne 0 \). So \( \S \) is invertible (@thm-det-nonzero-iff-invertible), its columns form a basis of \( \nR^3 \) (@thm-invertible-tfae), and \( \nR^3 = U \oplus W \) by @thm-direct-sum-k-criteria.
 
-(b) \( T_{\P} \) maps \( U \) into \( U \) (as the identity) and \( W \) into \( W \) (as zero). By @thm-direct-sum-block-diagonal, \( \mtx{T_{\P}}{\cB}{\cB} = \I_2 \oplus (0) = \diag(1, 1, 0) \). By @thm-change-of-basis-maps, \( \mtx{T_{\P}}{\cB}{\cB} = \S^{-1}\P \S \). Here \( \S^{-1} = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 0 & 1 \\ 1 & -1 & 1 \end{pmatrix} \) (check \( \S \S^{-1} = \I_3 \)), and \( \P \S \) has columns \( \P(1, 1, 0) = (1, 1, 0) \), \( \P(0, 1, 1) = (0, 1, 1) \), \( \P\e_1 = \0 \), so \( \S^{-1}\P \S = \S^{-1}\begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 0 \end{pmatrix} = \diag(1, 1, 0) \).
+(b) \( T_{\P} \) maps \( U \) into \( U \) (as the identity) and \( W \) into \( W \) (as zero). By @thm-direct-sum-block-diagonal, \( \mtx{T_{\P}}{\cB}{\cB} = \I_2 \oplus (0) = \diag(1, 1, 0) \). By @thm-change-of-basis-maps, \( \mtx{T_{\P}}{\cB}{\cB} = \S^{-1}\P \S \). Here \( \S^{-1} = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 0 & 1 \\ 1 & -1 & 1 \end{pmatrix} \) (check \( \S \S^{-1} = \I_3 \)), and \( \P \S \) has columns \( \P(1, 1, 0) = (1, 1, 0) \), \( \P(0, 1, 1) = (0, 1, 1) \), \( \P\cvec{e}_1 = \cvec{0} \), so \( \S^{-1}\P \S = \S^{-1}\begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 0 \end{pmatrix} = \diag(1, 1, 0) \).
 
 (c) \( \P = \S\diag(1, 1, 0)\S^{-1} \), so \( \P^{100} = \S\diag(1, 1, 0)^{100}\S^{-1} = \S\diag(1, 1, 0)\S^{-1} = \P \) by @thm-block-diagonal-arithmetic (b) (or directly from \( \P^2 = \P \)). By @thm-trace-similarity-invariant, \( \tr \P = \tr\diag(1, 1, 0) = 2 \), which matches \( 0 + 1 + 1 \).
 :::
@@ -471,7 +471,7 @@ Let \( n \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. For \( \X \in M_n(F) \), let \( \N_{\X} = \begin{pmatrix} 0 & \X \\ 0 & 0 \end{pmatrix} \in M_{2n}(F) \). Show that \( \N_{\X}^2 = 0 \) and that \( \rank \N_{\X} = \rank \X \).
-2. Let \( V \) have dimension \( 2n \), and let \( T \in \Lin{V} \) satisfy \( T^2 = 0 \) and \( \rank T = n \). Show that \( \im T = \ker T \). Choose \( \w_1, \dots, \w_n \) with \( (T\w_1, \dots, T\w_n) \) a basis of \( \im T \), and put \( \u_i = T\w_i \). Prove that \( \cB = (\u_1, \dots, \u_n, \w_1, \dots, \w_n) \) is a basis of \( V \) and that \( \mtx{T}{\cB}{\cB} = \N_{\I_n} \).
+2. Let \( V \) have dimension \( 2n \), and let \( T \in \Lin{V} \) satisfy \( T^2 = 0 \) and \( \rank T = n \). Show that \( \im T = \ker T \). Choose \( \elem{w}_1, \dots, \elem{w}_n \) with \( (T\elem{w}_1, \dots, T\elem{w}_n) \) a basis of \( \im T \), and put \( \elem{u}_i = T\elem{w}_i \). Prove that \( \cB = (\elem{u}_1, \dots, \elem{u}_n, \elem{w}_1, \dots, \elem{w}_n) \) is a basis of \( V \) and that \( \mtx{T}{\cB}{\cB} = \N_{\I_n} \).
 3. Deduce that for every invertible \( \X \in M_n(F) \), the matrix \( \N_{\X} \) is similar to \( \N_{\I_n} \).
 :::
 
@@ -479,11 +479,11 @@ Let \( n \ge 1 \).
 ::::
 
 ::: {.solution}
-(a) By @thm-block-multiplication, \( \N_{\X}^2 = \begin{pmatrix} 0 \cdot 0 + \X \cdot 0 & 0 \cdot \X + \X \cdot 0 \\ 0 & 0 \end{pmatrix} = 0 \). The first \( n \) columns of \( \N_{\X} \) are zero, and column \( n + j \) is \( \begin{pmatrix} \x_j \\ \0 \end{pmatrix} \), where \( \x_j \) is column \( j \) of \( \X \). A combination \( \sum_j c_j\begin{pmatrix} \x_j \\ \0 \end{pmatrix} \) is zero exactly when \( \sum_j c_j\x_j = \0 \), so a list of these columns is independent exactly when the corresponding columns of \( \X \) are. Hence \( \dim\col(\N_{\X}) = \dim\col(\X) \), that is, \( \rank \N_{\X} = \rank \X \).
+(a) By @thm-block-multiplication, \( \N_{\X}^2 = \begin{pmatrix} 0 \cdot 0 + \X \cdot 0 & 0 \cdot \X + \X \cdot 0 \\ 0 & 0 \end{pmatrix} = 0 \). The first \( n \) columns of \( \N_{\X} \) are zero, and column \( n + j \) is \( \begin{pmatrix} \cvec{x}_j \\ \cvec{0} \end{pmatrix} \), where \( \cvec{x}_j \) is column \( j \) of \( \X \). A combination \( \sum_j c_j\begin{pmatrix} \cvec{x}_j \\ \cvec{0} \end{pmatrix} \) is zero exactly when \( \sum_j c_j\cvec{x}_j = \cvec{0} \), so a list of these columns is independent exactly when the corresponding columns of \( \X \) are. Hence \( \dim\col(\N_{\X}) = \dim\col(\X) \), that is, \( \rank \N_{\X} = \rank \X \).
 
-(b) If \( \v = T\x \in \im T \), then \( T\v = T^2\x = \0 \), so \( \im T \subseteq \ker T \). By @thm-rank-nullity, \( \dim\ker T = 2n - n = n = \dim\im T \), so \( \im T = \ker T \) by @thm-dim-impl-eq. The vectors \( \w_i \) exist because \( (T\w_1, \dots, T\w_n) \) can be any basis of \( \im T \), each of whose vectors is \( T \) of something.
+(b) If \( \elem{v} = T\elem{x} \in \im T \), then \( T\elem{v} = T^2\elem{x} = \elem{0} \), so \( \im T \subseteq \ker T \). By @thm-rank-nullity, \( \dim\ker T = 2n - n = n = \dim\im T \), so \( \im T = \ker T \) by @thm-dim-impl-eq. The vectors \( \elem{w}_i \) exist because \( (T\elem{w}_1, \dots, T\elem{w}_n) \) can be any basis of \( \im T \), each of whose vectors is \( T \) of something.
 
-Let \( \sum_i a_i\u_i + \sum_i b_i\w_i = \0 \). Applying \( T \), and using \( T\u_i = T^2\w_i = \0 \), gives \( \sum_i b_i\u_i = \0 \). The \( \u_i \) form a basis of \( \im T \), so all \( b_i = 0 \), and then \( \sum_i a_i\u_i = \0 \) gives all \( a_i = 0 \). So \( \cB \) is a linearly independent list of \( 2n = \dim V \) vectors, hence a basis (@thm-right-size-basis). Since \( T\u_i = \0 \) and \( T\w_i = \u_i \), column \( i \le n \) of \( \mtx{T}{\cB}{\cB} \) is zero and column \( n + i \) is \( \e_i \). So \( \mtx{T}{\cB}{\cB} = \begin{pmatrix} 0 & \I_n \\ 0 & 0 \end{pmatrix} = \N_{\I_n} \).
+Let \( \sum_i a_i\elem{u}_i + \sum_i b_i\elem{w}_i = \elem{0} \). Applying \( T \), and using \( T\elem{u}_i = T^2\elem{w}_i = \elem{0} \), gives \( \sum_i b_i\elem{u}_i = \elem{0} \). The \( \elem{u}_i \) form a basis of \( \im T \), so all \( b_i = 0 \), and then \( \sum_i a_i\elem{u}_i = \elem{0} \) gives all \( a_i = 0 \). So \( \cB \) is a linearly independent list of \( 2n = \dim V \) vectors, hence a basis (@thm-right-size-basis). Since \( T\elem{u}_i = \elem{0} \) and \( T\elem{w}_i = \elem{u}_i \), column \( i \le n \) of \( \mtx{T}{\cB}{\cB} \) is zero and column \( n + i \) is \( \cvec{e}_i \). So \( \mtx{T}{\cB}{\cB} = \begin{pmatrix} 0 & \I_n \\ 0 & 0 \end{pmatrix} = \N_{\I_n} \).
 
 (c) If \( \X \) is invertible, then by (a) the operator \( T = T_{\N_{\X}} \) on \( F^{2n} \) satisfies \( T^2 = 0 \) and \( \rank T = \rank \N_{\X} = \rank \X = n \) (@thm-rank-map-equals-rank-matrix, and @thm-invertible-tfae for \( \rank \X = n \)). By (b) there is a basis \( \cB \) with \( \mtx{T}{\cB}{\cB} = \N_{\I_n} \). The matrix of \( T \) in the standard basis is \( \N_{\X} \), so \( \N_{\X} \) and \( \N_{\I_n} \) are similar by @thm-similar-iff-same-operator.
 :::
@@ -512,5 +512,5 @@ and \( \A^j\B + \S_j\D = \A^j\B \D^0 + \sum_{i=0}^{j-1} \A^i\B \D^{\,j-i} = \sum
 
 (b) If \( \D = 0 \), every term of \( \S_j \) with \( j - 1 - i \ge 1 \) contains a factor \( \D = 0 \), and only \( i = j - 1 \) survives, with \( \D^0 = \I_l \). So \( \S_j = \A^{j-1}\B \) and \( \D^j = 0 \). If also \( \A^r = 0 \), then \( \M^{r+1} \) has blocks \( \A^{r+1} = 0 \) and \( \A^r\B = 0 \), so \( \M^{r+1} = 0 \).
 
-(c) Here \( \A^2 = 0 \), so \( \M^3 = 0 \) by (b). But \( \M^2 = \begin{pmatrix} \A^2 & \A \B \\ 0 & 0 \end{pmatrix} \) with \( \A \B = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \ne \0 \), so \( \M^2 \ne 0 \); and \( \M \ne 0 \). The least such \( j \) is \( 3 \). Explicitly, \( \M = \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} \) and \( \M^2 = \E_{13} \).
+(c) Here \( \A^2 = 0 \), so \( \M^3 = 0 \) by (b). But \( \M^2 = \begin{pmatrix} \A^2 & \A \B \\ 0 & 0 \end{pmatrix} \) with \( \A \B = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \ne \O \), so \( \M^2 \ne 0 \); and \( \M \ne 0 \). The least such \( j \) is \( 3 \). Explicitly, \( \M = \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} \) and \( \M^2 = \E_{13} \).
 :::

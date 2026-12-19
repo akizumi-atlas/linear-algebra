@@ -19,11 +19,11 @@ Let \( \A \in M_{m \times k}(F) \), \( \B \in M_{m \times l}(F) \), \( \C \in M_
 :::
 
 ::: {.idea}
-Rank is the dimension of the column space, so look at columns. In (a) the columns of \( \begin{pmatrix} \A & \B \end{pmatrix} \) are those of \( \A \) together with those of \( \B \), and dimensions of sums are at most sums of dimensions. In (b) the columns coming from \( \A \) and from \( \D \) live in two subspaces that meet only in \( \0 \). In (c) we cannot use the column space of \( \B \), which is unknown, so instead we pick independent columns of \( \A \) and of \( \D \) and show that the columns of the big matrix standing above them are still independent: the zero block lets us peel off the \( \D \)-part first.
+Rank is the dimension of the column space, so look at columns. In (a) the columns of \( \begin{pmatrix} \A & \B \end{pmatrix} \) are those of \( \A \) together with those of \( \B \), and dimensions of sums are at most sums of dimensions. In (b) the columns coming from \( \A \) and from \( \D \) live in two subspaces that meet only in \( \cvec{0} \). In (c) we cannot use the column space of \( \B \), which is unknown, so instead we pick independent columns of \( \A \) and of \( \D \) and show that the columns of the big matrix standing above them are still independent: the zero block lets us peel off the \( \D \)-part first.
 :::
 
 ::: {.proof}
-For \( \y \in F^m \) and \( \z \in F^p \), write \( \begin{pmatrix} \y \\ \z \end{pmatrix} \in F^{m+p} \) for the stacked vector.
+For \( \cvec{y} \in F^m \) and \( \cvec{z} \in F^p \), write \( \begin{pmatrix} \cvec{y} \\ \cvec{z} \end{pmatrix} \in F^{m+p} \) for the stacked vector.
 
 (a) The columns of \( \begin{pmatrix} \A & \B \end{pmatrix} \) are the columns of \( \A \) followed by the columns of \( \B \), so its column space is \( \col(\A) + \col(\B) \) by @prp-sum-of-spans. It contains \( \col(\A) \) and \( \col(\B) \), which gives the lower bound by @thm-subspace-dimension, and by @thm-dimension-formula-subspace-dim
 \[
@@ -31,16 +31,16 @@ For \( \y \in F^m \) and \( \z \in F^p \), write \( \begin{pmatrix} \y \\ \z \en
 \]
 For the stacked matrix, @prp-block-transpose gives \( \begin{pmatrix} \A \\ \C \end{pmatrix}\tp = \begin{pmatrix} \A\tp & \C\tp \end{pmatrix} \), and a matrix and its transpose have the same rank (@thm-row-rank-equals-column-rank). Apply the first part to \( \A\tp \) and \( \C\tp \).
 
-(b) Let \( \M = \begin{pmatrix} \A & 0 \\ 0 & \D \end{pmatrix} \). Its first \( k \) columns are \( \begin{pmatrix} \a_j \\ \0 \end{pmatrix} \) and its last \( l \) columns are \( \begin{pmatrix} \0 \\ \d_q \end{pmatrix} \), where \( \a_j \), \( \d_q \) are the columns of \( \A \), \( \D \). So \( \col(\M) = Y + Z \) with \( Y = \{ \begin{pmatrix} \y \\ \0 \end{pmatrix} : \y \in \col \A \} \) and \( Z = \{ \begin{pmatrix} \0 \\ \z \end{pmatrix} : \z \in \col \D \} \). A vector in \( Y \cap Z \) has both parts zero, so \( Y \cap Z = \{\0\} \). The map \( \y \mapsto \begin{pmatrix} \y \\ \0 \end{pmatrix} \) is linear and injective from \( \col \A \) onto \( Y \), so \( \dim Y = \rank \A \) (@thm-isomorphic-iff-same-dimension); likewise \( \dim Z = \rank \D \). By @thm-dimension-formula-subspace-dim, \( \rank \M = \rank \A + \rank \D - 0 \).
+(b) Let \( \M = \begin{pmatrix} \A & 0 \\ 0 & \D \end{pmatrix} \). Its first \( k \) columns are \( \begin{pmatrix} \cvec{a}_j \\ \cvec{0} \end{pmatrix} \) and its last \( l \) columns are \( \begin{pmatrix} \cvec{0} \\ \cvec{d}_q \end{pmatrix} \), where \( \cvec{a}_j \), \( \cvec{d}_q \) are the columns of \( \A \), \( \D \). So \( \col(\M) = Y + Z \) with \( Y = \{ \begin{pmatrix} \cvec{y} \\ \cvec{0} \end{pmatrix} : \cvec{y} \in \col \A \} \) and \( Z = \{ \begin{pmatrix} \cvec{0} \\ \cvec{z} \end{pmatrix} : \cvec{z} \in \col \D \} \). A vector in \( Y \cap Z \) has both parts zero, so \( Y \cap Z = \{\cvec{0}\} \). The map \( \cvec{y} \mapsto \begin{pmatrix} \cvec{y} \\ \cvec{0} \end{pmatrix} \) is linear and injective from \( \col \A \) onto \( Y \), so \( \dim Y = \rank \A \) (@thm-isomorphic-iff-same-dimension); likewise \( \dim Z = \rank \D \). By @thm-dimension-formula-subspace-dim, \( \rank \M = \rank \A + \rank \D - 0 \).
 
-(c) Let \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} \), \( r = \rank \A \) and \( s = \rank \D \). By @thm-basis-column-space there are columns \( \a_{j_1}, \dots, \a_{j_r} \) of \( \A \) that are linearly independent, and columns \( \d_{q_1}, \dots, \d_{q_s} \) of \( \D \) that are linearly independent. The corresponding columns of \( \M \) are \( \begin{pmatrix} \a_{j_i} \\ \0 \end{pmatrix} \) and \( \begin{pmatrix} \b_{q_i} \\ \d_{q_i} \end{pmatrix} \), where \( \b_q \) is column \( q \) of \( \B \). Let
+(c) Let \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} \), \( r = \rank \A \) and \( s = \rank \D \). By @thm-basis-column-space there are columns \( \cvec{a}_{j_1}, \dots, \cvec{a}_{j_r} \) of \( \A \) that are linearly independent, and columns \( \cvec{d}_{q_1}, \dots, \cvec{d}_{q_s} \) of \( \D \) that are linearly independent. The corresponding columns of \( \M \) are \( \begin{pmatrix} \cvec{a}_{j_i} \\ \cvec{0} \end{pmatrix} \) and \( \begin{pmatrix} \cvec{b}_{q_i} \\ \cvec{d}_{q_i} \end{pmatrix} \), where \( \cvec{b}_q \) is column \( q \) of \( \B \). Let
 \[
-\sum_{i=1}^{r} \alpha_i \begin{pmatrix} \a_{j_i} \\ \0 \end{pmatrix} + \sum_{i=1}^{s} \beta_i \begin{pmatrix} \b_{q_i} \\ \d_{q_i} \end{pmatrix} = \0 .
+\sum_{i=1}^{r} \alpha_i \begin{pmatrix} \cvec{a}_{j_i} \\ \cvec{0} \end{pmatrix} + \sum_{i=1}^{s} \beta_i \begin{pmatrix} \cvec{b}_{q_i} \\ \cvec{d}_{q_i} \end{pmatrix} = \cvec{0} .
 \]
-The last \( p \) entries give \( \sum_i \beta_i\d_{q_i} = \0 \), so all \( \beta_i = 0 \). The first \( m \) entries then give \( \sum_i \alpha_i\a_{j_i} = \0 \), so all \( \alpha_i = 0 \). Hence \( \col(\M) \) contains \( r + s \) linearly independent vectors, and \( \rank \M \ge r + s \) by @thm-size-bounds. For the lower triangular shape, \( \begin{pmatrix} \A & 0 \\ \C & \D \end{pmatrix}\tp = \begin{pmatrix} \A\tp & \C\tp \\ 0 & \D\tp \end{pmatrix} \) by @prp-block-transpose; apply the first case and @thm-row-rank-equals-column-rank.
+The last \( p \) entries give \( \sum_i \beta_i\cvec{d}_{q_i} = \cvec{0} \), so all \( \beta_i = 0 \). The first \( m \) entries then give \( \sum_i \alpha_i\cvec{a}_{j_i} = \cvec{0} \), so all \( \alpha_i = 0 \). Hence \( \col(\M) \) contains \( r + s \) linearly independent vectors, and \( \rank \M \ge r + s \) by @thm-size-bounds. For the lower triangular shape, \( \begin{pmatrix} \A & 0 \\ \C & \D \end{pmatrix}\tp = \begin{pmatrix} \A\tp & \C\tp \\ 0 & \D\tp \end{pmatrix} \) by @prp-block-transpose; apply the first case and @thm-row-rank-equals-column-rank.
 :::
 
-All three inequalities, the two in (a) and the one in (c), can be strict, and small witnesses show it. For \( \A = \B = (1) \), \( \rank\begin{pmatrix} 1 & 1 \end{pmatrix} = 1 < 2 \): the two column spaces overlap. For \( \A = \e_1 \) and \( \B = \e_2 \) in \( F^2 \), \( \rank\begin{pmatrix} \e_1 & \e_2 \end{pmatrix} = \rank \I_2 = 2 > \max(1, 1) \): each block adds something the other lacks. For \( \A = \D = (0) \) and \( \B = (1) \), \( \rank\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = 1 > 0 + 0 \): the off-diagonal block contributes rank of its own. The proof of (a) says exactly when the upper bound is attained: \( \rank\begin{pmatrix} \A & \B \end{pmatrix} = \rank \A + \rank \B \) if and only if \( \col \A \cap \col \B = \{\0\} \).
+All three inequalities, the two in (a) and the one in (c), can be strict, and small witnesses show it. For \( \A = \B = (1) \), \( \rank\begin{pmatrix} 1 & 1 \end{pmatrix} = 1 < 2 \): the two column spaces overlap. For \( \A = \cvec{e}_1 \) and \( \B = \cvec{e}_2 \) in \( F^2 \), \( \rank\begin{pmatrix} \cvec{e}_1 & \cvec{e}_2 \end{pmatrix} = \rank \I_2 = 2 > \max(1, 1) \): each block adds something the other lacks. For \( \A = \D = (0) \) and \( \B = (1) \), \( \rank\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = 1 > 0 + 0 \): the off-diagonal block contributes rank of its own. The proof of (a) says exactly when the upper bound is attained: \( \rank\begin{pmatrix} \A & \B \end{pmatrix} = \rank \A + \rank \B \) if and only if \( \col \A \cap \col \B = \{\cvec{0}\} \).
 
 ::: {.warning}
 **The ranks of the four blocks do not determine the rank of the whole.** Over \( \nQ \), \( \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \) and \( \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \) have all four \( 1 \times 1 \) blocks of rank \( 1 \), but ranks \( 1 \) and \( 2 \). Only special shapes, like the zero blocks in (b) and (c), turn block ranks into information about the whole matrix.
@@ -51,7 +51,7 @@ Without computing, find \( \rank\begin{pmatrix} 1 & 2 & 0 & 0 & 0 \\ 2 & 4 & 0 &
 :::
 
 ::: {.solution}
-With row partition \( 2, 2 \) and column partition \( 2, 3 \), the matrix is \( \begin{pmatrix} \A & 0 \\ 0 & \D \end{pmatrix} \) with \( \A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} \) of rank \( 1 \) (the second row is twice the first) and \( \D = \begin{pmatrix} 1 & 0 & 3 \\ 0 & 1 & 5 \end{pmatrix} \) of rank \( 2 \) (the first two columns are \( \e_1, \e_2 \)). By @thm-block-rank-inequalities (b), the rank is \( 1 + 2 = 3 \).
+With row partition \( 2, 2 \) and column partition \( 2, 3 \), the matrix is \( \begin{pmatrix} \A & 0 \\ 0 & \D \end{pmatrix} \) with \( \A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} \) of rank \( 1 \) (the second row is twice the first) and \( \D = \begin{pmatrix} 1 & 0 & 3 \\ 0 & 1 & 5 \end{pmatrix} \) of rank \( 2 \) (the first two columns are \( \cvec{e}_1, \cvec{e}_2 \)). By @thm-block-rank-inequalities (b), the rank is \( 1 + 2 = 3 \).
 :::
 
 ## Block elimination
@@ -87,7 +87,7 @@ are invertible, and so are the block swaps \( \begin{pmatrix} 0 & \I_p \\ \I_m &
 ::: {.proof}
 (a) By @thm-block-triangular-inverse (c), with identity blocks on the diagonal, \( \begin{pmatrix} \I_m & \X \\ 0 & \I_p \end{pmatrix} \) has inverse \( \begin{pmatrix} \I_m & -\X \\ 0 & \I_p \end{pmatrix} \); the lower triangular case follows by transposing (@prp-block-transpose, @thm-inverse-matrix-properties). In the swap \( \S = \begin{pmatrix} 0 & \I_p \\ \I_m & 0 \end{pmatrix} \) the row partition is \( p, m \) and the column partition is \( m, p \). Let \( \S' = \begin{pmatrix} 0 & \I_m \\ \I_p & 0 \end{pmatrix} \), with row partition \( m, p \) and column partition \( p, m \). These are conformable, and @thm-block-multiplication gives \( \S'\S = \begin{pmatrix} \I_m & 0 \\ 0 & \I_p \end{pmatrix} = \I_{m+p} \), so \( \S \) is invertible by @thm-one-sided-inverse; the other swap is the same with \( k, l \) in place of \( m, p \). The two displayed products are @thm-block-multiplication. Rank is unchanged by invertible factors on either side (@thm-rank-product-inequality).
 
-(b) Suppose \( \col(\B) \subseteq \col(\A) \). Each column \( \b_q \) of \( \B \) is then \( \A\y_q \) for some \( \y_q \in F^k \) (@def-column-space, @thm-matrix-times-vector-columns). Let \( \Y \in M_{k \times l}(F) \) have columns \( \y_q \), so that \( \A \Y = \B \) by @thm-three-views-of-product. By the computation before the theorem,
+(b) Suppose \( \col(\B) \subseteq \col(\A) \). Each column \( \cvec{b}_q \) of \( \B \) is then \( \A\cvec{y}_q \) for some \( \cvec{y}_q \in F^k \) (@def-column-space, @thm-matrix-times-vector-columns). Let \( \Y \in M_{k \times l}(F) \) have columns \( \cvec{y}_q \), so that \( \A \Y = \B \) by @thm-three-views-of-product. By the computation before the theorem,
 \[
 \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix}\begin{pmatrix} \I_k & -\Y \\ 0 & \I_l \end{pmatrix} = \begin{pmatrix} \A & -\A \Y + \B \\ 0 & \D \end{pmatrix} = \begin{pmatrix} \A & 0 \\ 0 & \D \end{pmatrix},
 \]
@@ -204,7 +204,7 @@ The trick is worth naming. **To compare two expressions, find one block matrix f
 
 (c) Multiply on the left by \( \begin{pmatrix} \I & 0 \\ -\X & \I \end{pmatrix} \): block row \( 2 \) becomes \( \begin{pmatrix} \C - \X \A & \D - \X \B \end{pmatrix} \) by @thm-block-multiplication. The rank does not change (@thm-block-elimination-rank).
 
-(d) False. \( \begin{pmatrix} 1 & 1 \end{pmatrix} \) has rank \( 1 \), not \( 1 + 1 \). Equality holds exactly when \( \col \A \cap \col \B = \{\0\} \).
+(d) False. \( \begin{pmatrix} 1 & 1 \end{pmatrix} \) has rank \( 1 \), not \( 1 + 1 \). Equality holds exactly when \( \col \A \cap \col \B = \{\cvec{0}\} \).
 
 (e) \( \rank(\A \B \C) + \rank \B \ge \rank(\A \B) + \rank(\B \C) \) for matrices of compatible sizes. With \( \B = \I_n \) it reads \( \rank(\A \C) + n \ge \rank \A + \rank \C \), which is Sylvester's inequality.
 :::
@@ -230,7 +230,7 @@ Let \( \A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} \) and \( \D = \begin{p
 
 (b) The columns of \( \B \) are \( (1, 2) \) and \( (3, 6) = 3(1, 2) \), and \( (1, 2) \) is the first column of \( \A \). So \( \col \B \subseteq \col \A \), and by @thm-block-elimination-rank (b), \( \rank \M_2 = 1 + 2 = 3 \). (Explicitly \( \B = \A \Y \) with \( \Y = \begin{pmatrix} 1 & 3 \\ 0 & 0 \end{pmatrix} \).)
 
-(c) The lower bound is \( \rank \A + \rank 0 = 1 \). But the last two columns of \( \M_3 \) are \( \e_1, \e_2 \), and every column lies in \( \Span(\e_1, \e_2) \), so \( \rank \M_3 = 2 \). This is the strict case: the block \( \I_2 \) is not a multiple of \( \A \) or of the zero block.
+(c) The lower bound is \( \rank \A + \rank 0 = 1 \). But the last two columns of \( \M_3 \) are \( \cvec{e}_1, \cvec{e}_2 \), and every column lies in \( \Span(\cvec{e}_1, \cvec{e}_2) \), so \( \rank \M_3 = 2 \). This is the strict case: the block \( \I_2 \) is not a multiple of \( \A \) or of the zero block.
 :::
 
 :::: {#exr-rank-of-block-matrices-b2}
@@ -301,7 +301,7 @@ The multipliers are, in order, \( \begin{pmatrix} \I & 0 \\ \I & \I \end{pmatrix
 
 (b) By (a), \( \rank \A + \rank(\I - \A) = n \) if and only if \( \rank(\A - \A^2) = 0 \), that is, \( \A - \A^2 = 0 \).
 
-(c) If \( \A^2 = \A \), then \( T_{\A} \) is a projection (@def-projection-operator), so \( F^n = \im T_{\A} \oplus \ker T_{\A} \) by @thm-projection-direct-sum, with \( \ker T_{\A} = \col(\I - \A) \) (a vector \( \v \) with \( \A\v = \0 \) equals \( (\I - \A)\v \), and conversely \( \A(\I - \A) = \A - \A^2 = 0 \)). So \( \rank \A + \rank(\I - \A) = \dim\im T_{\A} + \dim\ker T_{\A} = n \), which is the forward direction of (b). The block argument also gives the converse, and it never mentions subspaces.
+(c) If \( \A^2 = \A \), then \( T_{\A} \) is a projection (@def-projection-operator), so \( F^n = \im T_{\A} \oplus \ker T_{\A} \) by @thm-projection-direct-sum, with \( \ker T_{\A} = \col(\I - \A) \) (a vector \( \cvec{v} \) with \( \A\cvec{v} = \cvec{0} \) equals \( (\I - \A)\cvec{v} \), and conversely \( \A(\I - \A) = \A - \A^2 = 0 \)). So \( \rank \A + \rank(\I - \A) = \dim\im T_{\A} + \dim\ker T_{\A} = n \), which is the forward direction of (b). The block argument also gives the converse, and it never mentions subspaces.
 :::
 
 ### C. Going deeper

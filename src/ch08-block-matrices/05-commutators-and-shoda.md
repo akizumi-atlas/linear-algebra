@@ -34,7 +34,7 @@ For instance \( [\E_{12}, \E_{21}] = \diag(1, -1) \) in \( M_2(F) \), and \( [\E
 
 **Non-example by minimal change.** Change the minus sign to a plus: \( \A \B + \B \A \). It is still linear in \( \A \) and in \( \B \), and it is still built from the two products \( \A \B \) and \( \B \A \). What is lost is the trace: \( \tr(\A \B + \B \A) = 2\tr(\A \B) \), which has no reason to vanish. For example \( \E_{12}\E_{21} + \E_{21}\E_{12} = \E_{11} + \E_{22} = \I_2 \), with trace \( 2 \). It also no longer detects commuting: \( \A \A + \A \A = 2\A^2 \) is non-zero for \( \A = \I_n \) over \( \nQ \), although \( \A \) commutes with itself.
 
-**Why this definition.** The order in \( \A \B - \B \A \) is a convention; the other order gives \( [\B, \A] = -[\A, \B] \), which is a commutator too. The notion is invariant under a change of basis: a similarity applied to \( \X \) and \( \Y \) applies to \( [\X, \Y] \). So "being a commutator" is a property of the operator \( \x \mapsto \C\x \), not of the basis used to write \( \C \), and we are free to choose a convenient basis. This is what the proof of the main theorem exploits.
+**Why this definition.** The order in \( \A \B - \B \A \) is a convention; the other order gives \( [\B, \A] = -[\A, \B] \), which is a commutator too. The notion is invariant under a change of basis: a similarity applied to \( \X \) and \( \Y \) applies to \( [\X, \Y] \). So "being a commutator" is a property of the operator \( \cvec{x} \mapsto \C\cvec{x} \), not of the basis used to write \( \C \), and we are free to choose a convenient basis. This is what the proof of the main theorem exploits.
 
 The basic rules are collected here.
 
@@ -71,11 +71,11 @@ Let \( F \) have prime characteristic \( p \) (for instance \( F = \nF_p \)). Le
 :::
 
 ::: {.solution}
-The columns of these matrices describe differentiation and multiplication by \( x \) on the list \( 1, x, \dots, x^{p-1} \), where \( x^p \) is replaced by \( 0 \). By @thm-three-views-of-product, \( \S_p\e_k = \e_{k+1} \) for \( k < p \) and \( \S_p\e_p = \0 \), while \( \D_p\e_1 = \0 \) and \( \D_p\e_k = (k-1)\e_{k-1} \) for \( k \ge 2 \). Hence
+The columns of these matrices describe differentiation and multiplication by \( x \) on the list \( 1, x, \dots, x^{p-1} \), where \( x^p \) is replaced by \( 0 \). By @thm-three-views-of-product, \( \S_p\cvec{e}_k = \cvec{e}_{k+1} \) for \( k < p \) and \( \S_p\cvec{e}_p = \cvec{0} \), while \( \D_p\cvec{e}_1 = \cvec{0} \) and \( \D_p\cvec{e}_k = (k-1)\cvec{e}_{k-1} \) for \( k \ge 2 \). Hence
 \[
-\D_p\S_p\e_k = k\,\e_k \ (k < p), \quad \D_p\S_p\e_p = \0, \qquad \S_p\D_p\e_k = (k-1)\,\e_k \ (1 \le k \le p),
+\D_p\S_p\cvec{e}_k = k\,\cvec{e}_k \ (k < p), \quad \D_p\S_p\cvec{e}_p = \cvec{0}, \qquad \S_p\D_p\cvec{e}_k = (k-1)\,\cvec{e}_k \ (1 \le k \le p),
 \]
-where for \( k = 1 \) we used \( \S_p\D_p\e_1 = \0 = 0\,\e_1 \). Subtracting, \( [\D_p, \S_p]\e_k = \e_k \) for \( k < p \), and \( [\D_p, \S_p]\e_p = -(p-1)\e_p = (1 - p)\e_p = \e_p \), because \( p \cdot 1 = 0 \) in \( F \) (@def-characteristic, @lem-integer-multiples). So every column of \( [\D_p, \S_p] \) is the corresponding column of \( \I_p \). For \( p = 2 \) this is the pair of @exr-algebra-of-linear-maps-c1 (d), transposed.
+where for \( k = 1 \) we used \( \S_p\D_p\cvec{e}_1 = \cvec{0} = 0\,\cvec{e}_1 \). Subtracting, \( [\D_p, \S_p]\cvec{e}_k = \cvec{e}_k \) for \( k < p \), and \( [\D_p, \S_p]\cvec{e}_p = -(p-1)\cvec{e}_p = (1 - p)\cvec{e}_p = \cvec{e}_p \), because \( p \cdot 1 = 0 \) in \( F \) (@def-characteristic, @lem-integer-multiples). So every column of \( [\D_p, \S_p] \) is the corresponding column of \( \I_p \). For \( p = 2 \) this is the pair of @exr-algebra-of-linear-maps-c1 (d), transposed.
 :::
 
 ::: {.warning}
@@ -100,37 +100,37 @@ A matrix is **scalar** if it equals \( \lambda \I_n \) for some \( \lambda \in F
 ::: {#lem-nonscalar-similar-zero-diagonal-entry}
 [A Non-Scalar Matrix Has a Similar Matrix with Zero Corner]
 
-Let \( F \) be any field, let \( n \ge 2 \), and let \( \A \in M_n(F) \) be **not** scalar. Then there is an invertible \( \P \in M_n(F) \) such that the first column of \( \P^{-1}\A \P \) is \( \e_2 \). In particular
+Let \( F \) be any field, let \( n \ge 2 \), and let \( \A \in M_n(F) \) be **not** scalar. Then there is an invertible \( \P \in M_n(F) \) such that the first column of \( \P^{-1}\A \P \) is \( \cvec{e}_2 \). In particular
 \[
-\P^{-1}\A \P = \begin{pmatrix} 0 & \r\tp \\ \e_1 & \A_1 \end{pmatrix}
+\P^{-1}\A \P = \begin{pmatrix} 0 & \cvec{r}\tp \\ \cvec{e}_1 & \A_1 \end{pmatrix}
 \]
-for some \( \r \in F^{n-1} \) and \( \A_1 \in M_{n-1}(F) \) with \( \tr \A_1 = \tr \A \), where \( \e_1 \in F^{n-1} \).
+for some \( \cvec{r} \in F^{n-1} \) and \( \A_1 \in M_{n-1}(F) \) with \( \tr \A_1 = \tr \A \), where \( \cvec{e}_1 \in F^{n-1} \).
 :::
 
 ::: {.idea}
-Work backwards from the goal. The first column of \( \P^{-1}\A \P \) is the coordinate vector of \( \A\p_1 \) in the basis formed by the columns \( \p_1, \dots, \p_n \) of \( \P \). For it to be \( \e_2 \), we need \( \A\p_1 = \p_2 \). So we want a vector \( \v \) such that \( \v \) and \( \A\v \) are independent, and then we build a basis starting \( \v, \A\v \). Such a \( \v \) exists unless \( \A \) sends every vector to a multiple of itself, and a short argument shows that this forces \( \A \) to be scalar.
+Work backwards from the goal. The first column of \( \P^{-1}\A \P \) is the coordinate vector of \( \A\cvec{p}_1 \) in the basis formed by the columns \( \cvec{p}_1, \dots, \cvec{p}_n \) of \( \P \). For it to be \( \cvec{e}_2 \), we need \( \A\cvec{p}_1 = \cvec{p}_2 \). So we want a vector \( \cvec{v} \) such that \( \cvec{v} \) and \( \A\cvec{v} \) are independent, and then we build a basis starting \( \cvec{v}, \A\cvec{v} \). Such a \( \cvec{v} \) exists unless \( \A \) sends every vector to a multiple of itself, and a short argument shows that this forces \( \A \) to be scalar.
 :::
 
 ::: {.proof}
-We first show that there is \( \v \in F^n \) with \( (\v, \A\v) \) linearly independent. Suppose not. Then for every \( \v \ne \0 \) there are \( a, b \in F \), not both zero, with \( a\v + b\A\v = \0 \). If \( b = 0 \), then \( a \ne 0 \) and \( a\v = \0 \), which forces \( \v = \0 \) (@thm-zero-product), a contradiction; so \( b \ne 0 \) and \( \A\v = \lambda_{\v}\v \) with \( \lambda_{\v} = -a/b \). Apply this to \( \e_i \), \( \e_j \) and \( \e_i + \e_j \) for \( i \ne j \):
+We first show that there is \( \cvec{v} \in F^n \) with \( (\cvec{v}, \A\cvec{v}) \) linearly independent. Suppose not. Then for every \( \cvec{v} \ne \cvec{0} \) there are \( a, b \in F \), not both zero, with \( a\cvec{v} + b\A\cvec{v} = \cvec{0} \). If \( b = 0 \), then \( a \ne 0 \) and \( a\cvec{v} = \cvec{0} \), which forces \( \cvec{v} = \cvec{0} \) (@thm-zero-product), a contradiction; so \( b \ne 0 \) and \( \A\cvec{v} = \lambda_{\cvec{v}}\cvec{v} \) with \( \lambda_{\cvec{v}} = -a/b \). Apply this to \( \cvec{e}_i \), \( \cvec{e}_j \) and \( \cvec{e}_i + \cvec{e}_j \) for \( i \ne j \):
 \[
-\lambda_{\e_i + \e_j}\e_i + \lambda_{\e_i + \e_j}\e_j = \A(\e_i + \e_j) = \A\e_i + \A\e_j = \lambda_{\e_i}\e_i + \lambda_{\e_j}\e_j .
+\lambda_{\cvec{e}_i + \cvec{e}_j}\cvec{e}_i + \lambda_{\cvec{e}_i + \cvec{e}_j}\cvec{e}_j = \A(\cvec{e}_i + \cvec{e}_j) = \A\cvec{e}_i + \A\cvec{e}_j = \lambda_{\cvec{e}_i}\cvec{e}_i + \lambda_{\cvec{e}_j}\cvec{e}_j .
 \]
-Since \( \e_i, \e_j \) are linearly independent, comparing coefficients (@thm-independence-unique-combination) gives \( \lambda_{\e_i} = \lambda_{\e_i + \e_j} = \lambda_{\e_j} \). Hence all \( \lambda_{\e_i} \) equal a common \( \lambda \), so \( \A\e_i = \lambda\e_i \) for every \( i \), and by @thm-three-views-of-product the columns of \( \A \) are those of \( \lambda \I_n \). So \( \A = \lambda \I_n \) is scalar, contrary to the hypothesis.
+Since \( \cvec{e}_i, \cvec{e}_j \) are linearly independent, comparing coefficients (@thm-independence-unique-combination) gives \( \lambda_{\cvec{e}_i} = \lambda_{\cvec{e}_i + \cvec{e}_j} = \lambda_{\cvec{e}_j} \). Hence all \( \lambda_{\cvec{e}_i} \) equal a common \( \lambda \), so \( \A\cvec{e}_i = \lambda\cvec{e}_i \) for every \( i \), and by @thm-three-views-of-product the columns of \( \A \) are those of \( \lambda \I_n \). So \( \A = \lambda \I_n \) is scalar, contrary to the hypothesis.
 
-Take such a \( \v \). By @thm-basis-extension, the independent list \( (\v, \A\v) \) extends to a basis \( (\v, \A\v, \w_3, \dots, \w_n) \) of \( F^n \). Let \( \P \) be the matrix with these columns; it is invertible by @thm-invertible-tfae. Then \( \P\e_1 = \v \) and \( \P\e_2 = \A\v \) (@thm-matrix-times-vector-columns), so the first column of \( \P^{-1}\A \P \) is
+Take such a \( \cvec{v} \). By @thm-basis-extension, the independent list \( (\cvec{v}, \A\cvec{v}) \) extends to a basis \( (\cvec{v}, \A\cvec{v}, \cvec{w}_3, \dots, \cvec{w}_n) \) of \( F^n \). Let \( \P \) be the matrix with these columns; it is invertible by @thm-invertible-tfae. Then \( \P\cvec{e}_1 = \cvec{v} \) and \( \P\cvec{e}_2 = \A\cvec{v} \) (@thm-matrix-times-vector-columns), so the first column of \( \P^{-1}\A \P \) is
 \[
-\P^{-1}\A \P\e_1 = \P^{-1}\A\v = \P^{-1}\P\e_2 = \e_2 .
+\P^{-1}\A \P\cvec{e}_1 = \P^{-1}\A\cvec{v} = \P^{-1}\P\cvec{e}_2 = \cvec{e}_2 .
 \]
 Partitioning \( \P^{-1}\A \P \) after the first row and column gives the displayed form. Finally, \( \tr(\P^{-1}\A \P) = \tr \A \) by @thm-trace-similarity-invariant, and \( \tr(\P^{-1}\A \P) = 0 + \tr \A_1 \) by @def-trace, so \( \tr \A_1 = \tr \A \).
 :::
 
 ::: {.check}
-Over \( \nQ \), let \( \A = \begin{pmatrix} 2 & 1 \\ 0 & -2 \end{pmatrix} \). Using \( \v = \e_2 \) in the proof of @lem-nonscalar-similar-zero-diagonal-entry, find \( \P \) and \( \P^{-1}\A \P \), and check that its diagonal is zero.
+Over \( \nQ \), let \( \A = \begin{pmatrix} 2 & 1 \\ 0 & -2 \end{pmatrix} \). Using \( \cvec{v} = \cvec{e}_2 \) in the proof of @lem-nonscalar-similar-zero-diagonal-entry, find \( \P \) and \( \P^{-1}\A \P \), and check that its diagonal is zero.
 :::
 
 ::: {.solution}
-\( \A\e_2 = (1, -2) \), which is not a multiple of \( \e_2 \), so \( (\e_2, \A\e_2) \) is independent and already a basis of \( \nQ^2 \). Then \( \P = \begin{pmatrix} 0 & 1 \\ 1 & -2 \end{pmatrix} \), with \( \det \P = -1 \) and \( \P^{-1} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix} \). We get \( \A \P = \begin{pmatrix} 1 & 0 \\ -2 & 4 \end{pmatrix} \) and \( \P^{-1}\A \P = \begin{pmatrix} 0 & 4 \\ 1 & 0 \end{pmatrix} \). The first column is \( \e_2 \), as the lemma promises; the \( (2, 2) \)-entry is \( 0 \) as well, because the trace is \( 0 \) and trace is a similarity invariant.
+\( \A\cvec{e}_2 = (1, -2) \), which is not a multiple of \( \cvec{e}_2 \), so \( (\cvec{e}_2, \A\cvec{e}_2) \) is independent and already a basis of \( \nQ^2 \). Then \( \P = \begin{pmatrix} 0 & 1 \\ 1 & -2 \end{pmatrix} \), with \( \det \P = -1 \) and \( \P^{-1} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix} \). We get \( \A \P = \begin{pmatrix} 1 & 0 \\ -2 & 4 \end{pmatrix} \) and \( \P^{-1}\A \P = \begin{pmatrix} 0 & 4 \\ 1 & 0 \end{pmatrix} \). The first column is \( \cvec{e}_2 \), as the lemma promises; the \( (2, 2) \)-entry is \( 0 \) as well, because the trace is \( 0 \) and trace is a similarity invariant.
 :::
 
 The lemma controls one diagonal entry and hands us a smaller matrix \( \A_1 \) with the same trace. That is exactly the setting for induction on the size. The only thing that can stop the induction is a scalar \( \A_1 \), and here the trace saves us, provided the field has characteristic \( 0 \).
@@ -154,14 +154,14 @@ Let \( n \ge 2 \), and assume the statement for trace-zero matrices of size \( n
 
 *Case 2: \( \A \) is not scalar.* By @lem-nonscalar-similar-zero-diagonal-entry there is an invertible \( \P \) with
 \[
-\M \coloneqq \P^{-1}\A \P = \begin{pmatrix} 0 & \r\tp \\ \e_1 & \A_1 \end{pmatrix}, \qquad \tr \A_1 = \tr \A = 0 .
+\M \coloneqq \P^{-1}\A \P = \begin{pmatrix} 0 & \cvec{r}\tp \\ \cvec{e}_1 & \A_1 \end{pmatrix}, \qquad \tr \A_1 = \tr \A = 0 .
 \]
-By the induction hypothesis there is an invertible \( \Q \in M_{n-1}(F) \) such that \( \Z_1 \coloneqq \Q^{-1}\A_1\Q \) has zero diagonal. Let \( \R = (1) \oplus \Q = \begin{pmatrix} 1 & \0\tp \\ \0 & \Q \end{pmatrix} \). By @thm-block-diagonal-arithmetic, \( \R \) is invertible with \( \R^{-1} = (1) \oplus \Q^{-1} \). By @thm-block-multiplication,
+By the induction hypothesis there is an invertible \( \Q \in M_{n-1}(F) \) such that \( \Z_1 \coloneqq \Q^{-1}\A_1\Q \) has zero diagonal. Let \( \R = (1) \oplus \Q = \begin{pmatrix} 1 & \cvec{0}\tp \\ \cvec{0} & \Q \end{pmatrix} \). By @thm-block-diagonal-arithmetic, \( \R \) is invertible with \( \R^{-1} = (1) \oplus \Q^{-1} \). By @thm-block-multiplication,
 \[
 \begin{aligned}
 \R^{-1}\M \R
-  &= \begin{pmatrix} 1 & \0\tp \\ \0 & \Q^{-1} \end{pmatrix}\begin{pmatrix} 0 & \r\tp \\ \e_1 & \A_1 \end{pmatrix}\begin{pmatrix} 1 & \0\tp \\ \0 & \Q \end{pmatrix} \\
-  &= \begin{pmatrix} 0 & \r\tp \Q \\ \Q^{-1}\e_1 & \Q^{-1}\A_1\Q \end{pmatrix} = \begin{pmatrix} 0 & \r\tp \Q \\ \Q^{-1}\e_1 & \Z_1 \end{pmatrix}.
+  &= \begin{pmatrix} 1 & \cvec{0}\tp \\ \cvec{0} & \Q^{-1} \end{pmatrix}\begin{pmatrix} 0 & \cvec{r}\tp \\ \cvec{e}_1 & \A_1 \end{pmatrix}\begin{pmatrix} 1 & \cvec{0}\tp \\ \cvec{0} & \Q \end{pmatrix} \\
+  &= \begin{pmatrix} 0 & \cvec{r}\tp \Q \\ \Q^{-1}\cvec{e}_1 & \Q^{-1}\A_1\Q \end{pmatrix} = \begin{pmatrix} 0 & \cvec{r}\tp \Q \\ \Q^{-1}\cvec{e}_1 & \Z_1 \end{pmatrix}.
 \end{aligned}
 \]
 Its \( (1, 1) \)-entry is \( 0 \), and its other diagonal entries are those of \( \Z_1 \), which are \( 0 \). Since \( \R^{-1}\M \R = (\P \R)^{-1}\A(\P \R) \) by @thm-inverse-matrix-properties (3), and \( \P \R \) is invertible, \( \A \) is similar to a matrix with zero diagonal. This completes the induction.
@@ -216,18 +216,18 @@ Over \( \nQ \), write \( \A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 
 ::: {.solution}
 The trace is \( 1 + 1 - 2 = 0 \). We follow the proofs step by step.
 
-*First corner.* \( \A \) is not scalar. Take \( \v = \e_1 \); then \( \A\v = (1, 0, 1) \) is not a multiple of \( \e_1 \). Extend \( (\e_1, \A\e_1) \) by \( \e_2 \), which is not in their span, to a basis, and let
+*First corner.* \( \A \) is not scalar. Take \( \cvec{v} = \cvec{e}_1 \); then \( \A\cvec{v} = (1, 0, 1) \) is not a multiple of \( \cvec{e}_1 \). Extend \( (\cvec{e}_1, \A\cvec{e}_1) \) by \( \cvec{e}_2 \), which is not in their span, to a basis, and let
 \[
 \P_1 = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad \M = \P_1^{-1}\A \P_1 = \begin{pmatrix} 0 & 2 & 2 \\ 1 & -1 & 0 \\ 0 & 1 & 1 \end{pmatrix}.
 \]
-(To check \( \M \) without inverting, verify \( \P_1\M = \A \P_1 \): both equal \( \begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & 1 \\ 1 & -1 & 0 \end{pmatrix} \).) The first column is \( \e_2 \), and the lower block is \( \A_1 = \begin{pmatrix} -1 & 0 \\ 1 & 1 \end{pmatrix} \), with trace \( 0 \).
+(To check \( \M \) without inverting, verify \( \P_1\M = \A \P_1 \): both equal \( \begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & 1 \\ 1 & -1 & 0 \end{pmatrix} \).) The first column is \( \cvec{e}_2 \), and the lower block is \( \A_1 = \begin{pmatrix} -1 & 0 \\ 1 & 1 \end{pmatrix} \), with trace \( 0 \).
 
-*Second corner.* \( \A_1 \) is not scalar. With \( \w = \e_1 \in \nQ^2 \), \( \A_1\w = (-1, 1) \) is independent of \( \e_1 \), so
+*Second corner.* \( \A_1 \) is not scalar. With \( \cvec{w} = \cvec{e}_1 \in \nQ^2 \), \( \A_1\cvec{w} = (-1, 1) \) is independent of \( \cvec{e}_1 \), so
 \[
 \Q = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}, \qquad \Q^{-1} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad \Z_1 = \Q^{-1}\A_1\Q = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
 \]
 
-*Assemble.* With \( \r\tp = (2, 2) \), the proof of @lem-trace-zero-similar-zero-diagonal gives \( \r\tp \Q = (2, 0) \) and \( \Q^{-1}\e_1 = \e_1 \), so for \( \P = \P_1\big((1) \oplus \Q\big) \),
+*Assemble.* With \( \cvec{r}\tp = (2, 2) \), the proof of @lem-trace-zero-similar-zero-diagonal gives \( \cvec{r}\tp \Q = (2, 0) \) and \( \Q^{-1}\cvec{e}_1 = \cvec{e}_1 \), so for \( \P = \P_1\big((1) \oplus \Q\big) \),
 \[
 \P = \begin{pmatrix} 1 & 1 & -1 \\ 0 & 0 & 1 \\ 0 & 1 & -1 \end{pmatrix}, \qquad \Z = \P^{-1}\A \P = \begin{pmatrix} 0 & 2 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad \P^{-1} = \begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 1 \\ 0 & 1 & 0 \end{pmatrix}.
 \]
@@ -316,18 +316,18 @@ The span theorem gives a clean proof of a fact from Chapter 4: a linear function
 Over \( \nQ \), let \( \A = \begin{pmatrix} 3 & -2 \\ 1 & -3 \end{pmatrix} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Using \( \v = \e_1 \) as in @lem-nonscalar-similar-zero-diagonal-entry, find an invertible \( \P \) such that \( \Z = \P^{-1}\A \P \) has zero diagonal.
+1. Using \( \cvec{v} = \cvec{e}_1 \) as in @lem-nonscalar-similar-zero-diagonal-entry, find an invertible \( \P \) such that \( \Z = \P^{-1}\A \P \) has zero diagonal.
 2. With \( \X_0 = \diag(0, 1) \), find \( \Y_0 \) with \( [\X_0, \Y_0] = \Z \).
 3. Hence write \( \A = [\X, \Y] \), and check your answer by multiplying out.
 :::
 ::::
 
 ::: {.solution}
-(a) \( \tr \A = 0 \), and \( \A\e_1 = (3, 1) \) is not a multiple of \( \e_1 \), so \( (\e_1, \A\e_1) \) is a basis of \( \nQ^2 \). Let \( \P = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} \), so \( \P^{-1} = \begin{pmatrix} 1 & -3 \\ 0 & 1 \end{pmatrix} \). Then \( \A \P = \begin{pmatrix} 3 & 7 \\ 1 & 0 \end{pmatrix} \) and
+(a) \( \tr \A = 0 \), and \( \A\cvec{e}_1 = (3, 1) \) is not a multiple of \( \cvec{e}_1 \), so \( (\cvec{e}_1, \A\cvec{e}_1) \) is a basis of \( \nQ^2 \). Let \( \P = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} \), so \( \P^{-1} = \begin{pmatrix} 1 & -3 \\ 0 & 1 \end{pmatrix} \). Then \( \A \P = \begin{pmatrix} 3 & 7 \\ 1 & 0 \end{pmatrix} \) and
 \[
 \Z = \P^{-1}\A \P = \begin{pmatrix} 0 & 7 \\ 1 & 0 \end{pmatrix}.
 \]
-The first column is \( \e_2 \) by @lem-nonscalar-similar-zero-diagonal-entry, and the \( (2, 2) \)-entry is \( 0 \) because the trace is \( 0 \).
+The first column is \( \cvec{e}_2 \) by @lem-nonscalar-similar-zero-diagonal-entry, and the \( (2, 2) \)-entry is \( 0 \) because the trace is \( 0 \).
 
 (b) By \( (\ast) \), \( [\X_0, \Y]_{12} = (0 - 1)y_{12} \) and \( [\X_0, \Y]_{21} = (1 - 0)y_{21} \), while the diagonal of \( [\X_0, \Y] \) is zero. So \( y_{12} = -7 \), \( y_{21} = 1 \), and we may take \( y_{11} = y_{22} = 0 \): \( \Y_0 = \begin{pmatrix} 0 & -7 \\ 1 & 0 \end{pmatrix} \).
 
@@ -345,7 +345,7 @@ Work over \( \nF_2 \), and let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatr
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( \tr \A = 0 \) and that \( \A \) is not scalar.
-2. Explain why \( \v = \e_1 \) cannot be used in @lem-nonscalar-similar-zero-diagonal-entry, and use \( \v = \e_2 \) instead to find \( \P \) with \( \P^{-1}\A \P \) of zero diagonal.
+2. Explain why \( \cvec{v} = \cvec{e}_1 \) cannot be used in @lem-nonscalar-similar-zero-diagonal-entry, and use \( \cvec{v} = \cvec{e}_2 \) instead to find \( \P \) with \( \P^{-1}\A \P \) of zero diagonal.
 3. The field \( \nF_2 \) has exactly two elements. Use them as the diagonal of \( \X_0 \) to write \( \A \) as a commutator, by hand.
 4. Explain why the same method cannot write \( \I_2 \in M_2(\nF_2) \) as a commutator, and recall a pair \( \X, \Y \) that does.
 :::
@@ -354,7 +354,7 @@ Work over \( \nF_2 \), and let \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatr
 ::: {.solution}
 (a) \( \tr \A = 1 + 1 = 0 \) in \( \nF_2 \). \( \A \) has a non-zero off-diagonal entry, while every scalar matrix has zero off-diagonal entries.
 
-(b) \( \A\e_1 = \e_1 \), so \( (\e_1, \A\e_1) \) is dependent. With \( \v = \e_2 \), \( \A\e_2 = (1, 1) \), which is not a multiple of \( \e_2 \), so \( (\e_2, \A\e_2) \) is a basis. Let \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \); since \( \det \P = -1 = 1 \), \( \P^{-1} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \) (check: \( \P \P^{-1} = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} = \I_2 \) in \( \nF_2 \)). Then \( \A \P = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \) and \( \Z = \P^{-1}\A \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \).
+(b) \( \A\cvec{e}_1 = \cvec{e}_1 \), so \( (\cvec{e}_1, \A\cvec{e}_1) \) is dependent. With \( \cvec{v} = \cvec{e}_2 \), \( \A\cvec{e}_2 = (1, 1) \), which is not a multiple of \( \cvec{e}_2 \), so \( (\cvec{e}_2, \A\cvec{e}_2) \) is a basis. Let \( \P = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \); since \( \det \P = -1 = 1 \), \( \P^{-1} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \) (check: \( \P \P^{-1} = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} = \I_2 \) in \( \nF_2 \)). Then \( \A \P = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \) and \( \Z = \P^{-1}\A \P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \).
 
 (c) Take \( \X_0 = \diag(0, 1) \). By \( (\ast) \), \( [\X_0, \Y]_{12} = (0 - 1)y_{12} = y_{12} \) (as \( -1 = 1 \)) and \( [\X_0, \Y]_{21} = y_{21} \). So \( \Y_0 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) gives \( [\X_0, \Y_0] = \Z \). Conjugating back, \( \P \X_0 = \begin{pmatrix} 0 & 1 \\ 0 & 1 \end{pmatrix} \) and \( \P \Y_0 = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \), so
 \[
@@ -456,9 +456,9 @@ By @prp-commutator-properties (c), \( \tr \C^k = 0 \).
 
 (b) By @thm-annihilating-polynomial-exists there is a non-zero \( f \in F[x] \) with \( f(\C) = 0 \). Let \( t \ge 0 \) be the largest integer with \( x^t \) dividing \( f \), and write \( f = x^tg \); then \( x \nmid g \), so \( g(0) \ne 0 \) by @thm-remainder-theorem. Put \( s = t + 1 \ge 1 \). By @thm-polynomial-of-matrix-properties, \( \C^sg(\C) = \C\,f(\C) = 0 \).
 
-(c) Let \( \P \) have columns \( \p_1, \dots, \p_n \), where \( (\p_1, \dots, \p_r) \) is a basis of \( U \); \( \P \) is invertible by @thm-invertible-tfae. For any \( k \ge 1 \), column \( j \) of \( \P^{-1}\C^k\P \) is \( \P^{-1}(\C^k\p_j) \), the vector \( \c \) with \( \P\c = \C^k\p_j \), that is, the coefficients of \( \C^k\p_j \) in terms of \( \p_1, \dots, \p_n \) (@thm-matrix-times-vector-columns). If \( \y \in U \), then \( \y = \C^s\z \) and \( \C\y = \C^s(\C\z) \in U \), so \( \C \) maps \( U \) into \( U \); hence for \( j \le r \) the vector \( \C\p_j \) is a combination of \( \p_1, \dots, \p_r \), and column \( j \) of \( \P^{-1}\C \P \) has zeros below row \( r \). This gives the block form. By @thm-block-multiplication and induction on \( k \), \( (\P^{-1}\C \P)^k = \begin{pmatrix} \D^k & \ast \\ 0 & \N^k \end{pmatrix} \), and by @prp-similarity-invariants (c) this is \( \P^{-1}\C^k\P \); more generally \( \P^{-1}q(\C)\P = \begin{pmatrix} q(\D) & \ast \\ 0 & q(\N) \end{pmatrix} \) for every \( q \in F[x] \).
+(c) Let \( \P \) have columns \( \cvec{p}_1, \dots, \cvec{p}_n \), where \( (\cvec{p}_1, \dots, \cvec{p}_r) \) is a basis of \( U \); \( \P \) is invertible by @thm-invertible-tfae. For any \( k \ge 1 \), column \( j \) of \( \P^{-1}\C^k\P \) is \( \P^{-1}(\C^k\cvec{p}_j) \), the vector \( \cvec{c} \) with \( \P\cvec{c} = \C^k\cvec{p}_j \), that is, the coefficients of \( \C^k\cvec{p}_j \) in terms of \( \cvec{p}_1, \dots, \cvec{p}_n \) (@thm-matrix-times-vector-columns). If \( \cvec{y} \in U \), then \( \cvec{y} = \C^s\cvec{z} \) and \( \C\cvec{y} = \C^s(\C\cvec{z}) \in U \), so \( \C \) maps \( U \) into \( U \); hence for \( j \le r \) the vector \( \C\cvec{p}_j \) is a combination of \( \cvec{p}_1, \dots, \cvec{p}_r \), and column \( j \) of \( \P^{-1}\C \P \) has zeros below row \( r \). This gives the block form. By @thm-block-multiplication and induction on \( k \), \( (\P^{-1}\C \P)^k = \begin{pmatrix} \D^k & \ast \\ 0 & \N^k \end{pmatrix} \), and by @prp-similarity-invariants (c) this is \( \P^{-1}\C^k\P \); more generally \( \P^{-1}q(\C)\P = \begin{pmatrix} q(\D) & \ast \\ 0 & q(\N) \end{pmatrix} \) for every \( q \in F[x] \).
 
-For \( k = s \), every vector \( \C^s\p_j \) lies in \( U \), so every column of \( \P^{-1}\C^s\P \) is zero below row \( r \), and \( \N^s = 0 \). For \( q = g \): for \( j \le r \), \( \p_j \in U \) is \( \C^s\z \) for some \( \z \), so \( g(\C)\p_j = g(\C)\C^s\z = \0 \) by (b) and @thm-polynomial-of-matrix-properties. So the first \( r \) columns of \( \P^{-1}g(\C)\P \) are zero, and in particular \( g(\D) = 0 \).
+For \( k = s \), every vector \( \C^s\cvec{p}_j \) lies in \( U \), so every column of \( \P^{-1}\C^s\P \) is zero below row \( r \), and \( \N^s = 0 \). For \( q = g \): for \( j \le r \), \( \cvec{p}_j \in U \) is \( \C^s\cvec{z} \) for some \( \cvec{z} \), so \( g(\C)\cvec{p}_j = g(\C)\C^s\cvec{z} = \cvec{0} \) by (b) and @thm-polynomial-of-matrix-properties. So the first \( r \) columns of \( \P^{-1}g(\C)\P \) are zero, and in particular \( g(\D) = 0 \).
 
 (d) From \( g(\D) = g_0\I_r + \D h(\D) = 0 \) we get \( \I_r = \D\,h_1(\D) \) with \( h_1 = -g_0^{-1}h \). Since polynomials in \( \D \) commute (@thm-polynomial-of-matrix-properties),
 \[
@@ -470,5 +470,5 @@ r \cdot 1 = \tr \I_r = \sum_{k=s}^{d} c_k\tr \D^k = \sum_{k=s}^{d} c_k\tr \C^k =
 \]
 by (a). But \( r \ge 1 \) and \( F \) has characteristic \( 0 \), so \( r \cdot 1 \ne 0 \), a contradiction.
 
-(e) By (d), \( r = 0 \), so \( \col(\C^s) = \{\0\} \) and \( \C^s = 0 \). For example, with \( \A = \E_{12} + \E_{23} \) and \( \B = \diag(0, 1, 2) \) in \( M_3(\nQ) \), \( \C = [\A, \B] = \E_{12} + \E_{23} = \A \), which commutes with \( \A \), and indeed \( \C^3 = 0 \). In Chapter 9 the statement "\( \tr \C^k = 0 \) for all \( k \ge 1 \) forces nilpotency in characteristic \( 0 \)" becomes a statement about eigenvalues.
+(e) By (d), \( r = 0 \), so \( \col(\C^s) = \{\cvec{0}\} \) and \( \C^s = 0 \). For example, with \( \A = \E_{12} + \E_{23} \) and \( \B = \diag(0, 1, 2) \) in \( M_3(\nQ) \), \( \C = [\A, \B] = \E_{12} + \E_{23} = \A \), which commutes with \( \A \), and indeed \( \C^3 = 0 \). In Chapter 9 the statement "\( \tr \C^k = 0 \) for all \( k \ge 1 \) forces nilpotency in characteristic \( 0 \)" becomes a statement about eigenvalues.
 :::
