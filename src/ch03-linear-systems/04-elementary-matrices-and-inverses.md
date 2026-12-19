@@ -48,13 +48,13 @@ Each operation builds every new row as a combination of the old rows, with coeff
 :::
 
 ::: {.proof}
-Let \( \r_1, \dots, \r_m \) be the rows of \( \A \), and write \( \e_l\tp \) for the \( l \)-th row of \( \I_m \). By @def-elementary-row-operations, for each \( k \) there are scalars \( c_{k1}, \dots, c_{km} \), depending on \( \rho \) but **not** on \( \A \), such that row \( k \) of \( \rho(\A) \) is \( c_{k1}\r_1 + \dots + c_{km}\r_m \). Explicitly, every row that the operation does not touch has \( c_{kk} = 1 \) and all other \( c_{kl} = 0 \), and the touched rows are:
+Let \( \cvec{r}_1, \dots, \cvec{r}_m \) be the rows of \( \A \), and write \( \cvec{e}_l\tp \) for the \( l \)-th row of \( \I_m \). By @def-elementary-row-operations, for each \( k \) there are scalars \( c_{k1}, \dots, c_{km} \), depending on \( \rho \) but **not** on \( \A \), such that row \( k \) of \( \rho(\A) \) is \( c_{k1}\cvec{r}_1 + \dots + c_{km}\cvec{r}_m \). Explicitly, every row that the operation does not touch has \( c_{kk} = 1 \) and all other \( c_{kl} = 0 \), and the touched rows are:
 
-- for \( R_i \leftrightarrow R_j \): row \( i \) is \( \r_j \) and row \( j \) is \( \r_i \);
-- for \( R_i \to cR_i \): row \( i \) is \( c\r_i \);
-- for \( R_i \to R_i + cR_j \): row \( i \) is \( \r_i + c\r_j \).
+- for \( R_i \leftrightarrow R_j \): row \( i \) is \( \cvec{r}_j \) and row \( j \) is \( \cvec{r}_i \);
+- for \( R_i \to cR_i \): row \( i \) is \( c\cvec{r}_i \);
+- for \( R_i \to R_i + cR_j \): row \( i \) is \( \cvec{r}_i + c\cvec{r}_j \).
 
-Applying \( \rho \) to \( \I_m \), row \( k \) of \( \E \) is \( c_{k1}\e_1\tp + \dots + c_{km}\e_m\tp = \begin{pmatrix} c_{k1} & \cdots & c_{km} \end{pmatrix} \). So the \( (k, l) \)-entry of \( \E \) is \( c_{kl} \). By @thm-three-views-of-product (rows), row \( k \) of \( \E\A \) is \( (\text{row } k \text{ of } \E)\, \A \), and by @thm-matrix-times-vector-columns (rows version) this equals \( c_{k1}\r_1 + \dots + c_{km}\r_m \), which is row \( k \) of \( \rho(\A) \). Since every row agrees, \( \rho(\A) = \E\A \). This proves the theorem.
+Applying \( \rho \) to \( \I_m \), row \( k \) of \( \E \) is \( c_{k1}\cvec{e}_1\tp + \dots + c_{km}\cvec{e}_m\tp = \begin{pmatrix} c_{k1} & \cdots & c_{km} \end{pmatrix} \). So the \( (k, l) \)-entry of \( \E \) is \( c_{kl} \). By @thm-three-views-of-product (rows), row \( k \) of \( \E\A \) is \( (\text{row } k \text{ of } \E)\, \A \), and by @thm-matrix-times-vector-columns (rows version) this equals \( c_{k1}\cvec{r}_1 + \dots + c_{km}\cvec{r}_m \), which is row \( k \) of \( \rho(\A) \). Since every row agrees, \( \rho(\A) = \E\A \). This proves the theorem.
 :::
 
 So a sequence of operations \( \rho_1, \rho_2, \dots, \rho_k \), performed in that order, turns \( \A \) into
@@ -76,8 +76,8 @@ Let \( \A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \\ 3 & 4 \end{pmatrix} \in M_{3 \time
 ::: {.solution}
 By the row view, row \( k \) of \( \E\A \) is the combination of the rows of \( \A \) whose weights are row \( k \) of \( \E \).
 
-- Rows of \( \P_{13} \) are \( \e_3\tp, \e_2\tp, \e_1\tp \), so \( \P_{13}\A = \begin{pmatrix} 3 & 4 \\ 0 & 1 \\ 1 & 2 \end{pmatrix} \): rows 1 and 3 are swapped.
-- Row 2 of \( \D_2(5) \) is \( 5\e_2\tp \), so \( \D_2(5)\A = \begin{pmatrix} 1 & 2 \\ 0 & 5 \\ 3 & 4 \end{pmatrix} \): row 2 is multiplied by 5.
+- Rows of \( \P_{13} \) are \( \cvec{e}_3\tp, \cvec{e}_2\tp, \cvec{e}_1\tp \), so \( \P_{13}\A = \begin{pmatrix} 3 & 4 \\ 0 & 1 \\ 1 & 2 \end{pmatrix} \): rows 1 and 3 are swapped.
+- Row 2 of \( \D_2(5) \) is \( 5\cvec{e}_2\tp \), so \( \D_2(5)\A = \begin{pmatrix} 1 & 2 \\ 0 & 5 \\ 3 & 4 \end{pmatrix} \): row 2 is multiplied by 5.
 - Row 3 of \( \I_3 - 3\E_{31} \) is \( \begin{pmatrix} -3 & 0 & 1 \end{pmatrix} \), so row 3 of the product is \( -3(1, 2) + (3, 4) = (0, -2) \), and \( (\I_3 - 3\E_{31})\A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \\ 0 & -2 \end{pmatrix} \): this is \( R_3 \to R_3 - 3R_1 \).
 
 In each case the product agrees with the operation, as @thm-row-op-is-left-multiplication predicts.
@@ -88,7 +88,7 @@ Which \( 3 \times 3 \) elementary matrix performs \( R_2 \to R_2 + 4R_3 \)? Whic
 :::
 
 ::: {.solution}
-Apply the operation to \( \I_3 \): row 2 becomes \( \e_2\tp + 4\e_3\tp \), so the matrix is \( \I_3 + 4\E_{23} \), with \( 4 \) in entry \( (2, 3) \). The operation \( R_2 \to R_2 - 4R_3 \) undoes it, since row 3 is unchanged by both; its matrix is \( \I_3 - 4\E_{23} \).
+Apply the operation to \( \I_3 \): row 2 becomes \( \cvec{e}_2\tp + 4\cvec{e}_3\tp \), so the matrix is \( \I_3 + 4\E_{23} \), with \( 4 \) in entry \( (2, 3) \). The operation \( R_2 \to R_2 - 4R_3 \) undoes it, since row 3 is unchanged by both; its matrix is \( \I_3 - 4\E_{23} \).
 :::
 
 Every row operation can be undone by another row operation, and the matching statement for matrices is:
@@ -103,7 +103,7 @@ Every elementary matrix is invertible, and its inverse is an elementary matrix o
 :::
 
 ::: {.proof}
-Let \( \E = \rho(\I_m) \), and let \( \rho' \) be the operation on the same line of the display: \( \rho' = \rho \) for a swap, \( R_i \to c^{-1}R_i \) for \( R_i \to cR_i \) (legal, since \( c \neq 0 \) gives \( c^{-1} \neq 0 \)), and \( R_i \to R_i - cR_j \) for \( R_i \to R_i + cR_j \). In each case \( \rho'(\rho(\A)) = \A \) and \( \rho(\rho'(\A)) = \A \) for every \( \A \), as in @thm-row-ops-preserve-solutions (a): swapping twice restores the order; scaling by \( c \) and \( c^{-1} \) multiplies row \( i \) by \( cc^{-1} = 1 \); and adding \( c\r_j \) and then \( -c\r_j \) to row \( i \) restores row \( i \), because \( i \neq j \) means row \( j \) is not changed in between. Let \( \E' = \rho'(\I_m) \). By @thm-row-op-is-left-multiplication,
+Let \( \E = \rho(\I_m) \), and let \( \rho' \) be the operation on the same line of the display: \( \rho' = \rho \) for a swap, \( R_i \to c^{-1}R_i \) for \( R_i \to cR_i \) (legal, since \( c \neq 0 \) gives \( c^{-1} \neq 0 \)), and \( R_i \to R_i - cR_j \) for \( R_i \to R_i + cR_j \). In each case \( \rho'(\rho(\A)) = \A \) and \( \rho(\rho'(\A)) = \A \) for every \( \A \), as in @thm-row-ops-preserve-solutions (a): swapping twice restores the order; scaling by \( c \) and \( c^{-1} \) multiplies row \( i \) by \( cc^{-1} = 1 \); and adding \( c\cvec{r}_j \) and then \( -c\cvec{r}_j \) to row \( i \) restores row \( i \), because \( i \neq j \) means row \( j \) is not changed in between. Let \( \E' = \rho'(\I_m) \). By @thm-row-op-is-left-multiplication,
 \[
 \E'\E = \rho'(\E) = \rho'(\rho(\I_m)) = \I_m \quad \text{and} \quad \E\E' = \rho(\E') = \rho(\rho'(\I_m)) = \I_m .
 \]
@@ -125,7 +125,7 @@ Let \( \R \in M_n(F) \) be in reduced row echelon form. Then either \( \R = \I_n
 :::
 
 ::: {.proof}
-Suppose the last row of \( \R \) is not zero. Since zero rows of a matrix in echelon form come after all non-zero rows (@def-row-echelon-form), no row of \( \R \) is zero, so each of the \( n \) rows has a pivot. Let the pivot of row \( k \) be in column \( c_k \). Pivots move strictly to the right as we go down, so \( 1 \le c_1 < c_2 < \dots < c_n \le n \). A strictly increasing list of \( n \) integers in \( \{1, \dots, n\} \) must be \( 1, 2, \dots, n \), so \( c_k = k \). By @def-reduced-row-echelon-form, each pivot equals \( 1 \) and is the only non-zero entry of its column, so column \( k \) of \( \R \) is \( \e_k \) for every \( k \). Hence \( \R = \I_n \).
+Suppose the last row of \( \R \) is not zero. Since zero rows of a matrix in echelon form come after all non-zero rows (@def-row-echelon-form), no row of \( \R \) is zero, so each of the \( n \) rows has a pivot. Let the pivot of row \( k \) be in column \( c_k \). Pivots move strictly to the right as we go down, so \( 1 \le c_1 < c_2 < \dots < c_n \le n \). A strictly increasing list of \( n \) integers in \( \{1, \dots, n\} \) must be \( 1, 2, \dots, n \), so \( c_k = k \). By @def-reduced-row-echelon-form, each pivot equals \( 1 \) and is the only non-zero entry of its column, so column \( k \) of \( \R \) is \( \cvec{e}_k \) for every \( k \). Hence \( \R = \I_n \).
 :::
 
 Here is the theorem. It collects, for a square matrix, facts about solving systems, about row reduction, and about the columns as vectors in the sense of Chapter 1.
@@ -133,17 +133,17 @@ Here is the theorem. It collects, for a square matrix, facts about solving syste
 ::: {#thm-invertible-tfae}
 [Invertible Matrix Theorem]
 
-Let \( \A \in M_n(F) \), with columns \( \a_1, \dots, \a_n \in F^n \). The following are equivalent.
+Let \( \A \in M_n(F) \), with columns \( \cvec{a}_1, \dots, \cvec{a}_n \in F^n \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A \) is invertible.
-2. The homogeneous system \( \A\x = \0 \) has only the trivial solution \( \x = \0 \).
+2. The homogeneous system \( \A\cvec{x} = \cvec{0} \) has only the trivial solution \( \cvec{x} = \cvec{0} \).
 3. The reduced row echelon form of \( \A \) is \( \I_n \).
 4. \( \A \) is a product of elementary matrices.
-5. For **every** \( \b \in F^n \), the system \( \A\x = \b \) has a solution.
-6. The columns \( (\a_1, \dots, \a_n) \) are linearly independent.
-7. The columns \( (\a_1, \dots, \a_n) \) span \( F^n \).
-8. The columns \( (\a_1, \dots, \a_n) \) form a basis of \( F^n \).
+5. For **every** \( \cvec{b} \in F^n \), the system \( \A\cvec{x} = \cvec{b} \) has a solution.
+6. The columns \( (\cvec{a}_1, \dots, \cvec{a}_n) \) are linearly independent.
+7. The columns \( (\cvec{a}_1, \dots, \cvec{a}_n) \) span \( F^n \).
+8. The columns \( (\cvec{a}_1, \dots, \cvec{a}_n) \) form a basis of \( F^n \).
 :::
 :::
 
@@ -152,19 +152,19 @@ Eight conditions would need 56 implications if proved pairwise; a cycle through 
 
 ① the core cycle (a) \( \imp \) (b) \( \imp \) (c) \( \imp \) (d) \( \imp \) (a), where each arrow uses one earlier tool (cancel by \( \A^{-1} \); row reduction; elementary matrices; products of invertible matrices);
 
-② (b) \( \eqv \) (f), which is the column view \( \A\x = x_1\a_1 + \dots + x_n\a_n \);
+② (b) \( \eqv \) (f), which is the column view \( \A\cvec{x} = x_1\cvec{a}_1 + \dots + x_n\cvec{a}_n \);
 
 ③ (f) \( \eqv \) (h) \( \eqv \) (g), which is "count instead of check" in the \( n \)-dimensional space \( F^n \);
 
-④ (g) \( \eqv \) (e), which is "consistent means \( \b \) is in the column span".
+④ (g) \( \eqv \) (e), which is "consistent means \( \cvec{b} \) is in the column span".
 
 The only arrow that needs a new argument is (b) \( \imp \) (c); the others quote a result we already have. An RREF that is not \( \I_n \) has a zero row, so it really has fewer equations than unknowns, and such a homogeneous system has a non-trivial solution.
 :::
 
 ::: {.proof}
-**(a) \( \imp \) (b).** Suppose \( \A \) is invertible and \( \A\x = \0 \). Multiplying on the left by \( \A^{-1} \) and using @thm-matrix-multiplication-properties, \( \x = (\A^{-1}\A)\x = \A^{-1}(\A\x) = \A^{-1}\0 = \0 \).
+**(a) \( \imp \) (b).** Suppose \( \A \) is invertible and \( \A\cvec{x} = \cvec{0} \). Multiplying on the left by \( \A^{-1} \) and using @thm-matrix-multiplication-properties, \( \cvec{x} = (\A^{-1}\A)\cvec{x} = \A^{-1}(\A\cvec{x}) = \A^{-1}\cvec{0} = \cvec{0} \).
 
-**(b) \( \imp \) (c).** Suppose (b) holds. By @thm-rref-exists, \( \A \) is row equivalent to a matrix \( \R \) in reduced row echelon form, and \( \R \) is the RREF of \( \A \) by @thm-rref-unique. By @lem-row-equivalent-same-null-space, \( \R\x = \0 \) has the same solutions as \( \A\x = \0 \), so it too has only the trivial solution. Suppose, for a contradiction, that \( \R \neq \I_n \). By @lem-square-rref-identity-or-zero-row, the last row of \( \R \) is zero. If \( n = 1 \), then \( \R = (0) \) and \( \x = (1) \) is a non-trivial solution. If \( n \ge 2 \), the last equation of \( \R\x = \0 \) reads \( 0 = 0 \), so \( \R\x = \0 \) has the same solutions as the homogeneous system \( \R'\x = \0 \) formed by the first \( n - 1 \) rows. That system has \( n - 1 \) equations in \( n > n - 1 \) unknowns, so by @cor-more-unknowns-than-equations it has a non-trivial solution. Either way we contradict (b). Hence \( \R = \I_n \).
+**(b) \( \imp \) (c).** Suppose (b) holds. By @thm-rref-exists, \( \A \) is row equivalent to a matrix \( \R \) in reduced row echelon form, and \( \R \) is the RREF of \( \A \) by @thm-rref-unique. By @lem-row-equivalent-same-null-space, \( \R\cvec{x} = \cvec{0} \) has the same solutions as \( \A\cvec{x} = \cvec{0} \), so it too has only the trivial solution. Suppose, for a contradiction, that \( \R \neq \I_n \). By @lem-square-rref-identity-or-zero-row, the last row of \( \R \) is zero. If \( n = 1 \), then \( \R = (0) \) and \( \cvec{x} = (1) \) is a non-trivial solution. If \( n \ge 2 \), the last equation of \( \R\cvec{x} = \cvec{0} \) reads \( 0 = 0 \), so \( \R\cvec{x} = \cvec{0} \) has the same solutions as the homogeneous system \( \R'\cvec{x} = \cvec{0} \) formed by the first \( n - 1 \) rows. That system has \( n - 1 \) equations in \( n > n - 1 \) unknowns, so by @cor-more-unknowns-than-equations it has a non-trivial solution. Either way we contradict (b). Hence \( \R = \I_n \).
 
 **(c) \( \imp \) (d).** Suppose the RREF of \( \A \) is \( \I_n \). By @def-row-equivalent there are row operations \( \rho_1, \dots, \rho_k \) taking \( \A \) to \( \I_n \). If \( k = 0 \), then \( \A = \I_n = \D_1(1) \) is elementary. Otherwise, with \( \E_i = \rho_i(\I_n) \), @thm-row-op-is-left-multiplication gives \( \E_k \cdots \E_1 \A = \I_n \). Each \( \E_i \) is invertible by @thm-elementary-invertible, so multiplying on the left by \( \E_k^{-1} \), then \( \E_{k-1}^{-1} \), and so on, gives
 \[
@@ -176,27 +176,27 @@ and each \( \E_i^{-1} \) is elementary by @thm-elementary-invertible.
 
 So far (a), (b), (c), (d) are equivalent.
 
-**(b) \( \eqv \) (f).** By @thm-matrix-times-vector-columns, \( \A\x = x_1\a_1 + \dots + x_n\a_n \). So "\( \A\x = \0 \) only for \( \x = \0 \)" says exactly that \( x_1\a_1 + \dots + x_n\a_n = \0 \) forces \( x_1 = \dots = x_n = 0 \), which is @def-linear-independence for the columns.
+**(b) \( \eqv \) (f).** By @thm-matrix-times-vector-columns, \( \A\cvec{x} = x_1\cvec{a}_1 + \dots + x_n\cvec{a}_n \). So "\( \A\cvec{x} = \cvec{0} \) only for \( \cvec{x} = \cvec{0} \)" says exactly that \( x_1\cvec{a}_1 + \dots + x_n\cvec{a}_n = \cvec{0} \) forces \( x_1 = \dots = x_n = 0 \), which is @def-linear-independence for the columns.
 
 **(f) \( \eqv \) (h) \( \eqv \) (g).** The columns form a list of exactly \( n \) vectors in \( F^n \), and \( \dim F^n = n \) (@exm-dimensions). By @thm-right-size-basis, such a list is a basis if it is linearly independent, and also if it spans. Conversely a basis is independent and spanning by @def-basis. Hence (f) \( \imp \) (h) \( \imp \) (g) \( \imp \) (h) \( \imp \) (f).
 
-**(g) \( \eqv \) (e).** By @thm-consistent-iff-column-span, \( \A\x = \b \) has a solution if and only if \( \b \in \Span(\a_1, \dots, \a_n) \). So (e) says every \( \b \in F^n \) lies in this span, that is, \( F^n \subseteq \Span(\a_1, \dots, \a_n) \). The reverse inclusion always holds, so (e) is equivalent to (g).
+**(g) \( \eqv \) (e).** By @thm-consistent-iff-column-span, \( \A\cvec{x} = \cvec{b} \) has a solution if and only if \( \cvec{b} \in \Span(\cvec{a}_1, \dots, \cvec{a}_n) \). So (e) says every \( \cvec{b} \in F^n \) lies in this span, that is, \( F^n \subseteq \Span(\cvec{a}_1, \dots, \cvec{a}_n) \). The reverse inclusion always holds, so (e) is equivalent to (g).
 
 Combining the four parts, all eight conditions are equivalent. This proves the theorem.
 :::
 
-In practice the theorem is a menu. To show a matrix **is** invertible, pick the most convenient item, very often (b): take a solution of \( \A\x = \0 \) and show it is \( \0 \). To show a matrix is **not** invertible, exhibit one non-zero solution of \( \A\x = \0 \), or one linear relation among the columns. The list grows in both directions. Chapter 2 has already given the operator form of it, in terms of kernels and images (@thm-invertible-operator-tfae), and later chapters add determinants in Chapter 7, eigenvalues in Chapter 9, and positive definiteness and singular values in Chapter 13.
+In practice the theorem is a menu. To show a matrix **is** invertible, pick the most convenient item, very often (b): take a solution of \( \A\cvec{x} = \cvec{0} \) and show it is \( \cvec{0} \). To show a matrix is **not** invertible, exhibit one non-zero solution of \( \A\cvec{x} = \cvec{0} \), or one linear relation among the columns. The list grows in both directions. Chapter 2 has already given the operator form of it, in terms of kernels and images (@thm-invertible-operator-tfae), and later chapters add determinants in Chapter 7, eigenvalues in Chapter 9, and positive definiteness and singular values in Chapter 13.
 
 ::: {.check}
 Is \( \A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 1 \\ 1 & 3 & 4 \end{pmatrix} \in M_3(\nR) \) invertible? Use whichever item of @thm-invertible-tfae is quickest.
 :::
 
 ::: {.solution}
-No. The third column is the sum of the first two: \( (1, 0, 1) + (2, 1, 3) = (3, 1, 4) \). So \( \a_1 + \a_2 - \a_3 = \0 \) is a linear relation with coefficients not all zero, item (f) fails, and hence (a) fails. Equivalently, \( \x = (1, 1, -1) \) is a non-trivial solution of \( \A\x = \0 \).
+No. The third column is the sum of the first two: \( (1, 0, 1) + (2, 1, 3) = (3, 1, 4) \). So \( \cvec{a}_1 + \cvec{a}_2 - \cvec{a}_3 = \cvec{0} \) is a linear relation with coefficients not all zero, item (f) fails, and hence (a) fails. Equivalently, \( \cvec{x} = (1, 1, -1) \) is a non-trivial solution of \( \A\cvec{x} = \cvec{0} \).
 :::
 
 ::: {.warning}
-The theorem is about **square** matrices. For \( \A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix} \in M_{2 \times 3}(\nR) \), the columns span \( \nR^2 \) (the first two are \( \e_1, \e_2 \)), so (g) holds, but \( \x = (1, 1, -1) \) solves \( \A\x = \0 \), so (b) fails. The proof of (f) \( \eqv \) (g) used that the number of columns equals \( \dim F^n \), and that is exactly what breaks.
+The theorem is about **square** matrices. For \( \A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix} \in M_{2 \times 3}(\nR) \), the columns span \( \nR^2 \) (the first two are \( \cvec{e}_1, \cvec{e}_2 \)), so (g) holds, but \( \cvec{x} = (1, 1, -1) \) solves \( \A\cvec{x} = \cvec{0} \), so (b) fails. The proof of (f) \( \eqv \) (g) used that the number of columns equals \( \dim F^n \), and that is exactly what breaks.
 :::
 
 ## One-sided inverses are two-sided
@@ -210,15 +210,15 @@ Let \( \A, \B \in M_n(F) \). If \( \A\B = \I_n \), then \( \B\A = \I_n \). Hence
 :::
 
 ::: {.idea}
-We cannot touch \( \B\A \) directly, so we aim at invertibility of one factor instead. Which one? From \( \A\B = \I_n \), a vector killed by \( \B \) is killed by \( \A\B = \I_n \), so it is \( \0 \). That is item (b) for \( \B \). Once \( \B^{-1} \) exists, we may cancel it: \( \A = (\A\B)\B^{-1} = \B^{-1} \).
+We cannot touch \( \B\A \) directly, so we aim at invertibility of one factor instead. Which one? From \( \A\B = \I_n \), a vector killed by \( \B \) is killed by \( \A\B = \I_n \), so it is \( \cvec{0} \). That is item (b) for \( \B \). Once \( \B^{-1} \) exists, we may cancel it: \( \A = (\A\B)\B^{-1} = \B^{-1} \).
 :::
 
 ::: {.proof}
-Suppose \( \A\B = \I_n \), and let \( \x \in F^n \) with \( \B\x = \0 \). Then, by @thm-matrix-multiplication-properties,
+Suppose \( \A\B = \I_n \), and let \( \cvec{x} \in F^n \) with \( \B\cvec{x} = \cvec{0} \). Then, by @thm-matrix-multiplication-properties,
 \[
-\x = \I_n\x = (\A\B)\x = \A(\B\x) = \A\0 = \0 .
+\cvec{x} = \I_n\cvec{x} = (\A\B)\cvec{x} = \A(\B\cvec{x}) = \A\cvec{0} = \cvec{0} .
 \]
-So \( \B\x = \0 \) has only the trivial solution, and \( \B \) is invertible by @thm-invertible-tfae ((b) \( \imp \) (a)). Multiplying \( \A\B = \I_n \) on the right by \( \B^{-1} \) and using associativity,
+So \( \B\cvec{x} = \cvec{0} \) has only the trivial solution, and \( \B \) is invertible by @thm-invertible-tfae ((b) \( \imp \) (a)). Multiplying \( \A\B = \I_n \) on the right by \( \B^{-1} \) and using associativity,
 \[
 \A = \A(\B\B^{-1}) = (\A\B)\B^{-1} = \I_n \B^{-1} = \B^{-1} .
 \]
@@ -232,7 +232,7 @@ For **non-square** matrices a one-sided inverse need not be two-sided. Let
 \[
 \A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}, \qquad \B = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \end{pmatrix}.
 \]
-Then \( \A\B = \I_2 \), but \( \B\A = \diag(1, 1, 0) \neq \I_3 \). In fact no \( \C \in M_{3 \times 2}(F) \) has \( \C\A = \I_3 \): \( \A\e_3 = \0 \), so \( \C\A\e_3 = \0 \neq \e_3 = \I_3\e_3 \). The proof above breaks because \( \B\x = \0 \imp \x = \0 \) no longer gives invertibility: \( \B \) is not square, so @thm-invertible-tfae does not apply.
+Then \( \A\B = \I_2 \), but \( \B\A = \diag(1, 1, 0) \neq \I_3 \). In fact no \( \C \in M_{3 \times 2}(F) \) has \( \C\A = \I_3 \): \( \A\cvec{e}_3 = \cvec{0} \), so \( \C\A\cvec{e}_3 = \cvec{0} \neq \cvec{e}_3 = \I_3\cvec{e}_3 \). The proof above breaks because \( \B\cvec{x} = \cvec{0} \imp \cvec{x} = \cvec{0} \) no longer gives invertibility: \( \B \) is not square, so @thm-invertible-tfae does not apply.
 :::
 
 ## Computing the inverse
@@ -370,9 +370,9 @@ A row swap is one elementary matrix. Doing several of them in a row is not, but 
 
 Let \( \sigma \in S_n \) be a permutation of \( \{1, \dots, n\} \). The **permutation matrix** of \( \sigma \) is
 \[
-\P_\sigma = \begin{pmatrix} \e_{\sigma(1)} & \e_{\sigma(2)} & \cdots & \e_{\sigma(n)} \end{pmatrix} \in M_n(F),
+\P_\sigma = \begin{pmatrix} \cvec{e}_{\sigma(1)} & \cvec{e}_{\sigma(2)} & \cdots & \cvec{e}_{\sigma(n)} \end{pmatrix} \in M_n(F),
 \]
-the matrix whose \( j \)-th column is \( \e_{\sigma(j)} \). A matrix is a **permutation matrix** if it equals \( \P_\sigma \) for some \( \sigma \in S_n \).
+the matrix whose \( j \)-th column is \( \cvec{e}_{\sigma(j)} \). A matrix is a **permutation matrix** if it equals \( \P_\sigma \) for some \( \sigma \in S_n \).
 :::
 
 Equivalently, a permutation matrix has exactly one \( 1 \) in each row and in each column, and zeros elsewhere. The identity is \( \P_{\id} \), and \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) is \( \P_\tau \) for the transposition \( \tau = (1\ 2) \), which is also the elementary matrix \( \P_{12} \). By contrast \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) is **not** a permutation matrix: each column is still non-zero, but its first row contains two \( 1 \)'s, and its second column \( (1, 1) \) is not a standard basis vector.
@@ -390,11 +390,11 @@ Let \( \sigma, \tau \in S_n \).
 :::
 
 ::: {.proof}
-(a) By @thm-matrix-times-vector-columns, \( \P_\tau \e_j = \e_{\tau(j)} \) and so \( \P_\sigma \P_\tau \e_j = \P_\sigma \e_{\tau(j)} = \e_{\sigma(\tau(j))} \). So the \( j \)-th column of \( \P_\sigma \P_\tau \) is \( \e_{(\sigma \circ \tau)(j)} \), for every \( j \), which is the claim.
+(a) By @thm-matrix-times-vector-columns, \( \P_\tau \cvec{e}_j = \cvec{e}_{\tau(j)} \) and so \( \P_\sigma \P_\tau \cvec{e}_j = \P_\sigma \cvec{e}_{\tau(j)} = \cvec{e}_{\sigma(\tau(j))} \). So the \( j \)-th column of \( \P_\sigma \P_\tau \) is \( \cvec{e}_{(\sigma \circ \tau)(j)} \), for every \( j \), which is the claim.
 
-(b) By @thm-three-views-of-product, \( (\P_\sigma\tp \P_\sigma)_{ij} = \e_{\sigma(i)}\tp \e_{\sigma(j)} \), which is \( 1 \) if \( \sigma(i) = \sigma(j) \) and \( 0 \) otherwise. Since \( \sigma \) is injective, \( \sigma(i) = \sigma(j) \) exactly when \( i = j \). Hence \( \P_\sigma\tp \P_\sigma = \I \), and by @thm-one-sided-inverse, \( \P_\sigma \) is invertible with inverse \( \P_\sigma\tp \).
+(b) By @thm-three-views-of-product, \( (\P_\sigma\tp \P_\sigma)_{ij} = \cvec{e}_{\sigma(i)}\tp \cvec{e}_{\sigma(j)} \), which is \( 1 \) if \( \sigma(i) = \sigma(j) \) and \( 0 \) otherwise. Since \( \sigma \) is injective, \( \sigma(i) = \sigma(j) \) exactly when \( i = j \). Hence \( \P_\sigma\tp \P_\sigma = \I \), and by @thm-one-sided-inverse, \( \P_\sigma \) is invertible with inverse \( \P_\sigma\tp \).
 
-(c) Swapping rows \( r \) and \( s \) of \( \I \) produces a matrix whose column \( r \) is \( \e_s \), whose column \( s \) is \( \e_r \), and whose other columns \( j \) are \( \e_j \). These are the columns \( \e_{\tau(j)} \), so the swap matrix is \( \P_\tau \). Since \( \tau \circ \tau = \id \), part (a) gives \( \P_\tau^2 = \P_{\id} = \I \). This proves the lemma.
+(c) Swapping rows \( r \) and \( s \) of \( \I \) produces a matrix whose column \( r \) is \( \cvec{e}_s \), whose column \( s \) is \( \cvec{e}_r \), and whose other columns \( j \) are \( \cvec{e}_j \). These are the columns \( \cvec{e}_{\tau(j)} \), so the swap matrix is \( \P_\tau \). Since \( \tau \circ \tau = \id \), part (a) gives \( \P_\tau^2 = \P_{\id} = \I \). This proves the lemma.
 :::
 
 By (c) and @thm-row-op-is-left-multiplication, \( \P_\tau \A \) is \( \A \) with rows \( r \) and \( s \) swapped, and by (a) every permutation matrix is a product of such swaps applied in turn, since for \( n \ge 2 \) every permutation is a product of transpositions (@thm-transpositions-generate). So \( \P_\sigma\A \) is always \( \A \) with its rows rearranged.
@@ -429,7 +429,7 @@ So the equivalence relation of @exm-row-equivalence is the one Gaussian eliminat
 2. State four of the conditions in @thm-invertible-tfae.
 3. True or false: the product of two elementary matrices is always an elementary matrix. Justify your answer.
 4. True or false: if \( \A \in M_{2 \times 3}(F) \), \( \B \in M_{3 \times 2}(F) \) and \( \A\B = \I_2 \), then \( \B\A = \I_3 \). Justify your answer.
-5. True or false: if \( \A \in M_n(F) \) and \( \A\x = \e_j \) has a solution for each \( j = 1, \dots, n \), then \( \A \) is invertible. Justify your answer.
+5. True or false: if \( \A \in M_n(F) \) and \( \A\cvec{x} = \cvec{e}_j \) has a solution for each \( j = 1, \dots, n \), then \( \A \) is invertible. Justify your answer.
 6. Describe the method for computing the inverse of a square matrix, and how it detects a matrix that is not invertible.
 :::
 :::
@@ -437,10 +437,10 @@ So the equivalence relation of @exm-row-equivalence is the one Gaussian eliminat
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
 1. An elementary matrix in \( M_m(F) \) is one obtained from \( \I_m \) by exactly one elementary row operation (@def-elementary-matrix). Applying \( R_3 \to R_3 + 7R_1 \) to \( \I_3 \) gives \( \I_3 + 7\E_{31} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 7 & 0 & 1 \end{pmatrix} \).
-2. For \( \A \in M_n(F) \), each of the following is equivalent to \( \A \) being invertible: \( \A\x = \0 \) has only the trivial solution; the RREF of \( \A \) is \( \I_n \); \( \A \) is a product of elementary matrices; the columns of \( \A \) form a basis of \( F^n \).
+2. For \( \A \in M_n(F) \), each of the following is equivalent to \( \A \) being invertible: \( \A\cvec{x} = \cvec{0} \) has only the trivial solution; the RREF of \( \A \) is \( \I_n \); \( \A \) is a product of elementary matrices; the columns of \( \A \) form a basis of \( F^n \).
 3. False. A single row operation changes at most two rows of \( \I_3 \) (a swap changes two, a scaling or an addition changes one), so every elementary \( 3 \times 3 \) matrix has at least one row equal to the corresponding row of \( \I_3 \). But \( \P_{12}\P_{23} = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} \) (by the row view, its rows are rows 2, 1, 3 of \( \P_{23} \)) differs from \( \I_3 \) in every row. Hence it is a product of two elementary matrices that is not elementary.
 4. False. With \( \A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \end{pmatrix} \), \( \A\B = \I_2 \) but \( \B\A = \diag(1, 1, 0) \neq \I_3 \). @thm-one-sided-inverse needs square matrices.
-5. True. Let \( \x_j \) solve \( \A\x_j = \e_j \), and let \( \B \) have columns \( \x_1, \dots, \x_n \). By @thm-three-views-of-product, \( \A\B \) has columns \( \e_1, \dots, \e_n \), so \( \A\B = \I_n \), and \( \A \) is invertible by @thm-one-sided-inverse.
+5. True. Let \( \cvec{x}_j \) solve \( \A\cvec{x}_j = \cvec{e}_j \), and let \( \B \) have columns \( \cvec{x}_1, \dots, \cvec{x}_n \). By @thm-three-views-of-product, \( \A\B \) has columns \( \cvec{e}_1, \dots, \cvec{e}_n \), so \( \A\B = \I_n \), and \( \A \) is invertible by @thm-one-sided-inverse.
 6. Row reduce \( [\A \mid \I_n] \) to reduced form \( [\R \mid \C] \). If \( \R = \I_n \), then \( \A^{-1} = \C \); if \( \R \neq \I_n \), in particular if a zero row appears in the left half at any stage, \( \A \) is not invertible (@thm-inverse-by-row-reduction).
 :::
 :::
@@ -486,7 +486,7 @@ The left half is \( \I_3 \), so by @thm-inverse-by-row-reduction, \( \A^{-1} = \
 \left[\begin{array}{ccc|ccc} 1 & 2 & -1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 0 & -2 & -1 & 1 \end{array}\right].
 \end{aligned}
 \]
-A zero row appears in the left half, so \( \B \) is not invertible (remark after @thm-inverse-by-row-reduction). The right half of that row says \( -2(\text{row } 1) - (\text{row } 2) + (\text{row } 3) = \0 \), that is, row 3 of \( \B \) is \( 2(\text{row } 1) + (\text{row } 2) \).
+A zero row appears in the left half, so \( \B \) is not invertible (remark after @thm-inverse-by-row-reduction). The right half of that row says \( -2(\text{row } 1) - (\text{row } 2) + (\text{row } 3) = \cvec{0} \), that is, row 3 of \( \B \) is \( 2(\text{row } 1) + (\text{row } 2) \).
 3. Over \( \nF_2 \) we have \( -1 = 1 \), so subtracting a row is adding it. Row reduce \( [\C \mid \I_3] \):
 \[
 \begin{aligned}
@@ -561,15 +561,15 @@ Let \( \U = (u_{ij}) \in M_n(F) \) be upper triangular (@def-upper-triangular).
 2. Prove that if \( \U \) is invertible, then \( \U^{-1} \) is upper triangular.
 :::
 
-*Hint: for (a), use item (b) or item (f) of @thm-invertible-tfae; for (b), consider the systems \( \U\x = \e_k \).*
+*Hint: for (a), use item (b) or item (f) of @thm-invertible-tfae; for (b), consider the systems \( \U\cvec{x} = \cvec{e}_k \).*
 :::
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. \( (\impby) \) Suppose every \( u_{ii} \neq 0 \), and let \( \U\x = \0 \). Row \( i \) of this system reads \( u_{ii}x_i + u_{i,i+1}x_{i+1} + \dots + u_{in}x_n = 0 \), since \( u_{ij} = 0 \) for \( j < i \). We show \( x_n = x_{n-1} = \dots = x_1 = 0 \) by downward induction. Row \( n \) is \( u_{nn}x_n = 0 \), and \( u_{nn} \neq 0 \), so \( x_n = 0 \). If \( x_{i+1} = \dots = x_n = 0 \), row \( i \) becomes \( u_{ii}x_i = 0 \), so \( x_i = 0 \) since \( u_{ii} \neq 0 \). Hence \( \x = \0 \), and \( \U \) is invertible by @thm-invertible-tfae ((b) \( \imp \) (a)).
+1. \( (\impby) \) Suppose every \( u_{ii} \neq 0 \), and let \( \U\cvec{x} = \cvec{0} \). Row \( i \) of this system reads \( u_{ii}x_i + u_{i,i+1}x_{i+1} + \dots + u_{in}x_n = 0 \), since \( u_{ij} = 0 \) for \( j < i \). We show \( x_n = x_{n-1} = \dots = x_1 = 0 \) by downward induction. Row \( n \) is \( u_{nn}x_n = 0 \), and \( u_{nn} \neq 0 \), so \( x_n = 0 \). If \( x_{i+1} = \dots = x_n = 0 \), row \( i \) becomes \( u_{ii}x_i = 0 \), so \( x_i = 0 \) since \( u_{ii} \neq 0 \). Hence \( \cvec{x} = \cvec{0} \), and \( \U \) is invertible by @thm-invertible-tfae ((b) \( \imp \) (a)).
 
-   \( (\imp) \) Suppose \( u_{kk} = 0 \) for some \( k \). Every column \( j \le k \) of \( \U \) has zero entries in rows \( k, k+1, \dots, n \): below the diagonal by triangularity, and in row \( k \) of column \( k \) by assumption. So the \( k \) columns \( \u_1, \dots, \u_k \) all lie in \( \Span(\e_1, \dots, \e_{k-1}) \), a subspace of dimension \( k - 1 \) (its spanning list is a sub-list of the standard basis, hence independent). By @thm-size-bounds (a), a list of \( k > k - 1 \) vectors there is linearly dependent. A non-trivial relation among \( \u_1, \dots, \u_k \), extended by zero coefficients on \( \u_{k+1}, \dots, \u_n \), is a non-trivial relation among all the columns. So the columns of \( \U \) are dependent, and \( \U \) is not invertible by @thm-invertible-tfae ((a) \( \imp \) (f)). (For \( k = 1 \), the span is \( \{\0\} \) and \( \u_1 = \0 \), so the same conclusion holds.)
-2. Suppose \( \U \) is invertible, so every \( u_{ii} \neq 0 \) by (a). Fix \( k \), and let \( \x \) be the \( k \)-th column of \( \U^{-1} \). By @thm-three-views-of-product, \( \U\x \) is the \( k \)-th column of \( \U\U^{-1} = \I_n \), so \( \U\x = \e_k \). For \( i > k \), row \( i \) of this system reads \( u_{ii}x_i + \dots + u_{in}x_n = 0 \). By the same downward induction as in (a), running only over \( i = n, n-1, \dots, k+1 \), we get \( x_n = \dots = x_{k+1} = 0 \). So the \( k \)-th column of \( \U^{-1} \) has zeros below position \( k \). As \( k \) was arbitrary, \( \U^{-1} \) is upper triangular.
+   \( (\imp) \) Suppose \( u_{kk} = 0 \) for some \( k \). Every column \( j \le k \) of \( \U \) has zero entries in rows \( k, k+1, \dots, n \): below the diagonal by triangularity, and in row \( k \) of column \( k \) by assumption. So the \( k \) columns \( \cvec{u}_1, \dots, \cvec{u}_k \) all lie in \( \Span(\cvec{e}_1, \dots, \cvec{e}_{k-1}) \), a subspace of dimension \( k - 1 \) (its spanning list is a sub-list of the standard basis, hence independent). By @thm-size-bounds (a), a list of \( k > k - 1 \) vectors there is linearly dependent. A non-trivial relation among \( \cvec{u}_1, \dots, \cvec{u}_k \), extended by zero coefficients on \( \cvec{u}_{k+1}, \dots, \cvec{u}_n \), is a non-trivial relation among all the columns. So the columns of \( \U \) are dependent, and \( \U \) is not invertible by @thm-invertible-tfae ((a) \( \imp \) (f)). (For \( k = 1 \), the span is \( \{\cvec{0}\} \) and \( \cvec{u}_1 = \cvec{0} \), so the same conclusion holds.)
+2. Suppose \( \U \) is invertible, so every \( u_{ii} \neq 0 \) by (a). Fix \( k \), and let \( \cvec{x} \) be the \( k \)-th column of \( \U^{-1} \). By @thm-three-views-of-product, \( \U\cvec{x} \) is the \( k \)-th column of \( \U\U^{-1} = \I_n \), so \( \U\cvec{x} = \cvec{e}_k \). For \( i > k \), row \( i \) of this system reads \( u_{ii}x_i + \dots + u_{in}x_n = 0 \). By the same downward induction as in (a), running only over \( i = n, n-1, \dots, k+1 \), we get \( x_n = \dots = x_{k+1} = 0 \). So the \( k \)-th column of \( \U^{-1} \) has zeros below position \( k \). As \( k \) was arbitrary, \( \U^{-1} \) is upper triangular.
 :::
 :::
 
@@ -586,16 +586,16 @@ Let \( \A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix} \in M_{2 \times
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. By @thm-three-views-of-product, \( \A\B = \I_2 \) means that the columns \( \b_1, \b_2 \) of \( \B \) satisfy \( \A\b_1 = \e_1 \) and \( \A\b_2 = \e_2 \). The matrix \( \A \) is already in reduced form with pivots in columns 1 and 2 and \( x_3 \) free, so \( \A\x = \0 \) means \( x_1 = -x_3 \), \( x_2 = -x_3 \), and its solutions are the multiples of \( (-1, -1, 1) \). One solution of \( \A\x = \e_1 \) is \( (1, 0, 0) \), and one solution of \( \A\x = \e_2 \) is \( (0, 1, 0) \). By @thm-general-solution-structure,
+1. By @thm-three-views-of-product, \( \A\B = \I_2 \) means that the columns \( \cvec{b}_1, \cvec{b}_2 \) of \( \B \) satisfy \( \A\cvec{b}_1 = \cvec{e}_1 \) and \( \A\cvec{b}_2 = \cvec{e}_2 \). The matrix \( \A \) is already in reduced form with pivots in columns 1 and 2 and \( x_3 \) free, so \( \A\cvec{x} = \cvec{0} \) means \( x_1 = -x_3 \), \( x_2 = -x_3 \), and its solutions are the multiples of \( (-1, -1, 1) \). One solution of \( \A\cvec{x} = \cvec{e}_1 \) is \( (1, 0, 0) \), and one solution of \( \A\cvec{x} = \cvec{e}_2 \) is \( (0, 1, 0) \). By @thm-general-solution-structure,
 \[
-\b_1 = (1, 0, 0) + s(-1, -1, 1), \qquad \b_2 = (0, 1, 0) + t(-1, -1, 1) \qquad (s, t \in \nR).
+\cvec{b}_1 = (1, 0, 0) + s(-1, -1, 1), \qquad \cvec{b}_2 = (0, 1, 0) + t(-1, -1, 1) \qquad (s, t \in \nR).
 \]
 Hence the right inverses of \( \A \) are exactly
 \[
 \B = \begin{pmatrix} 1 - s & -t \\ -s & 1 - t \\ s & t \end{pmatrix}, \qquad s, t \in \nR,
 \]
 infinitely many of them.
-2. Suppose \( \C\A = \I_3 \), and let \( \x = (-1, -1, 1) \), so \( \A\x = \0 \). Then \( \x = \I_3\x = \C(\A\x) = \C\0 = \0 \), a contradiction since \( \x \neq \0 \). Hence \( \A \) has no left inverse.
+2. Suppose \( \C\A = \I_3 \), and let \( \cvec{x} = (-1, -1, 1) \), so \( \A\cvec{x} = \cvec{0} \). Then \( \cvec{x} = \I_3\cvec{x} = \C(\A\cvec{x}) = \C\cvec{0} = \cvec{0} \), a contradiction since \( \cvec{x} \neq \cvec{0} \). Hence \( \A \) has no left inverse.
 :::
 :::
 
@@ -612,7 +612,7 @@ Let \( \A \in M_n(F) \) and suppose \( \A^k = 0 \) for some integer \( k \ge 1 \
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( \x \in F^n \) with \( (\I_n + \A)\x = \0 \). Then \( \A\x = -\x \). Multiplying on the left by \( \A \) and using this again, \( \A^2\x = \A(-\x) = -\A\x = (-1)^2\x \), and inductively \( \A^j\x = (-1)^j\x \) for every \( j \ge 1 \). Taking \( j = k \), \( \0 = \A^k\x = (-1)^k\x \), so \( \x = \0 \) (multiply by \( (-1)^k \)). By @thm-invertible-tfae ((b) \( \imp \) (a)), \( \I_n + \A \) is invertible.
+1. Let \( \cvec{x} \in F^n \) with \( (\I_n + \A)\cvec{x} = \cvec{0} \). Then \( \A\cvec{x} = -\cvec{x} \). Multiplying on the left by \( \A \) and using this again, \( \A^2\cvec{x} = \A(-\cvec{x}) = -\A\cvec{x} = (-1)^2\cvec{x} \), and inductively \( \A^j\cvec{x} = (-1)^j\cvec{x} \) for every \( j \ge 1 \). Taking \( j = k \), \( \cvec{0} = \A^k\cvec{x} = (-1)^k\cvec{x} \), so \( \cvec{x} = \cvec{0} \) (multiply by \( (-1)^k \)). By @thm-invertible-tfae ((b) \( \imp \) (a)), \( \I_n + \A \) is invertible.
 2. Expanding with @thm-matrix-multiplication-properties,
 \[
 (\I_n + \A)\sum_{j=0}^{k-1} (-1)^j \A^j = \sum_{j=0}^{k-1} (-1)^j \A^j + \sum_{j=0}^{k-1} (-1)^j \A^{j+1} = \I_n + (-1)^{k-1}\A^k = \I_n,
