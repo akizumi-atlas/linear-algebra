@@ -131,21 +131,21 @@ Read \( \gamma_k \) as "about \( ku \)". Indeed if \( ku \le 0.01 \) then \( \ga
 
 ## The first backward error analysis
 
-Here is the simplest algorithm in the book: add up \( n \) products. What comes out is not \( \x\tp\y \). But it is *exactly* \( \x\tp\y \) for a slightly different \( \x \) — and that turns out to be the useful thing to say.
+Here is the simplest algorithm in the book: add up \( n \) products. What comes out is not \( \cvec{x}\tp\cvec{y} \). But it is *exactly* \( \cvec{x}\tp\cvec{y} \) for a slightly different \( \cvec{x} \) — and that turns out to be the useful thing to say.
 
 ::: {#thm-inner-product-backward-error}
 [Backward Error of an Inner Product]
 
-Let \( \x, \y \in \nR^{n} \) have representable entries, let \( nu < 1 \), and let the inner product be computed in the model of @def-floating-point-model in the natural order,
+Let \( \cvec{x}, \cvec{y} \in \nR^{n} \) have representable entries, let \( nu < 1 \), and let the inner product be computed in the model of @def-floating-point-model in the natural order,
 \[
 s_1 = \fl(x_1y_1),
 \qquad
 s_k = \fl\bigl(s_{k-1} + \fl(x_ky_k)\bigr)
 \quad (k = 2, \dots, n).
 \]
-Then there is a vector \( \Delta\x \in \nR^n \) with
+Then there is a vector \( \Delta\cvec{x} \in \nR^n \) with
 \[
-s_n = (\x + \Delta\x)\tp\y
+s_n = (\cvec{x} + \Delta\cvec{x})\tp\cvec{y}
 \qquad\text{and}\qquad
 \lvert\Delta x_i\rvert \le \gamma_n \lvert x_i\rvert \ \text{ for every } i .
 \]
@@ -177,70 +177,70 @@ s_n = \sum_{k=1}^{n} x_ky_k(1 + \theta_k),
 \qquad
 \lvert\theta_k\rvert \le \gamma_n .
 \]
-Put \( \Delta x_k = x_k\theta_k \). Then \( \lvert\Delta x_k\rvert \le \gamma_n\lvert x_k\rvert \) and \( s_n = \sum_k (x_k + \Delta x_k)y_k = (\x + \Delta\x)\tp\y \). This proves the theorem.
+Put \( \Delta x_k = x_k\theta_k \). Then \( \lvert\Delta x_k\rvert \le \gamma_n\lvert x_k\rvert \) and \( s_n = \sum_k (x_k + \Delta x_k)y_k = (\cvec{x} + \Delta\cvec{x})\tp\cvec{y} \). This proves the theorem.
 :::
 
-The conclusion is worth staring at. The computed number is not close to \( \x\tp\y \) — if \( \x\tp\y \) happens to be tiny compared with \( \sum_k \lvert x_ky_k\rvert \), it can be wrong in every digit. What the theorem says is different and stronger in kind: *the computed number is an inner product, exactly, of data within a relative \( \gamma_n \) of the given data.* The algorithm has not solved a nearby problem approximately; it has solved a nearby problem exactly.
+The conclusion is worth staring at. The computed number is not close to \( \cvec{x}\tp\cvec{y} \) — if \( \cvec{x}\tp\cvec{y} \) happens to be tiny compared with \( \sum_k \lvert x_ky_k\rvert \), it can be wrong in every digit. What the theorem says is different and stronger in kind: *the computed number is an inner product, exactly, of data within a relative \( \gamma_n \) of the given data.* The algorithm has not solved a nearby problem approximately; it has solved a nearby problem exactly.
 
 ::: {.remark}
-The same proof, with the roles of \( \x \) and \( \y \) exchanged, gives \( s_n = \x\tp(\y + \Delta\y) \) with \( \lvert\Delta\y\rvert \le \gamma_n\lvert\y\rvert \) entrywise. What it does **not** give is a perturbation of both at once with half the constant, and it does not give a bound on \( \lvert s_n - \x\tp\y\rvert \) relative to \( \lvert\x\tp\y\rvert \). @exr-floating-point-and-backward-error-c1 makes the last point precise. For complex \( \x, \y \) the operations \( + \), \( \times \) are themselves built from several real operations, so the model must be applied to those; the resulting bound has the same shape with a modestly larger constant, and we do not prove it here or use it.
+The same proof, with the roles of \( \cvec{x} \) and \( \cvec{y} \) exchanged, gives \( s_n = \cvec{x}\tp(\cvec{y} + \Delta\cvec{y}) \) with \( \lvert\Delta\cvec{y}\rvert \le \gamma_n\lvert\cvec{y}\rvert \) entrywise. What it does **not** give is a perturbation of both at once with half the constant, and it does not give a bound on \( \lvert s_n - \cvec{x}\tp\cvec{y}\rvert \) relative to \( \lvert\cvec{x}\tp\cvec{y}\rvert \). @exr-floating-point-and-backward-error-c1 makes the last point precise. For complex \( \cvec{x}, \cvec{y} \) the operations \( + \), \( \times \) are themselves built from several real operations, so the model must be applied to those; the resulting bound has the same shape with a modestly larger constant, and we do not prove it here or use it.
 :::
 
 ## Forward error, backward error, stability
 
-We can now name what @thm-inner-product-backward-error did, and the alternative it declined to do. Fix a **problem**: a map \( f \colon D \to \nR^{m} \) from data to answers, where \( D \) is a set of admissible data in some \( \nR^{N} \). The set \( D \) always consists of **real** data and is never cut down to the representable ones: for the problems of this chapter it is all of \( \nR^{N} \), or all invertible matrices, and it has to be, because the perturbed datum \( \a + \Delta\a \) below must lie in it. An **algorithm** for \( f \) is a map \( \widehat f \) — defined at the representable data, and sending each of them to whatever the computation actually returns in the model, rounding and all. Two numbers measure how the second differs from the first.
+We can now name what @thm-inner-product-backward-error did, and the alternative it declined to do. Fix a **problem**: a map \( f \colon D \to \nR^{m} \) from data to answers, where \( D \) is a set of admissible data in some \( \nR^{N} \). The set \( D \) always consists of **real** data and is never cut down to the representable ones: for the problems of this chapter it is all of \( \nR^{N} \), or all invertible matrices, and it has to be, because the perturbed datum \( \cvec{a} + \Delta\cvec{a} \) below must lie in it. An **algorithm** for \( f \) is a map \( \widehat f \) — defined at the representable data, and sending each of them to whatever the computation actually returns in the model, rounding and all. Two numbers measure how the second differs from the first.
 
 ::: {#def-forward-error}
 [Forward and backward error]
 
-Let \( f \) be a problem, \( \widehat f \) an algorithm for it, and \( \a \in D \) a representable datum with \( f(\a) \ne \0 \). The **forward error** of \( \widehat f \) at \( \a \) is the relative error in the answer,
+Let \( f \) be a problem, \( \widehat f \) an algorithm for it, and \( \cvec{a} \in D \) a representable datum with \( f(\cvec{a}) \ne \cvec{0} \). The **forward error** of \( \widehat f \) at \( \cvec{a} \) is the relative error in the answer,
 \[
-\frac{\norm{\widehat f(\a) - f(\a)}}{\norm{f(\a)}} .
+\frac{\norm{\widehat f(\cvec{a}) - f(\cvec{a})}}{\norm{f(\cvec{a})}} .
 \]
-The **backward error** of \( \widehat f \) at \( \a \) is the smallest relative perturbation of the data that accounts for the computed answer exactly,
+The **backward error** of \( \widehat f \) at \( \cvec{a} \) is the smallest relative perturbation of the data that accounts for the computed answer exactly,
 \[
-\inf\Bigl\{\frac{\norm{\Delta\a}}{\norm{\a}} \;:\; \a + \Delta\a \in D \text{ and } f(\a + \Delta\a) = \widehat f(\a)\Bigr\} ,
+\inf\Bigl\{\frac{\norm{\Delta\cvec{a}}}{\norm{\cvec{a}}} \;:\; \cvec{a} + \Delta\cvec{a} \in D \text{ and } f(\cvec{a} + \Delta\cvec{a}) = \widehat f(\cvec{a})\Bigr\} ,
 \]
-with the convention that it is \( \infty \) when no such \( \Delta\a \) exists.
+with the convention that it is \( \infty \) when no such \( \Delta\cvec{a} \) exists.
 :::
 
-The forward error is what a user wants to know and can almost never compute, since it needs \( f(\a) \). The backward error is what an analyst can bound, because bounding it only requires *exhibiting* one \( \Delta\a \), which a proof like the one above hands over for free. An algorithm whose backward error is always as small as the arithmetic allows is the best one can hope for.
+The forward error is what a user wants to know and can almost never compute, since it needs \( f(\cvec{a}) \). The backward error is what an analyst can bound, because bounding it only requires *exhibiting* one \( \Delta\cvec{a} \), which a proof like the one above hands over for free. An algorithm whose backward error is always as small as the arithmetic allows is the best one can hope for.
 
 *A backward stable algorithm returns the exact answer to a question you might as well have asked.*
 
 ::: {#def-backward-stable}
 [Backward stability]
 
-Let \( f \colon D \to \nR^m \) be a problem. An algorithm \( \widehat f \) for \( f \), running in a floating-point model with unit roundoff \( u \), is **backward stable** if there is a constant \( c \), depending only on the dimensions of the data and **not** on the data itself or on \( u \), such that for every representable \( \a \in D \) there exists \( \Delta\a \in \nR^{N} \) with
+Let \( f \colon D \to \nR^m \) be a problem. An algorithm \( \widehat f \) for \( f \), running in a floating-point model with unit roundoff \( u \), is **backward stable** if there is a constant \( c \), depending only on the dimensions of the data and **not** on the data itself or on \( u \), such that for every representable \( \cvec{a} \in D \) there exists \( \Delta\cvec{a} \in \nR^{N} \) with
 \[
-\a + \Delta\a \in D,
+\cvec{a} + \Delta\cvec{a} \in D,
 \qquad
-\widehat f(\a) = f(\a + \Delta\a),
+\widehat f(\cvec{a}) = f(\cvec{a} + \Delta\cvec{a}),
 \qquad
-\norm{\Delta\a} \le c\,u\,\norm{\a} .
+\norm{\Delta\cvec{a}} \le c\,u\,\norm{\cvec{a}} .
 \]
 :::
 
-The small words carry the weight. **For every \( \a \)**: one lucky datum proves nothing. **\( c \) independent of the data**: a "constant" allowed to grow with \( \norm{\a} \) or with \( \kappa \) would make the definition vacuous. **\( c \) independent of \( u \)**: the bound must improve when the arithmetic does. The constant is allowed to depend on \( n \), and in practice always does — \( \gamma_n \) is about \( nu \), not \( u \) — which is why "backward stable" is a statement about a *family* of algorithms indexed by size, and why nobody worries much about a factor of \( n \).
+The small words carry the weight. **For every \( \cvec{a} \)**: one lucky datum proves nothing. **\( c \) independent of the data**: a "constant" allowed to grow with \( \norm{\cvec{a}} \) or with \( \kappa \) would make the definition vacuous. **\( c \) independent of \( u \)**: the bound must improve when the arithmetic does. The constant is allowed to depend on \( n \), and in practice always does — \( \gamma_n \) is about \( nu \), not \( u \) — which is why "backward stable" is a statement about a *family* of algorithms indexed by size, and why nobody worries much about a factor of \( n \).
 
-By @thm-inner-product-backward-error, the natural inner product algorithm is backward stable as an algorithm in \( \x \) for the problem \( \x \mapsto \x\tp\y \) with \( \y \) fixed, on the domain \( D = \nR^n \). Take \( c = 1.02\,n \), which depends on the dimension alone. Indeed the entrywise bound \( \lvert\Delta\x\rvert \le \gamma_n\lvert\x\rvert \) implies \( \norm{\Delta\x} \le \gamma_n\norm{\x} \) in each of the norms \( \norm{\cdot}_1 \), \( \norm{\cdot}_2 \), \( \norm{\cdot}_{\infty} \), and \( \gamma_n \le 1.02\,nu \) in every model with \( nu \le 0.01 \), by the remark after @lem-gamma-bound. (Restricting to such models is how a bound stated with \( \gamma_n \) is turned into one with a constant independent of \( u \), and we do it silently from here on.)
+By @thm-inner-product-backward-error, the natural inner product algorithm is backward stable as an algorithm in \( \cvec{x} \) for the problem \( \cvec{x} \mapsto \cvec{x}\tp\cvec{y} \) with \( \cvec{y} \) fixed, on the domain \( D = \nR^n \). Take \( c = 1.02\,n \), which depends on the dimension alone. Indeed the entrywise bound \( \lvert\Delta\cvec{x}\rvert \le \gamma_n\lvert\cvec{x}\rvert \) implies \( \norm{\Delta\cvec{x}} \le \gamma_n\norm{\cvec{x}} \) in each of the norms \( \norm{\cdot}_1 \), \( \norm{\cdot}_2 \), \( \norm{\cdot}_{\infty} \), and \( \gamma_n \le 1.02\,nu \) in every model with \( nu \le 0.01 \), by the remark after @lem-gamma-bound. (Restricting to such models is how a bound stated with \( \gamma_n \) is turned into one with a constant independent of \( u \), and we do it silently from here on.)
 
 Some algorithms are not backward stable and are not bad either: they perturb the data a little *and* the answer a little, and neither perturbation alone accounts for the result. The weaker notion that covers them is worth naming, so that we never have to claim more than we have proved.
 
 ::: {#def-mixed-stability}
 [Mixed forward-backward stability]
 
-An algorithm \( \widehat f \) for \( f \colon D \to \nR^m \) is **mixed forward-backward stable** if there is a constant \( c \), depending only on the dimensions, such that for every representable \( \a \in D \) there are \( \Delta\a \) and \( \Delta\y \) with \( \a + \Delta\a \in D \) and
+An algorithm \( \widehat f \) for \( f \colon D \to \nR^m \) is **mixed forward-backward stable** if there is a constant \( c \), depending only on the dimensions, such that for every representable \( \cvec{a} \in D \) there are \( \Delta\cvec{a} \) and \( \Delta\cvec{y} \) with \( \cvec{a} + \Delta\cvec{a} \in D \) and
 \[
-\widehat f(\a) = f(\a + \Delta\a) + \Delta\y,
+\widehat f(\cvec{a}) = f(\cvec{a} + \Delta\cvec{a}) + \Delta\cvec{y},
 \qquad
-\norm{\Delta\a} \le cu\norm{\a},
+\norm{\Delta\cvec{a}} \le cu\norm{\cvec{a}},
 \qquad
-\norm{\Delta\y} \le cu\norm{f(\a + \Delta\a)} .
+\norm{\Delta\cvec{y}} \le cu\norm{f(\cvec{a} + \Delta\cvec{a})} .
 \]
 :::
 
-Backward stability is the special case \( \Delta\y = \0 \), so it is the stronger statement of the two. A mixed stable algorithm does **not** satisfy the hypothesis of the next theorem: its \( \Delta\y \) contributes a further term to the forward error, and we do not estimate that term anywhere in this chapter. Where a method in this chapter is only mixed stable, we say so, and we claim nothing more about it than the definition gives.
+Backward stability is the special case \( \Delta\cvec{y} = \cvec{0} \), so it is the stronger statement of the two. A mixed stable algorithm does **not** satisfy the hypothesis of the next theorem: its \( \Delta\cvec{y} \) contributes a further term to the forward error, and we do not estimate that term anywhere in this chapter. Where a method in this chapter is only mixed stable, we say so, and we claim nothing more about it than the definition gives.
 
 ::: {.warning}
 **Backward stable does not mean accurate, and inaccurate does not mean unstable.** A backward stable algorithm commits to nothing about the forward error except what the *problem* allows, and for an ill-conditioned problem that is very little. Conversely, an algorithm can return an accurate answer on one datum by luck while being backward unstable. The two words describe different objects: conditioning belongs to \( f \), stability belongs to \( \widehat f \). Chapter 16 §08 promised exactly this: "Chapter 24 draws the distinction properly, defines backward stability, and proves which of the algorithms in this book have it." @def-backward-stable is the definition; the proofs occupy Sections 2 and 3, and the next theorem is the only bridge between the two sides.
@@ -253,17 +253,17 @@ The rule of thumb everyone quotes is *forward error \( \lesssim \) condition num
 ::: {#thm-forward-from-backward}
 [Forward Error from Backward Error]
 
-Let \( \A \in M_n(\nC) \) be invertible, \( \b \ne \0 \), and \( \A\x = \b \). Let \( \widehat\x \) be any vector which is the exact solution of a perturbed system,
+Let \( \A \in M_n(\nC) \) be invertible, \( \cvec{b} \ne \cvec{0} \), and \( \A\cvec{x} = \cvec{b} \). Let \( \widehat{\cvec{x}} \) be any vector which is the exact solution of a perturbed system,
 \[
-(\A + \Delta\A)\widehat\x = \b,
+(\A + \Delta\A)\widehat{\cvec{x}} = \cvec{b},
 \qquad
 \frac{\norm{\Delta\A}}{\norm{\A}} \le \eta ,
 \]
 and suppose \( r \coloneqq \kappa(\A)\,\eta < 1 \). Then \( \A + \Delta\A \) is invertible and
 \[
-\frac{\norm{\widehat\x - \x}}{\norm{\x}} \;\le\; \frac{r}{1 - r} \;=\; \frac{\kappa(\A)\eta}{1 - \kappa(\A)\eta} .
+\frac{\norm{\widehat{\cvec{x}} - \cvec{x}}}{\norm{\cvec{x}}} \;\le\; \frac{r}{1 - r} \;=\; \frac{\kappa(\A)\eta}{1 - \kappa(\A)\eta} .
 \]
-In particular, if \( \eta = cu \) is admissible — as it is when the algorithm producing \( \widehat\x \) is backward stable with constant \( c \) **for the problem \( \A \mapsto \A^{-1}\b \) with \( \b \) held fixed**, so that only \( \A \) is perturbed — and if \( \kappa(\A)cu \le \tfrac12 \), then the forward relative error is at most \( 2\kappa(\A)cu \).
+In particular, if \( \eta = cu \) is admissible — as it is when the algorithm producing \( \widehat{\cvec{x}} \) is backward stable with constant \( c \) **for the problem \( \A \mapsto \A^{-1}\cvec{b} \) with \( \cvec{b} \) held fixed**, so that only \( \A \) is perturbed — and if \( \kappa(\A)cu \le \tfrac12 \), then the forward relative error is at most \( 2\kappa(\A)cu \).
 :::
 
 ::: {.idea}
@@ -273,7 +273,7 @@ There is nothing to do: backward stability says the computed answer solves a per
 ::: {.proof}
 Since \( \norm{\Delta\A}/\norm{\A} \le \eta \), we have \( \kappa(\A)\norm{\Delta\A}/\norm{\A} \le r < 1 \), so @thm-relative-error-bound (b), applied with \( \E = \Delta\A \), says that \( \A + \Delta\A \) is invertible and that
 \[
-\frac{\norm{\widehat\x - \x}}{\norm{\x}} \le \frac{r'}{1 - r'},
+\frac{\norm{\widehat{\cvec{x}} - \cvec{x}}}{\norm{\cvec{x}}} \le \frac{r'}{1 - r'},
 \qquad
 r' \coloneqq \kappa(\A)\frac{\norm{\Delta\A}}{\norm{\A}} \le r .
 \]
@@ -281,20 +281,20 @@ The function \( s \mapsto s/(1-s) \) is increasing on \( [0, 1) \), since its de
 :::
 
 ::: {.remark}
-**When the right-hand side is perturbed too.** A solver for \( \A\x = \b \) normally perturbs the pair \( (\A, \b) \), returning \( \widehat\x \ne \0 \) with
+**When the right-hand side is perturbed too.** A solver for \( \A\cvec{x} = \cvec{b} \) normally perturbs the pair \( (\A, \cvec{b}) \), returning \( \widehat{\cvec{x}} \ne \cvec{0} \) with
 \[
-(\A + \Delta\A)\widehat\x = \b + \Delta\b,
+(\A + \Delta\A)\widehat{\cvec{x}} = \cvec{b} + \Delta\cvec{b},
 \qquad
 \norm{\Delta\A}_2 \le cu\norm{\A}_2,
 \qquad
-\norm{\Delta\b}_2 \le cu\norm{\b}_2 ,
+\norm{\Delta\cvec{b}}_2 \le cu\norm{\cvec{b}}_2 ,
 \]
-which is not literally the hypothesis above. One absorption repairs that. Put \( \Delta\A' = \Delta\A - \Delta\b\,\widehat\x^{*}/\norm{\widehat\x}_2^2 \); then \( (\A + \Delta\A')\widehat\x = \b + \Delta\b - \Delta\b = \b \), and the subtracted matrix is an outer product, of \( 2 \)-norm \( \norm{\Delta\b}_2/\norm{\widehat\x}_2 \). So @thm-forward-from-backward applies in the \( 2 \)-norm with
+which is not literally the hypothesis above. One absorption repairs that. Put \( \Delta\A' = \Delta\A - \Delta\cvec{b}\,\widehat{\cvec{x}}^{*}/\norm{\widehat{\cvec{x}}}_2^2 \); then \( (\A + \Delta\A')\widehat{\cvec{x}} = \cvec{b} + \Delta\cvec{b} - \Delta\cvec{b} = \cvec{b} \), and the subtracted matrix is an outer product, of \( 2 \)-norm \( \norm{\Delta\cvec{b}}_2/\norm{\widehat{\cvec{x}}}_2 \). So @thm-forward-from-backward applies in the \( 2 \)-norm with
 \[
-\eta = cu\Bigl(1 + \frac{\norm{\b}_2}{\norm{\A}_2\norm{\widehat\x}_2}\Bigr)
-\;\le\; cu\Bigl(1 + \frac{\norm{\x}_2}{\norm{\widehat\x}_2}\Bigr) ,
+\eta = cu\Bigl(1 + \frac{\norm{\cvec{b}}_2}{\norm{\A}_2\norm{\widehat{\cvec{x}}}_2}\Bigr)
+\;\le\; cu\Bigl(1 + \frac{\norm{\cvec{x}}_2}{\norm{\widehat{\cvec{x}}}_2}\Bigr) ,
 \]
-the last step because \( \norm{\b}_2 = \norm{\A\x}_2 \le \norm{\A}_2\norm{\x}_2 \). That is a small multiple of \( cu \) as soon as the computed \( \widehat\x \) is not much shorter than \( \x \), and it is how every later appeal to the theorem for a linear solver is to be read.
+the last step because \( \norm{\cvec{b}}_2 = \norm{\A\cvec{x}}_2 \le \norm{\A}_2\norm{\cvec{x}}_2 \). That is a small multiple of \( cu \) as soon as the computed \( \widehat{\cvec{x}} \) is not much shorter than \( \cvec{x} \), and it is how every later appeal to the theorem for a linear solver is to be read.
 :::
 
 **Reading the bound in digits.** Suppose the arithmetic has \( u \approx 10^{-16} \) and the algorithm is backward stable with a modest \( c \). The bound then reads: relative forward error at most about \( \kappa(\A) \cdot 10^{-16} \). Taking logarithms, the computed answer may be wrong from about the \( \bigl(16 - \log_{10}\kappa(\A)\bigr) \)-th significant digit onward. This is the origin of the sentence "a stable solve loses about \( \log_{10}\kappa \) decimal digits". Two cautions, both real. It is an upper bound, so the loss may be smaller — Chapter 16 §08's warning that "the condition number bounds the error; it does not produce it" applies verbatim. And it is a statement about \( \kappa(\A) \) for the *problem as posed*: an algorithm that quietly poses a different problem pays that problem's condition number instead.
@@ -302,11 +302,11 @@ the last step because \( \norm{\b}_2 = \norm{\A\x}_2 \le \norm{\A}_2\norm{\x}_2 
 That last point is the whole of Chapter 16 §08's remaining ledger. Its third unpaid item read: "**Hence the comparison of the two algorithms** — that a stable implementation of the QR route loses about \( \log_{10}\kappa_2(\A) \) decimal digits while forming and solving the normal equations loses about \( 2\log_{10}\kappa_2(\A) \) — is still Chapter 24's to prove." The theorem above supplies the first half of the sentence for any backward stable method. Section 3 supplies the second half and the two algorithms, using Chapter 16's own @thm-normal-equations-squares-conditioning for the square.
 
 ::: {.check}
-An algorithm for \( \A\x = \b \) is backward stable, \( \kappa(\A) = 10^{8} \), and \( u = 10^{-16} \). A user reports that the computed \( \widehat\x \) has only eight correct digits and concludes that the algorithm is broken. What is wrong with the conclusion?
+An algorithm for \( \A\cvec{x} = \cvec{b} \) is backward stable, \( \kappa(\A) = 10^{8} \), and \( u = 10^{-16} \). A user reports that the computed \( \widehat{\cvec{x}} \) has only eight correct digits and concludes that the algorithm is broken. What is wrong with the conclusion?
 :::
 
 ::: {.solution}
-Nothing at all is wrong with the algorithm: @thm-forward-from-backward — applied after absorbing any perturbation of \( \b \) into \( \Delta\A \), as in the remark following it — predicts a relative forward error of about \( \kappa(\A)u = 10^{-8} \), up to the modest constant \( c \), which is exactly eight correct digits. The loss is charged to the problem, not to the method. Chapter 16 §08 put it as sharply as it can be put: with data of limited accuracy, an ill-conditioned answer *is not determined* to more digits than that, whatever anybody computes with.
+Nothing at all is wrong with the algorithm: @thm-forward-from-backward — applied after absorbing any perturbation of \( \cvec{b} \) into \( \Delta\A \), as in the remark following it — predicts a relative forward error of about \( \kappa(\A)u = 10^{-8} \), up to the modest constant \( c \), which is exactly eight correct digits. The loss is charged to the problem, not to the method. Chapter 16 §08 put it as sharply as it can be put: with data of limited accuracy, an ill-conditioned answer *is not determined* to more digits than that, whatever anybody computes with.
 :::
 
 ## Cancellation, and where the damage really happens
@@ -345,13 +345,13 @@ x_- = \frac{1}{x_+} = 1.0000000100\ldots \times 10^{-4} .
 :::
 
 ::: {.warning}
-**A small residual is not a small error, and a small error is not a small residual.** For a computed solution \( \widehat\x \) of \( \A\x = \b \) with \( \widehat\x \ne \0 \), put \( \r = \b - \A\widehat\x \) and
+**A small residual is not a small error, and a small error is not a small residual.** For a computed solution \( \widehat{\cvec{x}} \) of \( \A\cvec{x} = \cvec{b} \) with \( \widehat{\cvec{x}} \ne \cvec{0} \), put \( \cvec{r} = \cvec{b} - \A\widehat{\cvec{x}} \) and
 \[
-\Delta\A = \frac{\r\,\widehat\x^{*}}{\norm{\widehat\x}_2^2},
+\Delta\A = \frac{\cvec{r}\,\widehat{\cvec{x}}^{*}}{\norm{\widehat{\cvec{x}}}_2^2},
 \qquad\text{so that}\qquad
-(\A + \Delta\A)\widehat\x = \A\widehat\x + \r = \b ,
+(\A + \Delta\A)\widehat{\cvec{x}} = \A\widehat{\cvec{x}} + \cvec{r} = \cvec{b} ,
 \]
-and \( \norm{\Delta\A}_2 = \norm{\r}_2/\norm{\widehat\x}_2 \): Cauchy–Schwarz gives \( \le \), and \( \Delta\A\widehat\x = \r \) attains it — the computation is the one in the proof of @thm-residual-bound, with \( \b \) in place of \( \mu\widehat\x \). So a small relative residual *is* a small backward error, and nothing more: by @thm-forward-from-backward the forward error may still be \( \kappa(\A) \) times as large. In the other direction, an accurate \( \widehat\x \) for a badly scaled \( \A \) can have a residual far larger than one expects. Chapter 20 §04's @thm-residual-bound is the eigenvalue version of exactly this move, and that section named the technique: "An error analysis of this kind, which measures an answer by a change in the data that makes it exact, is a **backward error analysis**. Chapter 24 builds on it."
+and \( \norm{\Delta\A}_2 = \norm{\cvec{r}}_2/\norm{\widehat{\cvec{x}}}_2 \): Cauchy–Schwarz gives \( \le \), and \( \Delta\A\widehat{\cvec{x}} = \cvec{r} \) attains it — the computation is the one in the proof of @thm-residual-bound, with \( \cvec{b} \) in place of \( \mu\widehat{\cvec{x}} \). So a small relative residual *is* a small backward error, and nothing more: by @thm-forward-from-backward the forward error may still be \( \kappa(\A) \) times as large. In the other direction, an accurate \( \widehat{\cvec{x}} \) for a badly scaled \( \A \) can have a residual far larger than one expects. Chapter 20 §04's @thm-residual-bound is the eigenvalue version of exactly this move, and that section named the technique: "An error analysis of this kind, which measures an answer by a change in the data that makes it exact, is a **backward error analysis**. Chapter 24 builds on it."
 :::
 
 ## Exercises
@@ -365,7 +365,7 @@ and \( \norm{\Delta\A}_2 = \norm{\r}_2/\norm{\widehat\x}_2 \): Cauchy–Schwarz 
 1. State the three clauses of @def-floating-point-model, and say which one is an exclusion rather than an assumption about accuracy.
 2. Define the unit roundoff, and give its value for a decimal model carrying \( t \) significant digits.
 3. Define the forward error and the backward error of an algorithm at a datum, and say which of the two a user can usually measure.
-4. Decide whether each statement is correct, with a reason: (i) "a backward stable algorithm returns an answer with small forward error"; (ii) "if the computed \( \widehat\x \) has a tiny residual, then \( \widehat\x \) is close to \( \x \)".
+4. Decide whether each statement is correct, with a reason: (i) "a backward stable algorithm returns an answer with small forward error"; (ii) "if the computed \( \widehat{\cvec{x}} \) has a tiny residual, then \( \widehat{\cvec{x}} \) is close to \( \cvec{x} \)".
 5. Why is @def-floating-point-model called a model rather than a theorem?
 :::
 ::::
@@ -375,9 +375,9 @@ and \( \norm{\Delta\A}_2 = \norm{\r}_2/\norm{\widehat\x}_2 \): Cauchy–Schwarz 
 
 (b) \( u \) is the bound in (FP1): \( \lvert \fl(t) - t\rvert \le u\lvert t\rvert \) for every in-range \( t \). For a decimal model with \( t \) significant digits, \( u = \tfrac12 \cdot 10^{1-t} \) (@exm-six-digit-model does the case \( t = 6 \)).
 
-(c) See @def-forward-error. The forward error is \( \norm{\widehat f(\a) - f(\a)}/\norm{f(\a)} \), the backward error the smallest \( \norm{\Delta\a}/\norm{\a} \) with \( f(\a + \Delta\a) = \widehat f(\a) \). A user can usually measure neither directly, but the backward error is the one an analyst can *bound*, because a bound needs only one exhibited \( \Delta\a \); computing the forward error needs the exact answer, which is what the computation was for.
+(c) See @def-forward-error. The forward error is \( \norm{\widehat f(\cvec{a}) - f(\cvec{a})}/\norm{f(\cvec{a})} \), the backward error the smallest \( \norm{\Delta\cvec{a}}/\norm{\cvec{a}} \) with \( f(\cvec{a} + \Delta\cvec{a}) = \widehat f(\cvec{a}) \). A user can usually measure neither directly, but the backward error is the one an analyst can *bound*, because a bound needs only one exhibited \( \Delta\cvec{a} \); computing the forward error needs the exact answer, which is what the computation was for.
 
-(d) (i) Incorrect. It returns an answer with small *backward* error; the forward error is then at most about \( \kappa \) times that, by @thm-forward-from-backward (after absorbing any perturbation of \( \b \), as the remark after that theorem does), and for large \( \kappa \) that is no guarantee at all. (ii) Incorrect, for the same reason: a small residual is a small backward error (see the warning above), which bounds the forward error only after multiplication by \( \kappa(\A) \).
+(d) (i) Incorrect. It returns an answer with small *backward* error; the forward error is then at most about \( \kappa \) times that, by @thm-forward-from-backward (after absorbing any perturbation of \( \cvec{b} \), as the remark after that theorem does), and for large \( \kappa \) that is no guarantee at all. (ii) Incorrect, for the same reason: a small residual is a small backward error (see the warning above), which bounds the forward error only after multiplication by \( \kappa(\A) \).
 
 (e) Because it is an assumption about a physical machine, not a consequence of anything proved earlier in the book. Nothing in Chapters 1 to 21 mentions rounding. Everything this chapter proves about arithmetic is a theorem *about the model*, true of any machine that satisfies it and silent about one that does not.
 :::
@@ -454,36 +454,36 @@ Work in the six-digit decimal model.
 :::: {#exr-floating-point-and-backward-error-c1}
 [C1: When backward stability says nothing]
 
-Let \( \x, \y \in \nR^n \) and let \( s_n \) be the computed inner product of @thm-inner-product-backward-error.
+Let \( \cvec{x}, \cvec{y} \in \nR^n \) and let \( s_n \) be the computed inner product of @thm-inner-product-backward-error.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \lvert s_n - \x\tp\y\rvert \le \gamma_n \lvert\x\rvert\tp\lvert\y\rvert \), where \( \lvert\cdot\rvert \) is entrywise.
+1. Prove that \( \lvert s_n - \cvec{x}\tp\cvec{y}\rvert \le \gamma_n \lvert\cvec{x}\rvert\tp\lvert\cvec{y}\rvert \), where \( \lvert\cdot\rvert \) is entrywise.
 2. Deduce that if all \( x_iy_i \ge 0 \) then the *relative* error of \( s_n \) is at most \( \gamma_n \).
-3. Give \( \x, \y \in \nR^3 \) with representable entries, in the six-digit model, for which the relative error of \( s_n \) is at least \( 1 \). Explain why this does not contradict @thm-inner-product-backward-error.
+3. Give \( \cvec{x}, \cvec{y} \in \nR^3 \) with representable entries, in the six-digit model, for which the relative error of \( s_n \) is at least \( 1 \). Explain why this does not contradict @thm-inner-product-backward-error.
 :::
 ::::
 
 ::: {.solution}
 (a) By the theorem's proof, \( s_n = \sum_k x_ky_k(1+\theta_k) \) with \( \lvert\theta_k\rvert \le \gamma_n \), so
 \[
-\lvert s_n - \x\tp\y\rvert = \Bigl\lvert\sum_k x_ky_k\theta_k\Bigr\rvert \le \gamma_n\sum_k\lvert x_k\rvert\lvert y_k\rvert = \gamma_n\lvert\x\rvert\tp\lvert\y\rvert .
+\lvert s_n - \cvec{x}\tp\cvec{y}\rvert = \Bigl\lvert\sum_k x_ky_k\theta_k\Bigr\rvert \le \gamma_n\sum_k\lvert x_k\rvert\lvert y_k\rvert = \gamma_n\lvert\cvec{x}\rvert\tp\lvert\cvec{y}\rvert .
 \]
 
-(b) If every \( x_ky_k \ge 0 \) then \( \lvert\x\rvert\tp\lvert\y\rvert = \sum_k x_ky_k = \x\tp\y \), so (a) reads \( \lvert s_n - \x\tp\y\rvert \le \gamma_n\,\x\tp\y \), which is the relative bound (and \( \x\tp\y > 0 \) unless every term vanishes, in which case \( s_n = 0 \) too).
+(b) If every \( x_ky_k \ge 0 \) then \( \lvert\cvec{x}\rvert\tp\lvert\cvec{y}\rvert = \sum_k x_ky_k = \cvec{x}\tp\cvec{y} \), so (a) reads \( \lvert s_n - \cvec{x}\tp\cvec{y}\rvert \le \gamma_n\,\cvec{x}\tp\cvec{y} \), which is the relative bound (and \( \cvec{x}\tp\cvec{y} > 0 \) unless every term vanishes, in which case \( s_n = 0 \) too).
 
-(c) Take \( \x = (1, 10^{-7}, -1) \) and \( \y = (1, 1, 1) \), all representable. Each product \( x_ky_k \) is computed exactly, so \( \delta_1 = \delta_2 = \delta_3 = 0 \). Then \( s_1 = 1 \); next \( s_2 = \fl(1 + 10^{-7}) = 1 \), which is \( (1 + 10^{-7})(1 + \varepsilon_2) \) with
+(c) Take \( \cvec{x} = (1, 10^{-7}, -1) \) and \( \cvec{y} = (1, 1, 1) \), all representable. Each product \( x_ky_k \) is computed exactly, so \( \delta_1 = \delta_2 = \delta_3 = 0 \). Then \( s_1 = 1 \); next \( s_2 = \fl(1 + 10^{-7}) = 1 \), which is \( (1 + 10^{-7})(1 + \varepsilon_2) \) with
 \[
 \varepsilon_2 = \frac{-10^{-7}}{1 + 10^{-7}},
 \qquad
 \lvert\varepsilon_2\rvert < 10^{-7} < u ;
 \]
-finally \( s_3 = \fl(1 - 1) = 0 \), exactly, so \( \varepsilon_3 = 0 \) serves. The true value is \( \x\tp\y = 10^{-7} \), so the forward relative error is \( 1 \).
+finally \( s_3 = \fl(1 - 1) = 0 \), exactly, so \( \varepsilon_3 = 0 \) serves. The true value is \( \cvec{x}\tp\cvec{y} = 10^{-7} \), so the forward relative error is \( 1 \).
 
 There is no contradiction. Following the proof, \( \theta_1 = \theta_2 = \varepsilon_2 \) and \( \theta_3 = 0 \), all of modulus below \( u \le \gamma_3 \), and indeed
 \[
 (1 + \varepsilon_2) + 10^{-7}(1 + \varepsilon_2) - 1 = (1 + 10^{-7})(1 + \varepsilon_2) - 1 = 0 = s_3 .
 \]
-So the backward perturbation \( \Delta\x = (\varepsilon_2, 10^{-7}\varepsilon_2, 0) \) is of relative size about \( 10^{-7} \) in every coordinate: the algorithm solved a neighboring problem exactly. What made the answer worthless is the *problem*, not the method: here \( \lvert\x\rvert\tp\lvert\y\rvert = 2 + 10^{-7} \) while \( \x\tp\y = 10^{-7} \), so part (a)'s bound is twenty million times the quantity being computed. This is the same phenomenon as @exm-cancellation, seen through the backward error.
+So the backward perturbation \( \Delta\cvec{x} = (\varepsilon_2, 10^{-7}\varepsilon_2, 0) \) is of relative size about \( 10^{-7} \) in every coordinate: the algorithm solved a neighboring problem exactly. What made the answer worthless is the *problem*, not the method: here \( \lvert\cvec{x}\rvert\tp\lvert\cvec{y}\rvert = 2 + 10^{-7} \) while \( \cvec{x}\tp\cvec{y} = 10^{-7} \), so part (a)'s bound is twenty million times the quantity being computed. This is the same phenomenon as @exm-cancellation, seen through the backward error.
 :::
 
 :::: {#exr-floating-point-and-backward-error-c2}
@@ -505,9 +505,9 @@ Given \( x_1, \dots, x_N \) with mean \( \overline x = \tfrac1N\sum_i x_i \), th
 
 *Two passes.* \( \overline x = \fl(30003/3) = 10001 \), exactly. The deviations \( -1, 0, 1 \) are computed exactly, their squares are \( 1, 0, 1 \), and the sum is \( \mathbf{2} \), the exact answer.
 
-(c) The two-pass route. The one-pass route subtracts two nine-digit numbers that agree in their first six digits, so in a six-digit model it commits catastrophic cancellation and returns \( 0 \); worse, \( 0 \) is not the value of \( S \) for *any* small relative perturbation of the data. Indeed \( S(\x + \Delta\x) = 0 \) forces the three perturbed entries to be equal, say to \( v \); and for \( \x = (10000, 10001, 10002) \) the largest of \( \lvert x_i - v\rvert \) is at least \( 1 \), whatever \( v \) is, because \( x_3 - x_1 = 2 \). So every \( \Delta\x \) that accounts for the computed answer has
+(c) The two-pass route. The one-pass route subtracts two nine-digit numbers that agree in their first six digits, so in a six-digit model it commits catastrophic cancellation and returns \( 0 \); worse, \( 0 \) is not the value of \( S \) for *any* small relative perturbation of the data. Indeed \( S(\cvec{x} + \Delta\cvec{x}) = 0 \) forces the three perturbed entries to be equal, say to \( v \); and for \( \cvec{x} = (10000, 10001, 10002) \) the largest of \( \lvert x_i - v\rvert \) is at least \( 1 \), whatever \( v \) is, because \( x_3 - x_1 = 2 \). So every \( \Delta\cvec{x} \) that accounts for the computed answer has
 \[
-\frac{\norm{\Delta\x}_{\infty}}{\norm{\x}_{\infty}} \ge \frac{1}{10002} > 19\,u ,
+\frac{\norm{\Delta\cvec{x}}_{\infty}}{\norm{\cvec{x}}_{\infty}} \ge \frac{1}{10002} > 19\,u ,
 \]
 whereas @def-backward-stable allows \( cu \). One datum bounds the constant rather than disposing of it — what this shows exactly is that no \( c \le 19 \) will serve for the one-pass route — but the mechanism is general, and it is the one @exm-cancellation identified. The two-pass route performs the subtraction \( x_i - \overline x \) *first*, while the operands are still exactly representable, and nothing is ever lost. Same identity, same arithmetic, different algorithm — which is precisely the distinction between a problem and a method.
 :::
