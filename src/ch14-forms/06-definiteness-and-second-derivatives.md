@@ -2,11 +2,11 @@
 
 Chapter 13 studied positive definite matrices at length, and the previous section showed that the signature is what congruence remembers. Putting the two together costs almost nothing and buys two things: a vocabulary that covers the forms Chapter 13 had no name for, the indefinite and the semidefinite ones, and the classical application that made quadratic forms worth studying in the first place. Nothing from Chapter 13 is reproved here. The field is \( \nR \) throughout, since none of the five words below means anything without an order.
 
-Throughout, \( V \) is a finite-dimensional real vector space, \( \beta \) is a **symmetric** bilinear form on \( V \) (@def-symmetric-form), \( q(\v) = \beta(\v,\v) \) is its quadratic form (@def-quadratic-form), and \( \A = \mtx{\beta}{\cB}{\cB} \) is its matrix in a basis \( \cB \) (@def-form-matrix), a real symmetric matrix.
+Throughout, \( V \) is a finite-dimensional real vector space, \( \beta \) is a **symmetric** bilinear form on \( V \) (@def-symmetric-form), \( q(\elem{v}) = \beta(\elem{v},\elem{v}) \) is its quadratic form (@def-quadratic-form), and \( \A = \mtx{\beta}{\cB}{\cB} \) is its matrix in a basis \( \cB \) (@def-form-matrix), a real symmetric matrix.
 
 ## Five words for the sign of a form
 
-Chapter 13 named two of the possible behaviors of \( q \): never negative, and always positive away from \( \0 \). There are three more, and the missing ones are not exotic. The form \( q(x_1, x_2) = x_1^2 - x_2^2 \) is positive at \( \e_1 \), negative at \( \e_2 \), and nothing in Chapter 13's vocabulary describes it.
+Chapter 13 named two of the possible behaviors of \( q \): never negative, and always positive away from \( \cvec{0} \). There are three more, and the missing ones are not exotic. The form \( q(x_1, x_2) = x_1^2 - x_2^2 \) is positive at \( \cvec{e}_1 \), negative at \( \cvec{e}_2 \), and nothing in Chapter 13's vocabulary describes it.
 
 *A form is definite when \( q \) has one strict sign, semidefinite when it has one sign but is allowed to vanish, and indefinite when it has both signs.*
 
@@ -16,19 +16,19 @@ Chapter 13 named two of the possible behaviors of \( q \): never negative, and a
 Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \), with quadratic form \( q \). Then \( \beta \) is:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. **positive definite** if \( q(\v) > 0 \) for **every non-zero** \( \v \in V \);
-2. **positive semidefinite** if \( q(\v) \ge 0 \) for every \( \v \in V \);
-3. **negative definite** if \( q(\v) < 0 \) for every non-zero \( \v \in V \);
-4. **negative semidefinite** if \( q(\v) \le 0 \) for every \( \v \in V \);
-5. **indefinite** if there exist \( \u, \w \in V \) with \( q(\u) > 0 \) and \( q(\w) < 0 \).
+1. **positive definite** if \( q(\elem{v}) > 0 \) for **every non-zero** \( \elem{v} \in V \);
+2. **positive semidefinite** if \( q(\elem{v}) \ge 0 \) for every \( \elem{v} \in V \);
+3. **negative definite** if \( q(\elem{v}) < 0 \) for every non-zero \( \elem{v} \in V \);
+4. **negative semidefinite** if \( q(\elem{v}) \le 0 \) for every \( \elem{v} \in V \);
+5. **indefinite** if there exist \( \elem{u}, \elem{w} \in V \) with \( q(\elem{u}) > 0 \) and \( q(\elem{w}) < 0 \).
 :::
 
-The same five words apply to a real symmetric matrix \( \A \), through the form \( \beta(\x,\y) = \x\tp\A\y \) on \( \nR^n \).
+The same five words apply to a real symmetric matrix \( \A \), through the form \( \beta(\cvec{x},\cvec{y}) = \cvec{x}\tp\A\cvec{y} \) on \( \nR^n \).
 :::
 
-The small words carry the weight. In (a) and (c) the inequality is **strict** and the vector must be **non-zero**; in (b) and (d) it is weak and \( \v = \0 \) is allowed, where \( q(\0) = 0 \) makes the condition automatic. Definite implies semidefinite of the same sign. Clause (e) is not the negation of (b): \( q(x_1,x_2) = -x_1^2 \) is neither positive semidefinite nor indefinite. For matrices, (a) and (b) are @def-positive-semidefinite restricted to \( F = \nR \), so \( \A \succ 0 \) and \( \A \succeq 0 \) keep their meanings, and the negative versions are the positive ones for \( -\A \).
+The small words carry the weight. In (a) and (c) the inequality is **strict** and the vector must be **non-zero**; in (b) and (d) it is weak and \( \elem{v} = \elem{0} \) is allowed, where \( q(\elem{0}) = 0 \) makes the condition automatic. Definite implies semidefinite of the same sign. Clause (e) is not the negation of (b): \( q(x_1,x_2) = -x_1^2 \) is neither positive semidefinite nor indefinite. For matrices, (a) and (b) are @def-positive-semidefinite restricted to \( F = \nR \), so \( \A \succ 0 \) and \( \A \succeq 0 \) keep their meanings, and the negative versions are the positive ones for \( -\A \).
 
-Four examples on \( \nR^2 \), all diagonal so that \( q \) can be read off @eq-diagonal-quadratic-form: \( x_1^2 + x_2^2 \) is positive definite; \( x_1^2 \) is positive semidefinite but not definite, since it vanishes at \( \e_2 \ne \0 \); \( -x_1^2 - x_2^2 \) is negative definite; \( x_1^2 - x_2^2 \) is indefinite. The zero form is the degenerate case, satisfying (b) and (d) and nothing else — which is why the five classes overlap rather than partition. Changing one sign in the third gives the non-example \( -x_1^2 + x_2^2 \): it is no longer negative semidefinite, and the clause that fails is (d) at \( \v = \e_2 \), where \( q = 1 > 0 \).
+Four examples on \( \nR^2 \), all diagonal so that \( q \) can be read off @eq-diagonal-quadratic-form: \( x_1^2 + x_2^2 \) is positive definite; \( x_1^2 \) is positive semidefinite but not definite, since it vanishes at \( \cvec{e}_2 \ne \cvec{0} \); \( -x_1^2 - x_2^2 \) is negative definite; \( x_1^2 - x_2^2 \) is indefinite. The zero form is the degenerate case, satisfying (b) and (d) and nothing else — which is why the five classes overlap rather than partition. Changing one sign in the third gives the non-example \( -x_1^2 + x_2^2 \): it is no longer negative semidefinite, and the clause that fails is (d) at \( \cvec{v} = \cvec{e}_2 \), where \( q = 1 > 0 \).
 
 Now the reading through the signature, which makes all five conditions into statements about three integers.
 
@@ -47,22 +47,22 @@ Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of d
 :::
 
 ::: {.idea}
-Fix an orthogonal basis. Then \( q \) is \( \sum_i d_i c_i^2 \) with no cross terms, and each of the five conditions becomes a visible condition on the signs of the \( d_i \): plugging in a basis vector reads off one \( d_i \), and a general \( \v \) mixes the \( d_i \) with non-negative weights. Sylvester's law is what lets us fix one basis and still be talking about \( \beta \).
+Fix an orthogonal basis. Then \( q \) is \( \sum_i d_i c_i^2 \) with no cross terms, and each of the five conditions becomes a visible condition on the signs of the \( d_i \): plugging in a basis vector reads off one \( d_i \), and a general \( \elem{v} \) mixes the \( d_i \) with non-negative weights. Sylvester's law is what lets us fix one basis and still be talking about \( \beta \).
 :::
 
 ::: {.proof}
-By @thm-symmetric-form-diagonalizable there is an orthogonal basis \( \cB = (\v_1, \dots, \v_n) \) for \( \beta \); put \( d_i = q(\v_i) \). By @thm-sylvester-inertia the numbers of positive, negative and zero \( d_i \) are \( n_+ \), \( n_- \) and \( n_0 \), whichever orthogonal basis is used. For \( \v = \sum_i c_i\v_i \), @eq-diagonal-quadratic-form gives
+By @thm-symmetric-form-diagonalizable there is an orthogonal basis \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) for \( \beta \); put \( d_i = q(\elem{v}_i) \). By @thm-sylvester-inertia the numbers of positive, negative and zero \( d_i \) are \( n_+ \), \( n_- \) and \( n_0 \), whichever orthogonal basis is used. For \( \elem{v} = \sum_i c_i\elem{v}_i \), @eq-diagonal-quadratic-form gives
 \[
-q(\v) = \sum_{i=1}^{n} d_i c_i^2 .
+q(\elem{v}) = \sum_{i=1}^{n} d_i c_i^2 .
 \]
 
-(b) \( (\imp) \) If some \( d_j < 0 \) then \( q(\v_j) = d_j < 0 \), so \( \beta \) is not positive semidefinite. \( (\impby) \) If no \( d_i \) is negative then every term \( d_ic_i^2 \) is \( \ge 0 \), so \( q(\v) \ge 0 \).
+(b) \( (\imp) \) If some \( d_j < 0 \) then \( q(\elem{v}_j) = d_j < 0 \), so \( \beta \) is not positive semidefinite. \( (\impby) \) If no \( d_i \) is negative then every term \( d_ic_i^2 \) is \( \ge 0 \), so \( q(\elem{v}) \ge 0 \).
 
-(a) \( (\imp) \) A positive definite \( \beta \) is positive semidefinite, so \( n_- = 0 \) by (b); and if some \( d_j = 0 \) then \( q(\v_j) = 0 \) with \( \v_j \ne \0 \), a contradiction. Hence \( n_0 = 0 \) and \( n_+ = n \). \( (\impby) \) If every \( d_i > 0 \) and \( \v \ne \0 \), some \( c_j \ne 0 \), so \( q(\v) \ge d_jc_j^2 > 0 \), the other terms being \( \ge 0 \).
+(a) \( (\imp) \) A positive definite \( \beta \) is positive semidefinite, so \( n_- = 0 \) by (b); and if some \( d_j = 0 \) then \( q(\elem{v}_j) = 0 \) with \( \elem{v}_j \ne \elem{0} \), a contradiction. Hence \( n_0 = 0 \) and \( n_+ = n \). \( (\impby) \) If every \( d_i > 0 \) and \( \elem{v} \ne \elem{0} \), some \( c_j \ne 0 \), so \( q(\elem{v}) \ge d_jc_j^2 > 0 \), the other terms being \( \ge 0 \).
 
 (c) and (d) follow by applying (a) and (b) to \( -\beta \), whose diagonal entries are \( -d_i \) and whose inertia is therefore \( (n_-, n_+, n_0) \).
 
-(e) \( (\imp) \) Suppose \( q(\u) > 0 \) and \( q(\w) < 0 \). Then \( \beta \) is neither positive semidefinite nor negative semidefinite, so \( n_- > 0 \) by (b) and \( n_+ > 0 \) by (d). \( (\impby) \) If \( n_+ > 0 \) and \( n_- > 0 \), some \( d_i > 0 \) and some \( d_j < 0 \), and the basis vectors \( \v_i, \v_j \) are the required \( \u, \w \). This proves the theorem.
+(e) \( (\imp) \) Suppose \( q(\elem{u}) > 0 \) and \( q(\elem{w}) < 0 \). Then \( \beta \) is neither positive semidefinite nor negative semidefinite, so \( n_- > 0 \) by (b) and \( n_+ > 0 \) by (d). \( (\impby) \) If \( n_+ > 0 \) and \( n_- > 0 \), some \( d_i > 0 \) and some \( d_j < 0 \), and the basis vectors \( \elem{v}_i, \elem{v}_j \) are the required \( \elem{u}, \elem{w} \). This proves the theorem.
 :::
 
 So the five words sort the \( \tfrac12(n+1)(n+2) \) congruence classes of @cor-real-symmetric-classification into named families, and every one of them is decided by counting signs. Two of these five verdicts were already settled in Chapter 13 by other means, and it is worth putting the tests side by side.
@@ -79,7 +79,7 @@ Let \( \beta \) be a symmetric bilinear form on an \( n \)-dimensional real vect
 :::
 
 ::: {.proof}
-(a) By @def-form-matrix and @thm-form-matrix-determines, \( q(\v) = \x\tp\A\x \) where \( \x = \coord{\v}{\cB} \), and \( \v \ne \0 \) exactly when \( \x \ne \0 \). So \( \beta \) is positive definite exactly when \( \A \succ 0 \), and the two stated tests are @thm-pd-characterizations (b) and (d), the second being Sylvester's criterion.
+(a) By @def-form-matrix and @thm-form-matrix-determines, \( q(\elem{v}) = \cvec{x}\tp\A\cvec{x} \) where \( \cvec{x} = \coord{\elem{v}}{\cB} \), and \( \elem{v} \ne \elem{0} \) exactly when \( \cvec{x} \ne \cvec{0} \). So \( \beta \) is positive definite exactly when \( \A \succ 0 \), and the two stated tests are @thm-pd-characterizations (b) and (d), the second being Sylvester's criterion.
 
 (b) Apply (a) to \( -\beta \), whose matrix is \( -\A \). The eigenvalues of \( -\A \) are the negatives of those of \( \A \), and \( (-\A)_k = -\A_k \) has \( \det(-\A_k) = (-1)^k\det\A_k \), since scaling each of the \( k \) rows by \( -1 \) multiplies the determinant by \( -1 \) once per row (@thm-det-row-operations (b)). This proves the proposition.
 :::
@@ -101,87 +101,87 @@ Here is the use. A differentiable function \( f \colon \nR^n \to \nR \) is const
 ::: {#def-hessian}
 [Hessian]
 
-Let \( f \) be a real-valued function on an open set \( U \subseteq \nR^n \), twice continuously differentiable on \( U \), and let \( \a \in U \). The **Hessian** of \( f \) at \( \a \) is the matrix
+Let \( f \) be a real-valued function on an open set \( U \subseteq \nR^n \), twice continuously differentiable on \( U \), and let \( \cvec{a} \in U \). The **Hessian** of \( f \) at \( \cvec{a} \) is the matrix
 \[
-\H_f(\a) \in M_n(\nR), \qquad
-\bigl(\H_f(\a)\bigr)_{ij} = \frac{\pd^2 f}{\pd x_i\,\pd x_j}(\a) .
+\H_f(\cvec{a}) \in M_n(\nR), \qquad
+\bigl(\H_f(\cvec{a})\bigr)_{ij} = \frac{\pd^2 f}{\pd x_i\,\pd x_j}(\cvec{a}) .
 \]
-A point \( \a \in U \) with \( \nabla f(\a) = \0 \) is a **critical point** of \( f \).
+A point \( \cvec{a} \in U \) with \( \nabla f(\cvec{a}) = \cvec{0} \) is a **critical point** of \( f \).
 :::
 
-Two facts about \( \H_f(\a) \) are needed, and neither is linear algebra. They are exactly the analysis this book imports, so we set them out as assumptions rather than let them pass unnoticed. Let \( f \) be twice continuously differentiable on an open \( U \subseteq \nR^n \) and let \( \a \in U \).
+Two facts about \( \H_f(\cvec{a}) \) are needed, and neither is linear algebra. They are exactly the analysis this book imports, so we set them out as assumptions rather than let them pass unnoticed. Let \( f \) be twice continuously differentiable on an open \( U \subseteq \nR^n \) and let \( \cvec{a} \in U \).
 
 ::: {.enumerate options="label=(A\arabic*)"}
-1. *(Symmetry of the second derivatives.)* The mixed partial derivatives satisfy \( \pd^2f/\pd x_i\pd x_j = \pd^2f/\pd x_j\pd x_i \) on \( U \), so \( \H_f(\a) \) is a **symmetric** matrix.
-2. *(Taylor's theorem with a second-order remainder.)* For every \( \h \) small enough that \( \a + \h \in U \),
+1. *(Symmetry of the second derivatives.)* The mixed partial derivatives satisfy \( \pd^2f/\pd x_i\pd x_j = \pd^2f/\pd x_j\pd x_i \) on \( U \), so \( \H_f(\cvec{a}) \) is a **symmetric** matrix.
+2. *(Taylor's theorem with a second-order remainder.)* For every \( \cvec{h} \) small enough that \( \cvec{a} + \cvec{h} \in U \),
 \[
-f(\a + \h) = f(\a) + \nabla f(\a)\cdot\h + \tfrac12\,\h\tp\H_f(\a)\h + r(\h),
+f(\cvec{a} + \cvec{h}) = f(\cvec{a}) + \nabla f(\cvec{a})\cdot\cvec{h} + \tfrac12\,\cvec{h}\tp\H_f(\cvec{a})\cvec{h} + r(\cvec{h}),
 \]
-where the remainder satisfies \( r(\h)/\norm{\h}^2 \to 0 \) as \( \h \to \0 \).
+where the remainder satisfies \( r(\cvec{h})/\norm{\cvec{h}}^2 \to 0 \) as \( \cvec{h} \to \cvec{0} \).
 :::
 
 These are two standard theorems of multivariable calculus. This book proves neither. They are quoted so that the theorem below has hypotheses to stand on, and Chapter 18 quotes them again for its second-derivative test of convexity, exactly as the theorem of Abel and Ruffini was quoted in Chapter 11. Everything after them is linear algebra.
 
-By (A1) the Hessian is a real symmetric matrix, so it has an inertia, and by @thm-definiteness-by-signature that inertia decides the definiteness of the quadratic form \( \h \mapsto \h\tp\H_f(\a)\h \). One small lemma converts definiteness into a quantitative bound, and it is the only place where a real number is needed rather than a sign.
+By (A1) the Hessian is a real symmetric matrix, so it has an inertia, and by @thm-definiteness-by-signature that inertia decides the definiteness of the quadratic form \( \cvec{h} \mapsto \cvec{h}\tp\H_f(\cvec{a})\cvec{h} \). One small lemma converts definiteness into a quantitative bound, and it is the only place where a real number is needed rather than a sign.
 
 ::: {#lem-definite-form-bounded-below}
 [A Positive Definite Form Is Bounded Below by a Multiple of the Norm Squared]
 
 Let \( \A \in M_n(\nR) \) be symmetric and positive definite, and let \( \lambda \) be its smallest eigenvalue. Then \( \lambda > 0 \) and
 \[
-\x\tp\A\x \ \ge\ \lambda\norm{\x}^2 \qquad \text{for every } \x \in \nR^n .
+\cvec{x}\tp\A\cvec{x} \ \ge\ \lambda\norm{\cvec{x}}^2 \qquad \text{for every } \cvec{x} \in \nR^n .
 \]
 :::
 
 ::: {.proof}
-By @cor-spectral-real-matrix there are an orthogonal \( \Q \in \Orth(n) \) and a diagonal \( \D = \diag(\lambda_1, \dots, \lambda_n) \) listing the eigenvalues of \( \A \) with \( \A = \Q\D\Q\tp \). By @thm-pd-characterizations (b) every \( \lambda_i > 0 \), so \( \lambda = \min_i \lambda_i > 0 \). Put \( \y = \Q\tp\x \). Then
+By @cor-spectral-real-matrix there are an orthogonal \( \Q \in \Orth(n) \) and a diagonal \( \D = \diag(\lambda_1, \dots, \lambda_n) \) listing the eigenvalues of \( \A \) with \( \A = \Q\D\Q\tp \). By @thm-pd-characterizations (b) every \( \lambda_i > 0 \), so \( \lambda = \min_i \lambda_i > 0 \). Put \( \cvec{y} = \Q\tp\cvec{x} \). Then
 \[
-\x\tp\A\x = \y\tp\D\y = \sum_{i=1}^n \lambda_i y_i^2 \ \ge\ \lambda\sum_{i=1}^n y_i^2 = \lambda\norm{\y}^2 ,
+\cvec{x}\tp\A\cvec{x} = \cvec{y}\tp\D\cvec{y} = \sum_{i=1}^n \lambda_i y_i^2 \ \ge\ \lambda\sum_{i=1}^n y_i^2 = \lambda\norm{\cvec{y}}^2 ,
 \]
-using \( \lambda_i \ge \lambda \) and \( y_i^2 \ge 0 \) termwise. Finally \( \Q\Q\tp = \I \), so \( \norm{\y}^2 = \x\tp\Q\Q\tp\x = \norm{\x}^2 \). This proves the lemma.
+using \( \lambda_i \ge \lambda \) and \( y_i^2 \ge 0 \) termwise. Finally \( \Q\Q\tp = \I \), so \( \norm{\cvec{y}}^2 = \cvec{x}\tp\Q\Q\tp\cvec{x} = \norm{\cvec{x}}^2 \). This proves the lemma.
 :::
 
 ::: {#thm-second-derivative-test}
 [The Second-Derivative Test]
 
-Let \( f \) be a real-valued function, twice continuously differentiable on an open set \( U \subseteq \nR^n \), let \( \a \in U \) be a critical point of \( f \), and let \( (n_+, n_-, n_0) \) be the inertia of \( \H_f(\a) \). Then:
+Let \( f \) be a real-valued function, twice continuously differentiable on an open set \( U \subseteq \nR^n \), let \( \cvec{a} \in U \) be a critical point of \( f \), and let \( (n_+, n_-, n_0) \) be the inertia of \( \H_f(\cvec{a}) \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. if \( \H_f(\a) \) is positive definite, that is \( (n_+, n_-, n_0) = (n, 0, 0) \), then \( \a \) is a strict local minimum of \( f \);
-2. if \( \H_f(\a) \) is negative definite, that is \( (n_+, n_-, n_0) = (0, n, 0) \), then \( \a \) is a strict local maximum of \( f \);
-3. if \( \H_f(\a) \) is indefinite, that is \( n_+ > 0 \) and \( n_- > 0 \), then \( \a \) is neither a local minimum nor a local maximum: every neighborhood of \( \a \) contains points where \( f > f(\a) \) and points where \( f < f(\a) \). Such an \( \a \) is a **saddle point**.
+1. if \( \H_f(\cvec{a}) \) is positive definite, that is \( (n_+, n_-, n_0) = (n, 0, 0) \), then \( \cvec{a} \) is a strict local minimum of \( f \);
+2. if \( \H_f(\cvec{a}) \) is negative definite, that is \( (n_+, n_-, n_0) = (0, n, 0) \), then \( \cvec{a} \) is a strict local maximum of \( f \);
+3. if \( \H_f(\cvec{a}) \) is indefinite, that is \( n_+ > 0 \) and \( n_- > 0 \), then \( \cvec{a} \) is neither a local minimum nor a local maximum: every neighborhood of \( \cvec{a} \) contains points where \( f > f(\cvec{a}) \) and points where \( f < f(\cvec{a}) \). Such an \( \cvec{a} \) is a **saddle point**.
 :::
 
-If \( n_0 > 0 \) and \( \a \) is not covered by (a)–(c), the test gives no information.
+If \( n_0 > 0 \) and \( \cvec{a} \) is not covered by (a)–(c), the test gives no information.
 :::
 
 ::: {.idea}
-Taylor says \( f(\a+\h) - f(\a) \) is \( \tfrac12 q(\h) \) plus a remainder that is smaller than \( \norm{\h}^2 \) near \( \0 \), where \( q(\h) = \h\tp\H_f(\a)\h \). For (a) the quadratic term is at least \( \tfrac12\lambda\norm{\h}^2 \) by @lem-definite-form-bounded-below, which beats a remainder eventually smaller than \( \tfrac14\lambda\norm{\h}^2 \); so the difference is positive. For (c) there is no bound in every direction, and none is needed: walk along a single line \( \h = t\u \) where \( q(\u) > 0 \), and the whole thing is \( t^2 \) times something tending to \( \tfrac12q(\u) > 0 \). One direction up, one direction down, and no extremum.
+Taylor says \( f(\cvec{a}+\cvec{h}) - f(\cvec{a}) \) is \( \tfrac12 q(\cvec{h}) \) plus a remainder that is smaller than \( \norm{\cvec{h}}^2 \) near \( \cvec{0} \), where \( q(\cvec{h}) = \cvec{h}\tp\H_f(\cvec{a})\cvec{h} \). For (a) the quadratic term is at least \( \tfrac12\lambda\norm{\cvec{h}}^2 \) by @lem-definite-form-bounded-below, which beats a remainder eventually smaller than \( \tfrac14\lambda\norm{\cvec{h}}^2 \); so the difference is positive. For (c) there is no bound in every direction, and none is needed: walk along a single line \( \cvec{h} = t\cvec{u} \) where \( q(\cvec{u}) > 0 \), and the whole thing is \( t^2 \) times something tending to \( \tfrac12q(\cvec{u}) > 0 \). One direction up, one direction down, and no extremum.
 :::
 
 ::: {.proof}
-Write \( \H = \H_f(\a) \) and \( q(\h) = \h\tp\H\h \). Since \( \a \) is critical, \( \nabla f(\a) = \0 \), so (A2) reads
+Write \( \H = \H_f(\cvec{a}) \) and \( q(\cvec{h}) = \cvec{h}\tp\H\cvec{h} \). Since \( \cvec{a} \) is critical, \( \nabla f(\cvec{a}) = \cvec{0} \), so (A2) reads
 \[
-f(\a+\h) - f(\a) = \tfrac12 q(\h) + r(\h),
-\qquad \frac{r(\h)}{\norm{\h}^2} \to 0 .
+f(\cvec{a}+\cvec{h}) - f(\cvec{a}) = \tfrac12 q(\cvec{h}) + r(\cvec{h}),
+\qquad \frac{r(\cvec{h})}{\norm{\cvec{h}}^2} \to 0 .
 \tag{$\ast$}
 \]
 
-(a) Let \( \lambda > 0 \) be the smallest eigenvalue of \( \H \), so that \( q(\h) \ge \lambda\norm{\h}^2 \) by @lem-definite-form-bounded-below. Since \( r(\h)/\norm{\h}^2 \to 0 \), there is \( \delta > 0 \) with \( \a + \h \in U \) and \( \lvert r(\h)\rvert \le \tfrac14\lambda\norm{\h}^2 \) whenever \( 0 < \norm{\h} < \delta \). For such \( \h \), by \( (\ast) \),
+(a) Let \( \lambda > 0 \) be the smallest eigenvalue of \( \H \), so that \( q(\cvec{h}) \ge \lambda\norm{\cvec{h}}^2 \) by @lem-definite-form-bounded-below. Since \( r(\cvec{h})/\norm{\cvec{h}}^2 \to 0 \), there is \( \delta > 0 \) with \( \cvec{a} + \cvec{h} \in U \) and \( \lvert r(\cvec{h})\rvert \le \tfrac14\lambda\norm{\cvec{h}}^2 \) whenever \( 0 < \norm{\cvec{h}} < \delta \). For such \( \cvec{h} \), by \( (\ast) \),
 \[
-f(\a+\h) - f(\a) \ \ge\ \tfrac12\lambda\norm{\h}^2 - \tfrac14\lambda\norm{\h}^2
-= \tfrac14\lambda\norm{\h}^2 > 0 .
+f(\cvec{a}+\cvec{h}) - f(\cvec{a}) \ \ge\ \tfrac12\lambda\norm{\cvec{h}}^2 - \tfrac14\lambda\norm{\cvec{h}}^2
+= \tfrac14\lambda\norm{\cvec{h}}^2 > 0 .
 \]
-So \( f(\a + \h) > f(\a) \) for every \( \h \ne \0 \) with \( \norm{\h} < \delta \), which is what "strict local minimum" says.
+So \( f(\cvec{a} + \cvec{h}) > f(\cvec{a}) \) for every \( \cvec{h} \ne \cvec{0} \) with \( \norm{\cvec{h}} < \delta \), which is what "strict local minimum" says.
 
-(b) The Hessian of \( -f \) at \( \a \) is \( -\H \), whose inertia is \( (n, 0, 0) \) because that of \( \H \) is \( (0, n, 0) \); so \( -\H \) is positive definite by @thm-definiteness-by-signature (a). Part (a) applied to \( -f \) makes \( \a \) a strict local minimum of \( -f \), that is a strict local maximum of \( f \).
+(b) The Hessian of \( -f \) at \( \cvec{a} \) is \( -\H \), whose inertia is \( (n, 0, 0) \) because that of \( \H \) is \( (0, n, 0) \); so \( -\H \) is positive definite by @thm-definiteness-by-signature (a). Part (a) applied to \( -f \) makes \( \cvec{a} \) a strict local minimum of \( -f \), that is a strict local maximum of \( f \).
 
-(c) By @thm-definiteness-by-signature (e) there are \( \u, \w \in \nR^n \) with \( q(\u) > 0 \) and \( q(\w) < 0 \); both are non-zero, since \( q(\0) = 0 \). Fix \( t \ne 0 \) small and put \( \h = t\u \). Then \( q(t\u) = t^2q(\u) \), so \( (\ast) \) gives
+(c) By @thm-definiteness-by-signature (e) there are \( \cvec{u}, \cvec{w} \in \nR^n \) with \( q(\cvec{u}) > 0 \) and \( q(\cvec{w}) < 0 \); both are non-zero, since \( q(\cvec{0}) = 0 \). Fix \( t \ne 0 \) small and put \( \cvec{h} = t\cvec{u} \). Then \( q(t\cvec{u}) = t^2q(\cvec{u}) \), so \( (\ast) \) gives
 \[
-\frac{f(\a + t\u) - f(\a)}{t^2}
-= \tfrac12 q(\u) + \frac{r(t\u)}{t^2} .
+\frac{f(\cvec{a} + t\cvec{u}) - f(\cvec{a})}{t^2}
+= \tfrac12 q(\cvec{u}) + \frac{r(t\cvec{u})}{t^2} .
 \]
-Now \( r(t\u)/t^2 = \norm{\u}^2\cdot r(t\u)/\norm{t\u}^2 \to 0 \) as \( t \to 0 \), because \( \norm{t\u} \to 0 \) and \( \norm{\u}^2 \) is a constant. So for all small enough \( t \ne 0 \) the right-hand side is at least \( \tfrac14q(\u) > 0 \), and hence \( f(\a + t\u) > f(\a) \). The same computation with \( \w \) in place of \( \u \) gives \( f(\a + t\w) < f(\a) \) for all small enough \( t \ne 0 \). Every neighborhood of \( \a \) contains points of both kinds, so \( \a \) is neither a local minimum nor a local maximum. This proves the theorem.
+Now \( r(t\cvec{u})/t^2 = \norm{\cvec{u}}^2\cdot r(t\cvec{u})/\norm{t\cvec{u}}^2 \to 0 \) as \( t \to 0 \), because \( \norm{t\cvec{u}} \to 0 \) and \( \norm{\cvec{u}}^2 \) is a constant. So for all small enough \( t \ne 0 \) the right-hand side is at least \( \tfrac14q(\cvec{u}) > 0 \), and hence \( f(\cvec{a} + t\cvec{u}) > f(\cvec{a}) \). The same computation with \( \cvec{w} \) in place of \( \cvec{u} \) gives \( f(\cvec{a} + t\cvec{w}) < f(\cvec{a}) \) for all small enough \( t \ne 0 \). Every neighborhood of \( \cvec{a} \) contains points of both kinds, so \( \cvec{a} \) is neither a local minimum nor a local maximum. This proves the theorem.
 :::
 
 Cases (a)–(c) exhaust the non-degenerate ones: if \( n_0 = 0 \) then \( n_+ + n_- = n \), so either \( n_+ = n \), or \( n_- = n \), or both are positive. What is left undecided is exactly \( n_0 > 0 \), and there the test is silent because it has to be.
@@ -212,7 +212,7 @@ The three functions
 \[
 g_1 = x^2 + y^4, \qquad g_2 = x^2 - y^4, \qquad g_3 = x^2
 \]
-all have \( \nabla g_i(0,0) = \0 \) and the same Hessian at the origin. What is that Hessian, and what happens at the origin in each case?
+all have \( \nabla g_i(0,0) = \cvec{0} \) and the same Hessian at the origin. What is that Hessian, and what happens at the origin in each case?
 :::
 
 ::: {.solution}
@@ -220,7 +220,7 @@ Every second derivative of \( y^4 \) vanishes at \( y = 0 \), so all three have
 \[
 \H_{g_i}(0,0) = \begin{pmatrix} 2 & 0 \\ 0 & 0\end{pmatrix},
 \]
-with inertia \( (1, 0, 1) \): positive semidefinite, not definite, not indefinite. The test is silent, and it must be, because the three answers differ. For \( g_1 \) the origin is a strict local minimum, since \( x^2 + y^4 > 0 \) away from \( \0 \). For \( g_2 \) it is a saddle: \( g_2(t,0) = t^2 > 0 \) and \( g_2(0,t) = -t^4 < 0 \) for \( t \ne 0 \). For \( g_3 \) it is a minimum but not a strict one, since \( g_3 \) vanishes along the whole \( y \)-axis. The quadratic term decided nothing here; the quartic term decided everything.
+with inertia \( (1, 0, 1) \): positive semidefinite, not definite, not indefinite. The test is silent, and it must be, because the three answers differ. For \( g_1 \) the origin is a strict local minimum, since \( x^2 + y^4 > 0 \) away from \( \cvec{0} \). For \( g_2 \) it is a saddle: \( g_2(t,0) = t^2 > 0 \) and \( g_2(0,t) = -t^4 < 0 \) for \( t \ne 0 \). For \( g_3 \) it is a minimum but not a strict one, since \( g_3 \) vanishes along the whole \( y \)-axis. The quadratic term decided nothing here; the quartic term decided everything.
 :::
 
 ::: {.warning}
@@ -244,11 +244,11 @@ with inertia \( (1, 0, 1) \): positive semidefinite, not definite, not indefinit
 :::
 
 ::: {.solution}
-(a) \( \beta \) is indefinite if there exist \( \u \) and \( \w \) in \( V \) with \( q(\u) > 0 \) and \( q(\w) < 0 \), where \( q(\v) = \beta(\v,\v) \).
+(a) \( \beta \) is indefinite if there exist \( \elem{u} \) and \( \elem{w} \) in \( V \) with \( q(\elem{u}) > 0 \) and \( q(\elem{w}) < 0 \), where \( q(\elem{v}) = \beta(\elem{v},\elem{v}) \).
 
 (b) Negative semidefinite \( \eqv n_+ = 0 \); positive definite \( \eqv (n_+, n_-, n_0) = (n, 0, 0) \), equivalently \( n_+ = n \). Both are @thm-definiteness-by-signature.
 
-(c) Incorrect. The form \( q(x_1,x_2) = -x_1^2 \) has inertia \( (0,1,1) \); it is not positive semidefinite, since \( q(\e_1) = -1 \), and not indefinite, since \( q \) is never positive. Failing (b) of @def-definiteness-of-a-form means only \( n_- > 0 \); being indefinite needs \( n_+ > 0 \) as well.
+(c) Incorrect. The form \( q(x_1,x_2) = -x_1^2 \) has inertia \( (0,1,1) \); it is not positive semidefinite, since \( q(\cvec{e}_1) = -1 \), and not indefinite, since \( q \) is never positive. Failing (b) of @def-definiteness-of-a-form means only \( n_- > 0 \); being indefinite needs \( n_+ > 0 \) as well.
 
 (d) Symmetry of the mixed second partial derivatives, which makes the Hessian symmetric so that it has an inertia at all; and Taylor's theorem with a second-order remainder, which is the identity \( (\ast) \) that every part of the proof manipulates.
 
@@ -295,7 +295,7 @@ At \( (0,0) \) it is \( \begin{psmallmatrix} 0 & -4 \\ -4 & 0\end{psmallmatrix} 
 ::: {#exr-definiteness-and-second-derivatives-c1}
 [C1: The signature measures positive subspaces]
 
-Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of dimension \( n \), with inertia \( (n_+, n_-, n_0) \). Call a subspace \( U \subseteq V \) **positive** if \( q(\v) > 0 \) for every non-zero \( \v \in U \).
+Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of dimension \( n \), with inertia \( (n_+, n_-, n_0) \). Call a subspace \( U \subseteq V \) **positive** if \( q(\elem{v}) > 0 \) for every non-zero \( \elem{v} \in U \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( V \) has a positive subspace of dimension \( n_+ \).
@@ -305,11 +305,11 @@ Let \( \beta \) be a symmetric bilinear form on a real vector space \( V \) of d
 :::
 
 ::: {.solution}
-Fix an orthogonal basis \( \cB = (\v_1, \dots, \v_n) \) for \( \beta \), ordered so that \( d_i = q(\v_i) > 0 \) for \( i \le n_+ \), then negative, then zero.
+Fix an orthogonal basis \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) for \( \beta \), ordered so that \( d_i = q(\elem{v}_i) > 0 \) for \( i \le n_+ \), then negative, then zero.
 
-(a) Put \( U = \Span(\v_1, \dots, \v_{n_+}) \). For a non-zero \( \v = \sum_{i \le n_+} c_i\v_i \), @eq-diagonal-quadratic-form gives \( q(\v) = \sum_{i\le n_+} d_ic_i^2 > 0 \), since every \( d_i > 0 \) and some \( c_i \ne 0 \). So \( U \) is positive of dimension \( n_+ \).
+(a) Put \( U = \Span(\elem{v}_1, \dots, \elem{v}_{n_+}) \). For a non-zero \( \elem{v} = \sum_{i \le n_+} c_i\elem{v}_i \), @eq-diagonal-quadratic-form gives \( q(\elem{v}) = \sum_{i\le n_+} d_ic_i^2 > 0 \), since every \( d_i > 0 \) and some \( c_i \ne 0 \). So \( U \) is positive of dimension \( n_+ \).
 
-(b) Put \( U' = \Span(\v_{n_++1}, \dots, \v_n) \), of dimension \( n - n_+ \). For \( \v \in U' \), @eq-diagonal-quadratic-form gives \( q(\v) = \sum_{i > n_+} d_ic_i^2 \le 0 \), every \( d_i \) there being \( \le 0 \). Let \( W \) be any positive subspace. Then \( W \cap U' = \{\0\} \), since a non-zero vector in the intersection would have \( q > 0 \) and \( q \le 0 \). By the dimension formula (@thm-dimension-formula-subspace-dim),
+(b) Put \( U' = \Span(\elem{v}_{n_++1}, \dots, \elem{v}_n) \), of dimension \( n - n_+ \). For \( \elem{v} \in U' \), @eq-diagonal-quadratic-form gives \( q(\elem{v}) = \sum_{i > n_+} d_ic_i^2 \le 0 \), every \( d_i \) there being \( \le 0 \). Let \( W \) be any positive subspace. Then \( W \cap U' = \{\elem{0}\} \), since a non-zero vector in the intersection would have \( q > 0 \) and \( q \le 0 \). By the dimension formula (@thm-dimension-formula-subspace-dim),
 \[
 \dim W + (n - n_+) = \dim(W + U') \le n ,
 \]
@@ -324,16 +324,16 @@ so \( \dim W \le n_+ \).
 Let \( f(x,y,z) = x^2 - y^2 - z^2 + xyz \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Verify that the origin is a critical point and compute \( \H_f(\0) \) and its determinant.
-2. Classify the origin, and explain why the sign of \( \det \H_f(\0) \) alone would have been useless.
-3. Prove that no twice continuously differentiable \( g \colon \nR^3 \to \nR \) has a strict local maximum at a critical point \( \0 \) with \( \det\H_g(\0) > 0 \), and give a \( g \colon \nR^2 \to \nR \) that does. Which feature of the dimension is responsible?
+1. Verify that the origin is a critical point and compute \( \H_f(\cvec{0}) \) and its determinant.
+2. Classify the origin, and explain why the sign of \( \det \H_f(\cvec{0}) \) alone would have been useless.
+3. Prove that no twice continuously differentiable \( g \colon \nR^3 \to \nR \) has a strict local maximum at a critical point \( \cvec{0} \) with \( \det\H_g(\cvec{0}) > 0 \), and give a \( g \colon \nR^2 \to \nR \) that does. Which feature of the dimension is responsible?
 :::
 :::
 
 ::: {.solution}
-(a) \( f_x = 2x + yz \), \( f_y = -2y + xz \), \( f_z = -2z + xy \), all zero at \( \0 \). The second derivatives at \( \0 \) are \( f_{xx} = 2 \), \( f_{yy} = f_{zz} = -2 \), and \( f_{xy} = z \), \( f_{xz} = y \), \( f_{yz} = x \), all zero at \( \0 \). So \( \H_f(\0) = \diag(2,-2,-2) \), with \( \det = 8 > 0 \).
+(a) \( f_x = 2x + yz \), \( f_y = -2y + xz \), \( f_z = -2z + xy \), all zero at \( \cvec{0} \). The second derivatives at \( \cvec{0} \) are \( f_{xx} = 2 \), \( f_{yy} = f_{zz} = -2 \), and \( f_{xy} = z \), \( f_{xz} = y \), \( f_{yz} = x \), all zero at \( \cvec{0} \). So \( \H_f(\cvec{0}) = \diag(2,-2,-2) \), with \( \det = 8 > 0 \).
 
-(b) The inertia is \( (1,2,0) \), so the Hessian is indefinite and \( \0 \) is a saddle point by @thm-second-derivative-test (c). The determinant is the product of the eigenvalues (@cor-det-product-eigenvalues-again) and therefore records only the parity of \( n_- \); here \( \det > 0 \) says \( n_- \) is even, which is equally true of the negative definite \( \diag(-2,-2,-2) \) and of the positive definite \( \I_3 \). It cannot distinguish them.
+(b) The inertia is \( (1,2,0) \), so the Hessian is indefinite and \( \cvec{0} \) is a saddle point by @thm-second-derivative-test (c). The determinant is the product of the eigenvalues (@cor-det-product-eigenvalues-again) and therefore records only the parity of \( n_- \); here \( \det > 0 \) says \( n_- \) is even, which is equally true of the negative definite \( \diag(-2,-2,-2) \) and of the positive definite \( \I_3 \). It cannot distinguish them.
 
-(c) Suppose \( \0 \) is a local maximum of \( g \) and write \( q(\h) = \h\tp\H_g(\0)\h \). If \( q(\u) > 0 \) for some \( \u \), the computation in the proof of @thm-second-derivative-test (c) gives \( g(t\u) > g(\0) \) for all small \( t \ne 0 \), contradicting the maximum. So \( q(\u) \le 0 \) for every \( \u \), that is \( \H_g(\0) \) is negative semidefinite and \( n_+ = 0 \) by @thm-definiteness-by-signature (d). If moreover \( \det \H_g(\0) > 0 \) then \( 0 \) is not an eigenvalue, so \( n_0 = 0 \) and the inertia is \( (0,3,0) \). But then \( \det\H_g(\0) = \lambda_1\lambda_2\lambda_3 \) is a product of three negative numbers, hence negative — a contradiction. On \( \nR^2 \) there is no obstruction: \( g(x,y) = -x^2 - y^2 \) has \( \H_g(\0) = -2\I_2 \), determinant \( 4 > 0 \), and a strict local maximum at \( \0 \). The responsible feature is the parity of the dimension: the determinant is the product of \( n \) eigenvalues, so a negative definite Hessian has \( \det \) of sign \( (-1)^n \).
+(c) Suppose \( \cvec{0} \) is a local maximum of \( g \) and write \( q(\cvec{h}) = \cvec{h}\tp\H_g(\cvec{0})\cvec{h} \). If \( q(\cvec{u}) > 0 \) for some \( \cvec{u} \), the computation in the proof of @thm-second-derivative-test (c) gives \( g(t\cvec{u}) > g(\cvec{0}) \) for all small \( t \ne 0 \), contradicting the maximum. So \( q(\cvec{u}) \le 0 \) for every \( \cvec{u} \), that is \( \H_g(\cvec{0}) \) is negative semidefinite and \( n_+ = 0 \) by @thm-definiteness-by-signature (d). If moreover \( \det \H_g(\cvec{0}) > 0 \) then \( 0 \) is not an eigenvalue, so \( n_0 = 0 \) and the inertia is \( (0,3,0) \). But then \( \det\H_g(\cvec{0}) = \lambda_1\lambda_2\lambda_3 \) is a product of three negative numbers, hence negative — a contradiction. On \( \nR^2 \) there is no obstruction: \( g(x,y) = -x^2 - y^2 \) has \( \H_g(\cvec{0}) = -2\I_2 \), determinant \( 4 > 0 \), and a strict local maximum at \( \cvec{0} \). The responsible feature is the parity of the dimension: the determinant is the product of \( n \) eigenvalues, so a negative definite Hessian has \( \det \) of sign \( (-1)^n \).
 :::
