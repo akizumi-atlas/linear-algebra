@@ -67,29 +67,29 @@ Let \( n \ge 2 \) and \( \A \in M_n(F) \), with cofactors \( C_{ij} \).
 ::: {.idea}
 The plan for (a):
 
-① Write column \( j \) as \( \sum_i a_{ij}\e_i \) and use linearity in column \( j \). This leaves \( n \) determinants, the \( i \)-th with column \( j \) replaced by \( \e_i \).
+① Write column \( j \) as \( \sum_i a_{ij}\cvec{e}_i \) and use linearity in column \( j \). This leaves \( n \) determinants, the \( i \)-th with column \( j \) replaced by \( \cvec{e}_i \).
 
 ② In such a determinant, move the lone \( 1 \) to the top-left corner. To keep the other rows and columns in their original order, use **adjacent** swaps: \( j - 1 \) column swaps and \( i - 1 \) row swaps, costing \( (-1)^{(i-1)+(j-1)} = (-1)^{i+j} \).
 
-③ A matrix whose first column is \( \e_1 \) has the same determinant as its lower-right \( (n-1) \times (n-1) \) block: only permutations fixing \( 1 \) contribute to the Leibniz formula. After ②, that block is exactly the matrix defining \( M_{ij} \).
+③ A matrix whose first column is \( \cvec{e}_1 \) has the same determinant as its lower-right \( (n-1) \times (n-1) \) block: only permutations fixing \( 1 \) contribute to the Leibniz formula. After ②, that block is exactly the matrix defining \( M_{ij} \).
 
 Part (b) is part (a) for the transpose.
 :::
 
 ::: {.proof}
-(a) Fix \( j \). For \( i \in \{1, \dots, n\} \), let \( \B^{(i)} \) be the matrix obtained from \( \A \) by replacing column \( j \) with \( \e_i \).
+(a) Fix \( j \). For \( i \in \{1, \dots, n\} \), let \( \B^{(i)} \) be the matrix obtained from \( \A \) by replacing column \( j \) with \( \cvec{e}_i \).
 
 ::: {.claim}
 \( \det \B^{(i)} = C_{ij} \).
 
 ::: {.proof}
-Write \( \B = \B^{(i)} \), with columns \( \b_1, \dots, \b_n \), so \( \b_j = \e_i \) and \( \b_k \) is the \( k \)-th column of \( \A \) for \( k \ne j \).
+Write \( \B = \B^{(i)} \), with columns \( \cvec{b}_1, \dots, \cvec{b}_n \), so \( \cvec{b}_j = \cvec{e}_i \) and \( \cvec{b}_k \) is the \( k \)-th column of \( \A \) for \( k \ne j \).
 
-*Moving the column.* Swap columns \( j - 1 \) and \( j \), then columns \( j - 2 \) and \( j - 1 \), and so on, ending with columns \( 1 \) and \( 2 \). After these \( j - 1 \) adjacent swaps the columns are \( \b_j, \b_1, \dots, \b_{j-1}, \b_{j+1}, \dots, \b_n \): the column \( \b_j \) is first and the others are in their original order. Call this matrix \( \B_1 \). By @thm-det-row-operations (d), each swap multiplies the determinant by \( -1 \), so \( \det \B_1 = (-1)^{j-1} \det \B \).
+*Moving the column.* Swap columns \( j - 1 \) and \( j \), then columns \( j - 2 \) and \( j - 1 \), and so on, ending with columns \( 1 \) and \( 2 \). After these \( j - 1 \) adjacent swaps the columns are \( \cvec{b}_j, \cvec{b}_1, \dots, \cvec{b}_{j-1}, \cvec{b}_{j+1}, \dots, \cvec{b}_n \): the column \( \cvec{b}_j \) is first and the others are in their original order. Call this matrix \( \B_1 \). By @thm-det-row-operations (d), each swap multiplies the determinant by \( -1 \), so \( \det \B_1 = (-1)^{j-1} \det \B \).
 
 *Moving the row.* In the same way, move row \( i \) of \( \B_1 \) to the top by \( i - 1 \) adjacent row swaps, keeping the other rows in their original order. Call the result \( \B_2 \). By @thm-det-row-operations (a), \( \det \B_2 = (-1)^{i-1} \det \B_1 \).
 
-*The shape of \( \B_2 \).* The first column of \( \B_1 \) is \( \e_i \), and moving row \( i \) to the top turns it into \( \e_1 \). For \( p, q \ge 2 \), the \( (p, q) \)-entry of \( \B_2 \) comes from the rows of \( \A \) other than \( i \) and the columns of \( \A \) other than \( j \), both in their original order. So the lower-right \( (n-1) \times (n-1) \) block of \( \B_2 \) is the matrix \( \A' \) obtained from \( \A \) by deleting row \( i \) and column \( j \). Writing \( b'_{pq} \) for the entries of \( \B_2 \), we have \( b'_{11} = 1 \), \( b'_{p1} = 0 \) for \( p \ge 2 \), and \( b'_{pq} = a'_{p-1, q-1} \) for \( p, q \ge 2 \).
+*The shape of \( \B_2 \).* The first column of \( \B_1 \) is \( \cvec{e}_i \), and moving row \( i \) to the top turns it into \( \cvec{e}_1 \). For \( p, q \ge 2 \), the \( (p, q) \)-entry of \( \B_2 \) comes from the rows of \( \A \) other than \( i \) and the columns of \( \A \) other than \( j \), both in their original order. So the lower-right \( (n-1) \times (n-1) \) block of \( \B_2 \) is the matrix \( \A' \) obtained from \( \A \) by deleting row \( i \) and column \( j \). Writing \( b'_{pq} \) for the entries of \( \B_2 \), we have \( b'_{11} = 1 \), \( b'_{p1} = 0 \) for \( p \ge 2 \), and \( b'_{pq} = a'_{p-1, q-1} \) for \( p, q \ge 2 \).
 
 *The block determinant.* In the Leibniz formula for \( \det \B_2 \), the factor \( b'_{\sigma(1)1} \) is \( 0 \) unless \( \sigma(1) = 1 \). Let \( G = \{\sigma \in S_n : \sigma(1) = 1\} \). For \( \sigma \in G \), define \( \rho \in S_{n-1} \) by \( \rho(k) = \sigma(k+1) - 1 \); this is a bijection of \( \{1, \dots, n-1\} \), because \( \sigma \) maps \( \{2, \dots, n\} \) bijectively onto itself. The map \( \sigma \mapsto \rho \) is a bijection \( G \to S_{n-1} \), with inverse \( \rho \mapsto \sigma \), \( \sigma(1) = 1 \), \( \sigma(k+1) = \rho(k) + 1 \). An inversion of \( \sigma \) (@def-inversion) is a pair \( p < q \) with \( \sigma(p) > \sigma(q) \); it never has \( p = 1 \), since \( \sigma(1) = 1 \) is smallest, and for \( p, q \ge 2 \) it is exactly an inversion \( (p - 1, q - 1) \) of \( \rho \). So \( \sgn(\sigma) = \sgn(\rho) \) by @def-sign-permutation. Therefore
 \[
@@ -100,7 +100,7 @@ Combining, \( \det \B = (-1)^{j-1}(-1)^{i-1} \det \B_2 = (-1)^{i+j} M_{ij} = C_{
 :::
 :::
 
-Now the \( j \)-th column of \( \A \) is \( \sum_{i=1}^{n} a_{ij}\e_i \), and the other columns of \( \A \) and of each \( \B^{(i)} \) agree. By linearity of \( \det \) in column \( j \) (@thm-leibniz-formula-alternating) and the claim,
+Now the \( j \)-th column of \( \A \) is \( \sum_{i=1}^{n} a_{ij}\cvec{e}_i \), and the other columns of \( \A \) and of each \( \B^{(i)} \) agree. By linearity of \( \det \) in column \( j \) (@thm-leibniz-formula-alternating) and the claim,
 \[
 \det \A = \sum_{i=1}^{n} a_{ij} \det \B^{(i)} = \sum_{i=1}^{n} a_{ij} C_{ij} .
 \]
@@ -258,30 +258,30 @@ Deleting row \( i \) and column \( i \) from \( c\I_n \) leaves \( c\I_{n-1} \),
 
 ## Cramer's rule
 
-For an invertible \( \A \), the system \( \A\x = \b \) has exactly one solution. The adjugate expresses it in closed form, and the closed form has a direct proof by linearity that shows where it comes from. For \( k \in \{1, \dots, n\} \), write \( \A_k(\b) \) for the matrix obtained from \( \A \) by replacing column \( k \) with \( \b \).
+For an invertible \( \A \), the system \( \A\cvec{x} = \cvec{b} \) has exactly one solution. The adjugate expresses it in closed form, and the closed form has a direct proof by linearity that shows where it comes from. For \( k \in \{1, \dots, n\} \), write \( \A_k(\cvec{b}) \) for the matrix obtained from \( \A \) by replacing column \( k \) with \( \cvec{b} \).
 
 ::: {#thm-cramers-rule}
 [Cramer's Rule]
 
-Let \( \A \in M_n(F) \) be invertible and \( \b \in F^n \). The unique solution \( \x \) of \( \A\x = \b \) is given by
+Let \( \A \in M_n(F) \) be invertible and \( \cvec{b} \in F^n \). The unique solution \( \cvec{x} \) of \( \A\cvec{x} = \cvec{b} \) is given by
 \[
-x_k = \frac{\det \A_k(\b)}{\det \A}, \qquad k = 1, \dots, n .
+x_k = \frac{\det \A_k(\cvec{b})}{\det \A}, \qquad k = 1, \dots, n .
 \]
 :::
 
 ::: {.idea}
-If \( \A\x = \b \), then \( \b = x_1\a_1 + \dots + x_n\a_n \). Put this combination into column \( k \) and expand by linearity. Every term except the \( k \)-th has the column \( \a_j \) twice, so it vanishes, and what remains is \( x_k \det \A \).
+If \( \A\cvec{x} = \cvec{b} \), then \( \cvec{b} = x_1\cvec{a}_1 + \dots + x_n\cvec{a}_n \). Put this combination into column \( k \) and expand by linearity. Every term except the \( k \)-th has the column \( \cvec{a}_j \) twice, so it vanishes, and what remains is \( x_k \det \A \).
 :::
 
 ::: {.proof}
-By @thm-inverse-matrix-properties (7), \( \A\x = \b \) has exactly one solution \( \x \). By @thm-matrix-times-vector-columns, \( \b = \sum_{j=1}^{n} x_j \a_j \), where \( \a_j \) is the \( j \)-th column of \( \A \). Since \( \det \) is linear in column \( k \) (@thm-leibniz-formula-alternating),
+By @thm-inverse-matrix-properties (7), \( \A\cvec{x} = \cvec{b} \) has exactly one solution \( \cvec{x} \). By @thm-matrix-times-vector-columns, \( \cvec{b} = \sum_{j=1}^{n} x_j \cvec{a}_j \), where \( \cvec{a}_j \) is the \( j \)-th column of \( \A \). Since \( \det \) is linear in column \( k \) (@thm-leibniz-formula-alternating),
 \[
-\det \A_k(\b) = \sum_{j=1}^{n} x_j \det \A_k(\a_j) .
+\det \A_k(\cvec{b}) = \sum_{j=1}^{n} x_j \det \A_k(\cvec{a}_j) .
 \]
-For \( j \ne k \), the matrix \( \A_k(\a_j) \) has the column \( \a_j \) in positions \( j \) and \( k \), so its determinant is \( 0 \). For \( j = k \), \( \A_k(\a_k) = \A \). Hence \( \det \A_k(\b) = x_k \det \A \). Since \( \A \) is invertible, \( \det \A \ne 0 \) by @thm-det-nonzero-iff-invertible, and dividing gives the formula.
+For \( j \ne k \), the matrix \( \A_k(\cvec{a}_j) \) has the column \( \cvec{a}_j \) in positions \( j \) and \( k \), so its determinant is \( 0 \). For \( j = k \), \( \A_k(\cvec{a}_k) = \A \). Hence \( \det \A_k(\cvec{b}) = x_k \det \A \). Since \( \A \) is invertible, \( \det \A \ne 0 \) by @thm-det-nonzero-iff-invertible, and dividing gives the formula.
 :::
 
-Alternatively, \( \x = \A^{-1}\b = (\det \A)^{-1} \adj \A\, \b \) by @cor-inverse-formula, and the \( k \)-th entry of \( \adj \A\, \b \) is \( \sum_j C_{jk} b_j \), which is the expansion of \( \det \A_k(\b) \) along column \( k \) (@thm-laplace-expansion (a)); the cofactors along column \( k \) of \( \A_k(\b) \) and of \( \A \) agree, because computing them deletes column \( k \).
+Alternatively, \( \cvec{x} = \A^{-1}\cvec{b} = (\det \A)^{-1} \adj \A\, \cvec{b} \) by @cor-inverse-formula, and the \( k \)-th entry of \( \adj \A\, \cvec{b} \) is \( \sum_j C_{jk} b_j \), which is the expansion of \( \det \A_k(\cvec{b}) \) along column \( k \) (@thm-laplace-expansion (a)); the cofactors along column \( k \) of \( \A_k(\cvec{b}) \) and of \( \A \) agree, because computing them deletes column \( k \).
 
 For example, the system \( 2x + y = 5 \), \( 7x + 4y = 18 \) has coefficient matrix of determinant \( 8 - 7 = 1 \), so
 \[
@@ -290,7 +290,7 @@ x = \det \begin{pmatrix} 5 & 1 \\ 18 & 4 \end{pmatrix} = 2, \qquad y = \det \beg
 and indeed \( 2 \cdot 2 + 1 = 5 \) and \( 7 \cdot 2 + 4 = 18 \).
 
 ::: {.warning}
-**Cramer's rule is a theoretical tool, not an algorithm.** It needs \( n + 1 \) determinants of size \( n \). Evaluated by the Leibniz formula this is about \( (n+1)! \) products; even with each determinant computed by elimination it costs about \( n^4/3 \) operations, while Gaussian elimination solves the system once in about \( n^3/3 \). For \( n = 20 \), term-by-term Leibniz evaluation at \( 10^9 \) multiplications per second would take tens of thousands of years. Use Cramer's rule to understand **how** the solution depends on \( \A \) and \( \b \), and elimination to find it.
+**Cramer's rule is a theoretical tool, not an algorithm.** It needs \( n + 1 \) determinants of size \( n \). Evaluated by the Leibniz formula this is about \( (n+1)! \) products; even with each determinant computed by elimination it costs about \( n^4/3 \) operations, while Gaussian elimination solves the system once in about \( n^3/3 \). For \( n = 20 \), term-by-term Leibniz evaluation at \( 10^9 \) multiplications per second would take tens of thousands of years. Use Cramer's rule to understand **how** the solution depends on \( \A \) and \( \cvec{b} \), and elimination to find it.
 :::
 
 ## Integer matrices
@@ -327,7 +327,7 @@ For example, \( \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix} \) has determinant 
 1. Define the \( (i, j) \)-minor, the \( (i, j) \)-cofactor and the adjugate of \( \A \in M_n(F) \), \( n \ge 2 \).
 2. What are the signs \( (-1)^{i+j} \) of the cofactors in positions \( (2, 3) \) and \( (4, 4) \)?
 3. True or false: \( \adj \A \) is defined only when \( \A \) is invertible. Justify your answer.
-4. True or false: Cramer's rule (@thm-cramers-rule) gives the solutions of every square linear system \( \A\x = \b \). Justify your answer.
+4. True or false: Cramer's rule (@thm-cramers-rule) gives the solutions of every square linear system \( \A\cvec{x} = \cvec{b} \). Justify your answer.
 5. In the proof of @thm-adjugate-identity, which matrix is expanded to show that \( \sum_j a_{ij}C_{kj} = 0 \) for \( i \ne k \), and why is its determinant \( 0 \)?
 6. True or false: if \( \A \) has integer entries and \( \det \A = 2 \), then \( \A^{-1} \) has integer entries. Justify your answer.
 :::
@@ -338,7 +338,7 @@ For example, \( \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix} \) has determinant 
 1. \( M_{ij} \) is the determinant of the \( (n-1) \times (n-1) \) matrix obtained by deleting row \( i \) and column \( j \); \( C_{ij} = (-1)^{i+j}M_{ij} \); \( \adj \A \) is the matrix with \( (i, j) \)-entry \( C_{ji} \) (@def-minor-cofactor, @def-adjugate).
 2. \( (-1)^{5} = -1 \) and \( (-1)^{8} = 1 \).
 3. False. It is defined for every square matrix; for instance \( \adj \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} \), although the matrix is singular.
-4. False. It requires \( \det \A \ne 0 \). For \( \A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \) and \( \b = (1, 1) \), the system has infinitely many solutions, and the formula would divide by \( 0 \).
+4. False. It requires \( \det \A \ne 0 \). For \( \A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \) and \( \cvec{b} = (1, 1) \), the system has infinitely many solutions, and the formula would divide by \( 0 \).
 5. The matrix \( \tilde \A \) obtained from \( \A \) by replacing row \( k \) with row \( i \), expanded along row \( k \). It has two equal rows, \( i \) and \( k \), so its determinant is \( 0 \).
 6. False. By @cor-integer-inverse, an integer inverse forces \( \det \A = \pm 1 \). For instance \( \diag(2, 1) \) has inverse \( \diag(\frac12, 1) \).
 :::
@@ -384,14 +384,14 @@ over \( \nR \). Check your answer by substitution.
 :::
 
 ::: {.solution}
-The coefficient matrix is the matrix \( \A \) of @exr-cofactor-expansion-b1, with \( \det \A = 12 \ne 0 \), and \( \b = (-3, 5, 3) \). Expanding each \( \A_k(\b) \) along its first row,
+The coefficient matrix is the matrix \( \A \) of @exr-cofactor-expansion-b1, with \( \det \A = 12 \ne 0 \), and \( \cvec{b} = (-3, 5, 3) \). Expanding each \( \A_k(\cvec{b}) \) along its first row,
 \[
 \begin{aligned}
-\det \A_1(\b) &= \det \begin{pmatrix} -3 & 2 & -1 \\ 5 & 1 & 3 \\ 3 & 1 & 1 \end{pmatrix} \\
+\det \A_1(\cvec{b}) &= \det \begin{pmatrix} -3 & 2 & -1 \\ 5 & 1 & 3 \\ 3 & 1 & 1 \end{pmatrix} \\
 &= -3(1 - 3) - 2(5 - 9) - 1(5 - 3) = 6 + 8 - 2 = 12, \\
-\det \A_2(\b) &= \det \begin{pmatrix} 1 & -3 & -1 \\ 0 & 5 & 3 \\ 2 & 3 & 1 \end{pmatrix} \\
+\det \A_2(\cvec{b}) &= \det \begin{pmatrix} 1 & -3 & -1 \\ 0 & 5 & 3 \\ 2 & 3 & 1 \end{pmatrix} \\
 &= 1(5 - 9) + 3(0 - 6) - 1(0 - 10) = -4 - 18 + 10 = -12, \\
-\det \A_3(\b) &= \det \begin{pmatrix} 1 & 2 & -3 \\ 0 & 1 & 5 \\ 2 & 1 & 3 \end{pmatrix} \\
+\det \A_3(\cvec{b}) &= \det \begin{pmatrix} 1 & 2 & -3 \\ 0 & 1 & 5 \\ 2 & 1 & 3 \end{pmatrix} \\
 &= 1(3 - 5) - 2(0 - 10) - 3(0 - 2) = -2 + 20 + 6 = 24 .
 \end{aligned}
 \]
@@ -456,7 +456,7 @@ Let \( n \ge 2 \) and \( \A \in M_n(F) \). Prove that
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
 1. If \( \rank \A = n \), then \( \A \) is invertible by @thm-invertible-tfae-det, so \( \det \A \ne 0 \) and \( \adj \A = (\det \A) \A^{-1} \) by @cor-inverse-formula. This is invertible, since \( \A^{-1} \) is and \( \det \A \ne 0 \) (@thm-inverse-matrix-properties), so \( \rank(\adj \A) = n \).
-2. Fix \( i, j \), and let \( \A' \) be \( \A \) with row \( i \) and column \( j \) deleted. The \( n - 1 \) columns of \( \A \) other than column \( j \) lie in \( \col(\A) \), of dimension \( \rank \A \le n - 2 \), so they are linearly dependent by @thm-size-bounds: \( \sum_{k \ne j} c_k \a_k = \0 \) with the \( c_k \) not all zero. Deleting the \( i \)-th entry of every vector preserves this relation, so the columns of \( \A' \) are dependent. By @thm-invertible-tfae, \( \A' \) is not invertible, and \( M_{ij} = \det \A' = 0 \) by @thm-det-nonzero-iff-invertible. Hence \( \adj \A = 0 \) and \( \rank(\adj \A) = 0 \).
+2. Fix \( i, j \), and let \( \A' \) be \( \A \) with row \( i \) and column \( j \) deleted. The \( n - 1 \) columns of \( \A \) other than column \( j \) lie in \( \col(\A) \), of dimension \( \rank \A \le n - 2 \), so they are linearly dependent by @thm-size-bounds: \( \sum_{k \ne j} c_k \cvec{a}_k = \cvec{0} \) with the \( c_k \) not all zero. Deleting the \( i \)-th entry of every vector preserves this relation, so the columns of \( \A' \) are dependent. By @thm-invertible-tfae, \( \A' \) is not invertible, and \( M_{ij} = \det \A' = 0 \) by @thm-det-nonzero-iff-invertible. Hence \( \adj \A = 0 \) and \( \rank(\adj \A) = 0 \).
 3. Since \( \rank \A < n \), \( \det \A = 0 \) by @thm-invertible-tfae-det, so \( \A \adj \A = 0 \) by @thm-adjugate-identity. By @thm-three-views-of-product, \( \A \) kills each column of \( \adj \A \), so \( \col(\adj \A) \subseteq \nul(\A) \). By @thm-rank-nullity-matrix, \( \dim \nul(\A) = n - (n - 1) = 1 \). Hence \( \rank(\adj \A) \le 1 \).
 4. By @thm-basis-column-space, the pivot columns of \( \A \) form a basis of \( \col(\A) \); there are \( n - 1 \) of them, so exactly one column index \( j \) is not a pivot column. Let \( \A_0 \in M_{n \times (n-1)}(F) \) consist of the other \( n - 1 \) columns. They are independent, so \( \rank \A_0 = n - 1 \), and \( \dim \row(\A_0) = n - 1 \) by @thm-row-rank-equals-column-rank. The \( n \) rows of \( \A_0 \) span \( \row(\A_0) \), so by @thm-sift some \( n - 1 \) of them are independent; since \( n - 1 \) independent vectors in a space of dimension \( n - 1 \) form a basis, sifting leaves out exactly one row, say row \( i \). Deleting row \( i \) from \( \A_0 \) gives an \( (n-1) \times (n-1) \) matrix \( \A' \) with independent rows, so \( \det \A' \ne 0 \) by @thm-invertible-tfae-det. But \( \A' \) is \( \A \) with row \( i \) and column \( j \) deleted, so \( M_{ij} \ne 0 \), hence \( C_{ij} \ne 0 \) and \( \adj \A \ne 0 \). With (c), \( \rank(\adj \A) = 1 \).
 :::

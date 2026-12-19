@@ -25,15 +25,15 @@ Let \( \A \in M_n(F) \) and let \( \B \) be obtained from \( \A \) by one operat
 :::
 
 ::: {.proof}
-By @thm-det-transpose, \( \det \) is an alternating \( n \)-linear function of the rows \( \r_1, \dots, \r_n \) of \( \A \). We write \( \det(\r_1, \dots, \r_n) \) for it in this proof.
+By @thm-det-transpose, \( \det \) is an alternating \( n \)-linear function of the rows \( \cvec{r}_1, \dots, \cvec{r}_n \) of \( \A \). We write \( \det(\cvec{r}_1, \dots, \cvec{r}_n) \) for it in this proof.
 
 (b) This is linearity in row \( i \).
 
 (c) By linearity in row \( i \),
 \[
 \begin{aligned}
-\det \B &= \det(\dots, \r_i + c\r_j, \dots, \r_j, \dots) \\
-&= \det(\dots, \r_i, \dots, \r_j, \dots) + c \det(\dots, \r_j, \dots, \r_j, \dots),
+\det \B &= \det(\dots, \cvec{r}_i + c\cvec{r}_j, \dots, \cvec{r}_j, \dots) \\
+&= \det(\dots, \cvec{r}_i, \dots, \cvec{r}_j, \dots) + c \det(\dots, \cvec{r}_j, \dots, \cvec{r}_j, \dots),
 \end{aligned}
 \]
 where the displayed arguments sit in positions \( i \) and \( j \). The last determinant has two equal rows, so it is \( 0 \). Hence \( \det \B = \det \A \).
@@ -105,12 +105,12 @@ Each \( \det \E_m \) is \( -1 \), \( 1 \), or some \( c \ne 0 \), since a scalin
 By @lem-square-rref-identity-or-zero-row, either \( \R = \I_n \), and then \( \det \R = 1 \ne 0 \); or the last row of \( \R \) is zero. In the second case, scaling that row by \( 0 \) leaves \( \R \) unchanged, so \( \det \R = 0 \cdot \det \R = 0 \) by @thm-det-row-operations (b). Hence \( \det \A \ne 0 \) if and only if \( \R = \I_n \), which by @thm-invertible-tfae holds if and only if \( \A \) is invertible.
 :::
 
-This is the promised addition to the list of equivalent conditions. We collect it with the conditions from Chapter 2 about the map \( T_{\A} \colon \x \mapsto \A\x \) (@thm-invertible-operator-tfae), and with two conditions about rows that the determinant makes easy.
+This is the promised addition to the list of equivalent conditions. We collect it with the conditions from Chapter 2 about the map \( T_{\A} \colon \cvec{x} \mapsto \A\cvec{x} \) (@thm-invertible-operator-tfae), and with two conditions about rows that the determinant makes easy.
 
 ::: {#thm-invertible-tfae-det}
 [Invertible Matrix Theorem, with Determinants]
 
-Let \( \A \in M_n(F) \) and \( T_{\A} \colon F^n \to F^n \), \( \x \mapsto \A\x \). The following are equivalent, and each is equivalent to each of the eight conditions of @thm-invertible-tfae.
+Let \( \A \in M_n(F) \) and \( T_{\A} \colon F^n \to F^n \), \( \cvec{x} \mapsto \A\cvec{x} \). The following are equivalent, and each is equivalent to each of the eight conditions of @thm-invertible-tfae.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A \) is invertible.
@@ -128,7 +128,7 @@ Item (a) is item (a) of @thm-invertible-tfae, so it suffices to connect each new
 
 **(a) \( \eqv \) (g).** This is @thm-det-nonzero-iff-invertible.
 
-**(a) \( \eqv \) (b).** By @thm-invertible-operator-tfae ((b) \( \eqv \) (c)) with \( V = F^n \), \( T_{\A} \) is injective if and only if \( \ker T_{\A} = \{\x : \A\x = \0\} \) is \( \{\0\} \). That is item (b) of @thm-invertible-tfae.
+**(a) \( \eqv \) (b).** By @thm-invertible-operator-tfae ((b) \( \eqv \) (c)) with \( V = F^n \), \( T_{\A} \) is injective if and only if \( \ker T_{\A} = \{\cvec{x} : \A\cvec{x} = \cvec{0}\} \) is \( \{\cvec{0}\} \). That is item (b) of @thm-invertible-tfae.
 
 **(b) \( \eqv \) (c).** This is @thm-invertible-operator-tfae ((b) \( \eqv \) (d)), since \( F^n \) is finite-dimensional.
 
@@ -136,7 +136,7 @@ Item (a) is item (a) of @thm-invertible-tfae, so it suffices to connect each new
 
 **(a) \( \eqv \) (e).** By @thm-det-transpose, \( \det \A\tp = \det \A \). Applying (a) \( \eqv \) (g) to \( \A \) and to \( \A\tp \), both "\( \A \) invertible" and "\( \A\tp \) invertible" are equivalent to \( \det \A \ne 0 \).
 
-**(e) \( \eqv \) (f).** Let \( \r_1, \dots, \r_n \) be the rows of \( \A \). The columns of \( \A\tp \) are \( \r_1\tp, \dots, \r_n\tp \). By @thm-transpose-properties, \( c_1\r_1 + \dots + c_n\r_n = \0 \) if and only if \( c_1\r_1\tp + \dots + c_n\r_n\tp = \0 \), so the rows of \( \A \) are independent exactly when the columns of \( \A\tp \) are. By @thm-invertible-tfae ((a) \( \eqv \) (f)) applied to \( \A\tp \), this holds exactly when \( \A\tp \) is invertible. This proves the theorem.
+**(e) \( \eqv \) (f).** Let \( \cvec{r}_1, \dots, \cvec{r}_n \) be the rows of \( \A \). The columns of \( \A\tp \) are \( \cvec{r}_1\tp, \dots, \cvec{r}_n\tp \). By @thm-transpose-properties, \( c_1\cvec{r}_1 + \dots + c_n\cvec{r}_n = \cvec{0} \) if and only if \( c_1\cvec{r}_1\tp + \dots + c_n\cvec{r}_n\tp = \cvec{0} \), so the rows of \( \A \) are independent exactly when the columns of \( \A\tp \) are. By @thm-invertible-tfae ((a) \( \eqv \) (f)) applied to \( \A\tp \), this holds exactly when \( \A\tp \) is invertible. This proves the theorem.
 :::
 
 The determinant is now one more item on the menu, and for the right problems it is the best one. For a concrete matrix with a parameter, one polynomial in the parameter decides invertibility at once. For an abstract matrix, such as \( \A + \I \) when \( \A^k = 0 \), the determinant is usually hopeless, and the kernel is the item to try first.
@@ -163,21 +163,21 @@ For all \( \A, \B \in M_n(F) \),
 :::
 
 ::: {.idea}
-Fix \( \A \). The \( j \)-th column of \( \A\B \) is \( \A\b_j \), so \( g(\b_1, \dots, \b_n) = \det(\A\b_1, \dots, \A\b_n) \) is \( \det(\A\B) \) viewed as a function of the columns of \( \B \). It inherits linearity in each \( \b_j \) from \( \det \) and from matrix multiplication, and equal columns \( \b_p = \b_q \) give equal columns \( \A\b_p = \A\b_q \). So \( g \) is an alternating form, hence a multiple of \( \det \), and the multiple is \( g(\e_1, \dots, \e_n) = \det \A \).
+Fix \( \A \). The \( j \)-th column of \( \A\B \) is \( \A\cvec{b}_j \), so \( g(\cvec{b}_1, \dots, \cvec{b}_n) = \det(\A\cvec{b}_1, \dots, \A\cvec{b}_n) \) is \( \det(\A\B) \) viewed as a function of the columns of \( \B \). It inherits linearity in each \( \cvec{b}_j \) from \( \det \) and from matrix multiplication, and equal columns \( \cvec{b}_p = \cvec{b}_q \) give equal columns \( \A\cvec{b}_p = \A\cvec{b}_q \). So \( g \) is an alternating form, hence a multiple of \( \det \), and the multiple is \( g(\cvec{e}_1, \dots, \cvec{e}_n) = \det \A \).
 :::
 
 ::: {.proof}
 Fix \( \A \in M_n(F) \), and define \( g \colon F^n \times \dots \times F^n \to F \) by
 \[
-g(\b_1, \dots, \b_n) = \det(\A\b_1, \dots, \A\b_n).
+g(\cvec{b}_1, \dots, \cvec{b}_n) = \det(\A\cvec{b}_1, \dots, \A\cvec{b}_n).
 \]
-By @thm-three-views-of-product (columns), if \( \B \) has columns \( \b_1, \dots, \b_n \), then \( \A\B \) has columns \( \A\b_1, \dots, \A\b_n \), so \( g(\b_1, \dots, \b_n) = \det(\A\B) \).
+By @thm-three-views-of-product (columns), if \( \B \) has columns \( \cvec{b}_1, \dots, \cvec{b}_n \), then \( \A\B \) has columns \( \A\cvec{b}_1, \dots, \A\cvec{b}_n \), so \( g(\cvec{b}_1, \dots, \cvec{b}_n) = \det(\A\B) \).
 
-*\( g \) is \( n \)-linear.* Fix \( k \) and all \( \b_j \) with \( j \ne k \). The map \( \b_k \mapsto \A\b_k \) is linear by @thm-matrix-multiplication-properties, and \( \det \) is linear in its \( k \)-th argument by @thm-leibniz-formula-alternating. A composite of linear maps is linear, so \( g \) is linear in \( \b_k \).
+*\( g \) is \( n \)-linear.* Fix \( k \) and all \( \cvec{b}_j \) with \( j \ne k \). The map \( \cvec{b}_k \mapsto \A\cvec{b}_k \) is linear by @thm-matrix-multiplication-properties, and \( \det \) is linear in its \( k \)-th argument by @thm-leibniz-formula-alternating. A composite of linear maps is linear, so \( g \) is linear in \( \cvec{b}_k \).
 
-*\( g \) is alternating.* If \( \b_p = \b_q \) with \( p \ne q \), then \( \A\b_p = \A\b_q \), so \( g(\b_1, \dots, \b_n) = 0 \) since \( \det \) is alternating.
+*\( g \) is alternating.* If \( \cvec{b}_p = \cvec{b}_q \) with \( p \ne q \), then \( \A\cvec{b}_p = \A\cvec{b}_q \), so \( g(\cvec{b}_1, \dots, \cvec{b}_n) = 0 \) since \( \det \) is alternating.
 
-By @cor-alternating-forms-one-dimensional, \( g(\b_1, \dots, \b_n) = g(\e_1, \dots, \e_n) \det(\b_1, \dots, \b_n) \). Finally \( \A\e_j \) is the \( j \)-th column of \( \A \) (@thm-matrix-times-vector-columns), so \( g(\e_1, \dots, \e_n) = \det \A \). Hence \( \det(\A\B) = \det \A \det \B \).
+By @cor-alternating-forms-one-dimensional, \( g(\cvec{b}_1, \dots, \cvec{b}_n) = g(\cvec{e}_1, \dots, \cvec{e}_n) \det(\cvec{b}_1, \dots, \cvec{b}_n) \). Finally \( \A\cvec{e}_j \) is the \( j \)-th column of \( \A \) (@thm-matrix-times-vector-columns), so \( g(\cvec{e}_1, \dots, \cvec{e}_n) = \det \A \). Hence \( \det(\A\B) = \det \A \det \B \).
 :::
 
 ::: {.remark}
@@ -254,10 +254,10 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge
 \[
 \det T \coloneqq \det \mtx{T}{\cB}{\cB},
 \]
-where \( \cB \) is **any** basis of \( V \). For \( V = \{\0\} \) we set \( \det T = 1 \).
+where \( \cB \) is **any** basis of \( V \). For \( V = \{\elem{0}\} \) we set \( \det T = 1 \).
 :::
 
-**Well-definedness.** If \( \cB \) and \( \cC \) are bases of \( V \), then \( \mtx{T}{\cC}{\cC} = \P^{-1}\mtx{T}{\cB}{\cB}\P \) with \( \P = \mtx{\id}{\cC}{\cB} \) invertible, by @thm-change-of-basis-maps and @thm-similar-iff-same-operator (a). By @cor-det-similarity-invariant the two determinants agree. The convention for \( V = \{\0\} \) is the empty product, and it keeps the next theorem true in that case.
+**Well-definedness.** If \( \cB \) and \( \cC \) are bases of \( V \), then \( \mtx{T}{\cC}{\cC} = \P^{-1}\mtx{T}{\cB}{\cB}\P \) with \( \P = \mtx{\id}{\cC}{\cB} \) invertible, by @thm-change-of-basis-maps and @thm-similar-iff-same-operator (a). By @cor-det-similarity-invariant the two determinants agree. The convention for \( V = \{\elem{0}\} \) is the empty product, and it keeps the next theorem true in that case.
 
 **Examples.**
 
@@ -278,7 +278,7 @@ and \( T \) is invertible if and only if \( \det T \ne 0 \).
 :::
 
 ::: {.proof}
-If \( V = \{\0\} \), all determinants are \( 1 \) and the only operator is \( \id_V \), which is invertible. Otherwise fix a basis \( \cB \) of \( V \). By @thm-matrix-of-composition, \( \mtx{ST}{\cB}{\cB} = \mtx{S}{\cB}{\cB}\mtx{T}{\cB}{\cB} \), so \( \det(ST) = \det S \det T \) by @thm-det-multiplicative. Next \( \mtx{\id_V}{\cB}{\cB} = \I_n \), of determinant \( 1 \). Finally, by @thm-rank-map-equals-rank-matrix (b), \( T \) is invertible if and only if \( \mtx{T}{\cB}{\cB} \) is, which by @thm-det-nonzero-iff-invertible holds if and only if \( \det T = \det \mtx{T}{\cB}{\cB} \ne 0 \).
+If \( V = \{\elem{0}\} \), all determinants are \( 1 \) and the only operator is \( \id_V \), which is invertible. Otherwise fix a basis \( \cB \) of \( V \). By @thm-matrix-of-composition, \( \mtx{ST}{\cB}{\cB} = \mtx{S}{\cB}{\cB}\mtx{T}{\cB}{\cB} \), so \( \det(ST) = \det S \det T \) by @thm-det-multiplicative. Next \( \mtx{\id_V}{\cB}{\cB} = \I_n \), of determinant \( 1 \). Finally, by @thm-rank-map-equals-rank-matrix (b), \( T \) is invertible if and only if \( \mtx{T}{\cB}{\cB} \) is, which by @thm-det-nonzero-iff-invertible holds if and only if \( \det T = \det \mtx{T}{\cB}{\cB} \ne 0 \).
 :::
 
 So the determinant is a property of the operator, not of the coordinates. Differentiation on \( \nR[x]_{\le 3} \) is not invertible because its determinant is \( 0 \), whichever basis we compute in. In the section on orientation and volume we will see what the number \( \det T \) measures geometrically.
@@ -432,7 +432,7 @@ Let \( \A \in M_n(F) \), and let \( L_{\A} \colon M_n(F) \to M_n(F) \), \( L_{\A
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. By @thm-three-views-of-product, the \( l \)-th column of \( \A\E_{kl} \) is \( \A\e_k \), the \( k \)-th column of \( \A \), and the other columns are zero. So \( \A\E_{kl} = \sum_{i} a_{ik}\E_{il} \). In \( \cB \), the coordinates of this vector are zero outside the \( l \)-th block of \( n \) positions, and inside that block they are the \( k \)-th column of \( \A \). Hence the columns of \( \mtx{L_{\A}}{\cB}{\cB} \) belonging to the \( l \)-th block are those of \( \A \), placed in the rows of the \( l \)-th block: \( \mtx{L_{\A}}{\cB}{\cB} \) has \( n \) copies of \( \A \) along the diagonal.
+1. By @thm-three-views-of-product, the \( l \)-th column of \( \A\E_{kl} \) is \( \A\cvec{e}_k \), the \( k \)-th column of \( \A \), and the other columns are zero. So \( \A\E_{kl} = \sum_{i} a_{ik}\E_{il} \). In \( \cB \), the coordinates of this vector are zero outside the \( l \)-th block of \( n \) positions, and inside that block they are the \( k \)-th column of \( \A \). Hence the columns of \( \mtx{L_{\A}}{\cB}{\cB} \) belonging to the \( l \)-th block are those of \( \A \), placed in the rows of the \( l \)-th block: \( \mtx{L_{\A}}{\cB}{\cB} \) has \( n \) copies of \( \A \) along the diagonal.
 2. \( L_{\A\B}(\X) = \A\B\X = L_{\A}(L_{\B}(\X)) \) by associativity. Now let \( \E \) be elementary. If \( \E = \I_n + c\E_{ij} \) with \( i \ne j \), then by (a) \( \mtx{L_{\E}}{\cB}{\cB} \) is triangular (upper if \( i < j \), lower if \( i > j \)) with all diagonal entries \( 1 \), so \( \det L_{\E} = 1 = (\det \E)^n \) by @thm-det-triangular and @thm-det-row-operations (e). If \( \E = \D_i(c) \), then \( \mtx{L_{\E}}{\cB}{\cB} \) is diagonal with \( c \) appearing \( n \) times and \( 1 \) elsewhere, so \( \det L_{\E} = c^n = (\det \E)^n \). If \( \E = \P_{ij} \), then \( \mtx{L_{\E}}{\cB}{\cB} \) has exactly one \( 1 \) in each row and column, so it is a permutation matrix \( \P_\sigma \) (@def-permutation-matrix), and \( \sigma \) exchanges the positions of \( \E_{il} \) and \( \E_{jl} \) for each \( l \): \( \sigma \) is a product of \( n \) disjoint transpositions. By @exr-existence-and-uniqueness-b2, @thm-sign-multiplicative and @cor-sign-transposition, \( \det L_{\E} = \sgn(\sigma) = (-1)^n = (\det \E)^n \).
 3. If \( \A \) is invertible, then \( \A = \E_1 \cdots \E_k \) with elementary \( \E_m \) (@thm-invertible-tfae (d)). By (b) and @thm-det-operator-properties,
    \[
@@ -441,7 +441,7 @@ Let \( \A \in M_n(F) \), and let \( L_{\A} \colon M_n(F) \to M_n(F) \), \( L_{\A
    &= (\det \E_1 \cdots \det \E_k)^n = (\det \A)^n ,
    \end{aligned}
    \]
-   where the last step is @thm-det-multiplicative. If \( \A \) is not invertible, there is \( \v \ne \0 \) with \( \A\v = \0 \) (@thm-invertible-tfae (b)). The matrix \( \X = \begin{pmatrix} \v & \0 & \cdots & \0 \end{pmatrix} \) is non-zero and \( \A\X = 0 \), so \( L_{\A} \) is not injective, hence not invertible, and \( \det L_{\A} = 0 \) by @thm-det-operator-properties. Also \( \det \A = 0 \) by @thm-det-nonzero-iff-invertible, so \( (\det \A)^n = 0 \) as \( n \ge 1 \).
+   where the last step is @thm-det-multiplicative. If \( \A \) is not invertible, there is \( \cvec{v} \ne \cvec{0} \) with \( \A\cvec{v} = \cvec{0} \) (@thm-invertible-tfae (b)). The matrix \( \X = \begin{pmatrix} \cvec{v} & \cvec{0} & \cdots & \cvec{0} \end{pmatrix} \) is non-zero and \( \A\X = 0 \), so \( L_{\A} \) is not injective, hence not invertible, and \( \det L_{\A} = 0 \) by @thm-det-operator-properties. Also \( \det \A = 0 \) by @thm-det-nonzero-iff-invertible, so \( (\det \A)^n = 0 \) as \( n \ge 1 \).
 :::
 :::
 

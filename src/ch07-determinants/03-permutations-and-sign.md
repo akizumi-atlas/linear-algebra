@@ -1,6 +1,6 @@
 # Permutations and Sign
 
-An alternating form changes sign when two of its arguments are swapped (@thm-alternating-properties). To compare \( f(\v_3, \v_1, \v_2) \) with \( f(\v_1, \v_2, \v_3) \), we reach one list from the other by swaps and collect a factor \( -1 \) per swap. But the same rearrangement can be reached by different sequences of swaps, and Chapter 0 showed that even their number is not unique. If one route used an even number of swaps and another an odd number, we would get \( f(\v_1, \v_2, \v_3) = -f(\v_1, \v_2, \v_3) \) for every alternating form, which is absurd for signed volume. This section rules that out. It attaches to each permutation a sign defined without any choices, proves that the sign is multiplicative, and deduces that the parity of the number of transpositions is well defined, as Chapter 0 promised.
+An alternating form changes sign when two of its arguments are swapped (@thm-alternating-properties). To compare \( f(\elem{v}_3, \elem{v}_1, \elem{v}_2) \) with \( f(\elem{v}_1, \elem{v}_2, \elem{v}_3) \), we reach one list from the other by swaps and collect a factor \( -1 \) per swap. But the same rearrangement can be reached by different sequences of swaps, and Chapter 0 showed that even their number is not unique. If one route used an even number of swaps and another an odd number, we would get \( f(\elem{v}_1, \elem{v}_2, \elem{v}_3) = -f(\elem{v}_1, \elem{v}_2, \elem{v}_3) \) for every alternating form, which is absurd for signed volume. This section rules that out. It attaches to each permutation a sign defined without any choices, proves that the sign is multiplicative, and deduces that the parity of the number of transpositions is well defined, as Chapter 0 promised.
 
 ## Permutations, recalled
 
@@ -177,9 +177,9 @@ For example, \( A_3 = \{\id, (1\ 2\ 3), (1\ 3\ 2)\} \) by the table above, and \
 
 ## Back to alternating forms
 
-Here is why this section exists. Let \( f \) be an alternating \( 3 \)-linear form and compare \( f(\v_3, \v_1, \v_2) \) with \( f(\v_1, \v_2, \v_3) \). Swapping the first two arguments of \( (\v_3, \v_1, \v_2) \) gives \( (\v_1, \v_3, \v_2) \), and swapping the last two then gives \( (\v_1, \v_2, \v_3) \). By @thm-alternating-properties (a) each swap costs a factor \( -1 \), so \( f(\v_3, \v_1, \v_2) = (-1)^2 f(\v_1, \v_2, \v_3) = f(\v_1, \v_2, \v_3) \). The list \( (\v_3, \v_1, \v_2) \) is \( (\v_{\sigma(1)}, \v_{\sigma(2)}, \v_{\sigma(3)}) \) for \( \sigma = (1\ 3\ 2) \), with bottom row \( 3, 1, 2 \), and the factor \( 1 \) we found is \( \sgn \sigma \).
+Here is why this section exists. Let \( f \) be an alternating \( 3 \)-linear form and compare \( f(\elem{v}_3, \elem{v}_1, \elem{v}_2) \) with \( f(\elem{v}_1, \elem{v}_2, \elem{v}_3) \). Swapping the first two arguments of \( (\elem{v}_3, \elem{v}_1, \elem{v}_2) \) gives \( (\elem{v}_1, \elem{v}_3, \elem{v}_2) \), and swapping the last two then gives \( (\elem{v}_1, \elem{v}_2, \elem{v}_3) \). By @thm-alternating-properties (a) each swap costs a factor \( -1 \), so \( f(\elem{v}_3, \elem{v}_1, \elem{v}_2) = (-1)^2 f(\elem{v}_1, \elem{v}_2, \elem{v}_3) = f(\elem{v}_1, \elem{v}_2, \elem{v}_3) \). The list \( (\elem{v}_3, \elem{v}_1, \elem{v}_2) \) is \( (\elem{v}_{\sigma(1)}, \elem{v}_{\sigma(2)}, \elem{v}_{\sigma(3)}) \) for \( \sigma = (1\ 3\ 2) \), with bottom row \( 3, 1, 2 \), and the factor \( 1 \) we found is \( \sgn \sigma \).
 
-A different sequence of swaps could have been used, possibly a longer one. By @cor-parity-well-defined, every such sequence has an even number of swaps, so every route gives the same factor. In general, the next section proves that \( f(\v_{\sigma(1)}, \dots, \v_{\sigma(k)}) = \sgn \sigma \cdot f(\v_1, \dots, \v_k) \) for every alternating \( k \)-linear form, and uses it to turn each of the \( n! \) surviving terms of the expansion sketched in the first section of this chapter into \( \pm D(\e_1, \dots, \e_n) \). Without the corollary, the factor computed swap by swap could depend on the route, and could not be identified with \( \sgn \sigma \).
+A different sequence of swaps could have been used, possibly a longer one. By @cor-parity-well-defined, every such sequence has an even number of swaps, so every route gives the same factor. In general, the next section proves that \( f(\elem{v}_{\sigma(1)}, \dots, \elem{v}_{\sigma(k)}) = \sgn \sigma \cdot f(\elem{v}_1, \dots, \elem{v}_k) \) for every alternating \( k \)-linear form, and uses it to turn each of the \( n! \) surviving terms of the expansion sketched in the first section of this chapter into \( \pm D(\cvec{e}_1, \dots, \cvec{e}_n) \). Without the corollary, the factor computed swap by swap could depend on the route, and could not be identified with \( \sgn \sigma \).
 
 ## Computing signs in practice
 
@@ -248,7 +248,7 @@ print("k-cycles have sign (-1)^(k-1):", all(sgn(cycle(list(range(k)), 5)) == (-1
 3. True or false: some permutation is a product of \( 5 \) transpositions and also a product of \( 8 \) transpositions. Justify your answer.
 4. What is the kernel of \( \sgn \colon S_n \to \{1, -1\} \)? Is the set of odd permutations a subgroup?
 5. True or false: \( \sgn(\sigma\tau) = \sgn(\tau\sigma) \) for all \( \sigma, \tau \in S_n \), even when \( \sigma\tau \neq \tau\sigma \). Justify your answer.
-6. Let \( f \) be an alternating \( 3 \)-linear form. Express \( f(\v_2, \v_3, \v_1) \) in terms of \( f(\v_1, \v_2, \v_3) \).
+6. Let \( f \) be an alternating \( 3 \)-linear form. Express \( f(\elem{v}_2, \elem{v}_3, \elem{v}_1) \) in terms of \( f(\elem{v}_1, \elem{v}_2, \elem{v}_3) \).
 :::
 ::::
 
@@ -263,7 +263,7 @@ print("k-cycles have sign (-1)^(k-1):", all(sgn(cycle(list(range(k)), 5)) == (-1
 
 (e) True. By @thm-sign-multiplicative both sides equal \( \sgn \sigma \cdot \sgn \tau \), and multiplication of integers is commutative. For example \( (1\ 3)(1\ 2) \neq (1\ 2)(1\ 3) \), but both are \( 3 \)-cycles, with sign \( 1 \).
 
-(f) Swapping the first two arguments of \( (\v_2, \v_3, \v_1) \) gives \( (\v_3, \v_2, \v_1) \), and swapping the first and third then gives \( (\v_1, \v_2, \v_3) \). Each swap costs a factor \( -1 \) by @thm-alternating-properties (a), so \( f(\v_2, \v_3, \v_1) = f(\v_1, \v_2, \v_3) \). This matches the sign of the rearrangement \( \sigma \) with bottom row \( 2, 3, 1 \), namely \( \sigma = (1\ 2\ 3) \), which is even.
+(f) Swapping the first two arguments of \( (\elem{v}_2, \elem{v}_3, \elem{v}_1) \) gives \( (\elem{v}_3, \elem{v}_2, \elem{v}_1) \), and swapping the first and third then gives \( (\elem{v}_1, \elem{v}_2, \elem{v}_3) \). Each swap costs a factor \( -1 \) by @thm-alternating-properties (a), so \( f(\elem{v}_2, \elem{v}_3, \elem{v}_1) = f(\elem{v}_1, \elem{v}_2, \elem{v}_3) \). This matches the sign of the rearrangement \( \sigma \) with bottom row \( 2, 3, 1 \), namely \( \sigma = (1\ 2\ 3) \), which is even.
 :::
 
 ### B. Practice

@@ -76,9 +76,9 @@ Two inequalities. ① A non-zero \( k \times k \) minor on rows \( I \) and colu
 :::
 
 ::: {.proof}
-**Step 1: a non-zero \( k \times k \) minor forces \( \rank \A \ge k \).** Let \( I = \{i_1 < \dots < i_k\} \) and \( J = \{j_1 < \dots < j_k\} \) with \( \det \A_{I,J} \ne 0 \). Write \( \a_1, \dots, \a_n \) for the columns of \( \A \). Suppose \( c_1\a_{j_1} + \dots + c_k\a_{j_k} = \0 \) with \( c_1, \dots, c_k \in F \). Reading only the entries in rows \( i_1, \dots, i_k \) of this vector equation gives \( \sum_{q} c_q\, a_{i_p j_q} = 0 \) for \( p = 1, \dots, k \), that is, \( \A_{I,J}\c = \0 \) with \( \c = (c_1, \dots, c_k) \). By @thm-det-nonzero-iff-invertible, \( \A_{I,J} \) is invertible, so \( \c = \0 \) by @thm-invertible-tfae. Hence \( (\a_{j_1}, \dots, \a_{j_k}) \) is a linearly independent list in \( \col(\A) \), and by @thm-size-bounds (a), \( k \le \dim\col(\A) = \rank \A \).
+**Step 1: a non-zero \( k \times k \) minor forces \( \rank \A \ge k \).** Let \( I = \{i_1 < \dots < i_k\} \) and \( J = \{j_1 < \dots < j_k\} \) with \( \det \A_{I,J} \ne 0 \). Write \( \cvec{a}_1, \dots, \cvec{a}_n \) for the columns of \( \A \). Suppose \( c_1\cvec{a}_{j_1} + \dots + c_k\cvec{a}_{j_k} = \cvec{0} \) with \( c_1, \dots, c_k \in F \). Reading only the entries in rows \( i_1, \dots, i_k \) of this vector equation gives \( \sum_{q} c_q\, a_{i_p j_q} = 0 \) for \( p = 1, \dots, k \), that is, \( \A_{I,J}\cvec{c} = \cvec{0} \) with \( \cvec{c} = (c_1, \dots, c_k) \). By @thm-det-nonzero-iff-invertible, \( \A_{I,J} \) is invertible, so \( \cvec{c} = \cvec{0} \) by @thm-invertible-tfae. Hence \( (\cvec{a}_{j_1}, \dots, \cvec{a}_{j_k}) \) is a linearly independent list in \( \col(\A) \), and by @thm-size-bounds (a), \( k \le \dim\col(\A) = \rank \A \).
 
-**Step 2: \( \A \) has a non-zero \( r \times r \) minor, where \( r = \rank \A \).** Since \( \A \ne 0 \), some column is non-zero, so \( r \ge 1 \). By @thm-basis-column-space (a), the pivot columns \( \a_{j_1}, \dots, \a_{j_r} \) (\( j_1 < \dots < j_r \)) are linearly independent. Let \( J = \{j_1, \dots, j_r\} \) and let \( \A' = \A_{[m],J} \in M_{m \times r}(F) \) be the matrix with these columns. By @thm-independence-spanning-by-rank (a), \( \rank \A' = r \), so by @thm-row-rank-equals-column-rank the row space of \( \A' \) has dimension \( r \). The \( m \) rows of \( \A' \) span its row space, so by @thm-sift some \( r \) of them, in rows \( i_1 < \dots < i_r \), form a basis of it; in particular they are linearly independent. These are exactly the rows of \( \B = \A_{I,J} \in M_r(F) \), where \( I = \{i_1, \dots, i_r\} \). Transposition is a linear bijection from \( 1 \times r \) rows to columns in \( F^r \), so the columns of \( \B\tp \) are linearly independent. By @thm-invertible-tfae, \( \B\tp \) is invertible, so \( \det \B\tp \ne 0 \) by @thm-det-nonzero-iff-invertible, and \( \det \B = \det \B\tp \ne 0 \) by @thm-det-transpose.
+**Step 2: \( \A \) has a non-zero \( r \times r \) minor, where \( r = \rank \A \).** Since \( \A \ne 0 \), some column is non-zero, so \( r \ge 1 \). By @thm-basis-column-space (a), the pivot columns \( \cvec{a}_{j_1}, \dots, \cvec{a}_{j_r} \) (\( j_1 < \dots < j_r \)) are linearly independent. Let \( J = \{j_1, \dots, j_r\} \) and let \( \A' = \A_{[m],J} \in M_{m \times r}(F) \) be the matrix with these columns. By @thm-independence-spanning-by-rank (a), \( \rank \A' = r \), so by @thm-row-rank-equals-column-rank the row space of \( \A' \) has dimension \( r \). The \( m \) rows of \( \A' \) span its row space, so by @thm-sift some \( r \) of them, in rows \( i_1 < \dots < i_r \), form a basis of it; in particular they are linearly independent. These are exactly the rows of \( \B = \A_{I,J} \in M_r(F) \), where \( I = \{i_1, \dots, i_r\} \). Transposition is a linear bijection from \( 1 \times r \) rows to columns in \( F^r \), so the columns of \( \B\tp \) are linearly independent. By @thm-invertible-tfae, \( \B\tp \) is invertible, so \( \det \B\tp \ne 0 \) by @thm-det-nonzero-iff-invertible, and \( \det \B = \det \B\tp \ne 0 \) by @thm-det-transpose.
 
 **Conclusion.** By Step 2 there is a non-zero minor of size \( r \), and by Step 1 there is none of size larger than \( r \). This proves (a). For (b): if \( \rank \A \ge k \), then Step 2 gives a non-zero \( r \times r \) minor with \( r \ge k \), and we still need one of size exactly \( k \). Expanding that \( r \times r \) determinant along any row (@thm-laplace-expansion) writes it as a combination of \( (r-1) \times (r-1) \) minors of the block, each of which is also an \( (r-1) \times (r-1) \) minor of \( \A \); since the determinant is non-zero, one of these minors is non-zero. Repeating \( r - k \) times gives a non-zero \( k \times k \) minor. Conversely, a non-zero \( k \times k \) minor gives \( \rank \A \ge k \) by Step 1. The second equivalence in (b) is the negation of the first.
 :::
@@ -136,23 +136,23 @@ the sum running over all \( m \)-element subsets \( S \) of \( [n] \). In partic
 :::
 
 ::: {.idea}
-Treat \( \det \) as a function of the \( m \) columns of \( \A\B \). Column \( k \) of \( \A\B \) is \( \A\b_k = \sum_j b_{jk}\a_j \), a combination of the columns of \( \A \). Expand by multilinearity in all \( m \) columns at once, exactly as in the uniqueness proof: one term for each way of picking a column \( \a_{\varphi(k)} \) of \( \A \) in slot \( k \). ① Terms that pick the same column twice vanish, because the determinant is alternating. ② The surviving picks use \( m \) **distinct** columns, forming a set \( S \), in some order; putting them in increasing order costs the sign of the reordering (@lem-alternating-permute-arguments). ③ Collecting all orders of the same \( S \) produces a Leibniz sum, which is \( \det \B_{S,[m]} \).
+Treat \( \det \) as a function of the \( m \) columns of \( \A\B \). Column \( k \) of \( \A\B \) is \( \A\cvec{b}_k = \sum_j b_{jk}\cvec{a}_j \), a combination of the columns of \( \A \). Expand by multilinearity in all \( m \) columns at once, exactly as in the uniqueness proof: one term for each way of picking a column \( \cvec{a}_{\varphi(k)} \) of \( \A \) in slot \( k \). ① Terms that pick the same column twice vanish, because the determinant is alternating. ② The surviving picks use \( m \) **distinct** columns, forming a set \( S \), in some order; putting them in increasing order costs the sign of the reordering (@lem-alternating-permute-arguments). ③ Collecting all orders of the same \( S \) produces a Leibniz sum, which is \( \det \B_{S,[m]} \).
 :::
 
 ::: {.proof}
-Write \( \a_1, \dots, \a_n \in F^m \) for the columns of \( \A \) and \( b_{jk} \) for the entries of \( \B \). For \( \x_1, \dots, \x_m \in F^m \), the function \( D(\x_1, \dots, \x_m) = \det(\x_1, \dots, \x_m) \) is an alternating \( m \)-linear form by @thm-leibniz-formula-alternating.
+Write \( \cvec{a}_1, \dots, \cvec{a}_n \in F^m \) for the columns of \( \A \) and \( b_{jk} \) for the entries of \( \B \). For \( \cvec{x}_1, \dots, \cvec{x}_m \in F^m \), the function \( D(\cvec{x}_1, \dots, \cvec{x}_m) = \det(\cvec{x}_1, \dots, \cvec{x}_m) \) is an alternating \( m \)-linear form by @thm-leibniz-formula-alternating.
 
-By @thm-three-views-of-product, column \( k \) of \( \A\B \) is \( \A\b_k = \sum_{j=1}^{n} b_{jk}\a_j \). Expanding \( D \) by linearity in each of its \( m \) arguments in turn,
+By @thm-three-views-of-product, column \( k \) of \( \A\B \) is \( \A\cvec{b}_k = \sum_{j=1}^{n} b_{jk}\cvec{a}_j \). Expanding \( D \) by linearity in each of its \( m \) arguments in turn,
 \[
-\det(\A\B) = D\Big(\sum_{j=1}^{n} b_{j1}\a_j, \dots, \sum_{j=1}^{n} b_{jm}\a_j\Big) = \sum_{\varphi} \Big(\prod_{k=1}^{m} b_{\varphi(k)k}\Big)\, D(\a_{\varphi(1)}, \dots, \a_{\varphi(m)}),
+\det(\A\B) = D\Big(\sum_{j=1}^{n} b_{j1}\cvec{a}_j, \dots, \sum_{j=1}^{n} b_{jm}\cvec{a}_j\Big) = \sum_{\varphi} \Big(\prod_{k=1}^{m} b_{\varphi(k)k}\Big)\, D(\cvec{a}_{\varphi(1)}, \dots, \cvec{a}_{\varphi(m)}),
 \]
 where \( \varphi \) runs over **all** functions \( [m] \to [n] \). If \( \varphi \) is not injective, two arguments of \( D \) are equal and the term is \( 0 \) because \( D \) is alternating (@def-alternating-form). So only injective \( \varphi \) contribute. In particular, if \( m > n \) there is no injective \( \varphi \), and \( \det(\A\B) = 0 \), which proves (a).
 
-An injective \( \varphi \) has an image \( S = \{s_1 < \dots < s_m\} \subseteq [n] \) with \( m \) elements, and then \( \varphi(k) = s_{\pi(k)} \) for exactly one \( \pi \in S_m \). Conversely each pair \( (S, \pi) \) gives an injective \( \varphi \). By @lem-alternating-permute-arguments with \( \v_p = \a_{s_p} \),
+An injective \( \varphi \) has an image \( S = \{s_1 < \dots < s_m\} \subseteq [n] \) with \( m \) elements, and then \( \varphi(k) = s_{\pi(k)} \) for exactly one \( \pi \in S_m \). Conversely each pair \( (S, \pi) \) gives an injective \( \varphi \). By @lem-alternating-permute-arguments with \( \cvec{v}_p = \cvec{a}_{s_p} \),
 \[
-D(\a_{\varphi(1)}, \dots, \a_{\varphi(m)}) = \sgn(\pi)\, D(\a_{s_1}, \dots, \a_{s_m}) = \sgn(\pi)\, \det \A_{[m],S},
+D(\cvec{a}_{\varphi(1)}, \dots, \cvec{a}_{\varphi(m)}) = \sgn(\pi)\, D(\cvec{a}_{s_1}, \dots, \cvec{a}_{s_m}) = \sgn(\pi)\, \det \A_{[m],S},
 \]
-since \( \A_{[m],S} \) has columns \( \a_{s_1}, \dots, \a_{s_m} \). Hence
+since \( \A_{[m],S} \) has columns \( \cvec{a}_{s_1}, \dots, \cvec{a}_{s_m} \). Hence
 \[
 \det(\A\B) = \sum_{|S| = m} \det \A_{[m],S} \sum_{\pi \in S_m} \sgn(\pi) \prod_{k=1}^{m} b_{s_{\pi(k)}k} .
 \]
@@ -196,11 +196,11 @@ The sum is \( 1 - 3 - 18 = -20 \), in agreement.
 :::
 
 ::: {.check}
-Let \( \u, \v \in F^n \) with \( n \ge 2 \). Without computing, what is \( \det(\u\v\tp) \)?
+Let \( \cvec{u}, \cvec{v} \in F^n \) with \( n \ge 2 \). Without computing, what is \( \det(\cvec{u}\cvec{v}\tp) \)?
 :::
 
 ::: {.solution}
-\( \u\v\tp \) is the product of the \( n \times 1 \) matrix \( \u \) and the \( 1 \times n \) matrix \( \v\tp \). Here the product is \( n \times n \) and the middle size is \( 1 < n \), so \( \det(\u\v\tp) = 0 \) by @thm-cauchy-binet (a).
+\( \cvec{u}\cvec{v}\tp \) is the product of the \( n \times 1 \) matrix \( \cvec{u} \) and the \( 1 \times n \) matrix \( \cvec{v}\tp \). Here the product is \( n \times n \) and the middle size is \( 1 < n \), so \( \det(\cvec{u}\cvec{v}\tp) = 0 \) by @thm-cauchy-binet (a).
 :::
 
 ## Sums of squares over the reals
@@ -308,27 +308,27 @@ The sum is \( 2 - 9 + 2 = -5 \), agreeing with (a).
 :::: {#exr-minors-and-rank-b3}
 [B3: The Lagrange identity]
 
-Let \( \a = (a_1, \dots, a_n) \) and \( \b = (b_1, \dots, b_n) \) be vectors in \( \nR^n \), \( n \ge 2 \), and write \( \a \cdot \b = \sum_i a_ib_i \).
+Let \( \cvec{a} = (a_1, \dots, a_n) \) and \( \cvec{b} = (b_1, \dots, b_n) \) be vectors in \( \nR^n \), \( n \ge 2 \), and write \( \cvec{a} \cdot \cvec{b} = \sum_i a_ib_i \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( \M \in M_{2 \times n}(\nR) \) have rows \( \a\tp \) and \( \b\tp \). Compute \( \M\M\tp \).
+1. Let \( \M \in M_{2 \times n}(\nR) \) have rows \( \cvec{a}\tp \) and \( \cvec{b}\tp \). Compute \( \M\M\tp \).
 2. Hence prove the **Lagrange identity**
 \[
-(\a \cdot \a)(\b \cdot \b) - (\a \cdot \b)^2 = \sum_{1 \le i < j \le n} (a_ib_j - a_jb_i)^2 .
+(\cvec{a} \cdot \cvec{a})(\cvec{b} \cdot \cvec{b}) - (\cvec{a} \cdot \cvec{b})^2 = \sum_{1 \le i < j \le n} (a_ib_j - a_jb_i)^2 .
 \]
-3. Check it for \( \a = (1, 2, 3) \) and \( \b = (4, 5, 6) \), and deduce \( (\a \cdot \b)^2 \le (\a \cdot \a)(\b \cdot \b) \) for all \( \a, \b \in \nR^n \).
+3. Check it for \( \cvec{a} = (1, 2, 3) \) and \( \cvec{b} = (4, 5, 6) \), and deduce \( (\cvec{a} \cdot \cvec{b})^2 \le (\cvec{a} \cdot \cvec{a})(\cvec{b} \cdot \cvec{b}) \) for all \( \cvec{a}, \cvec{b} \in \nR^n \).
 :::
 ::::
 
 ::: {.solution}
 (a) By @thm-three-views-of-product, the \( (p, q) \)-entry of \( \M\M\tp \) is row \( p \) of \( \M \) times column \( q \) of \( \M\tp \), which is row \( q \) of \( \M \) transposed. Hence
 \[
-\M\M\tp = \begin{pmatrix} \a \cdot \a & \a \cdot \b \\ \b \cdot \a & \b \cdot \b \end{pmatrix}, \qquad \b \cdot \a = \a \cdot \b .
+\M\M\tp = \begin{pmatrix} \cvec{a} \cdot \cvec{a} & \cvec{a} \cdot \cvec{b} \\ \cvec{b} \cdot \cvec{a} & \cvec{b} \cdot \cvec{b} \end{pmatrix}, \qquad \cvec{b} \cdot \cvec{a} = \cvec{a} \cdot \cvec{b} .
 \]
 
 (b) The left side of the identity is \( \det(\M\M\tp) \). By @cor-gram-determinant-nonnegative with \( m = 2 \), it equals the sum over \( S = \{i < j\} \) of \( (\det \M_{[2],S})^2 \), and \( \M_{[2],\{i,j\}} = \begin{pmatrix} a_i & a_j \\ b_i & b_j \end{pmatrix} \) has determinant \( a_ib_j - a_jb_i \). This proves the identity.
 
-(c) Left side: \( \a \cdot \a = 14 \), \( \b \cdot \b = 77 \), \( \a \cdot \b = 32 \), so \( 14 \cdot 77 - 32^2 = 1078 - 1024 = 54 \). Right side: the pairs \( (1,2), (1,3), (2,3) \) give \( 5 - 8 = -3 \), \( 6 - 12 = -6 \), \( 12 - 15 = -3 \), and \( 9 + 36 + 9 = 54 \). In general the right side is a sum of squares of reals, hence \( \ge 0 \), so \( (\a \cdot \b)^2 \le (\a \cdot \a)(\b \cdot \b) \).
+(c) Left side: \( \cvec{a} \cdot \cvec{a} = 14 \), \( \cvec{b} \cdot \cvec{b} = 77 \), \( \cvec{a} \cdot \cvec{b} = 32 \), so \( 14 \cdot 77 - 32^2 = 1078 - 1024 = 54 \). Right side: the pairs \( (1,2), (1,3), (2,3) \) give \( 5 - 8 = -3 \), \( 6 - 12 = -6 \), \( 12 - 15 = -3 \), and \( 9 + 36 + 9 = 54 \). In general the right side is a sum of squares of reals, hence \( \ge 0 \), so \( (\cvec{a} \cdot \cvec{b})^2 \le (\cvec{a} \cdot \cvec{a})(\cvec{b} \cdot \cvec{b}) \).
 :::
 
 ### C. Going deeper
@@ -379,7 +379,7 @@ Let \( K \) be a subfield of a field \( L \) (@def-restriction-of-scalars), and 
 ::: {.enumerate options="label=(\alph*)"}
 1. Explain why each minor \( \det \A_{I,J} \) is the same element whether computed in \( K \) or in \( L \).
 2. Prove that the rank of \( \A \) over \( K \) equals its rank over \( L \).
-3. Deduce: if a system \( \A\x = \0 \) with rational coefficients has a non-zero complex solution, it has a non-zero rational solution.
+3. Deduce: if a system \( \A\cvec{x} = \cvec{0} \) with rational coefficients has a non-zero complex solution, it has a non-zero rational solution.
 :::
 ::::
 
