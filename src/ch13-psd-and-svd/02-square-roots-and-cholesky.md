@@ -41,11 +41,11 @@ The numbers \( \lambda_1, \dots, \lambda_k \) are distinct, so by Lagrange inter
 
 (b) Suppose \( \A\B = \B\A \). Then \( \B \) commutes with every power of \( \A \), hence with every polynomial in \( \A \), hence with \( p(\A) = \A^{1/2} \).
 
-(c) If \( \A^{1/2}\x = \0 \) then \( \A\x = \A^{1/2}(\A^{1/2}\x) = \0 \). Conversely, if \( \A\x = \0 \), then since \( \A^{1/2} \) is Hermitian,
+(c) If \( \A^{1/2}\cvec{x} = \cvec{0} \) then \( \A\cvec{x} = \A^{1/2}(\A^{1/2}\cvec{x}) = \cvec{0} \). Conversely, if \( \A\cvec{x} = \cvec{0} \), then since \( \A^{1/2} \) is Hermitian,
 \[
-\norm{\A^{1/2}\x}^2 = \inner{\A^{1/2}\x}{\A^{1/2}\x} = \inner{\A\x}{\x} = 0 ,
+\norm{\A^{1/2}\cvec{x}}^2 = \inner{\A^{1/2}\cvec{x}}{\A^{1/2}\cvec{x}} = \inner{\A\cvec{x}}{\cvec{x}} = 0 ,
 \]
-so \( \A^{1/2}\x = \0 \). Hence the two null spaces agree, and the ranks agree by @thm-rank-nullity-matrix. Invertibility is the case \( \nul = \{\0\} \) (@thm-invertible-tfae).
+so \( \A^{1/2}\cvec{x} = \cvec{0} \). Hence the two null spaces agree, and the ranks agree by @thm-rank-nullity-matrix. Invertibility is the case \( \nul = \{\cvec{0}\} \) (@thm-invertible-tfae).
 
 The last sentence is the spectral mapping statement of @thm-functional-calculus-properties (d) for \( f = \sqrt{\ } \).
 :::
@@ -82,7 +82,7 @@ By the polynomial route: we need \( p \) with \( p(25) = 5 \) and \( p(1) = 1 \)
 \]
 Check: \( \begin{pmatrix} 3 & 2 \\ 2 & 3\end{pmatrix}^2 = \begin{pmatrix} 13 & 12 \\ 12 & 13\end{pmatrix} \).
 
-(b) Here \( \B = \I + \J \) with \( \J \) the all-ones matrix. Since \( \J\1 = 3\1 \) and \( \J\x = \0 \) for every \( \x \) with entries summing to \( 0 \), the eigenvalues of \( \J \) are \( 3 \) and \( 0 \), so those of \( \B \) are \( 4 \) and \( 1 \); both are positive, so \( \B \succ 0 \). We need \( p \) with \( p(4) = 2 \) and \( p(1) = 1 \), namely \( p(x) = \tfrac13x + \tfrac23 \), giving
+(b) Here \( \B = \I + \J \) with \( \J \) the all-ones matrix. Since \( \J\cvec{1} = 3\cvec{1} \) and \( \J\cvec{x} = \cvec{0} \) for every \( \cvec{x} \) with entries summing to \( 0 \), the eigenvalues of \( \J \) are \( 3 \) and \( 0 \), so those of \( \B \) are \( 4 \) and \( 1 \); both are positive, so \( \B \succ 0 \). We need \( p \) with \( p(4) = 2 \) and \( p(1) = 1 \), namely \( p(x) = \tfrac13x + \tfrac23 \), giving
 \[
 \B^{1/2} = \tfrac13\B + \tfrac23\I = \tfrac13\begin{pmatrix} 4 & 1 & 1 \\ 1 & 4 & 1 \\ 1 & 1 & 4\end{pmatrix} .
 \]
@@ -120,9 +120,9 @@ Note the size: \( \lvert\A\rvert \) is \( n \times n \), not \( m \times n \), b
 ::: {#prp-absolute-value-properties}
 [What the absolute value preserves]
 
-Let \( \A \in M_{m\times n}(F) \). Then for every \( \x \in F^n \),
+Let \( \A \in M_{m\times n}(F) \). Then for every \( \cvec{x} \in F^n \),
 \[
-\norm{\lvert\A\rvert\x} = \norm{\A\x} .
+\norm{\lvert\A\rvert\cvec{x}} = \norm{\A\cvec{x}} .
 \]
 Consequently \( \nul\lvert\A\rvert = \nul \A \) and \( \rank\lvert\A\rvert = \rank \A \).
 :::
@@ -130,12 +130,12 @@ Consequently \( \nul\lvert\A\rvert = \nul \A \) and \( \rank\lvert\A\rvert = \ra
 ::: {.proof}
 Since \( \lvert\A\rvert \) is Hermitian and \( \lvert\A\rvert^2 = \A^{*}\A \),
 \[
-\norm{\lvert\A\rvert\x}^2 = \inner{\lvert\A\rvert^2\x}{\x} = \inner{\A^{*}\A\x}{\x} = \norm{\A\x}^2 ,
+\norm{\lvert\A\rvert\cvec{x}}^2 = \inner{\lvert\A\rvert^2\cvec{x}}{\cvec{x}} = \inner{\A^{*}\A\cvec{x}}{\cvec{x}} = \norm{\A\cvec{x}}^2 ,
 \]
-using @lem-conjugate-transpose-pairing twice. Both sides are non-negative reals, so the norms agree. Hence \( \lvert\A\rvert\x = \0 \) if and only if \( \A\x = \0 \), and the rank statement follows by @thm-rank-nullity-matrix.
+using @lem-conjugate-transpose-pairing twice. Both sides are non-negative reals, so the norms agree. Hence \( \lvert\A\rvert\cvec{x} = \cvec{0} \) if and only if \( \A\cvec{x} = \cvec{0} \), and the rank statement follows by @thm-rank-nullity-matrix.
 :::
 
-So \( \lvert\A\rvert \) does exactly what \( \A \) does to lengths, and nothing else. That single identity is the whole engine of the polar decomposition: the map \( \lvert\A\rvert\x \mapsto \A\x \) preserves norms, so it extends to a unitary matrix, and \( \A = \W\lvert\A\rvert \) follows.
+So \( \lvert\A\rvert \) does exactly what \( \A \) does to lengths, and nothing else. That single identity is the whole engine of the polar decomposition: the map \( \lvert\A\rvert\cvec{x} \mapsto \A\cvec{x} \) preserves norms, so it extends to a unitary matrix, and \( \A = \W\lvert\A\rvert \) follows.
 
 ::: {#exm-absolute-value-two}
 [Two Absolute Values]
@@ -146,7 +146,7 @@ Compute \( \lvert\A\rvert \) for \( \A = \begin{pmatrix} 0 & -1 \\ 1 & 0\end{pma
 ::: {.solution}
 For the quarter turn, \( \A\tp\A = \I \), so \( \lvert\A\rvert = \I^{1/2} = \I \). This is right: a rotation changes no length, so the matrix that does the same thing to lengths and nothing else is the identity.
 
-For \( \B \), \( \B\tp\B = \begin{pmatrix} 25 & 0 \\ 0 & 0\end{pmatrix} \), whose positive square root is \( \lvert\B\rvert = \begin{pmatrix} 5 & 0 \\ 0 & 0\end{pmatrix} \). Check @prp-absolute-value-properties: \( \norm{\B\x} = \norm{(3x_1, 4x_1)} = 5\lvert x_1\rvert = \norm{\lvert\B\rvert\x} \). Both have rank \( 1 \) and null space \( \Span(\e_2) \).
+For \( \B \), \( \B\tp\B = \begin{pmatrix} 25 & 0 \\ 0 & 0\end{pmatrix} \), whose positive square root is \( \lvert\B\rvert = \begin{pmatrix} 5 & 0 \\ 0 & 0\end{pmatrix} \). Check @prp-absolute-value-properties: \( \norm{\B\cvec{x}} = \norm{(3x_1, 4x_1)} = 5\lvert x_1\rvert = \norm{\lvert\B\rvert\cvec{x}} \). Both have rank \( 1 \) and null space \( \Span(\cvec{e}_2) \).
 :::
 
 ::: {.warning}
@@ -191,44 +191,44 @@ There are a unit lower triangular \( \M \in M_n(F) \) and a diagonal \( \D = \di
 :::
 
 ::: {.proof}
-Induction on \( n \). For \( n = 1 \), the single entry is \( a_{11} = \inner{\A\e_1}{\e_1} > 0 \) by (P2) of @def-positive-semidefinite in its strict form, so \( \M = (1) \) and \( \D = (a_{11}) \) will do.
+Induction on \( n \). For \( n = 1 \), the single entry is \( a_{11} = \inner{\A\cvec{e}_1}{\cvec{e}_1} > 0 \) by (P2) of @def-positive-semidefinite in its strict form, so \( \M = (1) \) and \( \D = (a_{11}) \) will do.
 
 Let \( n \ge 2 \). Since \( \A^{*} = \A \), we may write
 \[
-\A = \begin{pmatrix} \alpha & \c^{*} \\ \c & \A' \end{pmatrix},
-\qquad \alpha = a_{11},\quad \c \in F^{n-1},\quad \A' \in M_{n-1}(F)\ \text{Hermitian} .
+\A = \begin{pmatrix} \alpha & \cvec{c}^{*} \\ \cvec{c} & \A' \end{pmatrix},
+\qquad \alpha = a_{11},\quad \cvec{c} \in F^{n-1},\quad \A' \in M_{n-1}(F)\ \text{Hermitian} .
 \]
-Here \( \alpha = \inner{\A\e_1}{\e_1} > 0 \), so \( \alpha^{-1} \) exists and is a positive real number. Put
+Here \( \alpha = \inner{\A\cvec{e}_1}{\cvec{e}_1} > 0 \), so \( \alpha^{-1} \) exists and is a positive real number. Put
 \[
-\S \coloneqq \A' - \alpha^{-1}\c\c^{*} ,
+\S \coloneqq \A' - \alpha^{-1}\cvec{c}\cvec{c}^{*} ,
 \]
-which is Hermitian, since \( (\c\c^{*})^{*} = \c\c^{*} \) and \( \alpha \) is real.
+which is Hermitian, since \( (\cvec{c}\cvec{c}^{*})^{*} = \cvec{c}\cvec{c}^{*} \) and \( \alpha \) is real.
 
-*The smaller matrix is again positive definite.* Let \( \y \in F^{n-1} \) with \( \y \ne \0 \), set \( t = -\alpha^{-1}\c^{*}\y \) and \( \x = (t, \y) \in F^n \), which is non-zero because \( \y \) is. Multiplying out in blocks (@thm-block-multiplication),
+*The smaller matrix is again positive definite.* Let \( \cvec{y} \in F^{n-1} \) with \( \cvec{y} \ne \cvec{0} \), set \( t = -\alpha^{-1}\cvec{c}^{*}\cvec{y} \) and \( \cvec{x} = (t, \cvec{y}) \in F^n \), which is non-zero because \( \cvec{y} \) is. Multiplying out in blocks (@thm-block-multiplication),
 \[
-\inner{\A\x}{\x} = \x^{*}\A\x
-= \alpha\lvert t\rvert^2 + \conj{t}\,\c^{*}\y + \y^{*}\c\,t + \y^{*}\A'\y .
+\inner{\A\cvec{x}}{\cvec{x}} = \cvec{x}^{*}\A\cvec{x}
+= \alpha\lvert t\rvert^2 + \conj{t}\,\cvec{c}^{*}\cvec{y} + \cvec{y}^{*}\cvec{c}\,t + \cvec{y}^{*}\A'\cvec{y} .
 \]
-With \( \c^{*}\y = -\alpha t \) and \( \y^{*}\c = \conj{\c^{*}\y} = -\alpha\conj{t} \), the first three terms are
+With \( \cvec{c}^{*}\cvec{y} = -\alpha t \) and \( \cvec{y}^{*}\cvec{c} = \conj{\cvec{c}^{*}\cvec{y}} = -\alpha\conj{t} \), the first three terms are
 \[
-\alpha\lvert t\rvert^2 - \alpha\lvert t\rvert^2 - \alpha\lvert t\rvert^2 = -\alpha\lvert t\rvert^2 = -\alpha^{-1}\lvert \c^{*}\y\rvert^2 ,
+\alpha\lvert t\rvert^2 - \alpha\lvert t\rvert^2 - \alpha\lvert t\rvert^2 = -\alpha\lvert t\rvert^2 = -\alpha^{-1}\lvert \cvec{c}^{*}\cvec{y}\rvert^2 ,
 \]
-so \( \inner{\A\x}{\x} = \y^{*}\bigl(\A' - \alpha^{-1}\c\c^{*}\bigr)\y = \inner{\S\y}{\y} \). The left side is \( > 0 \) because \( \A \succ 0 \) and \( \x \ne \0 \). Hence \( \S \succ 0 \).
+so \( \inner{\A\cvec{x}}{\cvec{x}} = \cvec{y}^{*}\bigl(\A' - \alpha^{-1}\cvec{c}\cvec{c}^{*}\bigr)\cvec{y} = \inner{\S\cvec{y}}{\cvec{y}} \). The left side is \( > 0 \) because \( \A \succ 0 \) and \( \cvec{x} \ne \cvec{0} \). Hence \( \S \succ 0 \).
 
 *The induction step.* By the induction hypothesis, \( \S = \M'\D'(\M')^{*} \) with \( \M' \in M_{n-1}(F) \) unit lower triangular and \( \D' = \diag(d_2, \dots, d_n) \) real with positive entries. Put
 \[
-\M = \begin{pmatrix} 1 & \0\tp \\ \alpha^{-1}\c & \M' \end{pmatrix},
+\M = \begin{pmatrix} 1 & \cvec{0}\tp \\ \alpha^{-1}\cvec{c} & \M' \end{pmatrix},
 \qquad
-\D = \begin{pmatrix} \alpha & \0\tp \\ \0 & \D' \end{pmatrix} .
+\D = \begin{pmatrix} \alpha & \cvec{0}\tp \\ \cvec{0} & \D' \end{pmatrix} .
 \]
 Then \( \M \) is unit lower triangular and \( \D \) is diagonal with the positive real entries \( \alpha, d_2, \dots, d_n \). Block multiplication (@thm-block-multiplication) gives
 \[
 \M\D\M^{*}
-= \begin{pmatrix} \alpha & \0\tp \\ \c & \M'\D' \end{pmatrix}
-  \begin{pmatrix} 1 & \alpha^{-1}\c^{*} \\ \0 & (\M')^{*} \end{pmatrix}
-= \begin{pmatrix} \alpha & \c^{*} \\ \c & \alpha^{-1}\c\c^{*} + \M'\D'(\M')^{*} \end{pmatrix} ,
+= \begin{pmatrix} \alpha & \cvec{0}\tp \\ \cvec{c} & \M'\D' \end{pmatrix}
+  \begin{pmatrix} 1 & \alpha^{-1}\cvec{c}^{*} \\ \cvec{0} & (\M')^{*} \end{pmatrix}
+= \begin{pmatrix} \alpha & \cvec{c}^{*} \\ \cvec{c} & \alpha^{-1}\cvec{c}\cvec{c}^{*} + \M'\D'(\M')^{*} \end{pmatrix} ,
 \]
-and \( \alpha^{-1}\c\c^{*} + \M'\D'(\M')^{*} = \alpha^{-1}\c\c^{*} + \S = \A' \). So \( \M\D\M^{*} = \A \), which proves the claim.
+and \( \alpha^{-1}\cvec{c}\cvec{c}^{*} + \M'\D'(\M')^{*} = \alpha^{-1}\cvec{c}\cvec{c}^{*} + \S = \A' \). So \( \M\D\M^{*} = \A \), which proves the claim.
 :::
 
 The claim is one pass of elimination performed symmetrically, and \( d_1 = \alpha, d_2, \dots, d_n \) are its pivots. Over \( \nR \) it is the \( \L\D\L\tp \) factorization of @thm-ldlt with the hypothesis that makes every pivot positive.
@@ -311,7 +311,7 @@ Let \( \A \succ 0 \) with Cholesky factor \( \L \). What is \( \det \A \) in ter
 :::
 
 ::: {.solution}
-\( \det \A = \det\L\,\det\L^{*} = \lvert\ell_{11}\cdots\ell_{nn}\rvert^2 = (\ell_{11}\cdots\ell_{nn})^2 \), by @thm-det-multiplicative and @thm-det-triangular, the last step because the \( \ell_{kk} \) are positive reals. For the inverse, \( \A^{-1} = (\L\L^{*})^{-1} = (\L^{*})^{-1}\L^{-1} = \M\M^{*} \) with \( \M = (\L^{*})^{-1} \), which is **upper** triangular; so this is not itself a Cholesky factorization. The Cholesky factor of \( \A^{-1} \) is a different matrix, which is why solving \( \A\x = \b \) is done by two triangular substitutions with \( \L \) rather than by inverting anything.
+\( \det \A = \det\L\,\det\L^{*} = \lvert\ell_{11}\cdots\ell_{nn}\rvert^2 = (\ell_{11}\cdots\ell_{nn})^2 \), by @thm-det-multiplicative and @thm-det-triangular, the last step because the \( \ell_{kk} \) are positive reals. For the inverse, \( \A^{-1} = (\L\L^{*})^{-1} = (\L^{*})^{-1}\L^{-1} = \M\M^{*} \) with \( \M = (\L^{*})^{-1} \), which is **upper** triangular; so this is not itself a Cholesky factorization. The Cholesky factor of \( \A^{-1} \) is a different matrix, which is why solving \( \A\cvec{x} = \cvec{b} \) is done by two triangular substitutions with \( \L \) rather than by inverting anything.
 :::
 
 ## Exercises
@@ -395,7 +395,7 @@ and \( \L\L\tp = \A \). All diagonal entries are positive, so \( \A \succ 0 \). 
 :::: {#exr-square-roots-and-cholesky-b3}
 [B3: An absolute value]
 
-Let \( \A = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \in M_2(\nR) \). Compute \( \lvert\A\rvert \), verify \( \norm{\lvert\A\rvert\x} = \norm{\A\x} \) directly, and determine whether \( \lvert\A\rvert = \A \).
+Let \( \A = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \in M_2(\nR) \). Compute \( \lvert\A\rvert \), verify \( \norm{\lvert\A\rvert\cvec{x}} = \norm{\A\cvec{x}} \) directly, and determine whether \( \lvert\A\rvert = \A \).
 ::::
 
 ::: {.solution}
@@ -403,7 +403,7 @@ Let \( \A = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \in M_2(\nR) \). Compute
 \[
 \lvert\A\rvert = 2\cdot\tfrac12\begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} + 0 = \begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} = \A .
 \]
-Directly: \( \A\x = (x_1 + x_2)(1,1) \), so \( \norm{\A\x} = \sqrt2\,\lvert x_1 + x_2\rvert \), and the same computation applies to \( \lvert\A\rvert = \A \). The equality \( \lvert\A\rvert = \A \) is no accident: \( \A \succeq 0 \) here, and for a positive semidefinite \( \A \) one has \( \A^{*}\A = \A^2 \), so \( \lvert\A\rvert = (\A^2)^{1/2} = \A \) by uniqueness in @thm-psd-square-root.
+Directly: \( \A\cvec{x} = (x_1 + x_2)(1,1) \), so \( \norm{\A\cvec{x}} = \sqrt2\,\lvert x_1 + x_2\rvert \), and the same computation applies to \( \lvert\A\rvert = \A \). The equality \( \lvert\A\rvert = \A \) is no accident: \( \A \succeq 0 \) here, and for a positive semidefinite \( \A \) one has \( \A^{*}\A = \A^2 \), so \( \lvert\A\rvert = (\A^2)^{1/2} = \A \) by uniqueness in @thm-psd-square-root.
 :::
 
 ### C. Going deeper
@@ -450,7 +450,7 @@ Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
 ::::
 
 ::: {.solution}
-(a) Let \( \lambda \in \spec(\A) \) and \( \A\v = \lambda\v \). Then \( \A(\B\v) = \B(\A\v) = \lambda\B\v \), so \( \B \) maps \( E_\lambda(\A) \) into itself. Since \( \A \succeq 0 \), its distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) are non-negative reals, and \( \A^{1/2} = \sum_i\sqrt{\lambda_i}\,\P_i \) with \( \P_i \) the orthogonal projection onto \( E_{\lambda_i}(\A) \) (proof of @thm-psd-square-root). For \( \v \in E_{\lambda_j}(\A) \) we have \( \P_i\v = \0 \) for \( i \ne j \) and \( \P_j\v = \v \), so \( \A^{1/2}\v = \sqrt{\lambda_j}\,\v \). Now \( F^n = E_{\lambda_1}(\A) \oplus \dots \oplus E_{\lambda_k}(\A) \) (@thm-spectral-resolution), so it suffices to check \( \B\A^{1/2}\v = \A^{1/2}\B\v \) for \( \v \in E_{\lambda_j}(\A) \). The left side is \( \sqrt{\lambda_j}\,\B\v \); the right side is \( \A^{1/2}(\B\v) = \sqrt{\lambda_j}\,\B\v \) as well, because \( \B\v \in E_{\lambda_j}(\A) \) by the first sentence. Hence \( \B\A^{1/2} = \A^{1/2}\B \).
+(a) Let \( \lambda \in \spec(\A) \) and \( \A\cvec{v} = \lambda\cvec{v} \). Then \( \A(\B\cvec{v}) = \B(\A\cvec{v}) = \lambda\B\cvec{v} \), so \( \B \) maps \( E_\lambda(\A) \) into itself. Since \( \A \succeq 0 \), its distinct eigenvalues \( \lambda_1, \dots, \lambda_k \) are non-negative reals, and \( \A^{1/2} = \sum_i\sqrt{\lambda_i}\,\P_i \) with \( \P_i \) the orthogonal projection onto \( E_{\lambda_i}(\A) \) (proof of @thm-psd-square-root). For \( \cvec{v} \in E_{\lambda_j}(\A) \) we have \( \P_i\cvec{v} = \cvec{0} \) for \( i \ne j \) and \( \P_j\cvec{v} = \cvec{v} \), so \( \A^{1/2}\cvec{v} = \sqrt{\lambda_j}\,\cvec{v} \). Now \( F^n = E_{\lambda_1}(\A) \oplus \dots \oplus E_{\lambda_k}(\A) \) (@thm-spectral-resolution), so it suffices to check \( \B\A^{1/2}\cvec{v} = \A^{1/2}\B\cvec{v} \) for \( \cvec{v} \in E_{\lambda_j}(\A) \). The left side is \( \sqrt{\lambda_j}\,\B\cvec{v} \); the right side is \( \A^{1/2}(\B\cvec{v}) = \sqrt{\lambda_j}\,\B\cvec{v} \) as well, because \( \B\cvec{v} \in E_{\lambda_j}(\A) \) by the first sentence. Hence \( \B\A^{1/2} = \A^{1/2}\B \).
 
 (b) By (a), \( \A^{1/2} \) commutes with \( \B \). Applying (a) once more, this time to \( \B \succeq 0 \) with the commuting matrix \( \A^{1/2} \), gives that \( \A^{1/2} \) commutes with \( \B^{1/2} \). Put \( \C = \A^{1/2}\B^{1/2} \). Then
 \[
@@ -471,9 +471,9 @@ so \( \C \) is Hermitian, and \( \C^2 = \A^{1/2}\B^{1/2}\A^{1/2}\B^{1/2} = \A\B 
 ::: {.solution}
 (a) Take \( \A = \diag(0, 1) \). Then \( \L_1 = \diag(0, 1) \) and \( \L_2 = \diag(0, -1) \) are both lower triangular with \( \L_i\L_i\tp = \A \). The hypothesis that fails is that the diagonal entries of \( \L \) be strictly positive: \( \ell_{11} = 0 \) here, which is exactly the first pivot vanishing. Uniqueness in @thm-cholesky is not available without it.
 
-(b) \( \A + t\I \) is Hermitian, and for \( \x \ne \0 \),
+(b) \( \A + t\I \) is Hermitian, and for \( \cvec{x} \ne \cvec{0} \),
 \[
-\inner{(\A + t\I)\x}{\x} = \inner{\A\x}{\x} + t\norm{\x}^2 \ge t\norm{\x}^2 > 0 ,
+\inner{(\A + t\I)\cvec{x}}{\cvec{x}} = \inner{\A\cvec{x}}{\cvec{x}} + t\norm{\cvec{x}}^2 \ge t\norm{\cvec{x}}^2 > 0 ,
 \]
 so \( \A + t\I \succ 0 \). Each entry of \( \A + t\I \) differs from the corresponding entry of \( \A \) by \( t \) or by \( 0 \), so letting \( t \) decrease to \( 0 \) recovers \( \A \) entry by entry. This is the standard device for extending a statement from positive definite to positive semidefinite matrices whenever the statement survives taking limits; @thm-psd-characterizations already used it in the form \( \det(\A + t\I) > 0 \).
 :::
