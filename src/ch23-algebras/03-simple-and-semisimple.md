@@ -66,7 +66,7 @@ Let \( A \) be an \( F \)-algebra. A **representation** of \( A \) on a finite-d
 \[
 \rho \colon A \to \Lin{V} ,
 \]
-so that \( \rho \) is linear, \( \rho(ab) = \rho(a)\rho(b) \), and \( \rho(1_A) = \id_V \). We then call \( V \) an **\( A \)-space** and abbreviate \( \rho(a)(\v) \) to \( a\v \). A subspace \( U \subseteq V \) is **\( A \)-invariant** if \( a\u \in U \) for every \( a \in A \) and every \( \u \in U \).
+so that \( \rho \) is linear, \( \rho(ab) = \rho(a)\rho(b) \), and \( \rho(1_A) = \id_V \). We then call \( V \) an **\( A \)-space** and abbreviate \( \rho(a)(\elem{v}) \) to \( a\elem{v} \). A subspace \( U \subseteq V \) is **\( A \)-invariant** if \( a\elem{u} \in U \) for every \( a \in A \) and every \( \elem{u} \in U \).
 :::
 
 In words: the multiplication of \( A \) is carried to composition of operators, and — the clause that is easy to overlook — **the identity of \( A \) must act as the identity of \( V \)**. Two standing examples:
@@ -74,7 +74,7 @@ In words: the multiplication of \( A \) is carried to composition of operators, 
 - **The tautological representation.** If \( A \subseteq \Lin{V} \) is a subalgebra containing \( \id_V \) (@def-subalgebra), the inclusion is a representation. This is the case we usually mean when we say "an algebra of operators on \( V \)".
 - **The regular representation.** \( A \) acts on itself by left multiplication: \( \rho(a)(b) = ab \). Associativity gives \( \rho(ab) = \rho(a)\rho(b) \), bilinearity gives linearity, and \( \rho(1_A) = \id_A \). Here the \( A \)-invariant subspaces are precisely the **left ideals** of Section 2.
 
-**Non-example by minimal change.** Take \( A = F \), \( V = F^2 \), and \( \rho(c) = \0 \) for every \( c \). This is linear and multiplicative, but \( \rho(1) = \0 \ne \id_V \), so it is not a representation. The clause that fails is unitality, and it is not a technicality: it is what makes \( \v = 1\v \) lie in \( A\v \), a step used twice below.
+**Non-example by minimal change.** Take \( A = F \), \( V = F^2 \), and \( \rho(c) = \O \) for every \( c \). This is linear and multiplicative, but \( \rho(1) = \O \ne \id_V \), so it is not a representation. The clause that fails is unitality, and it is not a technicality: it is what makes \( \elem{v} = 1\elem{v} \) lie in \( A\elem{v} \), a step used twice below.
 
 Now the indecomposable actions.
 
@@ -83,17 +83,17 @@ Now the indecomposable actions.
 ::: {#def-simple-module}
 [Irreducible, or Simple, \( A \)-space]
 
-An \( A \)-space \( V \) is **irreducible** — equivalently, **simple** — if \( V \ne \{\0\} \) and the only \( A \)-invariant subspaces of \( V \) are \( \{\0\} \) and \( V \).
+An \( A \)-space \( V \) is **irreducible** — equivalently, **simple** — if \( V \ne \{\elem{0}\} \) and the only \( A \)-invariant subspaces of \( V \) are \( \{\elem{0}\} \) and \( V \).
 :::
 
-Both words are standard and we use them interchangeably. Again two clauses, and again the first is needed: \( \{\0\} \) has only one subspace and must be excluded by hand, exactly as the zero algebra was.
+Both words are standard and we use them interchangeably. Again two clauses, and again the first is needed: \( \{\elem{0}\} \) has only one subspace and must be excluded by hand, exactly as the zero algebra was.
 
 **Examples.**
 
-- **Lines.** Any \( A \)-space of dimension \( 1 \) is irreducible, whatever \( A \) is, since its only subspaces are \( \{\0\} \) and itself. These are the smallest possible pieces, and Section 4 will show that over an algebraically closed field a commutative algebra has no others.
-- **The column space of a matrix algebra.** \( F^n \) is an irreducible \( M_n(F) \)-space. Indeed, let \( U \ne \{\0\} \) be invariant and pick \( \u \in U \) with \( \u \ne \0 \). Given any \( \w \in F^n \), extend \( \u \) to a basis of \( F^n \) (@thm-basis-extension) and let \( \X \) be the matrix of the linear map sending \( \u \) to \( \w \) and the other basis vectors to \( \0 \) (@thm-linear-map-from-any-basis). Then \( \w = \X\u \in U \). So \( U = F^n \).
+- **Lines.** Any \( A \)-space of dimension \( 1 \) is irreducible, whatever \( A \) is, since its only subspaces are \( \{\elem{0}\} \) and itself. These are the smallest possible pieces, and Section 4 will show that over an algebraically closed field a commutative algebra has no others.
+- **The column space of a matrix algebra.** \( F^n \) is an irreducible \( M_n(F) \)-space. Indeed, let \( U \ne \{\cvec{0}\} \) be invariant and pick \( \cvec{u} \in U \) with \( \cvec{u} \ne \cvec{0} \). Given any \( \cvec{w} \in F^n \), extend \( \cvec{u} \) to a basis of \( F^n \) (@thm-basis-extension) and let \( \X \) be the matrix of the linear map sending \( \cvec{u} \) to \( \cvec{w} \) and the other basis vectors to \( \cvec{0} \) (@thm-linear-map-from-any-basis). Then \( \cvec{w} = \X\cvec{u} \in U \). So \( U = F^n \).
 
-**Non-example by minimal change.** Shrink \( M_2(F) \) to the upper triangular algebra \( A \) above, still acting on \( F^2 \). The line \( F\e_1 \) is \( A \)-invariant, because an upper triangular \( \X \) has \( \X\e_1 = x_{11}\e_1 \). So \( F^2 \) is not an irreducible \( A \)-space; the clause that fails is the second.
+**Non-example by minimal change.** Shrink \( M_2(F) \) to the upper triangular algebra \( A \) above, still acting on \( F^2 \). The line \( F\cvec{e}_1 \) is \( A \)-invariant, because an upper triangular \( \X \) has \( \X\cvec{e}_1 = x_{11}\cvec{e}_1 \). So \( F^2 \) is not an irreducible \( A \)-space; the clause that fails is the second.
 
 ::: {.warning}
 **Two different words are both spelled "simple".** An algebra is simple when it has no proper non-zero **two-sided ideal**; an \( A \)-space is simple when it has no proper non-zero **invariant subspace**. The first does not imply the second. For \( n \ge 2 \) the algebra \( M_n(F) \) is simple, yet \( M_n(F) \) as a space over itself is **not**: the matrices whose columns other than the first are zero form a left ideal that is neither \( \{0\} \) nor all of \( M_n(F) \), that is, a proper non-zero invariant subspace of the regular representation.
@@ -104,14 +104,14 @@ Let \( A \subseteq M_2(F) \) be the algebra of **diagonal** matrices and let \( 
 :::
 
 ::: {.solution}
-The invariant subspaces are \( \{\0\} \), \( F\e_1 \), \( F\e_2 \) and \( F^2 \). Each of these four is invariant because \( \diag(d_1, d_2) \) fixes each coordinate line. No other line \( F\v \) with \( \v = (x, y) \) is: \( \E_{11}\v = (x, 0) \) must be a multiple \( c(x, y) \) of \( \v \), and if both \( x \ne 0 \) and \( y \ne 0 \) then \( cy = 0 \) forces \( c = 0 \) and hence \( x = 0 \), a contradiction. So \( V \) is not irreducible: \( F\e_1 \) is a proper non-zero invariant subspace.
+The invariant subspaces are \( \{\cvec{0}\} \), \( F\cvec{e}_1 \), \( F\cvec{e}_2 \) and \( F^2 \). Each of these four is invariant because \( \diag(d_1, d_2) \) fixes each coordinate line. No other line \( F\cvec{v} \) with \( \cvec{v} = (x, y) \) is: \( \E_{11}\cvec{v} = (x, 0) \) must be a multiple \( c(x, y) \) of \( \cvec{v} \), and if both \( x \ne 0 \) and \( y \ne 0 \) then \( cy = 0 \) forces \( c = 0 \) and hence \( x = 0 \), a contradiction. So \( V \) is not irreducible: \( F\cvec{e}_1 \) is a proper non-zero invariant subspace.
 :::
 
 ## Splitting a space into pieces
 
-Here is the phenomenon the section is built on. Take \( V = F^2 \) and the single operator \( \N = \J_2(0) \), that is, \( \N\e_1 = \0 \) and \( \N\e_2 = \e_1 \). The line \( F\e_1 \) is invariant. Is there an invariant complement? A complement of a line in \( F^2 \) is a line \( F\v \) with \( \v = (x, y) \) and \( y \ne 0 \), and \( \N\v = (y, 0) \) is a non-zero element of \( F\e_1 \), which meets \( F\v \) only in \( \0 \). So \( \N\v \notin F\v \): there is **no** invariant complement, and \( F^2 \) does not break into invariant lines.
+Here is the phenomenon the section is built on. Take \( V = F^2 \) and the single operator \( \N = \J_2(0) \), that is, \( \N\cvec{e}_1 = \cvec{0} \) and \( \N\cvec{e}_2 = \cvec{e}_1 \). The line \( F\cvec{e}_1 \) is invariant. Is there an invariant complement? A complement of a line in \( F^2 \) is a line \( F\cvec{v} \) with \( \cvec{v} = (x, y) \) and \( y \ne 0 \), and \( \N\cvec{v} = (y, 0) \) is a non-zero element of \( F\cvec{e}_1 \), which meets \( F\cvec{v} \) only in \( \cvec{0} \). So \( \N\cvec{v} \notin F\cvec{v} \): there is **no** invariant complement, and \( F^2 \) does not break into invariant lines.
 
-Compare \( \D = \diag(1, 2) \), where \( F^2 = F\e_1 \oplus F\e_2 \) splits perfectly. The difference between these two pictures is the definition we want.
+Compare \( \D = \diag(1, 2) \), where \( F^2 = F\cvec{e}_1 \oplus F\cvec{e}_2 \) splits perfectly. The difference between these two pictures is the definition we want.
 
 *An algebra acts semisimply when every invariant subspace can be split off.*
 
@@ -148,9 +148,9 @@ Since \( W \) is \( A \)-invariant, \( \rho(a)|_W \in \Lin{W} \) for every \( a 
 
 Let \( U \subseteq W \) be \( A \)-invariant. Then \( U \) is an \( A \)-invariant subspace of \( V \), so there is an \( A \)-invariant \( U' \) with \( V = U \oplus U' \). Put \( W' = U' \cap W \), which is \( A \)-invariant because \( U' \) and \( W \) are.
 
-\( U + W' = W \): the inclusion \( \subseteq \) holds since \( U \subseteq W \) and \( W' \subseteq W \). Conversely, let \( \w \in W \) and write \( \w = \u + \u' \) with \( \u \in U \), \( \u' \in U' \). Then \( \u' = \w - \u \in W \), because both \( \w \) and \( \u \) lie in \( W \); hence \( \u' \in U' \cap W = W' \) and \( \w \in U + W' \).
+\( U + W' = W \): the inclusion \( \subseteq \) holds since \( U \subseteq W \) and \( W' \subseteq W \). Conversely, let \( \elem{w} \in W \) and write \( \elem{w} = \elem{u} + \elem{u}' \) with \( \elem{u} \in U \), \( \elem{u}' \in U' \). Then \( \elem{u}' = \elem{w} - \elem{u} \in W \), because both \( \elem{w} \) and \( \elem{u} \) lie in \( W \); hence \( \elem{u}' \in U' \cap W = W' \) and \( \elem{w} \in U + W' \).
 
-The sum is direct: \( U \cap W' \subseteq U \cap U' = \{\0\} \).
+The sum is direct: \( U \cap W' \subseteq U \cap U' = \{\elem{0}\} \).
 
 Therefore \( W = U \oplus W' \) with \( W' \) an \( A \)-invariant complement, which is what semisimplicity of the action on \( W \) asks for.
 :::
@@ -168,17 +168,17 @@ Let \( A \) be an \( F \)-algebra and let \( V \) be a finite-dimensional \( A \
 3. \( V \) is a direct sum of finitely many irreducible \( A \)-invariant subspaces.
 :::
 
-Here a sum over the empty family is \( \{\0\} \), so all three hold when \( V = \{\0\} \). No hypothesis is placed on \( F \).
+Here a sum over the empty family is \( \{\elem{0}\} \), so all three hold when \( V = \{\elem{0}\} \). No hypothesis is placed on \( F \).
 ::::
 
 ::: {.idea}
-For (a) \( \imp \) (c), induct on \( \dim V \). The smallest non-zero invariant subspace is automatically irreducible: it has no room for a proper one. Split it off using (a), and apply the inductive hypothesis to the complement — which is legitimate precisely because of @lem-invariant-complement-heredity. For (b) \( \imp \) (a), given an invariant \( U \), build a complement greedily out of the given irreducible pieces: add pieces to \( U \) as long as the sum stays direct, and then show that a piece left outside would have to meet the sum in \( \{\0\} \), so it could have been added too.
+For (a) \( \imp \) (c), induct on \( \dim V \). The smallest non-zero invariant subspace is automatically irreducible: it has no room for a proper one. Split it off using (a), and apply the inductive hypothesis to the complement — which is legitimate precisely because of @lem-invariant-complement-heredity. For (b) \( \imp \) (a), given an invariant \( U \), build a complement greedily out of the given irreducible pieces: add pieces to \( U \) as long as the sum stays direct, and then show that a piece left outside would have to meet the sum in \( \{\elem{0}\} \), so it could have been added too.
 :::
 
 ::: {.proof}
 (a) \( \imp \) (c). Induction on \( \dim V \). If \( \dim V = 0 \) then \( V \) is the empty direct sum and there is nothing to prove. Let \( \dim V \ge 1 \) and suppose the implication holds for every \( A \)-space of smaller dimension.
 
-Among the non-zero \( A \)-invariant subspaces of \( V \) — there is at least one, namely \( V \) — choose \( W \) of smallest dimension. Then \( W \) is irreducible: it is non-zero, and if \( U \subseteq W \) is \( A \)-invariant with \( U \ne \{\0\} \), then \( U \) is a non-zero \( A \)-invariant subspace of \( V \), so \( \dim U \ge \dim W \) by the choice of \( W \), and \( U = W \) by @thm-dim-impl-eq.
+Among the non-zero \( A \)-invariant subspaces of \( V \) — there is at least one, namely \( V \) — choose \( W \) of smallest dimension. Then \( W \) is irreducible: it is non-zero, and if \( U \subseteq W \) is \( A \)-invariant with \( U \ne \{\elem{0}\} \), then \( U \) is a non-zero \( A \)-invariant subspace of \( V \), so \( \dim U \ge \dim W \) by the choice of \( W \), and \( U = W \) by @thm-dim-impl-eq.
 
 By (a) there is an \( A \)-invariant \( W' \) with \( V = W \oplus W' \). By @lem-invariant-complement-heredity, \( W' \) is an \( A \)-space on which \( A \) acts semisimply, and \( \dim W' = \dim V - \dim W < \dim V \) because \( \dim W \ge 1 \). The inductive hypothesis writes \( W' = W_1 \oplus \dots \oplus W_r \) with each \( W_i \) an irreducible \( A \)-invariant subspace of \( W' \). Invariance and irreducibility refer only to the action of \( A \), not to the ambient space, so each \( W_i \) is an irreducible \( A \)-invariant subspace of \( V \) as well. Hence
 \[
@@ -198,11 +198,11 @@ W = \sum_{j \in J} W_j ,
 \]
 an \( A \)-invariant subspace, since a sum of \( A \)-invariant subspaces is \( A \)-invariant. Write \( S = U \oplus W \).
 
-*Claim: \( W_i \subseteq S \) for every \( i \in I \).* Fix \( i \). The subspace \( W_i \cap S \) is \( A \)-invariant and contained in the irreducible \( W_i \), so it is \( \{\0\} \) or \( W_i \). Suppose it were \( \{\0\} \). Then \( i \notin J \), since \( j \in J \) gives \( W_j \subseteq S \) and \( W_j \ne \{\0\} \). We show \( J \cup \{i\} \) is good, contradicting maximality. Let
+*Claim: \( W_i \subseteq S \) for every \( i \in I \).* Fix \( i \). The subspace \( W_i \cap S \) is \( A \)-invariant and contained in the irreducible \( W_i \), so it is \( \{\elem{0}\} \) or \( W_i \). Suppose it were \( \{\elem{0}\} \). Then \( i \notin J \), since \( j \in J \) gives \( W_j \subseteq S \) and \( W_j \ne \{\elem{0}\} \). We show \( J \cup \{i\} \) is good, contradicting maximality. Let
 \[
-\u + \sum_{j \in J}\w_j + \w_i = \0 , \qquad \u \in U,\ \w_j \in W_j,\ \w_i \in W_i .
+\elem{u} + \sum_{j \in J}\elem{w}_j + \elem{w}_i = \elem{0} , \qquad \elem{u} \in U,\ \elem{w}_j \in W_j,\ \elem{w}_i \in W_i .
 \]
-Then \( \w_i = -\bigl(\u + \sum_{j}\w_j\bigr) \in W_i \cap S = \{\0\} \), so \( \w_i = \0 \); and then \( \u + \sum_j \w_j = \0 \) forces \( \u = \0 \) and every \( \w_j = \0 \), because \( J \) is good (@thm-direct-sum-k-criteria (b)). So the sum over \( J \cup \{i\} \) is direct, which is the contradiction. Hence \( W_i \cap S = W_i \), that is, \( W_i \subseteq S \).
+Then \( \elem{w}_i = -\bigl(\elem{u} + \sum_{j}\elem{w}_j\bigr) \in W_i \cap S = \{\elem{0}\} \), so \( \elem{w}_i = \elem{0} \); and then \( \elem{u} + \sum_j \elem{w}_j = \elem{0} \) forces \( \elem{u} = \elem{0} \) and every \( \elem{w}_j = \elem{0} \), because \( J \) is good (@thm-direct-sum-k-criteria (b)). So the sum over \( J \cup \{i\} \) is direct, which is the contradiction. Hence \( W_i \cap S = W_i \), that is, \( W_i \subseteq S \).
 
 The claim gives \( V = \sum_{i}W_i \subseteq S \), so \( V = S = U \oplus W \) with \( W \) invariant. This proves (a).
 :::
@@ -216,9 +216,9 @@ Let \( A \subseteq M_2(F) \) be the algebra of upper triangular matrices, of dim
 :::
 
 ::: {.solution}
-The \( A \)-invariant subspaces of \( F^2 \) are \( \{\0\} \), \( F\e_1 \) and \( F^2 \), and no others. Certainly all three are invariant, the middle one because \( \X\e_1 = x_{11}\e_1 \) for upper triangular \( \X \). Conversely, let \( F\v \) be an invariant line with \( \v = (x, y) \). Since \( \E_{12} \in A \) and \( \E_{12}\v = (y, 0) \), invariance gives \( (y, 0) = c(x, y) \) for some \( c \in F \). If \( y \ne 0 \) then \( cy = 0 \) gives \( c = 0 \), hence \( y = 0 \) after all; so \( y = 0 \) and \( F\v = F\e_1 \).
+The \( A \)-invariant subspaces of \( F^2 \) are \( \{\cvec{0}\} \), \( F\cvec{e}_1 \) and \( F^2 \), and no others. Certainly all three are invariant, the middle one because \( \X\cvec{e}_1 = x_{11}\cvec{e}_1 \) for upper triangular \( \X \). Conversely, let \( F\cvec{v} \) be an invariant line with \( \cvec{v} = (x, y) \). Since \( \E_{12} \in A \) and \( \E_{12}\cvec{v} = (y, 0) \), invariance gives \( (y, 0) = c(x, y) \) for some \( c \in F \). If \( y \ne 0 \) then \( cy = 0 \) gives \( c = 0 \), hence \( y = 0 \) after all; so \( y = 0 \) and \( F\cvec{v} = F\cvec{e}_1 \).
 
-Now \( F\e_1 \) is an invariant subspace with no invariant complement, since a complement of a line in \( F^2 \) is a line, and \( F\e_1 \) is the only invariant one. So \( A \) does not act semisimply on \( F^2 \). The only irreducible \( A \)-subspace is \( F\e_1 \); in particular \( F^2 \) is not a sum of irreducibles, in agreement with @thm-semisimple-iff-sum-of-simples.
+Now \( F\cvec{e}_1 \) is an invariant subspace with no invariant complement, since a complement of a line in \( F^2 \) is a line, and \( F\cvec{e}_1 \) is the only invariant one. So \( A \) does not act semisimply on \( F^2 \). The only irreducible \( A \)-subspace is \( F\cvec{e}_1 \); in particular \( F^2 \) is not a sum of irreducibles, in agreement with @thm-semisimple-iff-sum-of-simples.
 :::
 
 For contrast, here is an action that does split, and it is the one Section 6 will build on.
@@ -230,7 +230,7 @@ Show that \( A = M_n(F) \) is a semisimple algebra for every \( n \ge 1 \).
 :::
 
 ::: {.solution}
-Section 2 did the work. For \( j = 1, \dots, n \) let \( C_j \subseteq A \) be the column ideal: the matrices all of whose columns except the \( j \)-th are zero. By @prp-left-ideals-of-matrix-algebra (d), each \( C_j \) is a left ideal and \( A = C_1 \oplus \dots \oplus C_n \). Moreover \( C_j = L_W \) for the one-dimensional space of row vectors \( W = \Span(\e_j\tp) \), so \( C_j \) is a **minimal** non-zero left ideal by part (c) of the same proposition.
+Section 2 did the work. For \( j = 1, \dots, n \) let \( C_j \subseteq A \) be the column ideal: the matrices all of whose columns except the \( j \)-th are zero. By @prp-left-ideals-of-matrix-algebra (d), each \( C_j \) is a left ideal and \( A = C_1 \oplus \dots \oplus C_n \). Moreover \( C_j = L_W \) for the one-dimensional space of row vectors \( W = \Span(\cvec{e}_j\tp) \), so \( C_j \) is a **minimal** non-zero left ideal by part (c) of the same proposition.
 
 The \( A \)-invariant subspaces of the regular representation are the left ideals of \( A \), so "minimal non-zero left ideal" says exactly "irreducible \( A \)-subspace". Hence the regular representation of \( A \) is a direct sum of irreducibles, and @thm-semisimple-iff-sum-of-simples makes \( A \) semisimple.
 :::
@@ -244,23 +244,23 @@ Let \( A \) be a semisimple \( F \)-algebra and let \( V \) be any finite-dimens
 :::
 
 ::: {.idea}
-Every vector \( \v \) lies in \( A\v \), because \( 1_A \) acts as the identity; so \( V \) is the sum of the subspaces \( A\v \). Chop \( A \) itself into irreducible left ideals \( L \) and show each \( L\v \) is either zero or irreducible. Then \( V \) is a sum of irreducibles and @thm-semisimple-iff-sum-of-simples finishes.
+Every vector \( \elem{v} \) lies in \( A\elem{v} \), because \( 1_A \) acts as the identity; so \( V \) is the sum of the subspaces \( A\elem{v} \). Chop \( A \) itself into irreducible left ideals \( L \) and show each \( L\elem{v} \) is either zero or irreducible. Then \( V \) is a sum of irreducibles and @thm-semisimple-iff-sum-of-simples finishes.
 :::
 
 ::: {.proof}
-If \( V = \{\0\} \) there is nothing to prove, so let \( \dim V \ge 1 \). Since \( A \) is semisimple, @thm-semisimple-iff-sum-of-simples applied to the regular representation gives \( A = L_1 \oplus \dots \oplus L_k \) with each \( L_m \) an irreducible left ideal.
+If \( V = \{\elem{0}\} \) there is nothing to prove, so let \( \dim V \ge 1 \). Since \( A \) is semisimple, @thm-semisimple-iff-sum-of-simples applied to the regular representation gives \( A = L_1 \oplus \dots \oplus L_k \) with each \( L_m \) an irreducible left ideal.
 
-*Claim: for a left ideal \( L \) that is irreducible and a vector \( \v \in V \), the subspace \( L\v = \{ a\v : a \in L \} \) is either \( \{\0\} \) or an irreducible \( A \)-invariant subspace of \( V \).* It is a subspace, being the image of the linear map \( a \mapsto a\v \) restricted to \( L \), and it is \( A \)-invariant because \( b(a\v) = (ba)\v \) with \( ba \in L \). Suppose \( L\v \ne \{\0\} \) and let \( U \subseteq L\v \) be \( A \)-invariant with \( U \ne \{\0\} \). Put
+*Claim: for a left ideal \( L \) that is irreducible and a vector \( \elem{v} \in V \), the subspace \( L\elem{v} = \{ a\elem{v} : a \in L \} \) is either \( \{\elem{0}\} \) or an irreducible \( A \)-invariant subspace of \( V \).* It is a subspace, being the image of the linear map \( a \mapsto a\elem{v} \) restricted to \( L \), and it is \( A \)-invariant because \( b(a\elem{v}) = (ba)\elem{v} \) with \( ba \in L \). Suppose \( L\elem{v} \ne \{\elem{0}\} \) and let \( U \subseteq L\elem{v} \) be \( A \)-invariant with \( U \ne \{\elem{0}\} \). Put
 \[
-L_0 = \{ a \in L : a\v \in U \} .
+L_0 = \{ a \in L : a\elem{v} \in U \} .
 \]
-This is a subspace of \( L \), and it is a left ideal: for \( b \in A \) and \( a \in L_0 \) we have \( ba \in L \) and \( (ba)\v = b(a\v) \in U \) since \( U \) is invariant. As \( L \) is irreducible, \( L_0 = \{0\} \) or \( L_0 = L \). If \( L_0 = \{0\} \), then every \( \u \in U \) has the form \( \u = a\v \) with \( a \in L \), whence \( a \in L_0 = \{0\} \) and \( \u = \0 \), contradicting \( U \ne \{\0\} \). So \( L_0 = L \), which says \( L\v \subseteq U \) and therefore \( U = L\v \). This proves the claim.
+This is a subspace of \( L \), and it is a left ideal: for \( b \in A \) and \( a \in L_0 \) we have \( ba \in L \) and \( (ba)\elem{v} = b(a\elem{v}) \in U \) since \( U \) is invariant. As \( L \) is irreducible, \( L_0 = \{0\} \) or \( L_0 = L \). If \( L_0 = \{0\} \), then every \( \elem{u} \in U \) has the form \( \elem{u} = a\elem{v} \) with \( a \in L \), whence \( a \in L_0 = \{0\} \) and \( \elem{u} = \elem{0} \), contradicting \( U \ne \{\elem{0}\} \). So \( L_0 = L \), which says \( L\elem{v} \subseteq U \) and therefore \( U = L\elem{v} \). This proves the claim.
 
-Now let \( \v \in V \). Since \( 1_A\v = \v \), we have \( \v \in A\v = L_1\v + \dots + L_k\v \). Hence
+Now let \( \elem{v} \in V \). Since \( 1_A\elem{v} = \elem{v} \), we have \( \elem{v} \in A\elem{v} = L_1\elem{v} + \dots + L_k\elem{v} \). Hence
 \[
-V = \sum_{\v \in V} A\v = \sum_{\v \in V}\ \sum_{m = 1}^{k} L_m\v ,
+V = \sum_{\elem{v} \in V} A\elem{v} = \sum_{\elem{v} \in V}\ \sum_{m = 1}^{k} L_m\elem{v} ,
 \]
-and discarding the summands that are \( \{\0\} \) exhibits \( V \) as a sum of irreducible \( A \)-invariant subspaces. By @thm-semisimple-iff-sum-of-simples, \( A \) acts semisimply on \( V \).
+and discarding the summands that are \( \{\elem{0}\} \) exhibits \( V \) as a sum of irreducible \( A \)-invariant subspaces. By @thm-semisimple-iff-sum-of-simples, \( A \) acts semisimply on \( V \).
 :::
 
 ## How far from semisimple: the radical
@@ -274,14 +274,14 @@ We write \( \operatorname{rad} A \) for what follows. Chapter 14 §01 writes \( 
 
 Let \( A \) be an \( F \)-algebra. Its **radical** is
 \[
-\operatorname{rad} A \coloneqq \bigcap_{V} \{\, a \in A : aV = \{\0\} \,\} ,
+\operatorname{rad} A \coloneqq \bigcap_{V} \{\, a \in A : aV = \{\elem{0}\} \,\} ,
 \]
-where \( V \) runs over all irreducible \( A \)-spaces and \( aV = \{ a\v : \v \in V \} \).
+where \( V \) runs over all irreducible \( A \)-spaces and \( aV = \{ a\elem{v} : \elem{v} \in V \} \).
 :::
 
-In words: the elements that every irreducible representation sends to \( 0 \). The quantifier ranges over a manageable supply: if \( V \) is irreducible and \( \v \in V \) is non-zero, then \( A\v \) is a non-zero invariant subspace, so \( V = A\v \) is the image of the linear map \( a \mapsto a\v \), and \( \dim V \le \dim A \).
+In words: the elements that every irreducible representation sends to \( 0 \). The quantifier ranges over a manageable supply: if \( V \) is irreducible and \( \elem{v} \in V \) is non-zero, then \( A\elem{v} \) is a non-zero invariant subspace, so \( V = A\elem{v} \) is the image of the linear map \( a \mapsto a\elem{v} \), and \( \dim V \le \dim A \).
 
-The radical is a two-sided ideal. It is a subspace, being an intersection of kernels of linear maps; and if \( a \in \operatorname{rad} A \), \( x, y \in A \) and \( V \) is irreducible, then \( (xay)\v = x\bigl(a(y\v)\bigr) = x\0 = \0 \) for every \( \v \in V \). Taking \( y = 1_A \) and \( x = 1_A \) in turn shows \( xa \) and \( ay \) lie in \( \operatorname{rad} A \).
+The radical is a two-sided ideal. It is a subspace, being an intersection of kernels of linear maps; and if \( a \in \operatorname{rad} A \), \( x, y \in A \) and \( V \) is irreducible, then \( (xay)\elem{v} = x\bigl(a(y\elem{v})\bigr) = x\elem{0} = \elem{0} \) for every \( \elem{v} \in V \). Taking \( y = 1_A \) and \( x = 1_A \) in turn shows \( xa \) and \( ay \) lie in \( \operatorname{rad} A \).
 
 The first fact we want is the one the triangular example suggested.
 
@@ -292,13 +292,13 @@ Let \( A \) be an \( F \)-algebra and let \( \cI \subseteq A \) be a two-sided i
 :::
 
 ::: {.proof}
-Let \( V \) be an irreducible \( A \)-space and write \( \cI V = \Span\{ a\v : a \in \cI,\ \v \in V \} \), and more generally \( \cI^{k}V = \Span\{ a_1\cdots a_k\v : a_i \in \cI,\ \v \in V \} \).
+Let \( V \) be an irreducible \( A \)-space and write \( \cI V = \Span\{ a\elem{v} : a \in \cI,\ \elem{v} \in V \} \), and more generally \( \cI^{k}V = \Span\{ a_1\cdots a_k\elem{v} : a_i \in \cI,\ \elem{v} \in V \} \).
 
-The subspace \( \cI V \) is \( A \)-invariant, since \( b(a\v) = (ba)\v \) with \( ba \in \cI \). By irreducibility, \( \cI V = \{\0\} \) or \( \cI V = V \).
+The subspace \( \cI V \) is \( A \)-invariant, since \( b(a\elem{v}) = (ba)\elem{v} \) with \( ba \in \cI \). By irreducibility, \( \cI V = \{\elem{0}\} \) or \( \cI V = V \).
 
-Suppose \( \cI V = V \). Applying \( \cI \) to both sides, \( \cI^{2}V = \cI(\cI V) = \cI V = V \), and repeating gives \( \cI^{k}V = V \) for every \( k \ge 1 \). But \( \cI^{m}V = \{\0\} \) by nilpotency, so \( V = \{\0\} \), contradicting irreducibility.
+Suppose \( \cI V = V \). Applying \( \cI \) to both sides, \( \cI^{2}V = \cI(\cI V) = \cI V = V \), and repeating gives \( \cI^{k}V = V \) for every \( k \ge 1 \). But \( \cI^{m}V = \{\elem{0}\} \) by nilpotency, so \( V = \{\elem{0}\} \), contradicting irreducibility.
 
-Hence \( \cI V = \{\0\} \), that is, every \( a \in \cI \) acts as \( 0 \) on \( V \). Since \( V \) was an arbitrary irreducible \( A \)-space, \( \cI \subseteq \operatorname{rad} A \).
+Hence \( \cI V = \{\elem{0}\} \), that is, every \( a \in \cI \) acts as \( 0 \) on \( V \). Since \( V \) was an arbitrary irreducible \( A \)-space, \( \cI \subseteq \operatorname{rad} A \).
 :::
 
 And the radical really does obstruct semisimplicity.
@@ -326,7 +326,7 @@ Let \( A \) be the algebra of upper triangular \( 2 \times 2 \) matrices and \( 
 ::: {.solution}
 \( \operatorname{rad} A = \cN \), and \( A \) is not semisimple.
 
-\( (\supseteq) \) We saw that \( \cN \) is a two-sided ideal, and \( \cN^2 = \{0\} \) because \( \E_{12}\E_{12} = \0 \). By @lem-nilpotent-ideal-acts-as-zero, \( \cN \subseteq \operatorname{rad} A \).
+\( (\supseteq) \) We saw that \( \cN \) is a two-sided ideal, and \( \cN^2 = \{0\} \) because \( \E_{12}\E_{12} = \O \). By @lem-nilpotent-ideal-acts-as-zero, \( \cN \subseteq \operatorname{rad} A \).
 
 \( (\subseteq) \) For upper triangular \( \X, \Y \) the product has \( (\X\Y)_{11} = x_{11}y_{11} \) and \( (\X\Y)_{22} = x_{22}y_{22} \). So \( \rho_1(\X) = x_{11} \) and \( \rho_2(\X) = x_{22} \) are algebra homomorphisms \( A \to F \), each sending \( \I_2 \) to \( 1 \); they make \( F \) an \( A \)-space in two ways, irreducible because \( \dim F = 1 \). An element of \( \operatorname{rad} A \) must be killed by both, so it has \( x_{11} = x_{22} = 0 \) and lies in \( \cN \).
 
@@ -337,7 +337,7 @@ Since \( \operatorname{rad} A = \cN \ne \{0\} \), @prp-semisimple-has-zero-radic
 
 Chapter 10 §08 already used the word semisimple, for an operator: \( T \) is semisimple when \( m_T \) is a product of **distinct** monic irreducible polynomials (@def-semisimple-operator). That definition was about a polynomial. This section's is about invariant subspaces. They agree, and proving so is the best check that the new definition is the right one.
 
-Fix a finite-dimensional \( V \ne \{\0\} \) over \( F \) and \( T \in \Lin{V} \), and let
+Fix a finite-dimensional \( V \ne \{\elem{0}\} \) over \( F \) and \( T \in \Lin{V} \), and let
 \[
 F[T] \coloneqq \{\, p(T) : p \in F[x] \,\} \subseteq \Lin{V} ,
 \]
@@ -346,7 +346,7 @@ which is a commutative subalgebra of \( \Lin{V} \) containing \( \id_V \) (@prp-
 :::: {#thm-semisimple-operator-iff-semisimple-action}
 [The Two Meanings of Semisimple Agree]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \) and let \( T \in \Lin{V} \). The following are equivalent:
+Let \( V \ne \{\elem{0}\} \) be a finite-dimensional vector space over \( F \) and let \( T \in \Lin{V} \). The following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is semisimple in the sense of @def-semisimple-operator, that is, \( m_T \) is a product of distinct monic irreducible polynomials;
@@ -366,15 +366,15 @@ By the remark preceding the theorem, "\( T \)-invariant" and "\( F[T] \)-invaria
 
 (a) \( \imp \) (c). Write \( m_T = p_1\cdots p_k \) with \( p_1, \dots, p_k \) distinct monic irreducibles, so that every exponent in the factorization is \( 1 \). By @thm-primary-decomposition, \( V = V_1 \oplus \dots \oplus V_k \) with \( V_i = \ker p_i(T) \) a non-zero \( T \)-invariant subspace on which \( m_{T|_{V_i}} = p_i \).
 
-Fix \( i \) and let \( \v \in V_i \) with \( \v \ne \0 \). Then \( p_i(T)\v = \0 \), so the \( T \)-annihilator \( m_{T,\v} \) divides \( p_i \) (@def-t-annihilator); it is monic of degree at least \( 1 \) because \( \v \ne \0 \), and \( p_i \) is irreducible, so \( m_{T,\v} = p_i \). By @thm-cyclic-subspace-basis (a), the cyclic subspace \( Z(\v; T) \) has dimension \( \deg p_i \), and it is \( T \)-invariant (@prp-cyclic-subspace-smallest).
+Fix \( i \) and let \( \elem{v} \in V_i \) with \( \elem{v} \ne \elem{0} \). Then \( p_i(T)\elem{v} = \elem{0} \), so the \( T \)-annihilator \( m_{T,\elem{v}} \) divides \( p_i \) (@def-t-annihilator); it is monic of degree at least \( 1 \) because \( \elem{v} \ne \elem{0} \), and \( p_i \) is irreducible, so \( m_{T,\elem{v}} = p_i \). By @thm-cyclic-subspace-basis (a), the cyclic subspace \( Z(\elem{v}; T) \) has dimension \( \deg p_i \), and it is \( T \)-invariant (@prp-cyclic-subspace-smallest).
 
-\( Z(\v; T) \) is irreducible. Let \( U \subseteq Z(\v; T) \) be \( T \)-invariant with \( U \ne \{\0\} \) and pick \( \u \in U \) with \( \u \ne \0 \). Since \( \u \in V_i \), the same argument gives \( m_{T,\u} = p_i \) and \( \dim Z(\u; T) = \deg p_i \). As \( Z(\u; T) \subseteq U \subseteq Z(\v; T) \) and the two ends have equal dimension, @thm-dim-impl-eq gives \( U = Z(\v; T) \).
+\( Z(\elem{v}; T) \) is irreducible. Let \( U \subseteq Z(\elem{v}; T) \) be \( T \)-invariant with \( U \ne \{\elem{0}\} \) and pick \( \elem{u} \in U \) with \( \elem{u} \ne \elem{0} \). Since \( \elem{u} \in V_i \), the same argument gives \( m_{T,\elem{u}} = p_i \) and \( \dim Z(\elem{u}; T) = \deg p_i \). As \( Z(\elem{u}; T) \subseteq U \subseteq Z(\elem{v}; T) \) and the two ends have equal dimension, @thm-dim-impl-eq gives \( U = Z(\elem{v}; T) \).
 
-Every non-zero \( \v \in V_i \) lies in \( Z(\v; T) \subseteq V_i \), so \( V_i \) is a sum of irreducible \( T \)-invariant subspaces, and hence so is \( V = V_1 + \dots + V_k \).
+Every non-zero \( \elem{v} \in V_i \) lies in \( Z(\elem{v}; T) \subseteq V_i \), so \( V_i \) is a sum of irreducible \( T \)-invariant subspaces, and hence so is \( V = V_1 + \dots + V_k \).
 
 (c) \( \imp \) (a). Write \( V = \sum_{i \in I}W_i \) with each \( W_i \) irreducible.
 
-*Each \( m_{T|_{W_i}} \) is irreducible.* Pick \( \w \in W_i \) with \( \w \ne \0 \). Then \( Z(\w; T) \) is a non-zero \( T \)-invariant subspace of \( W_i \), so \( Z(\w; T) = W_i \), and @thm-cyclic-subspace-basis (a), (c) give \( q \coloneqq m_{T|_{W_i}} = m_{T,\w} \) with \( \deg q = \dim W_i \ge 1 \). Suppose \( q \) were not irreducible. Since \( \deg q \ge 1 \), @def-irreducible-polynomial then gives \( q = fg \) with both \( f \) and \( g \) non-constant, and we may take them monic after dividing each by its leading coefficient. So \( 1 \le \deg f < \deg q \) and \( 1 \le \deg g < \deg q \). Put \( \u = g(T)\w \). Then \( \u \ne \0 \): otherwise \( g(T)\w = \0 \) would give \( m_{T,\w} \mid g \) (@def-t-annihilator), impossible since \( g \ne 0 \) has degree less than \( \deg m_{T,\w} \). Also \( f(T)\u = (fg)(T)\w = q(T)\w = \0 \), so \( m_{T,\u} \mid f \) and, by @thm-cyclic-subspace-basis (a), \( \dim Z(\u; T) \le \deg f < \dim W_i \). But \( Z(\u; T) \) is a non-zero \( T \)-invariant subspace of \( W_i \), hence equal to \( W_i \) by irreducibility — a contradiction. So no such factorization exists and \( q \) is irreducible.
+*Each \( m_{T|_{W_i}} \) is irreducible.* Pick \( \elem{w} \in W_i \) with \( \elem{w} \ne \elem{0} \). Then \( Z(\elem{w}; T) \) is a non-zero \( T \)-invariant subspace of \( W_i \), so \( Z(\elem{w}; T) = W_i \), and @thm-cyclic-subspace-basis (a), (c) give \( q \coloneqq m_{T|_{W_i}} = m_{T,\elem{w}} \) with \( \deg q = \dim W_i \ge 1 \). Suppose \( q \) were not irreducible. Since \( \deg q \ge 1 \), @def-irreducible-polynomial then gives \( q = fg \) with both \( f \) and \( g \) non-constant, and we may take them monic after dividing each by its leading coefficient. So \( 1 \le \deg f < \deg q \) and \( 1 \le \deg g < \deg q \). Put \( \elem{u} = g(T)\elem{w} \). Then \( \elem{u} \ne \elem{0} \): otherwise \( g(T)\elem{w} = \elem{0} \) would give \( m_{T,\elem{w}} \mid g \) (@def-t-annihilator), impossible since \( g \ne 0 \) has degree less than \( \deg m_{T,\elem{w}} \). Also \( f(T)\elem{u} = (fg)(T)\elem{w} = q(T)\elem{w} = \elem{0} \), so \( m_{T,\elem{u}} \mid f \) and, by @thm-cyclic-subspace-basis (a), \( \dim Z(\elem{u}; T) \le \deg f < \dim W_i \). But \( Z(\elem{u}; T) \) is a non-zero \( T \)-invariant subspace of \( W_i \), hence equal to \( W_i \) by irreducibility — a contradiction. So no such factorization exists and \( q \) is irreducible.
 
 *Finitely many pieces suffice.* Start with one \( W_{i_1} \); as long as the sum of the chosen pieces is not \( V \), some \( W_i \) is not contained in it, and adding that one strictly increases the dimension. The process stops, giving \( V = W_{i_1} + \dots + W_{i_r} \).
 
@@ -399,11 +399,11 @@ Two things follow at once. First, the operator case is nothing but the case \( A
 :::
 
 ::: {.solution}
-(a) \( A \) is simple if \( A \ne \{0\} \) and its only two-sided ideals are \( \{0\} \) and \( A \) (@def-simple-algebra); an \( A \)-space \( V \) is irreducible if \( V \ne \{\0\} \) and its only \( A \)-invariant subspaces are \( \{\0\} \) and \( V \) (@def-simple-module). For \( n \ge 2 \) the algebra \( M_n(F) \) is simple, but its regular representation is not irreducible, since the first column ideal \( C_1 \) of @exm-matrix-algebra-semisimple is a proper non-zero left ideal.
+(a) \( A \) is simple if \( A \ne \{0\} \) and its only two-sided ideals are \( \{0\} \) and \( A \) (@def-simple-algebra); an \( A \)-space \( V \) is irreducible if \( V \ne \{\elem{0}\} \) and its only \( A \)-invariant subspaces are \( \{\elem{0}\} \) and \( V \) (@def-simple-module). For \( n \ge 2 \) the algebra \( M_n(F) \) is simple, but its regular representation is not irreducible, since the first column ideal \( C_1 \) of @exm-matrix-algebra-semisimple is a proper non-zero left ideal.
 
 (b) False. Take \( A = F \) acting on \( V = F^2 \) by scalars. Every subspace is invariant and every subspace has a complement, so \( A \) acts semisimply; but \( V \) itself is an invariant subspace of dimension \( 2 \), and it is not irreducible.
 
-(c) In the final paragraph, at the words "Since \( 1_A\v = \v \)": that is the requirement \( \rho(1_A) = \id_V \) and nothing else, and without it \( \v \) need not lie in \( A\v \), so \( V \) need not be the sum of the subspaces \( A\v \). The step \( a = a1_A \) in @prp-semisimple-has-zero-radical is a different statement: it is axiom (A3) of @def-algebra-over-field, which makes \( 1_A \) a two-sided identity of \( A \) itself, and it holds with no representation in sight.
+(c) In the final paragraph, at the words "Since \( 1_A\elem{v} = \elem{v} \)": that is the requirement \( \rho(1_A) = \id_V \) and nothing else, and without it \( \elem{v} \) need not lie in \( A\elem{v} \), so \( V \) need not be the sum of the subspaces \( A\elem{v} \). The step \( a = a1_A \) in @prp-semisimple-has-zero-radical is a different statement: it is axiom (A3) of @def-algebra-over-field, which makes \( 1_A \) a two-sided identity of \( A \) itself, and it holds with no representation in sight.
 
 (d) \( \operatorname{rad} A = \cN \), the strictly upper triangular matrices: the inclusion \( \supseteq \) is @lem-nilpotent-ideal-acts-as-zero applied to the nilpotent ideal \( \cN \), and \( \subseteq \) comes from the two one-dimensional representations \( \X \mapsto x_{11} \) and \( \X \mapsto x_{22} \).
 :::
@@ -424,11 +424,11 @@ Determine which of the following subalgebras of \( M_2(F) \), acting on \( V = F
 :::
 
 ::: {.solution}
-(a) Semisimple. Every subspace is invariant, and every subspace of a finite-dimensional space has a complement (@thm-complement-exists). \( V = F\e_1 \oplus F\e_2 \), and each line is irreducible because it has dimension \( 1 \).
+(a) Semisimple. Every subspace is invariant, and every subspace of a finite-dimensional space has a complement (@thm-complement-exists). \( V = F\cvec{e}_1 \oplus F\cvec{e}_2 \), and each line is irreducible because it has dimension \( 1 \).
 
-(b) Semisimple. By the Quick check above, the invariant subspaces are \( \{\0\} \), \( F\e_1 \), \( F\e_2 \), \( F^2 \); the two lines are complements of each other and the two extreme cases are complements of each other. Again \( V = F\e_1 \oplus F\e_2 \) with both summands irreducible.
+(b) Semisimple. By the Quick check above, the invariant subspaces are \( \{\cvec{0}\} \), \( F\cvec{e}_1 \), \( F\cvec{e}_2 \), \( F^2 \); the two lines are complements of each other and the two extreme cases are complements of each other. Again \( V = F\cvec{e}_1 \oplus F\cvec{e}_2 \) with both summands irreducible.
 
-(c) Not semisimple. The invariant subspaces are the \( \N \)-invariant ones, and the only invariant line is \( F\e_1 \): if \( \v = (x, y) \) with \( y \ne 0 \) then \( \N\v = (y, 0) \) is a non-zero element of \( F\e_1 \), which is not a multiple of \( \v \). So \( F\e_1 \) has no invariant complement. (Alternatively: \( m_{\N} = x^2 \) is not squarefree, so @thm-semisimple-operator-iff-semisimple-action applies.)
+(c) Not semisimple. The invariant subspaces are the \( \N \)-invariant ones, and the only invariant line is \( F\cvec{e}_1 \): if \( \cvec{v} = (x, y) \) with \( y \ne 0 \) then \( \N\cvec{v} = (y, 0) \) is a non-zero element of \( F\cvec{e}_1 \), which is not a multiple of \( \cvec{v} \). So \( F\cvec{e}_1 \) has no invariant complement. (Alternatively: \( m_{\N} = x^2 \) is not squarefree, so @thm-semisimple-operator-iff-semisimple-action applies.)
 
 (d) Semisimple, trivially: \( V \) is itself irreducible, as shown after @def-simple-module, so \( V \) is a one-term direct sum of irreducibles.
 :::
@@ -450,9 +450,9 @@ Let \( \N = \J_2(0) \in M_2(F) \) and \( A = \{a\I_2 + b\N : a, b \in F\} \).
 \[
 (a\I_2 + b\N)(a'\I_2 + b'\N) = aa'\I_2 + (ab' + a'b)\N ,
 \]
-using \( \N^2 = \0 \); the right-hand side lies in \( A \) and is symmetric in the two factors, so \( A \) is a commutative subalgebra of dimension \( 2 \).
+using \( \N^2 = \O \); the right-hand side lies in \( A \) and is symmetric in the two factors, so \( A \) is a commutative subalgebra of dimension \( 2 \).
 
-(b) The displayed product shows \( (a\I_2 + b\N)(c\N) = ac\N \in F\N \), and \( A \) is commutative, so \( F\N \) is a two-sided ideal; \( (F\N)^2 = \{0\} \) since \( \N^2 = \0 \). By @lem-nilpotent-ideal-acts-as-zero, \( F\N \subseteq \operatorname{rad} A \). Conversely \( \varphi(a\I_2 + b\N) = a \) is an algebra homomorphism \( A \to F \) by the same display, and \( \varphi(\I_2) = 1 \), so \( F \) is an irreducible \( A \)-space; an element of \( \operatorname{rad} A \) must have \( a = 0 \). Hence \( \operatorname{rad} A = F\N \).
+(b) The displayed product shows \( (a\I_2 + b\N)(c\N) = ac\N \in F\N \), and \( A \) is commutative, so \( F\N \) is a two-sided ideal; \( (F\N)^2 = \{0\} \) since \( \N^2 = \O \). By @lem-nilpotent-ideal-acts-as-zero, \( F\N \subseteq \operatorname{rad} A \). Conversely \( \varphi(a\I_2 + b\N) = a \) is an algebra homomorphism \( A \to F \) by the same display, and \( \varphi(\I_2) = 1 \), so \( F \) is an irreducible \( A \)-space; an element of \( \operatorname{rad} A \) must have \( a = 0 \). Hence \( \operatorname{rad} A = F\N \).
 
 (c) No: \( \operatorname{rad} A \ne \{0\} \), so @prp-semisimple-has-zero-radical rules it out.
 :::
@@ -488,15 +488,15 @@ For each of the following, decide whether \( F[T] \) acts semisimply on \( V \),
 Let \( A \subseteq M_n(F) \) be the algebra of all diagonal matrices, acting on \( V = F^n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that every \( A \)-invariant subspace of \( V \) is the span of a subset of \( \{\e_1, \dots, \e_n\} \). *Hint: consider \( \E_{ii}\v \).*
+1. Prove that every \( A \)-invariant subspace of \( V \) is the span of a subset of \( \{\cvec{e}_1, \dots, \cvec{e}_n\} \). *Hint: consider \( \E_{ii}\cvec{v} \).*
 2. Deduce that \( A \) acts semisimply on \( V \) and identify the irreducible \( A \)-subspaces.
 :::
 :::
 
 ::: {.solution}
-(a) Let \( U \) be \( A \)-invariant and put \( S = \{ i : u_i \ne 0 \text{ for some } \u \in U \} \). For \( \u \in U \) and each \( i \), the matrix \( \E_{ii} \) is diagonal, so \( \E_{ii}\u = u_i\e_i \in U \); if \( i \in S \), choosing \( \u \) with \( u_i \ne 0 \) gives \( \e_i \in U \). Hence \( \Span\{\e_i : i \in S\} \subseteq U \). Conversely every \( \u \in U \) is \( \sum_{i \in S} u_i\e_i \), since \( u_i = 0 \) for \( i \notin S \) by the definition of \( S \). So \( U = \Span\{\e_i : i \in S\} \).
+(a) Let \( U \) be \( A \)-invariant and put \( S = \{ i : u_i \ne 0 \text{ for some } \cvec{u} \in U \} \). For \( \cvec{u} \in U \) and each \( i \), the matrix \( \E_{ii} \) is diagonal, so \( \E_{ii}\cvec{u} = u_i\cvec{e}_i \in U \); if \( i \in S \), choosing \( \cvec{u} \) with \( u_i \ne 0 \) gives \( \cvec{e}_i \in U \). Hence \( \Span\{\cvec{e}_i : i \in S\} \subseteq U \). Conversely every \( \cvec{u} \in U \) is \( \sum_{i \in S} u_i\cvec{e}_i \), since \( u_i = 0 \) for \( i \notin S \) by the definition of \( S \). So \( U = \Span\{\cvec{e}_i : i \in S\} \).
 
-(b) By (a) the invariant subspaces are indexed by subsets \( S \subseteq \{1, \dots, n\} \), and the complement of \( \Span\{\e_i : i \in S\} \) inside \( V \) given by the complementary subset is again invariant. So \( A \) acts semisimply, and \( V = F\e_1 \oplus \dots \oplus F\e_n \). The irreducible \( A \)-subspaces are exactly the coordinate lines \( F\e_i \): they are irreducible because they have dimension \( 1 \), and by (a) no other subspace is both invariant and free of a proper non-zero invariant subspace.
+(b) By (a) the invariant subspaces are indexed by subsets \( S \subseteq \{1, \dots, n\} \), and the complement of \( \Span\{\cvec{e}_i : i \in S\} \) inside \( V \) given by the complementary subset is again invariant. So \( A \) acts semisimply, and \( V = F\cvec{e}_1 \oplus \dots \oplus F\cvec{e}_n \). The irreducible \( A \)-subspaces are exactly the coordinate lines \( F\cvec{e}_i \): they are irreducible because they have dimension \( 1 \), and by (a) no other subspace is both invariant and free of a proper non-zero invariant subspace.
 :::
 
 :::: {#exr-simple-and-semisimple-c2}
@@ -514,7 +514,7 @@ Let \( A \ne \{0\} \) be a finite-dimensional \( F \)-algebra.
 ::: {.solution}
 (a) \( A \) itself is a non-zero left ideal, so among the non-zero left ideals there is one, \( L \), of smallest dimension. A non-zero left ideal contained in \( L \) is a non-zero left ideal of \( A \), hence has dimension at least \( \dim L \), hence equals \( L \) by @thm-dim-impl-eq. Since the \( A \)-invariant subspaces of the regular representation are the left ideals, \( L \) is an irreducible \( A \)-space.
 
-(b) Let \( V \) be irreducible and \( \v \in V \) non-zero. The set \( A\v \) is an \( A \)-invariant subspace containing \( \v = 1_A\v \), so \( A\v = V \). It is the image of the linear map \( A \to V \), \( a \mapsto a\v \), so \( \dim V \le \dim A \) by @thm-rank-nullity.
+(b) Let \( V \) be irreducible and \( \elem{v} \in V \) non-zero. The set \( A\elem{v} \) is an \( A \)-invariant subspace containing \( \elem{v} = 1_A\elem{v} \), so \( A\elem{v} = V \). It is the image of the linear map \( A \to V \), \( a \mapsto a\elem{v} \), so \( \dim V \le \dim A \) by @thm-rank-nullity.
 
 (c) Let \( L \) be as in (a). Since \( L \ne \{0\} \), pick \( a \in L \) with \( a \ne 0 \); then \( 1_Aa = a \ne 0 \), so \( 1_A \) does not act as \( 0 \) on \( L \) and therefore \( 1_A \notin \operatorname{rad} A \). Hence \( \operatorname{rad} A \ne A \). (Note the contrast with @prp-semisimple-has-zero-radical: the radical is always a proper ideal, but it is \( \{0\} \) only in the semisimple case.)
 :::

@@ -119,7 +119,7 @@ Parts (a)–(d) are the four standard facts about the trace read in this setting
 
 (d) Choose a basis of \( V \) formed by a basis of \( U \) followed by a basis of \( W \). Since both are invariant, the matrix of \( \rho(g) \) in this basis is block diagonal, with the matrices of \( \rho(g)|_U \) and \( \rho(g)|_W \) on the diagonal. The diagonal entries of the big matrix are those of the two blocks, so the traces add (@def-trace-operator).
 
-(e) We may assume \( V \ne \{\0\} \), since otherwise \( \chi \) is the zero function and both claims are clear.
+(e) We may assume \( V \ne \{\elem{0}\} \), since otherwise \( \chi \) is the zero function and both claims are clear.
 
 *Finite order.* By @lem-element-has-finite-order there is an integer \( d \ge 1 \) with \( g^d = 1 \), namely the order of \( g \).
 
@@ -196,7 +196,7 @@ Both proofs of orthogonality run through the same device as Maschke's theorem: a
 
 Let \( \rho \) be a representation of a finite group \( G \) on a complex space \( V \), and set
 \[
-  V^{G} \coloneqq \{\v \in V : \rho(g)\v = \v \text{ for all } g \in G\},
+  V^{G} \coloneqq \{\elem{v} \in V : \rho(g)\elem{v} = \elem{v} \text{ for all } g \in G\},
   \qquad
   P \coloneqq \frac{1}{\lvert G\rvert}\sum_{g \in G}\rho(g) .
 \]
@@ -209,7 +209,7 @@ Then \( V^{G} \) is a subspace, \( P \) is a projection with \( \im P = V^{G} \)
 ::: {.proof}
 \( V^G = \bigcap_{g \in G}\ker(\rho(g) - \id_V) \) is an intersection of subspaces, hence a subspace (@thm-intersection-subspaces).
 
-Fix \( h \in G \). Then \( \rho(h)P = \tfrac1{\lvert G\rvert}\sum_g \rho(hg) = P \), because \( g \mapsto hg \) is a bijection of \( G \) (@thm-group-basic-properties) and so only reorders the terms. Hence \( \rho(h)(P\v) = P\v \) for every \( \v \), giving \( \im P \subseteq V^G \). Conversely, if \( \v \in V^G \) then \( P\v = \tfrac1{\lvert G\rvert}\sum_g \v = \v \). So \( P \) is the identity on \( V^G \); combined with \( \im P \subseteq V^G \) this gives \( P^2 = P \) and \( \im P = V^G \).
+Fix \( h \in G \). Then \( \rho(h)P = \tfrac1{\lvert G\rvert}\sum_g \rho(hg) = P \), because \( g \mapsto hg \) is a bijection of \( G \) (@thm-group-basic-properties) and so only reorders the terms. Hence \( \rho(h)(P\elem{v}) = P\elem{v} \) for every \( \elem{v} \), giving \( \im P \subseteq V^G \). Conversely, if \( \elem{v} \in V^G \) then \( P\elem{v} = \tfrac1{\lvert G\rvert}\sum_g \elem{v} = \elem{v} \). So \( P \) is the identity on \( V^G \); combined with \( \im P \subseteq V^G \) this gives \( P^2 = P \) and \( \im P = V^G \).
 
 Thus \( P \) is a projection (@def-projection-operator) of rank \( \dim V^G \), and \( \tr P = \dim V^G \) by @thm-rank-equals-trace-projection, the field being \( \nC \). On the other hand the trace is linear (@thm-trace-operator-properties), so \( \tr P = \tfrac1{\lvert G\rvert}\sum_g \tr\rho(g) = \tfrac1{\lvert G\rvert}\sum_g \chi_\rho(g) \). This proves the lemma.
 :::
@@ -319,7 +319,7 @@ Two consequences come for free, and both are used in every computation below.
 ::: {#cor-irreducibility-criterion}
 [Irreducibility criterion]
 
-Let \( \rho \) be a complex representation of a finite group \( G \) on \( V \ne \{\0\} \), with character \( \chi \). Write \( V = V_1 \oplus \dots \oplus V_r \) with each \( V_i \) irreducible (@cor-complete-reducibility), and let \( \chi_1, \dots, \chi_s \) be the distinct characters occurring among the \( \chi_{\rho|_{V_i}} \), with multiplicities \( m_1, \dots, m_s \ge 1 \). Then
+Let \( \rho \) be a complex representation of a finite group \( G \) on \( V \ne \{\elem{0}\} \), with character \( \chi \). Write \( V = V_1 \oplus \dots \oplus V_r \) with each \( V_i \) irreducible (@cor-complete-reducibility), and let \( \chi_1, \dots, \chi_s \) be the distinct characters occurring among the \( \chi_{\rho|_{V_i}} \), with multiplicities \( m_1, \dots, m_s \ge 1 \). Then
 \[
   \chi = \sum_{i=1}^{s} m_i\chi_i, \qquad m_i = \inner{\chi}{\chi_i}, \qquad
   \inner{\chi}{\chi} = \sum_{i=1}^{s} m_i^2 .
@@ -358,7 +358,7 @@ For the permutation representation, \( \chi_{\mathrm{perm}} \) counts fixed poin
   \inner{\chi_{\mathrm{perm}}}{\chi_{\mathrm{std}}} &= \tfrac16(1\cdot3\cdot2 + 0 + 0) = 1 .
 \end{aligned}
 \]
-So \( \chi_{\mathrm{perm}} = \chi_{\mathrm{triv}} + \chi_{\mathrm{std}} \), and by @cor-irreducibility-criterion the permutation representation is the direct sum of the trivial and the standard one. That matches the splitting \( \nC^3 = \Span(\e_1+\e_2+\e_3)\oplus W \) found by hand in @exm-s3-irreducibles, and it was found here without looking at a single vector.
+So \( \chi_{\mathrm{perm}} = \chi_{\mathrm{triv}} + \chi_{\mathrm{std}} \), and by @cor-irreducibility-criterion the permutation representation is the direct sum of the trivial and the standard one. That matches the splitting \( \nC^3 = \Span(\cvec{e}_1+\cvec{e}_2+\cvec{e}_3)\oplus W \) found by hand in @exm-s3-irreducibles, and it was found here without looking at a single vector.
 :::
 
 ## The characters span the class functions
@@ -411,7 +411,7 @@ Now \( \rho \) is equivalent to some \( \rho_i \), so \( \chi_\rho = \chi_i \) b
 **Claim 3.** \( T_f^\rho = 0 \) for **every** representation \( \rho \).
 
 ::: {.proof}
-We may assume \( V \ne \{\0\} \). By @cor-complete-reducibility, \( V = V_1\oplus\dots\oplus V_r \) with each \( V_j \) invariant and \( \rho|_{V_j} \) irreducible. Each \( \rho(g) \) maps \( V_j \) into \( V_j \), hence so does \( T_f^\rho \), and its restriction to \( V_j \) is \( \sum_g \conj{f(g)}\,\rho|_{V_j}(g) = T_f^{\rho|_{V_j}} \), which is \( 0 \) by Claim 2. So \( T_f^\rho \) vanishes on each \( V_j \), hence on their sum \( V \).
+We may assume \( V \ne \{\elem{0}\} \). By @cor-complete-reducibility, \( V = V_1\oplus\dots\oplus V_r \) with each \( V_j \) invariant and \( \rho|_{V_j} \) irreducible. Each \( \rho(g) \) maps \( V_j \) into \( V_j \), hence so does \( T_f^\rho \), and its restriction to \( V_j \) is \( \sum_g \conj{f(g)}\,\rho|_{V_j}(g) = T_f^{\rho|_{V_j}} \), which is \( 0 \) by Claim 2. So \( T_f^\rho \) vanishes on each \( V_j \), hence on their sum \( V \).
 :::
 :::
 
@@ -553,7 +553,7 @@ Read as a matrix, the table is \( (i^{jm})_{m, j} \), which up to the factor \( 
 :::
 
 ::: {.warning}
-**The character table does not determine the group.** Two non-isomorphic groups can have identical character tables. The standard witness is a pair of groups of order \( 8 \): the eight symmetries of a square (four rotations and four reflections), and the group \( \{\pm\I_2, \pm\i, \pm\j, \pm\k\} \) sitting inside the quaternions \( \nH \) of @def-quaternions under multiplication. Both have five conjugacy classes and degrees \( 1, 1, 1, 1, 2 \), and their tables agree entry for entry, yet the groups are not isomorphic. **This is stated on credit and not proved here**; nothing below depends on it. What the character table *does* determine is every complex representation of the group, up to equivalence (@cor-irreducibility-criterion).
+**The character table does not determine the group.** Two non-isomorphic groups can have identical character tables. The standard witness is a pair of groups of order \( 8 \): the eight symmetries of a square (four rotations and four reflections), and the group \( \{\pm\I_2, \pm\elem{i}, \pm\elem{j}, \pm\elem{k}\} \) sitting inside the quaternions \( \nH \) of @def-quaternions under multiplication. Both have five conjugacy classes and degrees \( 1, 1, 1, 1, 2 \), and their tables agree entry for entry, yet the groups are not isomorphic. **This is stated on credit and not proved here**; nothing below depends on it. What the character table *does* determine is every complex representation of the group, up to equivalence (@cor-irreducibility-criterion).
 :::
 
 ## Exercises
@@ -587,7 +587,7 @@ Read as a matrix, the table is \( (i^{jm})_{m, j} \), which up to the factor \( 
 ::: {#exr-characters-b1}
 [B1: A character computed and decomposed]
 
-Let \( \P_\tau \) be the permutation matrix of \( \tau \in S_3 \), so that \( \P_\tau\e_i = \e_{\tau(i)} \) (@def-permutation-matrix), and let \( \pi \) be the representation of \( S_3 \) on \( \Lin{\nC^3} \) given by \( \pi(\tau)(f) = \P_\tau\, f\, \P_\tau^{-1} \).
+Let \( \P_\tau \) be the permutation matrix of \( \tau \in S_3 \), so that \( \P_\tau\cvec{e}_i = \cvec{e}_{\tau(i)} \) (@def-permutation-matrix), and let \( \pi \) be the representation of \( S_3 \) on \( \Lin{\nC^3} \) given by \( \pi(\tau)(f) = \P_\tau\, f\, \P_\tau^{-1} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Compute the character of \( \pi \) on the three conjugacy classes.
@@ -679,7 +679,7 @@ Let \( G \) be a finite group acting on \( \{1, \dots, n\} \) through a homomorp
 \]
 is exactly the average of those counts. By @lem-average-projection applied to \( \rho \), the same quantity is \( \dim(\nC^n)^G \).
 
-(b) Take \( G = S_n \) and \( \varphi = \id \). A vector \( \x \in \nC^n \) fixed by every \( \rho(\tau) \) has \( x_i = x_j \) for all \( i \ne j \), by taking \( \tau \) the transposition \( (i\ j) \); conversely every vector with equal coordinates is fixed. So \( (\nC^n)^{S_n} = \Span(\e_1 + \dots + \e_n) \), of dimension \( 1 \) (for \( n = 1 \) this is \( \nC \) itself). By (a) the average number of fixed points equals that dimension, namely \( 1 \).
+(b) Take \( G = S_n \) and \( \varphi = \id \). A vector \( \cvec{x} \in \nC^n \) fixed by every \( \rho(\tau) \) has \( x_i = x_j \) for all \( i \ne j \), by taking \( \tau \) the transposition \( (i\ j) \); conversely every vector with equal coordinates is fixed. So \( (\nC^n)^{S_n} = \Span(\cvec{e}_1 + \dots + \cvec{e}_n) \), of dimension \( 1 \) (for \( n = 1 \) this is \( \nC \) itself). By (a) the average number of fixed points equals that dimension, namely \( 1 \).
 
 (c) For \( S_3 \), \( \chi_\rho = (3, 1, 0) \) on classes of sizes \( 1, 3, 2 \), so the average number of fixed points is \( \tfrac16(1\cdot3 + 3\cdot1 + 2\cdot0) = 1 \). Directly: \( \id \) fixes three points, each of the three transpositions fixes one, and each of the two \( 3 \)-cycles fixes none, giving \( (3 + 3 + 0)/6 = 1 \). And \( \dim(\nC^3)^{S_3} = 1 \) by (b). The three agree.
 :::
