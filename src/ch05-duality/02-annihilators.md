@@ -17,7 +17,7 @@ For the \( z \)-axis \( \Span((0, 0, 1)) \), the same computation gives \( c = 0
 
 Let \( V \) be a vector space over \( F \), and let \( S \subseteq V \) be **any subset**. The **annihilator** of \( S \) is
 \[
-S^{0} \coloneqq \{ \varphi \in V^{*} : \varphi(\s) = 0 \text{ for all } \s \in S \}.
+S^{0} \coloneqq \{ \varphi \in V^{*} : \varphi(\elem{s}) = 0 \text{ for all } \elem{s} \in S \}.
 \]
 :::
 
@@ -32,9 +32,9 @@ Let \( V \) be a vector space over \( F \), and let \( S \subseteq V \). Then \(
 :::
 
 ::: {.proof}
-We use the subspace test (@thm-subspace-test) in \( V^{*} \). The zero functional sends every \( \s \in S \) to \( 0 \), so it lies in \( S^{0} \). Let \( \varphi, \psi \in S^{0} \) and \( c \in F \). For every \( \s \in S \), the pointwise operations of @def-dual-space give
+We use the subspace test (@thm-subspace-test) in \( V^{*} \). The zero functional sends every \( \elem{s} \in S \) to \( 0 \), so it lies in \( S^{0} \). Let \( \varphi, \psi \in S^{0} \) and \( c \in F \). For every \( \elem{s} \in S \), the pointwise operations of @def-dual-space give
 \[
-(\varphi + \psi)(\s) = \varphi(\s) + \psi(\s) = 0 + 0 = 0, \qquad (c\varphi)(\s) = c\,\varphi(\s) = c \cdot 0 = 0 .
+(\varphi + \psi)(\elem{s}) = \varphi(\elem{s}) + \psi(\elem{s}) = 0 + 0 = 0, \qquad (c\varphi)(\elem{s}) = c\,\varphi(\elem{s}) = c \cdot 0 = 0 .
 \]
 Hence \( \varphi + \psi \in S^{0} \) and \( c\varphi \in S^{0} \), and \( S^{0} \) is a subspace of \( V^{*} \).
 :::
@@ -43,14 +43,14 @@ Hence \( \varphi + \psi \in S^{0} \) and \( c\varphi \in S^{0} \), and \( S^{0} 
 [First Annihilators]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For any vector space \( V \), find \( \{\0\}^{0} \), \( \emptyset^{0} \) and \( V^{0} \).
+1. For any vector space \( V \), find \( \{\elem{0}\}^{0} \), \( \emptyset^{0} \) and \( V^{0} \).
 2. In \( M_2(F) \), find the annihilator of the single matrix \( \E_{11} \).
 3. In \( \nR[x]_{\le 2} \), find the annihilator of \( S = \{1, x\} \).
 :::
 ::::
 
 ::: {.solution}
-(a) Every functional sends \( \0 \) to \( 0 \) (@thm-zero-maps-to-zero), so \( \{\0\}^{0} = V^{*} \). The condition "for all \( \s \in \emptyset \)" holds vacuously, so \( \emptyset^{0} = V^{*} \). A functional in \( V^{0} \) takes the value \( 0 \) at every vector, so it is the zero functional, and \( V^{0} = \{0\} \). These degenerate cases fix the direction of everything that follows: the smallest subspace of \( V \) has the largest annihilator, and the largest has the smallest.
+(a) Every functional sends \( \elem{0} \) to \( 0 \) (@thm-zero-maps-to-zero), so \( \{\elem{0}\}^{0} = V^{*} \). The condition "for all \( \elem{s} \in \emptyset \)" holds vacuously, so \( \emptyset^{0} = V^{*} \). A functional in \( V^{0} \) takes the value \( 0 \) at every vector, so it is the zero functional, and \( V^{0} = \{0\} \). These degenerate cases fix the direction of everything that follows: the smallest subspace of \( V \) has the largest annihilator, and the largest has the smallest.
 
 (b) Let \( \varepsilon_{ij}(\A) = a_{ij} \) be the dual basis of the standard basis \( (\E_{11}, \E_{12}, \E_{21}, \E_{22}) \). By @thm-dual-basis (c), every \( \psi \in M_2(F)^{*} \) is \( \psi = \sum_{i,j} \psi(\E_{ij})\,\varepsilon_{ij} \). Such a \( \psi \) lies in \( \{\E_{11}\}^{0} \) exactly when \( \psi(\E_{11}) = 0 \). Hence
 \[
@@ -61,7 +61,7 @@ the functionals \( \A \mapsto c_{12}a_{12} + c_{21}a_{21} + c_{22}a_{22} \). It 
 (c) Let \( (\varphi_0, \varphi_1, \varphi_2) \) be the dual basis of \( (1, x, x^2) \), so \( \varphi_k \) reads off the coefficient of \( x^k \). A functional \( \psi = \psi(1)\varphi_0 + \psi(x)\varphi_1 + \psi(x^2)\varphi_2 \) lies in \( S^{0} \) exactly when \( \psi(1) = \psi(x) = 0 \), that is, when \( \psi = \psi(x^2)\varphi_2 \). So \( S^{0} = \Span(\varphi_2) \): the only equations satisfied by both \( 1 \) and \( x \) are the multiples of "the coefficient of \( x^2 \) is \( 0 \)".
 :::
 
-**Non-example by minimal change.** Shift the plane of the opening example off the origin: \( A = \{ (x, y, z) \in \nR^3 : x + y - z = 1 \} \). The set is still cut out by the same left-hand side, but \( \varphi(x, y, z) = x + y - z \) takes the value \( 1 \), not \( 0 \), on \( A \), so the defining clause \( \varphi(\s) = 0 \) fails and \( \varphi \notin A^{0} \). In fact \( A^{0} = \{0\} \): the set \( A \) contains \( (1, 0, 0) \), \( (0, 1, 0) \) and \( (0, 0, -1) \), and a functional \( ax + by + cz \) vanishing at these three vectors has \( a = b = c = 0 \). Annihilators record only **homogeneous** equations.
+**Non-example by minimal change.** Shift the plane of the opening example off the origin: \( A = \{ (x, y, z) \in \nR^3 : x + y - z = 1 \} \). The set is still cut out by the same left-hand side, but \( \varphi(x, y, z) = x + y - z \) takes the value \( 1 \), not \( 0 \), on \( A \), so the defining clause \( \varphi(\elem{s}) = 0 \) fails and \( \varphi \notin A^{0} \). In fact \( A^{0} = \{0\} \): the set \( A \) contains \( (1, 0, 0) \), \( (0, 1, 0) \) and \( (0, 0, -1) \), and a functional \( ax + by + cz \) vanishing at these three vectors has \( a = b = c = 0 \). Annihilators record only **homogeneous** equations.
 
 **Why this definition.** We allow any subset \( S \), not only subspaces, because subspaces are usually handed to us by spanning lists, and we want to test a functional on the list alone. The theorem at the end of this section shows that this loses nothing: \( S^{0} = (\Span S)^{0} \). The name is literal. To annihilate is to reduce to nothing, and the functionals in \( S^{0} \) reduce every vector of \( S \) to \( 0 \).
 
@@ -80,28 +80,28 @@ Let \( V \) be a finite-dimensional vector space over \( F \), and let \( U \) b
 \[
 \dim U + \dim U^{0} = \dim V .
 \]
-More precisely, if \( (\u_1, \dots, \u_m, \v_{m+1}, \dots, \v_n) \) is a basis of \( V \) extending a basis \( (\u_1, \dots, \u_m) \) of \( U \), with dual basis \( (\varphi_1, \dots, \varphi_n) \), then \( (\varphi_{m+1}, \dots, \varphi_n) \) is a basis of \( U^{0} \).
+More precisely, if \( (\elem{u}_1, \dots, \elem{u}_m, \elem{v}_{m+1}, \dots, \elem{v}_n) \) is a basis of \( V \) extending a basis \( (\elem{u}_1, \dots, \elem{u}_m) \) of \( U \), with dual basis \( (\varphi_1, \dots, \varphi_n) \), then \( (\varphi_{m+1}, \dots, \varphi_n) \) is a basis of \( U^{0} \).
 :::
 
 ::: {.idea}
-This is a dimension formula, so we start from the smallest subspace, \( U \), take a basis and extend it to \( V \). The dual basis now splits in two. The last \( n - m \) functionals vanish on every \( \u_i \), by the delta, so they vanish on \( U \). The first \( m \) do not. To see that nothing else is in \( U^{0} \), expand a functional \( \psi \in U^{0} \) in the dual basis: its coefficients are its values on the basis, and the first \( m \) values are \( \psi(\u_i) = 0 \).
+This is a dimension formula, so we start from the smallest subspace, \( U \), take a basis and extend it to \( V \). The dual basis now splits in two. The last \( n - m \) functionals vanish on every \( \elem{u}_i \), by the delta, so they vanish on \( U \). The first \( m \) do not. To see that nothing else is in \( U^{0} \), expand a functional \( \psi \in U^{0} \) in the dual basis: its coefficients are its values on the basis, and the first \( m \) values are \( \psi(\elem{u}_i) = 0 \).
 :::
 
 ::: {.proof}
-Since \( U \) is a subspace of the finite-dimensional space \( V \), it has a basis \( (\u_1, \dots, \u_m) \) (@thm-subspace-dimension, @cor-basis-existence), and by the Basis Extension Theorem (@thm-basis-extension) it extends to a basis \( \cB = (\u_1, \dots, \u_m, \v_{m+1}, \dots, \v_n) \) of \( V \), where \( n = \dim V \). Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \cB \) (@thm-dual-basis).
+Since \( U \) is a subspace of the finite-dimensional space \( V \), it has a basis \( (\elem{u}_1, \dots, \elem{u}_m) \) (@thm-subspace-dimension, @cor-basis-existence), and by the Basis Extension Theorem (@thm-basis-extension) it extends to a basis \( \cB = (\elem{u}_1, \dots, \elem{u}_m, \elem{v}_{m+1}, \dots, \elem{v}_n) \) of \( V \), where \( n = \dim V \). Let \( (\varphi_1, \dots, \varphi_n) \) be the dual basis of \( \cB \) (@thm-dual-basis).
 
-*The \( \varphi_j \) with \( j > m \) lie in \( U^{0} \).* Let \( j > m \) and \( \u \in U \), say \( \u = a_1\u_1 + \dots + a_m\u_m \). By @thm-linear-combination, \( \varphi_j(\u) = \sum_{i=1}^{m} a_i\varphi_j(\u_i) = 0 \), since \( \varphi_j(\u_i) = \delta_{ji} = 0 \) for \( i \le m < j \).
+*The \( \varphi_j \) with \( j > m \) lie in \( U^{0} \).* Let \( j > m \) and \( \elem{u} \in U \), say \( \elem{u} = a_1\elem{u}_1 + \dots + a_m\elem{u}_m \). By @thm-linear-combination, \( \varphi_j(\elem{u}) = \sum_{i=1}^{m} a_i\varphi_j(\elem{u}_i) = 0 \), since \( \varphi_j(\elem{u}_i) = \delta_{ji} = 0 \) for \( i \le m < j \).
 
 *They span \( U^{0} \).* Let \( \psi \in U^{0} \). By @thm-dual-basis (c),
 \[
-\psi = \sum_{i=1}^{m} \psi(\u_i)\,\varphi_i + \sum_{j=m+1}^{n} \psi(\v_j)\,\varphi_j = \sum_{j=m+1}^{n} \psi(\v_j)\,\varphi_j ,
+\psi = \sum_{i=1}^{m} \psi(\elem{u}_i)\,\varphi_i + \sum_{j=m+1}^{n} \psi(\elem{v}_j)\,\varphi_j = \sum_{j=m+1}^{n} \psi(\elem{v}_j)\,\varphi_j ,
 \]
-because \( \psi(\u_i) = 0 \) for \( \u_i \in U \). Hence \( U^{0} \subseteq \Span(\varphi_{m+1}, \dots, \varphi_n) \), and the reverse inclusion holds because \( U^{0} \) is a subspace (@prp-annihilator-subspace, @thm-span-subspace).
+because \( \psi(\elem{u}_i) = 0 \) for \( \elem{u}_i \in U \). Hence \( U^{0} \subseteq \Span(\varphi_{m+1}, \dots, \varphi_n) \), and the reverse inclusion holds because \( U^{0} \) is a subspace (@prp-annihilator-subspace, @thm-span-subspace).
 
 *They are independent,* being part of the basis \( (\varphi_1, \dots, \varphi_n) \) of \( V^{*} \). Therefore \( (\varphi_{m+1}, \dots, \varphi_n) \) is a basis of \( U^{0} \), and \( \dim U^{0} = n - m = \dim V - \dim U \). This proves the theorem.
 :::
 
-Alternatively, restrict functionals to \( U \). The map \( R \colon V^{*} \to U^{*} \), \( \varphi \mapsto \varphi|_U \), is linear, and its kernel is \( U^{0} \) by definition. It is surjective: given \( \xi \in U^{*} \), @thm-linear-transform-basis gives \( \varphi \in V^{*} \) with \( \varphi(\u_i) = \xi(\u_i) \) and \( \varphi(\v_j) = 0 \), and then \( \varphi|_U = \xi \) because both agree on a basis of \( U \). By the Rank–Nullity Theorem (@thm-rank-nullity) and @cor-dimension-dual-space, \( \dim V = \dim V^{*} = \dim U^{0} + \dim U^{*} = \dim U^{0} + \dim U \). This route shows **why** the formula holds: a functional on \( V \) is a functional on \( U \) plus a choice of values off \( U \), and \( U^{0} \) measures that choice.
+Alternatively, restrict functionals to \( U \). The map \( R \colon V^{*} \to U^{*} \), \( \varphi \mapsto \varphi|_U \), is linear, and its kernel is \( U^{0} \) by definition. It is surjective: given \( \xi \in U^{*} \), @thm-linear-transform-basis gives \( \varphi \in V^{*} \) with \( \varphi(\elem{u}_i) = \xi(\elem{u}_i) \) and \( \varphi(\elem{v}_j) = 0 \), and then \( \varphi|_U = \xi \) because both agree on a basis of \( U \). By the Rank–Nullity Theorem (@thm-rank-nullity) and @cor-dimension-dual-space, \( \dim V = \dim V^{*} = \dim U^{0} + \dim U^{*} = \dim U^{0} + \dim U \). This route shows **why** the formula holds: a functional on \( V \) is a functional on \( U \) plus a choice of values off \( U \), and \( U^{0} \) measures that choice.
 
 The theorem is the second signature move of the chapter: **pass to the dual and count.** One immediate consequence: if \( U \) is a **proper** subspace of a finite-dimensional \( V \), then \( \dim U^{0} > 0 \), so some **non-zero** functional vanishes on \( U \). Equivalently, a list spans a finite-dimensional \( V \) if and only if the only functional that kills every vector of the list is \( 0 \): apply the previous sentence to the span \( U \) of the list, and note that a functional kills every vector of the list exactly when it kills \( U \), by @thm-linear-combination.
 
@@ -114,14 +114,14 @@ Find a basis of \( U^{0} \) for \( U = \Span((1, 2, 0), (0, 1, 1)) \subseteq \nR
 ::::
 
 ::: {.solution}
-By @thm-functionals-on-fn, every functional is \( \varphi_{\a}(\x) = \a\tp\x \) for a unique \( \a = (a_1, a_2, a_3) \). By linearity, \( \varphi_{\a} \) vanishes on \( U \) if and only if it vanishes on the two spanning vectors (a combination of vectors killed by \( \varphi_{\a} \) is killed, by @thm-linear-combination). These two conditions are
+By @thm-functionals-on-fn, every functional is \( \varphi_{\cvec{a}}(\cvec{x}) = \cvec{a}\tp\cvec{x} \) for a unique \( \cvec{a} = (a_1, a_2, a_3) \). By linearity, \( \varphi_{\cvec{a}} \) vanishes on \( U \) if and only if it vanishes on the two spanning vectors (a combination of vectors killed by \( \varphi_{\cvec{a}} \) is killed, by @thm-linear-combination). These two conditions are
 \[
 \begin{aligned}
 &a_1 + 2a_2 = 0, \qquad a_2 + a_3 = 0, \\
-&\text{that is,} \qquad \A\a = \0 \quad \text{with} \quad \A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix},
+&\text{that is,} \qquad \A\cvec{a} = \cvec{0} \quad \text{with} \quad \A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix},
 \end{aligned}
 \]
-the matrix whose **rows** are the spanning vectors. So \( \varphi_{\a} \in U^{0} \) if and only if \( \a \in \nul(\A) \). Subtracting twice row 2 from row 1 gives the RREF
+the matrix whose **rows** are the spanning vectors. So \( \varphi_{\cvec{a}} \in U^{0} \) if and only if \( \cvec{a} \in \nul(\A) \). Subtracting twice row 2 from row 1 gives the RREF
 \[
 \begin{pmatrix} 1 & 0 & -2 \\ 0 & 1 & 1 \end{pmatrix},
 \]
@@ -131,7 +131,7 @@ with \( a_3 \) free. By @thm-basis-null-space, \( \nul(\A) = \Span((2, -1, 1)) \
 \]
 Check: \( \psi(1, 2, 0) = 2 - 2 + 0 = 0 \) and \( \psi(0, 1, 1) = -1 + 1 = 0 \). The two spanning vectors are independent (neither is a multiple of the other), so \( \dim U = 2 \), and \( \dim U + \dim U^{0} = 2 + 1 = 3 \), as @thm-dimension-annihilator predicts. As a by-product, \( U \) is the plane \( 2x - y + z = 0 \): \( U \subseteq \ker\psi \), both have dimension \( 2 \) (@prp-nonzero-functional-surjective), and @thm-dim-impl-eq gives equality.
 
-The same recipe works in general. For \( U = \Span(\u_1, \dots, \u_m) \subseteq F^n \), let \( \A \) have rows \( \u_1\tp, \dots, \u_m\tp \). Then \( U^{0} = \{ \varphi_{\a} : \a \in \nul(\A) \} \), and the isomorphism of @thm-functionals-on-fn carries a basis of \( \nul(\A) \) to a basis of \( U^{0} \).
+The same recipe works in general. For \( U = \Span(\cvec{u}_1, \dots, \cvec{u}_m) \subseteq F^n \), let \( \A \) have rows \( \cvec{u}_1\tp, \dots, \cvec{u}_m\tp \). Then \( U^{0} = \{ \varphi_{\cvec{a}} : \cvec{a} \in \nul(\A) \} \), and the isomorphism of @thm-functionals-on-fn carries a basis of \( \nul(\A) \) to a basis of \( U^{0} \).
 :::
 
 Away from \( F^n \), counting often replaces the computation entirely.
@@ -178,13 +178,13 @@ Parts (a)–(c) are unwinding definitions: fix a functional in one side and test
 :::
 
 ::: {.proof}
-(a) Let \( \varphi \in T^{0} \). Every \( \s \in S \) lies in \( T \), so \( \varphi(\s) = 0 \). Hence \( \varphi \in S^{0} \).
+(a) Let \( \varphi \in T^{0} \). Every \( \elem{s} \in S \) lies in \( T \), so \( \varphi(\elem{s}) = 0 \). Hence \( \varphi \in S^{0} \).
 
-(b) Since \( S \subseteq \Span S \) (@thm-span-subspace), part (a) gives \( (\Span S)^{0} \subseteq S^{0} \). Conversely, let \( \varphi \in S^{0} \) and \( \v \in \Span S \), say \( \v = a_1\s_1 + \dots + a_k\s_k \) with \( \s_i \in S \) and \( k \ge 0 \). By @thm-linear-combination, \( \varphi(\v) = \sum_i a_i\varphi(\s_i) = 0 \). Hence \( \varphi \in (\Span S)^{0} \).
+(b) Since \( S \subseteq \Span S \) (@thm-span-subspace), part (a) gives \( (\Span S)^{0} \subseteq S^{0} \). Conversely, let \( \varphi \in S^{0} \) and \( \elem{v} \in \Span S \), say \( \elem{v} = a_1\elem{s}_1 + \dots + a_k\elem{s}_k \) with \( \elem{s}_i \in S \) and \( k \ge 0 \). By @thm-linear-combination, \( \varphi(\elem{v}) = \sum_i a_i\varphi(\elem{s}_i) = 0 \). Hence \( \varphi \in (\Span S)^{0} \).
 
-(c) Since \( U \subseteq U + W \) and \( W \subseteq U + W \) (@thm-subspace-sum), part (a) gives \( (U + W)^{0} \subseteq U^{0} \) and \( (U + W)^{0} \subseteq W^{0} \), so \( (U + W)^{0} \subseteq U^{0} \cap W^{0} \). Conversely, let \( \varphi \in U^{0} \cap W^{0} \), and let \( \u + \w \in U + W \) with \( \u \in U \), \( \w \in W \). Then \( \varphi(\u + \w) = \varphi(\u) + \varphi(\w) = 0 + 0 = 0 \). Hence \( \varphi \in (U + W)^{0} \).
+(c) Since \( U \subseteq U + W \) and \( W \subseteq U + W \) (@thm-subspace-sum), part (a) gives \( (U + W)^{0} \subseteq U^{0} \) and \( (U + W)^{0} \subseteq W^{0} \), so \( (U + W)^{0} \subseteq U^{0} \cap W^{0} \). Conversely, let \( \varphi \in U^{0} \cap W^{0} \), and let \( \elem{u} + \elem{w} \in U + W \) with \( \elem{u} \in U \), \( \elem{w} \in W \). Then \( \varphi(\elem{u} + \elem{w}) = \varphi(\elem{u}) + \varphi(\elem{w}) = 0 + 0 = 0 \). Hence \( \varphi \in (U + W)^{0} \).
 
-(d) \( (\supseteq) \) Let \( \varphi = \psi + \chi \) with \( \psi \in U^{0} \) and \( \chi \in W^{0} \), and let \( \v \in U \cap W \). Since \( \v \in U \) and \( \v \in W \), \( \varphi(\v) = \psi(\v) + \chi(\v) = 0 + 0 = 0 \). Hence \( U^{0} + W^{0} \subseteq (U \cap W)^{0} \).
+(d) \( (\supseteq) \) Let \( \varphi = \psi + \chi \) with \( \psi \in U^{0} \) and \( \chi \in W^{0} \), and let \( \elem{v} \in U \cap W \). Since \( \elem{v} \in U \) and \( \elem{v} \in W \), \( \varphi(\elem{v}) = \psi(\elem{v}) + \chi(\elem{v}) = 0 + 0 = 0 \). Hence \( U^{0} + W^{0} \subseteq (U \cap W)^{0} \).
 
 \( (\subseteq) \) Let \( n = \dim V \). The subspaces \( U \), \( W \), \( U \cap W \) (@thm-intersection-subspaces) and \( U + W \) (@thm-subspace-sum) of \( V \) are finite-dimensional by @thm-subspace-dimension. The space \( V^{*} \) has dimension \( n \) by @cor-dimension-dual-space, so its subspaces \( U^{0} \), \( W^{0} \) are finite-dimensional too. By the Dimension Formula for Sums (@thm-dimension-formula-subspace-dim) in \( V^{*} \), then (c),
 \[
@@ -221,24 +221,24 @@ Parts (a)–(c) and the inclusion \( (\supseteq) \) in (d) hold in every vector 
 1. Define the annihilator \( S^{0} \) of a subset \( S \) of a vector space \( V \).
 2. True or false: \( U^{0} \) is a subspace of \( V \). Justify your answer.
 3. Let \( U \) be a \( 2 \)-dimensional subspace of \( \nR^5 \). What is \( \dim U^{0} \)?
-4. For a finite-dimensional \( V \), what are \( \{\0\}^{0} \) and \( V^{0} \)?
+4. For a finite-dimensional \( V \), what are \( \{\elem{0}\}^{0} \) and \( V^{0} \)?
 5. True or false: if \( U \subsetneq W \) are subspaces of a finite-dimensional \( V \), then \( W^{0} \subsetneq U^{0} \). Justify your answer.
-6. To compute \( U^{0} \) for \( U = \Span(\u_1, \dots, \u_m) \subseteq F^n \), which matrix do you row reduce, and why?
+6. To compute \( U^{0} \) for \( U = \Span(\cvec{u}_1, \dots, \cvec{u}_m) \subseteq F^n \), which matrix do you row reduce, and why?
 :::
 ::::
 
 ::: {.solution}
-(a) \( S^{0} = \{ \varphi \in V^{*} : \varphi(\s) = 0 \text{ for all } \s \in S \} \) (@def-annihilator).
+(a) \( S^{0} = \{ \varphi \in V^{*} : \varphi(\elem{s}) = 0 \text{ for all } \elem{s} \in S \} \) (@def-annihilator).
 
 (b) False. \( U^{0} \) is a subspace of the dual space \( V^{*} \) (@prp-annihilator-subspace); its elements are functionals, not vectors of \( V \).
 
 (c) \( \dim U^{0} = 5 - 2 = 3 \), by @thm-dimension-annihilator.
 
-(d) \( \{\0\}^{0} = V^{*} \) and \( V^{0} = \{0\} \), by @exm-annihilators (a).
+(d) \( \{\elem{0}\}^{0} = V^{*} \) and \( V^{0} = \{0\} \), by @exm-annihilators (a).
 
 (e) True. By @thm-annihilator-properties (a), \( W^{0} \subseteq U^{0} \). Since \( U \subsetneq W \), \( \dim U < \dim W \) by @thm-dim-impl-eq, so \( \dim W^{0} = \dim V - \dim W < \dim V - \dim U = \dim U^{0} \). Hence the inclusion is strict.
 
-(f) The matrix \( \A \) whose **rows** are \( \u_1\tp, \dots, \u_m\tp \). By @thm-functionals-on-fn a functional is \( \x \mapsto \a\tp\x \), and it kills every \( \u_i \) exactly when \( \A\a = \0 \); so \( U^{0} \) corresponds to \( \nul(\A) \) (@exm-annihilator-via-null-space).
+(f) The matrix \( \A \) whose **rows** are \( \cvec{u}_1\tp, \dots, \cvec{u}_m\tp \). By @thm-functionals-on-fn a functional is \( \cvec{x} \mapsto \cvec{a}\tp\cvec{x} \), and it kills every \( \cvec{u}_i \) exactly when \( \A\cvec{a} = \cvec{0} \); so \( U^{0} \) corresponds to \( \nul(\A) \) (@exm-annihilator-via-null-space).
 :::
 
 ### B. Practice
@@ -253,7 +253,7 @@ Parts (a)–(c) and the inclusion \( (\supseteq) \) in (d) hold in every vector 
 ::::
 
 ::: {.solution}
-(a) Let \( \A \) have the three spanning vectors as rows. As in @exm-annihilator-via-null-space, \( \varphi_{\a} \in U^{0} \) if and only if \( \A\a = \0 \). Subtracting \( 2 \) times row 1 from row 2 and row 1 from row 3 gives rows \( (1, 2, 1, 0) \), \( (0, 0, 1, 1) \), \( (0, 0, 1, 1) \); subtracting row 2 from row 3 and then row 2 from row 1 gives the RREF
+(a) Let \( \A \) have the three spanning vectors as rows. As in @exm-annihilator-via-null-space, \( \varphi_{\cvec{a}} \in U^{0} \) if and only if \( \A\cvec{a} = \cvec{0} \). Subtracting \( 2 \) times row 1 from row 2 and row 1 from row 3 gives rows \( (1, 2, 1, 0) \), \( (0, 0, 1, 1) \), \( (0, 0, 1, 1) \); subtracting row 2 from row 3 and then row 2 from row 1 gives the RREF
 \[
 \begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
 \]
@@ -306,19 +306,19 @@ Let \( U, W \) be subspaces of a vector space \( V \) over \( F \), and let \( \
 ::::
 
 ::: {.solution}
-(a) Let \( (\x_1, \dots, \x_k) \) be a basis of \( U \cap W \) (@thm-intersection-subspaces, @thm-subspace-dimension). Extend it to a basis \( (\x_1, \dots, \x_k, \u_1, \dots, \u_p) \) of \( U \) and to a basis \( (\x_1, \dots, \x_k, \w_1, \dots, \w_q) \) of \( W \) (@thm-basis-extension).
+(a) Let \( (\elem{x}_1, \dots, \elem{x}_k) \) be a basis of \( U \cap W \) (@thm-intersection-subspaces, @thm-subspace-dimension). Extend it to a basis \( (\elem{x}_1, \dots, \elem{x}_k, \elem{u}_1, \dots, \elem{u}_p) \) of \( U \) and to a basis \( (\elem{x}_1, \dots, \elem{x}_k, \elem{w}_1, \dots, \elem{w}_q) \) of \( W \) (@thm-basis-extension).
 
-*The combined list \( (\x_1, \dots, \x_k, \u_1, \dots, \u_p, \w_1, \dots, \w_q) \) is independent.* Let \( \sum a_i\x_i + \sum b_i\u_i + \sum c_j\w_j = \0 \). Then \( \sum c_j\w_j = -\sum a_i\x_i - \sum b_i\u_i \) lies in \( W \) and in \( U \), hence in \( U \cap W \), so \( \sum c_j\w_j = \sum d_i\x_i \) for some \( d_i \in F \). Since \( (\x, \w) \) is a basis of \( W \), all \( c_j \) and \( d_i \) are \( 0 \). Then \( \sum a_i\x_i + \sum b_i\u_i = \0 \), and since \( (\x, \u) \) is a basis of \( U \), all \( a_i \) and \( b_i \) are \( 0 \).
+*The combined list \( (\elem{x}_1, \dots, \elem{x}_k, \elem{u}_1, \dots, \elem{u}_p, \elem{w}_1, \dots, \elem{w}_q) \) is independent.* Let \( \sum a_i\elem{x}_i + \sum b_i\elem{u}_i + \sum c_j\elem{w}_j = \elem{0} \). Then \( \sum c_j\elem{w}_j = -\sum a_i\elem{x}_i - \sum b_i\elem{u}_i \) lies in \( W \) and in \( U \), hence in \( U \cap W \), so \( \sum c_j\elem{w}_j = \sum d_i\elem{x}_i \) for some \( d_i \in F \). Since \( (\elem{x}, \elem{w}) \) is a basis of \( W \), all \( c_j \) and \( d_i \) are \( 0 \). Then \( \sum a_i\elem{x}_i + \sum b_i\elem{u}_i = \elem{0} \), and since \( (\elem{x}, \elem{u}) \) is a basis of \( U \), all \( a_i \) and \( b_i \) are \( 0 \).
 
-Extend the combined list to a basis of \( V \) by vectors \( \y_1, \dots, \y_r \) (@thm-basis-extension). By @thm-linear-transform-basis there is \( \psi \in V^{*} \) with
+Extend the combined list to a basis of \( V \) by vectors \( \elem{y}_1, \dots, \elem{y}_r \) (@thm-basis-extension). By @thm-linear-transform-basis there is \( \psi \in V^{*} \) with
 \[
-\psi(\x_i) = 0, \qquad \psi(\u_i) = 0, \qquad \psi(\w_j) = \varphi(\w_j), \qquad \psi(\y_l) = 0 .
+\psi(\elem{x}_i) = 0, \qquad \psi(\elem{u}_i) = 0, \qquad \psi(\elem{w}_j) = \varphi(\elem{w}_j), \qquad \psi(\elem{y}_l) = 0 .
 \]
-Then \( \psi \) kills a basis of \( U \), so \( \psi \in U^{0} \) (@thm-annihilator-properties (b)). Put \( \chi \coloneqq \varphi - \psi \). Then \( \chi(\x_i) = \varphi(\x_i) - 0 = 0 \), because \( \x_i \in U \cap W \) and \( \varphi \in (U \cap W)^{0} \); and \( \chi(\w_j) = \varphi(\w_j) - \varphi(\w_j) = 0 \). So \( \chi \) kills a basis of \( W \), and \( \chi \in W^{0} \). Hence \( \varphi = \psi + \chi \in U^{0} + W^{0} \).
+Then \( \psi \) kills a basis of \( U \), so \( \psi \in U^{0} \) (@thm-annihilator-properties (b)). Put \( \chi \coloneqq \varphi - \psi \). Then \( \chi(\elem{x}_i) = \varphi(\elem{x}_i) - 0 = 0 \), because \( \elem{x}_i \in U \cap W \) and \( \varphi \in (U \cap W)^{0} \); and \( \chi(\elem{w}_j) = \varphi(\elem{w}_j) - \varphi(\elem{w}_j) = 0 \). So \( \chi \) kills a basis of \( W \), and \( \chi \in W^{0} \). Hence \( \varphi = \psi + \chi \in U^{0} + W^{0} \).
 
-(b) Replace the finite lists by sets. By @thm-every-space-has-basis, \( U \cap W \) has a basis \( X \), and by @thm-basis-extension-general it extends to a basis \( X \cup P \) of \( U \) and to a basis \( X \cup Q \) of \( W \), with \( P \cap X = Q \cap X = \emptyset \). First, \( P \cap Q = \emptyset \): a vector of \( P \cap Q \) lies in \( U \cap W = \Span X \), which contradicts the independence of \( X \cup P \). So every vector of \( X \cup P \cup Q \) lies in exactly one of \( X \), \( P \), \( Q \). A linear relation among finitely many distinct vectors of \( X \cup P \cup Q \) splits into an \( X \)-part, a \( P \)-part and a \( Q \)-part, and the independence argument of (a) applies word for word; so \( X \cup P \cup Q \) is independent. By @thm-basis-extension-general it extends to a basis \( B \) of \( V \). Every \( \v \in V \) is a finite combination \( \v = \sum_{\b} c_{\b}\b \) of distinct vectors of \( B \), with unique coefficients because \( B \) is independent. Define
+(b) Replace the finite lists by sets. By @thm-every-space-has-basis, \( U \cap W \) has a basis \( X \), and by @thm-basis-extension-general it extends to a basis \( X \cup P \) of \( U \) and to a basis \( X \cup Q \) of \( W \), with \( P \cap X = Q \cap X = \emptyset \). First, \( P \cap Q = \emptyset \): a vector of \( P \cap Q \) lies in \( U \cap W = \Span X \), which contradicts the independence of \( X \cup P \). So every vector of \( X \cup P \cup Q \) lies in exactly one of \( X \), \( P \), \( Q \). A linear relation among finitely many distinct vectors of \( X \cup P \cup Q \) splits into an \( X \)-part, a \( P \)-part and a \( Q \)-part, and the independence argument of (a) applies word for word; so \( X \cup P \cup Q \) is independent. By @thm-basis-extension-general it extends to a basis \( B \) of \( V \). Every \( \elem{v} \in V \) is a finite combination \( \elem{v} = \sum_{\elem{b}} c_{\elem{b}}\elem{b} \) of distinct vectors of \( B \), with unique coefficients because \( B \) is independent. Define
 \[
-\psi(\v) \coloneqq \sum_{\b \in Q} c_{\b}\,\varphi(\b),
+\psi(\elem{v}) \coloneqq \sum_{\elem{b} \in Q} c_{\elem{b}}\,\varphi(\elem{b}),
 \]
 a finite sum over the vectors of \( Q \) that occur. Adding or scaling expansions gives expansions, so by uniqueness the coefficients add and scale, and \( \psi \) is linear. It vanishes on \( X \cup P \) and agrees with \( \varphi \) on \( Q \), so the rest of (a) is unchanged: \( \psi \in U^{0} \) and \( \chi = \varphi - \psi \) kills the basis \( X \cup Q \) of \( W \). Together with the inclusion \( (\supseteq) \) of @thm-annihilator-properties (d), which used no finiteness, this gives \( (U \cap W)^{0} = U^{0} + W^{0} \) in every vector space.
 :::
@@ -345,7 +345,7 @@ For the deduction, suppose \( \psi \in U^{0} \). Then \( \psi = a\varepsilon_1 +
 ::::
 
 ::: {.solution}
-(a) Since the sum is direct, \( U \cap W = \{\0\} \) (@thm-direct-sum-criteria), and \( U + W = V \). By @thm-annihilator-properties (c) and @exm-annihilators (a), \( U^{0} \cap W^{0} = (U + W)^{0} = V^{0} = \{0\} \). By @thm-annihilator-properties (d), \( U^{0} + W^{0} = (U \cap W)^{0} = \{\0\}^{0} = V^{*} \). So \( V^{*} = U^{0} + W^{0} \), and the sum is direct by @thm-direct-sum-criteria.
+(a) Since the sum is direct, \( U \cap W = \{\elem{0}\} \) (@thm-direct-sum-criteria), and \( U + W = V \). By @thm-annihilator-properties (c) and @exm-annihilators (a), \( U^{0} \cap W^{0} = (U + W)^{0} = V^{0} = \{0\} \). By @thm-annihilator-properties (d), \( U^{0} + W^{0} = (U \cap W)^{0} = \{\elem{0}\}^{0} = V^{*} \). So \( V^{*} = U^{0} + W^{0} \), and the sum is direct by @thm-direct-sum-criteria.
 
 (b) A functional \( ax + by \) vanishes on \( (1, 0) \) if and only if \( a = 0 \), so \( U^{0} = \Span(y) \). It vanishes on \( (1, 1) \) if and only if \( b = -a \), so \( W^{0} = \Span(x - y) \). Solving \( x = s\,y + t(x - y) \) gives \( t = 1 \) and \( s - t = 0 \), so \( s = 1 \):
 \[
