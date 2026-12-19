@@ -74,11 +74,11 @@ Here \( \tr\A = 0 \) and \( \det\A = -2 \), so \( p_{\A} = x^2 - 2 \) and the ei
 \]
 and indeed \( 4 < 5 \). The inequality is strict, so @thm-schur-inequality already says that \( \A \) is not normal — no product of matrices needed.
 
-For the factorization, solve \( (\A - \sqrt2\I)\x = \0 \): the first row reads \( -\sqrt2 x_1 + x_2 = 0 \), giving the eigenvector \( (1, \sqrt2) \) of norm \( \sqrt3 \). Take
+For the factorization, solve \( (\A - \sqrt2\I)\cvec{x} = \cvec{0} \): the first row reads \( -\sqrt2 x_1 + x_2 = 0 \), giving the eigenvector \( (1, \sqrt2) \) of norm \( \sqrt3 \). Take
 \[
-\q_1 = \tfrac1{\sqrt3}(1, \sqrt2),
+\cvec{q}_1 = \tfrac1{\sqrt3}(1, \sqrt2),
 \qquad
-\q_2 = \tfrac1{\sqrt3}(-\sqrt2, 1),
+\cvec{q}_2 = \tfrac1{\sqrt3}(-\sqrt2, 1),
 \]
 a pair of orthonormal vectors, and let \( \U \) have them as columns. Then
 \[
@@ -253,8 +253,8 @@ both of which are Hermitian, with \( \A = \H + i\K \). The following are equival
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A^{*}\A = \A\A^{*} \), that is, \( \A \) is normal.
-2. \( \norm{\A\x} = \norm{\A^{*}\x} \) for every \( \x \in \nC^n \).
-3. \( \inner{\A\x}{\A\y} = \inner{\A^{*}\x}{\A^{*}\y} \) for all \( \x, \y \in \nC^n \).
+2. \( \norm{\A\cvec{x}} = \norm{\A^{*}\cvec{x}} \) for every \( \cvec{x} \in \nC^n \).
+3. \( \inner{\A\cvec{x}}{\A\cvec{y}} = \inner{\A^{*}\cvec{x}}{\A^{*}\cvec{y}} \) for all \( \cvec{x}, \cvec{y} \in \nC^n \).
 4. \( \H\K = \K\H \).
 5. \( \nC^n \) has an orthonormal basis of eigenvectors of \( \A \).
 6. \( \A = \U\D\U^{*} \) for some unitary \( \U \) and some diagonal \( \D \).

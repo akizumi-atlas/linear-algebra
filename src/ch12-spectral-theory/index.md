@@ -9,7 +9,7 @@ This chapter answers the question completely. There is an orthonormal basis of e
 ## Roadmap
 
 - **Schur's unitary triangularization.** Every complex matrix is upper triangular in some orthonormal basis; the workhorse the rest of the chapter runs on, and the real block version alongside it.
-- **Self-adjoint operators.** Real eigenvalues over both fields, orthogonal eigenspaces, invariant complements, and the test \( \inner{T\v}{\v} = 0 \) that forces \( T = 0 \).
+- **Self-adjoint operators.** Real eigenvalues over both fields, orthogonal eigenspaces, invariant complements, and the test \( \inner{T\elem{v}}{\elem{v}} = 0 \) that forces \( T = 0 \).
 - **Normal operators.** The weakest hypothesis that works over \( \nC \): four equivalent descriptions, \( \ker T = \ker T^{*} \), and why a normal operator has no Jordan blocks.
 - **The complex spectral theorem.** Normal is exactly the same as having an orthonormal eigenbasis; Schur plus one entry-by-entry computation.
 - **The real spectral theorem.** Self-adjoint is exactly the same as having an orthonormal eigenbasis over \( \nR \); the principal axis theorem, and the rotation that shows why "normal" is not enough here.
@@ -23,8 +23,8 @@ This chapter answers the question completely. There is an orthonormal basis of e
 ## Named moves
 
 - **Take one eigenvector, then pass to its orthogonal complement.** As soon as the operator is normal or self-adjoint, that complement is invariant, so the induction on dimension runs inside the space instead of in a quotient. This replaces Chapter 9's "extend a basis and pass to the quotient".
-- **Compute \( \inner{T\v}{\v} \) two ways.** Once with the eigenvalue equation, once by moving \( T \) across to \( T^{*} \). Comparing the two is almost the whole of the elementary theory.
-- **Work with \( \norm{T\v}^2 = \inner{T^{*}T\v}{\v} \).** A statement about lengths becomes a statement about the single operator \( T^{*}T \), and a difference of two such operators is tested by the zero test.
+- **Compute \( \inner{T\elem{v}}{\elem{v}} \) two ways.** Once with the eigenvalue equation, once by moving \( T \) across to \( T^{*} \). Comparing the two is almost the whole of the elementary theory.
+- **Work with \( \norm{T\elem{v}}^2 = \inner{T^{*}T\elem{v}}{\elem{v}} \).** A statement about lengths becomes a statement about the single operator \( T^{*}T \), and a difference of two such operators is tested by the zero test.
 - **Triangular plus normal forces diagonal.** Compare one diagonal entry of \( \A^{*}\A \) with the same entry of \( \A\A^{*} \), and a row of off-diagonal entries has to vanish.
 - **Split into real and imaginary parts.** Write \( T = A + iB \) with \( A \) and \( B \) self-adjoint; then \( T \) is normal exactly when \( A \) and \( B \) commute, and questions about \( T \) become questions about a commuting pair.
 - **Diagonalize, then read the answer off the diagonal.** Powers, square roots, exponentials and the whole functional calculus are one line once an orthonormal eigenbasis is in hand.

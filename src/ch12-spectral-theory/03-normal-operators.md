@@ -65,7 +65,7 @@ The \( (1,1) \) entries already disagree, \( 1 \neq 2 \). This matrix is diagona
 
 ## Normality is a statement about lengths
 
-The definition compares two operators. The next theorem turns it into a comparison of two numbers, one vector at a time, and that is the form every later proof uses. The engine is the zero test of Section 2: a self-adjoint operator \( S \) with \( \inner{S\v}{\v} = 0 \) for all \( \v \) is zero.
+The definition compares two operators. The next theorem turns it into a comparison of two numbers, one vector at a time, and that is the form every later proof uses. The engine is the zero test of Section 2: a self-adjoint operator \( S \) with \( \inner{S\elem{v}}{\elem{v}} = 0 \) for all \( \elem{v} \) is zero.
 
 ::: {#thm-normal-characterizations}
 [Characterizations of Normality]
@@ -74,8 +74,8 @@ Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( 
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( T \) is normal.
-2. \( \norm{T\v} = \norm{T^{*}\v} \) for every \( \v \in V \).
-3. \( \inner{T\u}{T\v} = \inner{T^{*}\u}{T^{*}\v} \) for all \( \u, \v \in V \).
+2. \( \norm{T\elem{v}} = \norm{T^{*}\elem{v}} \) for every \( \elem{v} \in V \).
+3. \( \inner{T\elem{u}}{T\elem{v}} = \inner{T^{*}\elem{u}}{T^{*}\elem{v}} \) for all \( \elem{u}, \elem{v} \in V \).
 :::
 
 Suppose in addition that \( F = \nC \), and set
@@ -90,31 +90,31 @@ so that \( A \) and \( B \) are self-adjoint and \( T = A + iB \). Then (a)–(c
 :::
 
 ::: {.idea}
-Condition (a) says that the operator \( S = T^{*}T - TT^{*} \) is zero. That operator is self-adjoint, so by the zero test of @thm-self-adjoint-zero-test it is enough to know \( \inner{S\v}{\v} = 0 \) for every \( \v \) — and \( \inner{S\v}{\v} \) is exactly \( \norm{T\v}^2 - \norm{T^{*}\v}^2 \). So (a) and (b) are the same statement read at two different levels of resolution. Condition (c) is (b) with the two slots unglued, and it costs nothing in one direction and a specialization in the other. Condition (d) is the operator version of writing a complex number as \( a + bi \); that decomposition appeared in @exr-adjoints-c2 (c), and multiplying out \( TT^{*} - T^{*}T \) in terms of \( A \) and \( B \) leaves only the commutator.
+Condition (a) says that the operator \( S = T^{*}T - TT^{*} \) is zero. That operator is self-adjoint, so by the zero test of @thm-self-adjoint-zero-test it is enough to know \( \inner{S\elem{v}}{\elem{v}} = 0 \) for every \( \elem{v} \) — and \( \inner{S\elem{v}}{\elem{v}} \) is exactly \( \norm{T\elem{v}}^2 - \norm{T^{*}\elem{v}}^2 \). So (a) and (b) are the same statement read at two different levels of resolution. Condition (c) is (b) with the two slots unglued, and it costs nothing in one direction and a specialization in the other. Condition (d) is the operator version of writing a complex number as \( a + bi \); that decomposition appeared in @exr-adjoints-c2 (c), and multiplying out \( TT^{*} - T^{*}T \) in terms of \( A \) and \( B \) leaves only the commutator.
 :::
 
 ::: {.proof}
-(a) \( \imp \) (c). For all \( \u, \v \in V \), by @def-adjoint and \( T^{**} = T \) (@thm-adjoint-properties (d)),
+(a) \( \imp \) (c). For all \( \elem{u}, \elem{v} \in V \), by @def-adjoint and \( T^{**} = T \) (@thm-adjoint-properties (d)),
 \[
-\inner{T\u}{T\v} = \inner{T^{*}T\u}{\v},
+\inner{T\elem{u}}{T\elem{v}} = \inner{T^{*}T\elem{u}}{\elem{v}},
 \qquad
-\inner{T^{*}\u}{T^{*}\v} = \inner{TT^{*}\u}{\v} .
+\inner{T^{*}\elem{u}}{T^{*}\elem{v}} = \inner{TT^{*}\elem{u}}{\elem{v}} .
 \]
 Since \( T^{*}T = TT^{*} \), the two right-hand sides agree.
 
-(c) \( \imp \) (b). Take \( \u = \v \). Then \( \norm{T\v}^2 = \norm{T^{*}\v}^2 \), and both norms are non-negative reals, so they are equal.
+(c) \( \imp \) (b). Take \( \elem{u} = \elem{v} \). Then \( \norm{T\elem{v}}^2 = \norm{T^{*}\elem{v}}^2 \), and both norms are non-negative reals, so they are equal.
 
 (b) \( \imp \) (a). Put \( S = T^{*}T - TT^{*} \). Then \( S \) is self-adjoint: by @thm-adjoint-properties (a), (c) and (d),
 \[
 S^{*} = (T^{*}T)^{*} - (TT^{*})^{*} = T^{*}T^{**} - T^{**}T^{*} = T^{*}T - TT^{*} = S .
 \]
-For any \( \v \in V \), using @def-adjoint twice,
+For any \( \elem{v} \in V \), using @def-adjoint twice,
 \[
 \begin{aligned}
-\inner{S\v}{\v}
-&= \inner{T^{*}T\v}{\v} - \inner{TT^{*}\v}{\v} \\
-&= \inner{T\v}{T\v} - \inner{T^{*}\v}{T^{*}\v} \\
-&= \norm{T\v}^2 - \norm{T^{*}\v}^2 = 0
+\inner{S\elem{v}}{\elem{v}}
+&= \inner{T^{*}T\elem{v}}{\elem{v}} - \inner{TT^{*}\elem{v}}{\elem{v}} \\
+&= \inner{T\elem{v}}{T\elem{v}} - \inner{T^{*}\elem{v}}{T^{*}\elem{v}} \\
+&= \norm{T\elem{v}}^2 - \norm{T^{*}\elem{v}}^2 = 0
 \end{aligned}
 \]
 by (b). Since \( S \) is self-adjoint, @thm-self-adjoint-zero-test gives \( S = 0 \), that is \( T^{*}T = TT^{*} \).
@@ -144,7 +144,7 @@ The symmetric matrix \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) and the 
 :::
 
 ::: {.solution}
-No. The sum is \( \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = 2\J_2(0) \), which is twice the standard non-normal example: it kills \( \e_1 \) and sends \( \e_2 \) to a vector of length \( 2 \), while its transpose does the opposite, so condition (b) fails at \( \v = \e_1 \). The normal operators do not form a subspace of \( \Lin{V} \), and they are not closed under composition either.
+No. The sum is \( \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = 2\J_2(0) \), which is twice the standard non-normal example: it kills \( \cvec{e}_1 \) and sends \( \cvec{e}_2 \) to a vector of length \( 2 \), while its transpose does the opposite, so condition (b) fails at \( \cvec{v} = \cvec{e}_1 \). The normal operators do not form a subspace of \( \Lin{V} \), and they are not closed under composition either.
 :::
 
 ## What normality buys
@@ -164,7 +164,7 @@ Let \( T \in \Lin{V} \) be normal on a finite-dimensional inner product space \(
 :::
 
 ::: {.proof}
-(a) For \( \v \in V \), @thm-normal-characterizations (b) gives \( \norm{T\v} = \norm{T^{*}\v} \). So \( T\v = \0 \) if and only if \( \norm{T\v} = 0 \), if and only if \( \norm{T^{*}\v} = 0 \), if and only if \( T^{*}\v = \0 \).
+(a) For \( \elem{v} \in V \), @thm-normal-characterizations (b) gives \( \norm{T\elem{v}} = \norm{T^{*}\elem{v}} \). So \( T\elem{v} = \elem{0} \) if and only if \( \norm{T\elem{v}} = 0 \), if and only if \( \norm{T^{*}\elem{v}} = 0 \), if and only if \( T^{*}\elem{v} = \elem{0} \).
 
 (b) By @thm-four-subspaces-orthogonal (b) applied to \( T^{*} \) in place of \( T \), and using \( T^{**} = T \) (@thm-adjoint-properties (d)),
 \[
@@ -175,26 +175,26 @@ where the third equality is (a) and the fourth is @thm-four-subspaces-orthogonal
 (c) By (b), \( \im T = (\ker T)^{\perp} \), and \( V = \ker T \oplus (\ker T)^{\perp} \) by @thm-orthogonal-decomposition (a). Orthogonality of the summands is the definition of the orthogonal complement.
 :::
 
-Part (c) fails badly without normality, and the failure is not subtle: for a general operator \( \ker T \) and \( \im T \) can be **equal**. Take \( T \) with matrix \( \J_2(0) = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( \nC^2 \). Then \( T\e_1 = \0 \) and \( T\e_2 = \e_1 \), so
+Part (c) fails badly without normality, and the failure is not subtle: for a general operator \( \ker T \) and \( \im T \) can be **equal**. Take \( T \) with matrix \( \J_2(0) = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( \nC^2 \). Then \( T\cvec{e}_1 = \cvec{0} \) and \( T\cvec{e}_2 = \cvec{e}_1 \), so
 \[
-\ker T = \Span(\e_1) = \im T .
+\ker T = \Span(\cvec{e}_1) = \im T .
 \]
 The sum \( \ker T + \im T \) is one-dimensional, so it is neither direct nor all of \( \nC^2 \). Normality is exactly what rules this out.
 
 ::: {#thm-normal-eigenvector-shared}
 [An Eigenvector of a Normal Operator Is an Eigenvector of Its Adjoint]
 
-Let \( T \in \Lin{V} \) be normal, let \( \lambda \in F \) and let \( \v \in V \). Then
+Let \( T \in \Lin{V} \) be normal, let \( \lambda \in F \) and let \( \elem{v} \in V \). Then
 \[
-T\v = \lambda\v
+T\elem{v} = \lambda\elem{v}
 \quad \text{if and only if} \quad
-T^{*}\v = \conj{\lambda}\,\v .
+T^{*}\elem{v} = \conj{\lambda}\,\elem{v} .
 \]
 In particular \( E_{\lambda}(T) = E_{\conj{\lambda}}(T^{*}) \), and \( \lambda \in \spec(T) \) if and only if \( \conj{\lambda} \in \spec(T^{*}) \).
 :::
 
 ::: {.idea}
-Both sides say that \( \v \) lies in a kernel: the left in \( \ker(T - \lambda\,\id_V) \), the right in \( \ker(T^{*} - \conj{\lambda}\,\id_V) \). Those two operators are adjoint to each other, so @cor-normal-kernel (a) closes the gap — provided \( T - \lambda\,\id_V \) is itself normal, which is the only thing to check.
+Both sides say that \( \elem{v} \) lies in a kernel: the left in \( \ker(T - \lambda\,\id_V) \), the right in \( \ker(T^{*} - \conj{\lambda}\,\id_V) \). Those two operators are adjoint to each other, so @cor-normal-kernel (a) closes the gap — provided \( T - \lambda\,\id_V \) is itself normal, which is the only thing to check.
 :::
 
 ::: {.proof}
@@ -205,7 +205,7 @@ S^{*}S &= T^{*}T - \conj{\lambda}T - \lambda T^{*} + \lvert\lambda\rvert^2\,\id_
 &= TT^{*} - \lambda T^{*} - \conj{\lambda}T + \lvert\lambda\rvert^2\,\id_V = SS^{*} ,
 \end{aligned}
 \]
-so \( S \) is normal. By @cor-normal-kernel (a), \( \ker S = \ker S^{*} \). Now \( T\v = \lambda\v \) says \( \v \in \ker S \), and \( T^{*}\v = \conj{\lambda}\v \) says \( \v \in \ker S^{*} \), so the two conditions agree. The statement about eigenspaces is the equality \( \ker S = \ker S^{*} \) rewritten, and the statement about spectra follows because an eigenspace is non-zero exactly when the scalar is an eigenvalue (@thm-eigenvalue-characterizations).
+so \( S \) is normal. By @cor-normal-kernel (a), \( \ker S = \ker S^{*} \). Now \( T\elem{v} = \lambda\elem{v} \) says \( \elem{v} \in \ker S \), and \( T^{*}\elem{v} = \conj{\lambda}\elem{v} \) says \( \elem{v} \in \ker S^{*} \), so the two conditions agree. The statement about eigenspaces is the equality \( \ker S = \ker S^{*} \) rewritten, and the statement about spectra follows because an eigenspace is non-zero exactly when the scalar is an eigenvalue (@thm-eigenvalue-characterizations).
 :::
 
 The theorem is the reason normal operators are so easy to handle: \( T \) and \( T^{*} \) have the *same* eigenvectors, with conjugate eigenvalues. The proof of the next corollary is the classical self-adjoint argument (@thm-self-adjoint-orthogonal-eigenspaces) with one conjugate bar inserted, and that bar is exactly what @thm-normal-eigenvector-shared supplies.
@@ -213,15 +213,15 @@ The theorem is the reason normal operators are so easy to handle: \( T \) and \(
 ::: {#cor-normal-orthogonal-eigenspaces}
 [Eigenvectors for Distinct Eigenvalues Are Orthogonal]
 
-Let \( T \in \Lin{V} \) be normal, let \( \lambda \neq \mu \) be eigenvalues of \( T \), and let \( T\u = \lambda\u \) and \( T\v = \mu\v \). Then \( \inner{\u}{\v} = 0 \). Hence \( E_{\lambda}(T) \perp E_{\mu}(T) \) whenever \( \lambda \neq \mu \).
+Let \( T \in \Lin{V} \) be normal, let \( \lambda \neq \mu \) be eigenvalues of \( T \), and let \( T\elem{u} = \lambda\elem{u} \) and \( T\elem{v} = \mu\elem{v} \). Then \( \inner{\elem{u}}{\elem{v}} = 0 \). Hence \( E_{\lambda}(T) \perp E_{\mu}(T) \) whenever \( \lambda \neq \mu \).
 :::
 
 ::: {.proof}
-Compute \( \inner{T\u}{\v} \) in two ways. First, \( \inner{T\u}{\v} = \inner{\lambda\u}{\v} = \lambda\inner{\u}{\v} \). Second, by @def-adjoint and then @thm-normal-eigenvector-shared applied to \( \v \),
+Compute \( \inner{T\elem{u}}{\elem{v}} \) in two ways. First, \( \inner{T\elem{u}}{\elem{v}} = \inner{\lambda\elem{u}}{\elem{v}} = \lambda\inner{\elem{u}}{\elem{v}} \). Second, by @def-adjoint and then @thm-normal-eigenvector-shared applied to \( \elem{v} \),
 \[
-\inner{T\u}{\v} = \inner{\u}{T^{*}\v} = \inner{\u}{\conj{\mu}\,\v} = \mu\inner{\u}{\v},
+\inner{T\elem{u}}{\elem{v}} = \inner{\elem{u}}{T^{*}\elem{v}} = \inner{\elem{u}}{\conj{\mu}\,\elem{v}} = \mu\inner{\elem{u}}{\elem{v}},
 \]
-the last step because a scalar leaves the second slot conjugated. Subtracting, \( (\lambda - \mu)\inner{\u}{\v} = 0 \), and \( \lambda - \mu \neq 0 \), so \( \inner{\u}{\v} = 0 \). Every vector of \( E_{\lambda}(T) \) is orthogonal to every vector of \( E_{\mu}(T) \) by the same computation.
+the last step because a scalar leaves the second slot conjugated. Subtracting, \( (\lambda - \mu)\inner{\elem{u}}{\elem{v}} = 0 \), and \( \lambda - \mu \neq 0 \), so \( \inner{\elem{u}}{\elem{v}} = 0 \). Every vector of \( E_{\lambda}(T) \) is orthogonal to every vector of \( E_{\mu}(T) \) by the same computation.
 :::
 
 ::: {#thm-normal-powers}
@@ -231,20 +231,20 @@ Let \( T \in \Lin{V} \) be normal. Then \( \ker T^{k} = \ker T \) for every inte
 :::
 
 ::: {.idea}
-The inclusion \( \ker T \subseteq \ker T^2 \) is free, and the whole content is the reverse one. If \( T^2\v = \0 \), then the vector \( \w = T\v \) lies in \( \ker T \), hence also in \( \ker T^{*} \) by @cor-normal-kernel; and a vector that is killed by \( T^{*} \) and is itself in the image of \( T \) must be \( \0 \), because pairing it with itself moves \( T \) across the inner product and hits the \( T^{*} \).
+The inclusion \( \ker T \subseteq \ker T^2 \) is free, and the whole content is the reverse one. If \( T^2\elem{v} = \elem{0} \), then the vector \( \elem{w} = T\elem{v} \) lies in \( \ker T \), hence also in \( \ker T^{*} \) by @cor-normal-kernel; and a vector that is killed by \( T^{*} \) and is itself in the image of \( T \) must be \( \elem{0} \), because pairing it with itself moves \( T \) across the inner product and hits the \( T^{*} \).
 :::
 
 ::: {.proof}
-First take \( k = 2 \). The inclusion \( \ker T \subseteq \ker T^2 \) holds for every operator. Conversely, suppose \( T^2\v = \0 \) and put \( \w = T\v \). Then \( T\w = \0 \), so \( T^{*}\w = \0 \) by @cor-normal-kernel (a). Therefore, by @def-adjoint,
+First take \( k = 2 \). The inclusion \( \ker T \subseteq \ker T^2 \) holds for every operator. Conversely, suppose \( T^2\elem{v} = \elem{0} \) and put \( \elem{w} = T\elem{v} \). Then \( T\elem{w} = \elem{0} \), so \( T^{*}\elem{w} = \elem{0} \) by @cor-normal-kernel (a). Therefore, by @def-adjoint,
 \[
 \begin{aligned}
-\norm{\w}^2 &= \inner{\w}{\w} = \inner{T\v}{\w} \\
-&= \inner{\v}{T^{*}\w} = \inner{\v}{\0} = 0 ,
+\norm{\elem{w}}^2 &= \inner{\elem{w}}{\elem{w}} = \inner{T\elem{v}}{\elem{w}} \\
+&= \inner{\elem{v}}{T^{*}\elem{w}} = \inner{\elem{v}}{\elem{0}} = 0 ,
 \end{aligned}
 \]
-so \( \w = T\v = \0 \) and \( \v \in \ker T \). Hence \( \ker T^2 = \ker T \).
+so \( \elem{w} = T\elem{v} = \elem{0} \) and \( \elem{v} \in \ker T \). Hence \( \ker T^2 = \ker T \).
 
-Now induct on \( k \). The cases \( k = 1, 2 \) are done. Let \( k \ge 2 \) and assume \( \ker T^{k} = \ker T \). If \( T^{k+1}\v = \0 \), then \( T^{2}\bigl(T^{k-1}\v\bigr) = \0 \), so \( T^{k}\v = T\bigl(T^{k-1}\v\bigr) = \0 \) by the case \( k = 2 \), and then \( T\v = \0 \) by the inductive hypothesis. So \( \ker T^{k+1} \subseteq \ker T \), and the reverse inclusion is again free.
+Now induct on \( k \). The cases \( k = 1, 2 \) are done. Let \( k \ge 2 \) and assume \( \ker T^{k} = \ker T \). If \( T^{k+1}\elem{v} = \elem{0} \), then \( T^{2}\bigl(T^{k-1}\elem{v}\bigr) = \elem{0} \), so \( T^{k}\elem{v} = T\bigl(T^{k-1}\elem{v}\bigr) = \elem{0} \) by the case \( k = 2 \), and then \( T\elem{v} = \elem{0} \) by the inductive hypothesis. So \( \ker T^{k+1} \subseteq \ker T \), and the reverse inclusion is again free.
 
 Finally, if \( T^{k} = 0 \) for some \( k \ge 1 \), then \( \ker T = \ker T^{k} = V \), so \( T = 0 \).
 :::
@@ -270,17 +270,17 @@ Write the matrix in an orthonormal basis adapted to \( U \). Invariance kills th
 :::
 
 ::: {.proof}
-Choose an orthonormal basis \( \cB_U = (\e_1, \dots, \e_r) \) of \( U \) and extend it to an orthonormal basis \( \cB \) of \( V \) (@cor-extend-orthonormal-basis). Since \( T\e_j \in U \) for \( j \le r \), the first \( r \) columns of \( \A = \mtx{T}{\cB}{\cB} \) have zeros below row \( r \), so
+Choose an orthonormal basis \( \cB_U = (\elem{e}_1, \dots, \elem{e}_r) \) of \( U \) and extend it to an orthonormal basis \( \cB \) of \( V \) (@cor-extend-orthonormal-basis). Since \( T\elem{e}_j \in U \) for \( j \le r \), the first \( r \) columns of \( \A = \mtx{T}{\cB}{\cB} \) have zeros below row \( r \), so
 \[
-\A = \begin{pmatrix} \B & \C \\ \0 & \D \end{pmatrix},
+\A = \begin{pmatrix} \B & \C \\ \O & \D \end{pmatrix},
 \]
 with \( \B \) of size \( r \times r \). Because \( \cB \) is orthonormal, \( \mtx{T^{*}}{\cB}{\cB} = \A^{*} \) (@thm-matrix-of-adjoint), and \( T \) normal means \( \A^{*}\A = \A\A^{*} \). Comparing the \( (1,1) \) blocks (@thm-block-multiplication),
 \[
 (\A^{*}\A)_{11} = \B^{*}\B, \qquad (\A\A^{*})_{11} = \B\B^{*} + \C\C^{*} .
 \]
-Taking traces and using \( \tr(\B^{*}\B) = \tr(\B\B^{*}) \) (@thm-trace-properties (3)) gives \( \tr(\C\C^{*}) = 0 \). But \( \tr(\C\C^{*}) = \sum_{i,j}\lvert c_{ij}\rvert^2 \), a sum of non-negative reals, so \( \C = \0 \).
+Taking traces and using \( \tr(\B^{*}\B) = \tr(\B\B^{*}) \) (@thm-trace-properties (3)) gives \( \tr(\C\C^{*}) = 0 \). But \( \tr(\C\C^{*}) = \sum_{i,j}\lvert c_{ij}\rvert^2 \), a sum of non-negative reals, so \( \C = \O \).
 
-Hence \( \A = \B \oplus \D \). Reading the last \( n - r \) columns, \( T\e_j \in U^{\perp} \) for \( j > r \), so \( U^{\perp} \) is \( T \)-invariant; reading the first \( r \) columns of \( \A^{*} \), \( U \) is \( T^{*} \)-invariant. Finally \( \mtx{T|_U}{\cB_U}{\cB_U} = \B \) and the \( (1,1) \) blocks above now read \( \B^{*}\B = \B\B^{*} \), so \( T|_U \) is normal. This shows all three claims.
+Hence \( \A = \B \oplus \D \). Reading the last \( n - r \) columns, \( T\elem{e}_j \in U^{\perp} \) for \( j > r \), so \( U^{\perp} \) is \( T \)-invariant; reading the first \( r \) columns of \( \A^{*} \), \( U \) is \( T^{*} \)-invariant. Finally \( \mtx{T|_U}{\cB_U}{\cB_U} = \B \) and the \( (1,1) \) blocks above now read \( \B^{*}\B = \B\B^{*} \), so \( T|_U \) is normal. This shows all three claims.
 :::
 
 ::: {.warning}
@@ -288,7 +288,7 @@ Hence \( \A = \B \oplus \D \). Reading the last \( n - r \) columns, \( T\e_j \i
 \[
 \S = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}
 \]
-is a permutation matrix, hence orthogonal (@exr-isometries-and-unitary-maps-b3), hence normal; but deleting its last row and column leaves \( \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \), the transpose of \( \J_2(0) \), which is not normal. Equivalently: the operator that \( \S \) compresses to \( \Span(\e_1, \e_2) \) is not normal, because that subspace is not \( \S \)-invariant. What **is** true is that an invariant subspace of a normal operator is automatically invariant under the adjoint too, and the restriction there is normal; that is @prp-normal-invariant-reducing, proved just above.
+is a permutation matrix, hence orthogonal (@exr-isometries-and-unitary-maps-b3), hence normal; but deleting its last row and column leaves \( \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \), the transpose of \( \J_2(0) \), which is not normal. Equivalently: the operator that \( \S \) compresses to \( \Span(\cvec{e}_1, \cvec{e}_2) \) is not normal, because that subspace is not \( \S \)-invariant. What **is** true is that an invariant subspace of a normal operator is automatically invariant under the adjoint too, and the restriction there is normal; that is @prp-normal-invariant-reducing, proved just above.
 :::
 
 ## Exercises
@@ -301,7 +301,7 @@ is a permutation matrix, hence orthogonal (@exr-isometries-and-unitary-maps-b3),
 ::: {.enumerate options="label=(\alph*)"}
 1. State the definition of a normal operator, and state one equivalent condition phrased in terms of norms.
 2. True or false: every self-adjoint operator is normal, and every normal operator is self-adjoint. Justify both halves.
-3. Let \( T \) be normal with \( T\v = 3\v \). What is \( T^{*}\v \)? What if \( T\v = 3i\v \)?
+3. Let \( T \) be normal with \( T\elem{v} = 3\elem{v} \). What is \( T^{*}\elem{v} \)? What if \( T\elem{v} = 3i\elem{v} \)?
 4. Give a normal operator on \( \nR^2 \) that is neither self-adjoint nor unitary.
 5. True or false: if \( S \) and \( T \) are normal then \( S + T \) is normal. Justify your answer.
 6. Explain in one sentence why a normal operator cannot be nilpotent unless it is zero.
@@ -309,11 +309,11 @@ is a permutation matrix, hence orthogonal (@exr-isometries-and-unitary-maps-b3),
 :::
 
 ::: {.solution}
-(a) \( T \) is normal when \( T^{*}T = TT^{*} \) (@def-normal-operator). Equivalently, \( \norm{T\v} = \norm{T^{*}\v} \) for every \( \v \in V \) (@thm-normal-characterizations (b)).
+(a) \( T \) is normal when \( T^{*}T = TT^{*} \) (@def-normal-operator). Equivalently, \( \norm{T\elem{v}} = \norm{T^{*}\elem{v}} \) for every \( \elem{v} \in V \) (@thm-normal-characterizations (b)).
 
 (b) The first half is true: if \( T^{*} = T \) then both products are \( T^2 \). The second half is false: \( \diag(1, i) \) on \( \nC^2 \) is normal and has a non-real eigenvalue, so it is not self-adjoint (@thm-self-adjoint-real-eigenvalues).
 
-(c) \( T^{*}\v = 3\v \) in the first case and \( T^{*}\v = -3i\v \) in the second, by @thm-normal-eigenvector-shared: the adjoint has the conjugate eigenvalue on the same eigenvector.
+(c) \( T^{*}\elem{v} = 3\elem{v} \) in the first case and \( T^{*}\elem{v} = -3i\elem{v} \) in the second, by @thm-normal-eigenvector-shared: the adjoint has the conjugate eigenvalue on the same eigenvector.
 
 (d) \( \begin{pmatrix} 2 & 1 \\ -1 & 2 \end{pmatrix} \) works (@exm-normal-catalog (e)): it is not symmetric, and \( \M\tp\M = 5\I \neq \I \). Any \( \vLambda(\lambda) \) with \( \lvert\lambda\rvert \neq 1 \) and \( \operatorname{Im}\lambda \neq 0 \) does.
 
@@ -327,7 +327,7 @@ is a permutation matrix, hence orthogonal (@exr-isometries-and-unitary-maps-b3),
 ::: {#exr-normal-operators-b1}
 [B1: Determine which are normal]
 
-Determine which of the following matrices are normal, with the standard inner product. Justify your answer; for those that are not, exhibit a vector \( \v \) with \( \norm{\A\v} \neq \norm{\A^{*}\v} \).
+Determine which of the following matrices are normal, with the standard inner product. Justify your answer; for those that are not, exhibit a vector \( \cvec{v} \) with \( \norm{\A\cvec{v}} \neq \norm{\A^{*}\cvec{v}} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \) over \( \nR \).
@@ -341,13 +341,13 @@ Determine which of the following matrices are normal, with the standard inner pr
 ::: {.solution}
 (a) Normal: the matrix is symmetric, so it is self-adjoint over \( \nR \), and self-adjoint implies normal.
 
-(b) Not normal. \( \A\tp\A = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \) and \( \A\A\tp = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \). With \( \v = \e_1 \), \( \norm{\A\e_1} = \norm{(1,0)} = 1 \) while \( \norm{\A\tp\e_1} = \norm{(1,1)} = \sqrt2 \).
+(b) Not normal. \( \A\tp\A = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \) and \( \A\A\tp = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \). With \( \cvec{v} = \cvec{e}_1 \), \( \norm{\A\cvec{e}_1} = \norm{(1,0)} = 1 \) while \( \norm{\A\tp\cvec{e}_1} = \norm{(1,1)} = \sqrt2 \).
 
 (c) Normal. \( \A^{*} = \begin{pmatrix} 0 & -i \\ -i & 0 \end{pmatrix} = -\A \), so \( \A \) is skew-adjoint and \( \A^{*}\A = -\A^2 = \A\A^{*} \). (Concretely both products are \( \I \).)
 
 (d) Normal: the matrix is \( (1) \oplus \vLambda(i) \), a direct sum of a \( 1 \times 1 \) block and a rotation by a quarter turn, and its columns are orthonormal, so it is orthogonal (@thm-isometry-characterizations (f)).
 
-(e) Not normal. \( \A^{*}\A = \begin{pmatrix} 1 & -i \\ i & 2 \end{pmatrix} \) and \( \A\A^{*} = \begin{pmatrix} 2 & -i \\ i & 1 \end{pmatrix} \); with \( \v = \e_1 \) we get \( \norm{\A\e_1} = \lvert i\rvert = 1 \) and \( \norm{\A^{*}\e_1} = \norm{(-i, 1)} = \sqrt2 \). Adding \( i\I \) to a non-normal matrix does not repair it: \( \A = i\I + \J_2(0) \) and \( i\I \) is normal, but sums of normal matrices need not be normal.
+(e) Not normal. \( \A^{*}\A = \begin{pmatrix} 1 & -i \\ i & 2 \end{pmatrix} \) and \( \A\A^{*} = \begin{pmatrix} 2 & -i \\ i & 1 \end{pmatrix} \); with \( \cvec{v} = \cvec{e}_1 \) we get \( \norm{\A\cvec{e}_1} = \lvert i\rvert = 1 \) and \( \norm{\A^{*}\cvec{e}_1} = \norm{(-i, 1)} = \sqrt2 \). Adding \( i\I \) to a non-normal matrix does not repair it: \( \A = i\I + \J_2(0) \) and \( i\I \) is normal, but sums of normal matrices need not be normal.
 :::
 
 ::: {#exr-normal-operators-b2}
@@ -369,13 +369,13 @@ Let \( \C = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ -1 & 0 & 1 \end{pmatrix}
 \]
 so \( T \) is normal.
 
-(b) \( \C\x = \0 \) reads \( x_1 = x_2 = x_3 \), because the first two rows give \( x_1 = x_2 \) and \( x_2 = x_3 \). So \( \ker T = \Span\bigl((1,1,1)\bigr) \). The transpose \( \C\tp \) has rows \( (1, 0, -1) \), \( (-1, 1, 0) \), \( (0, -1, 1) \), and \( \C\tp\x = \0 \) again reads \( x_1 = x_3 \) and \( x_1 = x_2 \). The two kernels agree, as @cor-normal-kernel (a) requires.
+(b) \( \C\cvec{x} = \cvec{0} \) reads \( x_1 = x_2 = x_3 \), because the first two rows give \( x_1 = x_2 \) and \( x_2 = x_3 \). So \( \ker T = \Span\bigl((1,1,1)\bigr) \). The transpose \( \C\tp \) has rows \( (1, 0, -1) \), \( (-1, 1, 0) \), \( (0, -1, 1) \), and \( \C\tp\cvec{x} = \cvec{0} \) again reads \( x_1 = x_3 \) and \( x_1 = x_2 \). The two kernels agree, as @cor-normal-kernel (a) requires.
 
 (c) The rank is \( 3 - 1 = 2 \) by @thm-rank-nullity, and the first two columns \( (1, 0, -1) \) and \( (-1, 1, 0) \) are independent, so
 \[
 \im T = \Span\bigl((1,0,-1),\ (-1,1,0)\bigr) .
 \]
-Both spanning vectors have coordinate sum \( 0 \), hence are orthogonal to \( (1,1,1) \), so \( \im T \perp \ker T \). Since \( \dim\ker T + \dim\im T = 1 + 2 = 3 \) and the two subspaces meet only in \( \0 \) (being orthogonal), \( \nR^3 = \ker T \oplus \im T \). Indeed \( \im T = \{\x : x_1 + x_2 + x_3 = 0\} = (\ker T)^{\perp} \).
+Both spanning vectors have coordinate sum \( 0 \), hence are orthogonal to \( (1,1,1) \), so \( \im T \perp \ker T \). Since \( \dim\ker T + \dim\im T = 1 + 2 = 3 \) and the two subspaces meet only in \( \cvec{0} \) (being orthogonal), \( \nR^3 = \ker T \oplus \im T \). Indeed \( \im T = \{\cvec{x} : x_1 + x_2 + x_3 = 0\} = (\ker T)^{\perp} \).
 :::
 
 ::: {#exr-normal-operators-b3}
@@ -411,11 +411,11 @@ Let \( \A = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix} \in M_2(\nC) \).
 ::: {#exr-normal-operators-c1}
 [C1: A normal operator with no proper invariant subspace]
 
-Let \( V \) be a finite-dimensional complex inner product space with \( V \neq \{\0\} \), and let \( T \in \Lin{V} \) be normal. Suppose the only \( T \)-invariant subspaces of \( V \) are \( \{\0\} \) and \( V \).
+Let \( V \) be a finite-dimensional complex inner product space with \( V \neq \{\elem{0}\} \), and let \( T \in \Lin{V} \) be normal. Suppose the only \( T \)-invariant subspaces of \( V \) are \( \{\elem{0}\} \) and \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( \dim V = 1 \).
-2. Show that the conclusion fails over \( \nR \), by exhibiting a normal operator on \( \nR^2 \) whose only invariant subspaces are \( \{\0\} \) and \( \nR^2 \).
+2. Show that the conclusion fails over \( \nR \), by exhibiting a normal operator on \( \nR^2 \) whose only invariant subspaces are \( \{\cvec{0}\} \) and \( \nR^2 \).
 3. Where exactly does the argument of (a) use that the field is \( \nC \)?
 :::
 
@@ -423,9 +423,9 @@ Let \( V \) be a finite-dimensional complex inner product space with \( V \neq \
 :::
 
 ::: {.solution}
-(a) Since \( V \neq \{\0\} \) and the field is \( \nC \), \( T \) has an eigenvector \( \v \ne \0 \) (@thm-complex-operator-has-eigenvalue). Then \( \Span(\v) \) is \( T \)-invariant and non-zero, so by hypothesis \( \Span(\v) = V \) and \( \dim V = 1 \). Normality is not needed for this direction.
+(a) Since \( V \neq \{\elem{0}\} \) and the field is \( \nC \), \( T \) has an eigenvector \( \elem{v} \ne \elem{0} \) (@thm-complex-operator-has-eigenvalue). Then \( \Span(\elem{v}) \) is \( T \)-invariant and non-zero, so by hypothesis \( \Span(\elem{v}) = V \) and \( \dim V = 1 \). Normality is not needed for this direction.
 
-(b) The quarter turn \( \R_{\pi/2} = \begin{pmatrix} 0 & -1 \\ 1 & 0\end{pmatrix} \) is orthogonal, hence normal. A \( 1 \)-dimensional invariant subspace would be spanned by a real eigenvector, and \( \R_{\pi/2} \) has none: its characteristic polynomial is \( x^2 + 1 \), with no real root. So its only invariant subspaces are \( \{\0\} \) and \( \nR^2 \), while \( \dim \nR^2 = 2 \).
+(b) The quarter turn \( \R_{\pi/2} = \begin{pmatrix} 0 & -1 \\ 1 & 0\end{pmatrix} \) is orthogonal, hence normal. A \( 1 \)-dimensional invariant subspace would be spanned by a real eigenvector, and \( \R_{\pi/2} \) has none: its characteristic polynomial is \( x^2 + 1 \), with no real root. So its only invariant subspaces are \( \{\cvec{0}\} \) and \( \nR^2 \), while \( \dim \nR^2 = 2 \).
 
 (c) Only in the existence of an eigenvector. Over \( \nC \) that is the Fundamental Theorem of Algebra (@thm-fundamental-theorem-of-algebra) reaching the characteristic polynomial; over \( \nR \) the polynomial may have no root, which is exactly what (b) exploits. Note that @prp-normal-invariant-reducing still holds over \( \nR \) — it says nothing about invariant subspaces *existing*.
 :::
@@ -469,7 +469,7 @@ Normality is a property of \( T \) **together with** an inner product, not of \(
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Verify that \( T \) is normal for the standard inner product.
-2. Now use \( \inner{\x}{\y}_{\G} = \y\tp\G\x \) with \( \G = \diag(1, 2) \), which is an inner product on \( \nR^2 \). Using the rule \( \mtx{T^{*}}{\cE}{\cE} = \G^{-1}\A\tp\G \) in the standard basis \( \cE \) (@exr-adjoints-c3), compute the matrix of the adjoint of \( T \) for this inner product.
+2. Now use \( \inner{\cvec{x}}{\cvec{y}}_{\G} = \cvec{y}\tp\G\cvec{x} \) with \( \G = \diag(1, 2) \), which is an inner product on \( \nR^2 \). Using the rule \( \mtx{T^{*}}{\cE}{\cE} = \G^{-1}\A\tp\G \) in the standard basis \( \cE \) (@exr-adjoints-c3), compute the matrix of the adjoint of \( T \) for this inner product.
 3. Show that \( T \) is **not** normal for \( \inner{\cdot}{\cdot}_{\G} \), and reconcile this with (a).
 :::
 :::
