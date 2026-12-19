@@ -1,6 +1,6 @@
 # Flats, Independence and Coordinates
 
-An affine space has no origin, so it has no subspaces in the sense of Chapter 1: a subspace must contain \( \0 \), and there is no \( \0 \). What it has instead are its **flats** — the lines, planes and hyperplanes that sit inside it. This section defines them, settles when two of them meet and how big the smallest flat containing both is, puts coordinates on an affine space using \( n + 1 \) points rather than \( n \) vectors, and shows that in \( \nA^n(F) \) the flats are exactly the solution sets of linear systems. The join formula has two cases, and the second one is where affine geometry parts company with linear algebra.
+An affine space has no origin, so it has no subspaces in the sense of Chapter 1: a subspace must contain \( \elem{0} \), and there is no \( \elem{0} \). What it has instead are its **flats** — the lines, planes and hyperplanes that sit inside it. This section defines them, settles when two of them meet and how big the smallest flat containing both is, puts coordinates on an affine space using \( n + 1 \) points rather than \( n \) vectors, and shows that in \( \nA^n(F) \) the flats are exactly the solution sets of linear systems. The join formula has two cases, and the second one is where affine geometry parts company with linear algebra.
 
 Throughout, \( \cA \) is an affine space over a field \( F \) with direction space \( V \) (@def-affine-space), and from the dimension formula onward \( \dim \cA = \dim V = n \) is finite, except where a statement says otherwise.
 
@@ -21,7 +21,7 @@ The requirement that \( A \) be non-empty is a convention, and it is the useful 
 ::: {#prp-flat-is-coset}
 [Flats Are the Cosets]
 
-Let \( A \subseteq \cA \) be non-empty. Then \( A \) is a flat if and only if there are \( P \in \cA \) and a subspace \( U \) of \( V \) with \( A = P + U \coloneqq \{ P + \u : \u \in U \} \). In that case:
+Let \( A \subseteq \cA \) be non-empty. Then \( A \) is a flat if and only if there are \( P \in \cA \) and a subspace \( U \) of \( V \) with \( A = P + U \coloneqq \{ P + \elem{u} : \elem{u} \in U \} \). In that case:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( U = \{ \overrightarrow{XY} : X, Y \in A \} \) is determined by \( A \) alone; it is written \( \vec{A} \) and called the **direction space** of \( A \).
@@ -36,20 +36,20 @@ One direction is a computation with origin \( P \). For the other, fix \( P \in 
 :::
 
 ::: {.proof}
-\( (\impby) \) Let \( A = P + U \) with \( U \) a subspace, and let \( P + \u_1, \dots, P + \u_k \in A \) with \( \sum_i t_i = 1 \). Computing the affine combination with origin \( P \) (@def-affine-combination),
+\( (\impby) \) Let \( A = P + U \) with \( U \) a subspace, and let \( P + \elem{u}_1, \dots, P + \elem{u}_k \in A \) with \( \sum_i t_i = 1 \). Computing the affine combination with origin \( P \) (@def-affine-combination),
 \[
-\sum_{i} t_i(P + \u_i) = P + \sum_i t_i\u_i \in P + U ,
+\sum_{i} t_i(P + \elem{u}_i) = P + \sum_i t_i\elem{u}_i \in P + U ,
 \]
 since \( U \) is closed under linear combinations. And \( A \ni P \) is non-empty.
 
-\( (\imp) \) Let \( A \) be a flat, fix \( P \in A \) and put \( U = \{ \overrightarrow{PX} : X \in A \} \). Then \( \0 = \overrightarrow{PP} \in U \). If \( \u = \overrightarrow{PX} \in U \) and \( \lambda \in F \), the point \( \lambda X + (1 - \lambda)P \) lies in \( A \) and equals \( P + \lambda\u \) when computed with origin \( P \), so \( \lambda\u \in U \). If also \( \w = \overrightarrow{PY} \in U \), the point \( X + Y - P \) lies in \( A \) (weights \( 1 + 1 - 1 = 1 \)) and equals \( P + (\u + \w) \), so \( \u + \w \in U \). By @thm-subspace-test, \( U \) is a subspace, and \( A = P + U \) by construction.
+\( (\imp) \) Let \( A \) be a flat, fix \( P \in A \) and put \( U = \{ \overrightarrow{PX} : X \in A \} \). Then \( \elem{0} = \overrightarrow{PP} \in U \). If \( \elem{u} = \overrightarrow{PX} \in U \) and \( \lambda \in F \), the point \( \lambda X + (1 - \lambda)P \) lies in \( A \) and equals \( P + \lambda\elem{u} \) when computed with origin \( P \), so \( \lambda\elem{u} \in U \). If also \( \elem{w} = \overrightarrow{PY} \in U \), the point \( X + Y - P \) lies in \( A \) (weights \( 1 + 1 - 1 = 1 \)) and equals \( P + (\elem{u} + \elem{w}) \), so \( \elem{u} + \elem{w} \in U \). By @thm-subspace-test, \( U \) is a subspace, and \( A = P + U \) by construction.
 
-(a) Let \( X, Y \in A \). Then \( \overrightarrow{XY} = \overrightarrow{XP} + \overrightarrow{PY} \in U \) by Chasles, since \( U \) is closed under negation and addition; so \( \{\overrightarrow{XY} : X, Y \in A\} \subseteq U \). Conversely each \( \u \in U \) is \( \overrightarrow{PX} \) for some \( X \in A \), and \( P \in A \). Hence the two sets are equal, and the right-hand side mentions only \( A \).
+(a) Let \( X, Y \in A \). Then \( \overrightarrow{XY} = \overrightarrow{XP} + \overrightarrow{PY} \in U \) by Chasles, since \( U \) is closed under negation and addition; so \( \{\overrightarrow{XY} : X, Y \in A\} \subseteq U \). Conversely each \( \elem{u} \in U \) is \( \overrightarrow{PX} \) for some \( X \in A \), and \( P \in A \). Hence the two sets are equal, and the right-hand side mentions only \( A \).
 
-(b) Let \( Q \in A \). For \( X \in A \) we have \( \overrightarrow{QX} \in \vec{A} \) by (a), so \( A \subseteq Q + \vec{A} \); and for \( \u \in \vec{A} \), writing \( \u = \overrightarrow{XY} \) with \( X, Y \in A \), the point \( Q + \u \) is the affine combination \( Q + Y - X \) of points of \( A \), hence lies in \( A \). So \( A = Q + \vec{A} \). Finally the restricted difference map takes values in \( \vec{A} \) by (a), Chasles is inherited, and for fixed \( P \in A \) the map \( X \mapsto \overrightarrow{PX} \) is a bijection \( A \to \vec A \), being the restriction of the bijection of (AS2) to \( A = P + \vec A \). So (AS1) and (AS2) hold and \( A \) is an affine space with direction space \( \vec A \).
+(b) Let \( Q \in A \). For \( X \in A \) we have \( \overrightarrow{QX} \in \vec{A} \) by (a), so \( A \subseteq Q + \vec{A} \); and for \( \elem{u} \in \vec{A} \), writing \( \elem{u} = \overrightarrow{XY} \) with \( X, Y \in A \), the point \( Q + \elem{u} \) is the affine combination \( Q + Y - X \) of points of \( A \), hence lies in \( A \). So \( A = Q + \vec{A} \). Finally the restricted difference map takes values in \( \vec{A} \) by (a), Chasles is inherited, and for fixed \( P \in A \) the map \( X \mapsto \overrightarrow{PX} \) is a bijection \( A \to \vec A \), being the restriction of the bijection of (AS2) to \( A = P + \vec A \). So (AS1) and (AS2) hold and \( A \) is an affine space with direction space \( \vec A \).
 :::
 
-Over \( \nR \), with \( \cA = V \), a flat is exactly Chapter 18's affine subspace of \( V \) (@def-affine-hull (b)), and the two dimensions agree: Chapter 18 also reads the subspace off the coset as the set of differences. Chapter 5's **affine hyperplane** \( \p + H \) (the paragraph before @prp-affine-subspace-intersection) is the case \( \dim A = n - 1 \) in \( \nA^n(F) \). A one-point set \( \{P\} = P + \{\0\} \) is a flat, and \( \cA = P + V \) is a flat: the two degenerate cases.
+Over \( \nR \), with \( \cA = V \), a flat is exactly Chapter 18's affine subspace of \( V \) (@def-affine-hull (b)), and the two dimensions agree: Chapter 18 also reads the subspace off the coset as the set of differences. Chapter 5's **affine hyperplane** \( \cvec{p} + H \) (the paragraph before @prp-affine-subspace-intersection) is the case \( \dim A = n - 1 \) in \( \nA^n(F) \). A one-point set \( \{P\} = P + \{\elem{0}\} \) is a flat, and \( \cA = P + V \) is a flat: the two degenerate cases.
 
 **A non-example, by minimal change.** A line is a flat; the union of two lines is not. Let \( X = \{ (x, y) \in \nA^2 : xy = 0 \} \), the union of the two coordinate axes. It is non-empty, and it contains every affine combination of points taken from one axis, each axis being a flat. But @def-flat asks for all of them: the points \( P = (1, 0) \) and \( Q = (0, 1) \) lie in \( X \), the weights of \( \tfrac12P + \tfrac12Q \) add up to \( 1 \), and \( \tfrac12P + \tfrac12Q = \bigl(\tfrac12, \tfrac12\bigr) \) has \( xy = \tfrac14 \ne 0 \). So the closure clause fails for one pair of points, and \( X \) is not a coset of a subspace, although it is a union of two of them.
 
@@ -99,7 +99,7 @@ Parallel flats have the same dimension. Some authors also call a line parallel t
 
 ## When two flats meet, and how big their join is
 
-Here is the central computation of the section. Two subspaces of a vector space always meet, in \( \0 \) at least. Two flats need not, and the dimension formula splits accordingly.
+Here is the central computation of the section. Two subspaces of a vector space always meet, in \( \elem{0} \) at least. Two flats need not, and the dimension formula splits accordingly.
 
 ::: {#thm-flat-intersection-and-join}
 [Intersection and Join of Two Flats]
@@ -128,13 +128,13 @@ Everything is read off from one subspace, \( W = \vec{A} + \vec{B} + \Span(\over
 ::: {.proof}
 Put \( W = \vec{A} + \vec{B} + \Span(\overrightarrow{PQ}) \), a subspace of \( V \), and \( C = P + W \), a flat by @prp-flat-is-coset.
 
-(a) First, \( A \cup B \subseteq C \). Indeed \( A = P + \vec{A} \subseteq P + W \). And each point of \( B \) is \( Q + \b \) with \( \b \in \vec{B} \), which equals \( P + (\overrightarrow{PQ} + \b) \) by @lem-chasles-consequences (b), and \( \overrightarrow{PQ} + \b \in W \). So \( C \) is one of the flats being intersected in @def-affine-join, whence \( A \vee B \subseteq C \).
+(a) First, \( A \cup B \subseteq C \). Indeed \( A = P + \vec{A} \subseteq P + W \). And each point of \( B \) is \( Q + \elem{b} \) with \( \elem{b} \in \vec{B} \), which equals \( P + (\overrightarrow{PQ} + \elem{b}) \) by @lem-chasles-consequences (b), and \( \overrightarrow{PQ} + \elem{b} \in W \). So \( C \) is one of the flats being intersected in @def-affine-join, whence \( A \vee B \subseteq C \).
 
-Conversely, \( A \vee B \) is a flat containing \( P \), so \( A \vee B = P + U \) by @prp-flat-is-coset (b), where \( U \) is the direction space of \( A \vee B \). Since \( A \subseteq A \vee B \) and \( P \in A \), part (a) of that proposition gives \( \vec{A} \subseteq U \). Since \( Q \in A \vee B \), also \( \overrightarrow{PQ} \in U \). And for \( \b \in \vec{B} \) the point \( Q + \b \) lies in \( B \subseteq A \vee B \), so \( \overrightarrow{PQ} + \b = \overrightarrow{P\,(Q + \b)} \in U \), and therefore \( \b \in U \). Hence \( W \subseteq U \), that is, \( C \subseteq A \vee B \). The two inclusions give (a).
+Conversely, \( A \vee B \) is a flat containing \( P \), so \( A \vee B = P + U \) by @prp-flat-is-coset (b), where \( U \) is the direction space of \( A \vee B \). Since \( A \subseteq A \vee B \) and \( P \in A \), part (a) of that proposition gives \( \vec{A} \subseteq U \). Since \( Q \in A \vee B \), also \( \overrightarrow{PQ} \in U \). And for \( \elem{b} \in \vec{B} \) the point \( Q + \elem{b} \) lies in \( B \subseteq A \vee B \), so \( \overrightarrow{PQ} + \elem{b} = \overrightarrow{P\,(Q + \elem{b})} \in U \), and therefore \( \elem{b} \in U \). Hence \( W \subseteq U \), that is, \( C \subseteq A \vee B \). The two inclusions give (a).
 
-(b) \( (\impby) \) Suppose \( \overrightarrow{PQ} = \a + \b \) with \( \a \in \vec{A} \), \( \b \in \vec{B} \). Put \( X = P + \a \), a point of \( A \). Then
+(b) \( (\impby) \) Suppose \( \overrightarrow{PQ} = \elem{a} + \elem{b} \) with \( \elem{a} \in \vec{A} \), \( \elem{b} \in \vec{B} \). Put \( X = P + \elem{a} \), a point of \( A \). Then
 \[
-\overrightarrow{QX} = \overrightarrow{QP} + \overrightarrow{PX} = -(\a + \b) + \a = -\b \in \vec{B} ,
+\overrightarrow{QX} = \overrightarrow{QP} + \overrightarrow{PX} = -(\elem{a} + \elem{b}) + \elem{a} = -\elem{b} \in \vec{B} ,
 \]
 so \( X \in Q + \vec{B} = B \). Hence \( X \in A \cap B \).
 
@@ -149,17 +149,17 @@ so \( X \in Q + \vec{B} = B \). Hence \( X \in A \cap B \).
 \]
 and \( \dim(\vec A \cap \vec B) = \dim(A \cap B) \) by (b), which is the first formula.
 
-*Case 2: \( A \cap B = \emptyset \).* By (b), \( \overrightarrow{PQ} \notin \vec{A} + \vec{B} \); in particular \( \overrightarrow{PQ} \ne \0 \). Then
+*Case 2: \( A \cap B = \emptyset \).* By (b), \( \overrightarrow{PQ} \notin \vec{A} + \vec{B} \); in particular \( \overrightarrow{PQ} \ne \elem{0} \). Then
 \[
-\Span(\overrightarrow{PQ}) \cap (\vec{A} + \vec{B}) = \{\0\} ,
+\Span(\overrightarrow{PQ}) \cap (\vec{A} + \vec{B}) = \{\elem{0}\} ,
 \]
 since a non-zero \( \lambda\overrightarrow{PQ} \) lying in \( \vec{A} + \vec{B} \) would give \( \overrightarrow{PQ} = \lambda^{-1}(\lambda\overrightarrow{PQ}) \in \vec{A} + \vec{B} \), \( \lambda \) being non-zero and hence invertible. So @thm-dimension-formula-subspace-dim applied to the two subspaces \( \vec A + \vec B \) and \( \Span(\overrightarrow{PQ}) \) gives \( \dim W = \dim(\vec{A} + \vec{B}) + 1 \), and one more application, as in Case 1, gives the second formula.
 
-(d) Put \( U = \vec{A} + \vec{B} \) and \( r = \dim U \). By (b), \( \overrightarrow{PQ} \notin U \), so appending \( \overrightarrow{PQ} \) to a basis \( (\u_1, \dots, \u_r) \) of \( U \) leaves an independent list (@lem-append-independent). Extend it to a basis
+(d) Put \( U = \vec{A} + \vec{B} \) and \( r = \dim U \). By (b), \( \overrightarrow{PQ} \notin U \), so appending \( \overrightarrow{PQ} \) to a basis \( (\elem{u}_1, \dots, \elem{u}_r) \) of \( U \) leaves an independent list (@lem-append-independent). Extend it to a basis
 \[
-(\u_1, \dots, \u_r,\ \overrightarrow{PQ},\ \w_1, \dots, \w_{n - r - 1})
+(\elem{u}_1, \dots, \elem{u}_r,\ \overrightarrow{PQ},\ \elem{w}_1, \dots, \elem{w}_{n - r - 1})
 \]
-of \( V \) by @thm-basis-extension, and let \( H = \Span(\u_1, \dots, \u_r, \w_1, \dots, \w_{n-r-1}) \). Then \( \dim H = n - 1 \), so \( \dim(V/H) = 1 \) by @thm-dimension-quotient and \( H \) is a hyperplane (@def-hyperplane). Now \( \vec{A} \subseteq U \subseteq H \) gives \( A = P + \vec{A} \subseteq P + H \), and likewise \( B \subseteq Q + H \). The flats \( P + H \) and \( Q + H \) are parallel by @def-parallel-flats. They are distinct: if they were equal, then \( Q \in P + H \) would give \( \overrightarrow{PQ} \in H \), contradicting the independence of the displayed basis. Being parallel and distinct, they are disjoint by @prp-parallel-equivalence. This proves the theorem.
+of \( V \) by @thm-basis-extension, and let \( H = \Span(\elem{u}_1, \dots, \elem{u}_r, \elem{w}_1, \dots, \elem{w}_{n-r-1}) \). Then \( \dim H = n - 1 \), so \( \dim(V/H) = 1 \) by @thm-dimension-quotient and \( H \) is a hyperplane (@def-hyperplane). Now \( \vec{A} \subseteq U \subseteq H \) gives \( A = P + \vec{A} \subseteq P + H \), and likewise \( B \subseteq Q + H \). The flats \( P + H \) and \( Q + H \) are parallel by @def-parallel-flats. They are distinct: if they were equal, then \( Q \in P + H \) would give \( \overrightarrow{PQ} \in H \), contradicting the independence of the displayed basis. Being parallel and distinct, they are disjoint by @prp-parallel-equivalence. This proves the theorem.
 :::
 
 The two formulas in (c) are best read side by side. When the flats meet, the count is the subspace count of @thm-dimension-formula-subspace-dim, with \( A \cap B \) in the role of \( \vec A \cap \vec B \). When they miss, the correction term is taken among the **directions**, where the flats always do meet, and a \( +1 \) is paid for the displacement that carries one flat to the other.
@@ -205,7 +205,7 @@ Decide in each case whether the lines meet, and compute \( \dim(A \vee B) \) and
 ::: {.solution}
 Here \( P = (1,0,0) \), \( Q = (0,0,1) \) and \( \overrightarrow{PQ} = (-1, 0, 1) \).
 
-**\( A \) and \( B \).** The directions \( (1,1,0) \) and \( (1,-1,0) \) are independent, and \( \vec{A} + \vec{B} \) is the plane of vectors with third coordinate \( 0 \). Since \( \overrightarrow{PQ} = (-1,0,1) \) has third coordinate \( 1 \), it is not in \( \vec A + \vec B \), so \( A \cap B = \emptyset \) by @thm-flat-intersection-and-join (b): the lines are **skew**, that is, disjoint and not parallel. (Directly: \( (1 + s, s, 0) = (t, -t, 1) \) forces \( 0 = 1 \).) Also \( \vec A \cap \vec B = \{\0\} \), the two directions being independent. The second formula of (c) gives
+**\( A \) and \( B \).** The directions \( (1,1,0) \) and \( (1,-1,0) \) are independent, and \( \vec{A} + \vec{B} \) is the plane of vectors with third coordinate \( 0 \). Since \( \overrightarrow{PQ} = (-1,0,1) \) has third coordinate \( 1 \), it is not in \( \vec A + \vec B \), so \( A \cap B = \emptyset \) by @thm-flat-intersection-and-join (b): the lines are **skew**, that is, disjoint and not parallel. (Directly: \( (1 + s, s, 0) = (t, -t, 1) \) forces \( 0 = 1 \).) Also \( \vec A \cap \vec B = \{\cvec{0}\} \), the two directions being independent. The second formula of (c) gives
 \[
 \dim(A \vee B) = 1 + 1 - 0 + 1 = 3 ,
 \]
@@ -223,18 +223,18 @@ and \( A \vee B' \) is the plane \( (1,0,0) + \Span\bigl((1,1,0), (-1,0,1)\bigr)
 :::
 
 ::: {.check}
-In \( \nA^4 \), let \( A \) and \( B \) be planes (flats of dimension \( 2 \)) with \( \vec{A} \cap \vec{B} = \{\0\} \). Must they meet?
+In \( \nA^4 \), let \( A \) and \( B \) be planes (flats of dimension \( 2 \)) with \( \vec{A} \cap \vec{B} = \{\cvec{0}\} \). Must they meet?
 :::
 
 ::: {.solution}
-Yes. By @thm-dimension-formula-subspace-dim, \( \dim(\vec A + \vec B) = 2 + 2 - 0 = 4 = \dim V \), so \( \vec A + \vec B = V \) by @thm-dim-impl-eq. Hence \( \overrightarrow{PQ} \in \vec A + \vec B \) for any \( P \in A \), \( Q \in B \), and @thm-flat-intersection-and-join (b) gives \( A \cap B \ne \emptyset \). (The dimension formula agrees: the disjoint case would predict \( 2 + 2 - 0 + 1 = 5 > 4 \), which is impossible.) Their intersection is then a single point, since its direction space is \( \vec A \cap \vec B = \{\0\} \).
+Yes. By @thm-dimension-formula-subspace-dim, \( \dim(\vec A + \vec B) = 2 + 2 - 0 = 4 = \dim V \), so \( \vec A + \vec B = V \) by @thm-dim-impl-eq. Hence \( \overrightarrow{PQ} \in \vec A + \vec B \) for any \( P \in A \), \( Q \in B \), and @thm-flat-intersection-and-join (b) gives \( A \cap B \ne \emptyset \). (The dimension formula agrees: the disjoint case would predict \( 2 + 2 - 0 + 1 = 5 > 4 \), which is impossible.) Their intersection is then a single point, since its direction space is \( \vec A \cap \vec B = \{\cvec{0}\} \).
 :::
 
 ## Affine frames and barycentric coordinates
 
 To put coordinates on an \( n \)-dimensional vector space we choose \( n \) vectors. To put coordinates on an \( n \)-dimensional affine space we must also say where the origin is, so we choose \( n + 1 \) points — and if we refuse to single out one of them, the coordinates come out symmetric in all \( n + 1 \). That symmetry is what makes the centroid computation below one line.
 
-Chapter 18 §02 defined a list \( (\x_0, \dots, \x_m) \) in a real vector space to be **affinely independent** when the only scalars with \( \sum_i\lambda_i = 0 \) and \( \sum_i \lambda_i\x_i = \0 \) are all zero (@def-affine-independence). By @def-affine-combination (b) the expression \( \sum_i\lambda_iP_i \) is a well-defined vector for points of an affine space whenever \( \sum_i\lambda_i = 0 \), so the same words apply here verbatim. The next lemma is @lem-affine-dependence (a) in that setting; its proof uses nothing about \( \nR \), so we give it again over an arbitrary field.
+Chapter 18 §02 defined a list \( (\elem{x}_0, \dots, \elem{x}_m) \) in a real vector space to be **affinely independent** when the only scalars with \( \sum_i\lambda_i = 0 \) and \( \sum_i \lambda_i\elem{x}_i = \elem{0} \) are all zero (@def-affine-independence). By @def-affine-combination (b) the expression \( \sum_i\lambda_iP_i \) is a well-defined vector for points of an affine space whenever \( \sum_i\lambda_i = 0 \), so the same words apply here verbatim. The next lemma is @lem-affine-dependence (a) in that setting; its proof uses nothing about \( \nR \), so we give it again over an arbitrary field.
 
 ::: {#lem-affine-independence-differences}
 [Affine Independence by Differences]
@@ -242,7 +242,7 @@ Chapter 18 §02 defined a list \( (\x_0, \dots, \x_m) \) in a real vector space 
 Let \( P_0, P_1, \dots, P_m \in \cA \). The following are equivalent.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. The only \( \lambda_0, \dots, \lambda_m \in F \) with \( \sum_{i=0}^m\lambda_i = 0 \) and \( \sum_{i=0}^m \lambda_iP_i = \0 \) are \( \lambda_0 = \dots = \lambda_m = 0 \).
+1. The only \( \lambda_0, \dots, \lambda_m \in F \) with \( \sum_{i=0}^m\lambda_i = 0 \) and \( \sum_{i=0}^m \lambda_iP_i = \elem{0} \) are \( \lambda_0 = \dots = \lambda_m = 0 \).
 2. The list \( (\overrightarrow{P_0P_1}, \dots, \overrightarrow{P_0P_m}) \) is linearly independent in \( V \).
 :::
 
@@ -250,14 +250,14 @@ A list satisfying these is called **affinely independent**. Condition (a) does n
 :::
 
 ::: {.proof}
-By @def-affine-combination (b) computed with origin \( P_0 \), and since \( \overrightarrow{P_0P_0} = \0 \),
+By @def-affine-combination (b) computed with origin \( P_0 \), and since \( \overrightarrow{P_0P_0} = \elem{0} \),
 \[
 \sum_{i=0}^{m}\lambda_iP_i = \sum_{i=0}^{m}\lambda_i\overrightarrow{P_0P_i} = \sum_{i=1}^{m}\lambda_i\overrightarrow{P_0P_i} .
 \]
 Given \( \lambda_1, \dots, \lambda_m \), the condition \( \sum_{i=0}^m\lambda_i = 0 \) holds for exactly one \( \lambda_0 \), namely \( \lambda_0 = -\sum_{i \ge 1}\lambda_i \); and \( (\lambda_0, \dots, \lambda_m) \) is the zero list exactly when \( (\lambda_1, \dots, \lambda_m) \) is. So the relations forbidden by (a) correspond, one for one, to the non-trivial linear relations among \( \overrightarrow{P_0P_1}, \dots, \overrightarrow{P_0P_m} \), and (a) holds if and only if there are none, which is (b).
 :::
 
-Over \( \nR \) with \( \cA = V \) this is @lem-affine-dependence (a), and Chapter 18's warning applies unchanged: affine independence is **not** linear independence. The list \( (\0, \e_1, \e_2) \) in \( \nR^2 \) is linearly dependent and affinely independent, which is why the count below is \( n + 1 \) and not \( n \).
+Over \( \nR \) with \( \cA = V \) this is @lem-affine-dependence (a), and Chapter 18's warning applies unchanged: affine independence is **not** linear independence. The list \( (\cvec{0}, \cvec{e}_1, \cvec{e}_2) \) in \( \nR^2 \) is linearly dependent and affinely independent, which is why the count below is \( n + 1 \) and not \( n \).
 
 ::: {#def-affine-frame}
 [Affine Frame]
@@ -265,7 +265,7 @@ Over \( \nR \) with \( \cA = V \) this is @lem-affine-dependence (a), and Chapte
 Let \( \dim \cA = n \). An **affine frame** of \( \cA \) is a list \( (P_0, P_1, \dots, P_n) \) of \( n + 1 \) affinely independent points of \( \cA \).
 :::
 
-By @lem-affine-independence-differences the list \( (\overrightarrow{P_0P_1}, \dots, \overrightarrow{P_0P_n}) \) is then independent with \( n = \dim V \) entries, hence a basis of \( V \) (@thm-right-size-basis); conversely, if it is a basis, the frame condition holds. So an affine frame is "a point together with a basis", written symmetrically. In \( \nA^n(F) \) the **standard frame** is \( (\0, \e_1, \dots, \e_n) \).
+By @lem-affine-independence-differences the list \( (\overrightarrow{P_0P_1}, \dots, \overrightarrow{P_0P_n}) \) is then independent with \( n = \dim V \) entries, hence a basis of \( V \) (@thm-right-size-basis); conversely, if it is a basis, the frame condition holds. So an affine frame is "a point together with a basis", written symmetrically. In \( \nA^n(F) \) the **standard frame** is \( (\cvec{0}, \cvec{e}_1, \dots, \cvec{e}_n) \).
 
 ::: {#thm-barycentric-coordinates}
 [Barycentric Coordinates]
@@ -289,7 +289,7 @@ Existence is the basis expansion of \( \overrightarrow{P_0X} \), with \( t_0 \) 
 
 *Uniqueness.* Suppose \( \sum_i t_iP_i = X = \sum_i t_i'P_i \) with both weight lists summing to \( 1 \), and put \( \lambda_i = t_i - t_i' \). Then \( \sum_i\lambda_i = 0 \), so \( \sum_i\lambda_iP_i \) is the vector \( \sum_i \lambda_i\overrightarrow{P_0P_i} \) of @def-affine-combination (b), and computing both combinations with origin \( P_0 \) gives
 \[
-\sum_i \lambda_i\overrightarrow{P_0P_i} = \overrightarrow{P_0X} - \overrightarrow{P_0X} = \0 .
+\sum_i \lambda_i\overrightarrow{P_0P_i} = \overrightarrow{P_0X} - \overrightarrow{P_0X} = \elem{0} .
 \]
 By @lem-affine-independence-differences (a), every \( \lambda_i = 0 \). This proves the theorem.
 :::
@@ -362,7 +362,7 @@ Work in the plane \( \pi = (P_1 \vee P_2) \vee P_3 \), where \( (P_1, P_2, P_3) 
 ::: {.proof}
 The three points are affinely independent, so \( (\overrightarrow{P_1P_2}, \overrightarrow{P_1P_3}) \) is independent by @lem-affine-independence-differences and, by @thm-flat-intersection-and-join (a) applied twice, \( \pi \coloneqq (P_1 \vee P_2) \vee P_3 = P_1 + \Span(\overrightarrow{P_1P_2}, \overrightarrow{P_1P_3}) \) is a plane in which \( (P_1, P_2, P_3) \) is an affine frame. All the points named lie in \( \pi \), being affine combinations of \( P_1, P_2, P_3 \), so we may use the barycentric coordinates of @thm-barycentric-coordinates throughout; the weights \( \tfrac12 \) and \( \tfrac13 \) exist because \( 2 \) and \( 3 \) are non-zero, hence invertible, in \( F \).
 
-*Each \( m_i \) is a line, and \( G \) lies on it.* Take \( i = 1 \). In coordinates \( P_1 = (1,0,0) \) and \( M_1 = (0, \tfrac12, \tfrac12) \), so \( P_1 \ne M_1 \) by the uniqueness in @thm-barycentric-coordinates, and \( m_1 = P_1 \vee M_1 = P_1 + \Span(\overrightarrow{P_1M_1}) \) by @thm-flat-intersection-and-join (a), a flat of dimension \( 1 \) because \( \overrightarrow{P_1M_1} \ne \0 \). Its points are the affine combinations \( (1-s)P_1 + sM_1 \), \( s \in F \), with coordinates
+*Each \( m_i \) is a line, and \( G \) lies on it.* Take \( i = 1 \). In coordinates \( P_1 = (1,0,0) \) and \( M_1 = (0, \tfrac12, \tfrac12) \), so \( P_1 \ne M_1 \) by the uniqueness in @thm-barycentric-coordinates, and \( m_1 = P_1 \vee M_1 = P_1 + \Span(\overrightarrow{P_1M_1}) \) by @thm-flat-intersection-and-join (a), a flat of dimension \( 1 \) because \( \overrightarrow{P_1M_1} \ne \elem{0} \). Its points are the affine combinations \( (1-s)P_1 + sM_1 \), \( s \in F \), with coordinates
 \[
 \bigl( 1 - s,\ \tfrac{s}{2},\ \tfrac{s}{2} \bigr) .
 \]
@@ -391,7 +391,7 @@ f\Bigl( \sum_{i=0}^{n}t_iP_i \Bigr) = \sum_{i=0}^{n}t_iQ_i \qquad \Bigl( \sum_i 
 :::
 
 ::: {.proof}
-*Existence.* The list \( (\overrightarrow{P_0P_1}, \dots, \overrightarrow{P_0P_n}) \) is a basis of \( V \), so by @thm-linear-map-from-any-basis there is a linear \( T \colon V \to W \) with \( T(\overrightarrow{P_0P_i}) = \overrightarrow{Q_0Q_i} \) for \( i = 1, \dots, n \). Define \( f(X) = Q_0 + T(\overrightarrow{P_0X}) \); it is affine with \( \vec f = T \) by @thm-affine-map-is-linear-plus-translation (c). Then \( f(P_0) = Q_0 + T(\0) = Q_0 \), and \( f(P_i) = Q_0 + \overrightarrow{Q_0Q_i} = Q_i \).
+*Existence.* The list \( (\overrightarrow{P_0P_1}, \dots, \overrightarrow{P_0P_n}) \) is a basis of \( V \), so by @thm-linear-map-from-any-basis there is a linear \( T \colon V \to W \) with \( T(\overrightarrow{P_0P_i}) = \overrightarrow{Q_0Q_i} \) for \( i = 1, \dots, n \). Define \( f(X) = Q_0 + T(\overrightarrow{P_0X}) \); it is affine with \( \vec f = T \) by @thm-affine-map-is-linear-plus-translation (c). Then \( f(P_0) = Q_0 + T(\elem{0}) = Q_0 \), and \( f(P_i) = Q_0 + \overrightarrow{Q_0Q_i} = Q_i \).
 
 *Uniqueness.* Let \( g \) be affine with \( g(P_i) = Q_i \) for all \( i \). By @thm-affine-map-is-linear-plus-translation (b),
 \[
@@ -411,9 +411,9 @@ Let \( \dim \cA = n \ge 1 \) and let \( S \subseteq \cA \) be contained in a fla
 :::
 
 ::: {.proof}
-Let \( P \in A \) and let \( (\u_1, \dots, \u_d) \) be a basis of \( \vec{A} \), where \( d = \dim A < n \). Extend it to a basis \( (\u_1, \dots, \u_d, \w_1, \dots, \w_{n-d}) \) of \( V \) (@thm-basis-extension); since \( d < n \), the vector \( \w_1 \) exists. Let \( T \colon V \to V \) be the linear map fixing each \( \u_j \) and each \( \w_k \) with \( k \ge 2 \), and sending \( \w_1 \) to \( \0 \) (@thm-linear-map-from-any-basis), and put \( g(X) = P + T(\overrightarrow{PX}) \), an affine map by @thm-affine-map-is-linear-plus-translation (c).
+Let \( P \in A \) and let \( (\elem{u}_1, \dots, \elem{u}_d) \) be a basis of \( \vec{A} \), where \( d = \dim A < n \). Extend it to a basis \( (\elem{u}_1, \dots, \elem{u}_d, \elem{w}_1, \dots, \elem{w}_{n-d}) \) of \( V \) (@thm-basis-extension); since \( d < n \), the vector \( \elem{w}_1 \) exists. Let \( T \colon V \to V \) be the linear map fixing each \( \elem{u}_j \) and each \( \elem{w}_k \) with \( k \ge 2 \), and sending \( \elem{w}_1 \) to \( \elem{0} \) (@thm-linear-map-from-any-basis), and put \( g(X) = P + T(\overrightarrow{PX}) \), an affine map by @thm-affine-map-is-linear-plus-translation (c).
 
-For \( X \in A \) we have \( \overrightarrow{PX} \in \vec{A} = \Span(\u_1, \dots, \u_d) \), on which \( T \) is the identity, so \( g(X) = P + \overrightarrow{PX} = X \). Hence \( g \) agrees with \( \id_{\cA} \) on \( A \), and so on \( S \). But \( g \ne \id_{\cA} \), since \( g(P + \w_1) = P + T(\w_1) = P \ne P + \w_1 \) by @lem-chasles-consequences (c).
+For \( X \in A \) we have \( \overrightarrow{PX} \in \vec{A} = \Span(\elem{u}_1, \dots, \elem{u}_d) \), on which \( T \) is the identity, so \( g(X) = P + \overrightarrow{PX} = X \). Hence \( g \) agrees with \( \id_{\cA} \) on \( A \), and so on \( S \). But \( g \ne \id_{\cA} \), since \( g(P + \elem{w}_1) = P + T(\elem{w}_1) = P \ne P + \elem{w}_1 \) by @lem-chasles-consequences (c).
 
 Finally, a non-empty set of at most \( n \) points does lie in such a flat. Put
 \[
@@ -435,24 +435,24 @@ Let \( A \subseteq \nA^n(F) \) be non-empty and \( 0 \le k \le n \). The followi
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( A \) is a flat of dimension \( k \).
-2. \( A = \{ \x \in F^n : \M\x = \c \} \) for some \( \M \in M_{(n-k) \times n}(F) \) with linearly independent rows and some \( \c \in F^{n-k} \).
+2. \( A = \{ \cvec{x} \in F^n : \M\cvec{x} = \cvec{c} \} \) for some \( \M \in M_{(n-k) \times n}(F) \) with linearly independent rows and some \( \cvec{c} \in F^{n-k} \).
 :::
 
 In that case no system with fewer than \( n - k \) equations has solution set \( A \), and for \( k < n \) the flat \( A \) is an intersection of exactly \( n - k \) affine hyperplanes.
 :::
 
 ::: {.idea}
-A flat is a coset \( \p + U \) by @prp-flat-is-coset, Chapter 5 turns \( U \) into a null space, and Chapter 3's "particular plus homogeneous" turns the coset into the solution set of the inhomogeneous system with the same matrix and right-hand side \( \M\p \).
+A flat is a coset \( \cvec{p} + U \) by @prp-flat-is-coset, Chapter 5 turns \( U \) into a null space, and Chapter 3's "particular plus homogeneous" turns the coset into the solution set of the inhomogeneous system with the same matrix and right-hand side \( \M\cvec{p} \).
 :::
 
 ::: {.proof}
-(a) \( \imp \) (b). By @prp-flat-is-coset, \( A = \p + U \) with \( U = \vec{A} \) and \( \dim U = k \). By @thm-subspace-is-solution-set (a) there is \( \M \in M_{(n-k)\times n}(F) \) with \( \nul(\M) = U \) whose rows \( \a_1\tp, \dots, \a_{n-k}\tp \) are the ones corresponding to a basis \( (\varphi_{\a_1}, \dots, \varphi_{\a_{n-k}}) \) of \( U^0 \) under the isomorphism \( \a \mapsto \varphi_{\a} \) of @thm-functionals-on-fn; an injective linear map preserves independence (@thm-injective-preserves-independence), so those rows are linearly independent. Put \( \c = \M\p \). Then \( \p \) solves \( \M\x = \c \), so by @thm-general-solution-structure the solution set is \( \p + \nul(\M) = \p + U = A \).
+(a) \( \imp \) (b). By @prp-flat-is-coset, \( A = \cvec{p} + U \) with \( U = \vec{A} \) and \( \dim U = k \). By @thm-subspace-is-solution-set (a) there is \( \M \in M_{(n-k)\times n}(F) \) with \( \nul(\M) = U \) whose rows \( \cvec{a}_1\tp, \dots, \cvec{a}_{n-k}\tp \) are the ones corresponding to a basis \( (\varphi_{\cvec{a}_1}, \dots, \varphi_{\cvec{a}_{n-k}}) \) of \( U^0 \) under the isomorphism \( \cvec{a} \mapsto \varphi_{\cvec{a}} \) of @thm-functionals-on-fn; an injective linear map preserves independence (@thm-injective-preserves-independence), so those rows are linearly independent. Put \( \cvec{c} = \M\cvec{p} \). Then \( \cvec{p} \) solves \( \M\cvec{x} = \cvec{c} \), so by @thm-general-solution-structure the solution set is \( \cvec{p} + \nul(\M) = \cvec{p} + U = A \).
 
-(b) \( \imp \) (a). The set \( A \) is non-empty, so it has an element \( \p \), and @thm-general-solution-structure gives \( A = \p + \nul(\M) \), a coset, hence a flat by @prp-flat-is-coset with \( \vec{A} = \nul(\M) \). The rows of \( \M \) are independent, so \( \rank\M = \dim\row(\M) = n - k \) by @thm-row-rank-equals-column-rank, and @thm-rank-nullity-matrix gives \( \dim A = \nullity(\M) = n - (n-k) = k \).
+(b) \( \imp \) (a). The set \( A \) is non-empty, so it has an element \( \cvec{p} \), and @thm-general-solution-structure gives \( A = \cvec{p} + \nul(\M) \), a coset, hence a flat by @prp-flat-is-coset with \( \vec{A} = \nul(\M) \). The rows of \( \M \) are independent, so \( \rank\M = \dim\row(\M) = n - k \) by @thm-row-rank-equals-column-rank, and @thm-rank-nullity-matrix gives \( \dim A = \nullity(\M) = n - (n-k) = k \).
 
-*Minimality.* Suppose \( \B \in M_{m \times n}(F) \) and \( \d \in F^m \) satisfy \( \{\x : \B\x = \d\} = A \). Fix \( \p \in A \). For any \( \x \), \( \B\x = \d \) holds if and only if \( \B(\x - \p) = \0 \), so \( \x \in A \) if and only if \( \x - \p \in \nul(\B) \); that is, \( A = \p + \nul(\B) \). Comparing with \( A = \p + \vec{A} \) and using @prp-flat-is-coset (a), \( \nul(\B) = \vec{A} = U \). By @thm-subspace-is-solution-set (b), \( m \ge n - k \).
+*Minimality.* Suppose \( \B \in M_{m \times n}(F) \) and \( \cvec{d} \in F^m \) satisfy \( \{\cvec{x} : \B\cvec{x} = \cvec{d}\} = A \). Fix \( \cvec{p} \in A \). For any \( \cvec{x} \), \( \B\cvec{x} = \cvec{d} \) holds if and only if \( \B(\cvec{x} - \cvec{p}) = \cvec{0} \), so \( \cvec{x} \in A \) if and only if \( \cvec{x} - \cvec{p} \in \nul(\B) \); that is, \( A = \cvec{p} + \nul(\B) \). Comparing with \( A = \cvec{p} + \vec{A} \) and using @prp-flat-is-coset (a), \( \nul(\B) = \vec{A} = U \). By @thm-subspace-is-solution-set (b), \( m \ge n - k \).
 
-*Hyperplanes.* Let \( k < n \) and write \( \a_1\tp, \dots, \a_{n-k}\tp \) for the rows of a matrix \( \M \) as in (b). Each \( \varphi_{\a_i} \) vanishes on \( U = \nul(\M) \), hence lies in \( U^0 \) (@def-annihilator), and the \( \varphi_{\a_i} \) are independent because the rows are and \( \a \mapsto \varphi_{\a} \) is an isomorphism (@thm-functionals-on-fn); as \( \dim U^0 = n - k \) by @thm-dimension-annihilator, they are a basis of \( U^0 \) (@thm-right-size-basis). So \( \M \) is a matrix as in @thm-subspace-is-solution-set (a), and @prp-affine-subspace-intersection applied to \( U \) and \( \p \) writes \( A = \p + U \) as the intersection of the \( n - k \) affine hyperplanes \( \{\x : \a_i\tp\x = \a_i\tp\p\} \).
+*Hyperplanes.* Let \( k < n \) and write \( \cvec{a}_1\tp, \dots, \cvec{a}_{n-k}\tp \) for the rows of a matrix \( \M \) as in (b). Each \( \varphi_{\cvec{a}_i} \) vanishes on \( U = \nul(\M) \), hence lies in \( U^0 \) (@def-annihilator), and the \( \varphi_{\cvec{a}_i} \) are independent because the rows are and \( \cvec{a} \mapsto \varphi_{\cvec{a}} \) is an isomorphism (@thm-functionals-on-fn); as \( \dim U^0 = n - k \) by @thm-dimension-annihilator, they are a basis of \( U^0 \) (@thm-right-size-basis). So \( \M \) is a matrix as in @thm-subspace-is-solution-set (a), and @prp-affine-subspace-intersection applied to \( U \) and \( \cvec{p} \) writes \( A = \cvec{p} + U \) as the intersection of the \( n - k \) affine hyperplanes \( \{\cvec{x} : \cvec{a}_i\tp\cvec{x} = \cvec{a}_i\tp\cvec{p}\} \).
 :::
 
 For \( k = n \) the system is empty and \( A = F^n \); for \( k = 0 \) it has \( n \) independent equations and \( A \) is a single point. In between, the count is the familiar one: **dimension counts parameters, codimension counts independent equations**, and now it holds for flats as it did for subspaces.
@@ -460,15 +460,15 @@ For \( k = n \) the system is empty and \( A = F^n \); for \( k = 0 \) it has \(
 ::: {#exm-flat-equations}
 [Equations for a plane in four-space]
 
-In @exm-implicit-equations the subspace \( U = \Span\bigl((1,1,0,1), (0,1,1,1)\bigr) \) of \( \nR^4 \) was found to be \( \{ \x : x_1 - x_2 + x_3 = 0,\ x_4 - x_2 = 0 \} \). Find equations for the flat \( A = \p + U \) with \( \p = (1, 0, 0, 0) \), and give two of its points.
+In @exm-implicit-equations the subspace \( U = \Span\bigl((1,1,0,1), (0,1,1,1)\bigr) \) of \( \nR^4 \) was found to be \( \{ \cvec{x} : x_1 - x_2 + x_3 = 0,\ x_4 - x_2 = 0 \} \). Find equations for the flat \( A = \cvec{p} + U \) with \( \cvec{p} = (1, 0, 0, 0) \), and give two of its points.
 :::
 
 ::: {.solution}
-Take \( \M = \begin{pmatrix} 1 & -1 & 1 & 0 \\ 0 & -1 & 0 & 1 \end{pmatrix} \), whose null space is \( U \), and \( \c = \M\p = (1, 0) \). By @thm-flat-is-solution-set,
+Take \( \M = \begin{pmatrix} 1 & -1 & 1 & 0 \\ 0 & -1 & 0 & 1 \end{pmatrix} \), whose null space is \( U \), and \( \cvec{c} = \M\cvec{p} = (1, 0) \). By @thm-flat-is-solution-set,
 \[
-A = \{ \x \in \nR^4 : x_1 - x_2 + x_3 = 1, \ \ x_4 - x_2 = 0 \} ,
+A = \{ \cvec{x} \in \nR^4 : x_1 - x_2 + x_3 = 1, \ \ x_4 - x_2 = 0 \} ,
 \]
-a flat of dimension \( 4 - 2 = 2 \). Two points: \( \p = (1,0,0,0) \), with \( 1 - 0 + 0 = 1 \) and \( 0 - 0 = 0 \); and \( \p + (1,1,0,1) = (2,1,0,1) \), with \( 2 - 1 + 0 = 1 \) and \( 1 - 1 = 0 \). By the minimality clause, no single equation cuts out \( A \), since \( n - k = 2 \).
+a flat of dimension \( 4 - 2 = 2 \). Two points: \( \cvec{p} = (1,0,0,0) \), with \( 1 - 0 + 0 = 1 \) and \( 0 - 0 = 0 \); and \( \cvec{p} + (1,1,0,1) = (2,1,0,1) \), with \( 2 - 1 + 0 = 1 \) and \( 1 - 1 = 0 \). By the minimality clause, no single equation cuts out \( A \), since \( n - k = 2 \).
 :::
 
 That closes the affine part of the chapter's foundations. Flats are cosets, they meet or they do not, their joins obey a two-case formula, they carry symmetric coordinates, and in \( \nA^n(F) \) they are the solution sets of linear systems. The one irritant is the second case of the join formula, and the reason two coplanar lines can fail to meet: in the affine plane, parallel lines have nowhere to intersect. The projective sections later in this chapter remove that exception by adding the missing points.
@@ -511,11 +511,11 @@ For each of \( B \) and \( B' \), decide whether it meets \( A \), and compute \
 :::
 
 ::: {.solution}
-Write \( P = (1,0,0,0) \), \( \vec{A} = \Span\bigl((1,1,0,0),(0,0,1,1)\bigr) \) and \( \vec{B} = \vec{B'} = \Span\bigl((1,0,1,0)\bigr) \). The three spanning vectors are independent (the first two have disjoint supports, and \( a(1,1,0,0) + b(0,0,1,1) = (1,0,1,0) \) would need \( a = 1 \) and \( a = 0 \)), so \( \dim(\vec A + \vec B) = 3 \) and \( \vec{A} \cap \vec{B} = \{\0\} \).
+Write \( P = (1,0,0,0) \), \( \vec{A} = \Span\bigl((1,1,0,0),(0,0,1,1)\bigr) \) and \( \vec{B} = \vec{B'} = \Span\bigl((1,0,1,0)\bigr) \). The three spanning vectors are independent (the first two have disjoint supports, and \( a(1,1,0,0) + b(0,0,1,1) = (1,0,1,0) \) would need \( a = 1 \) and \( a = 0 \)), so \( \dim(\vec A + \vec B) = 3 \) and \( \vec{A} \cap \vec{B} = \{\cvec{0}\} \).
 
 **\( B \).** Here \( Q = (0,1,0,0) \) and \( \overrightarrow{PQ} = (-1,1,0,0) \). If \( \overrightarrow{PQ} = a(1,1,0,0) + b(0,0,1,1) + c(1,0,1,0) \), the second coordinate gives \( a = 1 \) and the first gives \( a + c = -1 \), so \( c = -2 \); the third then gives \( b + c = 0 \), so \( b = 2 \), and the fourth gives \( b = 0 \), a contradiction. So \( \overrightarrow{PQ} \notin \vec A + \vec B \) and \( A \cap B = \emptyset \) by part (b) of the theorem. Part (c) gives \( \dim(A \vee B) = 2 + 1 - 0 + 1 = 4 \), so \( A \vee B = \nA^4 \).
 
-**\( B' \).** Here \( Q' = (2,1,0,0) \) and \( \overrightarrow{PQ'} = (1,1,0,0) \in \vec A \subseteq \vec A + \vec{B'} \), so \( A \cap B' \ne \emptyset \). Following the proof of part (b), the meeting point is \( P + (1,1,0,0) = (2,1,0,0) = Q' \), and indeed \( Q' \in A \cap B' \). By part (b) the direction space of \( A \cap B' \) is \( \vec A \cap \vec{B'} = \{\0\} \), so the intersection is the single point \( \{Q'\} \), of dimension \( 0 \), and \( \dim(A \vee B') = 2 + 1 - 0 = 3 \).
+**\( B' \).** Here \( Q' = (2,1,0,0) \) and \( \overrightarrow{PQ'} = (1,1,0,0) \in \vec A \subseteq \vec A + \vec{B'} \), so \( A \cap B' \ne \emptyset \). Following the proof of part (b), the meeting point is \( P + (1,1,0,0) = (2,1,0,0) = Q' \), and indeed \( Q' \in A \cap B' \). By part (b) the direction space of \( A \cap B' \) is \( \vec A \cap \vec{B'} = \{\cvec{0}\} \), so the intersection is the single point \( \{Q'\} \), of dimension \( 0 \), and \( \dim(A \vee B') = 2 + 1 - 0 = 3 \).
 :::
 
 ::: {#exr-affine-subspaces-b2}
@@ -543,21 +543,21 @@ In \( \nA^2 \) take the frame \( P_0 = (1, 1) \), \( P_1 = (3, 1) \), \( P_2 = (
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find a system of equations whose solution set is the line \( A = (1, 2, 3) + \Span\bigl((1, 1, 1)\bigr) \) in \( \nA^3 \), using as few equations as possible.
-2. The set \( B = \{ \x \in \nR^3 : x_1 + x_2 + x_3 = 6 \} \) is a flat. Find its dimension, a point of it, and its direction space.
+2. The set \( B = \{ \cvec{x} \in \nR^3 : x_1 + x_2 + x_3 = 6 \} \) is a flat. Find its dimension, a point of it, and its direction space.
 3. Decide whether \( A \subseteq B \), and compute \( \dim(A \vee B) \).
 :::
 :::
 
 ::: {.solution}
-(a) Here \( k = 1 \) and \( n = 3 \), so @thm-flat-is-solution-set calls for \( 3 - 1 = 2 \) equations, and no fewer will do. A functional \( \a\tp\x \) vanishes on \( \Span((1,1,1)) \) exactly when \( a_1 + a_2 + a_3 = 0 \); two independent such rows are \( (1,-1,0) \) and \( (0,1,-1) \). With \( \p = (1,2,3) \) the right-hand sides are \( 1 - 2 = -1 \) and \( 2 - 3 = -1 \), so
+(a) Here \( k = 1 \) and \( n = 3 \), so @thm-flat-is-solution-set calls for \( 3 - 1 = 2 \) equations, and no fewer will do. A functional \( \cvec{a}\tp\cvec{x} \) vanishes on \( \Span((1,1,1)) \) exactly when \( a_1 + a_2 + a_3 = 0 \); two independent such rows are \( (1,-1,0) \) and \( (0,1,-1) \). With \( \cvec{p} = (1,2,3) \) the right-hand sides are \( 1 - 2 = -1 \) and \( 2 - 3 = -1 \), so
 \[
-A = \{ \x : x_1 - x_2 = -1, \ x_2 - x_3 = -1 \} .
+A = \{ \cvec{x} : x_1 - x_2 = -1, \ x_2 - x_3 = -1 \} .
 \]
-**Check:** \( \p \) satisfies both, and so does \( \p + (1,1,1) = (2,3,4) \).
+**Check:** \( \cvec{p} \) satisfies both, and so does \( \cvec{p} + (1,1,1) = (2,3,4) \).
 
-(b) One equation with a non-zero row, so \( \dim B = 3 - 1 = 2 \) by @thm-flat-is-solution-set, a plane. The point \( (6,0,0) \) lies in it, and \( \vec{B} = \nul\begin{pmatrix} 1 & 1 & 1\end{pmatrix} = \{ \x : x_1 + x_2 + x_3 = 0 \} \).
+(b) One equation with a non-zero row, so \( \dim B = 3 - 1 = 2 \) by @thm-flat-is-solution-set, a plane. The point \( (6,0,0) \) lies in it, and \( \vec{B} = \nul\begin{pmatrix} 1 & 1 & 1\end{pmatrix} = \{ \cvec{x} : x_1 + x_2 + x_3 = 0 \} \).
 
-(c) \( \p = (1,2,3) \) has \( 1 + 2 + 3 = 6 \), so \( \p \in B \); but \( (1,1,1) \notin \vec{B} \), since \( 1 + 1 + 1 = 3 \ne 0 \). So \( A \not\subseteq B \), while \( A \cap B \ne \emptyset \) (it contains \( \p \)). Since \( \vec A \cap \vec B = \{\0\} \), the intersection is the single point \( \{\p\} \) and \( \dim(A \vee B) = 1 + 2 - 0 = 3 \): the line and the plane together span \( \nA^3 \).
+(c) \( \cvec{p} = (1,2,3) \) has \( 1 + 2 + 3 = 6 \), so \( \cvec{p} \in B \); but \( (1,1,1) \notin \vec{B} \), since \( 1 + 1 + 1 = 3 \ne 0 \). So \( A \not\subseteq B \), while \( A \cap B \ne \emptyset \) (it contains \( \cvec{p} \)). Since \( \vec A \cap \vec B = \{\cvec{0}\} \), the intersection is the single point \( \{\cvec{p}\} \) and \( \dim(A \vee B) = 1 + 2 - 0 = 3 \): the line and the plane together span \( \nA^3 \).
 :::
 
 ### C. Going deeper
@@ -575,11 +575,11 @@ Let \( f \colon \cA \to \cB \) be affine and let \( A \subseteq \cA \) be a flat
 :::
 
 ::: {.solution}
-(a) \( f(A) \) is non-empty. Let \( P \in A \), so \( A = P + \vec A \) (@prp-flat-is-coset). For \( \u \in \vec A \), @thm-affine-map-is-linear-plus-translation (c) gives \( f(P + \u) = f(P) + \vec f(\u) \). Hence \( f(A) = f(P) + \vec f(\vec A) \), and \( \vec{f}(\vec{A}) \) is a subspace of \( W \), being the image of the linear map \( \vec f \) restricted to the subspace \( \vec{A} \) (@thm-prop-image applied to that restriction). So \( f(A) \) is a flat by @prp-flat-is-coset, with the stated direction space, and \( \dim f(A) = \dim\vec f(\vec A) \le \dim\vec A = \dim A \), because the images of a basis of \( \vec A \) span \( \vec f(\vec A) \) (@thm-image-spanned-by-basis-images) and a spanning list is at least as long as the dimension (@thm-size-bounds (b)).
+(a) \( f(A) \) is non-empty. Let \( P \in A \), so \( A = P + \vec A \) (@prp-flat-is-coset). For \( \elem{u} \in \vec A \), @thm-affine-map-is-linear-plus-translation (c) gives \( f(P + \elem{u}) = f(P) + \vec f(\elem{u}) \). Hence \( f(A) = f(P) + \vec f(\vec A) \), and \( \vec{f}(\vec{A}) \) is a subspace of \( W \), being the image of the linear map \( \vec f \) restricted to the subspace \( \vec{A} \) (@thm-prop-image applied to that restriction). So \( f(A) \) is a flat by @prp-flat-is-coset, with the stated direction space, and \( \dim f(A) = \dim\vec f(\vec A) \le \dim\vec A = \dim A \), because the images of a basis of \( \vec A \) span \( \vec f(\vec A) \) (@thm-image-spanned-by-basis-images) and a spanning list is at least as long as the dimension (@thm-size-bounds (b)).
 
-(b) Let \( P \in f^{-1}(B) \), so \( f(P) \in B \). For \( \u \in V \), \( f(P + \u) = f(P) + \vec f(\u) \) lies in \( B = f(P) + \vec B \) exactly when \( \vec f(\u) \in \vec B \). So \( f^{-1}(B) = P + (\vec f)^{-1}(\vec B) \), and \( (\vec f)^{-1}(\vec B) \) is a subspace: it contains \( \0 \) and is closed under linear combinations by linearity of \( \vec f \) and the subspace test (@thm-subspace-test). By @prp-flat-is-coset, \( f^{-1}(B) \) is a flat with that direction space.
+(b) Let \( P \in f^{-1}(B) \), so \( f(P) \in B \). For \( \elem{u} \in V \), \( f(P + \elem{u}) = f(P) + \vec f(\elem{u}) \) lies in \( B = f(P) + \vec B \) exactly when \( \vec f(\elem{u}) \in \vec B \). So \( f^{-1}(B) = P + (\vec f)^{-1}(\vec B) \), and \( (\vec f)^{-1}(\vec B) \) is a subspace: it contains \( \elem{0} \) and is closed under linear combinations by linearity of \( \vec f \) and the subspace test (@thm-subspace-test). By @prp-flat-is-coset, \( f^{-1}(B) \) is a flat with that direction space.
 
-(c) If \( f \) is injective, then \( \vec f \) is injective: \( \vec f(\u) = \0 \) gives \( f(P + \u) = f(P) \), hence \( P + \u = P \) and \( \u = \0 \). An injective linear map carries a basis of \( \vec A \) to a linearly independent list (@thm-injective-preserves-independence) that spans \( \vec f(\vec A) \), hence to a basis of it; so \( \dim f(A) = \dim\vec f(\vec A) = \dim\vec A = \dim A \) by (a). A line has dimension \( 1 \), so its image is a flat of dimension \( 1 \), a line.
+(c) If \( f \) is injective, then \( \vec f \) is injective: \( \vec f(\elem{u}) = \elem{0} \) gives \( f(P + \elem{u}) = f(P) \), hence \( P + \elem{u} = P \) and \( \elem{u} = \elem{0} \). An injective linear map carries a basis of \( \vec A \) to a linearly independent list (@thm-injective-preserves-independence) that spans \( \vec f(\vec A) \), hence to a basis of it; so \( \dim f(A) = \dim\vec f(\vec A) = \dim\vec A = \dim A \) by (a). A line has dimension \( 1 \), so its image is a flat of dimension \( 1 \), a line.
 :::
 
 ::: {#exr-affine-subspaces-c2}
@@ -595,19 +595,19 @@ Let \( F \) be a field with \( 2 \ne 0 \), let \( \cA \) be an affine space over
 :::
 
 ::: {.solution}
-(a) Fix any origin \( O \) and write \( \p_i = \overrightarrow{OP_i} \). By @def-affine-combination, \( \overrightarrow{O M_{12}} = \tfrac12(\p_1 + \p_2) \) and similarly for the others. Hence, by @prp-choice-of-origin,
+(a) Fix any origin \( O \) and write \( \elem{p}_i = \overrightarrow{OP_i} \). By @def-affine-combination, \( \overrightarrow{O M_{12}} = \tfrac12(\elem{p}_1 + \elem{p}_2) \) and similarly for the others. Hence, by @prp-choice-of-origin,
 \[
-\overrightarrow{M_{12}M_{23}} = \tfrac12(\p_2 + \p_3) - \tfrac12(\p_1 + \p_2) = \tfrac12(\p_3 - \p_1) = \tfrac12\overrightarrow{P_1P_3} ,
+\overrightarrow{M_{12}M_{23}} = \tfrac12(\elem{p}_2 + \elem{p}_3) - \tfrac12(\elem{p}_1 + \elem{p}_2) = \tfrac12(\elem{p}_3 - \elem{p}_1) = \tfrac12\overrightarrow{P_1P_3} ,
 \]
 and
 \[
-\overrightarrow{M_{41}M_{34}} = \tfrac12(\p_3 + \p_4) - \tfrac12(\p_4 + \p_1) = \tfrac12(\p_3 - \p_1) .
+\overrightarrow{M_{41}M_{34}} = \tfrac12(\elem{p}_3 + \elem{p}_4) - \tfrac12(\elem{p}_4 + \elem{p}_1) = \tfrac12(\elem{p}_3 - \elem{p}_1) .
 \]
 The answer does not depend on \( O \), as it must not.
 
 (b) If \( M_{12} \ne M_{23} \), the join \( M_{12} \vee M_{23} \) is the line \( M_{12} + \Span(\overrightarrow{M_{12}M_{23}}) \) by @thm-flat-intersection-and-join (a). By (a) the two lines \( M_{12} \vee M_{23} \) and \( M_{41} \vee M_{34} \) have the same direction space \( \Span\bigl(\tfrac12\overrightarrow{P_1P_3}\bigr) \), so they are parallel (@def-parallel-flats). Running (a) with the indices shifted by one gives \( \overrightarrow{M_{23}M_{34}} = \overrightarrow{M_{12}M_{41}} = \tfrac12\overrightarrow{P_2P_4} \), so the other two sides are parallel too.
 
-(c) Nothing in (a) used coplanarity, so the conclusion holds for a skew quadrilateral in \( \nA^3 \) as well: the four midpoints of a skew quadrilateral are coplanar and form a parallelogram. Four non-coplanar points are affinely independent: otherwise \( (\overrightarrow{P_1P_2}, \overrightarrow{P_1P_3}, \overrightarrow{P_1P_4}) \) would be dependent (@lem-affine-independence-differences) and span a subspace of dimension at most \( 2 \), putting all four points in a flat of dimension at most \( 2 \). The four midpoints are then distinct, since the difference of two of them is \( \sum_i\lambda_iP_i \) with \( \sum_i\lambda_i = 0 \) and the \( \lambda_i \) not all zero — for \( M_{12} \) and \( M_{23} \) the weights are \( \tfrac12 \) at \( P_1 \) and \( -\tfrac12 \) at \( P_3 \) — hence is a non-zero vector; so (b) applies. The two parallel lines \( M_{12} \vee M_{23} \) and \( M_{41} \vee M_{34} \) are also distinct: were they equal, their common direction space would contain \( \overrightarrow{M_{12}M_{41}} \), which is \( \tfrac12\overrightarrow{P_2P_4} \) by (b), so \( \tfrac12\overrightarrow{P_2P_4} = \mu \cdot \tfrac12\overrightarrow{P_1P_3} \) for some \( \mu \in F \) (@prp-flat-is-coset (a)) — a relation \( \sum_i\lambda_iP_i = \0 \) with weights summing to \( 0 \) and \( -\tfrac12 \ne 0 \) at \( P_2 \), again against affine independence. Their join is therefore a plane, of dimension \( 1 + 1 - 1 + 1 = 2 \) by @thm-flat-intersection-and-join (c), and it contains all four midpoints.
+(c) Nothing in (a) used coplanarity, so the conclusion holds for a skew quadrilateral in \( \nA^3 \) as well: the four midpoints of a skew quadrilateral are coplanar and form a parallelogram. Four non-coplanar points are affinely independent: otherwise \( (\overrightarrow{P_1P_2}, \overrightarrow{P_1P_3}, \overrightarrow{P_1P_4}) \) would be dependent (@lem-affine-independence-differences) and span a subspace of dimension at most \( 2 \), putting all four points in a flat of dimension at most \( 2 \). The four midpoints are then distinct, since the difference of two of them is \( \sum_i\lambda_iP_i \) with \( \sum_i\lambda_i = 0 \) and the \( \lambda_i \) not all zero — for \( M_{12} \) and \( M_{23} \) the weights are \( \tfrac12 \) at \( P_1 \) and \( -\tfrac12 \) at \( P_3 \) — hence is a non-zero vector; so (b) applies. The two parallel lines \( M_{12} \vee M_{23} \) and \( M_{41} \vee M_{34} \) are also distinct: were they equal, their common direction space would contain \( \overrightarrow{M_{12}M_{41}} \), which is \( \tfrac12\overrightarrow{P_2P_4} \) by (b), so \( \tfrac12\overrightarrow{P_2P_4} = \mu \cdot \tfrac12\overrightarrow{P_1P_3} \) for some \( \mu \in F \) (@prp-flat-is-coset (a)) — a relation \( \sum_i\lambda_iP_i = \elem{0} \) with weights summing to \( 0 \) and \( -\tfrac12 \ne 0 \) at \( P_2 \), again against affine independence. Their join is therefore a plane, of dimension \( 1 + 1 - 1 + 1 = 2 \) by @thm-flat-intersection-and-join (c), and it contains all four midpoints.
 :::
 
 ::: {#exr-affine-subspaces-c3}
