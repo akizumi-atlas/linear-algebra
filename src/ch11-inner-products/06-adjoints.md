@@ -6,49 +6,49 @@ Throughout, \( F \) is \( \nR \) or \( \nC \), every inner product is linear in 
 
 ## Paying to cross the inner product
 
-Here is the situation the adjoint answers. We have a linear map \( T \) and an inner product, and an expression like \( \inner{T\v}{\w} \) in which \( T \) sits in the first slot. Very often the argument needs \( T \) out of the way: we know something about \( \w \), or about the second slot, and the \( T \) is in the wrong place. Can we move it across?
+Here is the situation the adjoint answers. We have a linear map \( T \) and an inner product, and an expression like \( \inner{T\elem{v}}{\elem{w}} \) in which \( T \) sits in the first slot. Very often the argument needs \( T \) out of the way: we know something about \( \elem{w} \), or about the second slot, and the \( T \) is in the wrong place. Can we move it across?
 
-For matrices the answer is already on the table. @lem-conjugate-transpose-pairing, proved in Section 4, says that for \( \A \in M_{m \times n}(F) \), \( \x \in F^n \) and \( \y \in F^m \),
+For matrices the answer is already on the table. @lem-conjugate-transpose-pairing, proved in Section 4, says that for \( \A \in M_{m \times n}(F) \), \( \cvec{x} \in F^n \) and \( \cvec{y} \in F^m \),
 \[
-\inner{\A\x}{\y} = \inner{\x}{\A^{*}\y},
+\inner{\A\cvec{x}}{\cvec{y}} = \inner{\cvec{x}}{\A^{*}\cvec{y}},
 \]
-with \( \A^{*} \) the conjugate transpose of @def-conjugate-transpose. The one-line reason is worth repeating, because it is the model for the whole section: writing \( \y^{*} \) for the row vector \( \conj{\y}\tp \), the standard inner product is the matrix product \( \inner{\x}{\y} = \y^{*}\x \), so \( \inner{\A\x}{\y} = (\y^{*}\A)\x = (\A^{*}\y)^{*}\x = \inner{\x}{\A^{*}\y} \). So a matrix does cross the inner product, and the price is a conjugate transpose. Over \( \nR \) the price is a transpose; over \( \nC \) a transpose and a conjugation.
+with \( \A^{*} \) the conjugate transpose of @def-conjugate-transpose. The one-line reason is worth repeating, because it is the model for the whole section: writing \( \cvec{y}^{*} \) for the row vector \( \conj{\cvec{y}}\tp \), the standard inner product is the matrix product \( \inner{\cvec{x}}{\cvec{y}} = \cvec{y}^{*}\cvec{x} \), so \( \inner{\A\cvec{x}}{\cvec{y}} = (\cvec{y}^{*}\A)\cvec{x} = (\A^{*}\cvec{y})^{*}\cvec{x} = \inner{\cvec{x}}{\A^{*}\cvec{y}} \). So a matrix does cross the inner product, and the price is a conjugate transpose. Over \( \nR \) the price is a transpose; over \( \nC \) a transpose and a conjugation.
 
 *To move a map from the first slot to the second slot, you pay with a new map going the other way.*
 
-That statement is about matrices and the standard inner product. The next theorem says the same map exists for every linear map between finite-dimensional inner product spaces, with no coordinates at all. Riesz does the work: the expression \( \inner{T\v}{\w} \), read as a function of \( \v \) with \( \w \) frozen, is a linear functional on \( V \), and @thm-riesz-representation says that every such functional is pairing against one fixed vector.
+That statement is about matrices and the standard inner product. The next theorem says the same map exists for every linear map between finite-dimensional inner product spaces, with no coordinates at all. Riesz does the work: the expression \( \inner{T\elem{v}}{\elem{w}} \), read as a function of \( \elem{v} \) with \( \elem{w} \) frozen, is a linear functional on \( V \), and @thm-riesz-representation says that every such functional is pairing against one fixed vector.
 
 ::: {#thm-adjoint-exists}
 [Existence and Uniqueness of the Adjoint]
 
 Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), and let \( T \in \Lin{V, W} \). Then there is exactly one map \( T^{*} \colon W \to V \) such that
 \[
-\inner{T\v}{\w}_W = \inner{\v}{T^{*}\w}_V \qquad \text{for all } \v \in V,\ \w \in W,
+\inner{T\elem{v}}{\elem{w}}_W = \inner{\elem{v}}{T^{*}\elem{w}}_V \qquad \text{for all } \elem{v} \in V,\ \elem{w} \in W,
 \]
 and this \( T^{*} \) is linear.
 :::
 
 ::: {.idea}
-Freeze \( \w \). Then \( \v \mapsto \inner{T\v}{\w} \) is a functional on \( V \), so Riesz hands us one vector that represents it; call it \( T^{*}\w \). That is the whole of existence, and it also gives uniqueness, since the Riesz vector is unique. Linearity is not part of the construction and has to be checked, and the way to check an identity between vectors is the signature move of this chapter: show the difference pairs to zero with everything, then pair it with itself.
+Freeze \( \elem{w} \). Then \( \elem{v} \mapsto \inner{T\elem{v}}{\elem{w}} \) is a functional on \( V \), so Riesz hands us one vector that represents it; call it \( T^{*}\elem{w} \). That is the whole of existence, and it also gives uniqueness, since the Riesz vector is unique. Linearity is not part of the construction and has to be checked, and the way to check an identity between vectors is the signature move of this chapter: show the difference pairs to zero with everything, then pair it with itself.
 :::
 
 ::: {.proof}
-**Existence.** Fix \( \w \in W \) and define \( \varphi_{\w} \colon V \to F \) by \( \varphi_{\w}(\v) \coloneqq \inner{T\v}{\w} \). It is linear: for \( \v_1, \v_2 \in V \) and \( c \in F \),
+**Existence.** Fix \( \elem{w} \in W \) and define \( \varphi_{\elem{w}} \colon V \to F \) by \( \varphi_{\elem{w}}(\elem{v}) \coloneqq \inner{T\elem{v}}{\elem{w}} \). It is linear: for \( \elem{v}_1, \elem{v}_2 \in V \) and \( c \in F \),
 \[
-\varphi_{\w}(\v_1 + c\v_2) = \inner{T\v_1 + cT\v_2}{\w} = \inner{T\v_1}{\w} + c\inner{T\v_2}{\w},
+\varphi_{\elem{w}}(\elem{v}_1 + c\elem{v}_2) = \inner{T\elem{v}_1 + cT\elem{v}_2}{\elem{w}} = \inner{T\elem{v}_1}{\elem{w}} + c\inner{T\elem{v}_2}{\elem{w}},
 \]
-using the linearity of \( T \) and linearity in the **first** slot (@def-inner-product). Since \( V \) is finite-dimensional, @thm-riesz-representation gives a unique \( \u \in V \) with \( \varphi_{\w}(\v) = \inner{\v}{\u} \) for all \( \v \in V \). Define \( T^{*}\w \coloneqq \u \). By construction \( \inner{T\v}{\w} = \inner{\v}{T^{*}\w} \) for all \( \v \), which is the required identity.
+using the linearity of \( T \) and linearity in the **first** slot (@def-inner-product). Since \( V \) is finite-dimensional, @thm-riesz-representation gives a unique \( \elem{u} \in V \) with \( \varphi_{\elem{w}}(\elem{v}) = \inner{\elem{v}}{\elem{u}} \) for all \( \elem{v} \in V \). Define \( T^{*}\elem{w} \coloneqq \elem{u} \). By construction \( \inner{T\elem{v}}{\elem{w}} = \inner{\elem{v}}{T^{*}\elem{w}} \) for all \( \elem{v} \), which is the required identity.
 
-**Uniqueness.** Suppose \( S \colon W \to V \) also satisfies \( \inner{T\v}{\w} = \inner{\v}{S\w} \) for all \( \v, \w \). Fix \( \w \). Then \( \inner{\v}{T^{*}\w - S\w} = 0 \) for every \( \v \in V \), by conjugate-additivity in the second slot. Taking \( \v = T^{*}\w - S\w \) gives \( \norm{T^{*}\w - S\w}^2 = 0 \), so \( T^{*}\w = S\w \) by positive definiteness (@def-inner-product). As \( \w \) was arbitrary, \( S = T^{*} \).
+**Uniqueness.** Suppose \( S \colon W \to V \) also satisfies \( \inner{T\elem{v}}{\elem{w}} = \inner{\elem{v}}{S\elem{w}} \) for all \( \elem{v}, \elem{w} \). Fix \( \elem{w} \). Then \( \inner{\elem{v}}{T^{*}\elem{w} - S\elem{w}} = 0 \) for every \( \elem{v} \in V \), by conjugate-additivity in the second slot. Taking \( \elem{v} = T^{*}\elem{w} - S\elem{w} \) gives \( \norm{T^{*}\elem{w} - S\elem{w}}^2 = 0 \), so \( T^{*}\elem{w} = S\elem{w} \) by positive definiteness (@def-inner-product). As \( \elem{w} \) was arbitrary, \( S = T^{*} \).
 
-**Linearity.** Let \( \w_1, \w_2 \in W \) and \( c \in F \). For every \( \v \in V \),
+**Linearity.** Let \( \elem{w}_1, \elem{w}_2 \in W \) and \( c \in F \). For every \( \elem{v} \in V \),
 \[
 \begin{aligned}
-\inner{\v}{T^{*}(\w_1 + c\w_2)} &= \inner{T\v}{\w_1 + c\w_2} = \inner{T\v}{\w_1} + \conj{c}\inner{T\v}{\w_2} \\
-&= \inner{\v}{T^{*}\w_1} + \conj{c}\inner{\v}{T^{*}\w_2} = \inner{\v}{T^{*}\w_1 + cT^{*}\w_2},
+\inner{\elem{v}}{T^{*}(\elem{w}_1 + c\elem{w}_2)} &= \inner{T\elem{v}}{\elem{w}_1 + c\elem{w}_2} = \inner{T\elem{v}}{\elem{w}_1} + \conj{c}\inner{T\elem{v}}{\elem{w}_2} \\
+&= \inner{\elem{v}}{T^{*}\elem{w}_1} + \conj{c}\inner{\elem{v}}{T^{*}\elem{w}_2} = \inner{\elem{v}}{T^{*}\elem{w}_1 + cT^{*}\elem{w}_2},
 \end{aligned}
 \]
-where the second and the last equalities use conjugate-linearity in the second slot. Hence \( \inner{\v}{T^{*}(\w_1 + c\w_2) - T^{*}\w_1 - cT^{*}\w_2} = 0 \) for every \( \v \), and pairing the right-hand vector with itself makes it \( \0 \). So \( T^{*} \) is linear. This proves the theorem.
+where the second and the last equalities use conjugate-linearity in the second slot. Hence \( \inner{\elem{v}}{T^{*}(\elem{w}_1 + c\elem{w}_2) - T^{*}\elem{w}_1 - cT^{*}\elem{w}_2} = 0 \) for every \( \elem{v} \), and pairing the right-hand vector with itself makes it \( \elem{0} \). So \( T^{*} \) is linear. This proves the theorem.
 :::
 
 Notice where the two conjugations went. The scalar \( c \) came out of the second slot as \( \conj{c} \) and went back in as \( c \); the two conjugations cancel, which is exactly why \( T^{*} \) is linear and not conjugate-linear. Notice also that only \( V \) had to be finite-dimensional: the proof never uses a basis of \( W \). We keep both spaces finite-dimensional because the rest of the section does need it.
@@ -64,14 +64,14 @@ The theorem produced an object attached to \( T \) and to the two inner products
 
 Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \) and let \( T \in \Lin{V, W} \). The **adjoint** of \( T \) is the unique linear map \( T^{*} \in \Lin{W, V} \) satisfying
 \[
-\inner{T\v}{\w} = \inner{\v}{T^{*}\w} \qquad \text{for all } \v \in V \text{ and all } \w \in W .
+\inner{T\elem{v}}{\elem{w}} = \inner{\elem{v}}{T^{*}\elem{w}} \qquad \text{for all } \elem{v} \in V \text{ and all } \elem{w} \in W .
 \]
 :::
 
 In words, clause by clause:
 
 - \( T^{*} \) goes **backwards**: its domain is the codomain of \( T \). If \( T \colon V \to W \) then \( T^{*} \colon W \to V \), like the dual map and unlike anything else we have attached to \( T \).
-- The defining equation is an identity in **two** variables, and it must hold for **all** \( \v \) and **all** \( \w \). By linearity in the first slot and conjugate-linearity in the second, it is enough to check it when \( \v \) and \( \w \) range over bases of \( V \) and of \( W \), and that is usually how \( T^{*} \) gets computed.
+- The defining equation is an identity in **two** variables, and it must hold for **all** \( \elem{v} \) and **all** \( \elem{w} \). By linearity in the first slot and conjugate-linearity in the second, it is enough to check it when \( \elem{v} \) and \( \elem{w} \) range over bases of \( V \) and of \( W \), and that is usually how \( T^{*} \) gets computed.
 - The left inner product lives in \( W \), the right one in \( V \). They are different inner products; only the notation hides it.
 - The definition mentions no basis, but it does mention the two inner products. Change an inner product and \( T^{*} \) changes.
 
@@ -89,24 +89,24 @@ Compute the adjoint in each case. In (a) and (b) the spaces carry the standard i
 :::
 
 ::: {.solution}
-(a) By @lem-conjugate-transpose-pairing, \( \inner{\A\x}{\y} = \inner{\x}{\A^{*}\y} \) for all \( \x, \y \), which is the defining identity of the adjoint; so \( (T_{\A})^{*} = T_{\A^{*}} \) for every matrix, by uniqueness in @thm-adjoint-exists. Here
+(a) By @lem-conjugate-transpose-pairing, \( \inner{\A\cvec{x}}{\cvec{y}} = \inner{\cvec{x}}{\A^{*}\cvec{y}} \) for all \( \cvec{x}, \cvec{y} \), which is the defining identity of the adjoint; so \( (T_{\A})^{*} = T_{\A^{*}} \) for every matrix, by uniqueness in @thm-adjoint-exists. Here
 \[
 \A^{*} = \begin{pmatrix} 1 - i & -i \\ 0 & 1 \\ 2 & i \end{pmatrix},
 \]
 so \( T_{\A}^{*}(y_1, y_2) = \bigl((1 - i)y_1 - iy_2,\ y_2,\ 2y_1 + iy_2\bigr) \).
 
-(b) Directly from the definition, for \( \x, \y \in F^3 \),
+(b) Directly from the definition, for \( \cvec{x}, \cvec{y} \in F^3 \),
 \[
-\inner{S\x}{\y} = 0 \cdot \conj{y_1} + x_1\conj{y_2} + x_2\conj{y_3},
+\inner{S\cvec{x}}{\cvec{y}} = 0 \cdot \conj{y_1} + x_1\conj{y_2} + x_2\conj{y_3},
 \qquad
-\inner{\x}{(y_2, y_3, 0)} = x_1\conj{y_2} + x_2\conj{y_3} + x_3 \cdot 0 .
+\inner{\cvec{x}}{(y_2, y_3, 0)} = x_1\conj{y_2} + x_2\conj{y_3} + x_3 \cdot 0 .
 \]
-The two agree for all \( \x \) and \( \y \).
+The two agree for all \( \cvec{x} \) and \( \cvec{y} \).
 So \( S^{*} \) is the **backward** shift \( S^{*}(y_1, y_2, y_3) = (y_2, y_3, 0) \). The forward shift pushes coordinates up; its adjoint pushes them down and drops the one that falls off the end.
 
-(c) \( \inner{\id_V\v}{\w} = \inner{\v}{\w} = \inner{\v}{\id_V\w} \), so \( (\id_V)^{*} = \id_V \). For the zero map, \( \inner{0\v}{\w} = 0 = \inner{\v}{\0} \) for every \( \w \), so \( 0^{*} = 0 \), the zero map \( W \to V \). These are the degenerate cases, and they say the adjoint fixes what should be fixed.
+(c) \( \inner{\id_V\elem{v}}{\elem{w}} = \inner{\elem{v}}{\elem{w}} = \inner{\elem{v}}{\id_V\elem{w}} \), so \( (\id_V)^{*} = \id_V \). For the zero map, \( \inner{0\elem{v}}{\elem{w}} = 0 = \inner{\elem{v}}{\elem{0}} \) for every \( \elem{w} \), so \( 0^{*} = 0 \), the zero map \( W \to V \). These are the degenerate cases, and they say the adjoint fixes what should be fixed.
 
-(d) By @thm-projection-formula (b), \( \inner{P_U\u}{\v} = \inner{\u}{P_U\v} \) for all \( \u, \v \in V \). Since \( P_U \) is an operator on \( V \), this is exactly the defining identity for its own adjoint, so \( P_U^{*} = P_U \) by uniqueness in @thm-adjoint-exists.
+(d) By @thm-projection-formula (b), \( \inner{P_U\elem{u}}{\elem{v}} = \inner{\elem{u}}{P_U\elem{v}} \) for all \( \elem{u}, \elem{v} \in V \). Since \( P_U \) is an operator on \( V \), this is exactly the defining identity for its own adjoint, so \( P_U^{*} = P_U \) by uniqueness in @thm-adjoint-exists.
 :::
 
 Part (d) is the first place where uniqueness earns its keep: we did not construct \( P_U^{*} \), we recognized an identity we already had and read the answer off it. That move recurs throughout the section.
@@ -129,12 +129,12 @@ D^{*}(b_0 + b_1x + b_2x^2) = b_0x + 2b_1x^2 .
 So \( D^{*} \) raises degrees where \( D \) lowers them. It is not an antiderivative: the coefficient \( 2 \) and the discarded \( b_2 \) both say so.
 :::
 
-Here is a non-example by minimal change, and it explains the conjugate. On \( \nC^2 \), keep the standard inner product but try the plain transpose: is \( \inner{\A\x}{\y} = \inner{\x}{\A\tp\y} \)? Take \( \A = \begin{pmatrix} i & 0 \\ 0 & 0 \end{pmatrix} \), which is symmetric, so \( \A\tp = \A \), and take \( \x = \y = \e_1 \). Then \( \inner{\A\e_1}{\e_1} = \inner{(i, 0)}{(1, 0)} = i \), while \( \inner{\e_1}{\A\tp\e_1} = \inner{(1, 0)}{(i, 0)} = 1 \cdot \conj{i} = -i \). The two sides differ. Everything about the transpose still works — it is linear and it reverses products — but it fails the one clause that matters, the defining identity, and it fails it by a conjugation. Over \( \nR \) the conjugation is invisible and the transpose is correct.
+Here is a non-example by minimal change, and it explains the conjugate. On \( \nC^2 \), keep the standard inner product but try the plain transpose: is \( \inner{\A\cvec{x}}{\cvec{y}} = \inner{\cvec{x}}{\A\tp\cvec{y}} \)? Take \( \A = \begin{pmatrix} i & 0 \\ 0 & 0 \end{pmatrix} \), which is symmetric, so \( \A\tp = \A \), and take \( \cvec{x} = \cvec{y} = \cvec{e}_1 \). Then \( \inner{\A\cvec{e}_1}{\cvec{e}_1} = \inner{(i, 0)}{(1, 0)} = i \), while \( \inner{\cvec{e}_1}{\A\tp\cvec{e}_1} = \inner{(1, 0)}{(i, 0)} = 1 \cdot \conj{i} = -i \). The two sides differ. Everything about the transpose still works — it is linear and it reverses products — but it fails the one clause that matters, the defining identity, and it fails it by a conjugation. Over \( \nR \) the conjugation is invisible and the transpose is correct.
 
-**Why this definition.** We could have asked instead for a map \( R \) with \( \inner{R\w}{\v} = \inner{\w}{T\v} \). Conjugating @def-adjoint shows that \( R = T^{*} \) as well, so nothing new appears; the convention above is the one that reads left to right. The notation \( T^{*} \) matches the matrix notation \( \A^{*} \) of @exm-adjoint-matrix-maps (a), which is the point of the star. The word *adjoint* is unrelated to the *adjugate* of @def-adjugate; the collision of names is historical and the two objects have nothing to do with each other.
+**Why this definition.** We could have asked instead for a map \( R \) with \( \inner{R\elem{w}}{\elem{v}} = \inner{\elem{w}}{T\elem{v}} \). Conjugating @def-adjoint shows that \( R = T^{*} \) as well, so nothing new appears; the convention above is the one that reads left to right. The notation \( T^{*} \) matches the matrix notation \( \A^{*} \) of @exm-adjoint-matrix-maps (a), which is the point of the star. The word *adjoint* is unrelated to the *adjugate* of @def-adjugate; the collision of names is historical and the two objects have nothing to do with each other.
 
 ::: {.warning}
-**The adjoint depends on the inner product, not on \( T \) alone.** On \( \nR^2 \) take \( T(x_1, x_2) = (x_2, 0) \). With the standard inner product, \( T^{*}(y_1, y_2) = (0, y_1) \). With the weighted inner product \( \inner{\x}{\y}_{w} \coloneqq x_1y_1 + 2x_2y_2 \), which is also an inner product, we need \( \inner{T\x}{\y}_{w} = x_2y_1 \) to equal \( \inner{\x}{S\y}_{w} = x_1(S\y)_1 + 2x_2(S\y)_2 \) for all \( \x \), which forces \( (S\y)_1 = 0 \) and \( (S\y)_2 = \tfrac12 y_1 \). So the adjoint is now \( \y \mapsto (0, \tfrac12 y_1) \), a different map. Writing \( T^{*} \) without saying which inner product is meant is as incomplete as writing a matrix of \( T \) without saying which basis.
+**The adjoint depends on the inner product, not on \( T \) alone.** On \( \nR^2 \) take \( T(x_1, x_2) = (x_2, 0) \). With the standard inner product, \( T^{*}(y_1, y_2) = (0, y_1) \). With the weighted inner product \( \inner{\cvec{x}}{\cvec{y}}_{w} \coloneqq x_1y_1 + 2x_2y_2 \), which is also an inner product, we need \( \inner{T\cvec{x}}{\cvec{y}}_{w} = x_2y_1 \) to equal \( \inner{\cvec{x}}{S\cvec{y}}_{w} = x_1(S\cvec{y})_1 + 2x_2(S\cvec{y})_2 \) for all \( \cvec{x} \), which forces \( (S\cvec{y})_1 = 0 \) and \( (S\cvec{y})_2 = \tfrac12 y_1 \). So the adjoint is now \( \cvec{y} \mapsto (0, \tfrac12 y_1) \), a different map. Writing \( T^{*} \) without saying which inner product is meant is as incomplete as writing a matrix of \( T \) without saying which basis.
 :::
 
 ::: {.check}
@@ -142,7 +142,7 @@ Let \( T \in \Lin{V, W} \) with \( T \neq 0 \). Can \( T^{*} = 0 \)?
 :::
 
 ::: {.solution}
-No. If \( T^{*} = 0 \) then \( \inner{T\v}{\w} = \inner{\v}{\0} = 0 \) for all \( \v, \w \). Taking \( \w = T\v \) gives \( \norm{T\v}^2 = 0 \), so \( T\v = \0 \) for every \( \v \), that is \( T = 0 \). This is the "pair it with itself" move again.
+No. If \( T^{*} = 0 \) then \( \inner{T\elem{v}}{\elem{w}} = \inner{\elem{v}}{\elem{0}} = 0 \) for all \( \elem{v}, \elem{w} \). Taking \( \elem{w} = T\elem{v} \) gives \( \norm{T\elem{v}}^2 = 0 \), so \( T\elem{v} = \elem{0} \) for every \( \elem{v} \), that is \( T = 0 \). This is the "pair it with itself" move again.
 :::
 
 Finally, the finite-dimensional hypothesis is not decoration.
@@ -186,20 +186,20 @@ Each claim says that two maps \( W \to V \) agree. By the uniqueness in @thm-adj
 :::
 
 ::: {.proof}
-Throughout, \( \v \) and \( \w \) denote arbitrary vectors of the relevant spaces, and each verification ends by invoking uniqueness in @thm-adjoint-exists.
+Throughout, \( \elem{v} \) and \( \elem{w} \) denote arbitrary vectors of the relevant spaces, and each verification ends by invoking uniqueness in @thm-adjoint-exists.
 
-(a) \( \inner{(S + T)\v}{\w} = \inner{S\v}{\w} + \inner{T\v}{\w} = \inner{\v}{S^{*}\w} + \inner{\v}{T^{*}\w} = \inner{\v}{(S^{*} + T^{*})\w} \), the last step by additivity in the second slot.
+(a) \( \inner{(S + T)\elem{v}}{\elem{w}} = \inner{S\elem{v}}{\elem{w}} + \inner{T\elem{v}}{\elem{w}} = \inner{\elem{v}}{S^{*}\elem{w}} + \inner{\elem{v}}{T^{*}\elem{w}} = \inner{\elem{v}}{(S^{*} + T^{*})\elem{w}} \), the last step by additivity in the second slot.
 
-(b) \( \inner{(cT)\v}{\w} = c\inner{T\v}{\w} = c\inner{\v}{T^{*}\w} = \inner{\v}{\conj{c}\,T^{*}\w} \), where the last equality puts \( \conj{c} \) into the second slot, which conjugates it back to \( c \).
+(b) \( \inner{(cT)\elem{v}}{\elem{w}} = c\inner{T\elem{v}}{\elem{w}} = c\inner{\elem{v}}{T^{*}\elem{w}} = \inner{\elem{v}}{\conj{c}\,T^{*}\elem{w}} \), where the last equality puts \( \conj{c} \) into the second slot, which conjugates it back to \( c \).
 
-(c) For \( \u \in U \) and \( \w \in W \), using the defining identity for \( S \) and then for \( T \),
+(c) For \( \elem{u} \in U \) and \( \elem{w} \in W \), using the defining identity for \( S \) and then for \( T \),
 \[
-\inner{(ST)\u}{\w} = \inner{S(T\u)}{\w} = \inner{T\u}{S^{*}\w} = \inner{\u}{T^{*}(S^{*}\w)} = \inner{\u}{(T^{*}S^{*})\w} .
+\inner{(ST)\elem{u}}{\elem{w}} = \inner{S(T\elem{u})}{\elem{w}} = \inner{T\elem{u}}{S^{*}\elem{w}} = \inner{\elem{u}}{T^{*}(S^{*}\elem{w})} = \inner{\elem{u}}{(T^{*}S^{*})\elem{w}} .
 \]
 
-(d) The map \( T^{*} \in \Lin{W, V} \) has its own adjoint \( T^{**} \in \Lin{V, W} \), determined by \( \inner{T^{*}\w}{\v} = \inner{\w}{T^{**}\v} \). Conjugating the defining identity of \( T^{*} \) and using the conjugate symmetry of the inner product (@def-inner-product),
+(d) The map \( T^{*} \in \Lin{W, V} \) has its own adjoint \( T^{**} \in \Lin{V, W} \), determined by \( \inner{T^{*}\elem{w}}{\elem{v}} = \inner{\elem{w}}{T^{**}\elem{v}} \). Conjugating the defining identity of \( T^{*} \) and using the conjugate symmetry of the inner product (@def-inner-product),
 \[
-\inner{T^{*}\w}{\v} = \conj{\inner{\v}{T^{*}\w}} = \conj{\inner{T\v}{\w}} = \inner{\w}{T\v} .
+\inner{T^{*}\elem{w}}{\elem{v}} = \conj{\inner{\elem{v}}{T^{*}\elem{w}}} = \conj{\inner{T\elem{v}}{\elem{w}}} = \inner{\elem{w}}{T\elem{v}} .
 \]
 So \( T \) satisfies the identity that defines \( T^{**} \), and \( T^{**} = T \). That \( (\id_V)^{*} = \id_V \) is @exm-adjoint-matrix-maps (c).
 
@@ -219,7 +219,7 @@ Now fix bases and compute. The conclusion is the one the opening computation sug
 ::: {#thm-matrix-of-adjoint}
 [The Matrix of the Adjoint Is the Conjugate Transpose]
 
-Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), let \( \cB = (\v_1, \dots, \v_n) \) be an **orthonormal** basis of \( V \) and \( \cC = (\w_1, \dots, \w_m) \) an **orthonormal** basis of \( W \), and let \( T \in \Lin{V, W} \). Then
+Let \( V \) and \( W \) be finite-dimensional inner product spaces over \( F \), let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be an **orthonormal** basis of \( V \) and \( \cC = (\elem{w}_1, \dots, \elem{w}_m) \) an **orthonormal** basis of \( W \), and let \( T \in \Lin{V, W} \). Then
 \[
 \mtx{T^{*}}{\cC}{\cB} = \left(\mtx{T}{\cB}{\cC}\right)^{*} .
 \]
@@ -230,13 +230,13 @@ In an orthonormal basis a coordinate is an inner product (@thm-orthonormal-coord
 :::
 
 ::: {.proof}
-Write \( \A = \mtx{T}{\cB}{\cC} \) and \( \B = \mtx{T^{*}}{\cC}{\cB} \), of sizes \( m \times n \) and \( n \times m \). By @def-matrix-of-linear-map, the \( j \)-th column of \( \A \) holds the coordinates of \( T\v_j \) in \( \cC \), and by @thm-orthonormal-coordinates those coordinates are inner products:
+Write \( \A = \mtx{T}{\cB}{\cC} \) and \( \B = \mtx{T^{*}}{\cC}{\cB} \), of sizes \( m \times n \) and \( n \times m \). By @def-matrix-of-linear-map, the \( j \)-th column of \( \A \) holds the coordinates of \( T\elem{v}_j \) in \( \cC \), and by @thm-orthonormal-coordinates those coordinates are inner products:
 \[
-a_{ij} = \inner{T\v_j}{\w_i}, \qquad b_{ji} = \inner{T^{*}\w_i}{\v_j} .
+a_{ij} = \inner{T\elem{v}_j}{\elem{w}_i}, \qquad b_{ji} = \inner{T^{*}\elem{w}_i}{\elem{v}_j} .
 \]
 By conjugate symmetry and @def-adjoint,
 \[
-b_{ji} = \inner{T^{*}\w_i}{\v_j} = \conj{\inner{\v_j}{T^{*}\w_i}} = \conj{\inner{T\v_j}{\w_i}} = \conj{a_{ij}} .
+b_{ji} = \inner{T^{*}\elem{w}_i}{\elem{v}_j} = \conj{\inner{\elem{v}_j}{T^{*}\elem{w}_i}} = \conj{\inner{T\elem{v}_j}{\elem{w}_i}} = \conj{a_{ij}} .
 \]
 So \( \B \) is the matrix whose \( (j, i) \) entry is \( \conj{a_{ij}} \), which is \( \A^{*} \). This proves the theorem.
 :::
@@ -250,20 +250,20 @@ Both hypotheses were used: orthonormality of \( \cC \) to read off \( a_{ij} \),
 ::: {#exm-adjoint-nonorthonormal-basis}
 [The Transpose Rule Breaks]
 
-Work in \( \nR^2 \) with the standard inner product and let \( T(x_1, x_2) = (x_2, 0) \). Let \( \cB = (\b_1, \b_2) \) with \( \b_1 = (1, 0) \) and \( \b_2 = (1, 1) \). Compute \( \mtx{T}{\cB}{\cB} \) and \( \mtx{T^{*}}{\cB}{\cB} \), and compare the second with the transpose of the first.
+Work in \( \nR^2 \) with the standard inner product and let \( T(x_1, x_2) = (x_2, 0) \). Let \( \cB = (\cvec{b}_1, \cvec{b}_2) \) with \( \cvec{b}_1 = (1, 0) \) and \( \cvec{b}_2 = (1, 1) \). Compute \( \mtx{T}{\cB}{\cB} \) and \( \mtx{T^{*}}{\cB}{\cB} \), and compare the second with the transpose of the first.
 :::
 
 ::: {.solution}
-First, \( \cB \) is a basis (two independent vectors in \( \nR^2 \)) but it is not orthonormal: \( \inner{\b_1}{\b_2} = 1 \neq 0 \) and \( \norm{\b_2} = \sqrt2 \).
+First, \( \cB \) is a basis (two independent vectors in \( \nR^2 \)) but it is not orthonormal: \( \inner{\cvec{b}_1}{\cvec{b}_2} = 1 \neq 0 \) and \( \norm{\cvec{b}_2} = \sqrt2 \).
 
 By @exm-adjoint-matrix-maps (a) with \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), the adjoint is \( T^{*}(y_1, y_2) = (0, y_1) \).
 
-*The matrix of \( T \).* \( T\b_1 = (0, 0) = 0\b_1 + 0\b_2 \) and \( T\b_2 = (1, 0) = 1\b_1 + 0\b_2 \), so
+*The matrix of \( T \).* \( T\cvec{b}_1 = (0, 0) = 0\cvec{b}_1 + 0\cvec{b}_2 \) and \( T\cvec{b}_2 = (1, 0) = 1\cvec{b}_1 + 0\cvec{b}_2 \), so
 \[
 \mtx{T}{\cB}{\cB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad \left(\mtx{T}{\cB}{\cB}\right)\tp = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} .
 \]
 
-*The matrix of \( T^{*} \).* \( T^{*}\b_1 = (0, 1) \) and \( T^{*}\b_2 = (0, 1) \). Solving \( (0, 1) = c_1(1, 0) + c_2(1, 1) \) gives \( c_2 = 1 \) and \( c_1 = -1 \), so both columns are \( (-1, 1) \):
+*The matrix of \( T^{*} \).* \( T^{*}\cvec{b}_1 = (0, 1) \) and \( T^{*}\cvec{b}_2 = (0, 1) \). Solving \( (0, 1) = c_1(1, 0) + c_2(1, 1) \) gives \( c_2 = 1 \) and \( c_1 = -1 \), so both columns are \( (-1, 1) \):
 \[
 \mtx{T^{*}}{\cB}{\cB} = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} .
 \]
@@ -272,7 +272,7 @@ The two displayed matrices are different: the transpose rule fails. A quick sani
 :::
 
 ::: {.remark}
-The correct rule. Let \( \G \) be the Gram matrix of \( \cB \), so \( g_{ij} = \inner{\b_j}{\b_i} \) (@def-gram-matrix), which is invertible because \( \cB \) is independent (@thm-gram-matrix-properties (c)). Then \( \mtx{T^{*}}{\cB}{\cB} = \G^{-1}\left(\mtx{T}{\cB}{\cB}\right)^{*}\G \). In the example, \( \G = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \) and \( \G^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} \), and indeed
+The correct rule. Let \( \G \) be the Gram matrix of \( \cB \), so \( g_{ij} = \inner{\cvec{b}_j}{\cvec{b}_i} \) (@def-gram-matrix), which is invertible because \( \cB \) is independent (@thm-gram-matrix-properties (c)). Then \( \mtx{T^{*}}{\cB}{\cB} = \G^{-1}\left(\mtx{T}{\cB}{\cB}\right)^{*}\G \). In the example, \( \G = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \) and \( \G^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} \), and indeed
 \[
 \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix} .
 \]
@@ -285,7 +285,7 @@ Two backward maps are now attached to \( T \): the dual map \( T' \colon W^{*} \
 
 Recall from @cor-riesz-isomorphism the Riesz map, the conjugate-linear bijection
 \[
-\Phi_V \colon V \to V^{*}, \qquad \Phi_V(\u) \coloneqq \inner{\cdot}{\u},
+\Phi_V \colon V \to V^{*}, \qquad \Phi_V(\elem{u}) \coloneqq \inner{\cdot}{\elem{u}},
 \]
 and likewise \( \Phi_W \) for \( W \). The following square commutes: the two backward maps run horizontally, the two Riesz maps vertically, and the two routes from \( W \) to \( V^{*} \) agree.
 
@@ -316,15 +316,15 @@ Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and \( T 
 :::
 
 ::: {.proof}
-Both sides send \( \w \in W \) to a functional on \( V \), so evaluate them at an arbitrary \( \v \in V \). By @def-dual-map and the definition of \( \Phi_W \),
+Both sides send \( \elem{w} \in W \) to a functional on \( V \), so evaluate them at an arbitrary \( \elem{v} \in V \). By @def-dual-map and the definition of \( \Phi_W \),
 \[
-\bigl(T'(\Phi_W\w)\bigr)(\v) = (\Phi_W\w)(T\v) = \inner{T\v}{\w} ,
+\bigl(T'(\Phi_W\elem{w})\bigr)(\elem{v}) = (\Phi_W\elem{w})(T\elem{v}) = \inner{T\elem{v}}{\elem{w}} ,
 \]
 while by @def-adjoint and the definition of \( \Phi_V \),
 \[
-\bigl(\Phi_V(T^{*}\w)\bigr)(\v) = \inner{\v}{T^{*}\w} = \inner{T\v}{\w} .
+\bigl(\Phi_V(T^{*}\elem{w})\bigr)(\elem{v}) = \inner{\elem{v}}{T^{*}\elem{w}} = \inner{T\elem{v}}{\elem{w}} .
 \]
-The two agree for all \( \v \) and all \( \w \), so the two maps are equal.
+The two agree for all \( \elem{v} \) and all \( \elem{w} \), so the two maps are equal.
 :::
 
 Read backwards, the identity says \( T^{*} = \Phi_V^{-1}T'\Phi_W \): transport a vector of \( W \) into \( W^{*} \), pull it back with the dual map, transport it back into \( V \). So the adjoint carries no information that \( T' \) does not already carry; what it carries is the inner product used to transport. The matrix statements match too. In dual bases the matrix of \( T' \) is the transpose of the matrix of \( T \) (@thm-matrix-of-dual-map); in orthonormal bases the matrix of \( T^{*} \) is the conjugate transpose (@thm-matrix-of-adjoint). The extra conjugation is the price of \( \Phi_V \) being conjugate-linear, and over \( \nR \) it disappears, which is why the two constructions are so easily confused there.
@@ -347,18 +347,18 @@ Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and let \
 :::
 
 ::: {.idea}
-Only (a) needs an argument, and it is one chain of equivalences: \( T^{*}\w = \0 \) says a vector is zero, so pair it with everything, and the defining identity turns "everything" into "everything in the image of \( T \)". Then (b) is (a) applied to \( T^{*} \), using \( T^{**} = T \), and complemented with \( (U^{\perp})^{\perp} = U \). Parts (c) and (d) are then just the orthogonal decomposition theorem.
+Only (a) needs an argument, and it is one chain of equivalences: \( T^{*}\elem{w} = \elem{0} \) says a vector is zero, so pair it with everything, and the defining identity turns "everything" into "everything in the image of \( T \)". Then (b) is (a) applied to \( T^{*} \), using \( T^{**} = T \), and complemented with \( (U^{\perp})^{\perp} = U \). Parts (c) and (d) are then just the orthogonal decomposition theorem.
 :::
 
 ::: {.proof}
-(a) Let \( \w \in W \). Then
+(a) Let \( \elem{w} \in W \). Then
 \[
 \begin{aligned}
-\w \in \ker T^{*} \eqv T^{*}\w = \0 &\eqv \inner{\v}{T^{*}\w} = 0 \text{ for all } \v \in V \\
-&\eqv \inner{T\v}{\w} = 0 \text{ for all } \v \in V \eqv \w \in (\im T)^{\perp} .
+\elem{w} \in \ker T^{*} \eqv T^{*}\elem{w} = \elem{0} &\eqv \inner{\elem{v}}{T^{*}\elem{w}} = 0 \text{ for all } \elem{v} \in V \\
+&\eqv \inner{T\elem{v}}{\elem{w}} = 0 \text{ for all } \elem{v} \in V \eqv \elem{w} \in (\im T)^{\perp} .
 \end{aligned}
 \]
-The second equivalence is non-degeneracy: forwards it is immediate, and backwards we take \( \v = T^{*}\w \) and get \( \norm{T^{*}\w}^2 = 0 \). The third is @def-adjoint. The fourth is @def-orthogonal-complement together with conjugate symmetry, since \( \inner{T\v}{\w} = 0 \) if and only if \( \inner{\w}{T\v} = 0 \), and the vectors \( T\v \) are exactly the elements of \( \im T \). Every step is reversible, so both inclusions come at once.
+The second equivalence is non-degeneracy: forwards it is immediate, and backwards we take \( \elem{v} = T^{*}\elem{w} \) and get \( \norm{T^{*}\elem{w}}^2 = 0 \). The third is @def-adjoint. The fourth is @def-orthogonal-complement together with conjugate symmetry, since \( \inner{T\elem{v}}{\elem{w}} = 0 \) if and only if \( \inner{\elem{w}}{T\elem{v}} = 0 \), and the vectors \( T\elem{v} \) are exactly the elements of \( \im T \). Every step is reversible, so both inclusions come at once.
 
 (b) Apply (a) to \( T^{*} \in \Lin{W, V} \) in place of \( T \). Since \( T^{**} = T \) by @thm-adjoint-properties (d), this reads \( \ker T = (\im T^{*})^{\perp} \). Taking orthogonal complements and using \( (U^{\perp})^{\perp} = U \) for a subspace \( U \) of a finite-dimensional space (@thm-orthogonal-decomposition (b)),
 \[
@@ -385,13 +385,13 @@ For \( \A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 2 & 1 \end{pmatrix} \)
 ::: {.solution}
 Row three is the sum of rows one and two, and rows one and two are independent, so \( \rank \A = 2 \) and \( \row(\A) \) has the basis \( (1, 1, 0), (0, 1, 1) \) (written as vectors).
 
-*Null space.* \( \A\x = \0 \) reduces to \( x_1 + x_2 = 0 \) and \( x_2 + x_3 = 0 \), so \( \nul(\A) = \Span\bigl((1, -1, 1)\bigr) \), of dimension \( 1 = 3 - 2 \), as @thm-rank-nullity-matrix requires.
+*Null space.* \( \A\cvec{x} = \cvec{0} \) reduces to \( x_1 + x_2 = 0 \) and \( x_2 + x_3 = 0 \), so \( \nul(\A) = \Span\bigl((1, -1, 1)\bigr) \), of dimension \( 1 = 3 - 2 \), as @thm-rank-nullity-matrix requires.
 
 *Orthogonality in the domain.* \( (1, 1, 0) \cdot (1, -1, 1) = 0 \) and \( (0, 1, 1) \cdot (1, -1, 1) = 0 \). So \( \row(\A) \perp \nul(\A) \), and since \( 2 + 1 = 3 \) the two are complementary: \( \nul(\A)^{\perp} = \row(\A) \).
 
 *Column space.* Columns one and two are independent and column three is column two minus column one, so \( \col(\A) = \Span\bigl((1, 0, 1), (1, 1, 2)\bigr) \).
 
-*Null space of the transpose.* \( \A\tp\y = \0 \) reads \( y_1 + y_3 = 0 \), \( y_1 + y_2 + 2y_3 = 0 \), \( y_2 + y_3 = 0 \), giving \( \nul(\A\tp) = \Span\bigl((-1, -1, 1)\bigr) \).
+*Null space of the transpose.* \( \A\tp\cvec{y} = \cvec{0} \) reads \( y_1 + y_3 = 0 \), \( y_1 + y_2 + 2y_3 = 0 \), \( y_2 + y_3 = 0 \), giving \( \nul(\A\tp) = \Span\bigl((-1, -1, 1)\bigr) \).
 
 *Orthogonality in the codomain.* \( (1, 0, 1) \cdot (-1, -1, 1) = 0 \) and \( (1, 1, 2) \cdot (-1, -1, 1) = 0 \), and \( 2 + 1 = 3 \), so \( \col(\A)^{\perp} = \nul(\A\tp) \).
 :::
@@ -414,11 +414,11 @@ Let \( V, W \) be finite-dimensional inner product spaces over \( F \) and \( T 
 \]
 the middle equality by @thm-orthogonal-decomposition (c) and the last by the Rank–Nullity Theorem (@thm-rank-nullity).
 
-(b) \( (\supseteq) \) If \( T\v = \0 \) then \( T^{*}T\v = T^{*}\0 = \0 \). \( (\subseteq) \) Suppose \( T^{*}T\v = \0 \). Then
+(b) \( (\supseteq) \) If \( T\elem{v} = \elem{0} \) then \( T^{*}T\elem{v} = T^{*}\elem{0} = \elem{0} \). \( (\subseteq) \) Suppose \( T^{*}T\elem{v} = \elem{0} \). Then
 \[
-\norm{T\v}^2 = \inner{T\v}{T\v} = \inner{\v}{T^{*}T\v} = \inner{\v}{\0} = 0,
+\norm{T\elem{v}}^2 = \inner{T\elem{v}}{T\elem{v}} = \inner{\elem{v}}{T^{*}T\elem{v}} = \inner{\elem{v}}{\elem{0}} = 0,
 \]
-so \( T\v = \0 \). Hence the kernels agree. Both \( T^{*}T \) and \( T \) are defined on \( V \), so Rank–Nullity gives \( \rank(T^{*}T) = \dim V - \nullity(T^{*}T) = \dim V - \nullity T = \rank T \).
+so \( T\elem{v} = \elem{0} \). Hence the kernels agree. Both \( T^{*}T \) and \( T \) are defined on \( V \), so Rank–Nullity gives \( \rank(T^{*}T) = \dim V - \nullity(T^{*}T) = \dim V - \nullity T = \rank T \).
 :::
 
 Part (a) is a fourth proof that row rank equals column rank, after the three of Chapters 3, 4 and 5: for a real matrix it says \( \rank \A\tp = \rank \A \). Part (b) is the engine of the normal equations: it is why \( \A^{*}\A \) is invertible exactly when \( \A \) has independent columns, which is the hypothesis in @cor-least-squares-unique.
@@ -442,16 +442,16 @@ For an operator \( T \in \Lin{V} \), the adjoint lives in the same space \( \Lin
 
 An operator \( T \in \Lin{V} \) on a finite-dimensional inner product space is **self-adjoint** if \( T^{*} = T \), that is, if
 \[
-\inner{T\u}{\v} = \inner{\u}{T\v} \qquad \text{for all } \u, \v \in V .
+\inner{T\elem{u}}{\elem{v}} = \inner{\elem{u}}{T\elem{v}} \qquad \text{for all } \elem{u}, \elem{v} \in V .
 \]
 The matrix counterpart is the **Hermitian** matrix of @def-conjugate-transpose, \( \A^{*} = \A \); over \( \nR \) this says \( \A\tp = \A \), and the matrix is **symmetric**.
 :::
 
-In words: \( T^{*} \) is not a new map but \( T \) over again, so \( T \) must be an **operator**, with the same space and the same inner product on both sides; and the displayed identity is the defining identity of @def-adjoint with \( T^{*} \) rewritten as \( T \), still required for **all** \( \u \) and **all** \( \v \).
+In words: \( T^{*} \) is not a new map but \( T \) over again, so \( T \) must be an **operator**, with the same space and the same inner product on both sides; and the displayed identity is the defining identity of @def-adjoint with \( T^{*} \) rewritten as \( T \), still required for **all** \( \elem{u} \) and **all** \( \elem{v} \).
 
 By @thm-matrix-of-adjoint, an operator on a finite-dimensional inner product space is self-adjoint exactly when its matrix in one (equivalently every) orthonormal basis is Hermitian. Three examples to keep in mind: the orthogonal projection \( P_U \) onto any subspace, self-adjoint by @exm-adjoint-matrix-maps (d), which is the geometric case; on \( \nR^2 \), the map of the symmetric \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} \), where conjugation does nothing and \( \A^{*} = \A\tp = \A \); and on \( \nC^2 \), the map of the Hermitian \( \A = \begin{pmatrix} 2 & 1 + i \\ 1 - i & 3 \end{pmatrix} \), where transposing swaps the two off-diagonal entries and conjugating swaps them back, while the diagonal is real and survives both.
 
-Here is a non-example by minimal change: keep the shape and move the conjugate. The matrix \( \B = \begin{pmatrix} 2 & 1 + i \\ 1 + i & 3 \end{pmatrix} \) is **symmetric**, \( \B\tp = \B \), but \( \B^{*} = \begin{pmatrix} 2 & 1 - i \\ 1 - i & 3 \end{pmatrix} \neq \B \), so the clause \( T^{*} = T \) fails. It fails visibly at \( \u = \e_1 \) and \( \v = \e_2 \): \( \inner{\B\e_1}{\e_2} = 1 + i \), while \( \inner{\e_1}{\B\e_2} = \conj{1 + i} = 1 - i \). Over \( \nC \), self-adjointness means Hermitian, never merely symmetric.
+Here is a non-example by minimal change: keep the shape and move the conjugate. The matrix \( \B = \begin{pmatrix} 2 & 1 + i \\ 1 + i & 3 \end{pmatrix} \) is **symmetric**, \( \B\tp = \B \), but \( \B^{*} = \begin{pmatrix} 2 & 1 - i \\ 1 - i & 3 \end{pmatrix} \neq \B \), so the clause \( T^{*} = T \) fails. It fails visibly at \( \cvec{u} = \cvec{e}_1 \) and \( \cvec{v} = \cvec{e}_2 \): \( \inner{\B\cvec{e}_1}{\cvec{e}_2} = 1 + i \), while \( \inner{\cvec{e}_1}{\B\cvec{e}_2} = \conj{1 + i} = 1 - i \). Over \( \nC \), self-adjointness means Hermitian, never merely symmetric.
 
 Two more self-adjoint operators come for free: the combination \( D + D^{*} \) of @exm-adjoint-differentiation, and \( T^{*}T \) for any \( T \), since \( (T^{*}T)^{*} = T^{*}T^{**} = T^{*}T \) by @thm-adjoint-properties (c) and (d).
 
@@ -476,7 +476,7 @@ A non-example by minimal change: take the diagonal matrix \( \diag(1, 0) \) and 
 \qquad
 \J_2(0)\J_2(0)^{*} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix},
 \]
-and the two differ. The \( (1, 1) \) entries say what went wrong. Writing \( T \) for the map of \( \J_2(0) \), the \( (1, 1) \) entry of the first matrix is \( \inner{T^{*}T\e_1}{\e_1} = \norm{T\e_1}^2 = 0 \) and that of the second is \( \inner{TT^{*}\e_1}{\e_1} = \norm{T^{*}\e_1}^2 = 1 \), so \( \norm{T\e_1} \neq \norm{T^{*}\e_1} \): the operator kills \( \e_1 \) and its adjoint stretches it to a unit vector.
+and the two differ. The \( (1, 1) \) entries say what went wrong. Writing \( T \) for the map of \( \J_2(0) \), the \( (1, 1) \) entry of the first matrix is \( \inner{T^{*}T\cvec{e}_1}{\cvec{e}_1} = \norm{T\cvec{e}_1}^2 = 0 \) and that of the second is \( \inner{TT^{*}\cvec{e}_1}{\cvec{e}_1} = \norm{T^{*}\cvec{e}_1}^2 = 1 \), so \( \norm{T\cvec{e}_1} \neq \norm{T^{*}\cvec{e}_1} \): the operator kills \( \cvec{e}_1 \) and its adjoint stretches it to a unit vector.
 
 Over \( \nC \), normality is the weakest hypothesis under which the spectral theorem holds, and that is its reason for existing. Chapter 12 will show that the diagonal example is already the general one.
 
@@ -488,7 +488,7 @@ The facts available now, before any eigenvalue theory, are the ones that follow 
 Let \( T \in \Lin{V} \) be self-adjoint on a finite-dimensional inner product space \( V \) over \( F \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \inner{T\v}{\v} \in \nR \) for every \( \v \in V \), even when \( F = \nC \).
+1. \( \inner{T\elem{v}}{\elem{v}} \in \nR \) for every \( \elem{v} \in V \), even when \( F = \nC \).
 2. If \( \cB \) is an orthonormal basis of \( V \), the diagonal entries of \( \mtx{T}{\cB}{\cB} \) are real.
 3. \( T \) is normal.
 :::
@@ -497,19 +497,19 @@ Let \( T \in \Lin{V} \) be self-adjoint on a finite-dimensional inner product sp
 ::: {.proof}
 (a) By conjugate symmetry (@def-inner-product) and self-adjointness,
 \[
-\conj{\inner{T\v}{\v}} = \inner{\v}{T\v} = \inner{T\v}{\v} .
+\conj{\inner{T\elem{v}}{\elem{v}}} = \inner{\elem{v}}{T\elem{v}} = \inner{T\elem{v}}{\elem{v}} .
 \]
 A complex number equal to its own conjugate is real.
 
-(b) Let \( \cB = (\v_1, \dots, \v_n) \) be orthonormal. By @thm-orthonormal-coordinates the \( i \)-th coordinate of \( T\v_i \) is \( \inner{T\v_i}{\v_i} \), so the \( (i, i) \) entry of \( \mtx{T}{\cB}{\cB} \) is \( a_{ii} = \inner{T\v_i}{\v_i} \), which is real by (a).
+(b) Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be orthonormal. By @thm-orthonormal-coordinates the \( i \)-th coordinate of \( T\elem{v}_i \) is \( \inner{T\elem{v}_i}{\elem{v}_i} \), so the \( (i, i) \) entry of \( \mtx{T}{\cB}{\cB} \) is \( a_{ii} = \inner{T\elem{v}_i}{\elem{v}_i} \), which is real by (a).
 
 (c) \( T^{*}T = TT = TT^{*} \).
 :::
 
-Part (a) is the first hint of the spectral theorem. If \( T\v = \lambda\v \) with \( \v \neq \0 \), then \( \inner{T\v}{\v} = \lambda\norm{\v}^2 \), and since the left side is real and \( \norm{\v}^2 \) is a positive real, \( \lambda \) must be real: a self-adjoint operator has no non-real eigenvalues. Chapter 12 turns this observation into the spectral theorems: a self-adjoint operator has an orthonormal basis of eigenvectors, with real eigenvalues; on a complex space the operators with an orthonormal basis of eigenvectors are exactly the normal ones, and on a real space exactly the self-adjoint ones. None of that is proved here, and none of it is used before then; but all of it is built from the adjoint and the orthogonal geometry of this chapter.
+Part (a) is the first hint of the spectral theorem. If \( T\elem{v} = \lambda\elem{v} \) with \( \elem{v} \neq \elem{0} \), then \( \inner{T\elem{v}}{\elem{v}} = \lambda\norm{\elem{v}}^2 \), and since the left side is real and \( \norm{\elem{v}}^2 \) is a positive real, \( \lambda \) must be real: a self-adjoint operator has no non-real eigenvalues. Chapter 12 turns this observation into the spectral theorems: a self-adjoint operator has an orthonormal basis of eigenvectors, with real eigenvalues; on a complex space the operators with an orthonormal basis of eigenvectors are exactly the normal ones, and on a real space exactly the self-adjoint ones. None of that is proved here, and none of it is used before then; but all of it is built from the adjoint and the orthogonal geometry of this chapter.
 
 ::: {.warning}
-**"Self-adjoint" cannot be read off an arbitrary basis.** Being self-adjoint is a property of \( T \) together with the inner product, and the Hermitian test applies only in an **orthonormal** basis. The operator \( T(x_1, x_2) = (x_2, 0) \) of @exm-adjoint-nonorthonormal-basis is not self-adjoint, and its matrix in the standard orthonormal basis, \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), is correctly non-symmetric. But the self-adjoint operator \( P(x_1, x_2) = (x_1, 0) \), the orthogonal projection onto the first axis, has the **non**-symmetric matrix \( \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} \) in the basis \( \cB \) of that example, since \( P\b_1 = \b_1 \) and \( P\b_2 = (1, 0) = \b_1 \). A non-symmetric matrix is evidence of nothing until the basis is known to be orthonormal.
+**"Self-adjoint" cannot be read off an arbitrary basis.** Being self-adjoint is a property of \( T \) together with the inner product, and the Hermitian test applies only in an **orthonormal** basis. The operator \( T(x_1, x_2) = (x_2, 0) \) of @exm-adjoint-nonorthonormal-basis is not self-adjoint, and its matrix in the standard orthonormal basis, \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), is correctly non-symmetric. But the self-adjoint operator \( P(x_1, x_2) = (x_1, 0) \), the orthogonal projection onto the first axis, has the **non**-symmetric matrix \( \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} \) in the basis \( \cB \) of that example, since \( P\cvec{b}_1 = \cvec{b}_1 \) and \( P\cvec{b}_2 = (1, 0) = \cvec{b}_1 \). A non-symmetric matrix is evidence of nothing until the basis is known to be orthonormal.
 :::
 
 ## Exercises
@@ -530,9 +530,9 @@ Part (a) is the first hint of the spectral theorem. If \( T\v = \lambda\v \) wit
 :::
 
 ::: {.solution}
-(a) For \( T \colon V \to W \), the adjoint is the unique \( T^{*} \colon W \to V \) with \( \inner{T\v}{\w} = \inner{\v}{T^{*}\w} \) for **all** \( \v \in V \) and **all** \( \w \in W \) (@def-adjoint).
+(a) For \( T \colon V \to W \), the adjoint is the unique \( T^{*} \colon W \to V \) with \( \inner{T\elem{v}}{\elem{w}} = \inner{\elem{v}}{T^{*}\elem{w}} \) for **all** \( \elem{v} \in V \) and **all** \( \elem{w} \in W \) (@def-adjoint).
 
-(b) Finite-dimensionality of \( V \), which is what @thm-riesz-representation needs in order to represent the functional \( \v \mapsto \inner{T\v}{\w} \).
+(b) Finite-dimensionality of \( V \), which is what @thm-riesz-representation needs in order to represent the functional \( \elem{v} \mapsto \inner{T\elem{v}}{\elem{w}} \).
 
 (c) False: \( (cT)^{*} = \conj{c}\,T^{*} \) (@thm-adjoint-properties (b)). Over \( \nR \) the two agree; over \( \nC \) take \( T = \id \) and \( c = i \), so that \( (i\,\id)^{*} = -i\,\id \neq i\,\id \).
 
@@ -623,7 +623,7 @@ Let \( \A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 1 \end{pmatrix} \in M_{3 \time
 
 (b) \( (1, 1, 0) \cdot (1, -1, 1) = 1 - 1 + 0 = 0 \) and \( (0, 1, 1) \cdot (1, -1, 1) = 0 - 1 + 1 = 0 \). Since these two vectors span \( \im T \), orthogonality extends to all of \( \im T \) by linearity. The dimensions are \( 2 + 1 = 3 = \dim \nR^3 \), as @thm-four-subspaces-orthogonal (d) requires.
 
-(c) \( \A\x = \0 \) gives \( x_1 = 0 \) and \( x_2 = 0 \), so \( \ker T = \{\0\} \) and \( (\ker T)^{\perp} = \nR^2 \). On the other side, \( \rank T^{*} = \rank T = 2 \) by @cor-rank-adjoint (a), and \( \im T^{*} \subseteq \nR^2 \), so \( \im T^{*} = \nR^2 \). The two agree.
+(c) \( \A\cvec{x} = \cvec{0} \) gives \( x_1 = 0 \) and \( x_2 = 0 \), so \( \ker T = \{\cvec{0}\} \) and \( (\ker T)^{\perp} = \nR^2 \). On the other side, \( \rank T^{*} = \rank T = 2 \) by @cor-rank-adjoint (a), and \( \im T^{*} \subseteq \nR^2 \), so \( \im T^{*} = \nR^2 \). The two agree.
 :::
 
 ### C. Going deeper
@@ -663,7 +663,7 @@ by @thm-matrix-of-adjoint. Hence \( J^{*}(c_0 + c_1x + c_2x^2) = c_1 + \tfrac12 
 Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( T \in \Lin{V} \) satisfy \( T^{*} = -T \) (such a \( T \) is called **skew-adjoint**).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \inner{T\v}{\v} \) is purely imaginary for every \( \v \in V \) when \( F = \nC \), and that \( \inner{T\v}{\v} = 0 \) for every \( \v \in V \) when \( F = \nR \).
+1. Prove that \( \inner{T\elem{v}}{\elem{v}} \) is purely imaginary for every \( \elem{v} \in V \) when \( F = \nC \), and that \( \inner{T\elem{v}}{\elem{v}} = 0 \) for every \( \elem{v} \in V \) when \( F = \nR \).
 2. Prove that every skew-adjoint \( T \) is normal.
 3. Suppose \( F = \nC \). Prove that \( T \) is skew-adjoint if and only if \( iT \) is self-adjoint, and deduce that every \( S \in \Lin{V} \) can be written \( S = A + iB \) with \( A, B \) self-adjoint.
 :::
@@ -672,9 +672,9 @@ Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( 
 ::: {.solution}
 (a) By conjugate symmetry and \( T^{*} = -T \),
 \[
-\conj{\inner{T\v}{\v}} = \inner{\v}{T\v} = \inner{T^{*}\v}{\v} = -\inner{T\v}{\v} .
+\conj{\inner{T\elem{v}}{\elem{v}}} = \inner{\elem{v}}{T\elem{v}} = \inner{T^{*}\elem{v}}{\elem{v}} = -\inner{T\elem{v}}{\elem{v}} .
 \]
-A complex number equal to minus its own conjugate has zero real part, so \( \inner{T\v}{\v} \) is purely imaginary. When \( F = \nR \) the inner product is real, so the same equation reads \( \inner{T\v}{\v} = -\inner{T\v}{\v} \), forcing \( \inner{T\v}{\v} = 0 \).
+A complex number equal to minus its own conjugate has zero real part, so \( \inner{T\elem{v}}{\elem{v}} \) is purely imaginary. When \( F = \nR \) the inner product is real, so the same equation reads \( \inner{T\elem{v}}{\elem{v}} = -\inner{T\elem{v}}{\elem{v}} \), forcing \( \inner{T\elem{v}}{\elem{v}} = 0 \).
 
 (b) \( T^{*}T = (-T)T = -T^2 \) and \( TT^{*} = T(-T) = -T^2 \), so the two agree.
 
@@ -688,28 +688,28 @@ Then \( A + iB = \tfrac12(S + S^{*}) + \tfrac12(S - S^{*}) = S \). Both are self
 ::: {#exr-adjoints-c3}
 [C3: The adjoint in an arbitrary basis]
 
-Let \( V \) be a finite-dimensional inner product space, let \( \cB = (\b_1, \dots, \b_n) \) be **any** ordered basis of \( V \), let \( \G \) be its Gram matrix, \( g_{ij} = \inner{\b_j}{\b_i} \), and let \( T \in \Lin{V} \).
+Let \( V \) be a finite-dimensional inner product space, let \( \cB = (\elem{b}_1, \dots, \elem{b}_n) \) be **any** ordered basis of \( V \), let \( \G \) be its Gram matrix, \( g_{ij} = \inner{\elem{b}_j}{\elem{b}_i} \), and let \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \inner{\u}{\v} = \coord{\v}{\cB}^{*}\,\G\,\coord{\u}{\cB} \) for all \( \u, \v \in V \).
+1. Prove that \( \inner{\elem{u}}{\elem{v}} = \coord{\elem{v}}{\cB}^{*}\,\G\,\coord{\elem{u}}{\cB} \) for all \( \elem{u}, \elem{v} \in V \).
 2. Deduce that \( \mtx{T^{*}}{\cB}{\cB} = \G^{-1}\left(\mtx{T}{\cB}{\cB}\right)^{*}\G \).
 3. Check that (b) returns @thm-matrix-of-adjoint when \( \cB \) is orthonormal, and verify it on @exm-adjoint-nonorthonormal-basis.
 :::
 
-*Hint: for (b), write the defining identity of \( T^{*} \) in the coordinates of (a) and use that \( \x^{*}\M\y = \x^{*}\N\y \) for all \( \x, \y \) forces \( \M = \N \).*
+*Hint: for (b), write the defining identity of \( T^{*} \) in the coordinates of (a) and use that \( \cvec{x}^{*}\M\cvec{y} = \cvec{x}^{*}\N\cvec{y} \) for all \( \cvec{x}, \cvec{y} \) forces \( \M = \N \).*
 :::
 
 ::: {.solution}
-(a) Write \( \u = \sum_j x_j\b_j \) and \( \v = \sum_i y_i\b_i \), so \( \x = \coord{\u}{\cB} \) and \( \y = \coord{\v}{\cB} \). Expanding in the first slot and then in the second,
+(a) Write \( \elem{u} = \sum_j x_j\elem{b}_j \) and \( \elem{v} = \sum_i y_i\elem{b}_i \), so \( \cvec{x} = \coord{\elem{u}}{\cB} \) and \( \cvec{y} = \coord{\elem{v}}{\cB} \). Expanding in the first slot and then in the second,
 \[
-\inner{\u}{\v} = \sum_{i, j} x_j\conj{y_i}\inner{\b_j}{\b_i} = \sum_{i, j} \conj{y_i}\,g_{ij}\,x_j = \y^{*}\G\x .
+\inner{\elem{u}}{\elem{v}} = \sum_{i, j} x_j\conj{y_i}\inner{\elem{b}_j}{\elem{b}_i} = \sum_{i, j} \conj{y_i}\,g_{ij}\,x_j = \cvec{y}^{*}\G\cvec{x} .
 \]
 
-(b) Put \( \A = \mtx{T}{\cB}{\cB} \) and \( \B = \mtx{T^{*}}{\cB}{\cB} \). By @thm-matrix-of-map-coordinates, \( \coord{T\u}{\cB} = \A\x \) and \( \coord{T^{*}\v}{\cB} = \B\y \). So (a) turns \( \inner{T\u}{\v} = \inner{\u}{T^{*}\v} \) into
+(b) Put \( \A = \mtx{T}{\cB}{\cB} \) and \( \B = \mtx{T^{*}}{\cB}{\cB} \). By @thm-matrix-of-map-coordinates, \( \coord{T\elem{u}}{\cB} = \A\cvec{x} \) and \( \coord{T^{*}\elem{v}}{\cB} = \B\cvec{y} \). So (a) turns \( \inner{T\elem{u}}{\elem{v}} = \inner{\elem{u}}{T^{*}\elem{v}} \) into
 \[
-\y^{*}\G\A\x = (\B\y)^{*}\G\x = \y^{*}\B^{*}\G\x \qquad \text{for all } \x, \y \in F^n .
+\cvec{y}^{*}\G\A\cvec{x} = (\B\cvec{y})^{*}\G\cvec{x} = \cvec{y}^{*}\B^{*}\G\cvec{x} \qquad \text{for all } \cvec{x}, \cvec{y} \in F^n .
 \]
-Taking \( \x = \e_j \) and \( \y = \e_i \) reads off the \( (i, j) \) entries, so \( \G\A = \B^{*}\G \). The Gram matrix is invertible (@thm-gram-matrix-properties (c)), so \( \B^{*} = \G\A\G^{-1} \), and starring both sides gives \( \B = (\G^{-1})^{*}\A^{*}\G^{*} = \G^{-1}\A^{*}\G \), using \( \G^{*} = \G \) (@thm-gram-matrix-properties (a)) and hence \( (\G^{-1})^{*} = \G^{-1} \).
+Taking \( \cvec{x} = \cvec{e}_j \) and \( \cvec{y} = \cvec{e}_i \) reads off the \( (i, j) \) entries, so \( \G\A = \B^{*}\G \). The Gram matrix is invertible (@thm-gram-matrix-properties (c)), so \( \B^{*} = \G\A\G^{-1} \), and starring both sides gives \( \B = (\G^{-1})^{*}\A^{*}\G^{*} = \G^{-1}\A^{*}\G \), using \( \G^{*} = \G \) (@thm-gram-matrix-properties (a)) and hence \( (\G^{-1})^{*} = \G^{-1} \).
 
 (c) If \( \cB \) is orthonormal then \( g_{ij} = \delta_{ij} \), so \( \G = \I \) and the formula reads \( \B = \A^{*} \), which is @thm-matrix-of-adjoint. In @exm-adjoint-nonorthonormal-basis the computation in the remark after it is exactly this formula, with \( \G = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \).
 :::
