@@ -1,62 +1,62 @@
 # Bessel, Parseval and Fourier Series
 
-Section 3 measured a vector against a finite-dimensional subspace and produced the nearest point in it. Read that answer coefficient by coefficient and it becomes an inequality: the numbers \( \inner{\v}{\e_i} \) collected against an orthonormal list can never carry more squared length than \( \v \) itself has. That is Bessel's inequality. It costs nothing in dimension, it holds in spaces far too large for Chapter 1's machinery, and its equality case is Parseval's identity. This section proves both, applies them to the sines and cosines, and then stops at the exact place where linear algebra stops and analysis begins.
+Section 3 measured a vector against a finite-dimensional subspace and produced the nearest point in it. Read that answer coefficient by coefficient and it becomes an inequality: the numbers \( \inner{\elem{v}}{\elem{e}_i} \) collected against an orthonormal list can never carry more squared length than \( \elem{v} \) itself has. That is Bessel's inequality. It costs nothing in dimension, it holds in spaces far too large for Chapter 1's machinery, and its equality case is Parseval's identity. This section proves both, applies them to the sines and cosines, and then stops at the exact place where linear algebra stops and analysis begins.
 
 Throughout, \( V \) is an inner product space over \( F = \nR \) or \( F = \nC \), with inner product \( \inner{\cdot}{\cdot} \) (@def-inner-product) and induced norm \( \norm{\cdot} \) (@def-induced-norm). **We do not assume that \( V \) is finite-dimensional.** What we assume each time is that the *list* we compute against is finite.
 
 ## Coefficients against an orthonormal list
 
-In @thm-orthonormal-coordinates the list was an orthonormal **basis**, and the coefficients \( \inner{\v}{\e_i} \) recovered \( \v \) exactly. Suppose now the list is only a list: too short to be a basis, or sitting inside a space that has no finite basis at all, like the continuous functions on an interval. The numbers \( \inner{\v}{\e_i} \) are still there. What can be said about them when they no longer determine \( \v \)?
+In @thm-orthonormal-coordinates the list was an orthonormal **basis**, and the coefficients \( \inner{\elem{v}}{\elem{e}_i} \) recovered \( \elem{v} \) exactly. Suppose now the list is only a list: too short to be a basis, or sitting inside a space that has no finite basis at all, like the continuous functions on an interval. The numbers \( \inner{\elem{v}}{\elem{e}_i} \) are still there. What can be said about them when they no longer determine \( \elem{v} \)?
 
 *Against a shorter list you can only lose length, never gain it.*
 
 ::: {#def-fourier-coefficients}
 [Fourier Coefficients With Respect to an Orthonormal List]
 
-Let \( (\e_1, \dots, \e_k) \) be an orthonormal list in an inner product space \( V \) and let \( \v \in V \). The scalars
+Let \( (\elem{e}_1, \dots, \elem{e}_k) \) be an orthonormal list in an inner product space \( V \) and let \( \elem{v} \in V \). The scalars
 \[
-\inner{\v}{\e_1},\ \dots,\ \inner{\v}{\e_k} \in F
+\inner{\elem{v}}{\elem{e}_1},\ \dots,\ \inner{\elem{v}}{\elem{e}_k} \in F
 \]
-are the **Fourier coefficients** of \( \v \) with respect to the list.
+are the **Fourier coefficients** of \( \elem{v} \) with respect to the list.
 :::
 
-The name is borrowed from the classical case below, where the \( \e_i \) are sines and cosines; nothing in the definition mentions trigonometry. When the list happens to be a basis, these are exactly the coordinates of \( \v \), by @thm-orthonormal-coordinates (a). When it is not, they are the coordinates of a *shadow* of \( \v \), and the next theorem measures that shadow.
+The name is borrowed from the classical case below, where the \( \elem{e}_i \) are sines and cosines; nothing in the definition mentions trigonometry. When the list happens to be a basis, these are exactly the coordinates of \( \elem{v} \), by @thm-orthonormal-coordinates (a). When it is not, they are the coordinates of a *shadow* of \( \elem{v} \), and the next theorem measures that shadow.
 
 ::: {#thm-bessel-inequality}
 [Bessel's Inequality]
 
-Let \( V \) be an inner product space over \( F \), **not assumed finite-dimensional**, and let \( (\e_1, \dots, \e_k) \) be an orthonormal list in \( V \). Then for **every** \( \v \in V \),
+Let \( V \) be an inner product space over \( F \), **not assumed finite-dimensional**, and let \( (\elem{e}_1, \dots, \elem{e}_k) \) be an orthonormal list in \( V \). Then for **every** \( \elem{v} \in V \),
 \[
-\sum_{i=1}^{k} \lvert \inner{\v}{\e_i} \rvert^2 \;\le\; \norm{\v}^2 .
+\sum_{i=1}^{k} \lvert \inner{\elem{v}}{\elem{e}_i} \rvert^2 \;\le\; \norm{\elem{v}}^2 .
 \]
 :::
 
 ::: {.idea}
-The left-hand side is not a quantity out of nowhere. Let \( U \) be the span of the list. By the projection formula, \( P_U\v \) is exactly \( \sum_i \inner{\v}{\e_i}\e_i \), and its summands are pairwise orthogonal, so Pythagoras turns its squared length into precisely that sum. The inequality then says no more than "a shadow is no longer than what casts it", which we already proved. The one point needing care is that \( V \) may be infinite-dimensional; it does not matter, because Section 3 only ever asked the **subspace** to be finite-dimensional.
+The left-hand side is not a quantity out of nowhere. Let \( U \) be the span of the list. By the projection formula, \( P_U\elem{v} \) is exactly \( \sum_i \inner{\elem{v}}{\elem{e}_i}\elem{e}_i \), and its summands are pairwise orthogonal, so Pythagoras turns its squared length into precisely that sum. The inequality then says no more than "a shadow is no longer than what casts it", which we already proved. The one point needing care is that \( V \) may be infinite-dimensional; it does not matter, because Section 3 only ever asked the **subspace** to be finite-dimensional.
 :::
 
 ::: {.proof}
-Put \( U = \Span(\e_1, \dots, \e_k) \). The vectors \( \e_i \) are orthogonal and non-zero, so the list is linearly independent by @thm-orthogonal-independent; being a spanning list of \( U \) as well, it is an orthonormal basis of \( U \), and \( \dim U = k \) is finite. Hence @thm-projection-formula applies to \( U \) even though \( V \) need not be finite-dimensional, and part (a) of it gives
+Put \( U = \Span(\elem{e}_1, \dots, \elem{e}_k) \). The vectors \( \elem{e}_i \) are orthogonal and non-zero, so the list is linearly independent by @thm-orthogonal-independent; being a spanning list of \( U \) as well, it is an orthonormal basis of \( U \), and \( \dim U = k \) is finite. Hence @thm-projection-formula applies to \( U \) even though \( V \) need not be finite-dimensional, and part (a) of it gives
 \[
-P_U\v = \sum_{i=1}^{k} \inner{\v}{\e_i}\,\e_i .
+P_U\elem{v} = \sum_{i=1}^{k} \inner{\elem{v}}{\elem{e}_i}\,\elem{e}_i .
 \]
-The summands \( \inner{\v}{\e_i}\e_i \) are pairwise orthogonal, since \( \e_i \perp \e_j \) for \( i \ne j \) and scalars come out of both slots. So @thm-pythagoras and @thm-norm-properties (b) give
+The summands \( \inner{\elem{v}}{\elem{e}_i}\elem{e}_i \) are pairwise orthogonal, since \( \elem{e}_i \perp \elem{e}_j \) for \( i \ne j \) and scalars come out of both slots. So @thm-pythagoras and @thm-norm-properties (b) give
 \[
-\norm{P_U\v}^2 = \sum_{i=1}^{k} \lvert \inner{\v}{\e_i} \rvert^2 \norm{\e_i}^2
-= \sum_{i=1}^{k} \lvert \inner{\v}{\e_i} \rvert^2 ,
+\norm{P_U\elem{v}}^2 = \sum_{i=1}^{k} \lvert \inner{\elem{v}}{\elem{e}_i} \rvert^2 \norm{\elem{e}_i}^2
+= \sum_{i=1}^{k} \lvert \inner{\elem{v}}{\elem{e}_i} \rvert^2 ,
 \]
-using \( \norm{\e_i} = 1 \). By @thm-projection-formula (c), \( \norm{P_U\v} \le \norm{\v} \). Both sides are non-negative, so squaring preserves the inequality, and this proves the theorem.
+using \( \norm{\elem{e}_i} = 1 \). By @thm-projection-formula (c), \( \norm{P_U\elem{v}} \le \norm{\elem{v}} \). Both sides are non-negative, so squaring preserves the inequality, and this proves the theorem.
 :::
 
-The proof gives more than the inequality, and the surplus is worth recording. The vector \( \v - P_U\v \) lies in \( U^{\perp} \) by @thm-orthogonal-decomposition, so it is orthogonal to \( P_U\v \in U \), and @thm-pythagoras turns \( \v = P_U\v + (\v - P_U\v) \) into \( \norm{\v}^2 = \norm{P_U\v}^2 + \norm{\v - P_U\v}^2 \). Rearranging, and substituting \( \norm{P_U\v}^2 = \sum_{i=1}^{k}\lvert\inner{\v}{\e_i}\rvert^2 \) from the proof above,
+The proof gives more than the inequality, and the surplus is worth recording. The vector \( \elem{v} - P_U\elem{v} \) lies in \( U^{\perp} \) by @thm-orthogonal-decomposition, so it is orthogonal to \( P_U\elem{v} \in U \), and @thm-pythagoras turns \( \elem{v} = P_U\elem{v} + (\elem{v} - P_U\elem{v}) \) into \( \norm{\elem{v}}^2 = \norm{P_U\elem{v}}^2 + \norm{\elem{v} - P_U\elem{v}}^2 \). Rearranging, and substituting \( \norm{P_U\elem{v}}^2 = \sum_{i=1}^{k}\lvert\inner{\elem{v}}{\elem{e}_i}\rvert^2 \) from the proof above,
 \[
-\norm{\v - P_U\v}^2 = \norm{\v}^2 - \sum_{i=1}^{k} \lvert \inner{\v}{\e_i} \rvert^2 .
+\norm{\elem{v} - P_U\elem{v}}^2 = \norm{\elem{v}}^2 - \sum_{i=1}^{k} \lvert \inner{\elem{v}}{\elem{e}_i} \rvert^2 .
 \tag{$\ast$}
 \]
-In words: **the deficit in Bessel's inequality is the squared distance from \( \v \) to the span of the list** (@def-distance-to-subspace). An inequality with a known defect is much more useful than an inequality, and we will read \( (\ast) \) from both sides.
+In words: **the deficit in Bessel's inequality is the squared distance from \( \elem{v} \) to the span of the list** (@def-distance-to-subspace). An inequality with a known defect is much more useful than an inequality, and we will read \( (\ast) \) from both sides.
 
 ::: {.remark}
-For an infinite orthonormal list \( (\e_1, \e_2, \e_3, \dots) \), apply the theorem to the first \( k \) terms for each \( k \). The partial sums \( \sum_{i \le k}\lvert\inner{\v}{\e_i}\rvert^2 \) increase with \( k \) and are all bounded above by \( \norm{\v}^2 \), so they converge, and \( \sum_{i=1}^{\infty}\lvert\inner{\v}{\e_i}\rvert^2 \le \norm{\v}^2 \). This is the only fact from analysis used in the present paragraph: a bounded increasing sequence of real numbers converges.
+For an infinite orthonormal list \( (\elem{e}_1, \elem{e}_2, \elem{e}_3, \dots) \), apply the theorem to the first \( k \) terms for each \( k \). The partial sums \( \sum_{i \le k}\lvert\inner{\elem{v}}{\elem{e}_i}\rvert^2 \) increase with \( k \) and are all bounded above by \( \norm{\elem{v}}^2 \), so they converge, and \( \sum_{i=1}^{\infty}\lvert\inner{\elem{v}}{\elem{e}_i}\rvert^2 \le \norm{\elem{v}}^2 \). This is the only fact from analysis used in the present paragraph: a bounded increasing sequence of real numbers converges.
 :::
 
 Now the equality case, which is where the word *basis* returns.
@@ -64,17 +64,17 @@ Now the equality case, which is where the word *basis* returns.
 ::: {#thm-parseval-identity}
 [Parseval's Identity]
 
-Let \( (\e_1, \dots, \e_k) \) be an orthonormal list in an inner product space \( V \) and let \( \v \in V \). Then
+Let \( (\elem{e}_1, \dots, \elem{e}_k) \) be an orthonormal list in an inner product space \( V \) and let \( \elem{v} \in V \). Then
 \[
-\sum_{i=1}^{k} \lvert \inner{\v}{\e_i} \rvert^2 = \norm{\v}^2
+\sum_{i=1}^{k} \lvert \inner{\elem{v}}{\elem{e}_i} \rvert^2 = \norm{\elem{v}}^2
 \quad\text{if and only if}\quad
-\v \in \Span(\e_1, \dots, \e_k) .
+\elem{v} \in \Span(\elem{e}_1, \dots, \elem{e}_k) .
 \]
-In particular, if \( (\e_1, \dots, \e_k) \) is an orthonormal **basis** of \( V \), the identity holds for every \( \v \in V \).
+In particular, if \( (\elem{e}_1, \dots, \elem{e}_k) \) is an orthonormal **basis** of \( V \), the identity holds for every \( \elem{v} \in V \).
 :::
 
 ::: {.proof}
-Keep the notation of the proof of @thm-bessel-inequality, where we showed \( \sum_i \lvert\inner{\v}{\e_i}\rvert^2 = \norm{P_U\v}^2 \) with \( U = \Span(\e_1, \dots, \e_k) \). So the stated equality says \( \norm{P_U\v} = \norm{\v} \), and by @thm-projection-formula (c) this holds if and only if \( \v \in U \). If the list is a basis of \( V \), then \( U = V \) and every \( \v \in V \) lies in \( U \).
+Keep the notation of the proof of @thm-bessel-inequality, where we showed \( \sum_i \lvert\inner{\elem{v}}{\elem{e}_i}\rvert^2 = \norm{P_U\elem{v}}^2 \) with \( U = \Span(\elem{e}_1, \dots, \elem{e}_k) \). So the stated equality says \( \norm{P_U\elem{v}} = \norm{\elem{v}} \), and by @thm-projection-formula (c) this holds if and only if \( \elem{v} \in U \). If the list is a basis of \( V \), then \( U = V \) and every \( \elem{v} \in V \) lies in \( U \).
 :::
 
 For an orthonormal basis of a finite-dimensional space this is @thm-orthonormal-coordinates (c) again; what is new is the equality **case**, which identifies exactly the vectors for which no length is lost. Keep the two statements apart:
@@ -82,18 +82,18 @@ For an orthonormal basis of a finite-dimensional space this is @thm-orthonormal-
 - **Bessel** is about an orthonormal **list**, in **any** inner product space, and it is an inequality.
 - **Parseval** is the equality, and it holds exactly for the vectors the list already spans.
 
-The whole difference is whether the list reaches \( \v \).
+The whole difference is whether the list reaches \( \elem{v} \).
 
 ::: {.warning}
 **An orthonormal list is not an orthonormal basis, and the deficit in Bessel can be everything.** In \( C[-\pi, \pi] \) below, the list \( (\cos x, \sin x) \) is orthonormal, and for the constant function \( f = 1 \) both coefficients are \( 0 \), so the left-hand side of Bessel is \( 0 \) while \( \norm{f}^2 = 2 \). Nothing at all is captured. A short orthonormal list is not a bad basis; it is not a basis.
 :::
 
 ::: {.check}
-In \( \nR^4 \) with the dot product, let \( \e_1 = \tfrac12(1, 1, 1, 1) \) and \( \e_2 = \tfrac12(1, 1, -1, -1) \), and let \( \v = (1, 2, 3, 4) \). Check that \( (\e_1, \e_2) \) is orthonormal, compute both sides of Bessel's inequality, and say what the deficit equals.
+In \( \nR^4 \) with the dot product, let \( \cvec{e}_1 = \tfrac12(1, 1, 1, 1) \) and \( \cvec{e}_2 = \tfrac12(1, 1, -1, -1) \), and let \( \cvec{v} = (1, 2, 3, 4) \). Check that \( (\cvec{e}_1, \cvec{e}_2) \) is orthonormal, compute both sides of Bessel's inequality, and say what the deficit equals.
 :::
 
 ::: {.solution}
-Each has norm \( \tfrac12\sqrt{4} = 1 \), and \( \inner{\e_1}{\e_2} = \tfrac14(1 + 1 - 1 - 1) = 0 \), so the list is orthonormal. The coefficients are \( \inner{\v}{\e_1} = \tfrac12(1 + 2 + 3 + 4) = 5 \) and \( \inner{\v}{\e_2} = \tfrac12(1 + 2 - 3 - 4) = -2 \), so the left-hand side is \( 25 + 4 = 29 \), while \( \norm{\v}^2 = 1 + 4 + 9 + 16 = 30 \). The inequality is strict, and by \( (\ast) \) the deficit \( 1 \) is the squared distance from \( \v \) to \( \Span(\e_1, \e_2) \). Indeed \( P_U\v = 5\e_1 - 2\e_2 = \big(\tfrac32, \tfrac32, \tfrac72, \tfrac72\big) \) and \( \v - P_U\v = \tfrac12(-1, 1, -1, 1) \), whose squared norm is \( 4 \cdot \tfrac14 = 1 \).
+Each has norm \( \tfrac12\sqrt{4} = 1 \), and \( \inner{\cvec{e}_1}{\cvec{e}_2} = \tfrac14(1 + 1 - 1 - 1) = 0 \), so the list is orthonormal. The coefficients are \( \inner{\cvec{v}}{\cvec{e}_1} = \tfrac12(1 + 2 + 3 + 4) = 5 \) and \( \inner{\cvec{v}}{\cvec{e}_2} = \tfrac12(1 + 2 - 3 - 4) = -2 \), so the left-hand side is \( 25 + 4 = 29 \), while \( \norm{\cvec{v}}^2 = 1 + 4 + 9 + 16 = 30 \). The inequality is strict, and by \( (\ast) \) the deficit \( 1 \) is the squared distance from \( \cvec{v} \) to \( \Span(\cvec{e}_1, \cvec{e}_2) \). Indeed \( P_U\cvec{v} = 5\cvec{e}_1 - 2\cvec{e}_2 = \big(\tfrac32, \tfrac32, \tfrac72, \tfrac72\big) \) and \( \cvec{v} - P_U\cvec{v} = \tfrac12(-1, 1, -1, 1) \), whose squared norm is \( 4 \cdot \tfrac14 = 1 \).
 :::
 
 ## The trigonometric system
@@ -273,9 +273,9 @@ Two families of orthogonal polynomials show the same two theorems at work with a
 
 **Legendre.** @exm-gram-schmidt-legendre ran Gram–Schmidt on \( (1, x, x^2) \) in \( \nR[x]_{\le 2} \) with \( \inner{p}{q} = \int_{-1}^{1} pq \), producing the orthogonal list \( 1,\ x,\ x^2 - \tfrac13 \) and, after normalizing, the orthonormal basis
 \[
-\e_1 = \tfrac{1}{\sqrt2}, \qquad \e_2 = \sqrt{3/2}\,x, \qquad \e_3 = \tfrac{\sqrt{10}}{4}\big(3x^2 - 1\big).
+\elem{e}_1 = \tfrac{1}{\sqrt2}, \qquad \elem{e}_2 = \sqrt{3/2}\,x, \qquad \elem{e}_3 = \tfrac{\sqrt{10}}{4}\big(3x^2 - 1\big).
 \]
-Inside \( \nR[x]_{\le 2} \) this is a **basis**, so @thm-parseval-identity gives \( \norm{p}^2 = \sum_{i=1}^{3}\lvert\inner{p}{\e_i}\rvert^2 \) for every quadratic \( p \). Viewed inside the larger space \( C[-1, 1] \) of continuous functions, the same three vectors are only a **list**, and for an \( f \) outside \( \nR[x]_{\le 2} \) @thm-bessel-inequality is strict, the deficit being the squared distance from \( f \) to \( \nR[x]_{\le 2} \) by \( (\ast) \). That deficit is what @exm-best-quadratic-approximation computed for \( f = x^3 \). One list, two readings, and which reading applies depends on the ambient space, not on the list. In practice one projects with the orthogonal list \( 1,\ x,\ x^2 - \tfrac13 \) through @cor-projection-orthogonal-basis and avoids the square roots entirely.
+Inside \( \nR[x]_{\le 2} \) this is a **basis**, so @thm-parseval-identity gives \( \norm{p}^2 = \sum_{i=1}^{3}\lvert\inner{p}{\elem{e}_i}\rvert^2 \) for every quadratic \( p \). Viewed inside the larger space \( C[-1, 1] \) of continuous functions, the same three vectors are only a **list**, and for an \( f \) outside \( \nR[x]_{\le 2} \) @thm-bessel-inequality is strict, the deficit being the squared distance from \( f \) to \( \nR[x]_{\le 2} \) by \( (\ast) \). That deficit is what @exm-best-quadratic-approximation computed for \( f = x^3 \). One list, two readings, and which reading applies depends on the ambient space, not on the list. In practice one projects with the orthogonal list \( 1,\ x,\ x^2 - \tfrac13 \) through @cor-projection-orthogonal-basis and avoids the square roots entirely.
 
 **Chebyshev.** Change the weight. On \( \nR[x] \) define
 \[
@@ -315,14 +315,14 @@ Since the \( T_n \) are orthogonal but not normalized, projections onto their sp
 3. True or false: Bessel's inequality requires the ambient space to be finite-dimensional. Justify your answer.
 4. Write down the inner product used on \( C[-\pi, \pi] \) in this section, including its normalizing constant, and say what the constant is for.
 5. State what @thm-fourier-best-approximation gives about \( S_nf \), and name one thing it does not give.
-6. True or false: if \( (\e_1, \dots, \e_k) \) is an orthonormal list and \( \sum_i\lvert\inner{\v}{\e_i}\rvert^2 = \norm{\v}^2 \) for one particular \( \v \ne \0 \), then the list is an orthonormal basis of \( V \). Justify your answer.
+6. True or false: if \( (\elem{e}_1, \dots, \elem{e}_k) \) is an orthonormal list and \( \sum_i\lvert\inner{\elem{v}}{\elem{e}_i}\rvert^2 = \norm{\elem{v}}^2 \) for one particular \( \elem{v} \ne \elem{0} \), then the list is an orthonormal basis of \( V \). Justify your answer.
 :::
 ::::
 
 ::: {.solution}
-(a) If \( (\e_1, \dots, \e_k) \) is an orthonormal list in an inner product space \( V \) over \( \nR \) or \( \nC \), then \( \sum_{i=1}^{k}\lvert\inner{\v}{\e_i}\rvert^2 \le \norm{\v}^2 \) for every \( \v \in V \) (@thm-bessel-inequality). The list is assumed **finite and orthonormal**; the space is assumed only to be an inner product space, with no dimension hypothesis.
+(a) If \( (\elem{e}_1, \dots, \elem{e}_k) \) is an orthonormal list in an inner product space \( V \) over \( \nR \) or \( \nC \), then \( \sum_{i=1}^{k}\lvert\inner{\elem{v}}{\elem{e}_i}\rvert^2 \le \norm{\elem{v}}^2 \) for every \( \elem{v} \in V \) (@thm-bessel-inequality). The list is assumed **finite and orthonormal**; the space is assumed only to be an inner product space, with no dimension hypothesis.
 
-(b) Equality \( \sum_i\lvert\inner{\v}{\e_i}\rvert^2 = \norm{\v}^2 \) holds if and only if \( \v \in \Span(\e_1, \dots, \e_k) \); in particular it holds for every \( \v \) when the list is an orthonormal basis of \( V \) (@thm-parseval-identity).
+(b) Equality \( \sum_i\lvert\inner{\elem{v}}{\elem{e}_i}\rvert^2 = \norm{\elem{v}}^2 \) holds if and only if \( \elem{v} \in \Span(\elem{e}_1, \dots, \elem{e}_k) \); in particular it holds for every \( \elem{v} \) when the list is an orthonormal basis of \( V \) (@thm-parseval-identity).
 
 (c) False. Only the span of the list has to be finite-dimensional, and it automatically is, being spanned by \( k \) vectors. The proof uses @thm-projection-formula, whose hypothesis is that the **subspace** projected onto is finite-dimensional. The application to \( C[-\pi, \pi] \) is exactly a case where \( V \) is not finite-dimensional.
 
@@ -330,7 +330,7 @@ Since the \( T_n \) are orthogonal but not normalized, projections onto their sp
 
 (e) It gives that \( S_nf \) is the orthogonal projection of \( f \) onto \( W_n \), hence the unique element of \( W_n \) minimizing \( \norm{f - g} \), and it gives Bessel's inequality for the coefficients. It does **not** give that \( S_nf(x) \to f(x) \) at any particular \( x \), nor even that \( \norm{f - S_nf} \to 0 \).
 
-(f) False. Equality for one \( \v \) says only that \( \v \in \Span(\e_1, \dots, \e_k) \) (@thm-parseval-identity). In \( \nR^3 \) take the list \( (\e_1) \) and \( \v = \e_1 \): equality holds, and the list is not a basis.
+(f) False. Equality for one \( \elem{v} \) says only that \( \elem{v} \in \Span(\elem{e}_1, \dots, \elem{e}_k) \) (@thm-parseval-identity). In \( \nR^3 \) take the list \( (\cvec{e}_1) \) and \( \cvec{v} = \cvec{e}_1 \): equality holds, and the list is not a basis.
 :::
 
 ### B. Practice
@@ -379,13 +379,13 @@ S_2f = \frac{\pi^2}{3} - 4\cos x + \cos 2x .
 [B2: Verifying Bessel for a truncation]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. In \( \nR^4 \) with the dot product let \( \e_1 = \tfrac12(1, 1, 1, 1) \), \( \e_2 = \tfrac12(1, -1, 1, -1) \) and \( \v = (2, 0, 0, 2) \). Verify @thm-bessel-inequality for \( \v \) and this list, compute the deficit, and check against \( (\ast) \) by computing \( \norm{\v - P_U\v} \) directly, where \( U = \Span(\e_1, \e_2) \).
+1. In \( \nR^4 \) with the dot product let \( \cvec{e}_1 = \tfrac12(1, 1, 1, 1) \), \( \cvec{e}_2 = \tfrac12(1, -1, 1, -1) \) and \( \cvec{v} = (2, 0, 0, 2) \). Verify @thm-bessel-inequality for \( \cvec{v} \) and this list, compute the deficit, and check against \( (\ast) \) by computing \( \norm{\cvec{v} - P_U\cvec{v}} \) directly, where \( U = \Span(\cvec{e}_1, \cvec{e}_2) \).
 2. For \( f(x) = \lvert x \rvert \) and \( n = 1 \), write out both sides of @thm-fourier-best-approximation (c) using @exr-bessel-parseval-fourier-b1 (a), and show that the resulting inequality is equivalent to \( 96 \le \pi^4 \).
 :::
 ::::
 
 ::: {.solution}
-(a) Both vectors have norm \( \tfrac12\sqrt4 = 1 \) and \( \inner{\e_1}{\e_2} = \tfrac14(1 - 1 + 1 - 1) = 0 \), so the list is orthonormal. The coefficients are \( \inner{\v}{\e_1} = \tfrac12(2 + 0 + 0 + 2) = 2 \) and \( \inner{\v}{\e_2} = \tfrac12(2 - 0 + 0 - 2) = 0 \), so the left-hand side of Bessel is \( 4 \), while \( \norm{\v}^2 = 4 + 4 = 8 \). The inequality \( 4 \le 8 \) holds, with deficit \( 4 \). By @thm-projection-formula (a), \( P_U\v = 2\e_1 = (1, 1, 1, 1) \), so \( \v - P_U\v = (1, -1, -1, 1) \) and \( \norm{\v - P_U\v}^2 = 4 \), matching \( (\ast) \).
+(a) Both vectors have norm \( \tfrac12\sqrt4 = 1 \) and \( \inner{\cvec{e}_1}{\cvec{e}_2} = \tfrac14(1 - 1 + 1 - 1) = 0 \), so the list is orthonormal. The coefficients are \( \inner{\cvec{v}}{\cvec{e}_1} = \tfrac12(2 + 0 + 0 + 2) = 2 \) and \( \inner{\cvec{v}}{\cvec{e}_2} = \tfrac12(2 - 0 + 0 - 2) = 0 \), so the left-hand side of Bessel is \( 4 \), while \( \norm{\cvec{v}}^2 = 4 + 4 = 8 \). The inequality \( 4 \le 8 \) holds, with deficit \( 4 \). By @thm-projection-formula (a), \( P_U\cvec{v} = 2\cvec{e}_1 = (1, 1, 1, 1) \), so \( \cvec{v} - P_U\cvec{v} = (1, -1, -1, 1) \) and \( \norm{\cvec{v} - P_U\cvec{v}}^2 = 4 \), matching \( (\ast) \).
 
 (b) With \( a_0 = \pi \) and \( a_1 = -4/\pi \), and \( b_1 = 0 \), the left-hand side of (c) for \( n = 1 \) is
 \[

@@ -10,7 +10,7 @@ The gain is out of all proportion to the cost. Length gives the Cauchy–Schwarz
 
 - **Inner products and norms.** The axioms, abstracted from the dot product; length, orthogonality, Pythagoras, Cauchy–Schwarz and the triangle inequality.
 - **Orthonormal bases and Gram–Schmidt.** Coordinates that cost one inner product each, the process that builds such a basis from any basis, and Gram matrices.
-- **Orthogonal complements and projections.** The splitting \( V = U \oplus U^{\perp} \), the projection \( P_U \), and the fact that \( P_U\v \) is the point of \( U \) nearest to \( \v \).
+- **Orthogonal complements and projections.** The splitting \( V = U \oplus U^{\perp} \), the projection \( P_U \), and the fact that \( P_U\elem{v} \) is the point of \( U \) nearest to \( \elem{v} \).
 - **Least squares and minimum-norm solutions.** What to do with an inconsistent system: the normal equations, and the smallest solution of an underdetermined one.
 - **The Riesz representation theorem.** Every linear functional is an inner product with one fixed vector, which is the chosen isomorphism \( V \cong V^{*} \) that Chapter 5 could not supply.
 - **The adjoint.** Moving an operator to the other side of an inner product, the matrix \( \A^{*} \), and the four fundamental subspaces in orthogonal form.
@@ -21,8 +21,8 @@ The gain is out of all proportion to the cost. Length gives the Cauchy–Schwarz
 
 ## Named moves
 
-- **To show a vector is zero, pair it with itself.** Only \( \0 \) has \( \inner{\z}{\z} = 0 \), so an identity of that form ends the argument.
+- **To show a vector is zero, pair it with itself.** Only \( \elem{0} \) has \( \inner{\elem{z}}{\elem{z}} = 0 \), so an identity of that form ends the argument.
 - **To move \( T \) across an inner product, pay with \( T^{*} \).** The adjoint is the price of the transfer, and most proofs about special operators compute one inner product in two ways.
-- **Work with the norm squared, then expand.** Square roots do not expand; \( \norm{\u + \v}^2 = \inner{\u + \v}{\u + \v} \) does.
+- **Work with the norm squared, then expand.** Square roots do not expand; \( \norm{\elem{u} + \elem{v}}^2 = \inner{\elem{u} + \elem{v}}{\elem{u} + \elem{v}} \) does.
 - **Fix an orthonormal basis.** In its coordinates every inner product becomes the dot product, and an abstract statement becomes a matrix statement.
 - **Project, then subtract.** The same move orthogonalizes a list (Gram–Schmidt), finds the nearest point of a subspace, and solves a least-squares problem.

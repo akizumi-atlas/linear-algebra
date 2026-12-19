@@ -1,6 +1,6 @@
 # Orthogonal Complements and Projections
 
-Chapter 1 proved that every subspace of a finite-dimensional space has a complement, and then warned that it has many: the \( x \)-axis in \( \nR^2 \) is complemented by every other line through the origin. An inner product breaks the tie. Among all the complements of \( U \) there is now one built from \( U \) alone, the set of vectors perpendicular to everything in \( U \), and the projection onto \( U \) along it turns out to solve an approximation problem: it finds the vector of \( U \) closest to a given \( \v \). This section constructs that complement, that projection, and that answer.
+Chapter 1 proved that every subspace of a finite-dimensional space has a complement, and then warned that it has many: the \( x \)-axis in \( \nR^2 \) is complemented by every other line through the origin. An inner product breaks the tie. Among all the complements of \( U \) there is now one built from \( U \) alone, the set of vectors perpendicular to everything in \( U \), and the projection onto \( U \) along it turns out to solve an approximation problem: it finds the vector of \( U \) closest to a given \( \elem{v} \). This section constructs that complement, that projection, and that answer.
 
 Throughout, \( V \) is an inner product space over \( F = \nR \) or \( F = \nC \), with inner product \( \inner{\cdot}{\cdot} \) (@def-inner-product) and induced norm \( \norm{\cdot} \) (@def-induced-norm). We do **not** assume \( V \) is finite-dimensional; what we assume, each time, is that the subspace we project onto is.
 
@@ -15,12 +15,12 @@ In \( \nR^3 \), a plane \( U \) through the origin has a distinguished line atta
 
 Let \( V \) be an inner product space over \( F \) and let \( S \subseteq V \) be **any** subset. The **orthogonal complement** of \( S \) is
 \[
-S^{\perp} = \{\, \v \in V : \inner{\v}{\s} = 0 \text{ for every } \s \in S \,\},
+S^{\perp} = \{\, \elem{v} \in V : \inner{\elem{v}}{\elem{s}} = 0 \text{ for every } \elem{s} \in S \,\},
 \]
 read "\( S \) perp".
 :::
 
-In words: \( \v \) belongs to \( S^{\perp} \) when \( \v \) is orthogonal (@def-orthogonal) to **every** single element of \( S \), not merely to some of them. The quantifier is what makes the definition useful, and it is also what makes \( S^{\perp} \) a subspace even when \( S \) is not. Note that the condition could equally be written \( \inner{\s}{\v} = 0 \) for every \( \s \in S \), since \( \inner{\s}{\v} = \conj{\inner{\v}{\s}} \) and a complex number vanishes exactly when its conjugate does. We will use whichever slot is convenient.
+In words: \( \elem{v} \) belongs to \( S^{\perp} \) when \( \elem{v} \) is orthogonal (@def-orthogonal) to **every** single element of \( S \), not merely to some of them. The quantifier is what makes the definition useful, and it is also what makes \( S^{\perp} \) a subspace even when \( S \) is not. Note that the condition could equally be written \( \inner{\elem{s}}{\elem{v}} = 0 \) for every \( \elem{s} \in S \), since \( \inner{\elem{s}}{\elem{v}} = \conj{\inner{\elem{v}}{\elem{s}}} \) and a complex number vanishes exactly when its conjugate does. We will use whichever slot is convenient.
 
 ::: {#prp-orthogonal-complement-subspace}
 [Perp is always a subspace]
@@ -29,29 +29,29 @@ For every subset \( S \) of an inner product space \( V \), the set \( S^{\perp}
 :::
 
 ::: {.proof}
-We apply the Subspace Test (@thm-subspace-test). First, \( \inner{\0}{\s} = 0 \) for every \( \s \), because \( \inner{\cdot}{\s} \) is linear in the first slot and a linear map sends \( \0 \) to \( 0 \) (@thm-zero-maps-to-zero); so \( \0 \in S^{\perp} \). Next, let \( \v, \w \in S^{\perp} \) and \( a \in F \). For every \( \s \in S \),
+We apply the Subspace Test (@thm-subspace-test). First, \( \inner{\elem{0}}{\elem{s}} = 0 \) for every \( \elem{s} \), because \( \inner{\cdot}{\elem{s}} \) is linear in the first slot and a linear map sends \( \elem{0} \) to \( 0 \) (@thm-zero-maps-to-zero); so \( \elem{0} \in S^{\perp} \). Next, let \( \elem{v}, \elem{w} \in S^{\perp} \) and \( a \in F \). For every \( \elem{s} \in S \),
 \[
-\inner{\v + \w}{\s} = \inner{\v}{\s} + \inner{\w}{\s} = 0, \qquad \inner{a\v}{\s} = a\inner{\v}{\s} = 0,
+\inner{\elem{v} + \elem{w}}{\elem{s}} = \inner{\elem{v}}{\elem{s}} + \inner{\elem{w}}{\elem{s}} = 0, \qquad \inner{a\elem{v}}{\elem{s}} = a\inner{\elem{v}}{\elem{s}} = 0,
 \]
-both by linearity in the first slot. Hence \( \v + \w \in S^{\perp} \) and \( a\v \in S^{\perp} \).
+both by linearity in the first slot. Hence \( \elem{v} + \elem{w} \in S^{\perp} \) and \( a\elem{v} \in S^{\perp} \).
 
-For the second claim, \( S \subseteq \Span(S) \) gives \( \Span(S)^{\perp} \subseteq S^{\perp} \). Conversely let \( \v \in S^{\perp} \) and let \( \u = a_1\s_1 + \dots + a_k\s_k \) with \( \s_i \in S \). Then
+For the second claim, \( S \subseteq \Span(S) \) gives \( \Span(S)^{\perp} \subseteq S^{\perp} \). Conversely let \( \elem{v} \in S^{\perp} \) and let \( \elem{u} = a_1\elem{s}_1 + \dots + a_k\elem{s}_k \) with \( \elem{s}_i \in S \). Then
 \[
-\inner{\u}{\v} = a_1\inner{\s_1}{\v} + \dots + a_k\inner{\s_k}{\v} = 0,
+\inner{\elem{u}}{\elem{v}} = a_1\inner{\elem{s}_1}{\elem{v}} + \dots + a_k\inner{\elem{s}_k}{\elem{v}} = 0,
 \]
-since each \( \inner{\s_i}{\v} = \conj{\inner{\v}{\s_i}} = 0 \). So \( \inner{\v}{\u} = \conj{\inner{\u}{\v}} = 0 \), and \( \v \in \Span(S)^{\perp} \).
+since each \( \inner{\elem{s}_i}{\elem{v}} = \conj{\inner{\elem{v}}{\elem{s}_i}} = 0 \). So \( \inner{\elem{v}}{\elem{u}} = \conj{\inner{\elem{u}}{\elem{v}}} = 0 \), and \( \elem{v} \in \Span(S)^{\perp} \).
 :::
 
 The second half is what makes computation possible: to test membership in \( U^{\perp} \) it is enough to test against a spanning list of \( U \), not against all of \( U \).
 
 **Examples.**
 
-- **The extremes.** \( \{\0\}^{\perp} = V \), since \( \inner{\v}{\0} = 0 \) always. And \( V^{\perp} = \{\0\} \): if \( \v \in V^{\perp} \), then in particular \( \inner{\v}{\v} = 0 \), and positive definiteness forces \( \v = \0 \). This is the "pair it with itself" move, and it is the shape in which positivity almost always enters; it is the only place where positivity is used; we will use it again and again.
+- **The extremes.** \( \{\elem{0}\}^{\perp} = V \), since \( \inner{\elem{v}}{\elem{0}} = 0 \) always. And \( V^{\perp} = \{\elem{0}\} \): if \( \elem{v} \in V^{\perp} \), then in particular \( \inner{\elem{v}}{\elem{v}} = 0 \), and positive definiteness forces \( \elem{v} = \elem{0} \). This is the "pair it with itself" move, and it is the shape in which positivity almost always enters; it is the only place where positivity is used; we will use it again and again.
 - **A plane in \( \nR^3 \).** Let \( U = \{ (x, y, z) : x + y + z = 0 \} \) with the dot product. The condition \( x + y + z = 0 \) says exactly \( \inner{(x, y, z)}{(1, 1, 1)} = 0 \), so \( U = \{(1,1,1)\}^{\perp} \). The Orthogonal Decomposition Theorem below will give the converse, \( U^{\perp} = \Span((1, 1, 1)) \).
 - **A subset that is not a subspace.** In \( \nR^3 \), take \( S = \{ (1, 0, 0), (1, 1, 0) \} \), two vectors and nothing else. Then \( S^{\perp} = \{ (x, y, z) : x = 0,\ x + y = 0 \} = \Span((0, 0, 1)) \), a subspace, as @prp-orthogonal-complement-subspace promises. It equals \( \Span(S)^{\perp} \), the perp of the \( xy \)-plane.
 - **Polynomials.** On \( \nR[x]_{\le 2} \) with \( \inner{p}{q} = \int_{-1}^{1} p(t)q(t)\,\dd t \), let \( U = \Span(1) \) be the constants. Then \( p \in U^{\perp} \) means \( \int_{-1}^{1} p(t)\,\dd t = 0 \): the polynomials of average value zero. For instance \( x \) and \( x^2 - \tfrac13 \) lie in \( U^{\perp} \), and they span it, since the Orthogonal Decomposition Theorem below gives \( \dim U^{\perp} = 3 - 1 = 2 \).
 
-**Non-example by minimal change.** Weaken "for every \( \s \in S \)" to "for some \( \s \in S \)". With \( S = \{\e_1, \e_2\} \) in \( \nR^2 \), the weakened set is \( \{ \v : \inner{\v}{\e_1} = 0 \text{ or } \inner{\v}{\e_2} = 0 \} \), the union of the two axes. Closure under scalars still holds, and \( \0 \) still belongs; what fails is closure under addition, since \( (1, 0) + (0, 1) = (1, 1) \) lies on neither axis. This is the union of @exm-union-axes again, in new clothing. The universal quantifier is doing real work.
+**Non-example by minimal change.** Weaken "for every \( \elem{s} \in S \)" to "for some \( \elem{s} \in S \)". With \( S = \{\cvec{e}_1, \cvec{e}_2\} \) in \( \nR^2 \), the weakened set is \( \{ \cvec{v} : \inner{\cvec{v}}{\cvec{e}_1} = 0 \text{ or } \inner{\cvec{v}}{\cvec{e}_2} = 0 \} \), the union of the two axes. Closure under scalars still holds, and \( \cvec{0} \) still belongs; what fails is closure under addition, since \( (1, 0) + (0, 1) = (1, 1) \) lies on neither axis. This is the union of @exm-union-axes again, in new clothing. The universal quantifier is doing real work.
 
 **Why this definition.** One could try to define "the" complement of \( U \) by choosing a basis of \( U \), extending it, and spanning the new vectors, which is what @thm-complement-exists does. That answer depends on every choice made along the way. The definition above depends only on \( U \) and on the inner product, and the next theorem shows that it really is a complement.
 
@@ -72,25 +72,25 @@ Let \( V \) be an inner product space over \( F \) and let \( U \) be a **finite
 ::::
 
 ::: {.idea}
-For (a) we must produce, from an arbitrary \( \v \), a piece inside \( U \) and a piece perpendicular to \( U \). Fix an orthonormal basis of \( U \). @thm-orthonormal-coordinates says that a vector **of \( U \)** is the sum of its coordinates against that basis; so for a \( \v \) that is not in \( U \), the same sum is the natural guess for the \( U \)-piece. Then we subtract and check. That is the move of Gram–Schmidt — project, then subtract — used once instead of repeatedly. Uniqueness of the splitting is the "pair with itself" move. For (b), one inclusion is free and the other is (a) applied twice.
+For (a) we must produce, from an arbitrary \( \elem{v} \), a piece inside \( U \) and a piece perpendicular to \( U \). Fix an orthonormal basis of \( U \). @thm-orthonormal-coordinates says that a vector **of \( U \)** is the sum of its coordinates against that basis; so for a \( \elem{v} \) that is not in \( U \), the same sum is the natural guess for the \( U \)-piece. Then we subtract and check. That is the move of Gram–Schmidt — project, then subtract — used once instead of repeatedly. Uniqueness of the splitting is the "pair with itself" move. For (b), one inclusion is free and the other is (a) applied twice.
 :::
 
 ::: {.proof}
-(a) Since \( U \) is finite-dimensional, it has an orthonormal basis \( (\e_1, \dots, \e_k) \) by @thm-gram-schmidt. Let \( \v \in V \) and put
+(a) Since \( U \) is finite-dimensional, it has an orthonormal basis \( (\elem{e}_1, \dots, \elem{e}_k) \) by @thm-gram-schmidt. Let \( \elem{v} \in V \) and put
 \[
-\u = \sum_{i=1}^{k} \inner{\v}{\e_i}\e_i \in U, \qquad \w = \v - \u .
+\elem{u} = \sum_{i=1}^{k} \inner{\elem{v}}{\elem{e}_i}\elem{e}_i \in U, \qquad \elem{w} = \elem{v} - \elem{u} .
 \]
 For each \( j \),
 \[
-\inner{\w}{\e_j} = \inner{\v}{\e_j} - \sum_{i=1}^{k} \inner{\v}{\e_i}\inner{\e_i}{\e_j} = \inner{\v}{\e_j} - \inner{\v}{\e_j} = 0,
+\inner{\elem{w}}{\elem{e}_j} = \inner{\elem{v}}{\elem{e}_j} - \sum_{i=1}^{k} \inner{\elem{v}}{\elem{e}_i}\inner{\elem{e}_i}{\elem{e}_j} = \inner{\elem{v}}{\elem{e}_j} - \inner{\elem{v}}{\elem{e}_j} = 0,
 \]
-where the middle step uses \( \inner{\e_i}{\e_j} = \delta_{ij} \). So \( \w \) is orthogonal to each \( \e_j \), hence to \( \Span(\e_1, \dots, \e_k) = U \) by @prp-orthogonal-complement-subspace. Therefore \( \v = \u + \w \in U + U^{\perp} \).
+where the middle step uses \( \inner{\elem{e}_i}{\elem{e}_j} = \delta_{ij} \). So \( \elem{w} \) is orthogonal to each \( \elem{e}_j \), hence to \( \Span(\elem{e}_1, \dots, \elem{e}_k) = U \) by @prp-orthogonal-complement-subspace. Therefore \( \elem{v} = \elem{u} + \elem{w} \in U + U^{\perp} \).
 
-The sum is direct: if \( \x \in U \cap U^{\perp} \), then \( \inner{\x}{\x} = 0 \) because \( \x \in U^{\perp} \) and \( \x \in U \), so \( \x = \0 \) by positive definiteness. By @thm-direct-sum-criteria, \( V = U \oplus U^{\perp} \).
+The sum is direct: if \( \elem{x} \in U \cap U^{\perp} \), then \( \inner{\elem{x}}{\elem{x}} = 0 \) because \( \elem{x} \in U^{\perp} \) and \( \elem{x} \in U \), so \( \elem{x} = \elem{0} \) by positive definiteness. By @thm-direct-sum-criteria, \( V = U \oplus U^{\perp} \).
 
-(b) \( (\subseteq) \) Let \( \u \in U \). For every \( \w \in U^{\perp} \) we have \( \inner{\w}{\u} = 0 \), hence \( \inner{\u}{\w} = \conj{\inner{\w}{\u}} = 0 \). So \( \u \in (U^{\perp})^{\perp} \).
+(b) \( (\subseteq) \) Let \( \elem{u} \in U \). For every \( \elem{w} \in U^{\perp} \) we have \( \inner{\elem{w}}{\elem{u}} = 0 \), hence \( \inner{\elem{u}}{\elem{w}} = \conj{\inner{\elem{w}}{\elem{u}}} = 0 \). So \( \elem{u} \in (U^{\perp})^{\perp} \).
 
-\( (\supseteq) \) Let \( \v \in (U^{\perp})^{\perp} \). By (a), write \( \v = \u + \w \) with \( \u \in U \) and \( \w \in U^{\perp} \). By the inclusion just proved, \( \u \in (U^{\perp})^{\perp} \), so \( \w = \v - \u \in (U^{\perp})^{\perp} \) as well. Thus \( \w \) lies in both \( U^{\perp} \) and \( (U^{\perp})^{\perp} \), giving \( \inner{\w}{\w} = 0 \) and \( \w = \0 \). Hence \( \v = \u \in U \).
+\( (\supseteq) \) Let \( \elem{v} \in (U^{\perp})^{\perp} \). By (a), write \( \elem{v} = \elem{u} + \elem{w} \) with \( \elem{u} \in U \) and \( \elem{w} \in U^{\perp} \). By the inclusion just proved, \( \elem{u} \in (U^{\perp})^{\perp} \), so \( \elem{w} = \elem{v} - \elem{u} \in (U^{\perp})^{\perp} \) as well. Thus \( \elem{w} \) lies in both \( U^{\perp} \) and \( (U^{\perp})^{\perp} \), giving \( \inner{\elem{w}}{\elem{w}} = 0 \) and \( \elem{w} = \elem{0} \). Hence \( \elem{v} = \elem{u} \in U \).
 
 (c) By (a), \( U^{\perp} \) is a complement of \( U \) in \( V \), so \( \dim U^{\perp} = \dim V - \dim U \) by @thm-complement-exists.
 :::
@@ -98,13 +98,13 @@ The sum is direct: if \( \x \in U \cap U^{\perp} \), then \( \inner{\x}{\x} = 0 
 Part (b) is worth pausing on. For a general subspace of a general vector space there is no operation "\( \perp \)" to apply twice, and even for the annihilator of Chapter 5 the analogous statement needed the double dual. Here it is a two-line consequence of (a). Part (c) says that \( \perp \) exchanges dimension \( k \) with dimension \( n - k \), just as the annihilator does (@thm-dimension-annihilator); Section 5 explains why the two facts are the same fact.
 
 ::: {.check}
-Positive definiteness was used twice in the proof of @thm-orthogonal-decomposition, in the same way each time. Where? To see that it cannot be dropped, take \( \nR^2 \) with the indefinite form \( \beta(\x, \y) = x_1y_1 - x_2y_2 \), let \( U = \Span((1, 1)) \), and write \( U^{\perp} \) for the set of \( \v \) with \( \beta(\v, \u) = 0 \) for all \( \u \in U \). Compute \( U \cap U^{\perp} \).
+Positive definiteness was used twice in the proof of @thm-orthogonal-decomposition, in the same way each time. Where? To see that it cannot be dropped, take \( \nR^2 \) with the indefinite form \( \beta(\cvec{x}, \cvec{y}) = x_1y_1 - x_2y_2 \), let \( U = \Span((1, 1)) \), and write \( U^{\perp} \) for the set of \( \cvec{v} \) with \( \beta(\cvec{v}, \cvec{u}) = 0 \) for all \( \cvec{u} \in U \). Compute \( U \cap U^{\perp} \).
 :::
 
 ::: {.solution}
-It was used to show \( U \cap U^{\perp} = \{\0\} \) in (a), and again for \( \w = \0 \) in (b); both times through "\( \inner{\x}{\x} = 0 \) forces \( \x = \0 \)".
+It was used to show \( U \cap U^{\perp} = \{\elem{0}\} \) in (a), and again for \( \elem{w} = \elem{0} \) in (b); both times through "\( \inner{\elem{x}}{\elem{x}} = 0 \) forces \( \elem{x} = \elem{0} \)".
 
-With \( \beta \), the vector \( \u = (1, 1) \) satisfies \( \beta(\u, \u) = 1 - 1 = 0 \), so \( \u \) is "orthogonal to itself" and \( \u \in U^{\perp} \). Hence \( U \cap U^{\perp} = U \neq \{\0\} \), and the sum \( U + U^{\perp} \) is not direct. Indeed \( U^{\perp} = \{ (x_1, x_2) : x_1 - x_2 = 0 \} = U \) here, so \( U + U^{\perp} = U \) is not all of \( \nR^2 \). Both conclusions of the theorem fail.
+With \( \beta \), the vector \( \cvec{u} = (1, 1) \) satisfies \( \beta(\cvec{u}, \cvec{u}) = 1 - 1 = 0 \), so \( \cvec{u} \) is "orthogonal to itself" and \( \cvec{u} \in U^{\perp} \). Hence \( U \cap U^{\perp} = U \neq \{\cvec{0}\} \), and the sum \( U + U^{\perp} \) is not direct. Indeed \( U^{\perp} = \{ (x_1, x_2) : x_1 - x_2 = 0 \} = U \) here, so \( U + U^{\perp} = U \) is not all of \( \nR^2 \). Both conclusions of the theorem fail.
 :::
 
 ## Orthogonal projection
@@ -114,80 +114,80 @@ Once \( V = U \oplus U^{\perp} \), Chapter 2 hands us an operator: the projectio
 ::: {#def-orthogonal-projection}
 [Orthogonal projection]
 
-Let \( U \) be a finite-dimensional subspace of an inner product space \( V \). By @thm-orthogonal-decomposition (a), every \( \v \in V \) has a unique splitting \( \v = \u + \w \) with \( \u \in U \) and \( \w \in U^{\perp} \). The **orthogonal projection onto \( U \)** is the operator \( P_U \in \Lin{V} \) defined by
+Let \( U \) be a finite-dimensional subspace of an inner product space \( V \). By @thm-orthogonal-decomposition (a), every \( \elem{v} \in V \) has a unique splitting \( \elem{v} = \elem{u} + \elem{w} \) with \( \elem{u} \in U \) and \( \elem{w} \in U^{\perp} \). The **orthogonal projection onto \( U \)** is the operator \( P_U \in \Lin{V} \) defined by
 \[
-P_U\v = \u .
+P_U\elem{v} = \elem{u} .
 \]
 :::
 
-The definition makes sense because the splitting exists and is unique, and \( P_U \) is linear by @thm-projection-direct-sum (b), which also gives \( P_U^2 = P_U \), \( \im P_U = U \) and \( \ker P_U = U^{\perp} \). Nothing so far tells us how to compute \( P_U\v \). The proof of @thm-orthogonal-decomposition does, and that is the next theorem.
+The definition makes sense because the splitting exists and is unique, and \( P_U \) is linear by @thm-projection-direct-sum (b), which also gives \( P_U^2 = P_U \), \( \im P_U = U \) and \( \ker P_U = U^{\perp} \). Nothing so far tells us how to compute \( P_U\elem{v} \). The proof of @thm-orthogonal-decomposition does, and that is the next theorem.
 
 :::: {#thm-projection-formula}
 [Projection formula]
 
-Let \( U \) be a finite-dimensional subspace of an inner product space \( V \), with orthonormal basis \( (\e_1, \dots, \e_k) \). Then for every \( \v \in V \):
+Let \( U \) be a finite-dimensional subspace of an inner product space \( V \), with orthonormal basis \( (\elem{e}_1, \dots, \elem{e}_k) \). Then for every \( \elem{v} \in V \):
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \displaystyle P_U\v = \sum_{i=1}^{k} \inner{\v}{\e_i}\e_i \);
-2. \( \inner{P_U\u}{\v} = \inner{\u}{P_U\v} \) for all \( \u, \v \in V \);
-3. \( \norm{P_U\v} \le \norm{\v} \), with equality if and only if \( \v \in U \).
+1. \( \displaystyle P_U\elem{v} = \sum_{i=1}^{k} \inner{\elem{v}}{\elem{e}_i}\elem{e}_i \);
+2. \( \inner{P_U\elem{u}}{\elem{v}} = \inner{\elem{u}}{P_U\elem{v}} \) for all \( \elem{u}, \elem{v} \in V \);
+3. \( \norm{P_U\elem{v}} \le \norm{\elem{v}} \), with equality if and only if \( \elem{v} \in U \).
 :::
 ::::
 
 ::: {.idea}
-Part (a) is not a new computation: the vector \( \u \) built in the proof of @thm-orthogonal-decomposition (a) was exactly this sum, and by uniqueness of the splitting it must be \( P_U\v \). For (b), split **both** \( \u \) and \( \v \), and watch the cross terms die. For (c), split \( \v \) and use Pythagoras.
+Part (a) is not a new computation: the vector \( \elem{u} \) built in the proof of @thm-orthogonal-decomposition (a) was exactly this sum, and by uniqueness of the splitting it must be \( P_U\elem{v} \). For (b), split **both** \( \elem{u} \) and \( \elem{v} \), and watch the cross terms die. For (c), split \( \elem{v} \) and use Pythagoras.
 :::
 
 ::: {.proof}
-(a) Put \( \u = \sum_i \inner{\v}{\e_i}\e_i \) and \( \w = \v - \u \). The proof of @thm-orthogonal-decomposition (a) showed \( \u \in U \) and \( \w \in U^{\perp} \). Since the splitting of \( \v \) in \( U \oplus U^{\perp} \) is unique (@def-direct-sum), \( P_U\v = \u \).
+(a) Put \( \elem{u} = \sum_i \inner{\elem{v}}{\elem{e}_i}\elem{e}_i \) and \( \elem{w} = \elem{v} - \elem{u} \). The proof of @thm-orthogonal-decomposition (a) showed \( \elem{u} \in U \) and \( \elem{w} \in U^{\perp} \). Since the splitting of \( \elem{v} \) in \( U \oplus U^{\perp} \) is unique (@def-direct-sum), \( P_U\elem{v} = \elem{u} \).
 
-(b) Write \( \u = \u_1 + \u_2 \) and \( \v = \v_1 + \v_2 \) with \( \u_1, \v_1 \in U \) and \( \u_2, \v_2 \in U^{\perp} \). Then \( \inner{\u_1}{\v_2} = 0 \) because \( \v_2 \in U^{\perp} \) and \( \u_1 \in U \), and \( \inner{\u_2}{\v_1} = 0 \) for the same reason with the roles swapped. Hence
+(b) Write \( \elem{u} = \elem{u}_1 + \elem{u}_2 \) and \( \elem{v} = \elem{v}_1 + \elem{v}_2 \) with \( \elem{u}_1, \elem{v}_1 \in U \) and \( \elem{u}_2, \elem{v}_2 \in U^{\perp} \). Then \( \inner{\elem{u}_1}{\elem{v}_2} = 0 \) because \( \elem{v}_2 \in U^{\perp} \) and \( \elem{u}_1 \in U \), and \( \inner{\elem{u}_2}{\elem{v}_1} = 0 \) for the same reason with the roles swapped. Hence
 \[
-\inner{P_U\u}{\v} = \inner{\u_1}{\v_1 + \v_2} = \inner{\u_1}{\v_1} = \inner{\u_1 + \u_2}{\v_1} = \inner{\u}{P_U\v}.
+\inner{P_U\elem{u}}{\elem{v}} = \inner{\elem{u}_1}{\elem{v}_1 + \elem{v}_2} = \inner{\elem{u}_1}{\elem{v}_1} = \inner{\elem{u}_1 + \elem{u}_2}{\elem{v}_1} = \inner{\elem{u}}{P_U\elem{v}}.
 \]
 
-(c) With \( \v = \v_1 + \v_2 \) as above, \( \v_1 \) and \( \v_2 \) are orthogonal, so \( \norm{\v}^2 = \norm{\v_1}^2 + \norm{\v_2}^2 \) by @thm-pythagoras. Since \( \norm{\v_2}^2 \ge 0 \), this gives \( \norm{P_U\v}^2 = \norm{\v_1}^2 \le \norm{\v}^2 \). Equality holds if and only if \( \norm{\v_2} = 0 \), that is \( \v_2 = \0 \), that is \( \v = \v_1 \in U \).
+(c) With \( \elem{v} = \elem{v}_1 + \elem{v}_2 \) as above, \( \elem{v}_1 \) and \( \elem{v}_2 \) are orthogonal, so \( \norm{\elem{v}}^2 = \norm{\elem{v}_1}^2 + \norm{\elem{v}_2}^2 \) by @thm-pythagoras. Since \( \norm{\elem{v}_2}^2 \ge 0 \), this gives \( \norm{P_U\elem{v}}^2 = \norm{\elem{v}_1}^2 \le \norm{\elem{v}}^2 \). Equality holds if and only if \( \norm{\elem{v}_2} = 0 \), that is \( \elem{v}_2 = \elem{0} \), that is \( \elem{v} = \elem{v}_1 \in U \).
 :::
 
-Two comments. First, the right-hand side of (a) visibly depends on the orthonormal basis chosen, while the left-hand side does not; so the sum \( \sum_i \inner{\v}{\e_i}\e_i \) is the same for every orthonormal basis of \( U \). That is a genuine piece of information, obtained for free. Second, property (b) says that \( P_U \) can be moved from one slot of the inner product to the other at no cost. Section 6 will call such an operator **self-adjoint** and write the property as \( P_U^{*} = P_U \); we proved the property here so that nothing later depends on the order of the sections.
+Two comments. First, the right-hand side of (a) visibly depends on the orthonormal basis chosen, while the left-hand side does not; so the sum \( \sum_i \inner{\elem{v}}{\elem{e}_i}\elem{e}_i \) is the same for every orthonormal basis of \( U \). That is a genuine piece of information, obtained for free. Second, property (b) says that \( P_U \) can be moved from one slot of the inner product to the other at no cost. Section 6 will call such an operator **self-adjoint** and write the property as \( P_U^{*} = P_U \); we proved the property here so that nothing later depends on the order of the sections.
 
 Orthonormal bases are convenient but not obligatory, and by hand it is usually faster to skip the square roots.
 
 ::: {#cor-projection-orthogonal-basis}
 [Projecting with an orthogonal basis]
 
-Let \( U \) be a finite-dimensional subspace of an inner product space \( V \), and let \( (\u_1, \dots, \u_k) \) be an **orthogonal** basis of \( U \), so that \( \inner{\u_i}{\u_j} = 0 \) for \( i \neq j \) and every \( \u_i \neq \0 \). Then
+Let \( U \) be a finite-dimensional subspace of an inner product space \( V \), and let \( (\elem{u}_1, \dots, \elem{u}_k) \) be an **orthogonal** basis of \( U \), so that \( \inner{\elem{u}_i}{\elem{u}_j} = 0 \) for \( i \neq j \) and every \( \elem{u}_i \neq \elem{0} \). Then
 \[
-P_U\v = \sum_{i=1}^{k} \frac{\inner{\v}{\u_i}}{\inner{\u_i}{\u_i}}\,\u_i \qquad \text{for every } \v \in V .
+P_U\elem{v} = \sum_{i=1}^{k} \frac{\inner{\elem{v}}{\elem{u}_i}}{\inner{\elem{u}_i}{\elem{u}_i}}\,\elem{u}_i \qquad \text{for every } \elem{v} \in V .
 \]
 :::
 
 ::: {.proof}
-Each \( \u_i \) is non-zero, so \( \norm{\u_i} > 0 \) and \( \e_i = \u_i/\norm{\u_i} \) is defined. Each \( \e_i \) is a non-zero multiple of \( \u_i \), so \( (\e_1, \dots, \e_k) \) is again a basis of \( U \), and it is orthonormal: \( \inner{\e_i}{\e_j} = \inner{\u_i}{\u_j}/(\norm{\u_i}\norm{\u_j}) = \delta_{ij} \). By @thm-projection-formula (a),
+Each \( \elem{u}_i \) is non-zero, so \( \norm{\elem{u}_i} > 0 \) and \( \elem{e}_i = \elem{u}_i/\norm{\elem{u}_i} \) is defined. Each \( \elem{e}_i \) is a non-zero multiple of \( \elem{u}_i \), so \( (\elem{e}_1, \dots, \elem{e}_k) \) is again a basis of \( U \), and it is orthonormal: \( \inner{\elem{e}_i}{\elem{e}_j} = \inner{\elem{u}_i}{\elem{u}_j}/(\norm{\elem{u}_i}\norm{\elem{u}_j}) = \delta_{ij} \). By @thm-projection-formula (a),
 \[
-P_U\v = \sum_{i=1}^{k} \inner{\v}{\e_i}\,\e_i = \sum_{i=1}^{k} \frac{\inner{\v}{\u_i}}{\norm{\u_i}^2}\,\u_i ,
+P_U\elem{v} = \sum_{i=1}^{k} \inner{\elem{v}}{\elem{e}_i}\,\elem{e}_i = \sum_{i=1}^{k} \frac{\inner{\elem{v}}{\elem{u}_i}}{\norm{\elem{u}_i}^2}\,\elem{u}_i ,
 \]
-where the two factors \( 1/\norm{\u_i} \) come out unchanged, the one in the second slot because \( \norm{\u_i} \) is real. Finally \( \norm{\u_i}^2 = \inner{\u_i}{\u_i} \) by @def-induced-norm.
+where the two factors \( 1/\norm{\elem{u}_i} \) come out unchanged, the one in the second slot because \( \norm{\elem{u}_i} \) is real. Finally \( \norm{\elem{u}_i}^2 = \inner{\elem{u}_i}{\elem{u}_i} \) by @def-induced-norm.
 :::
 
-Each summand \( \inner{\v}{\u_i}\u_i/\inner{\u_i}{\u_i} \) is the projection of \( \v \) onto the line \( \Span(\u_i) \): the case \( k = 1 \) of the corollary.
+Each summand \( \inner{\elem{v}}{\elem{u}_i}\elem{u}_i/\inner{\elem{u}_i}{\elem{u}_i} \) is the projection of \( \elem{v} \) onto the line \( \Span(\elem{u}_i) \): the case \( k = 1 \) of the corollary.
 
 ## Best approximation and distance
 
-Now the payoff. Of all the vectors of \( U \), which is nearest to a given \( \v \)? In \( \nR^3 \), dropping a perpendicular from a point to a plane is the familiar recipe, and the recipe is correct in every inner product space.
+Now the payoff. Of all the vectors of \( U \), which is nearest to a given \( \elem{v} \)? In \( \nR^3 \), dropping a perpendicular from a point to a plane is the familiar recipe, and the recipe is correct in every inner product space.
 
 ::: {#thm-best-approximation}
 [Best Approximation Theorem]
 
-Let \( U \) be a finite-dimensional subspace of an inner product space \( V \), and let \( \v \in V \). Then
+Let \( U \) be a finite-dimensional subspace of an inner product space \( V \), and let \( \elem{v} \in V \). Then
 \[
-\norm{\v - P_U\v} \le \norm{\v - \u} \qquad \text{for every } \u \in U,
+\norm{\elem{v} - P_U\elem{v}} \le \norm{\elem{v} - \elem{u}} \qquad \text{for every } \elem{u} \in U,
 \]
-and equality holds **only** for \( \u = P_U\v \).
+and equality holds **only** for \( \elem{u} = P_U\elem{v} \).
 :::
 
 ::: {.idea}
-Insert \( P_U\v \) into the difference: \( \v - \u = (\v - P_U\v) + (P_U\v - \u) \). The first bracket is perpendicular to \( U \) and the second lies in \( U \), so the two are orthogonal, and Pythagoras turns the comparison into "a sum of two squares is at least one of them". The picture is a right triangle with hypotenuse \( \v - \u \).
+Insert \( P_U\elem{v} \) into the difference: \( \elem{v} - \elem{u} = (\elem{v} - P_U\elem{v}) + (P_U\elem{v} - \elem{u}) \). The first bracket is perpendicular to \( U \) and the second lies in \( U \), so the two are orthogonal, and Pythagoras turns the comparison into "a sum of two squares is at least one of them". The picture is a right triangle with hypotenuse \( \elem{v} - \elem{u} \).
 :::
 
 \begin{center}
@@ -198,31 +198,31 @@ Insert \( P_U\v \) into the difference: \( \v - \u = (\v - P_U\v) + (P_U\v - \u)
   \coordinate (P) at (0.55, 0.1);
   \coordinate (U) at (2.1, 0.45);
   \coordinate (V) at (0.55, 2.2);
-  \fill (O) circle (1.6pt) node[below left] {$\0$};
-  \fill (V) circle (1.8pt) node[above] {$\v$};
-  \fill (P) circle (1.8pt) node[below left] {$P_U\v$};
-  \fill (U) circle (1.6pt) node[below right] {$\u$};
+  \fill (O) circle (1.6pt) node[below left] {$\elem{0}$};
+  \fill (V) circle (1.8pt) node[above] {$\elem{v}$};
+  \fill (P) circle (1.8pt) node[below left] {$P_U\elem{v}$};
+  \fill (U) circle (1.6pt) node[below right] {$\elem{u}$};
   \draw[->, thick] (O) -- (V);
   \draw[->, thick] (O) -- (P);
   \draw[very thick] (V) -- (P);
   \draw[thick, dashed] (V) -- (U);
   \draw[thick, dashed] (P) -- (U);
   \draw (P) ++(0.0,0.16) -- ++(0.16,0.0) -- ++(0.0,-0.16);
-  \node[right] at (0.62, 1.2) {$\v - P_U\v$};
-  \node[above right] at (1.35, 1.35) {$\v - \u$};
+  \node[right] at (0.62, 1.2) {$\elem{v} - P_U\elem{v}$};
+  \node[above right] at (1.35, 1.35) {$\elem{v} - \elem{u}$};
 \end{tikzpicture}
 \end{center}
 
 ::: {.proof}
-Let \( \u \in U \) and write
+Let \( \elem{u} \in U \) and write
 \[
-\v - \u = (\v - P_U\v) + (P_U\v - \u).
+\elem{v} - \elem{u} = (\elem{v} - P_U\elem{v}) + (P_U\elem{v} - \elem{u}).
 \]
-The first bracket lies in \( U^{\perp} \), since \( \v - P_U\v \) is the \( U^{\perp} \)-part of \( \v \) in @thm-orthogonal-decomposition (a). The second lies in \( U \), since \( P_U\v \in U \) and \( \u \in U \). Hence the two brackets are orthogonal, and @thm-pythagoras gives
+The first bracket lies in \( U^{\perp} \), since \( \elem{v} - P_U\elem{v} \) is the \( U^{\perp} \)-part of \( \elem{v} \) in @thm-orthogonal-decomposition (a). The second lies in \( U \), since \( P_U\elem{v} \in U \) and \( \elem{u} \in U \). Hence the two brackets are orthogonal, and @thm-pythagoras gives
 \[
-\norm{\v - \u}^2 = \norm{\v - P_U\v}^2 + \norm{P_U\v - \u}^2 \ge \norm{\v - P_U\v}^2 .
+\norm{\elem{v} - \elem{u}}^2 = \norm{\elem{v} - P_U\elem{v}}^2 + \norm{P_U\elem{v} - \elem{u}}^2 \ge \norm{\elem{v} - P_U\elem{v}}^2 .
 \]
-Taking square roots proves the inequality, since the norm is non-negative. Equality forces \( \norm{P_U\v - \u}^2 = 0 \), hence \( P_U\v - \u = \0 \) by positive definiteness, that is \( \u = P_U\v \). This proves the theorem.
+Taking square roots proves the inequality, since the norm is non-negative. Equality forces \( \norm{P_U\elem{v} - \elem{u}}^2 = 0 \), hence \( P_U\elem{v} - \elem{u} = \elem{0} \) by positive definiteness, that is \( \elem{u} = P_U\elem{v} \). This proves the theorem.
 :::
 
 So the minimum is attained, and attained at exactly one point. That lets us define a distance.
@@ -230,36 +230,36 @@ So the minimum is attained, and attained at exactly one point. That lets us defi
 ::: {#def-distance-to-subspace}
 [Distance to a subspace]
 
-Let \( U \) be a finite-dimensional subspace of an inner product space \( V \) and let \( \v \in V \). The **distance from \( \v \) to \( U \)** is
+Let \( U \) be a finite-dimensional subspace of an inner product space \( V \) and let \( \elem{v} \in V \). The **distance from \( \elem{v} \) to \( U \)** is
 \[
-d(\v, U) = \min_{\u \in U} \norm{\v - \u} = \norm{\v - P_U\v} .
+d(\elem{v}, U) = \min_{\elem{u} \in U} \norm{\elem{v} - \elem{u}} = \norm{\elem{v} - P_U\elem{v}} .
 \]
 :::
 
-The word **minimum** is justified, not sloppy: @thm-best-approximation says the values \( \norm{\v - \u} \) really do have a smallest one. Note also that \( d(\v, U) = 0 \) if and only if \( \v \in U \), and that, when \( V \) is finite-dimensional, \( d(\v, U) = \norm{P_{U^{\perp}}\v} \), since \( \v - P_U\v \) is the \( U^{\perp} \)-component of \( \v \). (The hypothesis is needed for \( P_{U^{\perp}} \) to be defined at all: @def-orthogonal-projection asks the subspace projected onto to be finite-dimensional, and \( U^{\perp} \) is not, in the infinite-dimensional setting this section is careful to allow.) When \( U^{\perp} \) is the smaller of the two, computing that component is the faster route.
+The word **minimum** is justified, not sloppy: @thm-best-approximation says the values \( \norm{\elem{v} - \elem{u}} \) really do have a smallest one. Note also that \( d(\elem{v}, U) = 0 \) if and only if \( \elem{v} \in U \), and that, when \( V \) is finite-dimensional, \( d(\elem{v}, U) = \norm{P_{U^{\perp}}\elem{v}} \), since \( \elem{v} - P_U\elem{v} \) is the \( U^{\perp} \)-component of \( \elem{v} \). (The hypothesis is needed for \( P_{U^{\perp}} \) to be defined at all: @def-orthogonal-projection asks the subspace projected onto to be finite-dimensional, and \( U^{\perp} \) is not, in the infinite-dimensional setting this section is careful to allow.) When \( U^{\perp} \) is the smaller of the two, computing that component is the faster route.
 
 :::: {#exm-distance-to-plane}
 [Distance from a point to a plane]
 
-In \( \nR^3 \) with the dot product, let \( U = \{ (x, y, z) : x + y + z = 0 \} \) and \( \v = (1, 2, 3) \). Find \( P_U\v \) and \( d(\v, U) \), twice: once through \( U^{\perp} \), and once through an orthonormal basis of \( U \).
+In \( \nR^3 \) with the dot product, let \( U = \{ (x, y, z) : x + y + z = 0 \} \) and \( \cvec{v} = (1, 2, 3) \). Find \( P_U\cvec{v} \) and \( d(\cvec{v}, U) \), twice: once through \( U^{\perp} \), and once through an orthonormal basis of \( U \).
 ::::
 
 ::: {.solution}
-*Through \( U^{\perp} \).* Put \( \n = (1, 1, 1) \). Every \( (x, y, z) \in U \) satisfies \( \inner{(x,y,z)}{\n} = x + y + z = 0 \), so \( \n \in U^{\perp} \). Since \( U \) is the solution set of one non-trivial equation, \( \dim U = 2 \), so \( \dim U^{\perp} = 3 - 2 = 1 \) by @thm-orthogonal-decomposition (c), and therefore \( U^{\perp} = \Span(\n) \). By @cor-projection-orthogonal-basis with the one-element basis \( (\n) \),
+*Through \( U^{\perp} \).* Put \( \cvec{n} = (1, 1, 1) \). Every \( (x, y, z) \in U \) satisfies \( \inner{(x,y,z)}{\cvec{n}} = x + y + z = 0 \), so \( \cvec{n} \in U^{\perp} \). Since \( U \) is the solution set of one non-trivial equation, \( \dim U = 2 \), so \( \dim U^{\perp} = 3 - 2 = 1 \) by @thm-orthogonal-decomposition (c), and therefore \( U^{\perp} = \Span(\cvec{n}) \). By @cor-projection-orthogonal-basis with the one-element basis \( (\cvec{n}) \),
 \[
-P_{U^{\perp}}\v = \frac{\inner{\v}{\n}}{\inner{\n}{\n}}\n = \frac{1 + 2 + 3}{3}(1, 1, 1) = (2, 2, 2),
+P_{U^{\perp}}\cvec{v} = \frac{\inner{\cvec{v}}{\cvec{n}}}{\inner{\cvec{n}}{\cvec{n}}}\cvec{n} = \frac{1 + 2 + 3}{3}(1, 1, 1) = (2, 2, 2),
 \]
-so \( P_U\v = \v - (2, 2, 2) = (-1, 0, 1) \) and \( d(\v, U) = \norm{(2, 2, 2)} = 2\sqrt{3} \).
+so \( P_U\cvec{v} = \cvec{v} - (2, 2, 2) = (-1, 0, 1) \) and \( d(\cvec{v}, U) = \norm{(2, 2, 2)} = 2\sqrt{3} \).
 
 *Through an orthonormal basis of \( U \).* The vectors \( (1, -1, 0) \) and \( (1, 1, -2) \) lie in \( U \) and are orthogonal to each other, so
 \[
-\e_1 = \tfrac{1}{\sqrt2}(1, -1, 0), \qquad \e_2 = \tfrac{1}{\sqrt6}(1, 1, -2)
+\cvec{e}_1 = \tfrac{1}{\sqrt2}(1, -1, 0), \qquad \cvec{e}_2 = \tfrac{1}{\sqrt6}(1, 1, -2)
 \]
-is an orthonormal basis of \( U \). Then \( \inner{\v}{\e_1} = (1 - 2)/\sqrt2 = -1/\sqrt2 \) and \( \inner{\v}{\e_2} = (1 + 2 - 6)/\sqrt6 = -3/\sqrt6 \), so @thm-projection-formula (a) gives
+is an orthonormal basis of \( U \). Then \( \inner{\cvec{v}}{\cvec{e}_1} = (1 - 2)/\sqrt2 = -1/\sqrt2 \) and \( \inner{\cvec{v}}{\cvec{e}_2} = (1 + 2 - 6)/\sqrt6 = -3/\sqrt6 \), so @thm-projection-formula (a) gives
 \[
-P_U\v = -\tfrac{1}{\sqrt2}\e_1 - \tfrac{3}{\sqrt6}\e_2 = -\tfrac12(1, -1, 0) - \tfrac12(1, 1, -2) = (-1, 0, 1),
+P_U\cvec{v} = -\tfrac{1}{\sqrt2}\cvec{e}_1 - \tfrac{3}{\sqrt6}\cvec{e}_2 = -\tfrac12(1, -1, 0) - \tfrac12(1, 1, -2) = (-1, 0, 1),
 \]
-the same answer. *Check:* \( (-1) + 0 + 1 = 0 \), so \( P_U\v \in U \); and \( \v - P_U\v = (2, 2, 2) \) is a multiple of \( \n \), so it lies in \( U^{\perp} \). The two conditions together identify the splitting, by uniqueness.
+the same answer. *Check:* \( (-1) + 0 + 1 = 0 \), so \( P_U\cvec{v} \in U \); and \( \cvec{v} - P_U\cvec{v} = (2, 2, 2) \) is a multiple of \( \cvec{n} \), so it lies in \( U^{\perp} \). The two conditions together identify the splitting, by uniqueness.
 :::
 
 The next example is the same theorem in a space of functions, where "closest" is no longer something one can see.
@@ -275,7 +275,7 @@ The list \( (1, x, x^2 - \tfrac13) \) is a basis of \( U \), being three indepen
 \[
 \inner{1}{x^2 - \tfrac13} = \int_{-1}^{1}\Bigl(t^2 - \tfrac13\Bigr)\dd t = \tfrac23 - \tfrac23 = 0 .
 \]
-Now apply @cor-projection-orthogonal-basis to \( \v = x^3 \). Two of the three coefficients vanish because \( t^3 \) is odd: \( \inner{x^3}{1} = 0 \) and \( \inner{x^3}{x^2 - \tfrac13} = 0 \). The remaining one is
+Now apply @cor-projection-orthogonal-basis to \( \elem{v} = x^3 \). Two of the three coefficients vanish because \( t^3 \) is odd: \( \inner{x^3}{1} = 0 \) and \( \inner{x^3}{x^2 - \tfrac13} = 0 \). The remaining one is
 \[
 \frac{\inner{x^3}{x}}{\inner{x}{x}} = \frac{\int_{-1}^{1} t^4\,\dd t}{\int_{-1}^{1} t^2\,\dd t} = \frac{2/5}{2/3} = \frac35 .
 \]
@@ -302,7 +302,7 @@ so \( d(x^3, U) = \sqrt{8/175} = \tfrac{2}{35}\sqrt{14} \approx 0.214 \).
 :::
 
 ::: {.warning}
-**\( U^{\perp} \) depends on the inner product, not only on \( U \).** In \( \nR^2 \) let \( U = \Span((1, 1)) \). With the dot product, \( U^{\perp} = \Span((1, -1)) \). With the weighted inner product \( \inner{\x}{\y} = 2x_1y_1 + x_2y_2 \), a vector \( (a, b) \) is orthogonal to \( (1, 1) \) when \( 2a + b = 0 \), so \( U^{\perp} = \Span((1, -2)) \). Same subspace, different perpendicular. The symbol \( \perp \) always hides a choice of \( \inner{\cdot}{\cdot} \), and when two inner products are in play the notation must say which.
+**\( U^{\perp} \) depends on the inner product, not only on \( U \).** In \( \nR^2 \) let \( U = \Span((1, 1)) \). With the dot product, \( U^{\perp} = \Span((1, -1)) \). With the weighted inner product \( \inner{\cvec{x}}{\cvec{y}} = 2x_1y_1 + x_2y_2 \), a vector \( (a, b) \) is orthogonal to \( (1, 1) \) when \( 2a + b = 0 \), so \( U^{\perp} = \Span((1, -2)) \). Same subspace, different perpendicular. The symbol \( \perp \) always hides a choice of \( \inner{\cdot}{\cdot} \), and when two inner products are in play the notation must say which.
 :::
 
 ## Exercises
@@ -317,13 +317,13 @@ so \( d(x^3, U) = \sqrt{8/175} = \tfrac{2}{35}\sqrt{14} \approx 0.214 \).
 2. True or false: \( S^{\perp} \) is a subspace only when \( S \) is a subspace. Justify your answer.
 3. State the Orthogonal Decomposition Theorem, including every hypothesis.
 4. Let \( U \) be a \( 3 \)-dimensional subspace of \( \nR^7 \). What is \( \dim U^{\perp} \), and what is \( \dim(U^{\perp})^{\perp} \)?
-5. What quantity does \( P_U\v \) minimize, and over what set?
+5. What quantity does \( P_U\elem{v} \) minimize, and over what set?
 6. Name two differences between \( U^{\perp} \) and the annihilator \( U^{0} \).
 :::
 ::::
 
 ::: {.solution}
-(a) \( S^{\perp} = \{ \v \in V : \inner{\v}{\s} = 0 \text{ for every } \s \in S \} \) (@def-orthogonal-complement).
+(a) \( S^{\perp} = \{ \elem{v} \in V : \inner{\elem{v}}{\elem{s}} = 0 \text{ for every } \elem{s} \in S \} \) (@def-orthogonal-complement).
 
 (b) False. \( S^{\perp} \) is a subspace for **every** subset \( S \), by @prp-orthogonal-complement-subspace, and it equals \( \Span(S)^{\perp} \). For instance \( \{(1,0,0), (1,1,0)\}^{\perp} = \Span((0,0,1)) \) in \( \nR^3 \).
 
@@ -331,7 +331,7 @@ so \( d(x^3, U) = \sqrt{8/175} = \tfrac{2}{35}\sqrt{14} \approx 0.214 \).
 
 (d) \( \dim U^{\perp} = 7 - 3 = 4 \) and \( \dim(U^{\perp})^{\perp} = \dim U = 3 \), by @thm-orthogonal-decomposition (c) and (b).
 
-(e) It minimizes \( \norm{\v - \u} \) over \( \u \in U \), and it is the **only** minimizer (@thm-best-approximation).
+(e) It minimizes \( \norm{\elem{v} - \elem{u}} \) over \( \elem{u} \in U \), and it is the **only** minimizer (@thm-best-approximation).
 
 (f) \( U^{\perp} \) consists of vectors of \( V \), \( U^{0} \) of functionals in \( V^{*} \); and \( U^{\perp} \) needs an inner product (so \( F = \nR \) or \( \nC \)), while \( U^{0} \) is defined over any field. A third difference: \( U^{\perp} \) is a complement of \( U \) inside \( V \), whereas \( U^{0} \) is not a subspace of \( V \) at all.
 :::
@@ -345,8 +345,8 @@ In \( \nR^4 \) with the dot product, let \( U = \Span\bigl((1, 1, 0, 0),\ (0, 0,
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find a basis of \( U^{\perp} \) and verify the dimension count.
-2. Compute \( P_U\v \) and \( d(\v, U) \) for \( \v = (1, 2, 3, 4) \).
-3. Verify directly that \( \v - P_U\v \in U^{\perp} \).
+2. Compute \( P_U\cvec{v} \) and \( d(\cvec{v}, U) \) for \( \cvec{v} = (1, 2, 3, 4) \).
+3. Verify directly that \( \cvec{v} - P_U\cvec{v} \in U^{\perp} \).
 :::
 ::::
 
@@ -357,11 +357,11 @@ U^{\perp} = \Span\bigl((1, -1, 0, 0),\ (0, 0, 1, -1)\bigr),
 \]
 these two being independent (look at the first and third entries). So \( \dim U^{\perp} = 2 = 4 - 2 \), as @thm-orthogonal-decomposition (c) requires.
 
-(b) The spanning list of \( U \) is orthogonal, so @cor-projection-orthogonal-basis applies with \( \u_1 = (1,1,0,0) \), \( \u_2 = (0,0,1,1) \), both of squared norm \( 2 \):
+(b) The spanning list of \( U \) is orthogonal, so @cor-projection-orthogonal-basis applies with \( \cvec{u}_1 = (1,1,0,0) \), \( \cvec{u}_2 = (0,0,1,1) \), both of squared norm \( 2 \):
 \[
-P_U\v = \frac{1 + 2}{2}\u_1 + \frac{3 + 4}{2}\u_2 = \Bigl(\tfrac32, \tfrac32, \tfrac72, \tfrac72\Bigr).
+P_U\cvec{v} = \frac{1 + 2}{2}\cvec{u}_1 + \frac{3 + 4}{2}\cvec{u}_2 = \Bigl(\tfrac32, \tfrac32, \tfrac72, \tfrac72\Bigr).
 \]
-Then \( \v - P_U\v = \bigl(-\tfrac12, \tfrac12, -\tfrac12, \tfrac12\bigr) \) and \( d(\v, U) = \sqrt{4 \cdot \tfrac14} = 1 \).
+Then \( \cvec{v} - P_U\cvec{v} = \bigl(-\tfrac12, \tfrac12, -\tfrac12, \tfrac12\bigr) \) and \( d(\cvec{v}, U) = \sqrt{4 \cdot \tfrac14} = 1 \).
 
 (c) The vector \( \bigl(-\tfrac12, \tfrac12, -\tfrac12, \tfrac12\bigr) \) satisfies \( a + b = 0 \) and \( c + d = 0 \), so it lies in \( U^{\perp} \) by (a).
 :::
@@ -369,17 +369,17 @@ Then \( \v - P_U\v = \bigl(-\tfrac12, \tfrac12, -\tfrac12, \tfrac12\bigr) \) and
 :::: {#exr-orthogonal-complements-and-projections-b2}
 [B2: Distance from a point to a plane]
 
-In \( \nR^3 \) with the dot product, let \( U = \{ (x, y, z) : 2x - y + 2z = 0 \} \) and \( \v = (1, 2, 3) \). Compute \( d(\v, U) \) and \( P_U\v \), and check that \( P_U\v \) lies in \( U \). Hence write down the general formula for the distance from \( \v \) to the plane \( \{ \x : \inner{\x}{\n} = 0 \} \), \( \n \neq \0 \).
+In \( \nR^3 \) with the dot product, let \( U = \{ (x, y, z) : 2x - y + 2z = 0 \} \) and \( \cvec{v} = (1, 2, 3) \). Compute \( d(\cvec{v}, U) \) and \( P_U\cvec{v} \), and check that \( P_U\cvec{v} \) lies in \( U \). Hence write down the general formula for the distance from \( \cvec{v} \) to the plane \( \{ \cvec{x} : \inner{\cvec{x}}{\cvec{n}} = 0 \} \), \( \cvec{n} \neq \cvec{0} \).
 ::::
 
 ::: {.solution}
-The plane is \( \{\n\}^{\perp} \) for \( \n = (2, -1, 2) \), and \( \n \in U^{\perp} \) with \( \dim U^{\perp} = 3 - 2 = 1 \) (@thm-orthogonal-decomposition (c)), so \( U^{\perp} = \Span(\n) \). Here \( \inner{\v}{\n} = 2 - 2 + 6 = 6 \) and \( \inner{\n}{\n} = 4 + 1 + 4 = 9 \), so
+The plane is \( \{\cvec{n}\}^{\perp} \) for \( \cvec{n} = (2, -1, 2) \), and \( \cvec{n} \in U^{\perp} \) with \( \dim U^{\perp} = 3 - 2 = 1 \) (@thm-orthogonal-decomposition (c)), so \( U^{\perp} = \Span(\cvec{n}) \). Here \( \inner{\cvec{v}}{\cvec{n}} = 2 - 2 + 6 = 6 \) and \( \inner{\cvec{n}}{\cvec{n}} = 4 + 1 + 4 = 9 \), so
 \[
-P_{U^{\perp}}\v = \tfrac69\n = \Bigl(\tfrac43, -\tfrac23, \tfrac43\Bigr), \qquad P_U\v = \v - P_{U^{\perp}}\v = \Bigl(-\tfrac13, \tfrac83, \tfrac53\Bigr).
+P_{U^{\perp}}\cvec{v} = \tfrac69\cvec{n} = \Bigl(\tfrac43, -\tfrac23, \tfrac43\Bigr), \qquad P_U\cvec{v} = \cvec{v} - P_{U^{\perp}}\cvec{v} = \Bigl(-\tfrac13, \tfrac83, \tfrac53\Bigr).
 \]
-*Check:* \( 2(-\tfrac13) - \tfrac83 + 2 \cdot \tfrac53 = \tfrac{-2 - 8 + 10}{3} = 0 \), so \( P_U\v \in U \). The distance is \( d(\v, U) = \norm{\tfrac69\n} = \tfrac69 \cdot 3 = 2 \).
+*Check:* \( 2(-\tfrac13) - \tfrac83 + 2 \cdot \tfrac53 = \tfrac{-2 - 8 + 10}{3} = 0 \), so \( P_U\cvec{v} \in U \). The distance is \( d(\cvec{v}, U) = \norm{\tfrac69\cvec{n}} = \tfrac69 \cdot 3 = 2 \).
 
-In general \( d(\v, U) = \norm{P_{U^{\perp}}\v} = \bigl|\inner{\v}{\n}\bigr| \, \norm{\n} / \norm{\n}^2 = \bigl|\inner{\v}{\n}\bigr|/\norm{\n} \), which for \( \n = (2,-1,2) \) and \( \v = (1,2,3) \) gives \( 6/3 = 2 \).
+In general \( d(\cvec{v}, U) = \norm{P_{U^{\perp}}\cvec{v}} = \bigl|\inner{\cvec{v}}{\cvec{n}}\bigr| \, \norm{\cvec{n}} / \norm{\cvec{n}}^2 = \bigl|\inner{\cvec{v}}{\cvec{n}}\bigr|/\norm{\cvec{n}} \), which for \( \cvec{n} = (2,-1,2) \) and \( \cvec{v} = (1,2,3) \) gives \( 6/3 = 2 \).
 :::
 
 :::: {#exr-orthogonal-complements-and-projections-b3}
@@ -422,9 +422,9 @@ Let \( U \) and \( W \) be subspaces of an inner product space \( V \).
 ::::
 
 ::: {.solution}
-(a) \( (\subseteq) \) Let \( \v \in (U + W)^{\perp} \). Since \( U \subseteq U + W \) (@thm-subspace-sum), \( \v \) is orthogonal to every element of \( U \), so \( \v \in U^{\perp} \); likewise \( \v \in W^{\perp} \).
+(a) \( (\subseteq) \) Let \( \elem{v} \in (U + W)^{\perp} \). Since \( U \subseteq U + W \) (@thm-subspace-sum), \( \elem{v} \) is orthogonal to every element of \( U \), so \( \elem{v} \in U^{\perp} \); likewise \( \elem{v} \in W^{\perp} \).
 
-\( (\supseteq) \) Let \( \v \in U^{\perp} \cap W^{\perp} \) and let \( \u + \w \in U + W \) with \( \u \in U \), \( \w \in W \). Then \( \inner{\v}{\u + \w} = \inner{\v}{\u} + \inner{\v}{\w} = 0 \), using additivity in the second slot. Hence \( \v \in (U + W)^{\perp} \).
+\( (\supseteq) \) Let \( \elem{v} \in U^{\perp} \cap W^{\perp} \) and let \( \elem{u} + \elem{w} \in U + W \) with \( \elem{u} \in U \), \( \elem{w} \in W \). Then \( \inner{\elem{v}}{\elem{u} + \elem{w}} = \inner{\elem{v}}{\elem{u}} + \inner{\elem{v}}{\elem{w}} = 0 \), using additivity in the second slot. Hence \( \elem{v} \in (U + W)^{\perp} \).
 
 (b) Apply (a) to the subspaces \( U^{\perp} \) and \( W^{\perp} \):
 \[
@@ -472,26 +472,26 @@ Let \( V \) be a finite-dimensional inner product space and let \( P \in \Lin{V}
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( P = P_U \) for some subspace \( U \);
-2. \( \inner{P\u}{\v} = \inner{\u}{P\v} \) for all \( \u, \v \in V \);
+2. \( \inner{P\elem{u}}{\elem{v}} = \inner{\elem{u}}{P\elem{v}} \) for all \( \elem{u}, \elem{v} \in V \);
 3. \( \ker P = (\im P)^{\perp} \).
 :::
 
-*Hint: for (b) \( \imp \) (c), pair a vector of \( \ker P \) with \( P\v \).*
+*Hint: for (b) \( \imp \) (c), pair a vector of \( \ker P \) with \( P\elem{v} \).*
 ::::
 
 ::: {.solution}
 (a) \( \imp \) (b) is @thm-projection-formula (b).
 
-(b) \( \imp \) (c). \( (\subseteq) \) Let \( \x \in \ker P \) and let \( P\v \in \im P \) be arbitrary. Then
+(b) \( \imp \) (c). \( (\subseteq) \) Let \( \elem{x} \in \ker P \) and let \( P\elem{v} \in \im P \) be arbitrary. Then
 \[
-\inner{\x}{P\v} = \conj{\inner{P\v}{\x}} = \conj{\inner{\v}{P\x}} = \conj{\inner{\v}{\0}} = 0,
+\inner{\elem{x}}{P\elem{v}} = \conj{\inner{P\elem{v}}{\elem{x}}} = \conj{\inner{\elem{v}}{P\elem{x}}} = \conj{\inner{\elem{v}}{\elem{0}}} = 0,
 \]
-using (b) in the second equality. So \( \x \in (\im P)^{\perp} \).
-\( (\supseteq) \) Let \( \x \in (\im P)^{\perp} \). Then
+using (b) in the second equality. So \( \elem{x} \in (\im P)^{\perp} \).
+\( (\supseteq) \) Let \( \elem{x} \in (\im P)^{\perp} \). Then
 \[
-\inner{P\x}{P\x} = \inner{\x}{P(P\x)} = \inner{\x}{P\x} = 0,
+\inner{P\elem{x}}{P\elem{x}} = \inner{\elem{x}}{P(P\elem{x})} = \inner{\elem{x}}{P\elem{x}} = 0,
 \]
-the first equality by (b), the second by \( P^2 = P \), and the third because \( P\x \in \im P \) while \( \x \in (\im P)^{\perp} \). Positive definiteness gives \( P\x = \0 \), so \( \x \in \ker P \).
+the first equality by (b), the second by \( P^2 = P \), and the third because \( P\elem{x} \in \im P \) while \( \elem{x} \in (\im P)^{\perp} \). Positive definiteness gives \( P\elem{x} = \elem{0} \), so \( \elem{x} \in \ker P \).
 
 (c) \( \imp \) (a). Put \( U = \im P \). By @thm-projection-direct-sum (a), \( V = \im P \oplus \ker P = U \oplus U^{\perp} \), and \( P \) is the identity on \( U \) and zero on \( \ker P = U^{\perp} \). By the uniqueness clause of @thm-projection-direct-sum (b), \( P \) is the projection onto \( U \) along \( U^{\perp} \), which is \( P_U \) by @def-orthogonal-projection.
 :::

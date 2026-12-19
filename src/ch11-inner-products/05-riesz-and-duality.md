@@ -2,43 +2,43 @@
 
 Chapter 5 built the dual space \( V^{*} \) of all linear functionals on \( V \), proved that \( \dim V^{*} = \dim V \) in finite dimension, and then delivered a warning: the resulting isomorphism \( V \cong V^{*} \) is not canonical. Every basis of \( V \) gives one, different bases give different ones, and no argument singles out a preferred choice (@cor-dimension-dual-space, and the contrast with the natural map \( \ev_V \colon V \to V^{**} \) of @thm-evaluation-natural). The chapter closed by promising that an inner product would supply the missing ingredient. This section keeps the promise.
 
-The mechanism is simple to state. Fix \( \w \in V \) and let \( \varphi_{\w}(\v) = \inner{\v}{\w} \). Because the inner product is linear in the **first** slot, \( \varphi_{\w} \) is a linear functional. The Riesz Representation Theorem says that in finite dimension there are no others.
+The mechanism is simple to state. Fix \( \elem{w} \in V \) and let \( \varphi_{\elem{w}}(\elem{v}) = \inner{\elem{v}}{\elem{w}} \). Because the inner product is linear in the **first** slot, \( \varphi_{\elem{w}} \) is a linear functional. The Riesz Representation Theorem says that in finite dimension there are no others.
 
 Throughout, \( V \) is a finite-dimensional inner product space over \( F = \nR \) or \( F = \nC \), unless the text says otherwise.
 
 ## Every functional is an inner product
 
-In \( F^n \), @thm-functionals-on-fn already told us that every functional has the form \( \x \mapsto a_1x_1 + \dots + a_nx_n \) for a unique row of coefficients. With the standard inner product \( \inner{\x}{\y} = \sum_i x_i\conj{y_i} \), that reads \( \varphi(\x) = \inner{\x}{\w} \) with \( \w = (\conj{a_1}, \dots, \conj{a_n}) \). So in coordinates the theorem is a restatement of a fact we already have; the content is that it survives the removal of coordinates.
+In \( F^n \), @thm-functionals-on-fn already told us that every functional has the form \( \cvec{x} \mapsto a_1x_1 + \dots + a_nx_n \) for a unique row of coefficients. With the standard inner product \( \inner{\cvec{x}}{\cvec{y}} = \sum_i x_i\conj{y_i} \), that reads \( \varphi(\cvec{x}) = \inner{\cvec{x}}{\cvec{w}} \) with \( \cvec{w} = (\conj{a_1}, \dots, \conj{a_n}) \). So in coordinates the theorem is a restatement of a fact we already have; the content is that it survives the removal of coordinates.
 
 ::: {#thm-riesz-representation}
 [Riesz Representation Theorem]
 
-Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( \varphi \in V^{*} \). Then there is a **unique** \( \w \in V \) such that
+Let \( V \) be a finite-dimensional inner product space over \( F \) and let \( \varphi \in V^{*} \). Then there is a **unique** \( \elem{w} \in V \) such that
 \[
-\varphi(\v) = \inner{\v}{\w} \qquad \text{for every } \v \in V .
+\varphi(\elem{v}) = \inner{\elem{v}}{\elem{w}} \qquad \text{for every } \elem{v} \in V .
 \]
-If \( (\e_1, \dots, \e_n) \) is any orthonormal basis of \( V \), then \( \w = \sum_{i=1}^{n} \conj{\varphi(\e_i)}\,\e_i \).
+If \( (\elem{e}_1, \dots, \elem{e}_n) \) is any orthonormal basis of \( V \), then \( \elem{w} = \sum_{i=1}^{n} \conj{\varphi(\elem{e}_i)}\,\elem{e}_i \).
 :::
 
 ::: {.idea}
-Fix an orthonormal basis. Then a linear functional is determined by the \( n \) numbers \( \varphi(\e_i) \), and a vector is determined by its \( n \) coordinates, which @thm-orthonormal-coordinates reads off as inner products. Matching the two lists tells us what \( \w \) must be, and the only care needed is the conjugate: \( \w \) sits in the second slot, so its coordinates come out conjugated. Uniqueness is the standard move — if two vectors pair identically with everything, subtract and pair the difference with itself.
+Fix an orthonormal basis. Then a linear functional is determined by the \( n \) numbers \( \varphi(\elem{e}_i) \), and a vector is determined by its \( n \) coordinates, which @thm-orthonormal-coordinates reads off as inner products. Matching the two lists tells us what \( \elem{w} \) must be, and the only care needed is the conjugate: \( \elem{w} \) sits in the second slot, so its coordinates come out conjugated. Uniqueness is the standard move — if two vectors pair identically with everything, subtract and pair the difference with itself.
 :::
 
 ::: {.proof}
-*Existence.* Let \( (\e_1, \dots, \e_n) \) be an orthonormal basis of \( V \), which exists by @thm-gram-schmidt, and put
+*Existence.* Let \( (\elem{e}_1, \dots, \elem{e}_n) \) be an orthonormal basis of \( V \), which exists by @thm-gram-schmidt, and put
 \[
-\w = \sum_{i=1}^{n} \conj{\varphi(\e_i)}\,\e_i .
+\elem{w} = \sum_{i=1}^{n} \conj{\varphi(\elem{e}_i)}\,\elem{e}_i .
 \]
-For each \( j \), conjugate-linearity in the second slot and \( \inner{\e_j}{\e_i} = \delta_{ij} \) give
+For each \( j \), conjugate-linearity in the second slot and \( \inner{\elem{e}_j}{\elem{e}_i} = \delta_{ij} \) give
 \[
-\inner{\e_j}{\w} = \sum_{i=1}^{n} \conj{\conj{\varphi(\e_i)}}\,\inner{\e_j}{\e_i} = \varphi(\e_j).
+\inner{\elem{e}_j}{\elem{w}} = \sum_{i=1}^{n} \conj{\conj{\varphi(\elem{e}_i)}}\,\inner{\elem{e}_j}{\elem{e}_i} = \varphi(\elem{e}_j).
 \]
-So the two linear functionals \( \v \mapsto \inner{\v}{\w} \) and \( \varphi \) agree on a basis, hence are equal by @thm-linear-transform-basis. (The first is linear because the inner product is linear in the first slot.)
+So the two linear functionals \( \elem{v} \mapsto \inner{\elem{v}}{\elem{w}} \) and \( \varphi \) agree on a basis, hence are equal by @thm-linear-transform-basis. (The first is linear because the inner product is linear in the first slot.)
 
-*Uniqueness.* Suppose \( \inner{\v}{\w} = \inner{\v}{\w'} \) for every \( \v \). Then \( \inner{\v}{\w - \w'} = 0 \) for every \( \v \), by additivity in the second slot. Taking \( \v = \w - \w' \) gives \( \norm{\w - \w'}^2 = 0 \), so \( \w = \w' \) by positive definiteness.
+*Uniqueness.* Suppose \( \inner{\elem{v}}{\elem{w}} = \inner{\elem{v}}{\elem{w}'} \) for every \( \elem{v} \). Then \( \inner{\elem{v}}{\elem{w} - \elem{w}'} = 0 \) for every \( \elem{v} \), by additivity in the second slot. Taking \( \elem{v} = \elem{w} - \elem{w}' \) gives \( \norm{\elem{w} - \elem{w}'}^2 = 0 \), so \( \elem{w} = \elem{w}' \) by positive definiteness.
 :::
 
-Call \( \w \) the **Riesz vector** of \( \varphi \). The formula is worth reading twice: the coordinates of \( \w \) in an orthonormal basis are the conjugates of the values of \( \varphi \) on that basis. Over \( \nR \) the conjugation is invisible, which is why real textbooks can omit it and complex ones cannot.
+Call \( \elem{w} \) the **Riesz vector** of \( \varphi \). The formula is worth reading twice: the coordinates of \( \elem{w} \) in an orthonormal basis are the conjugates of the values of \( \varphi \) on that basis. Over \( \nR \) the conjugation is invisible, which is why real textbooks can omit it and complex ones cannot.
 
 :::: {#exm-riesz-vectors}
 [Two Riesz vectors]
@@ -70,41 +70,41 @@ Uniqueness in @thm-riesz-representation lets us read the theorem as a statement 
 
 Let \( V \) be a finite-dimensional inner product space over \( F \). Define
 \[
-\Phi \colon V \to V^{*}, \qquad \Phi(\w) = \inner{\cdot}{\w} .
+\Phi \colon V \to V^{*}, \qquad \Phi(\elem{w}) = \inner{\cdot}{\elem{w}} .
 \]
-Then \( \Phi \) is a bijection, and for all \( \w, \w' \in V \) and \( c \in F \),
+Then \( \Phi \) is a bijection, and for all \( \elem{w}, \elem{w}' \in V \) and \( c \in F \),
 \[
-\Phi(\w + \w') = \Phi(\w) + \Phi(\w'), \qquad \Phi(c\w) = \conj{c}\,\Phi(\w).
+\Phi(\elem{w} + \elem{w}') = \Phi(\elem{w}) + \Phi(\elem{w}'), \qquad \Phi(c\elem{w}) = \conj{c}\,\Phi(\elem{w}).
 \]
 In particular \( \Phi \) is an isomorphism of vector spaces when \( F = \nR \), and is **conjugate-linear** when \( F = \nC \).
 :::
 
 ::: {.proof}
-Each \( \Phi(\w) \) lies in \( V^{*} \) because the inner product is linear in the first slot. Surjectivity is the existence half of @thm-riesz-representation and injectivity is the uniqueness half (if \( \Phi(\w) = \Phi(\w') \), then \( \w = \w' \)). For the two rules, evaluate at an arbitrary \( \v \): additivity in the second slot gives \( \inner{\v}{\w + \w'} = \inner{\v}{\w} + \inner{\v}{\w'} \), and conjugate-homogeneity in the second slot gives \( \inner{\v}{c\w} = \conj{c}\inner{\v}{\w} \). Over \( \nR \) we have \( \conj{c} = c \), so \( \Phi \) is linear, and a linear bijection is an isomorphism (@thm-bijective-iff-invertible).
+Each \( \Phi(\elem{w}) \) lies in \( V^{*} \) because the inner product is linear in the first slot. Surjectivity is the existence half of @thm-riesz-representation and injectivity is the uniqueness half (if \( \Phi(\elem{w}) = \Phi(\elem{w}') \), then \( \elem{w} = \elem{w}' \)). For the two rules, evaluate at an arbitrary \( \elem{v} \): additivity in the second slot gives \( \inner{\elem{v}}{\elem{w} + \elem{w}'} = \inner{\elem{v}}{\elem{w}} + \inner{\elem{v}}{\elem{w}'} \), and conjugate-homogeneity in the second slot gives \( \inner{\elem{v}}{c\elem{w}} = \conj{c}\inner{\elem{v}}{\elem{w}} \). Over \( \nR \) we have \( \conj{c} = c \), so \( \Phi \) is linear, and a linear bijection is an isomorphism (@thm-bijective-iff-invertible).
 :::
 
-This is the payoff Chapter 5 promised. There, \( V \cong V^{*} \) was proved by choosing a basis \( \cB \) and sending \( \v_i \mapsto \varphi_i \), and the warning was that the isomorphism changes when \( \cB \) does: a vector does not come with "its" functional. Here \( \Phi \) is written down with no basis at all. It is not free of choices — it depends on \( \inner{\cdot}{\cdot} \) — but the choice has been made once, in advance, and it is a choice of *geometry* rather than of coordinates. **The inner product is exactly the extra data that turns \( V \cong V^{*} \) from a counting fact into a formula.**
+This is the payoff Chapter 5 promised. There, \( V \cong V^{*} \) was proved by choosing a basis \( \cB \) and sending \( \elem{v}_i \mapsto \varphi_i \), and the warning was that the isomorphism changes when \( \cB \) does: a vector does not come with "its" functional. Here \( \Phi \) is written down with no basis at all. It is not free of choices — it depends on \( \inner{\cdot}{\cdot} \) — but the choice has been made once, in advance, and it is a choice of *geometry* rather than of coordinates. **The inner product is exactly the extra data that turns \( V \cong V^{*} \) from a counting fact into a formula.**
 
-The two descriptions fit together neatly. Let \( \cB = (\v_1, \dots, \v_n) \) be an **orthonormal** basis of \( V \), with dual basis \( (\varphi_1, \dots, \varphi_n) \) (@thm-dual-basis). Then \( \Phi(\v_i) \) is the functional \( \v \mapsto \inner{\v}{\v_i} \), which sends \( \v_j \) to \( \delta_{ij} \); that is,
+The two descriptions fit together neatly. Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be an **orthonormal** basis of \( V \), with dual basis \( (\varphi_1, \dots, \varphi_n) \) (@thm-dual-basis). Then \( \Phi(\elem{v}_i) \) is the functional \( \elem{v} \mapsto \inner{\elem{v}}{\elem{v}_i} \), which sends \( \elem{v}_j \) to \( \delta_{ij} \); that is,
 \[
-\Phi(\v_i) = \varphi_i \qquad (i = 1, \dots, n),
+\Phi(\elem{v}_i) = \varphi_i \qquad (i = 1, \dots, n),
 \]
-over either field. Over \( \nR \), where \( \Phi \) is linear, this says that \( \Phi \) **is** Chapter 5's basis-dependent isomorphism \( \v_i \mapsto \varphi_i \), for the inner product that declares \( \cB \) orthonormal. Choosing a basis and choosing an inner product are two ways of supplying the same missing data.
+over either field. Over \( \nR \), where \( \Phi \) is linear, this says that \( \Phi \) **is** Chapter 5's basis-dependent isomorphism \( \elem{v}_i \mapsto \varphi_i \), for the inner product that declares \( \cB \) orthonormal. Choosing a basis and choosing an inner product are two ways of supplying the same missing data.
 
 ::: {.check}
-Let \( \cB = (\v_1, \dots, \v_n) \) be an orthonormal basis of a **complex** inner product space and let \( (\varphi_1, \dots, \varphi_n) \) be its dual basis. What is the Riesz vector of \( i\varphi_1 \)?
+Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be an orthonormal basis of a **complex** inner product space and let \( (\varphi_1, \dots, \varphi_n) \) be its dual basis. What is the Riesz vector of \( i\varphi_1 \)?
 :::
 
 ::: {.solution}
-By the identity \( \Phi(\v_i) = \varphi_i \) above, which holds over \( \nC \) as well, \( \varphi_1 \) has Riesz vector \( \v_1 \). For \( i\varphi_1 \), use conjugate-homogeneity in reverse: \( \Phi(-i\v_1) = \conj{(-i)}\Phi(\v_1) = i\varphi_1 \). So the Riesz vector of \( i\varphi_1 \) is \( -i\v_1 \), not \( i\v_1 \). Alternatively, apply the formula of @thm-riesz-representation: the coordinates of the Riesz vector are \( \conj{(i\varphi_1)(\v_j)} = \conj{i\delta_{1j}} = -i\delta_{1j} \).
+By the identity \( \Phi(\elem{v}_i) = \varphi_i \) above, which holds over \( \nC \) as well, \( \varphi_1 \) has Riesz vector \( \elem{v}_1 \). For \( i\varphi_1 \), use conjugate-homogeneity in reverse: \( \Phi(-i\elem{v}_1) = \conj{(-i)}\Phi(\elem{v}_1) = i\varphi_1 \). So the Riesz vector of \( i\varphi_1 \) is \( -i\elem{v}_1 \), not \( i\elem{v}_1 \). Alternatively, apply the formula of @thm-riesz-representation: the coordinates of the Riesz vector are \( \conj{(i\varphi_1)(\elem{v}_j)} = \conj{i\delta_{1j}} = -i\delta_{1j} \).
 :::
 
 ::: {.warning}
-**Over \( \nC \), the Riesz map is not linear, so it is not an isomorphism of complex vector spaces.** It is a bijection, and it is linear over \( \nR \), but \( \Phi(i\w) = -i\Phi(\w) \). Complex spaces \( V \) and \( V^{*} \) are still isomorphic — they have the same dimension — but the isomorphism produced by an inner product is the conjugate-linear \( \Phi \). Most of what we do with \( \Phi \) (Section 6 builds the adjoint from it) is unaffected, because the conjugation cancels when \( \Phi \) is used twice.
+**Over \( \nC \), the Riesz map is not linear, so it is not an isomorphism of complex vector spaces.** It is a bijection, and it is linear over \( \nR \), but \( \Phi(i\elem{w}) = -i\Phi(\elem{w}) \). Complex spaces \( V \) and \( V^{*} \) are still isomorphic — they have the same dimension — but the isomorphism produced by an inner product is the conjugate-linear \( \Phi \). Most of what we do with \( \Phi \) (Section 6 builds the adjoint from it) is unaffected, because the conjugation cancels when \( \Phi \) is used twice.
 :::
 
 ::: {.warning}
-**The Riesz vector depends on the inner product, not on \( \varphi \) alone.** On \( \nR^2 \) let \( \varphi(\x) = x_1 + x_2 \). With the dot product, \( \varphi(\x) = \inner{\x}{(1, 1)} \), so \( \w = (1, 1) \). With the weighted inner product \( \inner{\x}{\y} = 2x_1y_1 + x_2y_2 \), we need \( 2w_1 = 1 \) and \( w_2 = 1 \), so \( \w = \bigl(\tfrac12, 1\bigr) \). Same functional, different representing vector. Whenever two inner products are in play, the notation must say which \( \Phi \) is meant.
+**The Riesz vector depends on the inner product, not on \( \varphi \) alone.** On \( \nR^2 \) let \( \varphi(\cvec{x}) = x_1 + x_2 \). With the dot product, \( \varphi(\cvec{x}) = \inner{\cvec{x}}{(1, 1)} \), so \( \cvec{w} = (1, 1) \). With the weighted inner product \( \inner{\cvec{x}}{\cvec{y}} = 2x_1y_1 + x_2y_2 \), we need \( 2w_1 = 1 \) and \( w_2 = 1 \), so \( \cvec{w} = \bigl(\tfrac12, 1\bigr) \). Same functional, different representing vector. Whenever two inner products are in play, the notation must say which \( \Phi \) is meant.
 :::
 
 ## Annihilators become orthogonal complements
@@ -122,16 +122,16 @@ Equivalently, a functional \( \varphi \in V^{*} \) annihilates \( U \) if and on
 :::
 
 ::: {.proof}
-Let \( \w \in V \). Then
+Let \( \elem{w} \in V \). Then
 \[
-\Phi(\w) \in U^{0} \eqv \inner{\u}{\w} = 0 \text{ for every } \u \in U \eqv \w \in U^{\perp},
+\Phi(\elem{w}) \in U^{0} \eqv \inner{\elem{u}}{\elem{w}} = 0 \text{ for every } \elem{u} \in U \eqv \elem{w} \in U^{\perp},
 \]
-the first equivalence being the definition of the annihilator (@def-annihilator) applied to the functional \( \Phi(\w) = \inner{\cdot}{\w} \), and the second the definition of the orthogonal complement (@def-orthogonal-complement). Since \( \Phi \) is a bijection (@cor-riesz-isomorphism), the set \( \Phi(U^{\perp}) \) is therefore exactly \( U^{0} \).
+the first equivalence being the definition of the annihilator (@def-annihilator) applied to the functional \( \Phi(\elem{w}) = \inner{\cdot}{\elem{w}} \), and the second the definition of the orthogonal complement (@def-orthogonal-complement). Since \( \Phi \) is a bijection (@cor-riesz-isomorphism), the set \( \Phi(U^{\perp}) \) is therefore exactly \( U^{0} \).
 :::
 
-The dimension count now has a reason rather than a coincidence: \( \dim U^{0} = \dim V - \dim U \) (@thm-dimension-annihilator) and \( \dim U^{\perp} = \dim V - \dim U \) (@thm-orthogonal-decomposition (c)) agree because the two spaces correspond under a bijection. (Over \( \nC \) the bijection is only conjugate-linear, but a conjugate-linear bijection still carries subspaces to subspaces of the same dimension, since \( c\Phi(\w) = \Phi(\conj{c}\w) \).)
+The dimension count now has a reason rather than a coincidence: \( \dim U^{0} = \dim V - \dim U \) (@thm-dimension-annihilator) and \( \dim U^{\perp} = \dim V - \dim U \) (@thm-orthogonal-decomposition (c)) agree because the two spaces correspond under a bijection. (Over \( \nC \) the bijection is only conjugate-linear, but a conjugate-linear bijection still carries subspaces to subspaces of the same dimension, since \( c\Phi(\elem{w}) = \Phi(\conj{c}\elem{w}) \).)
 
-Here is the correspondence in \( \nR^3 \). Let \( U = \Span((1, 2, 0)) \) with the dot product. Then \( U^{\perp} = \{ (a, b, c) : a + 2b = 0 \} = \Span\bigl((2, -1, 0), (0, 0, 1)\bigr) \), and \( U^{0} \) consists of the functionals \( \x \mapsto \alpha x_1 + \beta x_2 + \gamma x_3 \) with \( \alpha + 2\beta = 0 \), spanned by \( 2x_1 - x_2 \) and \( x_3 \). These are precisely \( \Phi((2, -1, 0)) \) and \( \Phi((0, 0, 1)) \).
+Here is the correspondence in \( \nR^3 \). Let \( U = \Span((1, 2, 0)) \) with the dot product. Then \( U^{\perp} = \{ (a, b, c) : a + 2b = 0 \} = \Span\bigl((2, -1, 0), (0, 0, 1)\bigr) \), and \( U^{0} \) consists of the functionals \( \cvec{x} \mapsto \alpha x_1 + \beta x_2 + \gamma x_3 \) with \( \alpha + 2\beta = 0 \), spanned by \( 2x_1 - x_2 \) and \( x_3 \). These are precisely \( \Phi((2, -1, 0)) \) and \( \Phi((0, 0, 1)) \).
 
 Section 6 uses @thm-annihilator-vs-orthogonal-complement in the same way for maps: the dual map \( T' \colon W^{*} \to V^{*} \) of Chapter 5 and the adjoint \( T^{*} \colon W \to V \) are the same map, read through the two Riesz maps.
 
@@ -155,7 +155,7 @@ So every coefficient of \( w \) equals \( 1 \). But a polynomial has only finite
 
 What fails is not "infinite dimension" as a slogan. Two things are missing at once, and the same example shows both. First, \( V \) has gaps: @exr-orthogonal-complements-and-projections-c2 exhibits polynomials \( p_m \in \ker\varphi \) with \( \norm{p_m - 1} = 1/\sqrt m \), so the vectors \( p_m \) crowd around the polynomial \( 1 \) without any limit being forced to lie in \( \ker\varphi \). Second, \( \varphi \) is wildly discontinuous with respect to \( \norm{\cdot} \): along the same sequence, \( \varphi(p_m) = 0 \) for every \( m \), while \( \varphi(1) = 1 \).
 
-Repairing both defects — completing the space, and restricting attention to functionals \( \varphi \) with \( |\varphi(\v)| \le C\norm{\v} \) — restores the theorem. That statement is the Riesz representation theorem for Hilbert spaces, and it belongs to analysis, not to linear algebra; we record its existence and go no further. What survives here with no hypotheses at all is the easy direction: for every \( \w \in V \), the map \( \inner{\cdot}{\w} \) *is* a linear functional. Only the converse needs finite dimension.
+Repairing both defects — completing the space, and restricting attention to functionals \( \varphi \) with \( |\varphi(\elem{v})| \le C\norm{\elem{v}} \) — restores the theorem. That statement is the Riesz representation theorem for Hilbert spaces, and it belongs to analysis, not to linear algebra; we record its existence and go no further. What survives here with no hypotheses at all is the easy direction: for every \( \elem{w} \in V \), the map \( \inner{\cdot}{\elem{w}} \) *is* a linear functional. Only the converse needs finite dimension.
 
 ## Exercises
 
@@ -175,13 +175,13 @@ Repairing both defects — completing the space, and restricting attention to fu
 ::::
 
 ::: {.solution}
-(a) If \( V \) is a **finite-dimensional** inner product space over \( \nR \) or \( \nC \) and \( \varphi \in V^{*} \), then there is a unique \( \w \in V \) with \( \varphi(\v) = \inner{\v}{\w} \) for all \( \v \in V \) (@thm-riesz-representation).
+(a) If \( V \) is a **finite-dimensional** inner product space over \( \nR \) or \( \nC \) and \( \varphi \in V^{*} \), then there is a unique \( \elem{w} \in V \) with \( \varphi(\elem{v}) = \inner{\elem{v}}{\elem{w}} \) for all \( \elem{v} \in V \) (@thm-riesz-representation).
 
-(b) \( \w = \sum_i \conj{\varphi(\e_i)}\e_i \) for any orthonormal basis \( (\e_1, \dots, \e_n) \). The conjugate appears because \( \w \) occupies the second slot, where scalars come out conjugated: to make \( \inner{\e_j}{\w} \) equal \( \varphi(\e_j) \), the coefficient of \( \e_j \) in \( \w \) must be \( \conj{\varphi(\e_j)} \).
+(b) \( \elem{w} = \sum_i \conj{\varphi(\elem{e}_i)}\elem{e}_i \) for any orthonormal basis \( (\elem{e}_1, \dots, \elem{e}_n) \). The conjugate appears because \( \elem{w} \) occupies the second slot, where scalars come out conjugated: to make \( \inner{\elem{e}_j}{\elem{w}} \) equal \( \varphi(\elem{e}_j) \), the coefficient of \( \elem{e}_j \) in \( \elem{w} \) must be \( \conj{\varphi(\elem{e}_j)} \).
 
-(c) False. \( \Phi \) is a bijection, but \( \Phi(c\w) = \conj{c}\Phi(\w) \), so it is conjugate-linear and not \( \nC \)-linear (@cor-riesz-isomorphism). It is linear over \( \nR \), and over \( \nR \) it is an isomorphism.
+(c) False. \( \Phi \) is a bijection, but \( \Phi(c\elem{w}) = \conj{c}\Phi(\elem{w}) \), so it is conjugate-linear and not \( \nC \)-linear (@cor-riesz-isomorphism). It is linear over \( \nR \), and over \( \nR \) it is an isomorphism.
 
-(d) Chapter 5 showed \( V \cong V^{*} \) by counting dimensions, with an isomorphism depending on a chosen basis and no preferred choice available (@cor-dimension-dual-space). An inner product supplies a specific map \( \Phi(\w) = \inner{\cdot}{\w} \), written without reference to any basis. The inner product is the extra data; picking an orthonormal basis and picking an inner product that makes a given basis orthonormal are the same act.
+(d) Chapter 5 showed \( V \cong V^{*} \) by counting dimensions, with an isomorphism depending on a chosen basis and no preferred choice available (@cor-dimension-dual-space). An inner product supplies a specific map \( \Phi(\elem{w}) = \inner{\cdot}{\elem{w}} \), written without reference to any basis. The inner product is the extra data; picking an orthonormal basis and picking an inner product that makes a given basis orthonormal are the same act.
 
 (e) \( U^{0} \), the annihilator of \( U \) (@thm-annihilator-vs-orthogonal-complement).
 
@@ -238,11 +238,11 @@ U^{\perp} = \Span\bigl((1, 0, -1, 0),\ (0, 1, 0, -1)\bigr),
 \]
 of dimension \( 2 = 4 - 2 \).
 
-A functional \( \varphi(\x) = \alpha x_1 + \beta x_2 + \gamma x_3 + \delta x_4 \) lies in \( U^{0} \) exactly when it kills both spanning vectors, that is, when \( \alpha + \gamma = 0 \) and \( \beta + \delta = 0 \). So \( U^{0} = \Span(\varphi_1, \varphi_2) \) with
+A functional \( \varphi(\cvec{x}) = \alpha x_1 + \beta x_2 + \gamma x_3 + \delta x_4 \) lies in \( U^{0} \) exactly when it kills both spanning vectors, that is, when \( \alpha + \gamma = 0 \) and \( \beta + \delta = 0 \). So \( U^{0} = \Span(\varphi_1, \varphi_2) \) with
 \[
-\varphi_1(\x) = x_1 - x_3, \qquad \varphi_2(\x) = x_2 - x_4 .
+\varphi_1(\cvec{x}) = x_1 - x_3, \qquad \varphi_2(\cvec{x}) = x_2 - x_4 .
 \]
-Over \( \nR \), \( \Phi(\w)(\x) = \inner{\x}{\w} = \sum_i x_iw_i \), so \( \Phi((1,0,-1,0)) = \varphi_1 \) and \( \Phi((0,1,0,-1)) = \varphi_2 \). Since \( \Phi \) is linear over \( \nR \) and bijective, it carries the span of the two vectors onto the span of the two functionals, confirming @thm-annihilator-vs-orthogonal-complement.
+Over \( \nR \), \( \Phi(\cvec{w})(\cvec{x}) = \inner{\cvec{x}}{\cvec{w}} = \sum_i x_iw_i \), so \( \Phi((1,0,-1,0)) = \varphi_1 \) and \( \Phi((0,1,0,-1)) = \varphi_2 \). Since \( \Phi \) is linear over \( \nR \) and bijective, it carries the span of the two vectors onto the span of the two functionals, confirming @thm-annihilator-vs-orthogonal-complement.
 :::
 
 ### C. Going deeper
@@ -254,23 +254,23 @@ Let \( V \) be a finite-dimensional inner product space and let \( \varphi \in V
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \dim K^{\perp} = 1 \).
-2. Let \( \u \) span \( K^{\perp} \) with \( \norm{\u} = 1 \). Prove that \( \w = \conj{\varphi(\u)}\,\u \) satisfies \( \varphi(\v) = \inner{\v}{\w} \) for all \( \v \in V \).
+2. Let \( \elem{u} \) span \( K^{\perp} \) with \( \norm{\elem{u}} = 1 \). Prove that \( \elem{w} = \conj{\varphi(\elem{u})}\,\elem{u} \) satisfies \( \varphi(\elem{v}) = \inner{\elem{v}}{\elem{w}} \) for all \( \elem{v} \in V \).
 3. Deduce @thm-riesz-representation, including the case \( \varphi = 0 \).
 :::
 
-*Hint for (b): split \( \v \) using \( V = K \oplus K^{\perp} \).*
+*Hint for (b): split \( \elem{v} \) using \( V = K \oplus K^{\perp} \).*
 ::::
 
 ::: {.solution}
 (a) Since \( \varphi \neq 0 \), its image is a non-zero subspace of the \( 1 \)-dimensional space \( F \), so \( \im\varphi = F \) and \( \rank\varphi = 1 \). By @thm-rank-nullity, \( \dim K = \dim V - 1 \), and by @thm-orthogonal-decomposition (c), \( \dim K^{\perp} = \dim V - \dim K = 1 \).
 
-(b) By @thm-orthogonal-decomposition (a), \( V = K \oplus K^{\perp} \), so each \( \v \in V \) is \( \v = \k + c\u \) with \( \k \in K \) and \( c \in F \). Then \( \varphi(\v) = \varphi(\k) + c\varphi(\u) = c\varphi(\u) \). On the other side,
+(b) By @thm-orthogonal-decomposition (a), \( V = K \oplus K^{\perp} \), so each \( \elem{v} \in V \) is \( \elem{v} = \elem{k} + c\elem{u} \) with \( \elem{k} \in K \) and \( c \in F \). Then \( \varphi(\elem{v}) = \varphi(\elem{k}) + c\varphi(\elem{u}) = c\varphi(\elem{u}) \). On the other side,
 \[
-\inner{\v}{\w} = \inner{\k + c\u}{\conj{\varphi(\u)}\u} = \varphi(\u)\bigl(\inner{\k}{\u} + c\inner{\u}{\u}\bigr) = \varphi(\u)\,c,
+\inner{\elem{v}}{\elem{w}} = \inner{\elem{k} + c\elem{u}}{\conj{\varphi(\elem{u})}\elem{u}} = \varphi(\elem{u})\bigl(\inner{\elem{k}}{\elem{u}} + c\inner{\elem{u}}{\elem{u}}\bigr) = \varphi(\elem{u})\,c,
 \]
-using conjugate-homogeneity in the second slot (which conjugates \( \conj{\varphi(\u)} \) back to \( \varphi(\u) \)), then \( \inner{\k}{\u} = 0 \) because \( \u \in K^{\perp} \) and \( \k \in K \), and \( \inner{\u}{\u} = \norm{\u}^2 = 1 \). The two sides agree.
+using conjugate-homogeneity in the second slot (which conjugates \( \conj{\varphi(\elem{u})} \) back to \( \varphi(\elem{u}) \)), then \( \inner{\elem{k}}{\elem{u}} = 0 \) because \( \elem{u} \in K^{\perp} \) and \( \elem{k} \in K \), and \( \inner{\elem{u}}{\elem{u}} = \norm{\elem{u}}^2 = 1 \). The two sides agree.
 
-(c) If \( \varphi = 0 \), then \( \w = \0 \) represents it. If \( \varphi \neq 0 \), part (a) supplies a unit vector \( \u \) spanning the line \( K^{\perp} \) — any non-zero vector of that line divided by its norm — and part (b) supplies \( \w \). Uniqueness is unchanged: if \( \inner{\v}{\w} = \inner{\v}{\w'} \) for all \( \v \), take \( \v = \w - \w' \) to get \( \norm{\w - \w'}^2 = 0 \). Note that this proof never mentions a basis of \( V \); it uses only the orthogonal decomposition along the hyperplane \( \ker\varphi \).
+(c) If \( \varphi = 0 \), then \( \elem{w} = \elem{0} \) represents it. If \( \varphi \neq 0 \), part (a) supplies a unit vector \( \elem{u} \) spanning the line \( K^{\perp} \) — any non-zero vector of that line divided by its norm — and part (b) supplies \( \elem{w} \). Uniqueness is unchanged: if \( \inner{\elem{v}}{\elem{w}} = \inner{\elem{v}}{\elem{w}'} \) for all \( \elem{v} \), take \( \elem{v} = \elem{w} - \elem{w}' \) to get \( \norm{\elem{w} - \elem{w}'}^2 = 0 \). Note that this proof never mentions a basis of \( V \); it uses only the orthogonal decomposition along the hyperplane \( \ker\varphi \).
 :::
 
 :::: {#exr-riesz-and-duality-c2}
