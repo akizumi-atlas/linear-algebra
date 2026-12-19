@@ -45,7 +45,7 @@ It turns out that the guess is right, with no loss at all in the constant:
 ::: {#thm-gershgorin}
 [Gershgorin's Theorem]
 
-Let \( n \ge 1 \), \( \A \in M_n(\nC) \), and let \( \lambda \) be an eigenvalue of \( \A \) with eigenvector \( \x = (x_1, \dots, x_n) \). If \( k \) is an index with \( \lvert x_k\rvert = \max_j \lvert x_j\rvert \), then \( \lambda \in D_k(\A) \). Consequently:
+Let \( n \ge 1 \), \( \A \in M_n(\nC) \), and let \( \lambda \) be an eigenvalue of \( \A \) with eigenvector \( \cvec{x} = (x_1, \dots, x_n) \). If \( k \) is an index with \( \lvert x_k\rvert = \max_j \lvert x_j\rvert \), then \( \lambda \in D_k(\A) \). Consequently:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. every eigenvalue of \( \A \) lies in the union \( D_1(\A) \cup \dots \cup D_n(\A) \) of the row discs;
@@ -55,11 +55,11 @@ Let \( n \ge 1 \), \( \A \in M_n(\nC) \), and let \( \lambda \) be an eigenvalue
 :::
 
 ::: {.idea}
-We want \( \lvert\lambda - a_{kk}\rvert \) to be small for one well-chosen \( k \), so look at row \( k \) of \( \A\x = \lambda\x \) and move the diagonal term across: \( (\lambda - a_{kk})x_k = \sum_{j \ne k} a_{kj}x_j \). The triangle inequality bounds the right side by \( \sum_{j \ne k}\lvert a_{kj}\rvert\lvert x_j\rvert \), and this becomes \( r_k(\A)\lvert x_k\rvert \) exactly when every \( \lvert x_j\rvert \le \lvert x_k\rvert \). So choose \( k \) where the eigenvector is largest in modulus. Then divide by \( \lvert x_k\rvert \), which is positive because \( \x \ne \0 \).
+We want \( \lvert\lambda - a_{kk}\rvert \) to be small for one well-chosen \( k \), so look at row \( k \) of \( \A\cvec{x} = \lambda\cvec{x} \) and move the diagonal term across: \( (\lambda - a_{kk})x_k = \sum_{j \ne k} a_{kj}x_j \). The triangle inequality bounds the right side by \( \sum_{j \ne k}\lvert a_{kj}\rvert\lvert x_j\rvert \), and this becomes \( r_k(\A)\lvert x_k\rvert \) exactly when every \( \lvert x_j\rvert \le \lvert x_k\rvert \). So choose \( k \) where the eigenvector is largest in modulus. Then divide by \( \lvert x_k\rvert \), which is positive because \( \cvec{x} \ne \cvec{0} \).
 :::
 
 ::: {.proof}
-Let \( \A\x = \lambda\x \) with \( \x \ne \0 \), and let \( k \) be as in the statement; such a \( k \) exists because a finite set of real numbers has a largest element. Since \( \x \ne \0 \), some \( x_j \ne 0 \), so \( \lvert x_k\rvert > 0 \). Row \( k \) of \( \A\x = \lambda\x \) reads \( \sum_{j} a_{kj}x_j = \lambda x_k \), that is,
+Let \( \A\cvec{x} = \lambda\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \), and let \( k \) be as in the statement; such a \( k \) exists because a finite set of real numbers has a largest element. Since \( \cvec{x} \ne \cvec{0} \), some \( x_j \ne 0 \), so \( \lvert x_k\rvert > 0 \). Row \( k \) of \( \A\cvec{x} = \lambda\cvec{x} \) reads \( \sum_{j} a_{kj}x_j = \lambda x_k \), that is,
 \[
 (\lambda - a_{kk})\,x_k = \sum_{j \ne k} a_{kj}x_j .
 \]
@@ -185,7 +185,7 @@ Let \( \A \in M_n(\nC) \), let \( d_1, \dots, d_n \) be **positive** real number
 (c) Apply @thm-gershgorin (a) to \( \D^{-1}\A\D \) and use (a) and (b).
 :::
 
-Taking \( d_1 > 1 \) and the other \( d_j = 1 \) divides the first radius by \( d_1 \) and multiplies the entry \( \lvert a_{i1}\rvert \) inside every other radius by \( d_1 \). So scaling shrinks some discs at the expense of others, and the art is to shrink the disc we care about while the others can afford to grow. The same move appeared in Chapter 19 §09, where \( \D = \diag(\x) \) turned the entries of \( \B\x \) into row sums.
+Taking \( d_1 > 1 \) and the other \( d_j = 1 \) divides the first radius by \( d_1 \) and multiplies the entry \( \lvert a_{i1}\rvert \) inside every other radius by \( d_1 \). So scaling shrinks some discs at the expense of others, and the art is to shrink the disc we care about while the others can afford to grow. The same move appeared in Chapter 19 §09, where \( \D = \diag(\cvec{x}) \) turned the entries of \( \B\cvec{x} \) into row sums.
 
 ::: {#exm-gershgorin-scaling}
 [Separating a disc by scaling]
@@ -258,7 +258,7 @@ Run the proof of @thm-gershgorin at a peak index \( k \). The hypothesis \( \lve
 :::
 
 ::: {.proof}
-Let \( \A\x = \lambda\x \) with \( \x \ne \0 \), put \( m = \max_j\lvert x_j\rvert > 0 \) and \( S = \{k : \lvert x_k\rvert = m\} \), which is non-empty.
+Let \( \A\cvec{x} = \lambda\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \), put \( m = \max_j\lvert x_j\rvert > 0 \) and \( S = \{k : \lvert x_k\rvert = m\} \), which is non-empty.
 
 ::: {.claim}
 If \( k \in S \), then \( \lvert\lambda - a_{kk}\rvert = r_k(\A) \), and every \( j \ne k \) with \( a_{kj} \ne 0 \) lies in \( S \).
@@ -272,12 +272,12 @@ The two ends agree, so every inequality is an equality. The first gives \( \lver
 :::
 :::
 
-Now let \( i \) be any index and fix \( k \in S \). By @thm-irreducible-iff-strongly-connected, \( G(\A) \) has a walk \( i = i_0, i_1, \dots, i_t = k \). We show \( i_s \in S \) for \( s = t, t-1, \dots, 0 \). For \( s = t \) this is \( k \in S \). If \( i_s \in S \) with \( s \ge 1 \), then \( i_{s-1} \to i_s \) is an edge, so \( a_{i_s i_{s-1}} \ne 0 \); either \( i_{s-1} = i_s \in S \), or the Claim applied to \( i_s \) puts \( i_{s-1} \) in \( S \). Hence \( i \in S \). So \( S = \{1, \dots, n\} \): every coordinate of \( \x \) has modulus \( m \), and the Claim gives \( \lvert\lambda - a_{ii}\rvert = r_i(\A) \) for every \( i \).
+Now let \( i \) be any index and fix \( k \in S \). By @thm-irreducible-iff-strongly-connected, \( G(\A) \) has a walk \( i = i_0, i_1, \dots, i_t = k \). We show \( i_s \in S \) for \( s = t, t-1, \dots, 0 \). For \( s = t \) this is \( k \in S \). If \( i_s \in S \) with \( s \ge 1 \), then \( i_{s-1} \to i_s \) is an edge, so \( a_{i_s i_{s-1}} \ne 0 \); either \( i_{s-1} = i_s \in S \), or the Claim applied to \( i_s \) puts \( i_{s-1} \) in \( S \). Hence \( i \in S \). So \( S = \{1, \dots, n\} \): every coordinate of \( \cvec{x} \) has modulus \( m \), and the Claim gives \( \lvert\lambda - a_{ii}\rvert = r_i(\A) \) for every \( i \).
 
 For the last sentence, suppose \( \lvert\lambda - a_{ii}\rvert < r_i(\A) \) for some \( i \), and put \( \delta = r_i(\A) - \lvert\lambda - a_{ii}\rvert > 0 \). Every \( z \) with \( \lvert z - \lambda\rvert < \delta \) satisfies \( \lvert z - a_{ii}\rvert \le \lvert z - \lambda\rvert + \lvert\lambda - a_{ii}\rvert < r_i(\A) \), so it lies in \( D_i(\A) \) and in the union. Then \( \lambda \) is an interior point of the union, not a boundary point. This proves the theorem.
 :::
 
-For \( n = 1 \) the theorem is empty but true: \( r_1 = 0 \) and the only eigenvalue is \( a_{11} \). For the all-ones matrix \( \J \in M_n(\nC) \), \( n \ge 2 \), which is irreducible because every entry is non-zero, every disc is \( \lvert z - 1\rvert \le n - 1 \), and the eigenvalue \( n \), with eigenvector \( \1 \), satisfies \( \lvert n - 1\rvert = n - 1 \): it lies on all of the boundary circles at once, and its eigenvector has equal coordinates, exactly as the theorem predicts.
+For \( n = 1 \) the theorem is empty but true: \( r_1 = 0 \) and the only eigenvalue is \( a_{11} \). For the all-ones matrix \( \J \in M_n(\nC) \), \( n \ge 2 \), which is irreducible because every entry is non-zero, every disc is \( \lvert z - 1\rvert \le n - 1 \), and the eigenvalue \( n \), with eigenvector \( \cvec{1} \), satisfies \( \lvert n - 1\rvert = n - 1 \): it lies on all of the boundary circles at once, and its eigenvector has equal coordinates, exactly as the theorem predicts.
 
 The corollary is the one \( \K_n \) needed: equality in most rows is allowed, provided one row is strict and the rows are linked.
 
@@ -337,7 +337,7 @@ The picture to take away is this. The union of the discs holds the spectrum. An 
 ::::
 
 ::: {.solution}
-(a) \( r_i(\A) = \sum_{j \ne i}\lvert a_{ij}\rvert \) and \( D_i(\A) = \{z \in \nC : \lvert z - a_{ii}\rvert \le r_i(\A)\} \). If \( \A\x = \lambda\x \) with \( \x \ne \0 \) and \( \lvert x_k\rvert = \max_j\lvert x_j\rvert \), then \( \lambda \in D_k(\A) \); hence every eigenvalue lies in \( \bigcup_i D_i(\A) \), in \( \bigcup_i D_i(\A\tp) \), and in the intersection of these two unions.
+(a) \( r_i(\A) = \sum_{j \ne i}\lvert a_{ij}\rvert \) and \( D_i(\A) = \{z \in \nC : \lvert z - a_{ii}\rvert \le r_i(\A)\} \). If \( \A\cvec{x} = \lambda\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \) and \( \lvert x_k\rvert = \max_j\lvert x_j\rvert \), then \( \lambda \in D_k(\A) \); hence every eigenvalue lies in \( \bigcup_i D_i(\A) \), in \( \bigcup_i D_i(\A\tp) \), and in the intersection of these two unions.
 
 (b) False. For \( \begin{psmallmatrix} 0 & 1 \\ 4 & 0 \end{psmallmatrix} \) the eigenvalues are \( \pm 2 \) and the first disc is \( \lvert z\rvert \le 1 \).
 
@@ -347,7 +347,7 @@ The picture to take away is this. The union of the discs holds the spectrum. An 
 
 (e) False. \( \begin{psmallmatrix} 1 & 1 \\ 1 & 1 \end{psmallmatrix} \) is irreducible, with \( \lvert a_{ii}\rvert = 1 = r_i \), and singular. @cor-irreducibly-dominant-invertible needs one strict row.
 
-(f) Choose the coordinate of the eigenvector of largest modulus, and apply the triangle inequality (@thm-complex-triangle-inequality) to that row of \( \A\x = \lambda\x \).
+(f) Choose the coordinate of the eigenvector of largest modulus, and apply the triangle inequality (@thm-complex-triangle-inequality) to that row of \( \A\cvec{x} = \lambda\cvec{x} \).
 :::
 
 ### B. Practice
@@ -370,7 +370,7 @@ Determine which of the following matrices are invertible. Justify your answers, 
 
 (b) Row \( 1 \) has \( 3 = 1 + 2 \), and rows \( 2 \) and \( 3 \) have \( 3 > 2 \). Every off-diagonal entry is non-zero, so every edge \( j \to i \) with \( i \ne j \) is present in the graph, which is strongly connected, and the matrix is irreducible (@thm-irreducible-iff-strongly-connected). It is invertible by @cor-irreducibly-dominant-invertible. (Indeed its determinant is \( 18 \).)
 
-(c) Every row has \( 2 = 1 + 1 \): no row is strict, so neither corollary applies. Directly, the matrix is \( \I + \J \), and \( \J\1 = 3\cdot\1 \), while \( \J\v = \0 \) for \( \v = (1, -1, 0) \) and \( \v = (1, 0, -1) \). So the eigenvalues of \( \I + \J \) are \( 4, 1, 1 \), none zero, and the matrix is invertible, with determinant \( 4 \). The corollaries give sufficient conditions only.
+(c) Every row has \( 2 = 1 + 1 \): no row is strict, so neither corollary applies. Directly, the matrix is \( \I + \J \), and \( \J\cvec{1} = 3\cdot\cvec{1} \), while \( \J\cvec{v} = \cvec{0} \) for \( \cvec{v} = (1, -1, 0) \) and \( \cvec{v} = (1, 0, -1) \). So the eigenvalues of \( \I + \J \) are \( 4, 1, 1 \), none zero, and the matrix is invertible, with determinant \( 4 \). The corollaries give sufficient conditions only.
 
 (d) Rows \( 1 \) and \( 2 \) have equality and row \( 3 \) is strict, but the matrix is singular: its first two rows are equal. The corollary does not apply because the matrix is reducible: column \( 3 \) is zero outside row \( 3 \), so no edge leaves vertex \( 3 \), and there is no walk from \( 3 \) to \( 1 \).
 :::
@@ -427,7 +427,7 @@ so \( 7 \) is an eigenvalue. For \( d = 3 \) the first scaled disc is \( \lvert 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that a Hermitian matrix \( \A \) with \( a_{ii} > r_i(\A) \) for every \( i \) is positive definite.
 2. Prove that a Hermitian **irreducible** matrix with \( a_{ii} \ge r_i(\A) \) for every \( i \), strictly for at least one \( i \), is positive definite.
-3. Deduce that for every \( n \ge 1 \) and every real \( t \ge 0 \), the matrix \( \K_n + t\,\e_1\e_1\tp \) is positive definite.
+3. Deduce that for every \( n \ge 1 \) and every real \( t \ge 0 \), the matrix \( \K_n + t\,\cvec{e}_1\cvec{e}_1\tp \) is positive definite.
 :::
 
 *Hint for (b): apply (a)'s argument to find where the eigenvalues can be, and then use @thm-taussky.*
@@ -453,7 +453,7 @@ so \( 7 \) is an eigenvalue. For \( d = 3 \) the first scaled disc is \( \lvert 
 ::::
 
 ::: {.solution}
-(a) Take \( \A = \begin{psmallmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \end{psmallmatrix} \) from @exr-gershgorin-b1 (d): rows \( 1 \) and \( 2 \) have equality, row \( 3 \) is strict, and the first two rows are equal, so \( \A \) is singular. The eigenvector \( \x = (1, -1, \tfrac12) \) for \( 0 \) has \( \A\x = (0, 0, -1 + 1) = \0 \). Its peak set is \( S = \{1, 2\} \), and the Claim of the proof holds: the rows in \( S \) have equality and their off-diagonal non-zero entries point into \( S \). What fails is the spreading step. There is no walk from \( 3 \) to \( 1 \) in \( G(\A) \), so nothing forces \( 3 \in S \), and the strict row \( 3 \) is never reached.
+(a) Take \( \A = \begin{psmallmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \end{psmallmatrix} \) from @exr-gershgorin-b1 (d): rows \( 1 \) and \( 2 \) have equality, row \( 3 \) is strict, and the first two rows are equal, so \( \A \) is singular. The eigenvector \( \cvec{x} = (1, -1, \tfrac12) \) for \( 0 \) has \( \A\cvec{x} = (0, 0, -1 + 1) = \cvec{0} \). Its peak set is \( S = \{1, 2\} \), and the Claim of the proof holds: the rows in \( S \) have equality and their off-diagonal non-zero entries point into \( S \). What fails is the spreading step. There is no walk from \( 3 \) to \( 1 \) in \( G(\A) \), so nothing forces \( 3 \in S \), and the strict row \( 3 \) is never reached.
 
-(b) Suppose \( \x \) and \( \y \) are linearly independent eigenvectors for \( \lambda \). Since \( \y \ne \0 \), choose \( i \) with \( y_i \ne 0 \), and put \( \z = \x - (x_i/y_i)\y \). Then \( \z \ne \0 \), by independence, and \( \A\z = \lambda\z \), so \( \z \) is an eigenvector for \( \lambda \) with \( z_i = 0 \). But by @thm-taussky every eigenvector for \( \lambda \) has all coordinates of the same modulus, which is positive because the vector is non-zero. This contradiction shows \( \dim E_\lambda(\A) \le 1 \), and \( \dim E_\lambda(\A) \ge 1 \) because \( \lambda \) is an eigenvalue.
+(b) Suppose \( \cvec{x} \) and \( \cvec{y} \) are linearly independent eigenvectors for \( \lambda \). Since \( \cvec{y} \ne \cvec{0} \), choose \( i \) with \( y_i \ne 0 \), and put \( \cvec{z} = \cvec{x} - (x_i/y_i)\cvec{y} \). Then \( \cvec{z} \ne \cvec{0} \), by independence, and \( \A\cvec{z} = \lambda\cvec{z} \), so \( \cvec{z} \) is an eigenvector for \( \lambda \) with \( z_i = 0 \). But by @thm-taussky every eigenvector for \( \lambda \) has all coordinates of the same modulus, which is positive because the vector is non-zero. This contradiction shows \( \dim E_\lambda(\A) \le 1 \), and \( \dim E_\lambda(\A) \ge 1 \) because \( \lambda \) is an eigenvalue.
 :::

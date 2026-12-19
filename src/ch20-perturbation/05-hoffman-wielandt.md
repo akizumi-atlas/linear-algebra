@@ -36,7 +36,7 @@ Both matrices have the eigenvalue set \( \{0, 1\} \), so every eigenvalue of eit
 
 The proof below will produce a sum of the form \( \sum_{i,j}s_{ij}c_{ij} \), in which \( c_{ij} = \lvert\lambda_i - \mu_j\rvert^2 \) is the cost of pairing \( \lambda_i \) with \( \mu_j \), and the weights \( s_{ij} \) form a doubly stochastic matrix. Such a sum is a **fractional pairing**: every \( \lambda_i \) spreads a total weight \( 1 \) over the \( \mu_j \), and every \( \mu_j \) receives a total weight \( 1 \). A genuine pairing is the special case where each weight is \( 0 \) or \( 1 \), that is, where \( (s_{ij}) \) is a permutation matrix. The lemma says that fractional pairings never beat the best genuine one.
 
-Recall @def-doubly-stochastic: \( \S \in M_n(\nR) \) is doubly stochastic if its entries are non-negative and every row and every column adds up to \( 1 \); the set of such matrices is \( \Omega_n \). Recall also @def-permutation-matrix: \( \P_\sigma \) is the matrix whose \( j \)-th column is \( \e_{\sigma(j)} \), so its entry in position \( (\sigma(j), j) \) is \( 1 \) for each \( j \), and all its other entries are \( 0 \).
+Recall @def-doubly-stochastic: \( \S \in M_n(\nR) \) is doubly stochastic if its entries are non-negative and every row and every column adds up to \( 1 \); the set of such matrices is \( \Omega_n \). Recall also @def-permutation-matrix: \( \P_\sigma \) is the matrix whose \( j \)-th column is \( \cvec{e}_{\sigma(j)} \), so its entry in position \( (\sigma(j), j) \) is \( 1 \) for each \( j \), and all its other entries are \( 0 \).
 
 ::: {#lem-doubly-stochastic-linear-min}
 [A Fractional Pairing Is Never Cheaper]
@@ -123,7 +123,7 @@ Both are normal. Compute \( \norm{\A - \B}_F^2 \), the cost of both pairings of 
 :::
 
 ::: {.solution}
-\( \A \) is real symmetric, hence Hermitian and normal, and \( \B \) is diagonal, hence normal. The eigenvalues of \( \A \) are \( \lambda_1 = 3 \) and \( \lambda_2 = 1 \), with unit eigenvectors \( \tfrac{1}{\sqrt2}(1, 1) \) and \( \tfrac{1}{\sqrt2}(1, -1) \): indeed \( \A(1,1) = (3,3) \) and \( \A(1,-1) = (1,-1) \). Those of \( \B \) are \( \mu_1 = i \) and \( \mu_2 = 2 + i \), with eigenvectors \( \e_1, \e_2 \).
+\( \A \) is real symmetric, hence Hermitian and normal, and \( \B \) is diagonal, hence normal. The eigenvalues of \( \A \) are \( \lambda_1 = 3 \) and \( \lambda_2 = 1 \), with unit eigenvectors \( \tfrac{1}{\sqrt2}(1, 1) \) and \( \tfrac{1}{\sqrt2}(1, -1) \): indeed \( \A(1,1) = (3,3) \) and \( \A(1,-1) = (1,-1) \). Those of \( \B \) are \( \mu_1 = i \) and \( \mu_2 = 2 + i \), with eigenvectors \( \cvec{e}_1, \cvec{e}_2 \).
 
 *The distance.* \( \A - \B = \begin{psmallmatrix} 2 - i & 1 \\ 1 & -i \end{psmallmatrix} \), so
 \[
@@ -227,7 +227,7 @@ The move is an **exchange argument**: to show that an arrangement is optimal, sh
 ::: {#exm-sorted-pairing-three}
 [Three numbers, six pairings]
 
-Let \( \a = (4, 2, 1) \) and \( \b = (3, 0, -1) \), both decreasing. Compute \( \sum_i(a_i - b_{\sigma(i)})^2 \) for all six \( \sigma \in S_3 \), and find the cheapest and the dearest.
+Let \( \cvec{a} = (4, 2, 1) \) and \( \cvec{b} = (3, 0, -1) \), both decreasing. Compute \( \sum_i(a_i - b_{\sigma(i)})^2 \) for all six \( \sigma \in S_3 \), and find the cheapest and the dearest.
 :::
 
 ::: {.solution}
@@ -269,12 +269,12 @@ and @cor-hoffman-wielandt-hermitian says
 \[
 \sum_i\bigl(\lambda_i(\A) - \lambda_i(\B)\bigr)^2 \ \le\ \sum_i\lambda_i(\E)^2 .
 \]
-In both, a norm of the vector of shifts \( \vlambda(\A) - \vlambda(\B) \) is bounded by the same norm of \( \vlambda(\E) \): the \( \infty \)-norm for Weyl, the \( 2 \)-norm for Hoffman–Wielandt.
+In both, a norm of the vector of shifts \( \cvec{\lambda}(\A) - \cvec{\lambda}(\B) \) is bounded by the same norm of \( \cvec{\lambda}(\E) \): the \( \infty \)-norm for Weyl, the \( 2 \)-norm for Hoffman–Wielandt.
 
-Neither implies the other. For \( \E = t\I \) with \( t > 0 \), every eigenvalue shifts by \( t \); Weyl's bound \( t \) is exact for each shift, while Hoffman–Wielandt alone allows a single shift as large as \( \norm{\E}_F = \sqrt n\,t \). For a rank-one \( \E = t\,\x\x^{*} \) with \( \norm{\x}_2 = 1 \), \( \norm{\E}_F = \norm{\E}_2 = t \); Weyl lets **every** eigenvalue move by up to \( t \), while Hoffman–Wielandt says that the squared shifts together use up at most \( t^2 \), so if one eigenvalue moves by \( t \), none of the others moves at all.
+Neither implies the other. For \( \E = t\I \) with \( t > 0 \), every eigenvalue shifts by \( t \); Weyl's bound \( t \) is exact for each shift, while Hoffman–Wielandt alone allows a single shift as large as \( \norm{\E}_F = \sqrt n\,t \). For a rank-one \( \E = t\,\cvec{x}\cvec{x}^{*} \) with \( \norm{\cvec{x}}_2 = 1 \), \( \norm{\E}_F = \norm{\E}_2 = t \); Weyl lets **every** eigenvalue move by up to \( t \), while Hoffman–Wielandt says that the squared shifts together use up at most \( t^2 \), so if one eigenvalue moves by \( t \), none of the others moves at all.
 
 ::: {.remark}
-Lidskii's inequality contains both. Chapter 17 §07 proved \( \vlambda(\A) - \vlambda(\B) \prec \vlambda(\A - \B) \) (the remark after @thm-lidskii-inequality), and Weyl's bound follows from it there, as @cor-lidskii-special-cases (a). Chapter 21 shows that a majorization \( \x \prec \y \) gives \( \sum_i\phi(x_i) \le \sum_i\phi(y_i) \) for every convex \( \phi \); with \( \phi(t) = t^2 \) this is @cor-hoffman-wielandt-hermitian again, and Chapter 21 turns the same majorization into one bound for every unitarily invariant norm. Nothing here depends on that route; the proof above goes through Birkhoff's theorem, @thm-birkhoff.
+Lidskii's inequality contains both. Chapter 17 §07 proved \( \cvec{\lambda}(\A) - \cvec{\lambda}(\B) \prec \cvec{\lambda}(\A - \B) \) (the remark after @thm-lidskii-inequality), and Weyl's bound follows from it there, as @cor-lidskii-special-cases (a). Chapter 21 shows that a majorization \( \cvec{x} \prec \cvec{y} \) gives \( \sum_i\phi(x_i) \le \sum_i\phi(y_i) \) for every convex \( \phi \); with \( \phi(t) = t^2 \) this is @cor-hoffman-wielandt-hermitian again, and Chapter 21 turns the same majorization into one bound for every unitarily invariant norm. Nothing here depends on that route; the proof above goes through Birkhoff's theorem, @thm-birkhoff.
 :::
 
 ::: {.check}
@@ -347,11 +347,11 @@ Let
 \A = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix} , \qquad
 \B = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & -1 \end{pmatrix} .
 \]
-Compute \( \vlambda(\A) \), \( \vlambda(\B) \), \( \norm{\A - \B}_F \) and \( \norm{\A - \B}_2 \). Verify @cor-hoffman-wielandt-hermitian and @cor-weyl-perturbation for this pair. Hence say which of the two bounds is closer to the truth here.
+Compute \( \cvec{\lambda}(\A) \), \( \cvec{\lambda}(\B) \), \( \norm{\A - \B}_F \) and \( \norm{\A - \B}_2 \). Verify @cor-hoffman-wielandt-hermitian and @cor-weyl-perturbation for this pair. Hence say which of the two bounds is closer to the truth here.
 ::::
 
 ::: {.solution}
-\( \vlambda(\A) = (2, 1, 0) \). The top-left block of \( \B \) has eigenvalues \( 3 \) and \( 1 \) (with eigenvectors \( (1,1) \) and \( (1,-1) \)), and the last entry is \( -1 \), so \( \vlambda(\B) = (3, 1, -1) \). The shifts are \( \lambda_i(\B) - \lambda_i(\A) = 1, 0, -1 \).
+\( \cvec{\lambda}(\A) = (2, 1, 0) \). The top-left block of \( \B \) has eigenvalues \( 3 \) and \( 1 \) (with eigenvectors \( (1,1) \) and \( (1,-1) \)), and the last entry is \( -1 \), so \( \cvec{\lambda}(\B) = (3, 1, -1) \). The shifts are \( \lambda_i(\B) - \lambda_i(\A) = 1, 0, -1 \).
 
 \( \E = \B - \A = \begin{psmallmatrix} 0 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & -1 \end{psmallmatrix} \), so \( \norm{\E}_F^2 = 1 + 1 + 1 + 1 = 4 \) and \( \norm{\E}_F = 2 \). Its top-left block has characteristic polynomial \( x^2 - x - 1 \), with roots \( \tfrac{1 \pm \sqrt5}{2} \), and its last eigenvalue is \( -1 \). By @lem-hermitian-spectral-norm, \( \norm{\E}_2 = \tfrac{1 + \sqrt5}{2} \approx 1.618 \).
 
@@ -361,7 +361,7 @@ Hoffman–Wielandt: \( 1^2 + 0^2 + (-1)^2 = 2 \le 4 \). Weyl: each \( \lvert\tex
 :::: {#exr-hoffman-wielandt-b3}
 [B3: Sorting]
 
-Let \( \a = (5, 2, -1) \) and \( \b = (4, 3, 0) \). Compute \( \sum_i(a_i - b_{\sigma(i)})^2 \) for all six \( \sigma \in S_3 \). Hence confirm @lem-sorted-pairing, and say which pairing is the most expensive.
+Let \( \cvec{a} = (5, 2, -1) \) and \( \cvec{b} = (4, 3, 0) \). Compute \( \sum_i(a_i - b_{\sigma(i)})^2 \) for all six \( \sigma \in S_3 \). Hence confirm @lem-sorted-pairing, and say which pairing is the most expensive.
 ::::
 
 ::: {.solution}

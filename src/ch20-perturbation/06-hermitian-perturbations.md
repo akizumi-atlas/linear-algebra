@@ -2,62 +2,62 @@
 
 For Hermitian matrices, Chapter 17 already gave the basic perturbation bound: each eigenvalue moves by at most \( \norm{\E}_2 \), and no smaller constant is possible. This section asks what that bound does **not** tell us, and answers two such questions. The first is practical. A computation rarely hands us \( \E \); it hands us an approximate eigenvector, and the question is how good the eigenvalue estimate it yields is. The answer is a residual bound, and when the eigenvalue is separated from the others it improves from linear to **quadratic** in the residual; that is the Kato–Temple theorem. The second concerns small eigenvalues. An absolute bound of size \( \norm{\E}_2 \) says nothing about an eigenvalue much smaller than \( \norm{\E}_2 \), and for perturbations of the form \( \A \mapsto \S\A\S^{*} \) we prove a **relative** bound instead, Ostrowski's theorem, which is Sylvester's law of inertia made quantitative.
 
-Throughout, \( F = \nC \), matrices whose eigenvalues are ordered are Hermitian, and \( \lambda_1(\A) \ge \dots \ge \lambda_n(\A) \) are the eigenvalues of \( \A \) in decreasing order, with multiplicity. Vectors are measured in \( \norm{\cdot}_2 \), written \( \norm{\cdot} \) when no other norm is in sight, and \( \inner{\x}{\y} = \y^{*}\x \).
+Throughout, \( F = \nC \), matrices whose eigenvalues are ordered are Hermitian, and \( \lambda_1(\A) \ge \dots \ge \lambda_n(\A) \) are the eigenvalues of \( \A \) in decreasing order, with multiplicity. Vectors are measured in \( \norm{\cdot}_2 \), written \( \norm{\cdot} \) when no other norm is in sight, and \( \inner{\cvec{x}}{\cvec{y}} = \cvec{y}^{*}\cvec{x} \).
 
 ## What Weyl's bound leaves open
 
 Recall @cor-weyl-perturbation: if \( \A \) and \( \E \) are Hermitian, then \( \lvert\lambda_i(\A + \E) - \lambda_i(\A)\rvert \le \norm{\E}_2 \) for every \( i \). By @cor-hermitian-eigenvalues-well-conditioned the constant \( 1 \) cannot be lowered, since \( \E = t\I \) moves every eigenvalue by exactly \( t = \norm{\E}_2 \). As a bound on **absolute** error, for an **unknown** Hermitian perturbation of known size, there is nothing more to be said.
 
-The two assumptions in bold are where there is room. First, in practice \( \E \) is not known at all. An iterative method stops with a unit vector \( \x \) and a number \( \mu \) that it believes to be an eigenpair, and what can be measured is the **residual** \( \r = \A\x - \mu\x \). Second, an absolute error bound is only informative for eigenvalues larger than the error. For the matrix \( \diag(1, 10^{-6}) \) and a Hermitian perturbation of size \( 10^{-2} \), Weyl's bound allows the eigenvalue \( 10^{-6} \) to end up anywhere in an interval of radius \( 10^{-2} \), including negative numbers. Whether that is a fair description depends on the kind of perturbation, and for an important kind it is not.
+The two assumptions in bold are where there is room. First, in practice \( \E \) is not known at all. An iterative method stops with a unit vector \( \cvec{x} \) and a number \( \mu \) that it believes to be an eigenpair, and what can be measured is the **residual** \( \cvec{r} = \A\cvec{x} - \mu\cvec{x} \). Second, an absolute error bound is only informative for eigenvalues larger than the error. For the matrix \( \diag(1, 10^{-6}) \) and a Hermitian perturbation of size \( 10^{-2} \), Weyl's bound allows the eigenvalue \( 10^{-6} \) to end up anywhere in an interval of radius \( 10^{-2} \), including negative numbers. Whether that is a fair description depends on the kind of perturbation, and for an important kind it is not.
 
 ## Residual bounds
 
-Suppose \( \x \) is a unit vector and \( \mu \) a real number, and \( \r = \A\x - \mu\x \) is small. If \( \r = \0 \), then \( \mu \) is an eigenvalue. The next theorem says that if \( \r \) is merely small, \( \mu \) is **near** an eigenvalue, with the size of \( \r \) as the distance.
+Suppose \( \cvec{x} \) is a unit vector and \( \mu \) a real number, and \( \cvec{r} = \A\cvec{x} - \mu\cvec{x} \) is small. If \( \cvec{r} = \cvec{0} \), then \( \mu \) is an eigenvalue. The next theorem says that if \( \cvec{r} \) is merely small, \( \mu \) is **near** an eigenvalue, with the size of \( \cvec{r} \) as the distance.
 
 ::: {#thm-hermitian-residual-bound}
 [Residual Bound for Hermitian Matrices]
 
-Let \( \A \in M_n(\nC) \) be Hermitian, let \( \x \in \nC^n \) with \( \norm{\x} = 1 \), let \( \mu \in \nR \), and put \( \r = \A\x - \mu\x \). Then some eigenvalue \( \lambda \) of \( \A \) satisfies \( \lvert\lambda - \mu\rvert \le \norm{\r} \); that is, the interval \( [\mu - \norm{\r}, \mu + \norm{\r}] \) contains an eigenvalue of \( \A \).
+Let \( \A \in M_n(\nC) \) be Hermitian, let \( \cvec{x} \in \nC^n \) with \( \norm{\cvec{x}} = 1 \), let \( \mu \in \nR \), and put \( \cvec{r} = \A\cvec{x} - \mu\cvec{x} \). Then some eigenvalue \( \lambda \) of \( \A \) satisfies \( \lvert\lambda - \mu\rvert \le \norm{\cvec{r}} \); that is, the interval \( [\mu - \norm{\cvec{r}}, \mu + \norm{\cvec{r}}] \) contains an eigenvalue of \( \A \).
 :::
 
 This is the normal case of §04's @thm-residual-bound, since a Hermitian matrix is normal. We give the direct proof from the spectral theorem instead, because the expansion it uses is the one Kato–Temple needs.
 
 ::: {.proof}
-By @cor-spectral-complex-matrix there is an orthonormal basis \( (\q_1, \dots, \q_n) \) of \( \nC^n \) with \( \A\q_i = \lambda_i\q_i \), where \( \lambda_i = \lambda_i(\A) \). Write \( \x = \sum_i c_i\q_i \), with \( \sum_i\lvert c_i\rvert^2 = \norm{\x}^2 = 1 \) by @thm-orthonormal-coordinates (c). Then \( \r = \sum_i c_i(\lambda_i - \mu)\q_i \), and by the same result
+By @cor-spectral-complex-matrix there is an orthonormal basis \( (\cvec{q}_1, \dots, \cvec{q}_n) \) of \( \nC^n \) with \( \A\cvec{q}_i = \lambda_i\cvec{q}_i \), where \( \lambda_i = \lambda_i(\A) \). Write \( \cvec{x} = \sum_i c_i\cvec{q}_i \), with \( \sum_i\lvert c_i\rvert^2 = \norm{\cvec{x}}^2 = 1 \) by @thm-orthonormal-coordinates (c). Then \( \cvec{r} = \sum_i c_i(\lambda_i - \mu)\cvec{q}_i \), and by the same result
 \[
-\norm{\r}^2 = \sum_{i=1}^{n}\lvert c_i\rvert^2(\lambda_i - \mu)^2 \ \ge\ \Bigl(\min_i(\lambda_i - \mu)^2\Bigr)\sum_{i=1}^{n}\lvert c_i\rvert^2 = \min_i(\lambda_i - \mu)^2 .
+\norm{\cvec{r}}^2 = \sum_{i=1}^{n}\lvert c_i\rvert^2(\lambda_i - \mu)^2 \ \ge\ \Bigl(\min_i(\lambda_i - \mu)^2\Bigr)\sum_{i=1}^{n}\lvert c_i\rvert^2 = \min_i(\lambda_i - \mu)^2 .
 \]
-Taking square roots, \( \min_i\lvert\lambda_i - \mu\rvert \le \norm{\r} \), as claimed.
+Taking square roots, \( \min_i\lvert\lambda_i - \mu\rvert \le \norm{\cvec{r}} \), as claimed.
 :::
 
-The bound holds for every real \( \mu \), and one choice of \( \mu \) makes the residual smallest: the **Rayleigh quotient** \( R_{\A}(\x) = \x^{*}\A\x \) of @def-rayleigh-quotient, which for a unit vector needs no denominator. With that choice the residual is orthogonal to \( \x \), since
+The bound holds for every real \( \mu \), and one choice of \( \mu \) makes the residual smallest: the **Rayleigh quotient** \( R_{\A}(\cvec{x}) = \cvec{x}^{*}\A\cvec{x} \) of @def-rayleigh-quotient, which for a unit vector needs no denominator. With that choice the residual is orthogonal to \( \cvec{x} \), since
 \[
-\inner{\r}{\x} = \x^{*}\A\x - \mu\,\x^{*}\x = \mu - \mu = 0 ,
+\inner{\cvec{r}}{\cvec{x}} = \cvec{x}^{*}\A\cvec{x} - \mu\,\cvec{x}^{*}\cvec{x} = \mu - \mu = 0 ,
 \]
-and Pythagoras (@thm-pythagoras) applied to \( \A\x = \mu\x + \r \) gives
+and Pythagoras (@thm-pythagoras) applied to \( \A\cvec{x} = \mu\cvec{x} + \cvec{r} \) gives
 \[
-\norm{\r}^2 = \norm{\A\x}^2 - \mu^2 \qquad \bigl(\mu = R_{\A}(\x),\ \norm{\x} = 1\bigr) .
+\norm{\cvec{r}}^2 = \norm{\A\cvec{x}}^2 - \mu^2 \qquad \bigl(\mu = R_{\A}(\cvec{x}),\ \norm{\cvec{x}} = 1\bigr) .
 \]{#eq-rayleigh-residual}
-Exercise B3 shows that any other \( \mu \) gives a larger residual. From now on, \( \mu \) is the Rayleigh quotient and \( \varepsilon = \norm{\A\x - \mu\x} \) its residual.
+Exercise B3 shows that any other \( \mu \) gives a larger residual. From now on, \( \mu \) is the Rayleigh quotient and \( \varepsilon = \norm{\A\cvec{x} - \mu\cvec{x}} \) its residual.
 
 ::: {.check}
-Let \( \A = \diag(1, 3) \) and \( \x = \tfrac{1}{\sqrt2}(1, 1) \). Compute \( \mu = R_{\A}(\x) \), the residual \( \r \) and \( \varepsilon = \norm{\r} \). Which eigenvalues does the interval \( [\mu - \varepsilon, \mu + \varepsilon] \) contain?
+Let \( \A = \diag(1, 3) \) and \( \cvec{x} = \tfrac{1}{\sqrt2}(1, 1) \). Compute \( \mu = R_{\A}(\cvec{x}) \), the residual \( \cvec{r} \) and \( \varepsilon = \norm{\cvec{r}} \). Which eigenvalues does the interval \( [\mu - \varepsilon, \mu + \varepsilon] \) contain?
 :::
 
 ::: {.solution}
-\( \A\x = \tfrac{1}{\sqrt2}(1, 3) \), so \( \mu = \x^{*}\A\x = \tfrac12(1 + 3) = 2 \) and \( \r = \tfrac{1}{\sqrt2}(1 - 2, 3 - 2) = \tfrac{1}{\sqrt2}(-1, 1) \), with \( \varepsilon = 1 \). As a check, @eq-rayleigh-residual gives \( \norm{\A\x}^2 - \mu^2 = 5 - 4 = 1 \). The interval is \( [1, 3] \), and it contains both eigenvalues, at its two ends. The bound is attained: a vector halfway between two eigenvectors is as bad an approximation as it can be.
+\( \A\cvec{x} = \tfrac{1}{\sqrt2}(1, 3) \), so \( \mu = \cvec{x}^{*}\A\cvec{x} = \tfrac12(1 + 3) = 2 \) and \( \cvec{r} = \tfrac{1}{\sqrt2}(1 - 2, 3 - 2) = \tfrac{1}{\sqrt2}(-1, 1) \), with \( \varepsilon = 1 \). As a check, @eq-rayleigh-residual gives \( \norm{\A\cvec{x}}^2 - \mu^2 = 5 - 4 = 1 \). The interval is \( [1, 3] \), and it contains both eigenvalues, at its two ends. The bound is attained: a vector halfway between two eigenvectors is as bad an approximation as it can be.
 :::
 
 ## The Kato–Temple bound
 
-The residual bound is linear in \( \varepsilon \), and in general no better is possible: in the Quick check, \( \lvert\lambda - \mu\rvert = \varepsilon \) for both eigenvalues. But that example had \( \x \) equally far from both eigenvectors. When \( \x \) is close to one eigenvector, the Rayleigh quotient is a much better estimate than \( \varepsilon \) suggests. @exr-rayleigh-quotient-c1 of Chapter 17 found that an eigenvector error of size \( \delta \) costs only about \( \delta^2 \) in the Rayleigh quotient. The trouble is that the eigenvector error cannot be measured, while the residual can. The next theorem restates the \( \delta^2 \) phenomenon in terms of the residual, and the price is a hypothesis on how far the other eigenvalues are.
+The residual bound is linear in \( \varepsilon \), and in general no better is possible: in the Quick check, \( \lvert\lambda - \mu\rvert = \varepsilon \) for both eigenvalues. But that example had \( \cvec{x} \) equally far from both eigenvectors. When \( \cvec{x} \) is close to one eigenvector, the Rayleigh quotient is a much better estimate than \( \varepsilon \) suggests. @exr-rayleigh-quotient-c1 of Chapter 17 found that an eigenvector error of size \( \delta \) costs only about \( \delta^2 \) in the Rayleigh quotient. The trouble is that the eigenvector error cannot be measured, while the residual can. The next theorem restates the \( \delta^2 \) phenomenon in terms of the residual, and the price is a hypothesis on how far the other eigenvalues are.
 
-Here is where the gap comes in. If no eigenvalue of \( \A \) lies strictly between two real numbers \( \lambda \) and \( \beta \), then \( (t - \lambda)(t - \beta) \ge 0 \) at every eigenvalue \( t \), so the matrix \( (\A - \lambda\I)(\A - \beta\I) \) is positive semidefinite. Evaluating its quadratic form at \( \x \) gives an inequality that involves only \( \mu \), \( \varepsilon \), \( \lambda \) and \( \beta \).
+Here is where the gap comes in. If no eigenvalue of \( \A \) lies strictly between two real numbers \( \lambda \) and \( \beta \), then \( (t - \lambda)(t - \beta) \ge 0 \) at every eigenvalue \( t \), so the matrix \( (\A - \lambda\I)(\A - \beta\I) \) is positive semidefinite. Evaluating its quadratic form at \( \cvec{x} \) gives an inequality that involves only \( \mu \), \( \varepsilon \), \( \lambda \) and \( \beta \).
 
 ::: {#thm-kato-temple}
 [Kato–Temple Theorem]
 
-Let \( \A \in M_n(\nC) \) be Hermitian, let \( \x \in \nC^n \) with \( \norm{\x} = 1 \), let \( \mu = \x^{*}\A\x \), and let \( \varepsilon = \norm{\A\x - \mu\x} \).
+Let \( \A \in M_n(\nC) \) be Hermitian, let \( \cvec{x} \in \nC^n \) with \( \norm{\cvec{x}} = 1 \), let \( \mu = \cvec{x}^{*}\A\cvec{x} \), and let \( \varepsilon = \norm{\A\cvec{x} - \mu\cvec{x}} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( \beta > \mu \), and let \( \lambda < \beta \) be an eigenvalue of \( \A \) such that **no** eigenvalue of \( \A \) lies in the open interval \( (\lambda, \beta) \). Then
@@ -77,28 +77,28 @@ In particular, if \( \alpha < \mu < \beta \) and \( \lambda \) is the **only** e
 :::
 
 ::: {.idea}
-Compute the number \( \x^{*}(\A - \lambda\I)(\A - \beta\I)\x \) two ways. ① In the eigenbasis it is \( \sum_i\lvert c_i\rvert^2(\lambda_i - \lambda)(\lambda_i - \beta) \), and the gap hypothesis makes every term non-negative: each eigenvalue lies on or outside the interval between \( \lambda \) and \( \beta \). ② Expanding the product, it is \( \norm{\A\x}^2 - (\lambda + \beta)\mu + \lambda\beta \), and @eq-rayleigh-residual turns this into \( \varepsilon^2 + (\mu - \lambda)(\mu - \beta) \). So \( (\mu - \lambda)(\beta - \mu) \le \varepsilon^2 \); divide by the positive number \( \beta - \mu \). Part (b) is the same with \( \alpha \) in place of \( \beta \).
+Compute the number \( \cvec{x}^{*}(\A - \lambda\I)(\A - \beta\I)\cvec{x} \) two ways. ① In the eigenbasis it is \( \sum_i\lvert c_i\rvert^2(\lambda_i - \lambda)(\lambda_i - \beta) \), and the gap hypothesis makes every term non-negative: each eigenvalue lies on or outside the interval between \( \lambda \) and \( \beta \). ② Expanding the product, it is \( \norm{\A\cvec{x}}^2 - (\lambda + \beta)\mu + \lambda\beta \), and @eq-rayleigh-residual turns this into \( \varepsilon^2 + (\mu - \lambda)(\mu - \beta) \). So \( (\mu - \lambda)(\beta - \mu) \le \varepsilon^2 \); divide by the positive number \( \beta - \mu \). Part (b) is the same with \( \alpha \) in place of \( \beta \).
 :::
 
 ::: {.proof}
-(a) As in the proof of @thm-hermitian-residual-bound, write \( \x = \sum_i c_i\q_i \) in an orthonormal eigenbasis, \( \A\q_i = \lambda_i\q_i \), \( \sum_i\lvert c_i\rvert^2 = 1 \). Then \( (\A - \lambda\I)(\A - \beta\I)\x = \sum_i c_i(\lambda_i - \lambda)(\lambda_i - \beta)\q_i \), and by @thm-orthonormal-coordinates (b),
+(a) As in the proof of @thm-hermitian-residual-bound, write \( \cvec{x} = \sum_i c_i\cvec{q}_i \) in an orthonormal eigenbasis, \( \A\cvec{q}_i = \lambda_i\cvec{q}_i \), \( \sum_i\lvert c_i\rvert^2 = 1 \). Then \( (\A - \lambda\I)(\A - \beta\I)\cvec{x} = \sum_i c_i(\lambda_i - \lambda)(\lambda_i - \beta)\cvec{q}_i \), and by @thm-orthonormal-coordinates (b),
 \[
-\x^{*}(\A - \lambda\I)(\A - \beta\I)\x = \sum_{i=1}^{n}\lvert c_i\rvert^2(\lambda_i - \lambda)(\lambda_i - \beta) .
+\cvec{x}^{*}(\A - \lambda\I)(\A - \beta\I)\cvec{x} = \sum_{i=1}^{n}\lvert c_i\rvert^2(\lambda_i - \lambda)(\lambda_i - \beta) .
 \]
 Each eigenvalue \( \lambda_i \) satisfies \( \lambda_i \le \lambda \) or \( \lambda_i \ge \beta \), because none lies in \( (\lambda, \beta) \). In the first case both factors are \( \le 0 \), in the second both are \( \ge 0 \), since \( \lambda < \beta \). So every term is \( \ge 0 \), and the left-hand side is \( \ge 0 \).
 
-On the other hand, expanding the product and using \( \x^{*}\x = 1 \), \( \x^{*}\A\x = \mu \) and \( \x^{*}\A^2\x = (\A\x)^{*}(\A\x) = \norm{\A\x}^2 \), where \( \A^{*} = \A \),
+On the other hand, expanding the product and using \( \cvec{x}^{*}\cvec{x} = 1 \), \( \cvec{x}^{*}\A\cvec{x} = \mu \) and \( \cvec{x}^{*}\A^2\cvec{x} = (\A\cvec{x})^{*}(\A\cvec{x}) = \norm{\A\cvec{x}}^2 \), where \( \A^{*} = \A \),
 \[
 \begin{aligned}
-\x^{*}(\A - \lambda\I)(\A - \beta\I)\x
-&= \norm{\A\x}^2 - (\lambda + \beta)\mu + \lambda\beta \\
+\cvec{x}^{*}(\A - \lambda\I)(\A - \beta\I)\cvec{x}
+&= \norm{\A\cvec{x}}^2 - (\lambda + \beta)\mu + \lambda\beta \\
 &= \varepsilon^2 + \mu^2 - (\lambda + \beta)\mu + \lambda\beta \\
 &= \varepsilon^2 + (\mu - \lambda)(\mu - \beta) ,
 \end{aligned}
 \]
 where the second line is @eq-rayleigh-residual. Hence \( \varepsilon^2 + (\mu - \lambda)(\mu - \beta) \ge 0 \), that is, \( (\mu - \lambda)(\beta - \mu) \le \varepsilon^2 \). Since \( \beta - \mu > 0 \), dividing gives \( \mu - \lambda \le \varepsilon^2/(\beta - \mu) \), which is (a).
 
-(b) Apply (a) to \( -\A \), the unit vector \( \x \), the eigenvalue \( -\lambda \) and the number \( -\alpha \). The Rayleigh quotient of \( -\A \) at \( \x \) is \( -\mu \), its residual is \( -(\A\x - \mu\x) \), of the same norm \( \varepsilon \), and \( -\alpha > -\mu \). The eigenvalues of \( -\A \) are the negatives of those of \( \A \), so \( -\lambda < -\alpha \) and none lies in \( (-\lambda, -\alpha) \). Part (a) gives \( -\lambda \ge -\mu - \varepsilon^2/(-\alpha + \mu) \), which is (b).
+(b) Apply (a) to \( -\A \), the unit vector \( \cvec{x} \), the eigenvalue \( -\lambda \) and the number \( -\alpha \). The Rayleigh quotient of \( -\A \) at \( \cvec{x} \) is \( -\mu \), its residual is \( -(\A\cvec{x} - \mu\cvec{x}) \), of the same norm \( \varepsilon \), and \( -\alpha > -\mu \). The eigenvalues of \( -\A \) are the negatives of those of \( \A \), so \( -\lambda < -\alpha \) and none lies in \( (-\lambda, -\alpha) \). Part (a) gives \( -\lambda \ge -\mu - \varepsilon^2/(-\alpha + \mu) \), which is (b).
 
 The final statement follows: if \( \lambda \) is the only eigenvalue in \( (\alpha, \beta) \), then no eigenvalue lies in \( (\lambda, \beta) \) or in \( (\alpha, \lambda) \), so (a) and (b) both apply. This proves the theorem.
 :::
@@ -112,18 +112,18 @@ The theorem needs a number \( \alpha \) or \( \beta \) that is known to lie beyo
 
 Let
 \[
-\A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix} , \qquad \x = \tfrac{1}{\sqrt3}(1, 1, 1) .
+\A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix} , \qquad \cvec{x} = \tfrac{1}{\sqrt3}(1, 1, 1) .
 \]
-Estimate \( \lambda_1(\A) \) from \( \x \): compute \( \mu \) and \( \varepsilon \), the interval given by @thm-hermitian-residual-bound, and the interval given by @thm-kato-temple, using only information that can be read off \( \A \) without computing its eigenvalues. Compare with the true value \( \lambda_1(\A) = 2 + \sqrt2 \).
+Estimate \( \lambda_1(\A) \) from \( \cvec{x} \): compute \( \mu \) and \( \varepsilon \), the interval given by @thm-hermitian-residual-bound, and the interval given by @thm-kato-temple, using only information that can be read off \( \A \) without computing its eigenvalues. Compare with the true value \( \lambda_1(\A) = 2 + \sqrt2 \).
 :::
 
 ::: {.solution}
-*Rayleigh quotient and residual.* \( \A(1, 1, 1) = (3, 4, 3) \), so \( \A\x = \tfrac{1}{\sqrt3}(3, 4, 3) \) and
+*Rayleigh quotient and residual.* \( \A(1, 1, 1) = (3, 4, 3) \), so \( \A\cvec{x} = \tfrac{1}{\sqrt3}(3, 4, 3) \) and
 \[
-\mu = \x^{*}\A\x = \tfrac13(3 + 4 + 3) = \tfrac{10}{3} , \qquad
-\norm{\A\x}^2 = \tfrac13(9 + 16 + 9) = \tfrac{34}{3} .
+\mu = \cvec{x}^{*}\A\cvec{x} = \tfrac13(3 + 4 + 3) = \tfrac{10}{3} , \qquad
+\norm{\A\cvec{x}}^2 = \tfrac13(9 + 16 + 9) = \tfrac{34}{3} .
 \]
-By @eq-rayleigh-residual, \( \varepsilon^2 = \tfrac{34}{3} - \tfrac{100}{9} = \tfrac{2}{9} \), so \( \varepsilon = \tfrac{\sqrt2}{3} \approx 0.471 \). Directly: \( \r = \tfrac{1}{\sqrt3}\bigl(3 - \tfrac{10}{3}, 4 - \tfrac{10}{3}, 3 - \tfrac{10}{3}\bigr) = \tfrac{1}{3\sqrt3}(-1, 2, -1) \), of squared norm \( \tfrac{6}{27} = \tfrac29 \).
+By @eq-rayleigh-residual, \( \varepsilon^2 = \tfrac{34}{3} - \tfrac{100}{9} = \tfrac{2}{9} \), so \( \varepsilon = \tfrac{\sqrt2}{3} \approx 0.471 \). Directly: \( \cvec{r} = \tfrac{1}{\sqrt3}\bigl(3 - \tfrac{10}{3}, 4 - \tfrac{10}{3}, 3 - \tfrac{10}{3}\bigr) = \tfrac{1}{3\sqrt3}(-1, 2, -1) \), of squared norm \( \tfrac{6}{27} = \tfrac29 \).
 
 *Residual bound.* Some eigenvalue lies in \( [\tfrac{10}{3} - 0.471, \tfrac{10}{3} + 0.471] \approx [2.862, 3.805] \).
 
@@ -136,15 +136,15 @@ So \( \tfrac{10}{3} \le \lambda_1(\A) \le \tfrac72 \), an interval of width \( \
 *Check.* The true value is \( 2 + \sqrt2 \approx 3.414 \), which lies in both intervals; the other eigenvalues are \( 2 \) and \( 2 - \sqrt2 \). The actual error of the Rayleigh quotient is \( 2 + \sqrt2 - \tfrac{10}{3} \approx 0.081 \), about a sixth of \( \varepsilon \).
 :::
 
-Kato–Temple cannot be improved in general: for \( \A = \diag(\lambda_1, \lambda_2) \) with \( \lambda_1 > \lambda_2 \), and \( \alpha = \lambda_2 \) the other eigenvalue, the upper bound in (b) is an **equality** at every real unit \( \x \) that is not an eigenvector for \( \lambda_2 \) (Exercise C3). At such an eigenvector the hypothesis \( \alpha < \mu \) fails, since there \( \mu = \lambda_2 \).
+Kato–Temple cannot be improved in general: for \( \A = \diag(\lambda_1, \lambda_2) \) with \( \lambda_1 > \lambda_2 \), and \( \alpha = \lambda_2 \) the other eigenvalue, the upper bound in (b) is an **equality** at every real unit \( \cvec{x} \) that is not an eigenvector for \( \lambda_2 \) (Exercise C3). At such an eigenvector the hypothesis \( \alpha < \mu \) fails, since there \( \mu = \lambda_2 \).
 
 ::: {.warning}
-**The gap hypothesis is not decoration.** Take \( \A = \diag(1, 0) \) and \( \x = \tfrac{1}{\sqrt2}(1, 1) \), so \( \mu = \tfrac12 \) and \( \r = \tfrac{1}{\sqrt2}(\tfrac12, -\tfrac12) \), \( \varepsilon^2 = \tfrac14 \). With \( \lambda = 1 \) and \( \alpha = 0 \), part (b) gives \( 1 \le \tfrac12 + \tfrac{1/4}{1/2} = 1 \), true with equality. With \( \alpha = -\tfrac12 \) instead, the eigenvalue \( 0 \) lies in \( (\alpha, \lambda) \), the hypothesis fails, and the formula would claim \( 1 \le \tfrac12 + \tfrac{1/4}{1} = \tfrac34 \), which is false. A number \( \alpha \) chosen too far from \( \mu \), past an unseen eigenvalue, gives a bound that is simply wrong.
+**The gap hypothesis is not decoration.** Take \( \A = \diag(1, 0) \) and \( \cvec{x} = \tfrac{1}{\sqrt2}(1, 1) \), so \( \mu = \tfrac12 \) and \( \cvec{r} = \tfrac{1}{\sqrt2}(\tfrac12, -\tfrac12) \), \( \varepsilon^2 = \tfrac14 \). With \( \lambda = 1 \) and \( \alpha = 0 \), part (b) gives \( 1 \le \tfrac12 + \tfrac{1/4}{1/2} = 1 \), true with equality. With \( \alpha = -\tfrac12 \) instead, the eigenvalue \( 0 \) lies in \( (\alpha, \lambda) \), the hypothesis fails, and the formula would claim \( 1 \le \tfrac12 + \tfrac{1/4}{1} = \tfrac34 \), which is false. A number \( \alpha \) chosen too far from \( \mu \), past an unseen eigenvalue, gives a bound that is simply wrong.
 :::
 
 ## Relative perturbations and congruence
 
-Now the second question: small eigenvalues. Weyl's bound is absolute, and an absolute bound is useless for an eigenvalue smaller than itself. Some perturbations deserve better. In a change of variables \( \x = \S^{*}\y \) with \( \S \) invertible, the quadratic form \( \x^{*}\A\x \) becomes \( \y^{*}(\S\A\S^{*})\y \); the matrix undergoes a **congruence**, as in Chapter 14 and in Chapter 17 §10. When \( \S \) is close to \( \I \), for instance when it comes from a slightly inaccurate elimination step or from rounding in a factor, \( \S\A\S^{*} \) is a perturbation of \( \A \), but a very structured one. Its effect on the eigenvalues is **multiplicative**.
+Now the second question: small eigenvalues. Weyl's bound is absolute, and an absolute bound is useless for an eigenvalue smaller than itself. Some perturbations deserve better. In a change of variables \( \cvec{x} = \S^{*}\cvec{y} \) with \( \S \) invertible, the quadratic form \( \cvec{x}^{*}\A\cvec{x} \) becomes \( \cvec{y}^{*}(\S\A\S^{*})\cvec{y} \); the matrix undergoes a **congruence**, as in Chapter 14 and in Chapter 17 §10. When \( \S \) is close to \( \I \), for instance when it comes from a slightly inaccurate elimination step or from rounding in a factor, \( \S\A\S^{*} \) is a perturbation of \( \A \), but a very structured one. Its effect on the eigenvalues is **multiplicative**.
 
 Two facts are known already. By @thm-inertia-second-proof (b), applied with \( \P = \S^{*} \), a congruence preserves the numbers of positive, negative and zero eigenvalues; it cannot change a sign. And by Chapter 14 §05's warning, it can still move eigenvalues a long way: with \( \P = \diag(2, 3) \), \( \P\tp\diag(1, -1)\P = \diag(4, -9) \). Ostrowski's theorem measures how far.
 
@@ -173,7 +173,7 @@ In particular \( \theta_k > 0 \), and
 :::
 
 ::: {.proof}
-For \( \x \ne \0 \), \( \x^{*}\S\S^{*}\x = \norm{\S^{*}\x}^2 > 0 \), because \( \S^{*} \) is invertible. So \( \S\S^{*} \), which is Hermitian, is positive definite, and its eigenvalues are positive by @thm-pd-characterizations; write \( m = \lambda_n(\S\S^{*}) > 0 \) and \( M = \lambda_1(\S\S^{*}) \).
+For \( \cvec{x} \ne \cvec{0} \), \( \cvec{x}^{*}\S\S^{*}\cvec{x} = \norm{\S^{*}\cvec{x}}^2 > 0 \), because \( \S^{*} \) is invertible. So \( \S\S^{*} \), which is Hermitian, is positive definite, and its eigenvalues are positive by @thm-pd-characterizations; write \( m = \lambda_n(\S\S^{*}) > 0 \) and \( M = \lambda_1(\S\S^{*}) \).
 
 Fix \( k \) and put \( \mu = \lambda_k(\A) \). The eigenvalues of the Hermitian matrix \( \A - \mu\I \) are \( \lambda_i(\A) - \mu \), in the same decreasing order. Those with \( i \ge k \) are \( \le 0 \), so at most \( k - 1 \) of them are positive; those with \( i \le k \) are \( \ge 0 \), so at least \( k \) are non-negative. In the notation of @def-inertia-triple, \( n_+(\A - \mu\I) \le k - 1 \) and \( n_+(\A - \mu\I) + n_0(\A - \mu\I) \ge k \). Put \( \Y = \S(\A - \mu\I)\S^{*} \). This is \( \P^{*}(\A - \mu\I)\P \) with \( \P = \S^{*} \) invertible, so by @thm-inertia-second-proof (b), \( \Y \) is Hermitian with the same inertia triple. Hence \( \Y \) has at most \( k - 1 \) positive eigenvalues, so \( \lambda_k(\Y) \le 0 \); and at least \( k \) non-negative ones, so \( \lambda_k(\Y) \ge 0 \). Thus \( \lambda_k(\Y) = 0 \).
 
@@ -186,7 +186,7 @@ and \( \lambda_k(\Y) = 0 \). If \( \mu \ge 0 \), multiplying by \( \mu \) keeps 
 For the last inequality, \( \lvert\lambda_k(\S\A\S^{*}) - \lambda_k(\A)\rvert = \lvert\theta_k - 1\rvert\,\lvert\mu\rvert \), and \( \theta_k - 1 \) lies in \( [m - 1, M - 1] \). The numbers \( m - 1 \) and \( M - 1 \) are the smallest and largest eigenvalues of the Hermitian matrix \( \S\S^{*} - \I \), so by @lem-hermitian-spectral-norm both have absolute value at most \( \norm{\S\S^{*} - \I}_2 \), and so does everything between them. This proves the theorem.
 :::
 
-This is a quantitative Sylvester's law of inertia. Sylvester's law says that a congruence cannot change the sign of an eigenvalue; Ostrowski's theorem says that it multiplies the \( k \)-th eigenvalue by a factor \( \theta_k \) that is always positive and always between the extreme eigenvalues of \( \S\S^{*} \). These are \( \lambda_1(\S\S^{*}) = \max_{\norm{\y} = 1}\norm{\S^{*}\y}^2 \) and \( \lambda_n(\S\S^{*}) = \min_{\norm{\y} = 1}\norm{\S^{*}\y}^2 \), by @prp-rayleigh-basic, since \( \y^{*}\S\S^{*}\y = \norm{\S^{*}\y}^2 \): the most and the least that the change of variables stretches a vector, squared. When \( \S \) is close to a unitary matrix, both are close to \( 1 \), and **every** eigenvalue, however small, keeps most of its significant digits.
+This is a quantitative Sylvester's law of inertia. Sylvester's law says that a congruence cannot change the sign of an eigenvalue; Ostrowski's theorem says that it multiplies the \( k \)-th eigenvalue by a factor \( \theta_k \) that is always positive and always between the extreme eigenvalues of \( \S\S^{*} \). These are \( \lambda_1(\S\S^{*}) = \max_{\norm{\cvec{y}} = 1}\norm{\S^{*}\cvec{y}}^2 \) and \( \lambda_n(\S\S^{*}) = \min_{\norm{\cvec{y}} = 1}\norm{\S^{*}\cvec{y}}^2 \), by @prp-rayleigh-basic, since \( \cvec{y}^{*}\S\S^{*}\cvec{y} = \norm{\S^{*}\cvec{y}}^2 \): the most and the least that the change of variables stretches a vector, squared. When \( \S \) is close to a unitary matrix, both are close to \( 1 \), and **every** eigenvalue, however small, keeps most of its significant digits.
 
 ::: {.check}
 Chapter 14 §05's warning used \( \A = \diag(1, -1) \) and \( \P = \diag(2, 3) \), with \( \P\tp\A\P = \diag(4, -9) \). Take \( \S = \P\tp = \P \). Find \( \theta_1 \), \( \theta_2 \) and the interval \( [\lambda_n(\S\S^{*}), \lambda_1(\S\S^{*})] \). Can the interval in @thm-ostrowski-relative be shortened?
@@ -228,7 +228,7 @@ the eigenvalue is positive and known to within about \( 1\% \).
 :::
 
 ::: {.warning}
-**Weyl's bound is sharp and still useless for small eigenvalues.** It is the best possible bound on **absolute** error for **arbitrary** Hermitian \( \E \) of a given norm, and for exactly that reason it cannot distinguish an eigenvalue of size \( 10^{-6} \) from \( 0 \) once \( \norm{\E}_2 \ge 10^{-6} \). A general Hermitian \( \E \) really can destroy a small eigenvalue: \( \E = -10^{-6}\e_2\e_2\tp \) sends the eigenvalue \( 10^{-6} \) of \( \diag(1, 10^{-6}) \) to \( 0 \). Relative accuracy needs a structured perturbation, such as a congruence \( \S\A\S^{*} \) with \( \S \) near \( \I \).
+**Weyl's bound is sharp and still useless for small eigenvalues.** It is the best possible bound on **absolute** error for **arbitrary** Hermitian \( \E \) of a given norm, and for exactly that reason it cannot distinguish an eigenvalue of size \( 10^{-6} \) from \( 0 \) once \( \norm{\E}_2 \ge 10^{-6} \). A general Hermitian \( \E \) really can destroy a small eigenvalue: \( \E = -10^{-6}\cvec{e}_2\cvec{e}_2\tp \) sends the eigenvalue \( 10^{-6} \) of \( \diag(1, 10^{-6}) \) to \( 0 \). Relative accuracy needs a structured perturbation, such as a congruence \( \S\A\S^{*} \) with \( \S \) near \( \I \).
 :::
 
 ## Exercises
@@ -240,23 +240,23 @@ the eigenvalue is positive and known to within about \( 1\% \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. State the Kato–Temple theorem, with its hypotheses.
-2. True or false: for Hermitian \( \A \), a unit vector \( \x \) and real \( \mu \), the eigenvalue of \( \A \) **closest** to \( \mu \) is within \( \norm{\A\x - \mu\x} \) of \( \mu \). Justify your answer.
+2. True or false: for Hermitian \( \A \), a unit vector \( \cvec{x} \) and real \( \mu \), the eigenvalue of \( \A \) **closest** to \( \mu \) is within \( \norm{\A\cvec{x} - \mu\cvec{x}} \) of \( \mu \). Justify your answer.
 3. True or false: for Hermitian \( \A \) and invertible \( \S \), \( \lambda_k(\S\A\S^{*}) \) and \( \lambda_k(\A) \) have the same sign for every \( k \). Justify your answer.
-4. Which of the three bounds of this section need information that is not contained in \( \A \), \( \x \) and \( \mu \)? What information?
+4. Which of the three bounds of this section need information that is not contained in \( \A \), \( \cvec{x} \) and \( \mu \)? What information?
 5. Why can the constant \( 1 \) in @cor-weyl-perturbation not be lowered, and why does that not contradict Ostrowski's theorem?
 :::
 ::::
 
 ::: {.solution}
-(a) Let \( \A \) be Hermitian, \( \x \) a unit vector, \( \mu = \x^{*}\A\x \), \( \varepsilon = \norm{\A\x - \mu\x} \). If \( \beta > \mu \) and \( \lambda < \beta \) is an eigenvalue with no eigenvalue in \( (\lambda, \beta) \), then \( \lambda \ge \mu - \varepsilon^2/(\beta - \mu) \). If \( \alpha < \mu \) and \( \lambda > \alpha \) is an eigenvalue with no eigenvalue in \( (\alpha, \lambda) \), then \( \lambda \le \mu + \varepsilon^2/(\mu - \alpha) \).
+(a) Let \( \A \) be Hermitian, \( \cvec{x} \) a unit vector, \( \mu = \cvec{x}^{*}\A\cvec{x} \), \( \varepsilon = \norm{\A\cvec{x} - \mu\cvec{x}} \). If \( \beta > \mu \) and \( \lambda < \beta \) is an eigenvalue with no eigenvalue in \( (\lambda, \beta) \), then \( \lambda \ge \mu - \varepsilon^2/(\beta - \mu) \). If \( \alpha < \mu \) and \( \lambda > \alpha \) is an eigenvalue with no eigenvalue in \( (\alpha, \lambda) \), then \( \lambda \le \mu + \varepsilon^2/(\mu - \alpha) \).
 
-(b) True. @thm-hermitian-residual-bound gives some eigenvalue within \( \norm{\A\x - \mu\x} \) of \( \mu \), and the closest one is at least as close.
+(b) True. @thm-hermitian-residual-bound gives some eigenvalue within \( \norm{\A\cvec{x} - \mu\cvec{x}} \) of \( \mu \), and the closest one is at least as close.
 
 (c) True. By @thm-ostrowski-relative, \( \lambda_k(\S\A\S^{*}) = \theta_k\lambda_k(\A) \) with \( \theta_k > 0 \); a positive multiple has the same sign, and \( 0 \) goes to \( 0 \).
 
 (d) The residual bound needs nothing more. Kato–Temple needs a number \( \alpha \) or \( \beta \) beyond the neighboring eigenvalue, that is, a lower bound on the gap; in @exm-kato-temple-tridiagonal it came from interlacing. Ostrowski's theorem is not about an approximate eigenvector, but it needs \( \S \), or at least the extreme eigenvalues of \( \S\S^{*} \).
 
-(e) \( \E = t\I \) moves every eigenvalue by exactly \( t = \norm{\E}_2 \). Ostrowski's theorem is about the perturbations \( \S\A\S^{*} - \A \), which form a special class; \( \A + t\I \) is not of the form \( \S\A\S^{*} \) in general (for \( \A = \0 \) it never is, when \( t \ne 0 \)). A better bound for a smaller class contradicts nothing.
+(e) \( \E = t\I \) moves every eigenvalue by exactly \( t = \norm{\E}_2 \). Ostrowski's theorem is about the perturbations \( \S\A\S^{*} - \A \), which form a special class; \( \A + t\I \) is not of the form \( \S\A\S^{*} \) in general (for \( \A = \O \) it never is, when \( t \ne 0 \)). A better bound for a smaller class contradicts nothing.
 :::
 
 ### B. Practice
@@ -264,10 +264,10 @@ the eigenvalue is positive and known to within about \( 1\% \).
 :::: {#exr-hermitian-perturbations-b1}
 [B1: Three bounds for one estimate]
 
-Let \( \A = \begin{psmallmatrix} 5 & 2 \\ 2 & 2 \end{psmallmatrix} \) and \( \x = \tfrac{1}{\sqrt{10}}(3, 1) \).
+Let \( \A = \begin{psmallmatrix} 5 & 2 \\ 2 & 2 \end{psmallmatrix} \) and \( \cvec{x} = \tfrac{1}{\sqrt{10}}(3, 1) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Compute \( \mu = \x^{*}\A\x \) and \( \varepsilon = \norm{\A\x - \mu\x} \), and the interval given by @thm-hermitian-residual-bound.
+1. Compute \( \mu = \cvec{x}^{*}\A\cvec{x} \) and \( \varepsilon = \norm{\A\cvec{x} - \mu\cvec{x}} \), and the interval given by @thm-hermitian-residual-bound.
 2. Using @thm-cauchy-interlacing to bound \( \lambda_2(\A) \), apply @thm-kato-temple to bracket \( \lambda_1(\A) \).
 3. Find the eigenvalues of \( \A \) exactly. Hence compare the actual error of \( \mu \) with \( \varepsilon \) and with the Kato–Temple bound.
 :::
@@ -304,19 +304,19 @@ Then \( \theta_1 = \lambda_1(\S\A\S^{*})/\lambda_1(\A) = \sqrt2/2 \approx 0.707 
 :::: {#exr-hermitian-perturbations-b3}
 [B3: The Rayleigh quotient minimizes the residual]
 
-Let \( \A \) be Hermitian and \( \x \) a unit vector, with \( \rho = \x^{*}\A\x \). Prove that for every real \( \nu \),
+Let \( \A \) be Hermitian and \( \cvec{x} \) a unit vector, with \( \rho = \cvec{x}^{*}\A\cvec{x} \). Prove that for every real \( \nu \),
 \[
-\norm{\A\x - \nu\x}^2 = \norm{\A\x - \rho\x}^2 + (\nu - \rho)^2 .
+\norm{\A\cvec{x} - \nu\cvec{x}}^2 = \norm{\A\cvec{x} - \rho\cvec{x}}^2 + (\nu - \rho)^2 .
 \]
 Hence deduce that among all real \( \nu \), the residual bound of @thm-hermitian-residual-bound is sharpest at \( \nu = \rho \).
 ::::
 
 ::: {.solution}
-Write \( \A\x - \nu\x = (\A\x - \rho\x) + (\rho - \nu)\x \). The first vector is orthogonal to \( \x \), since \( \inner{\A\x - \rho\x}{\x} = \x^{*}\A\x - \rho = 0 \). By @thm-pythagoras,
+Write \( \A\cvec{x} - \nu\cvec{x} = (\A\cvec{x} - \rho\cvec{x}) + (\rho - \nu)\cvec{x} \). The first vector is orthogonal to \( \cvec{x} \), since \( \inner{\A\cvec{x} - \rho\cvec{x}}{\cvec{x}} = \cvec{x}^{*}\A\cvec{x} - \rho = 0 \). By @thm-pythagoras,
 \[
-\norm{\A\x - \nu\x}^2 = \norm{\A\x - \rho\x}^2 + (\rho - \nu)^2\norm{\x}^2 = \norm{\A\x - \rho\x}^2 + (\nu - \rho)^2 .
+\norm{\A\cvec{x} - \nu\cvec{x}}^2 = \norm{\A\cvec{x} - \rho\cvec{x}}^2 + (\rho - \nu)^2\norm{\cvec{x}}^2 = \norm{\A\cvec{x} - \rho\cvec{x}}^2 + (\nu - \rho)^2 .
 \]
-Hence \( \norm{\A\x - \nu\x} \ge \norm{\A\x - \rho\x} \), with equality only for \( \nu = \rho \). The interval \( [\nu - \norm{\A\x - \nu\x}, \nu + \norm{\A\x - \nu\x}] \) of @thm-hermitian-residual-bound therefore has its smallest radius at \( \nu = \rho \).
+Hence \( \norm{\A\cvec{x} - \nu\cvec{x}} \ge \norm{\A\cvec{x} - \rho\cvec{x}} \), with equality only for \( \nu = \rho \). The interval \( [\nu - \norm{\A\cvec{x} - \nu\cvec{x}}, \nu + \norm{\A\cvec{x} - \nu\cvec{x}}] \) of @thm-hermitian-residual-bound therefore has its smallest radius at \( \nu = \rho \).
 :::
 
 ### C. Going deeper
@@ -324,20 +324,20 @@ Hence \( \norm{\A\x - \nu\x} \ge \norm{\A\x - \rho\x} \), with equality only for
 :::: {#exr-hermitian-perturbations-c1}
 [C1: A residual that guarantees an eigenvalue]
 
-Let \( \A \) be Hermitian, \( \x \) a unit vector, \( \mu = \x^{*}\A\x \) and \( \varepsilon = \norm{\A\x - \mu\x} \).
+Let \( \A \) be Hermitian, \( \cvec{x} \) a unit vector, \( \mu = \cvec{x}^{*}\A\cvec{x} \) and \( \varepsilon = \norm{\A\cvec{x} - \mu\cvec{x}} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( \alpha < \mu < \beta \). Prove that if \( \varepsilon^2 < (\mu - \alpha)(\beta - \mu) \), then \( \A \) has an eigenvalue in \( (\alpha, \beta) \).
 2. Deduce that \( \A \) has an eigenvalue in \( [\mu - \varepsilon, \mu + \varepsilon] \), which is @thm-hermitian-residual-bound again, for this choice of \( \mu \).
 :::
 
-*Hint for (a): if there is none, consider \( \x^{*}(\A - \alpha\I)(\A - \beta\I)\x \).*
+*Hint for (a): if there is none, consider \( \cvec{x}^{*}(\A - \alpha\I)(\A - \beta\I)\cvec{x} \).*
 ::::
 
 ::: {.solution}
 (a) Suppose no eigenvalue lies in \( (\alpha, \beta) \). Then every eigenvalue \( t \) satisfies \( t \le \alpha \) or \( t \ge \beta \), so \( (t - \alpha)(t - \beta) \ge 0 \). As in the proof of @thm-kato-temple, with \( \alpha \) in place of \( \lambda \),
 \[
-0 \ \le\ \x^{*}(\A - \alpha\I)(\A - \beta\I)\x = \varepsilon^2 + (\mu - \alpha)(\mu - \beta) ,
+0 \ \le\ \cvec{x}^{*}(\A - \alpha\I)(\A - \beta\I)\cvec{x} = \varepsilon^2 + (\mu - \alpha)(\mu - \beta) ,
 \]
 so \( \varepsilon^2 \ge (\mu - \alpha)(\beta - \mu) \), contradicting the hypothesis. Hence some eigenvalue lies in \( (\alpha, \beta) \).
 
@@ -360,11 +360,11 @@ for every \( k \), whenever \( \S \) is invertible.
 ::::
 
 ::: {.solution}
-(a) First, \( \norm{\F^{*}}_2 \le \norm{\F}_2 \): for every \( \x \), by @thm-cauchy-schwarz and @thm-operator-norm-properties (a),
+(a) First, \( \norm{\F^{*}}_2 \le \norm{\F}_2 \): for every \( \cvec{x} \), by @thm-cauchy-schwarz and @thm-operator-norm-properties (a),
 \[
-\norm{\F^{*}\x}^2 = \inner{\F\F^{*}\x}{\x} \le \norm{\F\F^{*}\x}\,\norm{\x} \le \norm{\F}_2\norm{\F^{*}\x}\,\norm{\x} ,
+\norm{\F^{*}\cvec{x}}^2 = \inner{\F\F^{*}\cvec{x}}{\cvec{x}} \le \norm{\F\F^{*}\cvec{x}}\,\norm{\cvec{x}} \le \norm{\F}_2\norm{\F^{*}\cvec{x}}\,\norm{\cvec{x}} ,
 \]
-so \( \norm{\F^{*}\x} \le \norm{\F}_2\norm{\x} \) (trivially if \( \F^{*}\x = \0 \)), and the reverse inequality follows by applying this to \( \F^{*} \), since \( (\F^{*})^{*} = \F \). Now \( \S\S^{*} - \I = \F + \F^{*} + \F\F^{*} \), so by the triangle inequality for \( \norm{\cdot}_2 \), which is a norm by @thm-operator-norm-properties (b), and by part (d) of the same theorem,
+so \( \norm{\F^{*}\cvec{x}} \le \norm{\F}_2\norm{\cvec{x}} \) (trivially if \( \F^{*}\cvec{x} = \cvec{0} \)), and the reverse inequality follows by applying this to \( \F^{*} \), since \( (\F^{*})^{*} = \F \). Now \( \S\S^{*} - \I = \F + \F^{*} + \F\F^{*} \), so by the triangle inequality for \( \norm{\cdot}_2 \), which is a norm by @thm-operator-norm-properties (b), and by part (d) of the same theorem,
 \[
 \norm{\S\S^{*} - \I}_2 \le \norm{\F}_2 + \norm{\F^{*}}_2 + \norm{\F}_2\norm{\F^{*}}_2 = 2\norm{\F}_2 + \norm{\F}_2^2 .
 \]
@@ -376,10 +376,10 @@ The last inequality of @thm-ostrowski-relative then gives the claim.
 :::: {#exr-hermitian-perturbations-c3}
 [C3: Kato–Temple is sharp]
 
-Let \( \lambda_1 > \lambda_2 \) be real, \( \A = \diag(\lambda_1, \lambda_2) \), and \( \x = (\cos\phi, \sin\phi) \) with \( 0 < \phi < \pi/2 \).
+Let \( \lambda_1 > \lambda_2 \) be real, \( \A = \diag(\lambda_1, \lambda_2) \), and \( \cvec{x} = (\cos\phi, \sin\phi) \) with \( 0 < \phi < \pi/2 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Compute \( \mu = \x^{*}\A\x \) and show that \( \varepsilon^2 = (\lambda_1 - \lambda_2)^2\cos^2\phi\,\sin^2\phi \).
+1. Compute \( \mu = \cvec{x}^{*}\A\cvec{x} \) and show that \( \varepsilon^2 = (\lambda_1 - \lambda_2)^2\cos^2\phi\,\sin^2\phi \).
 2. Show that @thm-kato-temple (b), with \( \lambda = \lambda_1 \) and \( \alpha = \lambda_2 \), holds with **equality**. Hence the constant in the Kato–Temple bound cannot be improved.
 :::
 ::::
@@ -387,7 +387,7 @@ Let \( \lambda_1 > \lambda_2 \) be real, \( \A = \diag(\lambda_1, \lambda_2) \),
 ::: {.solution}
 Write \( c = \cos\phi \), \( s = \sin\phi \) and \( d = \lambda_1 - \lambda_2 > 0 \).
 
-(a) \( \A\x = (\lambda_1c, \lambda_2s) \), so \( \mu = \lambda_1c^2 + \lambda_2s^2 \). Using \( c^2 + s^2 = 1 \), \( \lambda_1 - \mu = ds^2 \) and \( \lambda_2 - \mu = -dc^2 \). The residual is \( \A\x - \mu\x = \bigl((\lambda_1 - \mu)c, (\lambda_2 - \mu)s\bigr) = (ds^2c, -dc^2s) \), so
+(a) \( \A\cvec{x} = (\lambda_1c, \lambda_2s) \), so \( \mu = \lambda_1c^2 + \lambda_2s^2 \). Using \( c^2 + s^2 = 1 \), \( \lambda_1 - \mu = ds^2 \) and \( \lambda_2 - \mu = -dc^2 \). The residual is \( \A\cvec{x} - \mu\cvec{x} = \bigl((\lambda_1 - \mu)c, (\lambda_2 - \mu)s\bigr) = (ds^2c, -dc^2s) \), so
 \[
 \varepsilon^2 = d^2s^4c^2 + d^2c^4s^2 = d^2c^2s^2(s^2 + c^2) = d^2c^2s^2 .
 \]
