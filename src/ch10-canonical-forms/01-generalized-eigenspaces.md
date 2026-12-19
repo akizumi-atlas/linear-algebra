@@ -121,7 +121,7 @@ Can \( \ker N \subsetneq \ker N^2 = \ker N^3 \) happen? Can \( \ker N = \ker N^2
 :::
 
 ::: {.solution}
-The first can: for \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( F^2 \) we have \( \ker \N = \Span(\cvec{e}_1) \) and \( \ker \N^2 = F^2 = \ker \N^3 \), since \( \N^2 = 0 \). Here \( s = 2 \).
+The first can: for \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( F^2 \) we have \( \ker \N = \Span(\cvec{e}_1) \) and \( \ker \N^2 = F^2 = \ker \N^3 \), since \( \N^2 = \O \). Here \( s = 2 \).
 
 The second cannot, by @thm-kernel-chain-stabilizes (b) with \( m = 1 \): equality at one step forces equality at every later step. This is why the theorem says the strict inclusions come **first** and the equalities **after**; the chain never resumes growing.
 :::
@@ -257,7 +257,7 @@ The chain of kernels has dimensions \( 0, 2, 3 \) so far. Since \( \ker \N^2 \su
 
 *The decomposition.* \( \nQ^4 = G_2(\A) \oplus G_5(\A) \), of dimensions \( 3 + 1 = 4 \), and the sum is direct because \( (0, 1, -1, 1) \notin G_2(\A) \): its first and last coordinates are \( 0 \ne 1 \).
 
-*The minimal polynomial.* The stabilization indices are \( s_1 = 2 \) at \( \lambda = 2 \) and \( s_2 = 1 \) at \( \lambda = 5 \), and part (d) of the theorem identifies these indices as the exponents in \( m_{\A} \), so \( m_{\A} = (x - 2)^2(x - 5) \). Consistently, \( (\A - 2\I)(\A - 5\I) \ne 0 \): the two factors are coprime, so the kernel of the product is \( \ker(\A - 2\I) \oplus \ker(\A - 5\I) \) (@thm-kernel-splitting (a)), of dimension \( 2 + 1 = 3 < 4 \).
+*The minimal polynomial.* The stabilization indices are \( s_1 = 2 \) at \( \lambda = 2 \) and \( s_2 = 1 \) at \( \lambda = 5 \), and part (d) of the theorem identifies these indices as the exponents in \( m_{\A} \), so \( m_{\A} = (x - 2)^2(x - 5) \). Consistently, \( (\A - 2\I)(\A - 5\I) \ne \O \): the two factors are coprime, so the kernel of the product is \( \ker(\A - 2\I) \oplus \ker(\A - 5\I) \) (@thm-kernel-splitting (a)), of dimension \( 2 + 1 = 3 < 4 \).
 
 *A basis adapted to the splitting.* Take \( \cB = \big(\cvec{e}_2,\ \cvec{e}_3,\ \cvec{e}_1 + \cvec{e}_4,\ (0, 1, -1, 1)\big) \), a basis of \( G_2 \) followed by one of \( G_5 \). By part (e), \( \mtx{T_{\A}}{\cB}{\cB} \) is block diagonal with a \( 3 \times 3 \) block and the \( 1 \times 1 \) block \( (5) \).
 :::
@@ -315,7 +315,7 @@ For each operator, find all generalized eigenspaces, and compare each with the c
 ::::
 
 ::: {.solution}
-(a) \( p_{\A_1} = (x - 3)^2 \), so \( 3 \) is the only eigenvalue, and \( G_\lambda = \{\cvec{0}\} \) for \( \lambda \ne 3 \) (@cor-generalized-eigenspace-is-kernel (c)). Since \( (\A_1 - 3\I)^2 = 0 \), \( G_3(\A_1) = \nQ^2 \), while \( E_3(\A_1) = \ker\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \Span(\cvec{e}_1) \) is a line.
+(a) \( p_{\A_1} = (x - 3)^2 \), so \( 3 \) is the only eigenvalue, and \( G_\lambda = \{\cvec{0}\} \) for \( \lambda \ne 3 \) (@cor-generalized-eigenspace-is-kernel (c)). Since \( (\A_1 - 3\I)^2 = \O \), \( G_3(\A_1) = \nQ^2 \), while \( E_3(\A_1) = \ker\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \Span(\cvec{e}_1) \) is a line.
 
 (b) From \( m_{\A_2} = (x - 1)^2(x - 2) \) and @thm-generalized-eigenspace-decomposition (a), \( G_1 = \ker(\A_2 - \I)^2 \) and \( G_2 = \ker(\A_2 - 2\I) \). Chapter 9 computed these: \( G_1 = \Span((-1, 1, 0), (0, 0, 1)) \), the plane \( x + y = 0 \), and \( G_2 = \Span((0, -1, 1)) \). The eigenspace \( E_1(\A_2) = \Span((-1, 1, 0)) \) is a line strictly inside \( G_1 \), while \( E_2(\A_2) = G_2 \) because \( s_2 = 1 \). All other \( G_\lambda \) are \( \{\cvec{0}\} \).
 

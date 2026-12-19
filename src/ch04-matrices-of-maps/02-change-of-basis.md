@@ -281,7 +281,7 @@ Let \( \A, \B \in M_n(F) \) with \( \B = \P^{-1}\A\P \) for an invertible \( \P 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \rank \A = \rank \B \).
 2. \( \A \) is invertible if and only if \( \B \) is invertible.
-3. For every polynomial \( p \in F[x] \), \( p(\B) = \P^{-1}p(\A)\P \). In particular, \( p(\A) = 0 \) if and only if \( p(\B) = 0 \); for example, \( \A^2 = 0 \) if and only if \( \B^2 = 0 \).
+3. For every polynomial \( p \in F[x] \), \( p(\B) = \P^{-1}p(\A)\P \). In particular, \( p(\A) = \O \) if and only if \( p(\B) = \O \); for example, \( \A^2 = \O \) if and only if \( \B^2 = \O \).
 :::
 :::
 
@@ -294,7 +294,7 @@ Let \( \A, \B \in M_n(F) \) with \( \B = \P^{-1}\A\P \) for an invertible \( \P 
 \[
 p(\B) = \sum_{k=0}^{d} c_k\B^k = \sum_{k=0}^{d} c_k\P^{-1}\A^k\P = \P^{-1}\Big(\sum_{k=0}^{d} c_k\A^k\Big)\P = \P^{-1}p(\A)\P .
 \]
-If \( p(\A) = 0 \), then \( p(\B) = \P^{-1}0\P = 0 \). Conversely, \( \A = \P\B\P^{-1} \) is of the same form with \( \P^{-1} \) in place of \( \P \), so \( p(\B) = 0 \) implies \( p(\A) = 0 \).
+If \( p(\A) = \O \), then \( p(\B) = \P^{-1}\O\P = \O \). Conversely, \( \A = \P\B\P^{-1} \) is of the same form with \( \P^{-1} \) in place of \( \P \), so \( p(\B) = \O \) implies \( p(\A) = \O \).
 :::
 
 For example, \( \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} \) and \( \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix} \) are **not** similar, because their traces are \( 4 \) and \( 3 \). And \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) is not similar to the zero matrix, because their ranks are \( 1 \) and \( 0 \) (or because the zero matrix is similar only to itself).
@@ -302,7 +302,7 @@ For example, \( \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} \) and \( \begin{pm
 It is tempting to turn this around and decide similarity by comparing a list of invariants. That fails.
 
 ::: {.warning}
-**Shared invariants do not imply similarity.** Let \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \). Then \( \I_2 \) and \( \J \) have the same trace \( 2 \), the same rank \( 2 \), both are invertible, and both satisfy \( (\X - \I_2)^2 = 0 \). But they are **not** similar: for every invertible \( \P \), \( \P^{-1}\I_2\P = \I_2 \ne \J \). A sharper invariant does separate them: combining (a) and (c) of @prp-similarity-invariants, similar matrices \( \A \) and \( \B \) have \( \rank p(\A) = \rank p(\B) \) for every polynomial \( p \), and \( \rank(\I_2 - \I_2) = 0 \) while \( \rank(\J - \I_2) = 1 \). Which invariants suffice in general is the question Chapter 10 answers.
+**Shared invariants do not imply similarity.** Let \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \). Then \( \I_2 \) and \( \J \) have the same trace \( 2 \), the same rank \( 2 \), both are invertible, and both satisfy \( (\X - \I_2)^2 = \O \). But they are **not** similar: for every invertible \( \P \), \( \P^{-1}\I_2\P = \I_2 \ne \J \). A sharper invariant does separate them: combining (a) and (c) of @prp-similarity-invariants, similar matrices \( \A \) and \( \B \) have \( \rank p(\A) = \rank p(\B) \) for every polynomial \( p \), and \( \rank(\I_2 - \I_2) = 0 \) while \( \rank(\J - \I_2) = 1 \). Which invariants suffice in general is the question Chapter 10 answers.
 :::
 
 ::: {.check}
@@ -494,13 +494,13 @@ Let \( \A, \B \in M_n(F) \).
 ::: {.solution}
 (a) Since \( \A \) is invertible, \( \A^{-1}(\A\B)\A = (\A^{-1}\A)(\B\A) = \B\A \) by associativity. With \( \P = \A \) this is \( \B\A = \P^{-1}(\A\B)\P \), so \( \A\B \sim \B\A \).
 
-(b) Take \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Then \( \A\B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), of rank \( 1 \), and \( \B\A = 0 \), of rank \( 0 \). By @prp-similarity-invariants (a), \( \A\B \not\sim \B\A \). Both traces are \( 0 \), in agreement with @thm-trace-properties; the trace simply cannot detect the difference.
+(b) Take \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Then \( \A\B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), of rank \( 1 \), and \( \B\A = \O \), of rank \( 0 \). By @prp-similarity-invariants (a), \( \A\B \not\sim \B\A \). Both traces are \( 0 \), in agreement with @thm-trace-properties; the trace simply cannot detect the difference.
 :::
 
 ::: {#exr-change-of-basis-c3}
 [C3: Every non-zero \( 2 \times 2 \) matrix with square zero]
 
-Let \( \N \in M_2(F) \) with \( \N \ne 0 \) and \( \N^2 = 0 \), and let \( T \colon F^2 \to F^2 \), \( T\cvec{x} = \N\cvec{x} \).
+Let \( \N \in M_2(F) \) with \( \N \ne \O \) and \( \N^2 = \O \), and let \( T \colon F^2 \to F^2 \), \( T\cvec{x} = \N\cvec{x} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Explain why there is \( \cvec{v} \in F^2 \) with \( \N\cvec{v} \ne \cvec{0} \), and show that \( \cB = (\N\cvec{v}, \cvec{v}) \) is a basis of \( F^2 \).
@@ -510,9 +510,9 @@ Let \( \N \in M_2(F) \) with \( \N \ne 0 \) and \( \N^2 = 0 \), and let \( T \co
 :::
 
 ::: {.solution}
-(a) Since \( \N \ne 0 \), some column \( \N\cvec{e}_j \) is non-zero (@thm-matrix-times-vector-columns); take \( \cvec{v} = \cvec{e}_j \). Let \( a\N\cvec{v} + b\cvec{v} = \cvec{0} \). Multiplying by \( \N \) and using \( \N^2 = 0 \) gives \( b\N\cvec{v} = \cvec{0} \), so \( b = 0 \) because \( \N\cvec{v} \ne \cvec{0} \) (@thm-zero-product). Then \( a\N\cvec{v} = \cvec{0} \) forces \( a = 0 \) for the same reason. So \( \cB \) is linearly independent of length \( 2 = \dim F^2 \), hence a basis by @thm-right-size-basis.
+(a) Since \( \N \ne \O \), some column \( \N\cvec{e}_j \) is non-zero (@thm-matrix-times-vector-columns); take \( \cvec{v} = \cvec{e}_j \). Let \( a\N\cvec{v} + b\cvec{v} = \cvec{0} \). Multiplying by \( \N \) and using \( \N^2 = \O \) gives \( b\N\cvec{v} = \cvec{0} \), so \( b = 0 \) because \( \N\cvec{v} \ne \cvec{0} \) (@thm-zero-product). Then \( a\N\cvec{v} = \cvec{0} \) forces \( a = 0 \) for the same reason. So \( \cB \) is linearly independent of length \( 2 = \dim F^2 \), hence a basis by @thm-right-size-basis.
 
 (b) \( T(\N\cvec{v}) = \N^2\cvec{v} = \cvec{0} \) and \( T\cvec{v} = \N\cvec{v} = 1 \cdot \N\cvec{v} + 0 \cdot \cvec{v} \). The columns of \( \mtx{T}{\cB}{\cB} \) are therefore \( (0, 0) \) and \( (1, 0) \), so \( \mtx{T}{\cB}{\cB} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Also \( \mtx{T}{\cE}{\cE} = \N \). By @thm-similar-iff-same-operator (a), \( \N \sim \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \).
 
-(c) Let \( \N = \begin{pmatrix} 2 & -4 \\ 1 & -2 \end{pmatrix} \). Then \( \N^2 = \begin{pmatrix} 4 - 4 & -8 + 8 \\ 2 - 2 & -4 + 4 \end{pmatrix} = 0 \) and \( \N \ne 0 \). Take \( \cvec{v} = \cvec{e}_1 \), so \( \N\cvec{v} = (2, 1) \), and \( \cB = ((2, 1), (1, 0)) \). By @thm-change-of-basis-maps, \( \P = \mtx{\id}{\cB}{\cE} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix} \) satisfies \( \P^{-1}\N\P = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Check: \( \P^{-1} = \begin{pmatrix} 0 & 1 \\ 1 & -2 \end{pmatrix} \) by @thm-two-by-two-inverse (here \( ad - bc = -1 \)), \( \N\P = \begin{pmatrix} 0 & 2 \\ 0 & 1 \end{pmatrix} \), and \( \P^{-1}\N\P = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \).
+(c) Let \( \N = \begin{pmatrix} 2 & -4 \\ 1 & -2 \end{pmatrix} \). Then \( \N^2 = \begin{pmatrix} 4 - 4 & -8 + 8 \\ 2 - 2 & -4 + 4 \end{pmatrix} = \O \) and \( \N \ne \O \). Take \( \cvec{v} = \cvec{e}_1 \), so \( \N\cvec{v} = (2, 1) \), and \( \cB = ((2, 1), (1, 0)) \). By @thm-change-of-basis-maps, \( \P = \mtx{\id}{\cB}{\cE} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix} \) satisfies \( \P^{-1}\N\P = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). Check: \( \P^{-1} = \begin{pmatrix} 0 & 1 \\ 1 & -2 \end{pmatrix} \) by @thm-two-by-two-inverse (here \( ad - bc = -1 \)), \( \N\P = \begin{pmatrix} 0 & 2 \\ 0 & 1 \end{pmatrix} \), and \( \P^{-1}\N\P = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \).
 :::

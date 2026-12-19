@@ -433,7 +433,7 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \), and \( k \ge 1 \).
 ::: {.solution}
 (a) Let \( \A = \P \D \P^{-1} \), \( \D = \diag(d_1, \dots, d_n) \). By @thm-powers-diagonalizable, \( p(\A) = \P\,\diag(p(d_1), \dots, p(d_n))\,\P^{-1} \), so \( p(\A) \) is similar to a diagonal matrix, that is, diagonalizable. By @thm-charpoly-similarity-invariant, \( p_{p(\A)} = \prod_i (x - p(d_i)) \), so by @thm-eigenvalue-characterizations every eigenvalue of \( p(\A) \) is some \( p(d_i) \). As in @exr-diagonalization-c1 (b), each \( d_i \) is an eigenvalue of \( \A \).
 
-(b) Let \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( p = x^2 \). Then \( \A \) is not diagonalizable: \( p_{\A} = x^2 \) gives \( a(0) = 2 \), while \( \rank \A = 1 \) gives \( g(0) = 1 \) (@thm-diagonalization (e)). But \( p(\A) = \A^2 = 0 \) is diagonal.
+(b) Let \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( p = x^2 \). Then \( \A \) is not diagonalizable: \( p_{\A} = x^2 \) gives \( a(0) = 2 \), while \( \rank \A = 1 \) gives \( g(0) = 1 \) (@thm-diagonalization (e)). But \( p(\A) = \A^2 = \O \) is diagonal.
 :::
 
 :::: {#exr-diagonalization-c3}

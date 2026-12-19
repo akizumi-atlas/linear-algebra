@@ -94,7 +94,7 @@ In finite dimension, the direct sum \( V = \im P \oplus \ker P \) hands us a bas
 
 Let \( V \) be finite-dimensional and \( P \in \Lin{V} \) a projection with \( \rank P = r \). Let \( (\elem{u}_1, \dots, \elem{u}_r) \) be a basis of \( \im P \) and \( (\elem{w}_1, \dots, \elem{w}_s) \) a basis of \( \ker P \). Then \( \cB = (\elem{u}_1, \dots, \elem{u}_r, \elem{w}_1, \dots, \elem{w}_s) \) is a basis of \( V \), and
 \[
-\mtx{P}{\cB}{\cB} = \begin{pmatrix} \I_r & 0 \\ 0 & 0 \end{pmatrix} = \diag(1, \dots, 1, 0, \dots, 0),
+\mtx{P}{\cB}{\cB} = \begin{pmatrix} \I_r & \O \\ \O & \O \end{pmatrix} = \diag(1, \dots, 1, 0, \dots, 0),
 \]
 with \( r \) ones.
 :::
@@ -384,7 +384,7 @@ Let \( n \ge 1 \), and let \( \varphi \colon M_n(F) \to F \) be linear with \( \
 ::: {.solution}
 Recall that \( \E_{ij}\E_{kl} \) is \( \E_{il} \) if \( j = k \) and \( 0 \) otherwise, by @def-matrix-multiplication.
 
-(a) Let \( i \ne k \). Then \( \E_{ik} = \E_{ii}\E_{ik} \) and \( \E_{ik}\E_{ii} = 0 \), because \( k \ne i \). By the hypothesis and linearity, \( \varphi(\E_{ik}) = \varphi(\E_{ii}\E_{ik}) = \varphi(\E_{ik}\E_{ii}) = \varphi(0) = 0 \).
+(a) Let \( i \ne k \). Then \( \E_{ik} = \E_{ii}\E_{ik} \) and \( \E_{ik}\E_{ii} = \O \), because \( k \ne i \). By the hypothesis and linearity, \( \varphi(\E_{ik}) = \varphi(\E_{ii}\E_{ik}) = \varphi(\E_{ik}\E_{ii}) = \varphi(\O) = 0 \).
 
 (b) \( \E_{ii} = \E_{ij}\E_{ji} \) and \( \E_{jj} = \E_{ji}\E_{ij} \). Hence \( \varphi(\E_{ii}) = \varphi(\E_{ij}\E_{ji}) = \varphi(\E_{ji}\E_{ij}) = \varphi(\E_{jj}) \).
 

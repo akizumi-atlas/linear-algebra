@@ -321,9 +321,9 @@ T(p) = (q' - q'' + q''') + (q - q' + q'') = q .
 \]
 So \( \im T = \nR[x]_{\le 2} \), with basis \( (1, x, x^2) \), and \( T \) is surjective.
 
-(b) *Kernel.* \( S(\A) = 0 \) exactly when \( \A\tp = \A \). A matrix \( \begin{pmatrix} a & b \\ c & d \end{pmatrix} \) is symmetric exactly when \( b = c \), that is, when it equals \( a\E_{11} + d\E_{22} + b(\E_{12} + \E_{21}) \). These three matrices are independent (compare entries), so \( (\E_{11}, \E_{22}, \E_{12} + \E_{21}) \) is a basis of \( \ker S \). \( S \) is not injective.
+(b) *Kernel.* \( S(\A) = \O \) exactly when \( \A\tp = \A \). A matrix \( \begin{pmatrix} a & b \\ c & d \end{pmatrix} \) is symmetric exactly when \( b = c \), that is, when it equals \( a\E_{11} + d\E_{22} + b(\E_{12} + \E_{21}) \). These three matrices are independent (compare entries), so \( (\E_{11}, \E_{22}, \E_{12} + \E_{21}) \) is a basis of \( \ker S \). \( S \) is not injective.
 
-*Image.* By @thm-image-spanned-by-basis-images with the basis \( (\E_{11}, \E_{12}, \E_{21}, \E_{22}) \), \( \im S \) is spanned by \( S(\E_{11}) = 0 \), \( S(\E_{12}) = \E_{12} - \E_{21} \), \( S(\E_{21}) = \E_{21} - \E_{12} \) and \( S(\E_{22}) = 0 \). So \( \im S = \Span(\E_{12} - \E_{21}) \), with basis \( (\E_{12} - \E_{21}) \), the skew-symmetric matrices. Since \( \I_2 \notin \im S \), \( S \) is not surjective.
+*Image.* By @thm-image-spanned-by-basis-images with the basis \( (\E_{11}, \E_{12}, \E_{21}, \E_{22}) \), \( \im S \) is spanned by \( S(\E_{11}) = \O \), \( S(\E_{12}) = \E_{12} - \E_{21} \), \( S(\E_{21}) = \E_{21} - \E_{12} \) and \( S(\E_{22}) = \O \). So \( \im S = \Span(\E_{12} - \E_{21}) \), with basis \( (\E_{12} - \E_{21}) \), the skew-symmetric matrices. Since \( \I_2 \notin \im S \), \( S \) is not surjective.
 :::
 
 ### C. Going deeper

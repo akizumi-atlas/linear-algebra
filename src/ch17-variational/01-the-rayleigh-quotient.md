@@ -6,7 +6,7 @@ Chapter 13 used the number \( \inner{\A\cvec{x}}{\cvec{x}} \) as a *test*: posit
 
 ## From a test to an object
 
-Look at what @lem-extreme-eigenvalues-quadratic-form actually says. For a unit vector \( \cvec{x} \), the number \( \inner{\A\cvec{x}}{\cvec{x}} \) lies between \( \lambda_n(\A) \) and \( \lambda_1(\A) \), and it reaches both ends. The restriction to unit vectors is a nuisance: doubling \( \cvec{x} \) quadruples \( \inner{\A\cvec{x}}{\cvec{x}} \), so for \( \A \ne 0 \) the raw quantity has no bounded range at all and every statement about it must carry the clause "for \( \norm{\cvec{x}} = 1 \)" along. Dividing by \( \norm{\cvec{x}}^2 \) removes the nuisance permanently, and the resulting expression occurs often enough in what follows to deserve a name of its own.
+Look at what @lem-extreme-eigenvalues-quadratic-form actually says. For a unit vector \( \cvec{x} \), the number \( \inner{\A\cvec{x}}{\cvec{x}} \) lies between \( \lambda_n(\A) \) and \( \lambda_1(\A) \), and it reaches both ends. The restriction to unit vectors is a nuisance: doubling \( \cvec{x} \) quadruples \( \inner{\A\cvec{x}}{\cvec{x}} \), so for \( \A \ne \O \) the raw quantity has no bounded range at all and every statement about it must carry the clause "for \( \norm{\cvec{x}} = 1 \)" along. Dividing by \( \norm{\cvec{x}}^2 \) removes the nuisance permanently, and the resulting expression occurs often enough in what follows to deserve a name of its own.
 
 *The Rayleigh quotient measures how much a Hermitian matrix stretches a vector along its own direction, on a scale where the vector's length has been divided out.*
 
@@ -523,5 +523,5 @@ so that \( \M = \A + \B \) with \( \A^{*} = \A \) and \( \B^{*} = -\B \).
 \]
 both functions are identically \( 0 \), since \( \inner{\M_2\cvec{x}}{\cvec{x}} = -x_2x_1 + x_1x_2 = 0 \), yet \( \M_1 \ne \M_2 \). This is @exr-self-adjoint-operators-c3 in matrix language.
 
-(c) Yes, over \( \nC \) it does force \( \M = 0 \). This is @thm-complex-zero-test, and the reason the complex theory is the cleaner one: a complex quadratic form determines its matrix, so nothing is invisible. Concretely, (a) gives \( \A = 0 \), and applying the hypothesis to \( i\M \) — or expanding \( \inner{\M(\cvec{x} + \cvec{y})}{\cvec{x}+\cvec{y}} \) and \( \inner{\M(\cvec{x}+i\cvec{y})}{\cvec{x}+i\cvec{y}} \) — kills \( \B \) as well. The real \( 2 \times 2 \) matrix \( \M_2 \) of (b) shows that the same statement over \( \nR \) is false, so this is genuinely a fact about the field.
+(c) Yes, over \( \nC \) it does force \( \M = \O \). This is @thm-complex-zero-test, and the reason the complex theory is the cleaner one: a complex quadratic form determines its matrix, so nothing is invisible. Concretely, (a) gives \( \A = \O \), and applying the hypothesis to \( i\M \) — or expanding \( \inner{\M(\cvec{x} + \cvec{y})}{\cvec{x}+\cvec{y}} \) and \( \inner{\M(\cvec{x}+i\cvec{y})}{\cvec{x}+i\cvec{y}} \) — kills \( \B \) as well. The real \( 2 \times 2 \) matrix \( \M_2 \) of (b) shows that the same statement over \( \nR \) is false, so this is genuinely a fact about the field.
 :::

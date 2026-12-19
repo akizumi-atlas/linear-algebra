@@ -137,7 +137,7 @@ which exists by @lem-operator-norm-attained. When the vector norm is \( \norm{\c
 
 Clause by clause: the maximum is over **unit** vectors only, so a matrix that stretches one long vector enormously is not thereby given a large norm — what counts is the *factor*. The norm on the source and the norm on the target may be different, and then \( \norm{\A} \) depends on both; the notation hides that, which is why the vector norm must always be named. And the word **induced** is doing real work: not every matrix norm arises this way, as the end of this section shows.
 
-Three equivalent descriptions are worth having at once. For \( \A \ne 0 \),
+Three equivalent descriptions are worth having at once. For \( \A \ne \O \),
 
 \[
 \norm{\A}
@@ -178,7 +178,7 @@ Everything is the definition plus homogeneity. The one move worth naming is in (
 ::: {.proof}
 (a) For \( \cvec{x} = \cvec{0} \) both sides are \( 0 \). For \( \cvec{x} \ne \cvec{0} \), the vector \( \cvec{u} = \cvec{x}/\norm{\cvec{x}} \) satisfies \( \norm{\cvec{u}} = 1 \), so \( \norm{\A\cvec{u}} \le \norm{\A} \) by @def-operator-norm; multiplying by \( \norm{\cvec{x}} \) and using homogeneity gives \( \norm{\A\cvec{x}} \le \norm{\A}\norm{\cvec{x}} \). If \( K \) is any constant with \( \norm{\A\cvec{x}} \le K\norm{\cvec{x}} \) for all \( \cvec{x} \), then taking a unit \( \cvec{x}_0 \) at which the maximum is attained (@lem-operator-norm-attained) gives \( \norm{\A} = \norm{\A\cvec{x}_0} \le K \).
 
-(b) Each value is a maximum of non-negative numbers, so \( \norm{\A} \ge 0 \). If \( \norm{\A} = 0 \) then \( \A\cvec{u} = \cvec{0} \) for every unit \( \cvec{u} \), hence \( \A\cvec{x} = \cvec{0} \) for every \( \cvec{x} \) by (a), hence \( \A = 0 \). For a scalar \( c \), \( \norm{c\A} = \max_{\norm{\cvec{x}}=1}\lvert c\rvert\norm{\A\cvec{x}} = \lvert c\rvert\norm{\A} \). For subadditivity, let \( \cvec{x} \) be a unit vector; then \( \norm{(\A + \B)\cvec{x}} \le \norm{\A\cvec{x}} + \norm{\B\cvec{x}} \le \norm{\A} + \norm{\B} \), and taking the maximum over \( \cvec{x} \) gives \( \norm{\A + \B} \le \norm{\A} + \norm{\B} \).
+(b) Each value is a maximum of non-negative numbers, so \( \norm{\A} \ge 0 \). If \( \norm{\A} = 0 \) then \( \A\cvec{u} = \cvec{0} \) for every unit \( \cvec{u} \), hence \( \A\cvec{x} = \cvec{0} \) for every \( \cvec{x} \) by (a), hence \( \A = \O \). For a scalar \( c \), \( \norm{c\A} = \max_{\norm{\cvec{x}}=1}\lvert c\rvert\norm{\A\cvec{x}} = \lvert c\rvert\norm{\A} \). For subadditivity, let \( \cvec{x} \) be a unit vector; then \( \norm{(\A + \B)\cvec{x}} \le \norm{\A\cvec{x}} + \norm{\B\cvec{x}} \le \norm{\A} + \norm{\B} \), and taking the maximum over \( \cvec{x} \) gives \( \norm{\A + \B} \le \norm{\A} + \norm{\B} \).
 
 (c) \( \norm{\I_n\cvec{x}} = \norm{\cvec{x}} = 1 \) for every unit \( \cvec{x} \), so the maximum is \( 1 \).
 
@@ -364,7 +364,7 @@ Where this leaves us: we have a supply of matrix norms (@def-matrix-norm), among
 
 (d) Incorrect. The Frobenius norm is a matrix norm, and \( \norm{\I_n}_F = \sqrt n \ne 1 \) for \( n \ge 2 \), whereas every operator norm has \( \norm{\I_n} = 1 \) by @thm-operator-norm-properties (c).
 
-(e) Incorrect; only \( \le \) holds, by @thm-operator-norm-properties (d). Take \( \A = \begin{psmallmatrix} 0 & 1 \\ 0 & 0 \end{psmallmatrix} \), for which \( \norm{\A}_2 = 1 \) but \( \A^2 = 0 \), so \( \norm{\A^2}_2 = 0 \).
+(e) Incorrect; only \( \le \) holds, by @thm-operator-norm-properties (d). Take \( \A = \begin{psmallmatrix} 0 & 1 \\ 0 & 0 \end{psmallmatrix} \), for which \( \norm{\A}_2 = 1 \) but \( \A^2 = \O \), so \( \norm{\A^2}_2 = 0 \).
 :::
 
 ### B. Practice

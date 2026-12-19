@@ -139,7 +139,7 @@ Item (a) is item (a) of @thm-invertible-tfae, so it suffices to connect each new
 **(e) \( \eqv \) (f).** Let \( \cvec{r}_1, \dots, \cvec{r}_n \) be the rows of \( \A \). The columns of \( \A\tp \) are \( \cvec{r}_1\tp, \dots, \cvec{r}_n\tp \). By @thm-transpose-properties, \( c_1\cvec{r}_1 + \dots + c_n\cvec{r}_n = \cvec{0} \) if and only if \( c_1\cvec{r}_1\tp + \dots + c_n\cvec{r}_n\tp = \cvec{0} \), so the rows of \( \A \) are independent exactly when the columns of \( \A\tp \) are. By @thm-invertible-tfae ((a) \( \eqv \) (f)) applied to \( \A\tp \), this holds exactly when \( \A\tp \) is invertible. This proves the theorem.
 :::
 
-The determinant is now one more item on the menu, and for the right problems it is the best one. For a concrete matrix with a parameter, one polynomial in the parameter decides invertibility at once. For an abstract matrix, such as \( \A + \I \) when \( \A^k = 0 \), the determinant is usually hopeless, and the kernel is the item to try first.
+The determinant is now one more item on the menu, and for the right problems it is the best one. For a concrete matrix with a parameter, one polynomial in the parameter decides invertibility at once. For an abstract matrix, such as \( \A + \I \) when \( \A^k = \O \), the determinant is usually hopeless, and the kernel is the item to try first.
 
 ::: {.check}
 For which \( t \in \nR \) is \( \begin{pmatrix} 1 & t \\ t & 4 \end{pmatrix} \) invertible? Over \( \nF_3 \), for which \( t \)?
@@ -441,7 +441,7 @@ Let \( \A \in M_n(F) \), and let \( L_{\A} \colon M_n(F) \to M_n(F) \), \( L_{\A
    &= (\det \E_1 \cdots \det \E_k)^n = (\det \A)^n ,
    \end{aligned}
    \]
-   where the last step is @thm-det-multiplicative. If \( \A \) is not invertible, there is \( \cvec{v} \ne \cvec{0} \) with \( \A\cvec{v} = \cvec{0} \) (@thm-invertible-tfae (b)). The matrix \( \X = \begin{pmatrix} \cvec{v} & \cvec{0} & \cdots & \cvec{0} \end{pmatrix} \) is non-zero and \( \A\X = 0 \), so \( L_{\A} \) is not injective, hence not invertible, and \( \det L_{\A} = 0 \) by @thm-det-operator-properties. Also \( \det \A = 0 \) by @thm-det-nonzero-iff-invertible, so \( (\det \A)^n = 0 \) as \( n \ge 1 \).
+   where the last step is @thm-det-multiplicative. If \( \A \) is not invertible, there is \( \cvec{v} \ne \cvec{0} \) with \( \A\cvec{v} = \cvec{0} \) (@thm-invertible-tfae (b)). The matrix \( \X = \begin{pmatrix} \cvec{v} & \cvec{0} & \cdots & \cvec{0} \end{pmatrix} \) is non-zero and \( \A\X = \O \), so \( L_{\A} \) is not injective, hence not invertible, and \( \det L_{\A} = 0 \) by @thm-det-operator-properties. Also \( \det \A = 0 \) by @thm-det-nonzero-iff-invertible, so \( (\det \A)^n = 0 \) as \( n \ge 1 \).
 :::
 :::
 

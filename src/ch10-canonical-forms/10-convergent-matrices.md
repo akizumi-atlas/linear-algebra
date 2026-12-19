@@ -89,7 +89,7 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \). Then \( \A^{m} \to 0 \) if and only if
 \[
 \Bigl\lvert\binom{m}{j}\lambda_i^{\,m-j}\Bigr\rvert \le m^{j}r^{\,m-j} = r^{-j}\,m^{j}r^{m} \longrightarrow 0
 \]
-by (B1), the factor \( r^{-j} \) being a constant. So \( \J^{m} \to 0 \), and \( \A^{m} \to \P\,0\,\P^{-1} = 0 \) by @lem-powers-transfer-along-similarity (a).
+by (B1), the factor \( r^{-j} \) being a constant. So \( \J^{m} \to \O \), and \( \A^{m} \to \P\,\O\,\P^{-1} = \O \) by @lem-powers-transfer-along-similarity (a).
 
 \( (\imp) \) Suppose \( \A^{m} \to 0 \) and let \( \lambda \in \spec(\A) \) with eigenvector \( \cvec{v} \ne \cvec{0} \). Then \( \A^{m}\cvec{v} = \lambda^{m}\cvec{v} \) for every \( m \) (induction on \( m \)). Pick a coordinate \( r \) with \( v_r \ne 0 \). The \( r \)-th entry of \( \A^{m}\cvec{v} \) is a linear combination of entries of \( \A^{m} \) with coefficients \( v_1, \dots, v_n \), so it tends to \( 0 \) by (B3); that entry is \( \lambda^{m}v_r \), so \( \lambda^{m} \to 0 \) and hence \( \lvert\lambda\rvert^{m} = \lvert\lambda^{m}\rvert \to 0 \) by (B3). If \( \lvert\lambda\rvert \ge 1 \), then \( \lvert\lambda\rvert^{m} \ge 1 \) for every \( m \) and the limit cannot be \( 0 \). Hence \( \lvert\lambda\rvert < 1 \). This proves the theorem.
 :::
@@ -145,7 +145,7 @@ In that case
 \[
 \lim_{m \to \infty}\A^{m} = \vPi ,
 \]
-where \( \vPi \in M_n(\nC) \) is the matrix, in the standard basis, of the projection onto \( E_1(\A) \) along \( \bigoplus_{\lambda \ne 1}G_\lambda(\A) \) if \( 1 \in \spec(\A) \), and \( \vPi = 0 \) otherwise.
+where \( \vPi \in M_n(\nC) \) is the matrix, in the standard basis, of the projection onto \( E_1(\A) \) along \( \bigoplus_{\lambda \ne 1}G_\lambda(\A) \) if \( 1 \in \spec(\A) \), and \( \vPi = \O \) otherwise.
 :::
 
 ::: {.idea}
@@ -198,7 +198,7 @@ For each matrix, decide whether \( \A^{m} \) tends to \( 0 \), stays bounded, co
 :::
 
 ::: {.solution}
-(a) \( p_{\A_1} = x(x - 2) + 1 = (x-1)^{2} \), so the only eigenvalue is \( 1 \). Put \( \N = \A_1 - \I = \begin{pmatrix} 1 & 1 \\ -1 & -1\end{pmatrix} \); then \( \N \ne 0 \) and \( \N^{2} = \begin{pmatrix} 1-1 & 1-1 \\ -1+1 & -1+1\end{pmatrix} = 0 \), so \( g_{\A_1}(1) = 2 - \rank \N = 1 \) and the Jordan form is \( \J_2(1) \). Condition (ii) of @thm-matrix-powers-bounded fails, so \( (\A_1^{m}) \) is **unbounded**, and in particular does not converge. Explicitly, \( \I \) and \( \N \) commute and \( \N^2 = 0 \), so the binomial theorem gives
+(a) \( p_{\A_1} = x(x - 2) + 1 = (x-1)^{2} \), so the only eigenvalue is \( 1 \). Put \( \N = \A_1 - \I = \begin{pmatrix} 1 & 1 \\ -1 & -1\end{pmatrix} \); then \( \N \ne \O \) and \( \N^{2} = \begin{pmatrix} 1-1 & 1-1 \\ -1+1 & -1+1\end{pmatrix} = \O \), so \( g_{\A_1}(1) = 2 - \rank \N = 1 \) and the Jordan form is \( \J_2(1) \). Condition (ii) of @thm-matrix-powers-bounded fails, so \( (\A_1^{m}) \) is **unbounded**, and in particular does not converge. Explicitly, \( \I \) and \( \N \) commute and \( \N^2 = \O \), so the binomial theorem gives
 \[
 \A_1^{m} = (\I + \N)^{m} = \I + m\N = \begin{pmatrix} 1 + m & m \\ -m & 1 - m\end{pmatrix},
 \]
@@ -370,7 +370,7 @@ For each matrix over \( \nC \), decide whether \( \A^{m} \to 0 \), whether \( (\
 
 (c) The eigenvalue \( 1 \) has a block of size \( 2 \), so @thm-matrix-powers-bounded (ii) fails: \( (\A_3^{m}) \) is **unbounded**, hence neither convergent nor tending to \( 0 \). The \( (1,2) \)-entry of \( \A_3^{m} \) is \( m \).
 
-(d) \( \A_4^{2} = 0 \), so \( \A_4^{m} = 0 \) for \( m \ge 2 \) and \( \A_4^{m} \to 0 \) trivially: all eigenvalues are \( 0 \). The large entry \( 5 \) does not matter, illustrating the warning after @thm-matrix-powers-converge-to-zero.
+(d) \( \A_4^{2} = \O \), so \( \A_4^{m} = \O \) for \( m \ge 2 \) and \( \A_4^{m} \to \O \) trivially: all eigenvalues are \( 0 \). The large entry \( 5 \) does not matter, illustrating the warning after @thm-matrix-powers-converge-to-zero.
 :::
 
 :::: {#exr-convergent-matrices-b2}
@@ -416,7 +416,7 @@ Let \( \A = \begin{pmatrix} 1/3 & 1/3 \\ 0 & 1/3\end{pmatrix} \).
 (\I-\A)^{-1} = \tfrac94\begin{pmatrix} 2/3 & 1/3 \\ 0 & 2/3\end{pmatrix} = \begin{pmatrix} 3/2 & 3/4 \\ 0 & 3/2\end{pmatrix}.
 \]
 
-(c) Write \( \A = \tfrac13(\I + \M) \) with \( \M = \begin{pmatrix} 0&1\\0&0\end{pmatrix} \), \( \M^{2} = 0 \); then \( \A^{k} = 3^{-k}(\I + k\M) \) by the binomial theorem, the two summands commuting. So
+(c) Write \( \A = \tfrac13(\I + \M) \) with \( \M = \begin{pmatrix} 0&1\\0&0\end{pmatrix} \), \( \M^{2} = \O \); then \( \A^{k} = 3^{-k}(\I + k\M) \) by the binomial theorem, the two summands commuting. So
 \[
 \I + \A + \A^{2} = \bigl(1 + \tfrac13 + \tfrac19\bigr)\I + \bigl(\tfrac13 + \tfrac29\bigr)\M = \tfrac{13}{9}\I + \tfrac59 \M = \begin{pmatrix} 13/9 & 5/9 \\ 0 & 13/9\end{pmatrix}.
 \]
@@ -465,7 +465,7 @@ Let \( \A \in M_n(\nR) \) be stochastic with \( a_{\A}(1) = 1 \) and \( \lvert\l
 \]
 and \( \lambda \ne 1 \) gives \( (1-\lambda)^{n} \ne 0 \), so \( \cvec{1}\tp\cvec{w} = 0 \).
 
-(b) By hypothesis \( 1 \) is the only eigenvalue of modulus \( 1 \), so \( (\A^{m}) \) converges by @cor-markov-powers-converge (b); call the limit \( \vPi \). Every \( \A^{m} \) is stochastic (@prp-stochastic-properties (b)), so all its entries are \( \ge 0 \) and each of its columns sums to \( 1 \). Both properties pass to the limit: a limit of real numbers \( \ge 0 \) is \( \ge 0 \), and a column sum is a finite sum of entries, so it converges to the sum of the limits (Chapter 9 §11). Hence \( \vPi \) is stochastic, and in particular \( \vPi \ne 0 \).
+(b) By hypothesis \( 1 \) is the only eigenvalue of modulus \( 1 \), so \( (\A^{m}) \) converges by @cor-markov-powers-converge (b); call the limit \( \vPi \). Every \( \A^{m} \) is stochastic (@prp-stochastic-properties (b)), so all its entries are \( \ge 0 \) and each of its columns sums to \( 1 \). Both properties pass to the limit: a limit of real numbers \( \ge 0 \) is \( \ge 0 \), and a column sum is a finite sum of entries, so it converges to the sum of the limits (Chapter 9 §11). Hence \( \vPi \) is stochastic, and in particular \( \vPi \ne \O \).
 
 By @thm-matrix-powers-converge, \( \vPi \) is the projection onto \( E_1(\A) \) along \( \bigoplus_{\lambda \ne 1}G_\lambda(\A) \), so \( \im T_{\vPi} = E_1(\A) \). Since \( a_{\A}(1) = 1 \) and \( 1 \le g_{\A}(1) \le a_{\A}(1) \) (@thm-geometric-le-algebraic), \( E_1(\A) \) is a line. Each column of \( \vPi \) lies in \( \im T_{\vPi} = E_1(\A) \) (@def-matrix-multiplication: column \( j \) is \( \vPi\cvec{e}_j \)) and is a probability vector, hence is fixed by \( \A \) and is a steady state. Any two probability vectors on the same line are equal: if \( \cvec{w} = c\cvec{v} \) with both entry sums equal to \( 1 \), then \( 1 = c \). So all the columns of \( \vPi \) are one and the same steady state \( \cvec{v} \), and \( E_1(\A) = \Span(\cvec{v}) \).
 

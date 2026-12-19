@@ -447,7 +447,7 @@ Determine which of the following are subspaces of the given vector space over \(
 
 (b) Not a subspace: (3) fails. The vector \( (1, 1, 0) \) lies in the set, since \( 1 = 1^2 \). But \( 2(1, 1, 0) = (2, 2, 0) \) does not, since \( 2 \ne 2^2 \).
 
-(c) Not a subspace: (1) fails. The zero matrix is not invertible, because \( 0 \cdot \B = 0 \ne \I_2 \) for every \( \B \in M_2(\nR) \).
+(c) Not a subspace: (1) fails. The zero matrix is not invertible, because \( \O \cdot \B = \O \ne \I_2 \) for every \( \B \in M_2(\nR) \).
 
 (d) A subspace. Call the set \( U \).
 
@@ -498,7 +498,7 @@ Fix \( \B \in M_n(F) \), and let \( C(\B) = \{ \A \in M_n(F) : \A\B = \B\A \} \)
 ::: {.solution}
 (a) By definition, \( C(\B) \subseteq M_n(F) \). We use @thm-matrix-multiplication-properties throughout.
 
-**(1)** By the zero rule, \( 0\B = 0 = \B0 \). Therefore \( \elem{0} \in C(\B) \).
+**(1)** By the zero rule, \( \O\B = \O = \B0 \). Therefore \( \elem{0} \in C(\B) \).
 
 **(2)** Let \( \A_1, \A_2 \in C(\B) \), so \( \A_1 \B = \B\A_1 \) and \( \A_2 \B = \B\A_2 \). By distributivity,
 \[

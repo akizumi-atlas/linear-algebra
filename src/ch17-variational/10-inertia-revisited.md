@@ -110,7 +110,7 @@ Each claim has a witness and a competitor, as in Courant–Fischer. The witness 
 \[
 \inner{\A\cvec{x}}{\cvec{x}} = x_1^2 - x_2^2 = 0 \qquad \text{for every } \cvec{x} \in W ,
 \]
-so a subspace of dimension \( 1 \) carries the identically zero form while \( n_0(\A) = 0 \). What \( n_0 \) *is* is \( \dim\nul(\A) \), by (c) — a kernel, not a maximum. The largest dimension of a subspace on which the form vanishes identically is a different invariant. For a real symmetric **invertible** \( \A \) it is the Witt index of Chapter 14 §07, which that section defines only for non-degenerate forms and bounds by \( n/2 \). For a singular \( \A \) the bound fails — for \( \A = 0 \) the whole space qualifies — and in general the answer is \( n_0 + \min(n_+, n_-) \), which @exr-inertia-revisited-c1 computes.
+so a subspace of dimension \( 1 \) carries the identically zero form while \( n_0(\A) = 0 \). What \( n_0 \) *is* is \( \dim\nul(\A) \), by (c) — a kernel, not a maximum. The largest dimension of a subspace on which the form vanishes identically is a different invariant. For a real symmetric **invertible** \( \A \) it is the Witt index of Chapter 14 §07, which that section defines only for non-degenerate forms and bounds by \( n/2 \). For a singular \( \A \) the bound fails — for \( \A = \O \) the whole space qualifies — and in general the answer is \( n_0 + \min(n_+, n_-) \), which @exr-inertia-revisited-c1 computes.
 :::
 
 ::: {.check}
@@ -160,7 +160,7 @@ The second claim is the first applied to the Hermitian pair \( -\A, -\E \), usin
 \[
 n_0(\A + \E) \ \ge\ \dim\bigl(\nul(\A) \cap \nul(\E)\bigr) \ \ge\ n_0(\A) + (n - r) - n \ =\ n_0(\A) - r .
 \]
-Applied to \( \A = (\A + \E) + (-\E) \) the same argument gives \( n_0(\A) \ge n_0(\A + \E) - r \), and the two together are the claim. The bound is attained: \( \A = \I_r \oplus 0 \) and \( \E = -\I_r \oplus 0 \) give \( n_0(\A) = n - r \) and \( n_0(\A + \E) = n \).
+Applied to \( \A = (\A + \E) + (-\E) \) the same argument gives \( n_0(\A) \ge n_0(\A + \E) - r \), and the two together are the claim. The bound is attained: \( \A = \I_r \oplus \O \) and \( \E = -\I_r \oplus \O \) give \( n_0(\A) = n - r \) and \( n_0(\A + \E) = n \).
 This proves the theorem.
 :::
 

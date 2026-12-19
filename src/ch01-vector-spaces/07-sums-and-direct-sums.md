@@ -332,7 +332,7 @@ Since the characteristic is not \( 2 \), we have \( 2 = 1 + 1 \ne 0 \) in \( F \
 \]
 By @thm-transpose-properties, \( \big(\tfrac12(\A + \A\tp)\big)\tp = \tfrac12(\A\tp + \A) \) and \( \big(\tfrac12(\A - \A\tp)\big)\tp = \tfrac12(\A\tp - \A) = -\tfrac12(\A - \A\tp) \). So the first piece is in \( U_+ \), the second in \( U_- \), and \( M_n(F) = U_+ + U_- \).
 
-If \( \A \in U_+ \cap U_- \), then \( \A = \A\tp = -\A \), so \( 2\A = 0 \). Multiplying by \( \frac12 \) gives \( \A = 0 \). Hence \( U_+ \cap U_- = \{0\} \), and \( M_n(F) = U_+ \oplus U_- \) by @thm-direct-sum-criteria. The pattern is the same as even plus odd: transpose plays the role of \( x \mapsto -x \).
+If \( \A \in U_+ \cap U_- \), then \( \A = \A\tp = -\A \), so \( 2\A = \O \). Multiplying by \( \frac12 \) gives \( \A = \O \). Hence \( U_+ \cap U_- = \{0\} \), and \( M_n(F) = U_+ \oplus U_- \) by @thm-direct-sum-criteria. The pattern is the same as even plus odd: transpose plays the role of \( x \mapsto -x \).
 :::
 
 The hypothesis on the characteristic is used twice, both times to divide by \( 2 \). @exr-sums-and-direct-sums-c1 shows what goes wrong over \( \nF_2 \).
@@ -584,7 +584,7 @@ Let \( U_+ \) and \( U_- \) be the symmetric and skew-symmetric matrices in \( M
 ::: {.solution}
 (a) In \( \nF_2 \) we have \( 1 + 1 = 0 \), so \( -a = a \) for every \( a \in \nF_2 \), and hence \( -\A = \A \) for every \( \A \in M_2(\nF_2) \). Therefore \( \A\tp = -\A \) holds if and only if \( \A\tp = \A \), which says \( U_- = U_+ \).
 
-(b) By (a), \( U_+ \cap U_- = U_+ \), which contains \( \I_2 \ne 0 \). So the sum is not direct (@thm-direct-sum-criteria). It is not even all of \( M_2(\nF_2) \): \( U_+ + U_- = U_+ + U_+ = U_+ \), and \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) is not symmetric. In @exm-direct-sum-of-matrix both halves of the proof divide by \( 2 \): the splitting \( \A = \frac12(\A + \A\tp) + \frac12(\A - \A\tp) \) and the step from \( 2\A = 0 \) to \( \A = 0 \). In \( \nF_2 \), \( 2 = 1 + 1 = 0 \) has no inverse, so neither step is available. This is exactly the case of characteristic \( 2 \) excluded by the hypothesis.
+(b) By (a), \( U_+ \cap U_- = U_+ \), which contains \( \I_2 \ne \O \). So the sum is not direct (@thm-direct-sum-criteria). It is not even all of \( M_2(\nF_2) \): \( U_+ + U_- = U_+ + U_+ = U_+ \), and \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) is not symmetric. In @exm-direct-sum-of-matrix both halves of the proof divide by \( 2 \): the splitting \( \A = \frac12(\A + \A\tp) + \frac12(\A - \A\tp) \) and the step from \( 2\A = \O \) to \( \A = \O \). In \( \nF_2 \), \( 2 = 1 + 1 = 0 \) has no inverse, so neither step is available. This is exactly the case of characteristic \( 2 \) excluded by the hypothesis.
 :::
 
 ::: {#exr-sums-and-direct-sums-c2}

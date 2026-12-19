@@ -79,7 +79,7 @@ Let \( \A, \B \in M_n(F) \). We say \( \A \) is **congruent** to \( \B \), writt
 \]
 :::
 
-In words: congruence allows one matrix to be sandwiched by an invertible matrix and its transpose. The word **invertible** is essential; without it, \( \A \mapsto \P\tp\A\P \) with \( \P = 0 \) would relate everything to \( 0 \). The **transpose**, not the inverse, is what distinguishes the relation from similarity (@def-similar-matrices), and the symbol \( \simeq \) is chosen to sit near \( \sim \) without being it.
+In words: congruence allows one matrix to be sandwiched by an invertible matrix and its transpose. The word **invertible** is essential; without it, \( \A \mapsto \P\tp\A\P \) with \( \P = \O \) would relate everything to \( 0 \). The **transpose**, not the inverse, is what distinguishes the relation from similarity (@def-similar-matrices), and the symbol \( \simeq \) is chosen to sit near \( \sim \) without being it.
 
 Three immediate readings. First, by @thm-change-of-basis-form, \( \A \simeq \B \) if and only if \( \A \) and \( \B \) are the matrices of a single bilinear form in two bases. Second, in the language of quadratic expressions on \( F^n \), \( \A \simeq \B \) says that the substitution \( \cvec{x} = \P\cvec{y} \) turns \( \cvec{x}\tp\A\cvec{x} \) into \( \cvec{y}\tp\B\cvec{y} \): congruence is invertible change of variables in a quadratic expression. Third, over \( \nR \) it is the relation \( \A \mapsto \S^{*}\A\S \) of Chapter 13, because there the star is the transpose.
 

@@ -383,17 +383,17 @@ Let \( \A \in M_n(F) \), \( n \ge 1 \), have \( n \) distinct eigenvalues \( \la
 q(\A) = \P\,\diag\big(q(\lambda_1), \dots, q(\lambda_n)\big)\,\P^{-1} = \P\,\diag(\mu_1, \dots, \mu_n)\,\P^{-1} = \B .
 \]
 
-(c) If \( \A \B = \B \A \) and \( \A \B' = \B'\A \), then \( \A(c\B + \B') = c\B \A + \B'\A = (c\B + \B')\A \), and \( \A0 = 0\A \); so the set \( \mathcal{C} \) is a subspace. Each \( \A^k \) commutes with \( \A \), so \( \Span(\I, \A, \dots, \A^{n-1}) \subseteq \mathcal{C} \), and (b) gives the reverse inclusion. For independence, let \( c_0\I + c_1\A + \dots + c_{n-1}\A^{n-1} = 0 \) and put \( q = \sum_k c_kx^k \). By @thm-powers-diagonalizable, \( 0 = q(\A) = \P\,\diag(q(\lambda_1), \dots, q(\lambda_n))\,\P^{-1} \), so \( q(\lambda_i) = 0 \) for all \( i \). A polynomial of degree at most \( n - 1 \) with \( n \) distinct roots is zero (@cor-root-bound-general), so every \( c_k = 0 \). Hence \( (\I, \A, \dots, \A^{n-1}) \) is a basis of \( \mathcal{C} \), and \( \dim\mathcal{C} = n \).
+(c) If \( \A \B = \B \A \) and \( \A \B' = \B'\A \), then \( \A(c\B + \B') = c\B \A + \B'\A = (c\B + \B')\A \), and \( \A0 = \O\A \); so the set \( \mathcal{C} \) is a subspace. Each \( \A^k \) commutes with \( \A \), so \( \Span(\I, \A, \dots, \A^{n-1}) \subseteq \mathcal{C} \), and (b) gives the reverse inclusion. For independence, let \( c_0\I + c_1\A + \dots + c_{n-1}\A^{n-1} = \O \) and put \( q = \sum_k c_kx^k \). By @thm-powers-diagonalizable, \( \O = q(\A) = \P\,\diag(q(\lambda_1), \dots, q(\lambda_n))\,\P^{-1} \), so \( q(\lambda_i) = 0 \) for all \( i \). A polynomial of degree at most \( n - 1 \) with \( n \) distinct roots is zero (@cor-root-bound-general), so every \( c_k = 0 \). Hence \( (\I, \A, \dots, \A^{n-1}) \) is a basis of \( \mathcal{C} \), and \( \dim\mathcal{C} = n \).
 :::
 
 :::: {#exr-commuting-operators-c2}
 [C2: Commuting nilpotent matrices]
 
-Recall that \( \N \in M_n(F) \) is **nilpotent** if \( \N^a = 0 \) for some \( a \ge 1 \) (@exr-eigenvalues-and-eigenvectors-c2). Let \( \N, \M \in M_n(F) \) with \( \N\M = \M \N \), \( \N^a = 0 \) and \( \M^b = 0 \) for some \( a, b \ge 1 \).
+Recall that \( \N \in M_n(F) \) is **nilpotent** if \( \N^a = \O \) for some \( a \ge 1 \) (@exr-eigenvalues-and-eigenvectors-c2). Let \( \N, \M \in M_n(F) \) with \( \N\M = \M \N \), \( \N^a = \O \) and \( \M^b = \O \) for some \( a, b \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \N\M \) is nilpotent.
-2. Prove that \( (\N + \M)^{a + b - 1} = 0 \), so that \( \N + \M \) is nilpotent.
+2. Prove that \( (\N + \M)^{a + b - 1} = \O \), so that \( \N + \M \) is nilpotent.
 3. Show that both conclusions can fail without \( \N\M = \M \N \).
 4. Now let \( F = \nC \). Give a second proof of (b) using @thm-simultaneous-triangularization.
 :::
@@ -402,11 +402,11 @@ Recall that \( \N \in M_n(F) \) is **nilpotent** if \( \N^a = 0 \) for some \( a
 ::::
 
 ::: {.solution}
-(a) Since \( \N\M = \M \N \), induction on \( k \) gives \( (\N\M)^k = \N^k\M^k \): if it holds for \( k \), then \( (\N\M)^{k+1} = \N^k\M^k\N\M = \N^k\N\M^k\M = \N^{k+1}\M^{k+1} \), where \( \M^k\N = \N\M^k \) follows from \( \M \N = \N\M \) by induction as well. With \( k = a \), \( (\N\M)^a = \N^a\M^a = 0 \cdot \M^a = 0 \).
+(a) Since \( \N\M = \M \N \), induction on \( k \) gives \( (\N\M)^k = \N^k\M^k \): if it holds for \( k \), then \( (\N\M)^{k+1} = \N^k\M^k\N\M = \N^k\N\M^k\M = \N^{k+1}\M^{k+1} \), where \( \M^k\N = \N\M^k \) follows from \( \M \N = \N\M \) by induction as well. With \( k = a \), \( (\N\M)^a = \N^a\M^a = \O \cdot \M^a = \O \).
 
-(b) Let \( s = a + b - 1 \). By distributivity, \( (\N + \M)^s \) is the sum of all \( 2^s \) products \( \X_1\X_2\cdots \X_s \) with each \( \X_t \in \{\N, \M\} \). Since \( \N \) and \( \M \) commute, each such product can be rearranged, one adjacent swap at a time, into \( \N^i\M^{s-i} \), where \( i \) is the number of factors equal to \( \N \). If \( i \ge a \), then \( \N^i = \N^a\N^{i-a} = 0 \). If \( i \le a - 1 \), then \( s - i \ge s - a + 1 = b \), so \( \M^{s-i} = 0 \). Either way the product is \( 0 \), so \( (\N + \M)^s = 0 \).
+(b) Let \( s = a + b - 1 \). By distributivity, \( (\N + \M)^s \) is the sum of all \( 2^s \) products \( \X_1\X_2\cdots \X_s \) with each \( \X_t \in \{\N, \M\} \). Since \( \N \) and \( \M \) commute, each such product can be rearranged, one adjacent swap at a time, into \( \N^i\M^{s-i} \), where \( i \) is the number of factors equal to \( \N \). If \( i \ge a \), then \( \N^i = \N^a\N^{i-a} = \O \). If \( i \le a - 1 \), then \( s - i \ge s - a + 1 = b \), so \( \M^{s-i} = \O \). Either way the product is \( 0 \), so \( (\N + \M)^s = \O \).
 
-(c) Let \( \N = \E_{12} \) and \( \M = \E_{21} \) in \( M_2(F) \). Both square to \( 0 \). But \( \N\M = \E_{11} \) satisfies \( \E_{11}^k = \E_{11} \ne 0 \) for all \( k \ge 1 \), and \( \N + \M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) satisfies \( (\N + \M)^2 = \I \), so \( (\N + \M)^k \) is \( \I \) or \( \N + \M \), never \( 0 \). Neither is nilpotent, and indeed \( \N\M = \E_{11} \ne \E_{22} = \M \N \).
+(c) Let \( \N = \E_{12} \) and \( \M = \E_{21} \) in \( M_2(F) \). Both square to \( 0 \). But \( \N\M = \E_{11} \) satisfies \( \E_{11}^k = \E_{11} \ne \O \) for all \( k \ge 1 \), and \( \N + \M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) satisfies \( (\N + \M)^2 = \I \), so \( (\N + \M)^k \) is \( \I \) or \( \N + \M \), never \( 0 \). Neither is nilpotent, and indeed \( \N\M = \E_{11} \ne \E_{22} = \M \N \).
 
-(d) By @thm-simultaneous-triangularization there is an invertible \( \P \in M_n(\nC) \) with \( \U = \P^{-1}\N\P \) and \( \U' = \P^{-1}\M \P \) upper triangular. Since \( \N \) is nilpotent, \( \spec(\N) = \{0\} \) (@exr-eigenvalues-and-eigenvectors-c2), so every diagonal entry of \( \U \) is \( 0 \) by @thm-diagonal-of-triangular-form; likewise for \( \U' \). So \( \U + \U' = \P^{-1}(\N + \M)\P \) is upper triangular with zero diagonal. A matrix \( \X \) of this kind is nilpotent: \( \X\cvec{e}_1 = \cvec{0} \) and \( \X\cvec{e}_j \in \Span(\cvec{e}_1, \dots, \cvec{e}_{j-1}) \), so by induction \( \X^j\cvec{e}_j = \cvec{0} \) and \( \X^n = 0 \). Hence \( (\N + \M)^n = \P(\U + \U')^n\P^{-1} = 0 \).
+(d) By @thm-simultaneous-triangularization there is an invertible \( \P \in M_n(\nC) \) with \( \U = \P^{-1}\N\P \) and \( \U' = \P^{-1}\M \P \) upper triangular. Since \( \N \) is nilpotent, \( \spec(\N) = \{0\} \) (@exr-eigenvalues-and-eigenvectors-c2), so every diagonal entry of \( \U \) is \( 0 \) by @thm-diagonal-of-triangular-form; likewise for \( \U' \). So \( \U + \U' = \P^{-1}(\N + \M)\P \) is upper triangular with zero diagonal. A matrix \( \X \) of this kind is nilpotent: \( \X\cvec{e}_1 = \cvec{0} \) and \( \X\cvec{e}_j \in \Span(\cvec{e}_1, \dots, \cvec{e}_{j-1}) \), so by induction \( \X^j\cvec{e}_j = \cvec{0} \) and \( \X^n = \O \). Hence \( (\N + \M)^n = \P(\U + \U')^n\P^{-1} = \O \).
 :::

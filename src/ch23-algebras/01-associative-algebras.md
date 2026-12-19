@@ -167,7 +167,7 @@ Compute \( \dim F[\A] \) for \( \A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0
 :::
 
 ::: {.solution}
-For \( \A \): \( \A^2 = 0 \) and \( \A \ne 0 \), so \( x^2 \) annihilates \( \A \) and no polynomial of degree \( 1 \) does (if \( a\I + b\A = 0 \), reading the \( (1,1) \) and \( (1,2) \) entries gives \( a = b = 0 \)). Hence \( m_{\A} = x^2 \) and \( \dim\nQ[\A] = 2 \), with basis \( (\I, \A) \). Note that \( \dim\nQ[\A] = 2 \) is much smaller than \( \dim M_3(\nQ) = 9 \).
+For \( \A \): \( \A^2 = \O \) and \( \A \ne \O \), so \( x^2 \) annihilates \( \A \) and no polynomial of degree \( 1 \) does (if \( a\I + b\A = \O \), reading the \( (1,1) \) and \( (1,2) \) entries gives \( a = b = 0 \)). Hence \( m_{\A} = x^2 \) and \( \dim\nQ[\A] = 2 \), with basis \( (\I, \A) \). Note that \( \dim\nQ[\A] = 2 \) is much smaller than \( \dim M_3(\nQ) = 9 \).
 
 For \( \B \): \( (x-1)(x-2)(x-3) \) annihilates \( \B \), since the product of the three diagonal matrices \( \B - k\I \) is \( 0 \). No polynomial \( r \) of degree at most \( 2 \) does, unless \( r = 0 \): \( r(\B) = \diag(r(1), r(2), r(3)) = 0 \) would give \( r \) three distinct roots. So \( m_{\B} \) has degree \( 3 \) and \( \dim\nQ[\B] = 3 \), with basis \( (\I, \B, \B^2) \).
 :::
@@ -434,7 +434,7 @@ Determine which of the following are subalgebras of the stated algebra. Justify 
 
 (c) A subalgebra. It is the kernel of the linear functional \( p \mapsto p(0) - p(1) \), hence a subspace; it contains \( 1 \); and if \( p(0) = p(1) \) and \( q(0) = q(1) \) then \( (pq)(0) = p(0)q(0) = p(1)q(1) = (pq)(1) \) by @thm-evaluation-respects-operations.
 
-(d) **Not** a subalgebra, because it is not even a subspace: (SA1) fails. Take \( N_1 = \E_{12} \) and \( N_2 = \E_{23} \), both squaring to \( 0 \). Their sum \( N = \E_{12} + \E_{23} \) has \( N^2 = \E_{13} \ne 0 \) and \( N^3 = 0 \), so \( N \) is not of the listed form: if \( N = c\,\id_V + M \) with \( M^2 = 0 \), then \( M = N - c\,\id_V \) and \( 0 = M^2 = N^2 - 2cN + c^2\id_V \), whose diagonal entries in the standard basis are all \( c^2 \); so \( c = 0 \), and then \( M = N \) with \( N^2 \ne 0 \).
+(d) **Not** a subalgebra, because it is not even a subspace: (SA1) fails. Take \( N_1 = \E_{12} \) and \( N_2 = \E_{23} \), both squaring to \( 0 \). Their sum \( N = \E_{12} + \E_{23} \) has \( N^2 = \E_{13} \ne \O \) and \( N^3 = 0 \), so \( N \) is not of the listed form: if \( N = c\,\id_V + M \) with \( M^2 = 0 \), then \( M = N - c\,\id_V \) and \( 0 = M^2 = N^2 - 2cN + c^2\id_V \), whose diagonal entries in the standard basis are all \( c^2 \); so \( c = 0 \), and then \( M = N \) with \( N^2 \ne 0 \).
 :::
 
 ::: {#exr-associative-algebras-b2}
@@ -450,7 +450,7 @@ As in @exm-three-commutants, \( \D\X = \X\D \) says \( (d_i - d_j)x_{ij} = 0 \) 
 \]
 of dimension \( 5 \).
 
-For \( \nQ[\D] \): the polynomial \( (x-1)(x-2) \) annihilates \( \D \), and no polynomial of degree \( 1 \) does, since \( a\I + b\D = 0 \) would give \( a + b = 0 \) and \( a + 2b = 0 \), hence \( a = b = 0 \). So \( m_{\D} = (x-1)(x-2) \) and \( \dim\nQ[\D] = 2 \) by @prp-polynomial-algebra-dimension. Since \( 5 \ne 2 \), the two algebras differ; concretely \( \E_{12} \in \{\D\}' \) is not a polynomial in \( \D \), because every such polynomial is diagonal.
+For \( \nQ[\D] \): the polynomial \( (x-1)(x-2) \) annihilates \( \D \), and no polynomial of degree \( 1 \) does, since \( a\I + b\D = \O \) would give \( a + b = 0 \) and \( a + 2b = 0 \), hence \( a = b = 0 \). So \( m_{\D} = (x-1)(x-2) \) and \( \dim\nQ[\D] = 2 \) by @prp-polynomial-algebra-dimension. Since \( 5 \ne 2 \), the two algebras differ; concretely \( \E_{12} \in \{\D\}' \) is not a polynomial in \( \D \), because every such polynomial is diagonal.
 :::
 
 ::: {#exr-associative-algebras-b3}
@@ -524,7 +524,7 @@ Work in \( M_2(F) \).
 :::
 
 ::: {.solution}
-(a) \( \E_{12}^2 = 0 \), so by @prp-generated-is-span-of-words the generated algebra is \( \Span(\I_2, \E_{12}) \), of dimension \( 2 \). It is \( F[\E_{12}] \), which matches @prp-polynomial-algebra-dimension since \( m_{\E_{12}} = x^2 \).
+(a) \( \E_{12}^2 = \O \), so by @prp-generated-is-span-of-words the generated algebra is \( \Span(\I_2, \E_{12}) \), of dimension \( 2 \). It is \( F[\E_{12}] \), which matches @prp-polynomial-algebra-dimension since \( m_{\E_{12}} = x^2 \).
 
 (b) The words include \( \E_{12}\E_{21} = \E_{11} \) and \( \E_{21}\E_{12} = \E_{22} \), so the generated algebra contains all four matrix units and is \( M_2(F) \), of dimension \( 4 \).
 

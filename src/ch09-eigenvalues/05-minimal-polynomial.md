@@ -23,12 +23,12 @@ I_T = \{ p \in F[x] : p(T) = 0 \} = \langle m_T \rangle .
 \]
 Equivalently, \( m_T \) is the monic polynomial of **least degree** with \( m_T(T) = 0 \).
 
-For \( \A \in M_n(F) \), the minimal polynomial is \( m_{\A} \coloneqq m_{T_{\A}} \): the monic polynomial of least degree with \( m_{\A}(\A) = 0 \).
+For \( \A \in M_n(F) \), the minimal polynomial is \( m_{\A} \coloneqq m_{T_{\A}} \): the monic polynomial of least degree with \( m_{\A}(\A) = \O \).
 :::
 
 In words: we look at **all** polynomials \( p \) with \( p(T) = 0 \), where \( p(T) \) replaces \( x^k \) by \( T^k \) and the constant term \( c \) by \( c\,\id_V \) (@def-polynomial-of-operator). They are exactly the multiples of one polynomial \( m_T \). Among the generators of this ideal, which differ by non-zero constant factors, we pick **the monic** one. The second sentence of the definition gives the same polynomial described by size: it is the monic polynomial of **least degree** that kills \( T \).
 
-**Well-definedness.** Three things need checking, and Chapter 6 did all three. *Existence:* \( I_T \ne \{0\} \) because \( V \) is finite-dimensional (@thm-annihilator-ideal (c)). *Uniqueness:* a non-zero ideal of \( F[x] \) has exactly one monic generator (@thm-ideals-principal). *The two descriptions agree:* the same theorem says that the monic generator is the unique monic polynomial of least degree in the ideal. For a matrix, \( p(T_{\A}) = 0 \) if and only if \( p(\A) = 0 \), because \( \mtx{p(T_{\A})}{\cE}{\cE} = p(\A) \) in the standard basis \( \cE \) (@cor-matrix-of-polynomial-of-operator). So \( I_{T_{\A}} = \{ p : p(\A) = 0 \} \), and the matrix version is the operator version for \( T_{\A} \).
+**Well-definedness.** Three things need checking, and Chapter 6 did all three. *Existence:* \( I_T \ne \{0\} \) because \( V \) is finite-dimensional (@thm-annihilator-ideal (c)). *Uniqueness:* a non-zero ideal of \( F[x] \) has exactly one monic generator (@thm-ideals-principal). *The two descriptions agree:* the same theorem says that the monic generator is the unique monic polynomial of least degree in the ideal. For a matrix, \( p(T_{\A}) = 0 \) if and only if \( p(\A) = \O \), because \( \mtx{p(T_{\A})}{\cE}{\cE} = p(\A) \) in the standard basis \( \cE \) (@cor-matrix-of-polynomial-of-operator). So \( I_{T_{\A}} = \{ p : p(\A) = \O \} \), and the matrix version is the operator version for \( T_{\A} \).
 
 The name records the second description: \( m_T \) is the annihilating polynomial of minimal degree. The first description is the one we use in proofs, because it hands us a divisibility for free.
 
@@ -72,19 +72,19 @@ Each such product divides \( f \), with cofactor \( p_1^{e_1 - f_1} \cdots p_k^{
   (\A - \I)(\A - 2\I) = \diag(0, 0, 1)\,\diag(-1, -1, 0) = 0 .
   \]
   By @thm-minimal-polynomial-divides, \( m_{\A} \) is a monic divisor of \( (x - 1)(x - 2) \): one of \( 1 \), \( x - 1 \), \( x - 2 \), \( (x - 1)(x - 2) \). None of the first three annihilates \( \A \), since \( \I \), \( \A - \I = \diag(0, 0, 1) \) and \( \A - 2\I = \diag(-1, -1, 0) \) are non-zero. So \( m_{\A} = (x - 1)(x - 2) \). The repeated diagonal entry \( 1 \) appears only **once** in \( m_{\A} \), while the characteristic polynomial is \( p_{\A} = (x - 1)^2(x - 2) \).
-- **A matrix with too few eigenvectors.** Let \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) over any field. Then \( \J - \I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \ne 0 \), and \( (\J - \I)^2 = 0 \). So \( m_{\J} \) is a monic divisor of \( (x - 1)^2 \), namely \( 1 \), \( x - 1 \) or \( (x - 1)^2 \), and the first two do not annihilate \( \J \). Hence \( m_{\J} = (x - 1)^2 \), which equals \( p_{\J} \).
+- **A matrix with too few eigenvectors.** Let \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) over any field. Then \( \J - \I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \ne \O \), and \( (\J - \I)^2 = \O \). So \( m_{\J} \) is a monic divisor of \( (x - 1)^2 \), namely \( 1 \), \( x - 1 \) or \( (x - 1)^2 \), and the first two do not annihilate \( \J \). Hence \( m_{\J} = (x - 1)^2 \), which equals \( p_{\J} \).
 - **Projections.** Chapter 6 found, by this plan, that a projection \( P \) with \( P \ne 0 \) and \( P \ne \id_V \) has \( m_P = x^2 - x \) (the examples after @thm-annihilator-ideal).
 - **Differentiation.** Let \( D \) be differentiation on \( \nR[x]_{\le n} \). Then \( D^{n+1} = 0 \) and \( D^n \ne 0 \) (@exm-differentiation-nilpotent). By @lem-monic-divisors, the monic divisors of \( x^{n+1} \) are the powers \( x^j \) with \( 0 \le j \le n + 1 \). For \( j \le n \), \( D^j \ne 0 \), since \( D^n = D^{n-j}D^j \) would otherwise be \( 0 \). Hence \( m_D = x^{n+1} \), of degree \( n + 1 = \dim \nR[x]_{\le n} \).
 - **Degenerate cases.** On \( V \ne \{\elem{0}\} \), the identity has \( m = x - 1 \) and the zero operator has \( m = x \): each is killed by a polynomial of degree \( 1 \), which is the least possible degree. More generally \( m_{c\,\id_V} = x - c \), and every \( 1 \times 1 \) matrix \( (c) \) has \( m = x - c \). On \( V = \{\elem{0}\} \), even the constant \( 1 \) annihilates, so \( m_T = 1 \). This last case is the reason for the hypothesis \( V \ne \{\elem{0}\} \) in @thm-minimal-polynomial-divides.
 
-**Non-example by minimal change.** For \( \J \) above, take \( q = x - 1 \) instead of \( (x - 1)^2 \). It is still monic, it has the least degree a minimal polynomial can have on a non-zero space, and its only root is the eigenvalue \( 1 \) of \( \J \). What fails is the clause \( q(\J) = 0 \): \( q(\J) = \J - \I \ne 0 \). In the other direction, \( (x - 1)^3 \) is monic and does annihilate \( \J \), but it fails the clause \( I_{\J} = \langle q \rangle \): the annihilating polynomial \( (x - 1)^2 \) is not a multiple of \( (x - 1)^3 \).
+**Non-example by minimal change.** For \( \J \) above, take \( q = x - 1 \) instead of \( (x - 1)^2 \). It is still monic, it has the least degree a minimal polynomial can have on a non-zero space, and its only root is the eigenvalue \( 1 \) of \( \J \). What fails is the clause \( q(\J) = \O \): \( q(\J) = \J - \I \ne \O \). In the other direction, \( (x - 1)^3 \) is monic and does annihilate \( \J \), but it fails the clause \( I_{\J} = \langle q \rangle \): the annihilating polynomial \( (x - 1)^2 \) is not a multiple of \( (x - 1)^3 \).
 
 ::: {.check}
 Find the minimal polynomial of \( 2\I_3 \) and of \( \N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} \in M_3(F) \).
 :::
 
 ::: {.solution}
-\( 2\I_3 - 2\I_3 = 0 \), so \( m_{2\I_3} \) divides \( x - 2 \); it is not \( 1 \), since \( \I_3 \ne 0 \). Hence \( m_{2\I_3} = x - 2 \). For \( \N \): \( \N\cvec{e}_1 = \cvec{0} \), \( \N\cvec{e}_2 = \cvec{e}_1 \), \( \N\cvec{e}_3 = \cvec{e}_2 \), so \( \N^2\cvec{e}_3 = \cvec{e}_1 \ne \cvec{0} \) and \( \N^3 \) kills \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \). Thus \( \N^3 = 0 \ne \N^2 \). By @lem-monic-divisors, \( m_{\N} \in \{1, x, x^2, x^3\} \), and only \( x^3 \) annihilates \( \N \) (the others give \( \I_3, \N, \N^2 \ne 0 \)). So \( m_{\N} = x^3 \).
+\( 2\I_3 - 2\I_3 = \O \), so \( m_{2\I_3} \) divides \( x - 2 \); it is not \( 1 \), since \( \I_3 \ne \O \). Hence \( m_{2\I_3} = x - 2 \). For \( \N \): \( \N\cvec{e}_1 = \cvec{0} \), \( \N\cvec{e}_2 = \cvec{e}_1 \), \( \N\cvec{e}_3 = \cvec{e}_2 \), so \( \N^2\cvec{e}_3 = \cvec{e}_1 \ne \cvec{0} \) and \( \N^3 \) kills \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \). Thus \( \N^3 = \O \ne \N^2 \). By @lem-monic-divisors, \( m_{\N} \in \{1, x, x^2, x^3\} \), and only \( x^3 \) annihilates \( \N \) (the others give \( \I_3, \N, \N^2 \ne \O \)). So \( m_{\N} = x^3 \).
 :::
 
 **Why this definition.** Each clause has a job.
@@ -229,7 +229,7 @@ Let \( V \) be finite-dimensional with a basis \( \cB \), and let \( T \in \Lin{
 :::
 
 ::: {.proof}
-By @cor-matrix-of-polynomial-of-operator, \( \mtx{p(T)}{\cB}{\cB} = p(\mtx{T}{\cB}{\cB}) \) for every \( p \in F[x] \). An operator is zero exactly when its matrix is zero (@thm-linear-maps-isomorphic-to-matrices), so \( p(T) = 0 \) if and only if \( p(\mtx{T}{\cB}{\cB}) = 0 \). Thus \( T \) and \( \mtx{T}{\cB}{\cB} \) have the same ideal of annihilating polynomials, and hence the same monic generator. If \( \B = \P^{-1}\A \P \), then \( p(\B) = \P^{-1}p(\A)\P \) by @prp-similarity-invariants (c), so again \( p(\A) = 0 \) if and only if \( p(\B) = 0 \), and \( m_{\A} = m_{\B} \).
+By @cor-matrix-of-polynomial-of-operator, \( \mtx{p(T)}{\cB}{\cB} = p(\mtx{T}{\cB}{\cB}) \) for every \( p \in F[x] \). An operator is zero exactly when its matrix is zero (@thm-linear-maps-isomorphic-to-matrices), so \( p(T) = 0 \) if and only if \( p(\mtx{T}{\cB}{\cB}) = 0 \). Thus \( T \) and \( \mtx{T}{\cB}{\cB} \) have the same ideal of annihilating polynomials, and hence the same monic generator. If \( \B = \P^{-1}\A \P \), then \( p(\B) = \P^{-1}p(\A)\P \) by @prp-similarity-invariants (c), so again \( p(\A) = \O \) if and only if \( p(\B) = \O \), and \( m_{\A} = m_{\B} \).
 :::
 
 The theorem gives a quick non-similarity test. For instance \( \I_2 \) and \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) have the same characteristic polynomial, but \( m_{\I_2} = x - 1 \ne (x - 1)^2 = m_{\J} \), so they are not similar.
@@ -243,7 +243,7 @@ Let \( \A \in M_k(F) \) and \( \B \in M_l(F) \) with \( k, l \ge 1 \). Then \( m
 :::
 
 ::: {.proof}
-Let \( p \in F[x] \). By @thm-block-diagonal-arithmetic (b), \( p(\A \oplus \B) = p(\A) \oplus p(\B) \), which is zero if and only if \( p(\A) = 0 \) and \( p(\B) = 0 \). By @thm-minimal-polynomial-divides, this holds if and only if \( p \in \langle m_{\A} \rangle \cap \langle m_{\B} \rangle \). So \( I_{\A \oplus \B} = \langle m_{\A} \rangle \cap \langle m_{\B} \rangle \). This ideal contains \( m_{\A \oplus \B} \ne 0 \), and by @def-lcm-polynomials its monic generator is \( \operatorname{lcm}(m_{\A}, m_{\B}) \). By @def-minimal-polynomial its monic generator is also \( m_{\A \oplus \B} \), and the monic generator is unique (@thm-ideals-principal).
+Let \( p \in F[x] \). By @thm-block-diagonal-arithmetic (b), \( p(\A \oplus \B) = p(\A) \oplus p(\B) \), which is zero if and only if \( p(\A) = \O \) and \( p(\B) = \O \). By @thm-minimal-polynomial-divides, this holds if and only if \( p \in \langle m_{\A} \rangle \cap \langle m_{\B} \rangle \). So \( I_{\A \oplus \B} = \langle m_{\A} \rangle \cap \langle m_{\B} \rangle \). This ideal contains \( m_{\A \oplus \B} \ne 0 \), and by @def-lcm-polynomials its monic generator is \( \operatorname{lcm}(m_{\A}, m_{\B}) \). By @def-minimal-polynomial its monic generator is also \( m_{\A \oplus \B} \), and the monic generator is unique (@thm-ideals-principal).
 :::
 
 For example, \( \diag(1, 1, 2) = \I_2 \oplus (2) \) has \( m = \operatorname{lcm}(x - 1, x - 2) = (x - 1)(x - 2) \), as computed above. And \( \J \oplus (1) \) has \( m = \operatorname{lcm}\big((x - 1)^2, x - 1\big) = (x - 1)^2 \): a block can contribute a factor that the other block already contains, and then the factor is not repeated. This is the difference from the characteristic polynomial, which multiplies: \( p_{\A \oplus \B} = p_{\A}\,p_{\B} \).
@@ -267,7 +267,7 @@ Even the minimal and characteristic polynomials **together** do not decide simil
 1. Define the minimal polynomial of an operator \( T \) on a finite-dimensional space, and give its two equivalent descriptions.
 2. True or false: \( m_{\A} = p_{\A} \) for every \( \A \in M_n(F) \). Justify your answer.
 3. State the relation between the roots of \( m_T \) and the eigenvalues of \( T \).
-4. Let \( \A \ne 0 \) satisfy \( \A^3 = 0 \). Which polynomials can \( m_{\A} \) be?
+4. Let \( \A \ne \O \) satisfy \( \A^3 = \O \). Which polynomials can \( m_{\A} \) be?
 5. True or false: if \( m_{\A} = m_{\B} \), then \( \A \sim \B \). Justify your answer.
 6. Explain why multiplication by \( x \) on \( F[x] \) has no minimal polynomial.
 :::
@@ -280,7 +280,7 @@ Even the minimal and characteristic polynomials **together** do not decide simil
 
 (c) They coincide: \( m_T(\lambda) = 0 \) if and only if \( \lambda \) is an eigenvalue of \( T \) (@thm-minimal-polynomial-roots).
 
-(d) By @thm-minimal-polynomial-divides, \( m_{\A} \mid x^3 \), so \( m_{\A} \in \{1, x, x^2, x^3\} \) by @lem-monic-divisors. It is not \( 1 \) (as \( \I \ne 0 \)) and not \( x \) (as \( \A \ne 0 \)). So \( m_{\A} = x^2 \) or \( m_{\A} = x^3 \), and both occur: \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and the matrix \( \N \) of the Quick check.
+(d) By @thm-minimal-polynomial-divides, \( m_{\A} \mid x^3 \), so \( m_{\A} \in \{1, x, x^2, x^3\} \) by @lem-monic-divisors. It is not \( 1 \) (as \( \I \ne \O \)) and not \( x \) (as \( \A \ne \O \)). So \( m_{\A} = x^2 \) or \( m_{\A} = x^3 \), and both occur: \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and the matrix \( \N \) of the Quick check.
 
 (e) False. \( \diag(1, 1, 2) \) and \( \diag(1, 2, 2) \) have the same minimal polynomial but different characteristic polynomials.
 
@@ -317,7 +317,7 @@ Hence decide whether \( \A_3 \) and \( \A_4 \) are similar.
   &= \begin{pmatrix} -1 & -1 & -1 \\ 1 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix} \ne 0 .
 \end{aligned}
 \]
-Next candidate: multiplying this on the left by \( \A_3 - \I \), the rows of the result are \( (1, 1, 1)\M \), \( (0, 0, -1)\M \) and \( (-1, -1, 0)\M \), where \( \M \) is the matrix just found. Since the rows of \( \M \) sum to zero and its third row is zero, all three products are \( \cvec{0} \). So \( (\A_3 - \I)^2(\A_3 - 2\I) = 0 \), and by @lem-monic-divisors, \( m_{\A_3} = (x - 1)^2(x - 2) \).
+Next candidate: multiplying this on the left by \( \A_3 - \I \), the rows of the result are \( (1, 1, 1)\M \), \( (0, 0, -1)\M \) and \( (-1, -1, 0)\M \), where \( \M \) is the matrix just found. Since the rows of \( \M \) sum to zero and its third row is zero, all three products are \( \cvec{0} \). So \( (\A_3 - \I)^2(\A_3 - 2\I) = \O \), and by @lem-monic-divisors, \( m_{\A_3} = (x - 1)^2(x - 2) \).
 
 (d) Again \( (x - 1)(x - 2) \mid m_{\A_4} \), and
 \[
@@ -364,7 +364,7 @@ Let \( n \ge 2 \), \( p = x^n + a_{n-1}x^{n-1} + \dots + a_1x + a_0 \in F[x] \),
 ::: {.solution}
 (a) Column \( k \) of \( \C \), for \( k \le n - 1 \), has a single \( 1 \) in row \( k + 1 \), so \( \C\cvec{e}_k = \cvec{e}_{k+1} \). By induction on \( k \), \( \C^k\cvec{e}_1 = \C(\C^{k-1}\cvec{e}_1) = \C\cvec{e}_k = \cvec{e}_{k+1} \).
 
-(b) Let \( q = \sum_{k=0}^{d} b_kx^k \ne 0 \) with \( d \le n - 1 \). By (a), \( q(\C)\cvec{e}_1 = \sum_k b_k\C^k\cvec{e}_1 = \sum_k b_k\cvec{e}_{k+1} \), which is not \( \cvec{0} \) because some \( b_k \ne 0 \). So \( q(\C) \ne 0 \).
+(b) Let \( q = \sum_{k=0}^{d} b_kx^k \ne 0 \) with \( d \le n - 1 \). By (a), \( q(\C)\cvec{e}_1 = \sum_k b_k\C^k\cvec{e}_1 = \sum_k b_k\cvec{e}_{k+1} \), which is not \( \cvec{0} \) because some \( b_k \ne 0 \). So \( q(\C) \ne \O \).
 
 (c) By (a), \( \C^n\cvec{e}_1 = \C\cvec{e}_n \), the last column \( (-a_0, \dots, -a_{n-1}) = -\sum_{k=0}^{n-1} a_k\cvec{e}_{k+1} \). Hence
 \[
@@ -372,7 +372,7 @@ p(\C)\cvec{e}_1 = \C^n\cvec{e}_1 + \sum_{k=0}^{n-1} a_k\C^k\cvec{e}_1 = -\sum_k 
 \]
 For \( k \le n - 1 \), polynomials in \( \C \) commute (@thm-evaluation-homomorphism (c)), so \( p(\C)\cvec{e}_{k+1} = p(\C)\C^k\cvec{e}_1 = \C^kp(\C)\cvec{e}_1 = \cvec{0} \).
 
-(d) By (c), \( p(\C) \) kills the standard basis, so \( p(\C) = 0 \) and \( m_{\C} \mid p \). By (b), \( \deg m_{\C} \ge n = \deg p \). Two monic polynomials, one dividing the other, with \( \deg m_{\C} \ge \deg p \), are equal (@prp-divisibility-properties (c), (d)). So \( m_{\C} = p \), and \( p = p_{\C} \) by @exr-characteristic-polynomial-c1 (b). Every monic polynomial of degree \( n \ge 2 \) is therefore the minimal polynomial of some \( n \times n \) matrix.
+(d) By (c), \( p(\C) \) kills the standard basis, so \( p(\C) = \O \) and \( m_{\C} \mid p \). By (b), \( \deg m_{\C} \ge n = \deg p \). Two monic polynomials, one dividing the other, with \( \deg m_{\C} \ge \deg p \), are equal (@prp-divisibility-properties (c), (d)). So \( m_{\C} = p \), and \( p = p_{\C} \) by @exr-characteristic-polynomial-c1 (b). Every monic polynomial of degree \( n \ge 2 \) is therefore the minimal polynomial of some \( n \times n \) matrix.
 :::
 
 ### C. Going deeper

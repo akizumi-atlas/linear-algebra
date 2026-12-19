@@ -380,7 +380,7 @@ Consequently, if \( p_T \) splits over \( F \), then the elementary divisors of 
 :::
 
 ::: {.proof}
-Put \( \J = \J_k(\lambda) \). Then \( \J - \lambda \I = \J_k(0) \) satisfies \( \J_k(0)^k = 0 \ne \J_k(0)^{k-1} \), so \( (x - \lambda)^k \) annihilates \( \J \) and no smaller power does; by @lem-monic-divisors and @thm-minimal-polynomial-divides, \( m_{\J} = (x-\lambda)^k \). Also \( p_{\J} = (x - \lambda)^k \) (@thm-det-triangular), so \( m_{\J} = p_{\J} \) and \( \J \) is cyclic (@thm-cyclic-iff-min-equals-char). By the last sentence of that theorem, \( \J \) is similar to \( \C(m_{\J}) = \C\big((x-\lambda)^k\big) \).
+Put \( \J = \J_k(\lambda) \). Then \( \J - \lambda \I = \J_k(0) \) satisfies \( \J_k(0)^k = \O \ne \J_k(0)^{k-1} \), so \( (x - \lambda)^k \) annihilates \( \J \) and no smaller power does; by @lem-monic-divisors and @thm-minimal-polynomial-divides, \( m_{\J} = (x-\lambda)^k \). Also \( p_{\J} = (x - \lambda)^k \) (@thm-det-triangular), so \( m_{\J} = p_{\J} \) and \( \J \) is cyclic (@thm-cyclic-iff-min-equals-char). By the last sentence of that theorem, \( \J \) is similar to \( \C(m_{\J}) = \C\big((x-\lambda)^k\big) \).
 
 Now suppose \( p_T \) splits and let \( \cB \) be a Jordan basis, with \( \mtx{T}{\cB}{\cB} = \J_{k_1}(\mu_1) \oplus \dots \oplus \J_{k_m}(\mu_m) \) (@thm-jordan-canonical-form). Each block corresponds to a \( T \)-invariant subspace \( U_l \), spanned by the segment \( \cB_l \) of \( \cB \) belonging to it, with \( V = U_1 \oplus \dots \oplus U_m \) and \( \mtx{T|_{U_l}}{\cB_l}{\cB_l} = \J_{k_l}(\mu_l) \). By the first paragraph, \( m_{T|_{U_l}} = p_{T|_{U_l}} = (x - \mu_l)^{k_l} \), so \( T|_{U_l} \) is cyclic: there is \( \elem{v}_l \in U_l \) with \( U_l = Z(\elem{v}_l; T) \) and \( m_{T,\elem{v}_l} = (x-\mu_l)^{k_l} \) (@thm-cyclic-iff-min-equals-char, @thm-cyclic-subspace-basis (c)). Since \( x - \mu_l \) is irreducible, being of degree \( 1 \), this exhibits \( V \) as a direct sum of cyclic subspaces with prime-power annihilators, so by @cor-invariant-factors-unique (b) the elementary divisors of \( T \) are exactly the polynomials \( (x - \mu_l)^{k_l} \). Replacing each Jordan block by the similar companion block, or conversely, therefore turns one form into the other.
 :::
@@ -400,7 +400,7 @@ Let \( K \) be a subfield of a field \( L \) and let \( \M \in M_{m \times n}(K)
 :::
 
 ::: {.proof}
-If \( \M = 0 \), both ranks are \( 0 \). Otherwise, by @thm-rank-via-minors (a), each rank is the largest \( k \) such that some \( k \times k \) minor of \( \M \) is non-zero. The minors are determinants of submatrices of \( \M \), computed by the Leibniz formula from the entries of \( \M \) (@def-determinant), so they are the **same elements of \( K \)** whichever field we regard \( \M \) in. And an element of \( K \) is zero in \( K \) if and only if it is zero in \( L \). So the two largest such \( k \) agree.
+If \( \M = \O \), both ranks are \( 0 \). Otherwise, by @thm-rank-via-minors (a), each rank is the largest \( k \) such that some \( k \times k \) minor of \( \M \) is non-zero. The minors are determinants of submatrices of \( \M \), computed by the Leibniz formula from the entries of \( \M \) (@def-determinant), so they are the **same elements of \( K \)** whichever field we regard \( \M \) in. And an element of \( K \) is zero in \( K \) if and only if it is zero in \( L \). So the two largest such \( k \) agree.
 :::
 
 ::: {#cor-similarity-field-independent}
@@ -491,7 +491,7 @@ Find the invariant factors of \( \A \), its rational canonical form (@thm-ration
 :::
 
 ::: {.solution}
-*The characteristic polynomial.* In \( 2 \times 2 \) blocks, \( \A = \begin{pmatrix} \R & \I_2 \\ 0 & \R \end{pmatrix} \) with \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), so \( x\I - \A \) is block upper triangular and \( p_{\A} = (\det(x\I_2 - \R))^2 = (x^2+1)^2 \) (@thm-det-block-triangular), as stated.
+*The characteristic polynomial.* In \( 2 \times 2 \) blocks, \( \A = \begin{pmatrix} \R & \I_2 \\ \O & \R \end{pmatrix} \) with \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), so \( x\I - \A \) is block upper triangular and \( p_{\A} = (\det(x\I_2 - \R))^2 = (x^2+1)^2 \) (@thm-det-block-triangular), as stated.
 
 *The minimal polynomial.* By @thm-minimal-polynomial-divides and @lem-monic-divisors, \( m_{\A} \) is \( x^2+1 \) or \( (x^2+1)^2 \). Compute \( \A^2 \): its columns are \( \A \) applied to the columns of \( \A \). With \( \cvec{c}_1, \dots, \cvec{c}_4 \) the columns of \( \A \),
 \[
@@ -515,7 +515,7 @@ Hence \( m_{\A} = (x^2+1)^2 = p_{\A} \), and \( \A \) is cyclic (@thm-cyclic-iff
 \]
 The elementary divisor form (@thm-elementary-divisor-form) is the same matrix, since \( x^2+1 \) is irreducible over \( \nQ \) and \( d_1 \) is already a prime power.
 
-*A cyclic vector.* By @thm-cyclic-iff-min-equals-char we need \( \cvec{v} \) with \( m_{\A,\cvec{v}} = m_{\A} \); since \( \A^2 + \I \ne 0 \), pick \( \cvec{v} \) with \( (\A^2+\I)\cvec{v} \ne \cvec{0} \). The third column of \( \A^2 + \I \) is non-zero, so \( \cvec{v} = \cvec{e}_3 \) works: then \( (\A^2+\I)\cvec{v} \ne \cvec{0} \), so \( m_{\A,\cvec{v}} \nmid x^2+1 \), and as \( m_{\A,\cvec{v}} \) divides \( (x^2+1)^2 \) it must equal \( (x^2+1)^2 \) (@lem-monic-divisors). Its chain is
+*A cyclic vector.* By @thm-cyclic-iff-min-equals-char we need \( \cvec{v} \) with \( m_{\A,\cvec{v}} = m_{\A} \); since \( \A^2 + \I \ne \O \), pick \( \cvec{v} \) with \( (\A^2+\I)\cvec{v} \ne \cvec{0} \). The third column of \( \A^2 + \I \) is non-zero, so \( \cvec{v} = \cvec{e}_3 \) works: then \( (\A^2+\I)\cvec{v} \ne \cvec{0} \), so \( m_{\A,\cvec{v}} \nmid x^2+1 \), and as \( m_{\A,\cvec{v}} \) divides \( (x^2+1)^2 \) it must equal \( (x^2+1)^2 \) (@lem-monic-divisors). Its chain is
 \[
 \begin{aligned}
 \cvec{v} &= (0,0,1,0), \quad \A\cvec{v} = (1,0,0,1), \quad \A^2\cvec{v} = (0,2,-1,0), \\
@@ -540,7 +540,7 @@ the second determinant vanishing because it has a zero row, and the first being 
 \[
 \A(\A^3\cvec{v}) = -\cvec{v} - 2\A^2\cvec{v} ,
 \]
-which is the annihilator relation \( \A^4 + 2\A^2 + \I = 0 \) applied to \( \cvec{v} \). Verifying it directly: \( \A(-3,0,0,-1) = -3(0,1,0,0) - (0,1,-1,0) = (0,-4,1,0) \), while
+which is the annihilator relation \( \A^4 + 2\A^2 + \I = \O \) applied to \( \cvec{v} \). Verifying it directly: \( \A(-3,0,0,-1) = -3(0,1,0,0) - (0,1,-1,0) = (0,-4,1,0) \), while
 \[
 -\cvec{v} - 2\A^2\cvec{v} = -(0,0,1,0) - 2(0,2,-1,0) = (0, -4, 2 - 1, 0) = (0,-4,1,0) . \checkmark
 \]

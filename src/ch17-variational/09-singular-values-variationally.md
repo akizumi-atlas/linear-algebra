@@ -611,7 +611,7 @@ Let \( \A \in M_{m\times n}(F) \) have rank \( r \ge 1 \).
 \]
 contradicting the hypothesis. Hence \( \rank\B \ge r \).
 
-(b) If \( \A = 0 \) any \( \varepsilon > 0 \) works, since then \( r = 0 \) and every \( \B \) has rank at least \( 0 \). Otherwise take \( \varepsilon = \sigma_r(\A) \), which is \( > 0 \) because \( \A \) has exactly \( r = \rank\A \) non-zero singular values (@thm-compact-svd). Then (a) applies.
+(b) If \( \A = \O \) any \( \varepsilon > 0 \) works, since then \( r = 0 \) and every \( \B \) has rank at least \( 0 \). Otherwise take \( \varepsilon = \sigma_r(\A) \), which is \( > 0 \) because \( \A \) has exactly \( r = \rank\A \) non-zero singular values (@thm-compact-svd). Then (a) applies.
 
 (c) Take \( \A = \diag(1, 0) \), of rank \( 1 \), and \( \B = \diag(1, \delta) \) with \( \delta > 0 \). Then \( \A - \B = \diag(0, -\delta) \), so \( \norm{\A - \B}_2 = \delta \), as small as we like, while \( \rank\B = 2 > 1 = \rank\A \). Rank can jump **up** under an arbitrarily small perturbation, and never jumps down under a small one: that asymmetry is exactly (a), and it is why numerical rank is defined by a threshold on the singular values rather than by exact vanishing.
 :::

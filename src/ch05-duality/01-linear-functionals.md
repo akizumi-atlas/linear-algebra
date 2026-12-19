@@ -293,7 +293,7 @@ Parts (a), (b) (first sentence) and (c) hold for **every** vector space \( V \);
 :::: {#exm-trace-test-zero-matrix}
 [A Matrix Killed by Every Trace]
 
-Let \( \A \in M_n(F) \) satisfy \( \tr(\A\X) = 0 \) for every \( \X \in M_n(F) \). Show that \( \A = 0 \). Deduce that every linear functional on \( M_n(F) \) is \( \X \mapsto \tr(\A\X) \) for exactly one \( \A \in M_n(F) \).
+Let \( \A \in M_n(F) \) satisfy \( \tr(\A\X) = 0 \) for every \( \X \in M_n(F) \). Show that \( \A = \O \). Deduce that every linear functional on \( M_n(F) \) is \( \X \mapsto \tr(\A\X) \) for exactly one \( \A \in M_n(F) \).
 ::::
 
 ::: {.solution}
@@ -301,7 +301,7 @@ The matrix units \( \E_{ij} \) form a basis of \( M_n(F) \) (@exm-standard-bases
 \[
 \tr(\A\E_{ji}) = a_{ij} = \varepsilon_{ij}(\A).
 \]
-Taking \( \X = \E_{ji} \) in the hypothesis gives \( \varepsilon_{ij}(\A) = 0 \) for all \( i, j \). By @thm-functionals-separate-points (b), \( \A = 0 \).
+Taking \( \X = \E_{ji} \) in the hypothesis gives \( \varepsilon_{ij}(\A) = 0 \) for all \( i, j \). By @thm-functionals-separate-points (b), \( \A = \O \).
 
 For the deduction, let \( \Theta \colon M_n(F) \to M_n(F)^{*} \), \( \Theta(\A)(\X) \coloneqq \tr(\A\X) \). Each \( \Theta(\A) \) is linear in \( \X \), and \( \Theta \) is linear in \( \A \), both by @thm-trace-properties (1) and the distributive laws of @thm-matrix-multiplication-properties. We just showed \( \ker\Theta = \{0\} \), so \( \Theta \) is injective (@thm-injective-iff-trivial-kernel). Since \( \dim M_n(F)^{*} = n^2 = \dim M_n(F) \) (@cor-dimension-dual-space), \( \Theta \) is bijective by @cor-rank-nullity-consequences (e). This is the matrix analogue of @thm-functionals-on-fn.
 :::

@@ -62,11 +62,11 @@ In words: \( \P_n \) is pure data movement and does no arithmetic; \( \D_m \) su
 
 Let \( n = 2m \) with \( m \ge 1 \). Then
 \[
-\W_n = \B_n \begin{pmatrix} \W_m & 0 \\ 0 & \W_m \end{pmatrix} \P_n .
+\W_n = \B_n \begin{pmatrix} \W_m & \O \\ \O & \W_m \end{pmatrix} \P_n .
 \]
 Equivalently, for the unitary Fourier matrices,
 \[
-\F_n = \frac{1}{\sqrt2}\,\B_n \begin{pmatrix} \F_m & 0 \\ 0 & \F_m \end{pmatrix} \P_n .
+\F_n = \frac{1}{\sqrt2}\,\B_n \begin{pmatrix} \F_m & \O \\ \O & \F_m \end{pmatrix} \P_n .
 \]
 :::
 
@@ -138,9 +138,9 @@ Here \( m = 2 \) and \( \omega_4 = i \), so \( \D_2 = \diag(1, i) \) and
 \quad
 \W_2 = \begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix}.
 \]
-Multiplying, \( \begin{pmatrix}\W_2 & 0 \\ 0 & \W_2\end{pmatrix}\P_4 \) has rows \( (1,0,1,0) \), \( (1,0,-1,0) \), \( (0,1,0,1) \), \( (0,1,0,-1) \). Applying \( \B_4 \) adds row 3 to row 1, adds \( i \) times row 4 to row 2, and so on, giving
+Multiplying, \( \begin{pmatrix}\W_2 & \O \\ \O & \W_2\end{pmatrix}\P_4 \) has rows \( (1,0,1,0) \), \( (1,0,-1,0) \), \( (0,1,0,1) \), \( (0,1,0,-1) \). Applying \( \B_4 \) adds row 3 to row 1, adds \( i \) times row 4 to row 2, and so on, giving
 \[
-\B_4\begin{pmatrix}\W_2 & 0 \\ 0 & \W_2\end{pmatrix}\P_4
+\B_4\begin{pmatrix}\W_2 & \O \\ \O & \W_2\end{pmatrix}\P_4
 = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & i & -1 & -i \\ 1 & -1 & 1 & -1 \\ 1 & -i & -1 & i\end{pmatrix} = \W_4 ,
 \]
 whose \( (j,k) \)-entry is \( i^{jk} \). Dividing by \( \sqrt4 = 2 \) returns the matrix \( \F = \tfrac12\W_4 \) written out in @exm-fourier-matrix-4.
@@ -278,7 +278,7 @@ operations, where \( C \) is as in @thm-fft-cost. Consequently, the product of t
 \]
 Conjugating the identity of @thm-fft-factorization entry by entry, and noting that \( \P_n \) is real, gives
 \[
-\conj{\W_n} = \conj{\B_n}\begin{pmatrix} \conj{\W_m} & 0 \\ 0 & \conj{\W_m}\end{pmatrix}\P_n ,
+\conj{\W_n} = \conj{\B_n}\begin{pmatrix} \conj{\W_m} & \O \\ \O & \conj{\W_m}\end{pmatrix}\P_n ,
 \]
 which is the same factorization with every \( \omega_n \) replaced by \( \conj{\omega_n} = \omega_n^{-1} \). The procedure therefore runs verbatim with \( \omega_n^{-1} \) in place of \( \omega_n \) and computes \( \conj{\W_n}\cvec{y} \) in \( C(n) \) operations.
 
@@ -334,7 +334,7 @@ None of this is a new theorem about the discrete Fourier transform. The matrix \
 ::: {.solution}
 (a) \( \W_n = \sqrt n\,\F_n \), with \( (\W_n)_{jk} = \omega_n^{jk} \) for \( 0 \le j,k \le n-1 \) and \( \omega_n = e^{2\pi i/n} \) (@def-dft-matrix). It is the matrix of the discrete Fourier transform \( \cvec{c} \mapsto \widehat{\cvec{c}} \) of Chapter 12 §09.
 
-(b) \( \W_n = \B_n\left(\begin{smallmatrix}\W_m & 0\\ 0 & \W_m\end{smallmatrix}\right)\P_n \) for \( n = 2m \). Applying \( \P_n \) costs nothing, since it only moves entries; the middle factor costs two transforms of length \( m \); and \( \B_n \) costs \( m-1 \) multiplications and \( 2m \) additions and subtractions.
+(b) \( \W_n = \B_n\left(\begin{smallmatrix}\W_m & \O\\ \O & \W_m\end{smallmatrix}\right)\P_n \) for \( n = 2m \). Applying \( \P_n \) costs nothing, since it only moves entries; the middle factor costs two transforms of length \( m \); and \( \B_n \) costs \( m-1 \) multiplications and \( 2m \) additions and subtractions.
 
 (c) Directly: \( n^2 \) multiplications and \( n(n-1) \) additions, that is \( 2n^2 - n \). By the algorithm: \( C(n) = \tfrac32 n\log_2 n - n + 1 \) (@thm-fft-cost).
 

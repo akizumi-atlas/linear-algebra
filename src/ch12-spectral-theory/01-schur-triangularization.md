@@ -317,7 +317,7 @@ with diagonal \( (2, 1) \) and a different corner entry. So a Schur form is **no
 
 (d) The Fundamental Theorem of Algebra, twice: once so that \( p_T \) splits into the list of \( n \) roots the statement speaks of (@cor-complex-polynomial-splits), and once for the existence of an eigenvalue of \( T^{*} \) at each stage of the induction. It came from @thm-complex-operator-has-eigenvalue, whose proof rests on the Fundamental Theorem of Algebra (@thm-fundamental-theorem-of-algebra); over \( \nR \) the rotation \( \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) has no eigenvalue at all. Every other step is valid over \( \nR \).
 
-(e) \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). It is already upper triangular in the standard orthonormal basis. It is not diagonal in any basis, orthonormal or not: its only eigenvalue is \( 0 \), so a diagonal form would be the zero matrix, and \( \A \ne 0 \).
+(e) \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). It is already upper triangular in the standard orthonormal basis. It is not diagonal in any basis, orthonormal or not: its only eigenvalue is \( 0 \), so a diagonal form would be the zero matrix, and \( \A \ne \O \).
 :::
 
 ### B. Practice
@@ -410,7 +410,7 @@ Let \( \T \in M_n(\nC) \) be upper triangular with diagonal entries \( \lambda_1
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove by induction on \( k \) that the first \( k \) columns of \( \N_k \) are zero.
-2. Deduce that \( p_{\T}(\T) = 0 \).
+2. Deduce that \( p_{\T}(\T) = \O \).
 3. Deduce the Cayley–Hamilton Theorem (@thm-cayley-hamilton) for every \( \A \in M_n(\nC) \), using @cor-schur-matrix.
 :::
 
@@ -422,11 +422,11 @@ Let \( \T \in M_n(\nC) \) be upper triangular with diagonal entries \( \lambda_1
 
 Assume the first \( k - 1 \) columns of \( \N_{k-1} \) are zero, where \( 2 \le k \le n \). Then \( \N_k = \N_{k-1}(\T - \lambda_k\I) \), so the \( j \)-th column of \( \N_k \) is \( \N_{k-1}\cvec{c}_j \) with \( \cvec{c}_j \) the \( j \)-th column of \( \T - \lambda_k\I \). For \( j \le k - 1 \) we get \( \N_k\cvec{e}_j = \N_{k-1}(\T - \lambda_k\I)\cvec{e}_j \), and since \( (\T - \lambda_k\I)\cvec{e}_j \in \Span(\cvec{e}_1, \dots, \cvec{e}_j) \) by upper triangularity, this is a combination of the first \( j \le k - 1 \) columns of \( \N_{k-1} \), all zero. For \( j = k \) the column \( \cvec{c}_k \) of \( \T - \lambda_k\I \) has its \( (k, k) \) entry equal to \( \lambda_k - \lambda_k = 0 \) and zeros below, so \( \cvec{c}_k \in \Span(\cvec{e}_1, \dots, \cvec{e}_{k-1}) \), and \( \N_{k-1}\cvec{c}_k \) is a combination of the first \( k - 1 \) columns of \( \N_{k-1} \), again zero. So all of the first \( k \) columns of \( \N_k \) vanish.
 
-(b) By @thm-diagonal-of-triangular-form (a), \( p_{\T} = (x - \lambda_1)\cdots(x - \lambda_n) \), so \( p_{\T}(\T) = \N_n \). By (a) with \( k = n \), all \( n \) columns of \( \N_n \) are zero, that is \( p_{\T}(\T) = 0 \).
+(b) By @thm-diagonal-of-triangular-form (a), \( p_{\T} = (x - \lambda_1)\cdots(x - \lambda_n) \), so \( p_{\T}(\T) = \N_n \). By (a) with \( k = n \), all \( n \) columns of \( \N_n \) are zero, that is \( p_{\T}(\T) = \O \).
 
 (c) Write \( \A = \U\T\U^{*} \) by @cor-schur-matrix. Similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant), so \( p_{\A} = p_{\T} \), and \( \A^k = \U\T^k\U^{*} \) for every \( k \ge 0 \) because the inner factors \( \U^{*}\U \) cancel. Hence
 \[
-p_{\A}(\A) = \U\,p_{\T}(\T)\,\U^{*} = \U\,0\,\U^{*} = 0 .
+p_{\A}(\A) = \U\,p_{\T}(\T)\,\U^{*} = \U\,\O\,\U^{*} = \O .
 \]
 Chapter 9 reached the same conclusion from the flag of invariant subspaces (@exr-triangularization-c1); here the whole argument happens inside one matrix product.
 :::

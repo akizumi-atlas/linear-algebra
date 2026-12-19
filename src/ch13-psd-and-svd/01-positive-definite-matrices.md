@@ -52,7 +52,7 @@ Put \( \S = \A - \A^{*} \). For every \( \cvec{x} \), moving the star across (@l
 \[
 \inner{\A^{*}\cvec{x}}{\cvec{x}} = \inner{\cvec{x}}{\A\cvec{x}} = \conj{\inner{\A\cvec{x}}{\cvec{x}}} = \inner{\A\cvec{x}}{\cvec{x}} ,
 \]
-the last equality because the number is real. Hence \( \inner{\S\cvec{x}}{\cvec{x}} = 0 \) for every \( \cvec{x} \in \nC^n \), and @thm-complex-zero-test gives \( \S = 0 \).
+the last equality because the number is real. Hence \( \inner{\S\cvec{x}}{\cvec{x}} = 0 \) for every \( \cvec{x} \in \nC^n \), and @thm-complex-zero-test gives \( \S = \O \).
 :::
 
 So over \( \nC \) one may state the definition with (P2) alone; over \( \nR \) one may not. We keep (P1) in the definition for both fields, so that a single sentence covers them and so that no reader has to remember which field licenses which shortcut.
@@ -466,18 +466,18 @@ Let \( \A \in M_n(F) \) with \( \A \succeq 0 \).
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( a_{ii} \ge 0 \) for every \( i \), and that \( \tr \A \ge 0 \).
 2. Prove that if \( \tr \A = 0 \) then \( \A = 0 \).
-3. Deduce that if \( \A \succeq 0 \) and \( -\A \succeq 0 \), then \( \A = 0 \).
+3. Deduce that if \( \A \succeq 0 \) and \( -\A \succeq 0 \), then \( \A = \O \).
 :::
 ::::
 
 ::: {.solution}
 (a) \( a_{ii} = \cvec{e}_i^{*}\A\cvec{e}_i = \inner{\A\cvec{e}_i}{\cvec{e}_i} \ge 0 \) by (P2). Summing, \( \tr \A = \sum_i a_{ii} \ge 0 \).
 
-(b) Write \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1, \dots, \lambda_n) \) the eigenvalues (@cor-spectral-complex-matrix, @cor-spectral-real-matrix). Then \( \tr \A = \tr(\D\U^{*}\U) = \tr \D = \sum_i\lambda_i \) by @thm-trace-properties, and each \( \lambda_i \ge 0 \) by @thm-psd-characterizations (b). A sum of non-negative reals is \( 0 \) only if every term is \( 0 \), so \( \D = 0 \) and hence \( \A = 0 \).
+(b) Write \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1, \dots, \lambda_n) \) the eigenvalues (@cor-spectral-complex-matrix, @cor-spectral-real-matrix). Then \( \tr \A = \tr(\D\U^{*}\U) = \tr \D = \sum_i\lambda_i \) by @thm-trace-properties, and each \( \lambda_i \ge 0 \) by @thm-psd-characterizations (b). A sum of non-negative reals is \( 0 \) only if every term is \( 0 \), so \( \D = \O \) and hence \( \A = \O \).
 
-Alternatively, without eigenvalues: by (a) each \( a_{ii} \ge 0 \), so \( \tr \A = 0 \) forces every \( a_{ii} = 0 \). Writing \( \A = \B^{*}\B \) (@thm-psd-characterizations (c)), the \( i \)-th diagonal entry is \( \norm{\cvec{b}_i}^2 \) for the \( i \)-th column \( \cvec{b}_i \) of \( \B \); so every column of \( \B \) is \( \cvec{0} \), that is \( \B = 0 \) and \( \A = 0 \).
+Alternatively, without eigenvalues: by (a) each \( a_{ii} \ge 0 \), so \( \tr \A = 0 \) forces every \( a_{ii} = 0 \). Writing \( \A = \B^{*}\B \) (@thm-psd-characterizations (c)), the \( i \)-th diagonal entry is \( \norm{\cvec{b}_i}^2 \) for the \( i \)-th column \( \cvec{b}_i \) of \( \B \); so every column of \( \B \) is \( \cvec{0} \), that is \( \B = \O \) and \( \A = \O \).
 
-(c) If both \( \A \succeq 0 \) and \( -\A \succeq 0 \), then by (a) \( \tr \A \ge 0 \) and \( \tr(-\A) = -\tr \A \ge 0 \), so \( \tr \A = 0 \) and (b) gives \( \A = 0 \).
+(c) If both \( \A \succeq 0 \) and \( -\A \succeq 0 \), then by (a) \( \tr \A \ge 0 \) and \( \tr(-\A) = -\tr \A \ge 0 \), so \( \tr \A = 0 \) and (b) gives \( \A = \O \).
 :::
 
 :::: {#exr-positive-definite-matrices-c2}
@@ -487,7 +487,7 @@ Let \( \cP_n \subseteq M_n(F) \) be the set of positive semidefinite matrices.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if \( \A, \B \in \cP_n \) and \( c \ge 0 \) is real, then \( \A + \B \in \cP_n \) and \( c\A \in \cP_n \). (A set with these two properties is a **convex cone**: it contains \( (1-t)\A + t\B \) for \( 0 \le t \le 1 \) as well.)
-2. Prove that \( \cP_n \) contains no line through \( 0 \): if \( \A \in \cP_n \) and \( -\A \in \cP_n \) then \( \A = 0 \).
+2. Prove that \( \cP_n \) contains no line through \( 0 \): if \( \A \in \cP_n \) and \( -\A \in \cP_n \) then \( \A = \O \).
 3. Prove that \( \cP_n \) is closed under congruence: if \( \A \in \cP_n \) and \( \S \in M_n(F) \), then \( \S^{*}\A\S \in \cP_n \). Give an example showing that \( \cP_n \) is **not** closed under multiplication.
 :::
 

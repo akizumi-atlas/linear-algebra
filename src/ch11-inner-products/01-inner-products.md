@@ -431,7 +431,7 @@ which is \( 0 \) only if \( x_2 = 0 \) and \( x_1 + x_2 = 0 \), that is \( \cvec
 
 (c) Not an inner product. (IP2) fails: with \( \cvec{x} = (0, 1) \) and \( \cvec{y} = (0, i) \) we get \( \inner{\cvec{x}}{\cvec{y}} = i \) and \( \inner{\cvec{y}}{\cvec{x}} = i \), while (IP2) would require \( \inner{\cvec{y}}{\cvec{x}} = \conj{i} = -i \). Positivity fails too, at \( \cvec{x} = (0, i) \): \( \inner{\cvec{x}}{\cvec{x}} = i^2 = -1 \).
 
-(d) Not an inner product. It is bilinear, and symmetric by @thm-trace-properties (3). But (IP3) fails for \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \ne 0 \), since \( \N^2 = 0 \) and so \( \inner{\N}{\N} = \tr(\N^2) = 0 \). Replacing \( \tr(\A\B) \) by \( \tr(\B\tp\A) \) repairs it: that is the Frobenius inner product.
+(d) Not an inner product. It is bilinear, and symmetric by @thm-trace-properties (3). But (IP3) fails for \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \ne \O \), since \( \N^2 = \O \) and so \( \inner{\N}{\N} = \tr(\N^2) = 0 \). Replacing \( \tr(\A\B) \) by \( \tr(\B\tp\A) \) repairs it: that is the Frobenius inner product.
 
 (e) An inner product: the node example with the three distinct nodes \( 0, 1, 2 \) on \( \nR[x]_{\le 2} \). Bilinearity and symmetry come from linearity of evaluation. If \( \inner{p}{p} = p(0)^2 + p(1)^2 + p(2)^2 = 0 \), then \( p \) has three distinct roots and degree at most \( 2 \), so \( p = 0 \) by @cor-root-bound-general.
 :::

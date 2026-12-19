@@ -248,7 +248,7 @@ Without computing anything, what is the largest possible rank of a \( 3 \times 5
 :::
 
 ::: {.solution}
-\( \rank \A = \dim \col(\A) \le 3 \), since \( \col(\A) \subseteq F^3 \). By @thm-basis-null-space, the nullity is the number of free columns, \( 5 - r \), where \( r \le 3 \) is the number of pivots (one per non-zero row). So the nullity is at least \( 2 \). For example \( \begin{pmatrix} \I_3 & 0_{3 \times 2} \end{pmatrix} \) attains rank \( 3 \) and nullity \( 2 \).
+\( \rank \A = \dim \col(\A) \le 3 \), since \( \col(\A) \subseteq F^3 \). By @thm-basis-null-space, the nullity is the number of free columns, \( 5 - r \), where \( r \le 3 \) is the number of pivots (one per non-zero row). So the nullity is at least \( 2 \). For example \( \begin{pmatrix} \I_3 & \O_{3 \times 2} \end{pmatrix} \) attains rank \( 3 \) and nullity \( 2 \).
 :::
 
 ## Row rank equals column rank
@@ -389,7 +389,7 @@ Let \( \cvec{b}_1, \dots, \cvec{b}_p \in F^n \) be the columns of \( \B \). By @
 For the second statement, apply the inequality twice: \( \rank \A = \rank(\P^{-1}(\P\A)) \le \rank(\P\A) \le \rank \A \), so equality holds throughout. The same sandwich with \( \A = (\A\Q)\Q^{-1} \) gives \( \rank(\A\Q) = \rank \A \).
 :::
 
-The equality case recovers something we already knew in a new form: row operations (left multiplication by an invertible \( \P \)) do not change the rank. The inequality is often strict. For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), both factors of \( \A \cdot \A \) have rank \( 1 \), but \( \A^2 = 0 \) has rank \( 0 \).
+The equality case recovers something we already knew in a new form: row operations (left multiplication by an invertible \( \P \)) do not change the rank. The inequality is often strict. For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), both factors of \( \A \cdot \A \) have rank \( 1 \), but \( \A^2 = \O \) has rank \( 0 \).
 
 ## A toolkit for questions from Chapter 1
 

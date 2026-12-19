@@ -286,7 +286,7 @@ Determine whether each matrix is diagonalizable over the given field. Justify yo
 1. \( \A_1 = \begin{pmatrix} 2 & 1 & 1 \\ -1 & 0 & -1 \\ 1 & 1 & 2 \end{pmatrix} \) over \( \nR \) (see @exr-minimal-polynomial-b1).
 2. \( \M_1 = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ -1 & 1 & 3 \end{pmatrix} \) over \( \nR \) (see @exr-cayley-hamilton-b3).
 3. Any \( \A \in M_5(\nQ) \) with \( \A^3 = 4\A \).
-4. Any \( \A \in M_2(\nR) \) with \( \A^2 + \I = 0 \), over \( \nR \) and over \( \nC \).
+4. Any \( \A \in M_2(\nR) \) with \( \A^2 + \I = \O \), over \( \nR \) and over \( \nC \).
 :::
 ::::
 

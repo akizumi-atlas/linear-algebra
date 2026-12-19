@@ -59,7 +59,7 @@ A few shapes of matrix occur so often that they have names. The **main diagonal*
 ::: {#def-zero-matrix}
 [Zero matrix]
 
-The **zero matrix** \( 0 = 0_{m \times n} \in M_{m \times n}(F) \) is the matrix all of whose entries are \( 0 \).
+The **zero matrix** \( \O = \O_{m \times n} \in M_{m \times n}(F) \) is the matrix all of whose entries are \( 0 \).
 :::
 
 ::: {#def-identity-matrix}
@@ -94,7 +94,7 @@ Write out \( 0_{2 \times 3} \), \( \I_2 \) and \( \I_3 \). Which of them are dia
 
 ::: {.solution}
 \[
-  0_{2 \times 3} = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \quad
+  \O_{2 \times 3} = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \quad
   \I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad
   \I_3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
 \]
@@ -167,7 +167,7 @@ Let \( \A, \B, \C \in M_{m \times n}(F) \) and \( c, d \in F \). Then:
 1. \( \A + \B = \B + \A \);
 2. \( (\A + \B) + \C = \A + (\B + \C) \);
 3. \( \A + 0 = \A \);
-4. \( \A + (-\A) = 0 \);
+4. \( \A + (-\A) = \O \);
 5. \( c(\A + \B) = c\A + c\B \) and \( (c + d)\A = c\A + d\A \);
 6. \( (cd)\A = c(d\A) \) and \( 1\A = \A \).
 :::
@@ -345,7 +345,7 @@ Let \( c \in F \), and let \( \A, \A' \in M_{m \times n}(F) \), \( \B, \B' \in M
 2. **(Distributivity)** \( \A(\B + \B') = \A\B + \A\B' \) and \( (\A + \A')\B = \A\B + \A'\B \);
 3. **(Identity)** \( \I_m \A = \A = \A \I_n \);
 4. **(Scalars)** \( c(\A\B) = (c\A)\B = \A(c\B) \);
-5. **(Zero)** \( 0_{\ell \times m} \A = 0_{\ell \times n} \) and \( \A\, 0_{n \times r} = 0_{m \times r} \) for all \( \ell, r \ge 1 \).
+5. **(Zero)** \( \O_{\ell \times m} \A = \O_{\ell \times n} \) and \( \A\, \O_{n \times r} = \O_{m \times r} \) for all \( \ell, r \ge 1 \).
 :::
 
 ::: {.idea}
@@ -383,7 +383,7 @@ Just as important is what is **missing** from the list. There is no commutative 
 \[
   \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}.
 \]
-So \( M_n(F) \) is not a field for \( n \ge 2 \), and "\( \A\B = 0 \) implies \( \A = 0 \) or \( \B = 0 \)" is false.
+So \( M_n(F) \) is not a field for \( n \ge 2 \), and "\( \A\B = \O \) implies \( \A = \O \) or \( \B = \O \)" is false.
 :::
 
 ::: {.warning}
@@ -395,11 +395,11 @@ we get \( \A\C = \B\C = \begin{pmatrix} 1 & 1 \\ 3 & 3 \end{pmatrix} \) although
 :::
 
 ::: {.check}
-Find a non-zero \( \A \in M_2(\nR) \) with \( \A^2 = \A\A = 0 \).
+Find a non-zero \( \A \in M_2(\nR) \) with \( \A^2 = \A\A = \O \).
 :::
 
 ::: {.solution}
-Take \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). By the column view, \( \A\cvec{e}_1 = \cvec{0} \) and \( \A\cvec{e}_2 = \cvec{e}_1 \), so the columns of \( \A^2 \) are \( \A\cvec{0} = \cvec{0} \) and \( \A\cvec{e}_1 = \cvec{0} \). Hence \( \A^2 = 0 \) although \( \A \neq 0 \). This small matrix is the source of a remarkable number of counterexamples in this book; it will reappear often.
+Take \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \). By the column view, \( \A\cvec{e}_1 = \cvec{0} \) and \( \A\cvec{e}_2 = \cvec{e}_1 \), so the columns of \( \A^2 \) are \( \A\cvec{0} = \cvec{0} \) and \( \A\cvec{e}_1 = \cvec{0} \). Hence \( \A^2 = \O \) although \( \A \neq \O \). This small matrix is the source of a remarkable number of counterexamples in this book; it will reappear often.
 :::
 
 ## The transpose
@@ -528,7 +528,7 @@ A first payoff: for all \( \A, \B \in M_n(F) \), the matrix \( \A\B - \B\A \) ha
 It is tempting to conclude that the trace of a product ignores the order of **all** the factors. It does not.
 
 ::: {.warning}
-**\( \tr(\A\B\C) \neq \tr(\B\A\C) \) in general.** Take \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \), \( \B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \C = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \). Then \( \A\B\C = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) has trace \( 1 \), but \( \B\A = 0 \), so \( \B\A\C = 0 \) has trace \( 0 \). What **is** true is that a **cyclic** rotation preserves the trace: \( \tr(\A\B\C) = \tr\bigl((\A\B)\C\bigr) = \tr\bigl(\C(\A\B)\bigr) = \tr(\C\A\B) \) by part 3.
+**\( \tr(\A\B\C) \neq \tr(\B\A\C) \) in general.** Take \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \), \( \B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \C = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \). Then \( \A\B\C = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) has trace \( 1 \), but \( \B\A = \O \), so \( \B\A\C = \O \) has trace \( 0 \). What **is** true is that a **cyclic** rotation preserves the trace: \( \tr(\A\B\C) = \tr\bigl((\A\B)\C\bigr) = \tr\bigl(\C(\A\B)\bigr) = \tr(\C\A\B) \) by part 3.
 :::
 
 ## Inverse matrices
@@ -653,7 +653,7 @@ Write \( \Delta = ad - bc \) and \( \tilde \A = \begin{pmatrix} d & -b \\ -c & a
 
 (\( \imp \)) We prove the contrapositive. Suppose \( \Delta = 0 \). We first find \( \cvec{x} \in F^2 \) with \( \cvec{x} \neq \cvec{0} \) and \( \A\cvec{x} = \cvec{0} \).
 
-*Case 1.* \( \A = 0 \). Take \( \cvec{x} = \cvec{e}_1 \).
+*Case 1.* \( \A = \O \). Take \( \cvec{x} = \cvec{e}_1 \).
 
 *Case 2.* \( c \neq 0 \) or \( d \neq 0 \). Take \( \cvec{x} = (d, -c) \neq \cvec{0} \). Then \( \A\cvec{x} = (ad - bc,\; cd - dc) = (\Delta, 0) = \cvec{0} \).
 
@@ -685,7 +685,7 @@ For a polynomial \( p = a_0 + a_1 x + \dots + a_N x^N \in F[x] \), the matrix **
 \]
 :::
 
-Two points in this definition deserve attention. The **constant term** \( a_0 \) becomes \( a_0 \I_n \), because \( a_0 \) alone is a number and cannot be added to matrices; this matches \( x^0 = 1 \) with \( \A^0 = \I_n \). And \( p(\A) \) is well defined, because enlarging \( N \) only adds terms \( 0 \cdot \A^k = 0 \), exactly as for evaluation at a number (@def-polynomial-evaluation).
+Two points in this definition deserve attention. The **constant term** \( a_0 \) becomes \( a_0 \I_n \), because \( a_0 \) alone is a number and cannot be added to matrices; this matches \( x^0 = 1 \) with \( \A^0 = \I_n \). And \( p(\A) \) is well defined, because enlarging \( N \) only adds terms \( 0 \cdot \A^k = \O \), exactly as for evaluation at a number (@def-polynomial-evaluation).
 
 The next theorem says that plugging in a matrix respects sums and products, just as plugging in a number does (@thm-evaluation-respects-operations).
 
@@ -811,7 +811,7 @@ In Chapter 3 we will see that every elementary row operation is multiplication o
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( \A \in M_{2 \times 3}(F) \) and \( \B \in M_{3 \times 4}(F) \). Which of \( \A\B \), \( \B\A \), \( \A\tp \A \) and \( \B\tp \A\tp \) are defined? Give the size of each one that is.
 2. Define what it means for \( \A \in M_n(F) \) to be invertible.
-3. Determine whether the following statement is true: "if \( \A, \B \in M_n(F) \) and \( \A\B = 0 \), then \( \A = 0 \) or \( \B = 0 \)." Justify your answer.
+3. Determine whether the following statement is true: "if \( \A, \B \in M_n(F) \) and \( \A\B = \O \), then \( \A = \O \) or \( \B = \O \)." Justify your answer.
 4. Determine whether the following statement is true: "\( (\A + \B)(\A - \B) = \A^2 - \B^2 \) for all \( \A, \B \in M_2(\nR) \)." Justify your answer.
 5. Let \( \A \in M_{3}(F) \) have columns \( \cvec{a}_1, \cvec{a}_2, \cvec{a}_3 \). Express \( \A(2, 0, -1) \) and the second column of \( \A^2 \) in terms of the columns of \( \A \) and \( \A \) itself.
 :::
@@ -822,7 +822,7 @@ In Chapter 3 we will see that every elementary row operation is multiplication o
 1. \( \A\B \) is \( (2 \times 3)(3 \times 4) \), defined, of size \( 2 \times 4 \). \( \B\A \) would pair rows of length \( 4 \) with columns of length \( 2 \), so it is not defined. \( \A\tp \A \) is \( (3 \times 2)(2 \times 3) \), defined, of size \( 3 \times 3 \). \( \B\tp \A\tp \) is \( (4 \times 3)(3 \times 2) \), defined, of size \( 4 \times 2 \); it equals \( (\A\B)\tp \) by @thm-transpose-properties.
 2. \( \A \) is invertible if there exists \( \B \in M_n(F) \) with \( \A\B = \I_n \) **and** \( \B\A = \I_n \).
 3. False. \( \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = 0 \) with both factors non-zero.
-4. False. Expanding gives \( (\A + \B)(\A - \B) = \A^2 - \A\B + \B\A - \B^2 \), which differs from \( \A^2 - \B^2 \) unless \( \A\B = \B\A \). For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \), we have \( \A^2 = \B^2 = 0 \), but \( (\A + \B)(\A - \B) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} \neq 0 \).
+4. False. Expanding gives \( (\A + \B)(\A - \B) = \A^2 - \A\B + \B\A - \B^2 \), which differs from \( \A^2 - \B^2 \) unless \( \A\B = \B\A \). For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \), we have \( \A^2 = \B^2 = \O \), but \( (\A + \B)(\A - \B) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} \neq \O \).
 5. By @thm-matrix-times-vector-columns, \( \A(2, 0, -1) = 2\cvec{a}_1 - \cvec{a}_3 \). By @thm-three-views-of-product, the second column of \( \A^2 = \A\A \) is \( \A\cvec{a}_2 \).
 :::
 :::

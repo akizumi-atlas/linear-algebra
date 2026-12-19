@@ -41,7 +41,7 @@ In words, clause by clause. The block whose complement we take must be **square 
 
 - **Scalars.** For \( \M = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \) with \( a \ne 0 \), \( \M/a = d - ca^{-1}b = (ad - bc)/a \). In particular \( a \cdot (\M/a) = \det \M \).
 - **An identity corner.** If \( \A = \I_k \), then \( \M/\I_k = \D - \C \B \). No inversion is needed at all.
-- **Block triangular.** If \( \C = 0 \), then \( \M/\A = \D \): nothing needs to be eliminated.
+- **Block triangular.** If \( \C = \O \), then \( \M/\A = \D \): nothing needs to be eliminated.
 - **A \( 3 \times 3 \) example.** For \( \M = \left(\begin{array}{cc|c} 2 & 1 & 1 \\ 1 & 1 & 0 \\ \hline 3 & 1 & 4 \end{array}\right) \) over \( \nQ \), \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \) has \( \A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} \), and \( \C \A^{-1} = \begin{pmatrix} 3 & 1 \end{pmatrix}\A^{-1} = \begin{pmatrix} 2 & -1 \end{pmatrix} \), so \( \M/\A = 4 - \begin{pmatrix} 2 & -1 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = (2) \). This \( 1 \times 1 \) complement is the last pivot of Gaussian elimination on \( \M \): subtracting \( \frac12 \) row \( 1 \) from row \( 2 \) and \( \frac32 \) row \( 1 \) from row \( 3 \) gives the rows \( (0, \frac12, -\frac12) \) and \( (0, -\frac12, \frac52) \), and adding the first of these to the second gives \( (0, 0, 2) \).
 
 **Non-example by minimal change.** For \( \M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \), \( \M/(1) = 0 - 1 \cdot 1 \cdot 1 = (-1) \). Change the corner entry \( 1 \) to \( 0 \): \( \M' = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \). The blocks \( \B \), \( \C \), \( \D \) and the partition are unchanged, and \( \M' \) is still invertible, but \( \M'/(0) \) is **not defined**, because the clause "\( \A \) is invertible" fails. Here \( \M'/\D \) is not defined either, since \( \D = (0) \).
@@ -72,11 +72,11 @@ Let \( \M = \begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} \) be partitioned a
 ::: {.enumerate options="label=(\alph*)"}
 1. If \( \A \in M_k(F) \) is invertible, then
 \[
-\M = \begin{pmatrix} \I_k & 0 \\ \C \A^{-1} & \I_p \end{pmatrix}\begin{pmatrix} \A & 0 \\ 0 & \M/\A \end{pmatrix}\begin{pmatrix} \I_k & \A^{-1}\B \\ 0 & \I_l \end{pmatrix}.
+\M = \begin{pmatrix} \I_k & \O \\ \C \A^{-1} & \I_p \end{pmatrix}\begin{pmatrix} \A & \O \\ \O & \M/\A \end{pmatrix}\begin{pmatrix} \I_k & \A^{-1}\B \\ \O & \I_l \end{pmatrix}.
 \]
 2. If \( \D \in M_l(F) \) is invertible, then
 \[
-\M = \begin{pmatrix} \I_m & \B \D^{-1} \\ 0 & \I_l \end{pmatrix}\begin{pmatrix} \M/\D & 0 \\ 0 & \D \end{pmatrix}\begin{pmatrix} \I_k & 0 \\ \D^{-1}\C & \I_l \end{pmatrix}.
+\M = \begin{pmatrix} \I_m & \B \D^{-1} \\ \O & \I_l \end{pmatrix}\begin{pmatrix} \M/\D & \O \\ \O & \D \end{pmatrix}\begin{pmatrix} \I_k & \O \\ \D^{-1}\C & \I_l \end{pmatrix}.
 \]
 :::
 :::
@@ -88,20 +88,20 @@ The left factor in (a) records the row operation "subtract \( \C \A^{-1} \) time
 ::: {.proof}
 (a) Write \( \S = \M/\A = \D - \C \A^{-1}\B \). The sizes are conformable throughout. By @thm-block-multiplication,
 \[
-\begin{pmatrix} \A & 0 \\ 0 & \S \end{pmatrix}\begin{pmatrix} \I_k & \A^{-1}\B \\ 0 & \I_l \end{pmatrix} = \begin{pmatrix} \A & \A \A^{-1}\B \\ 0 & \S \end{pmatrix} = \begin{pmatrix} \A & \B \\ 0 & \S \end{pmatrix},
+\begin{pmatrix} \A & \O \\ \O & \S \end{pmatrix}\begin{pmatrix} \I_k & \A^{-1}\B \\ \O & \I_l \end{pmatrix} = \begin{pmatrix} \A & \A \A^{-1}\B \\ \O & \S \end{pmatrix} = \begin{pmatrix} \A & \B \\ \O & \S \end{pmatrix},
 \]
 and then
 \[
-\begin{pmatrix} \I_k & 0 \\ \C \A^{-1} & \I_p \end{pmatrix}\begin{pmatrix} \A & \B \\ 0 & \S \end{pmatrix} = \begin{pmatrix} \A & \B \\ \C \A^{-1}\A & \C \A^{-1}\B + \S \end{pmatrix} = \begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix},
+\begin{pmatrix} \I_k & \O \\ \C \A^{-1} & \I_p \end{pmatrix}\begin{pmatrix} \A & \B \\ \O & \S \end{pmatrix} = \begin{pmatrix} \A & \B \\ \C \A^{-1}\A & \C \A^{-1}\B + \S \end{pmatrix} = \begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix},
 \]
 since \( \C \A^{-1}\A = \C \) and \( \C \A^{-1}\B + (\D - \C \A^{-1}\B) = \D \). By associativity (@thm-matrix-multiplication-properties) the triple product equals \( \M \).
 
 (b) Write \( \S' = \M/\D = \A - \B \D^{-1}\C \). By @thm-block-multiplication,
 \[
 \begin{aligned}
-\begin{pmatrix} \S' & 0 \\ 0 & \D \end{pmatrix}\begin{pmatrix} \I_k & 0 \\ \D^{-1}\C & \I_l \end{pmatrix}
-  &= \begin{pmatrix} \S' & 0 \\ \C & \D \end{pmatrix}, \\
-\begin{pmatrix} \I_m & \B \D^{-1} \\ 0 & \I_l \end{pmatrix}\begin{pmatrix} \S' & 0 \\ \C & \D \end{pmatrix}
+\begin{pmatrix} \S' & \O \\ \O & \D \end{pmatrix}\begin{pmatrix} \I_k & \O \\ \D^{-1}\C & \I_l \end{pmatrix}
+  &= \begin{pmatrix} \S' & \O \\ \C & \D \end{pmatrix}, \\
+\begin{pmatrix} \I_m & \B \D^{-1} \\ \O & \I_l \end{pmatrix}\begin{pmatrix} \S' & \O \\ \C & \D \end{pmatrix}
   &= \begin{pmatrix} \S' + \B \D^{-1}\C & \B \D^{-1}\D \\ \C & \D \end{pmatrix} = \M .
 \end{aligned}
 \]
@@ -125,7 +125,7 @@ Let \( \M = \begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} \in M_{k+l}(F) \) w
 :::
 
 ::: {.proof}
-(a) By @thm-block-ldu (a), \( \M = \L\,(\A \oplus (\M/\A))\,\U \) with \( \L = \begin{pmatrix} \I_k & 0 \\ \C \A^{-1} & \I_l \end{pmatrix} \) and \( \U = \begin{pmatrix} \I_k & \A^{-1}\B \\ 0 & \I_l \end{pmatrix} \). Here \( p = l \) because \( \M \) is square, so \( \M/\A \in M_l(F) \). By @thm-det-block-triangular, \( \det \L = \det \I_k\det \I_l = 1 \), \( \det \U = 1 \), and \( \det(\A \oplus (\M/\A)) = \det \A\det(\M/\A) \). By @thm-det-multiplicative,
+(a) By @thm-block-ldu (a), \( \M = \L\,(\A \oplus (\M/\A))\,\U \) with \( \L = \begin{pmatrix} \I_k & \O \\ \C \A^{-1} & \I_l \end{pmatrix} \) and \( \U = \begin{pmatrix} \I_k & \A^{-1}\B \\ \O & \I_l \end{pmatrix} \). Here \( p = l \) because \( \M \) is square, so \( \M/\A \in M_l(F) \). By @thm-det-block-triangular, \( \det \L = \det \I_k\det \I_l = 1 \), \( \det \U = 1 \), and \( \det(\A \oplus (\M/\A)) = \det \A\det(\M/\A) \). By @thm-det-multiplicative,
 \[
 \det \M = \det \L \cdot \det \A\det(\M/\A) \cdot \det \U = \det \A\det(\M/\A) .
 \]
@@ -145,7 +145,7 @@ Symmetrically, if \( \D \in M_l(F) \) is invertible, then \( \rank \M = l + \ran
 :::
 
 ::: {.proof}
-By @thm-block-ldu (a), \( \M = \L\begin{pmatrix} \A & 0 \\ 0 & \M/\A \end{pmatrix}\U \), where \( \L \) and \( \U \) are invertible by @thm-block-elimination-rank (a). By @thm-rank-product-inequality, \( \rank \M \) equals the rank of the middle factor, which is \( \rank \A + \rank(\M/\A) = k + \rank(\M/\A) \) by @thm-block-rank-inequalities (b) and @thm-invertible-tfae. The second statement follows in the same way from @thm-block-ldu (b).
+By @thm-block-ldu (a), \( \M = \L\begin{pmatrix} \A & \O \\ \O & \M/\A \end{pmatrix}\U \), where \( \L \) and \( \U \) are invertible by @thm-block-elimination-rank (a). By @thm-rank-product-inequality, \( \rank \M \) equals the rank of the middle factor, which is \( \rank \A + \rank(\M/\A) = k + \rank(\M/\A) \) by @thm-block-rank-inequalities (b) and @thm-invertible-tfae. The second statement follows in the same way from @thm-block-ldu (b).
 :::
 
 In words: an invertible block of size \( k \) contributes exactly \( k \) to the rank, and all the remaining rank sits in its complement. For example, in @exm-rank-i-minus-ab the matrix \( \begin{pmatrix} \I_m & \A \\ \B & \I_n \end{pmatrix} \) has the two complements \( \I_n - \B \A \) and \( \I_m - \A \B \), and the theorem gives both expressions for its rank at once.
@@ -176,20 +176,20 @@ In particular the upper-left \( k \times k \) block of \( \M^{-1} \) is \( (\M/\
 ::: {.proof}
 (a) By @thm-schur-rank, \( \rank \M = k + \rank \S \). So \( \rank \M = k + l \) if and only if \( \rank \S = l \), and by @thm-invertible-tfae this says that \( \M \) is invertible if and only if \( \S \) is.
 
-Suppose \( \S \) is invertible. In @thm-block-ldu (a), \( \M = \L(\A \oplus \S)\U \), where \( \L^{-1} = \begin{pmatrix} \I_k & 0 \\ -\C \A^{-1} & \I_l \end{pmatrix} \) and \( \U^{-1} = \begin{pmatrix} \I_k & -\A^{-1}\B \\ 0 & \I_l \end{pmatrix} \) by @thm-block-triangular-inverse, and \( (\A \oplus \S)^{-1} = \A^{-1} \oplus \S^{-1} \) by @thm-block-diagonal-arithmetic (c). By @thm-inverse-matrix-properties (3), \( \M^{-1} = \U^{-1}(\A^{-1} \oplus \S^{-1})\L^{-1} \). By @thm-block-multiplication,
+Suppose \( \S \) is invertible. In @thm-block-ldu (a), \( \M = \L(\A \oplus \S)\U \), where \( \L^{-1} = \begin{pmatrix} \I_k & \O \\ -\C \A^{-1} & \I_l \end{pmatrix} \) and \( \U^{-1} = \begin{pmatrix} \I_k & -\A^{-1}\B \\ \O & \I_l \end{pmatrix} \) by @thm-block-triangular-inverse, and \( (\A \oplus \S)^{-1} = \A^{-1} \oplus \S^{-1} \) by @thm-block-diagonal-arithmetic (c). By @thm-inverse-matrix-properties (3), \( \M^{-1} = \U^{-1}(\A^{-1} \oplus \S^{-1})\L^{-1} \). By @thm-block-multiplication,
 \[
 \begin{aligned}
-&\U^{-1}(\A^{-1} \oplus \S^{-1}) = \begin{pmatrix} \A^{-1} & -\A^{-1}\B \S^{-1} \\ 0 & \S^{-1} \end{pmatrix}, \\
-&\begin{pmatrix} \A^{-1} & -\A^{-1}\B \S^{-1} \\ 0 & \S^{-1} \end{pmatrix}\begin{pmatrix} \I_k & 0 \\ -\C \A^{-1} & \I_l \end{pmatrix} \\
+&\U^{-1}(\A^{-1} \oplus \S^{-1}) = \begin{pmatrix} \A^{-1} & -\A^{-1}\B \S^{-1} \\ \O & \S^{-1} \end{pmatrix}, \\
+&\begin{pmatrix} \A^{-1} & -\A^{-1}\B \S^{-1} \\ \O & \S^{-1} \end{pmatrix}\begin{pmatrix} \I_k & \O \\ -\C \A^{-1} & \I_l \end{pmatrix} \\
 &\qquad = \begin{pmatrix} \A^{-1} + \A^{-1}\B \S^{-1}\C \A^{-1} & -\A^{-1}\B \S^{-1} \\ -\S^{-1}\C \A^{-1} & \S^{-1} \end{pmatrix}.
 \end{aligned}
 \]
 
-(b) The equivalence follows from the second statement of @thm-schur-rank in the same way. By @thm-block-ldu (b), \( \M^{-1} = \begin{pmatrix} \I_k & 0 \\ -\D^{-1}\C & \I_l \end{pmatrix}(\S'^{-1} \oplus \D^{-1})\begin{pmatrix} \I_k & -\B \D^{-1} \\ 0 & \I_l \end{pmatrix} \), and
+(b) The equivalence follows from the second statement of @thm-schur-rank in the same way. By @thm-block-ldu (b), \( \M^{-1} = \begin{pmatrix} \I_k & \O \\ -\D^{-1}\C & \I_l \end{pmatrix}(\S'^{-1} \oplus \D^{-1})\begin{pmatrix} \I_k & -\B \D^{-1} \\ \O & \I_l \end{pmatrix} \), and
 \[
-\begin{pmatrix} \I_k & 0 \\ -\D^{-1}\C & \I_l \end{pmatrix}\begin{pmatrix} \S'^{-1} & 0 \\ 0 & \D^{-1} \end{pmatrix} = \begin{pmatrix} \S'^{-1} & 0 \\ -\D^{-1}\C \S'^{-1} & \D^{-1} \end{pmatrix},
+\begin{pmatrix} \I_k & \O \\ -\D^{-1}\C & \I_l \end{pmatrix}\begin{pmatrix} \S'^{-1} & \O \\ \O & \D^{-1} \end{pmatrix} = \begin{pmatrix} \S'^{-1} & \O \\ -\D^{-1}\C \S'^{-1} & \D^{-1} \end{pmatrix},
 \]
-whose product with \( \begin{pmatrix} \I_k & -\B \D^{-1} \\ 0 & \I_l \end{pmatrix} \) is the displayed matrix by @thm-block-multiplication.
+whose product with \( \begin{pmatrix} \I_k & -\B \D^{-1} \\ \O & \I_l \end{pmatrix} \) is the displayed matrix by @thm-block-multiplication.
 :::
 
 Nobody should memorize these blocks. Remember instead that \( \M^{-1} \) is the product of three easy inverses in reverse order, and that the corner opposite \( \A \) in \( \M^{-1} \) is the inverse of the complement of \( \A \).
@@ -354,7 +354,7 @@ Let \( n \ge 1 \) and \( \A, \B, \C, \D \in M_n(F) \) over **any** field \( F \)
 :::
 
 ::: {.idea}
-① Work over the commutative ring \( F[x] \), replacing \( \D \) by \( \D_x = \D + x\I_n \), which still commutes with \( \C \). ② Multiply \( \M_x = \begin{pmatrix} \A & \B \\ \C & \D_x \end{pmatrix} \) on the right by \( \begin{pmatrix} \D_x & 0 \\ -\C & \I_n \end{pmatrix} \): the lower-left block becomes \( \C \D_x - \D_x\C = 0 \) and the upper-left block becomes \( \A \D_x - \B \C \). This is the Schur computation above with \( \D^{-1} \) cleared from the denominators. ③ Take determinants: \( \det \M_x\det \D_x = \det(\A \D_x - \B \C)\det \D_x \). ④ Cancel \( \det \D_x \), which is legal because it is a non-zero polynomial and \( F[x] \) has no zero divisors. ⑤ Set \( x = 0 \). Each step uses only determinant facts that Chapter 7 proved over commutative rings.
+① Work over the commutative ring \( F[x] \), replacing \( \D \) by \( \D_x = \D + x\I_n \), which still commutes with \( \C \). ② Multiply \( \M_x = \begin{pmatrix} \A & \B \\ \C & \D_x \end{pmatrix} \) on the right by \( \begin{pmatrix} \D_x & \O \\ -\C & \I_n \end{pmatrix} \): the lower-left block becomes \( \C \D_x - \D_x\C = \O \) and the upper-left block becomes \( \A \D_x - \B \C \). This is the Schur computation above with \( \D^{-1} \) cleared from the denominators. ③ Take determinants: \( \det \M_x\det \D_x = \det(\A \D_x - \B \C)\det \D_x \). ④ Cancel \( \det \D_x \), which is legal because it is a non-zero polynomial and \( F[x] \) has no zero divisors. ⑤ Set \( x = 0 \). Each step uses only determinant facts that Chapter 7 proved over commutative rings.
 :::
 
 ::: {.proof}
@@ -364,11 +364,11 @@ Regard \( \A, \B, \C, \D \) as matrices over \( F[x] \) with constant entries, a
 \]
 using the hypothesis \( \C \D = \D \C \). Let
 \[
-\M_x = \begin{pmatrix} \A & \B \\ \C & \D_x \end{pmatrix}, \qquad \R = \begin{pmatrix} \D_x & 0 \\ -\C & \I_n \end{pmatrix},
+\M_x = \begin{pmatrix} \A & \B \\ \C & \D_x \end{pmatrix}, \qquad \R = \begin{pmatrix} \D_x & \O \\ -\C & \I_n \end{pmatrix},
 \]
 both in \( M_{2n}(F[x]) \). By @thm-block-multiplication, which holds over \( F[x] \) by the remark following it,
 \[
-\M_x\R = \begin{pmatrix} \A \D_x - \B \C & \B \\ \C \D_x - \D_x\C & \D_x \end{pmatrix} = \begin{pmatrix} \A \D_x - \B \C & \B \\ 0 & \D_x \end{pmatrix}.
+\M_x\R = \begin{pmatrix} \A \D_x - \B \C & \B \\ \C \D_x - \D_x\C & \D_x \end{pmatrix} = \begin{pmatrix} \A \D_x - \B \C & \B \\ \O & \D_x \end{pmatrix}.
 \]
 By the remarks in Chapter 7 §5 and §8, @thm-det-multiplicative and @thm-det-block-triangular hold over the commutative ring \( F[x] \). Hence \( \det(\M_x\R) = \det \M_x\det \R \), with \( \det \R = \det \D_x\det \I_n = \det \D_x \), and \( \det(\M_x\R) = \det(\A \D_x - \B \C)\det \D_x \). So, in \( F[x] \),
 \[
@@ -408,7 +408,7 @@ For example, over \( \nQ \), let \( \A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pma
 ::: {.solution}
 (a) For \( \M = \begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} \) with \( \A \in M_k(F) \) **invertible**, \( \B \in M_{k \times l}(F) \), \( \C \in M_{p \times k}(F) \), \( \D \in M_{p \times l}(F) \): \( \M/\A = \D - \C \A^{-1}\B \in M_{p \times l}(F) \), the size of \( \D \) (@def-schur-complement).
 
-(b) \( \M = \begin{pmatrix} \I_k & 0 \\ \C \A^{-1} & \I_p \end{pmatrix}\begin{pmatrix} \A & 0 \\ 0 & \M/\A \end{pmatrix}\begin{pmatrix} \I_k & \A^{-1}\B \\ 0 & \I_l \end{pmatrix} \) (@thm-block-ldu).
+(b) \( \M = \begin{pmatrix} \I_k & \O \\ \C \A^{-1} & \I_p \end{pmatrix}\begin{pmatrix} \A & \O \\ \O & \M/\A \end{pmatrix}\begin{pmatrix} \I_k & \A^{-1}\B \\ \O & \I_l \end{pmatrix} \) (@thm-block-ldu).
 
 (c) False. \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) is invertible, but \( \A = (0) \) is not.
 
@@ -463,7 +463,7 @@ Let \( \B \in M_{k \times l}(F) \), \( \C \in M_{l \times k}(F) \) and \( \M = \
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( \M \) is invertible if and only if \( \S = \I_l - \C \B \) is, and write down \( \M^{-1} \) in terms of \( \S^{-1} \).
-2. Deduce the inverse of \( \begin{pmatrix} \I_k & \B \\ 0 & \I_l \end{pmatrix} \).
+2. Deduce the inverse of \( \begin{pmatrix} \I_k & \B \\ \O & \I_l \end{pmatrix} \).
 3. For \( \B = \begin{pmatrix} 1 \\ 2 \end{pmatrix} \) and \( \C = \begin{pmatrix} 1 & 1 \end{pmatrix} \) over \( \nQ \), compute \( \M^{-1} \).
 :::
 ::::
@@ -474,7 +474,7 @@ Let \( \B \in M_{k \times l}(F) \), \( \C \in M_{l \times k}(F) \) and \( \M = \
 \M^{-1} = \begin{pmatrix} \I_k + \B \S^{-1}\C & -\B \S^{-1} \\ -\S^{-1}\C & \S^{-1} \end{pmatrix}.
 \]
 
-(b) With \( \C = 0 \), \( \S = \I_l - \C \B = \I_l \) and \( \S^{-1} = \I_l \), so the inverse is \( \begin{pmatrix} \I_k & -\B \\ 0 & \I_l \end{pmatrix} \), in agreement with @thm-block-triangular-inverse.
+(b) With \( \C = \O \), \( \S = \I_l - \C \B = \I_l \) and \( \S^{-1} = \I_l \), so the inverse is \( \begin{pmatrix} \I_k & -\B \\ \O & \I_l \end{pmatrix} \), in agreement with @thm-block-triangular-inverse.
 
 (c) \( \C \B = (3) \), so \( \S = \I_1 - \C \B = (-2) \) and \( \S^{-1} = (-\frac12) \). Then \( \B \S^{-1}\C = -\frac12\begin{pmatrix} 1 & 1 \\ 2 & 2 \end{pmatrix} \), \( -\B \S^{-1} = \begin{pmatrix} \frac12 \\ 1 \end{pmatrix} \) and \( -\S^{-1}\C = \begin{pmatrix} \frac12 & \frac12 \end{pmatrix} \), so
 \[
@@ -569,11 +569,11 @@ Let \( n \ge 1 \) and \( \A, \B, \C, \D \in M_n(F) \) with \( \A \C = \C \A \), 
 \]
 Since \( \A \C = \C \A \), \( \A \C \A^{-1} = \C \A \A^{-1} = \C \), so \( \det \M = \det(\A \D - \C \B) \).
 
-(b) Let \( \A_x = \A + x\I_n \) over \( F[x] \). Then \( \A_x\C = \A \C + x\C = \C \A + x\C = \C \A_x \). Let \( \M_x = \begin{pmatrix} \A_x & \B \\ \C & \D \end{pmatrix} \) and \( \L = \begin{pmatrix} \I_n & 0 \\ -\C & \A_x \end{pmatrix} \). By @thm-block-multiplication over \( F[x] \),
+(b) Let \( \A_x = \A + x\I_n \) over \( F[x] \). Then \( \A_x\C = \A \C + x\C = \C \A + x\C = \C \A_x \). Let \( \M_x = \begin{pmatrix} \A_x & \B \\ \C & \D \end{pmatrix} \) and \( \L = \begin{pmatrix} \I_n & \O \\ -\C & \A_x \end{pmatrix} \). By @thm-block-multiplication over \( F[x] \),
 \[
-\L \M_x = \begin{pmatrix} \A_x & \B \\ -\C \A_x + \A_x\C & -\C \B + \A_x\D \end{pmatrix} = \begin{pmatrix} \A_x & \B \\ 0 & \A_x\D - \C \B \end{pmatrix}.
+\L \M_x = \begin{pmatrix} \A_x & \B \\ -\C \A_x + \A_x\C & -\C \B + \A_x\D \end{pmatrix} = \begin{pmatrix} \A_x & \B \\ \O & \A_x\D - \C \B \end{pmatrix}.
 \]
 By @thm-det-multiplicative and @thm-det-block-triangular over \( F[x] \) (Chapter 7 §5 and §8), \( \det \A_x\det \M_x = \det \A_x\det(\A_x\D - \C \B) \), using \( \det \L = \det \I_n\det \A_x \). As in the proof of @thm-det-commuting-blocks, \( \det \A_x = p_{-\A}(x) \) is monic, hence non-zero, and @cor-polynomial-no-zero-divisors (2) gives \( \det \M_x = \det(\A_x\D - \C \B) \). Evaluating at \( x = 0 \) with @lem-evaluate-polynomial-matrix gives \( \det \M = \det(\A \D - \C \B) \).
 
-(c) \( \A \C = \C = \C \A \), since \( \A = \I_2 \). As computed in Section 1, \( \det \M = -1 \). Also \( \A \D - \C \B = \E_{11} - \E_{21}\E_{12} = \E_{11} - \E_{22} = \diag(1, -1) \), with determinant \( -1 \), in agreement with (b). But \( \A \D - \B \C = \E_{11} - \E_{12}\E_{21} = \E_{11} - \E_{11} = 0 \), with determinant \( 0 \). So with \( \A \C = \C \A \) the product must be taken as \( \C \B \), not \( \B \C \); here \( \C \D = \E_{21} \ne 0 = \D \C \), so @thm-det-commuting-blocks does not apply.
+(c) \( \A \C = \C = \C \A \), since \( \A = \I_2 \). As computed in Section 1, \( \det \M = -1 \). Also \( \A \D - \C \B = \E_{11} - \E_{21}\E_{12} = \E_{11} - \E_{22} = \diag(1, -1) \), with determinant \( -1 \), in agreement with (b). But \( \A \D - \B \C = \E_{11} - \E_{12}\E_{21} = \E_{11} - \E_{11} = \O \), with determinant \( 0 \). So with \( \A \C = \C \A \) the product must be taken as \( \C \B \), not \( \B \C \); here \( \C \D = \E_{21} \ne \O = \D \C \), so @thm-det-commuting-blocks does not apply.
 :::

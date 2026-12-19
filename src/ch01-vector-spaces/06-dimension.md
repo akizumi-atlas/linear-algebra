@@ -447,7 +447,7 @@ So \( ((1, -1, 0, 0), (0, 0, 1, 1)) \) spans \( U_1 \). It is independent: \( a(
 \[
 \A = \sum_{i \ne j} a_{ij}\E_{ij} + a_{11}(\E_{11} - \E_{33}) + a_{22}(\E_{22} - \E_{33}).
 \]
-All eight matrices on the right have trace \( 0 \), so the list of the six \( \E_{ij} \) with \( i \ne j \), followed by \( \E_{11} - \E_{33} \) and \( \E_{22} - \E_{33} \), spans \( U_2 \). For independence, let \( \sum_{i \ne j} c_{ij}\E_{ij} + d_1(\E_{11} - \E_{33}) + d_2(\E_{22} - \E_{33}) = 0 \). The entry \( (i, j) \) with \( i \ne j \) of the left side is \( c_{ij} \), the entry \( (1, 1) \) is \( d_1 \), and the entry \( (2, 2) \) is \( d_2 \); all must be \( 0 \). Hence the list is a basis, and \( \dim U_2 = 8 \).
+All eight matrices on the right have trace \( 0 \), so the list of the six \( \E_{ij} \) with \( i \ne j \), followed by \( \E_{11} - \E_{33} \) and \( \E_{22} - \E_{33} \), spans \( U_2 \). For independence, let \( \sum_{i \ne j} c_{ij}\E_{ij} + d_1(\E_{11} - \E_{33}) + d_2(\E_{22} - \E_{33}) = \O \). The entry \( (i, j) \) with \( i \ne j \) of the left side is \( c_{ij} \), the entry \( (1, 1) \) is \( d_1 \), and the entry \( (2, 2) \) is \( d_2 \); all must be \( 0 \). Hence the list is a basis, and \( \dim U_2 = 8 \).
 
 (c) Let \( p = a_0 + a_1x + a_2x^2 + a_3x^3 \). Then \( p(1) = a_0 + a_1 + a_2 + a_3 \) and \( p(-1) = a_0 - a_1 + a_2 - a_3 \). Adding and subtracting, \( p \in U_3 \) exactly when \( a_0 + a_2 = 0 \) and \( a_1 + a_3 = 0 \). Hence \( p \in U_3 \) exactly when
 \[

@@ -119,7 +119,7 @@ The cycle \( \C \) above is strongly connected: from any vertex, follow the arro
 
 Now the notion this chapter is built on. We want to single out the matrices whose eigenvalue problem cannot be split into two smaller ones. For a matrix with a zero block in the lower left, it can:
 \[
-\A = \begin{pmatrix} \B & \C \\ 0 & \D \end{pmatrix} \quad\Longrightarrow\quad p_{\A} = p_{\B}\,p_{\D} ,
+\A = \begin{pmatrix} \B & \C \\ \O & \D \end{pmatrix} \quad\Longrightarrow\quad p_{\A} = p_{\B}\,p_{\D} ,
 \]
 by @thm-det-block-triangular applied to \( x\I - \A \), and the subspace spanned by the first few standard basis vectors is mapped into itself. For such a matrix Perron's conclusions fail in general: \( \I_2 \) and \( \diag(2, 1) \) are of this shape. In this chapter a change of basis must preserve non-negativity, and the ones that do so while keeping the entries themselves are the relabelings of the coordinates. So the definition asks whether a relabeling produces the zero block.
 
@@ -133,7 +133,7 @@ Let \( \A \in M_n(F) \).
 ::: {.enumerate options="label=(\alph*)"}
 1. For \( n \ge 2 \), \( \A \) is **reducible** if there are a permutation matrix \( \P \) and an integer \( k \) with \( 1 \le k \le n - 1 \) such that
    \[
-   \P\tp\A\P = \begin{pmatrix} \B & \C \\ 0 & \D \end{pmatrix}, \qquad \B \in M_k(F),\ \D \in M_{n-k}(F) ,
+   \P\tp\A\P = \begin{pmatrix} \B & \C \\ \O & \D \end{pmatrix}, \qquad \B \in M_k(F),\ \D \in M_{n-k}(F) ,
    \]
    with \( 0 \) the \( (n - k) \times k \) zero matrix. It is **irreducible** if it is **not** reducible.
 2. For \( n = 1 \), **every** matrix \( (a) \in M_1(F) \) is irreducible, including \( (0) \).
@@ -293,7 +293,7 @@ Let \( n \ge 1 \) and \( \A \in M_n(F) \).
 ::: {.enumerate options="label=(\alph*)"}
 1. There are a permutation matrix \( \P \) and an integer \( m \ge 1 \) such that
    \[
-   \P\tp\A\P = \begin{pmatrix} \A_{11} & \A_{12} & \cdots & \A_{1m} \\ 0 & \A_{22} & \cdots & \A_{2m} \\ \vdots & & \ddots & \vdots \\ 0 & \cdots & 0 & \A_{mm} \end{pmatrix} ,
+   \P\tp\A\P = \begin{pmatrix} \A_{11} & \A_{12} & \cdots & \A_{1m} \\ \O & \A_{22} & \cdots & \A_{2m} \\ \vdots & & \ddots & \vdots \\ \O & \cdots & \O & \A_{mm} \end{pmatrix} ,
    \]
    block upper triangular, with every diagonal block \( \A_{ii} \) square and **irreducible**.
 2. In that case \( p_{\A} = p_{\A_{11}}\,p_{\A_{22}}\cdots p_{\A_{mm}} \), so the eigenvalues of \( \A \), with their algebraic multiplicities, are those of the diagonal blocks taken together.
@@ -308,11 +308,11 @@ Strong induction on \( n \): if \( \A \) is irreducible there is nothing to do, 
 ::: {.proof}
 (a) Strong induction on \( n \) (@thm-strong-induction). If \( \A \) is irreducible, which includes the case \( n = 1 \), take \( \P = \I \) and \( m = 1 \). Otherwise \( n \ge 2 \), and there are a permutation matrix \( \P_0 \) and \( 1 \le k \le n - 1 \) with
 \[
-\P_0\tp\A\P_0 = \begin{pmatrix} \B & \C \\ 0 & \D \end{pmatrix}, \qquad \B \in M_k(F),\ \D \in M_{n-k}(F) .
+\P_0\tp\A\P_0 = \begin{pmatrix} \B & \C \\ \O & \D \end{pmatrix}, \qquad \B \in M_k(F),\ \D \in M_{n-k}(F) .
 \]
 Both sizes are less than \( n \), so by the induction hypothesis there are permutation matrices \( \Q_1 = \P_\alpha \) (\( \alpha \in S_k \)) and \( \Q_2 = \P_\beta \) (\( \beta \in S_{n-k} \)) such that \( \Q_1\tp\B\Q_1 \) and \( \Q_2\tp\D\Q_2 \) are block upper triangular with square irreducible diagonal blocks. The direct sum \( \Q = \Q_1 \oplus \Q_2 \) (@def-block-diagonal) is the permutation matrix \( \P_\gamma \) of the permutation \( \gamma \) with \( \gamma(t) = \alpha(t) \) for \( t \le k \) and \( \gamma(k + q) = k + \beta(q) \) for \( q \le n - k \), since its columns are \( \cvec{e}_{\gamma(1)}, \dots, \cvec{e}_{\gamma(n)} \). By @prp-block-transpose, \( \Q\tp = \Q_1\tp \oplus \Q_2\tp \), and by @thm-block-multiplication,
 \[
-\Q\tp\bigl(\P_0\tp\A\P_0\bigr)\Q = \begin{pmatrix} \Q_1\tp\B\Q_1 & \Q_1\tp\C\Q_2 \\ 0 & \Q_2\tp\D\Q_2 \end{pmatrix} .
+\Q\tp\bigl(\P_0\tp\A\P_0\bigr)\Q = \begin{pmatrix} \Q_1\tp\B\Q_1 & \Q_1\tp\C\Q_2 \\ \O & \Q_2\tp\D\Q_2 \end{pmatrix} .
 \]
 This is block upper triangular, and its diagonal blocks are those of \( \Q_1\tp\B\Q_1 \) followed by those of \( \Q_2\tp\D\Q_2 \), all square and irreducible. With \( \P = \P_0\Q \), which is a permutation matrix by @lem-permutation-matrices (a), the left side is \( \P\tp\A\P \) by @thm-transpose-properties. This proves (a).
 
@@ -357,7 +357,7 @@ with diagonal blocks \( (2) \), \( (3) \) and the swap \( \begin{pmatrix} 0 & 1 
 ::: {.solution}
 (a) \( G(\A) \) has vertices \( 1, \dots, n \) and an edge \( j \to i \) for each \( a_{ij} \ne 0 \), pointing from the column index to the row index. A walk of length \( k \) from \( j \) to \( i \) is a list \( j = i_0, \dots, i_k = i \) with each \( i_{t-1} \to i_t \) an edge. \( G(\A) \) is strongly connected if there is a walk from \( j \) to \( i \) for every ordered pair \( (j, i) \).
 
-(b) For \( n \ge 2 \), \( \A \) is reducible if \( \P\tp\A\P = \begin{psmallmatrix} \B & \C \\ 0 & \D \end{psmallmatrix} \) for some permutation matrix \( \P \) and square blocks \( \B \), \( \D \) of sizes \( k \) and \( n - k \), \( 1 \le k \le n - 1 \); irreducible means not reducible. Every \( 1 \times 1 \) matrix is irreducible. The theorem: a non-negative \( \A \in M_n(\nR) \) is irreducible if and only if \( (\I + \A)^{n-1} > 0 \).
+(b) For \( n \ge 2 \), \( \A \) is reducible if \( \P\tp\A\P = \begin{psmallmatrix} \B & \C \\ \O & \D \end{psmallmatrix} \) for some permutation matrix \( \P \) and square blocks \( \B \), \( \D \) of sizes \( k \) and \( n - k \), \( 1 \le k \le n - 1 \); irreducible means not reducible. Every \( 1 \times 1 \) matrix is irreducible. The theorem: a non-negative \( \A \in M_n(\nR) \) is irreducible if and only if \( (\I + \A)^{n-1} > 0 \).
 
 (c) False. The swap \( \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) has two zero entries and is irreducible, since its graph \( 1 \to 2 \to 1 \) is strongly connected (@thm-irreducible-iff-strongly-connected).
 

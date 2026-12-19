@@ -182,7 +182,7 @@ Read together, the last two theorems say
 \]
 
 ::: {.remark}
-The infimum need not be attained. If \( \A \ne 0 \) is nilpotent then \( \rho(\A) = 0 \) while \( \norm{\A} > 0 \) for every norm, so no norm achieves the value. At the other extreme, for a normal \( \A \) the spectral norm achieves it exactly: \( \norm{\A}_2 = \rho(\A) \), as computed at the start of this section. The gap between \( \rho \) and the norms is a measure of how far \( \A \) is from being normal, which is the theme Chapter 12 §11 opened with the departure from normality.
+The infimum need not be attained. If \( \A \ne \O \) is nilpotent then \( \rho(\A) = 0 \) while \( \norm{\A} > 0 \) for every norm, so no norm achieves the value. At the other extreme, for a normal \( \A \) the spectral norm achieves it exactly: \( \norm{\A}_2 = \rho(\A) \), as computed at the start of this section. The gap between \( \rho \) and the norms is a measure of how far \( \A \) is from being normal, which is the theme Chapter 12 §11 opened with the departure from normality.
 :::
 
 ## Gelfand's formula
@@ -415,7 +415,7 @@ Let \( \A \in M_n(\nC) \).
 ::: {.solution}
 (a) Submultiplicativity gives \( \norm{\A^{k}} \le \norm{\A}^{k} \) by induction on \( k \). With \( r = \norm{\A} < 1 \) the right-hand side tends to \( 0 \), so \( \norm{\A^{k}} \to 0 \), and by @cor-entrywise-convergence-is-the-convergence this is the same as \( \A^{k} \to 0 \) entrywise.
 
-(b) \( \A = \begin{psmallmatrix} 0 & 10 \\ 0 & 0\end{psmallmatrix} \) satisfies \( \A^2 = 0 \), so certainly \( \A^{k} \to 0 \); but \( \norm{\A}_2 = 10 > 1 \). The same happens for \( \begin{psmallmatrix} 1/2 & 10 \\ 0 & 1/2\end{psmallmatrix} \), which is not even nilpotent.
+(b) \( \A = \begin{psmallmatrix} 0 & 10 \\ 0 & 0\end{psmallmatrix} \) satisfies \( \A^2 = \O \), so certainly \( \A^{k} \to \O \); but \( \norm{\A}_2 = 10 > 1 \). The same happens for \( \begin{psmallmatrix} 1/2 & 10 \\ 0 & 1/2\end{psmallmatrix} \), which is not even nilpotent.
 
 (c) Suppose \( \A^{k} \to 0 \). By @thm-matrix-powers-converge-to-zero, \( \rho(\A) < 1 \). Apply @thm-norm-close-to-spectral-radius with \( \varepsilon = \tfrac12(1 - \rho(\A)) > 0 \): it produces an induced matrix norm \( \norm{\cdot}_t \) with
 
@@ -439,13 +439,13 @@ Let \( \A \in M_n(\nC) \).
 ::::
 
 ::: {.solution}
-(a) \( (\imp) \) If \( \rho(\A) = 0 \) then every eigenvalue is \( 0 \), so \( p_{\A}(x) = x^{n} \) because \( p_{\A} \) is monic of degree \( n \) and splits over \( \nC \) with all roots \( 0 \) (@thm-fundamental-theorem-of-algebra). By the Cayley–Hamilton theorem (@thm-cayley-hamilton), \( \A^{n} = p_{\A}(\A) = 0 \), so \( \A \) is nilpotent (@def-nilpotent).
+(a) \( (\imp) \) If \( \rho(\A) = 0 \) then every eigenvalue is \( 0 \), so \( p_{\A}(x) = x^{n} \) because \( p_{\A} \) is monic of degree \( n \) and splits over \( \nC \) with all roots \( 0 \) (@thm-fundamental-theorem-of-algebra). By the Cayley–Hamilton theorem (@thm-cayley-hamilton), \( \A^{n} = p_{\A}(\A) = \O \), so \( \A \) is nilpotent (@def-nilpotent).
 
-\( (\impby) \) If \( \A^{d} = 0 \) and \( \A\cvec{x} = \lambda\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \), then \( \cvec{0} = \A^{d}\cvec{x} = \lambda^{d}\cvec{x} \), so \( \lambda^{d} = 0 \) and \( \lambda = 0 \). Hence \( \spec(\A) = \{0\} \) and \( \rho(\A) = 0 \).
+\( (\impby) \) If \( \A^{d} = \O \) and \( \A\cvec{x} = \lambda\cvec{x} \) with \( \cvec{x} \ne \cvec{0} \), then \( \cvec{0} = \A^{d}\cvec{x} = \lambda^{d}\cvec{x} \), so \( \lambda^{d} = 0 \) and \( \lambda = 0 \). Hence \( \spec(\A) = \{0\} \) and \( \rho(\A) = 0 \).
 
-(b) By @thm-gelfand the limit is \( \rho(\A) = 0 \). Directly for \( \A = \J_n(0) \): \( \A^{k} = 0 \) for \( k \ge n \), so \( \norm{\A^{k}}^{1/k} = 0 \) for all \( k \ge n \), and the sequence is eventually constant at \( 0 \).
+(b) By @thm-gelfand the limit is \( \rho(\A) = 0 \). Directly for \( \A = \J_n(0) \): \( \A^{k} = \O \) for \( k \ge n \), so \( \norm{\A^{k}}^{1/k} = 0 \) for all \( k \ge n \), and the sequence is eventually constant at \( 0 \).
 
-(c) Such an inequality would force \( \norm{\A} = 0 \), hence \( \A = 0 \), for every nilpotent \( \A \). But \( \J_2(0) \ne 0 \) is nilpotent. So the two quantities cannot be compared in that direction at all; @thm-norm-close-to-spectral-radius is the best available substitute, and it buys its conclusion by changing the norm.
+(c) Such an inequality would force \( \norm{\A} = 0 \), hence \( \A = \O \), for every nilpotent \( \A \). But \( \J_2(0) \ne \O \) is nilpotent. So the two quantities cannot be compared in that direction at all; @thm-norm-close-to-spectral-radius is the best available substitute, and it buys its conclusion by changing the norm.
 :::
 
 :::: {#exr-spectral-radius-c3}
@@ -465,7 +465,7 @@ Call \( \A \in M_n(\nC) \) **radius-attaining** if \( \norm{\A} = \rho(\A) \) fo
 ::: {.solution}
 (a) Let \( \A \) be normal, so \( \A = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1, \dots, \lambda_n) \) (@cor-spectral-complex-matrix). Then \( \A^{*}\A = \U\diag(\lvert\lambda_i\rvert^2)\U^{*} \), so the singular values of \( \A \) are the \( \lvert\lambda_i\rvert \) in decreasing order and \( \norm{\A}_2 = \sigma_1 = \max_i\lvert\lambda_i\rvert = \rho(\A) \) by @thm-operator-norm-formulas (c).
 
-(b) If \( \A \ne 0 \) is nilpotent then \( \rho(\A) = 0 \) by @exr-spectral-radius-c2 (a), while \( \norm{\A} > 0 \) for every norm, since a norm vanishes only at \( 0 \) (@def-norm). So no norm can give \( \norm{\A} = \rho(\A) \).
+(b) If \( \A \ne \O \) is nilpotent then \( \rho(\A) = 0 \) by @exr-spectral-radius-c2 (a), while \( \norm{\A} > 0 \) for every norm, since a norm vanishes only at \( 0 \) (@def-norm). So no norm can give \( \norm{\A} = \rho(\A) \).
 
 (c) Put \( \A = \begin{psmallmatrix} 1 & 1 \\ 0 & 1\end{psmallmatrix} \), whose only eigenvalue is \( 1 \), so \( \rho(\A) = 1 \). Suppose some matrix norm had \( \norm{\A} = 1 \). Then \( \norm{\A^{k}} \le \norm{\A}^{k} = 1 \) for every \( k \), so the sequence \( (\A^{k}) \) is bounded in that norm, hence bounded entrywise by @cor-entrywise-convergence-is-the-convergence, whose second sentence covers boundedness. But \( \A^{k} = \begin{psmallmatrix} 1 & k \\ 0 & 1\end{psmallmatrix} \), whose \( (1,2) \)-entry is unbounded. Contradiction. (The hint points at the same phenomenon: \( \A - \I \) is a non-zero nilpotent, so \( \A \) is a unipotent matrix, and it is the nilpotent part that the spectral radius cannot see.)
 :::

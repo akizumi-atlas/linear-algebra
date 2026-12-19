@@ -200,7 +200,7 @@ Compare this with Chapter 16. @cor-spectral-radius-row-column-bound gives \( \rh
 \[
 \M = \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}
 \]
-has absolute row sums \( 2, 2 \), but \( \M^2 = 0 \), so every eigenvalue \( \lambda \) satisfies \( \lambda^2 = 0 \) and \( \rho(\M) = 0 \). Nor do the signed row sums help:
+has absolute row sums \( 2, 2 \), but \( \M^2 = \O \), so every eigenvalue \( \lambda \) satisfies \( \lambda^2 = 0 \) and \( \rho(\M) = 0 \). Nor do the signed row sums help:
 \[
 \M' = \begin{pmatrix} 7 & -3 \\ 19 & -7 \end{pmatrix}
 \]

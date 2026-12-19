@@ -279,7 +279,7 @@ So \( 0.167 \le 0.429 \): correct, and loose by a factor of about \( 2.6 \). Not
 :::
 
 ::: {.warning}
-**All four bounds of this section need \( \norm{\I} = 1 \), which is a property of *induced* norms only.** The Frobenius norm is submultiplicative (@exm-frobenius-is-a-matrix-norm) but has \( \norm{\I_n}_F = \sqrt n \). Take \( \A = 0 \) in \( M_2(\nC) \): then \( \norm{\A}_F = 0 < 1 \), while
+**All four bounds of this section need \( \norm{\I} = 1 \), which is a property of *induced* norms only.** The Frobenius norm is submultiplicative (@exm-frobenius-is-a-matrix-norm) but has \( \norm{\I_n}_F = \sqrt n \). Take \( \A = \O \) in \( M_2(\nC) \): then \( \norm{\A}_F = 0 < 1 \), while
 \[
 \norm{(\I - \A)^{-1}}_F = \norm{\I_2}_F = \sqrt2 > 1 = \frac{1}{1 - \norm{\A}_F} ,
 \]
@@ -341,7 +341,7 @@ The absolute row sums are \( 2 \) and \( 2 \), so \( \norm{(\I-\A)^{-1}}_{\infty
 :::: {#exr-neumann-series-b2}
 [B2: A perturbed right-hand side]
 
-Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 2\end{pmatrix} \), \( \cvec{b} = (4, 3) \) and \( \cvec{f} = (1/10, 0) \), with \( \E = 0 \). Solve both systems, compute the relative error in the \( \infty \)-norm, and compare with @thm-perturbed-inverse-bound.
+Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 2\end{pmatrix} \), \( \cvec{b} = (4, 3) \) and \( \cvec{f} = (1/10, 0) \), with \( \E = \O \). Solve both systems, compute the relative error in the \( \infty \)-norm, and compare with @thm-perturbed-inverse-bound.
 ::::
 
 ::: {.solution}
@@ -349,7 +349,7 @@ Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 2\end{pmatrix} \), \( \cvec{b} = (4, 3)
 
 With \( \cvec{b} + \cvec{f} = (\tfrac{41}{10}, 3) \) we get \( \widetilde{\cvec{x}} = \tfrac15(\tfrac{82}{10} - 3, -\tfrac{41}{10} + 9) = (\tfrac{52}{50}, \tfrac{49}{50}) \). Hence \( \widetilde{\cvec{x}} - \cvec{x} = (\tfrac{2}{50}, -\tfrac{1}{50}) \) and \( \norm{\widetilde{\cvec{x}} - \cvec{x}}_{\infty} = \tfrac1{25} = 0.04 \), a relative error of \( 0.04 \) since \( \norm{\cvec{x}}_{\infty} = 1 \).
 
-For the bound: \( \norm{\A}_{\infty} = 4 \), \( \norm{\A^{-1}}_{\infty} = \tfrac45 \), so \( \norm{\A}_{\infty}\norm{\A^{-1}}_{\infty} = \tfrac{16}{5} \). Here \( \E = 0 \), so \( r = 0 \), and \( \norm{\cvec{f}}_{\infty}/\norm{\cvec{b}}_{\infty} = \tfrac{1/10}{4} = \tfrac1{40} \). The bound is \( \tfrac{16}{5}\cdot\tfrac1{40} = \tfrac2{25} = 0.08 \). So \( 0.04 \le 0.08 \), loose by a factor of exactly \( 2 \).
+For the bound: \( \norm{\A}_{\infty} = 4 \), \( \norm{\A^{-1}}_{\infty} = \tfrac45 \), so \( \norm{\A}_{\infty}\norm{\A^{-1}}_{\infty} = \tfrac{16}{5} \). Here \( \E = \O \), so \( r = 0 \), and \( \norm{\cvec{f}}_{\infty}/\norm{\cvec{b}}_{\infty} = \tfrac{1/10}{4} = \tfrac1{40} \). The bound is \( \tfrac{16}{5}\cdot\tfrac1{40} = \tfrac2{25} = 0.08 \). So \( 0.04 \le 0.08 \), loose by a factor of exactly \( 2 \).
 :::
 
 :::: {#exr-neumann-series-b3}
@@ -394,7 +394,7 @@ Let \( \norm{\A} < 1 \).
 \norm{(\I-\A)^{-1} - \I - \A} \le \frac{\norm{\A}^{1+1}}{1 - \norm{\A}} = \frac{\norm{\A}^{2}}{1-\norm{\A}} .
 \]
 
-(b) If \( \M = 0 \) the claim is trivial, so assume \( \M \ne 0 \) and let \( \lvert t\rvert < 1/(2\norm{\M}) \). Then \( \norm{t\M} = \lvert t\rvert\norm{\M} < \tfrac12 \), so (a) applies with \( \A = t\M \) and gives, with \( \R(t) = (\I - t\M)^{-1} - \I - t\M \),
+(b) If \( \M = \O \) the claim is trivial, so assume \( \M \ne \O \) and let \( \lvert t\rvert < 1/(2\norm{\M}) \). Then \( \norm{t\M} = \lvert t\rvert\norm{\M} < \tfrac12 \), so (a) applies with \( \A = t\M \) and gives, with \( \R(t) = (\I - t\M)^{-1} - \I - t\M \),
 \[
 \norm{\R(t)} \le \frac{t^{2}\norm{\M}^{2}}{1 - \lvert t\rvert\norm{\M}} \le 2t^{2}\norm{\M}^{2} ,
 \]
@@ -431,7 +431,7 @@ Let \( \norm{\cdot} \) be any matrix norm on \( M_n(\nC) \) in the sense of @def
    \[
    \norm{(\I-\A)^{-1}} \le \norm{\I} + \frac{\norm{\A}}{1 - \norm{\A}} .
    \]
-2. Verify that this bound is correct for the Frobenius norm on \( M_2(\nC) \) with \( \A = 0 \), where the bound of @thm-neumann-series (b) fails.
+2. Verify that this bound is correct for the Frobenius norm on \( M_2(\nC) \) with \( \A = \O \), where the bound of @thm-neumann-series (b) fails.
 3. Explain why the argument of (a) cannot be improved to \( 1/(1 - \norm{\A}) \) for a general matrix norm.
 :::
 ::::
@@ -444,7 +444,7 @@ Let \( \norm{\cdot} \) be any matrix norm on \( M_n(\nC) \) in the sense of @def
 \]
 As in the proof of @thm-neumann-series (b), @cor-entrywise-convergence-is-the-convergence and @lem-reverse-triangle-norm let the bound pass to the limit.
 
-(b) With \( \A = 0 \), the right-hand side is \( \norm{\I_2}_F + 0 = \sqrt2 \), and the left-hand side is \( \norm{\I_2}_F = \sqrt2 \). The bound holds, with equality; the bound \( 1/(1-0) = 1 \) of @thm-neumann-series (b) does not.
+(b) With \( \A = \O \), the right-hand side is \( \norm{\I_2}_F + 0 = \sqrt2 \), and the left-hand side is \( \norm{\I_2}_F = \sqrt2 \). The bound holds, with equality; the bound \( 1/(1-0) = 1 \) of @thm-neumann-series (b) does not.
 
-(c) The case \( \A = 0 \) already decides it: the left-hand side is \( \norm{\I} \), so any valid bound must be at least \( \norm{\I} \), and \( 1/(1 - \norm{\A}) = 1 \) there. A norm with \( \norm{\I} > 1 \) therefore falsifies the sharper form at once, and by @thm-operator-norm-properties (c) an induced norm never has \( \norm{\I} > 1 \). This is exactly the difference between a matrix norm and an induced one.
+(c) The case \( \A = \O \) already decides it: the left-hand side is \( \norm{\I} \), so any valid bound must be at least \( \norm{\I} \), and \( 1/(1 - \norm{\A}) = 1 \) there. A norm with \( \norm{\I} > 1 \) therefore falsifies the sharper form at once, and by @thm-operator-norm-properties (c) an induced norm never has \( \norm{\I} > 1 \). This is exactly the difference between a matrix norm and an induced one.
 :::

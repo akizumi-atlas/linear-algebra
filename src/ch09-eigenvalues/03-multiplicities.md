@@ -89,7 +89,7 @@ Since \( \lambda \) is an eigenvalue, \( E_\lambda(T) \ne \{\elem{0}\} \), so \(
 
 *Case \( g < n \).* For \( i \le g \), \( T\elem{v}_i = \lambda\elem{v}_i \), so column \( i \) of \( \mtx{T}{\cB}{\cB} \) is \( \lambda\cvec{e}_i \). Hence
 \[
-\mtx{T}{\cB}{\cB} = \begin{pmatrix} \lambda \I_g & \B \\ 0 & \D \end{pmatrix}, \qquad x\I_n - \mtx{T}{\cB}{\cB} = \begin{pmatrix} (x - \lambda)\I_g & -\B \\ 0 & x\I_{n-g} - \D \end{pmatrix},
+\mtx{T}{\cB}{\cB} = \begin{pmatrix} \lambda \I_g & \B \\ \O & \D \end{pmatrix}, \qquad x\I_n - \mtx{T}{\cB}{\cB} = \begin{pmatrix} (x - \lambda)\I_g & -\B \\ \O & x\I_{n-g} - \D \end{pmatrix},
 \]
 for some \( \B \in M_{g \times (n-g)}(F) \) and \( \D \in M_{n-g}(F) \). The second matrix is block upper triangular over \( F[x] \) with square diagonal blocks. By @thm-det-block-triangular, which holds over the commutative ring \( F[x] \) (the remark after it), and @def-charpoly-operator,
 \[
@@ -260,21 +260,21 @@ If \( t = 1 \), then \( p = x^2 - 4x + 4 = (x - 2)^2 \) and \( \A_1 - 2\I = \beg
 :::: {#exr-multiplicities-c1}
 [C1: Nilpotent matrices]
 
-Let \( \A \in M_n(\nC) \), \( n \ge 1 \), be nilpotent (\( \A^k = 0 \) for some \( k \ge 1 \)).
+Let \( \A \in M_n(\nC) \), \( n \ge 1 \), be nilpotent (\( \A^k = \O \) for some \( k \ge 1 \)).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( a(0) = n \) and \( g(0) = n - \rank \A \).
-2. Deduce that \( g(0) = a(0) \) if and only if \( \A = 0 \).
-3. For \( \N = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix} \), check that \( \N^4 = 0 \) and compute \( g(0) \). How large can \( a(0) - g(0) \) be for a nilpotent \( n \times n \) matrix?
+2. Deduce that \( g(0) = a(0) \) if and only if \( \A = \O \).
+3. For \( \N = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix} \), check that \( \N^4 = \O \) and compute \( g(0) \). How large can \( a(0) - g(0) \) be for a nilpotent \( n \times n \) matrix?
 :::
 ::::
 
 ::: {.solution}
 (a) By @exr-eigenvalues-and-eigenvectors-c2 (b), \( p_{\A} = x^n \), so \( a(0) = \operatorname{mult}_0(x^n) = n \). By @def-geometric-multiplicity, \( g(0) = n - \rank(\A - 0\I) = n - \rank \A \).
 
-(b) By (a), \( g(0) = a(0) \) if and only if \( n - \rank \A = n \), that is, \( \rank \A = 0 \), that is, \( \A = 0 \) (a matrix of rank \( 0 \) has no non-zero column).
+(b) By (a), \( g(0) = a(0) \) if and only if \( n - \rank \A = n \), that is, \( \rank \A = 0 \), that is, \( \A = \O \) (a matrix of rank \( 0 \) has no non-zero column).
 
-(c) \( \N\cvec{e}_1 = \cvec{0} \) and \( \N\cvec{e}_j = \cvec{e}_{j-1} \) for \( j \ge 2 \). So \( \N^j\cvec{e}_i = \cvec{0} \) once \( j \ge i \), and \( \N^4\cvec{e}_i = \cvec{0} \) for \( i \le 4 \); hence \( \N^4 = 0 \). The columns of \( \N \) are \( \cvec{0}, \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \), so \( \rank \N = 3 \) and \( g(0) = 1 \), while \( a(0) = 4 \). In general, a nilpotent \( \A \) has \( 0 \in \spec(\A) \) (@exr-eigenvalues-and-eigenvectors-c2 (a)), so \( g(0) \ge 1 \) and \( a(0) - g(0) \le n - 1 \); the \( n \times n \) analogue of \( \N \), with ones just above the diagonal, has rank \( n - 1 \) and attains \( a(0) - g(0) = n - 1 \).
+(c) \( \N\cvec{e}_1 = \cvec{0} \) and \( \N\cvec{e}_j = \cvec{e}_{j-1} \) for \( j \ge 2 \). So \( \N^j\cvec{e}_i = \cvec{0} \) once \( j \ge i \), and \( \N^4\cvec{e}_i = \cvec{0} \) for \( i \le 4 \); hence \( \N^4 = \O \). The columns of \( \N \) are \( \cvec{0}, \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \), so \( \rank \N = 3 \) and \( g(0) = 1 \), while \( a(0) = 4 \). In general, a nilpotent \( \A \) has \( 0 \in \spec(\A) \) (@exr-eigenvalues-and-eigenvectors-c2 (a)), so \( g(0) \ge 1 \) and \( a(0) - g(0) \le n - 1 \); the \( n \times n \) analogue of \( \N \), with ones just above the diagonal, has rank \( n - 1 \) and attains \( a(0) - g(0) = n - 1 \).
 :::
 
 :::: {#exr-multiplicities-c2}

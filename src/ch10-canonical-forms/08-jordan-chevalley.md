@@ -52,7 +52,7 @@ For the reverse inequality, list the entries of \( \I, \A, \dots, \A^{e} \) as t
 \[
 \rank_K \B = \rank_L \B < e + 1 ,
 \]
-so \( \B\cvec{c} = \cvec{0} \) has a non-trivial solution in \( K^{e+1} \) as well. That solution gives a non-zero \( f \in K[x] \) of degree at most \( e \) with \( f(\A) = 0 \), whence \( d = \deg m^K \le e \) by @thm-minimal-polynomial-divides and @prp-divisibility-properties.
+so \( \B\cvec{c} = \cvec{0} \) has a non-trivial solution in \( K^{e+1} \) as well. That solution gives a non-zero \( f \in K[x] \) of degree at most \( e \) with \( f(\A) = \O \), whence \( d = \deg m^K \le e \) by @thm-minimal-polynomial-divides and @prp-divisibility-properties.
 
 So \( d = e \), and \( m^L \mid m^K \) with both monic of the same degree forces \( m^L = m^K \).
 :::
@@ -163,7 +163,7 @@ So \( X \) is diagonalizable and nilpotent. Being nilpotent, \( \spec(X) = \{0\}
 \[
 \D \E = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \ne \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = \E \D ,
 \]
-so the commuting requirement fails, and the split is not the one the theorem produces. Indeed \( \A \) has distinct eigenvalues, so it is diagonalizable (@cor-distinct-eigenvalues-diagonalizable) and its actual decomposition is \( \S = \A \), \( \N = 0 \). The off-diagonal part of a matrix is a feature of the basis; the nilpotent part is a feature of the operator.
+so the commuting requirement fails, and the split is not the one the theorem produces. Indeed \( \A \) has distinct eigenvalues, so it is diagonalizable (@cor-distinct-eigenvalues-diagonalizable) and its actual decomposition is \( \S = \A \), \( \N = \O \). The off-diagonal part of a matrix is a feature of the basis; the nilpotent part is a feature of the operator.
 :::
 
 The formulas in the proof are also the recipe: build the projections \( \pi_i \) onto the generalized eigenspaces — by Bézout, as in @exm-primary-decomposition — and set \( S = \sum_i\lambda_i\pi_i \).
@@ -193,7 +193,7 @@ Following @thm-kernel-splitting with \( p = (x-2)^2 \) and \( q = x-3 \): the pr
 
 *Compute.* Squaring,
 \[
-\B^2 = \begin{pmatrix} -1 & 3 & -2 \\ 0 & 0 & 0 \\ 1 & -3 & 2 \end{pmatrix}, \qquad \text{and } \B^3 = \B^2 \text{ (as } \B^2(\B - \I) = 0).
+\B^2 = \begin{pmatrix} -1 & 3 & -2 \\ 0 & 0 & 0 \\ 1 & -3 & 2 \end{pmatrix}, \qquad \text{and } \B^3 = \B^2 \text{ (as } \B^2(\B - \I) = \O).
 \]
 Hence
 \[
@@ -203,7 +203,7 @@ Hence
 \end{aligned}
 \]
 
-*The checks.* First \( \S + \N = \A \) by construction. Next \( \N^2 = 0 \): reading the rows of \( \N \) as multiples of \( (1, -1, 1) \) shows that \( \N = \cvec{u}\cvec{w}\tp \) with \( \cvec{u} = (1, -1, -2) \) and \( \cvec{w} = (1, -1, 1) \), and \( \cvec{w}\tp\cvec{u} = 1 + 1 - 2 = 0 \), so \( \N^2 = \cvec{u}(\cvec{w}\tp\cvec{u})\cvec{w}\tp = 0 \). Next \( \S \) is diagonalizable: \( (\S - 2\I)(\S - 3\I) = \B^2(\B^2 - \I) = \B^4 - \B^2 = 0 \), because \( \B^3 = \B^2 \) gives \( \B^4 = \B^2 \); so \( m_{\S} \) divides a product of distinct linear factors and \( \S \) is diagonalizable (@thm-diagonalizable-iff-minimal-distinct-linear). Finally \( \S \N = \N \S \), since both are polynomials in \( \A \): explicitly \( \S = 2\I + (\A-2\I)^2 \) and \( \N = (\A - 2\I) - (\A-2\I)^2 \), that is,
+*The checks.* First \( \S + \N = \A \) by construction. Next \( \N^2 = \O \): reading the rows of \( \N \) as multiples of \( (1, -1, 1) \) shows that \( \N = \cvec{u}\cvec{w}\tp \) with \( \cvec{u} = (1, -1, -2) \) and \( \cvec{w} = (1, -1, 1) \), and \( \cvec{w}\tp\cvec{u} = 1 + 1 - 2 = 0 \), so \( \N^2 = \cvec{u}(\cvec{w}\tp\cvec{u})\cvec{w}\tp = \O \). Next \( \S \) is diagonalizable: \( (\S - 2\I)(\S - 3\I) = \B^2(\B^2 - \I) = \B^4 - \B^2 = \O \), because \( \B^3 = \B^2 \) gives \( \B^4 = \B^2 \); so \( m_{\S} \) divides a product of distinct linear factors and \( \S \) is diagonalizable (@thm-diagonalizable-iff-minimal-distinct-linear). Finally \( \S \N = \N \S \), since both are polynomials in \( \A \): explicitly \( \S = 2\I + (\A-2\I)^2 \) and \( \N = (\A - 2\I) - (\A-2\I)^2 \), that is,
 \[
 \begin{aligned}
 \S &= g(\A) \text{ with } g = x^2 - 4x + 6, \\
@@ -265,15 +265,15 @@ For each matrix over \( \nQ \), find the Jordan–Chevalley decomposition \( \A 
 ::::
 
 ::: {.solution}
-(a) \( m_{\A_1} = (x-3)^2 \), so there is one eigenvalue and \( G_3 = \nQ^2 \); the projection onto it is \( \I \). Hence \( \S = 3\I \) and \( \N = \A_1 - 3\I = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \), with \( \N^2 = 0 \). As a polynomial, \( \S = 3\I = g(\A_1) \) with \( g = 3 \) the constant polynomial. (Every scalar multiple of \( \I \) is diagonalizable, and \( \S \) commutes with everything.)
+(a) \( m_{\A_1} = (x-3)^2 \), so there is one eigenvalue and \( G_3 = \nQ^2 \); the projection onto it is \( \I \). Hence \( \S = 3\I \) and \( \N = \A_1 - 3\I = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \), with \( \N^2 = \O \). As a polynomial, \( \S = 3\I = g(\A_1) \) with \( g = 3 \) the constant polynomial. (Every scalar multiple of \( \I \) is diagonalizable, and \( \S \) commutes with everything.)
 
-(b) \( \A_2 \) has the distinct eigenvalues \( 1 \) and \( 3 \), so it is diagonalizable (@cor-distinct-eigenvalues-diagonalizable). By uniqueness, \( \S = \A_2 \) and \( \N = 0 \); here \( g = x \). The naive split into \( \diag(1,3) \) and \( \begin{pmatrix} 0 & 2 \\ 0 & 0\end{pmatrix} \) is **not** the Jordan–Chevalley decomposition.
+(b) \( \A_2 \) has the distinct eigenvalues \( 1 \) and \( 3 \), so it is diagonalizable (@cor-distinct-eigenvalues-diagonalizable). By uniqueness, \( \S = \A_2 \) and \( \N = \O \); here \( g = x \). The naive split into \( \diag(1,3) \) and \( \begin{pmatrix} 0 & 2 \\ 0 & 0\end{pmatrix} \) is **not** the Jordan–Chevalley decomposition.
 
 (c) \( p_{\A_3} = (x-2)^2(x-5) \). Put \( \M = \A_3 - 2\I = \begin{pmatrix} 0 & 1 & 3 \\ 0 & 0 & 0 \\ 0 & 0 & 3\end{pmatrix} \). Then \( \M(\A_3 - 5\I) \) has \( (1,2) \)-entry \( -3 \ne 0 \), so \( m_{\A_3} = (x-2)^2(x-5) \). Bézout: \( (x-2)^2 = (x-5)(x+1) + 9 \), so \( \tfrac19(x-2)^2 - \tfrac19(x+1)(x-5) = 1 \), and by @thm-kernel-splitting the projection onto \( G_5 \) along \( G_2 \) is \( \pi_5 = \tfrac19 \M^2 \). Computing \( \M^2 = \begin{pmatrix} 0 & 0 & 9 \\ 0 & 0 & 0 \\ 0 & 0 & 9\end{pmatrix} \),
 \[
 \S = 2\I + 3\pi_5 = 2\I + \tfrac13\M^2 = \begin{pmatrix} 2 & 0 & 3 \\ 0 & 2 & 0 \\ 0 & 0 & 5\end{pmatrix}, \qquad \N = \A_3 - \S = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{pmatrix}.
 \]
-Checks: \( \N^2 = 0 \); \( \S - 2\I \) has rank \( 1 \), so \( g_{\S}(2) = 2 = a_{\S}(2) \) and \( \S \) is diagonalizable (@thm-diagonalization); and \( \S \N = \begin{pmatrix} 0 & 2 & 0 \\ 0&0&0\\0&0&0\end{pmatrix} = \N \S \). As a polynomial, \( \S = 2\I + \tfrac13(\A_3 - 2\I)^2 = g(\A_3) \) with \( g = \tfrac13x^2 - \tfrac43x + \tfrac{10}{3} \). Note that \( \S \) keeps the entry \( 3 \) in position \( (1,3) \): the diagonal part of \( \A_3 \) is the wrong answer, and it does not commute with the rest, since \( \diag(2,2,5)(\A_3 - \diag(2,2,5)) \) and the reverse product differ in position \( (1,3) \) by \( -9 \).
+Checks: \( \N^2 = \O \); \( \S - 2\I \) has rank \( 1 \), so \( g_{\S}(2) = 2 = a_{\S}(2) \) and \( \S \) is diagonalizable (@thm-diagonalization); and \( \S \N = \begin{pmatrix} 0 & 2 & 0 \\ 0&0&0\\0&0&0\end{pmatrix} = \N \S \). As a polynomial, \( \S = 2\I + \tfrac13(\A_3 - 2\I)^2 = g(\A_3) \) with \( g = \tfrac13x^2 - \tfrac43x + \tfrac{10}{3} \). Note that \( \S \) keeps the entry \( 3 \) in position \( (1,3) \): the diagonal part of \( \A_3 \) is the wrong answer, and it does not commute with the rest, since \( \diag(2,2,5)(\A_3 - \diag(2,2,5)) \) and the reverse product differ in position \( (1,3) \) by \( -9 \).
 :::
 
 :::: {#exr-jordan-chevalley-b2}
@@ -302,7 +302,7 @@ Write \( \S = \S_1 \oplus \S_2 \) and \( \N = \N_1 \oplus \N_2 \). By @thm-block
 
 *\( \S \) is diagonalizable.* Pick invertible \( \P_i \) with \( \P_i^{-1}\S_i\P_i \) diagonal. Then \( \P = \P_1 \oplus \P_2 \) is invertible with \( \P^{-1} = \P_1^{-1} \oplus \P_2^{-1} \), and \( \P^{-1}\S\P = (\P_1^{-1}\S_1\P_1) \oplus (\P_2^{-1}\S_2\P_2) \) is diagonal (@thm-block-diagonal-arithmetic (a), (c)).
 
-*\( \N \) is nilpotent.* If \( \N_1^{a} = 0 \) and \( \N_2^{b} = 0 \), then \( \N^{\max(a,b)} = \N_1^{\max(a,b)} \oplus \N_2^{\max(a,b)} = 0 \) by @thm-block-diagonal-arithmetic (b).
+*\( \N \) is nilpotent.* If \( \N_1^{a} = \O \) and \( \N_2^{b} = \O \), then \( \N^{\max(a,b)} = \N_1^{\max(a,b)} \oplus \N_2^{\max(a,b)} = \O \) by @thm-block-diagonal-arithmetic (b).
 
 *They commute.* \( \S \N = (\S_1\N_1) \oplus (\S_2\N_2) = (\N_1\S_1) \oplus (\N_2\S_2) = \N \S \), again by @thm-block-diagonal-arithmetic (a).
 
@@ -353,5 +353,5 @@ Let \( V \) be finite-dimensional with \( \dim V \ge 1 \), let \( T \in \Lin{V} 
 
 (b) Let \( U \subseteq V \) be \( T \)-invariant. Then \( U \) is \( T^{j} \)-invariant for every \( j \), hence \( f(T) \)-invariant for every \( f \in F[x] \) (a sum of vectors of \( U \) lies in \( U \)); taking \( f = g, h \) gives that \( U \) is \( S \)- and \( N \)-invariant. In particular \( G_\lambda(T) = \ker(T - \lambda\,\id_V)^{n} \) is \( T \)-invariant (@cor-generalized-eigenspace-is-kernel (b)), so \( S \) and \( N \) map it into itself.
 
-(c) Take \( \S = \diag(1, 2) \) and \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \) in \( M_2(\nQ) \). Then \( \S \) is diagonal, \( \N^2 = 0 \), and \( \S \N = \begin{pmatrix} 0&1\\0&0\end{pmatrix} \ne \begin{pmatrix} 0&2\\0&0\end{pmatrix} = \N \S \). Their sum \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \) has distinct eigenvalues, so it is diagonalizable, and its semisimple part is \( \A \) itself, not \( \S \), with nilpotent part \( 0 \), not \( \N \) (@exr-jordan-chevalley-b2). Without the commuting hypothesis, an operator can be written as "diagonalizable plus nilpotent" in many ways: for any \( c \in \nQ \), \( \A = \begin{pmatrix} 1 & c \\ 0 & 2\end{pmatrix} + \begin{pmatrix} 0 & 1 - c \\ 0 & 0\end{pmatrix} \) is such a splitting, the first summand being diagonalizable because its eigenvalues \( 1, 2 \) are distinct.
+(c) Take \( \S = \diag(1, 2) \) and \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \) in \( M_2(\nQ) \). Then \( \S \) is diagonal, \( \N^2 = \O \), and \( \S \N = \begin{pmatrix} 0&1\\0&0\end{pmatrix} \ne \begin{pmatrix} 0&2\\0&0\end{pmatrix} = \N \S \). Their sum \( \A = \begin{pmatrix} 1 & 1 \\ 0 & 2\end{pmatrix} \) has distinct eigenvalues, so it is diagonalizable, and its semisimple part is \( \A \) itself, not \( \S \), with nilpotent part \( 0 \), not \( \N \) (@exr-jordan-chevalley-b2). Without the commuting hypothesis, an operator can be written as "diagonalizable plus nilpotent" in many ways: for any \( c \in \nQ \), \( \A = \begin{pmatrix} 1 & c \\ 0 & 2\end{pmatrix} + \begin{pmatrix} 0 & 1 - c \\ 0 & 0\end{pmatrix} \) is such a splitting, the first summand being diagonalizable because its eigenvalues \( 1, 2 \) are distinct.
 :::

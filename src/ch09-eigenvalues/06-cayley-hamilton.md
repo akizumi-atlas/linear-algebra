@@ -11,7 +11,7 @@ Chapter 6 proved that every operator on an \( n \)-dimensional space is killed b
 
 Let \( n \ge 1 \) and \( \A \in M_n(F) \). Then
 \[
-p_{\A}(\A) = 0 .
+p_{\A}(\A) = \O .
 \]
 Likewise, if \( V \) is a finite-dimensional vector space over \( F \) with \( \dim V \ge 1 \) and \( T \in \Lin{V} \), then \( p_T(T) = 0 \).
 :::
@@ -24,12 +24,12 @@ an \( n \times n \) matrix, with the constant term becoming \( c_0\I_n \).
 
 For \( n = 2 \) the theorem can be checked by hand. With \( \A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \), \( p_{\A} = x^2 - (\tr \A)x + \det \A \), and @exr-characteristic-polynomial-c2 (b) multiplied out
 \[
-\A^2 - (a + d)\A + (ad - bc)\I_2 = 0 .
+\A^2 - (a + d)\A + (ad - bc)\I_2 = \O .
 \]
 For \( n = 3 \), the same brute force already involves cubic expressions in nine entries, and for general \( n \) it is hopeless. We need an argument. There is a tempting one, and we name it before it can do any harm.
 
 ::: {.warning}
-**The fake proof of Cayley–Hamilton, again.** "Since \( p_{\A}(x) = \det(x\I - \A) \), substitute \( x = \A \) to get \( p_{\A}(\A) = \det(\A \I - \A) = \det 0 = 0 \)." Chapter 7 (the warning at the end of its §10) explained why this is not a proof. The left side \( p_{\A}(\A) \) is a **matrix**, while \( \det(\cdots) \) is a **scalar**, so the equation compares objects of different kinds. And substituting \( \A \) for \( x \) **inside the entries** of \( x\I - \A \) is not what substituting into a polynomial means: the entry \( x - a_{11} \) would have to become the matrix \( \A - a_{11}\I \), and the determinant of a matrix whose entries are matrices is undefined. The same "argument" applied to \( q(x) = \tr(x\I - \A) = nx - \tr \A \) would prove \( q(\A) = 0 \), which is false for \( \A = \diag(1, 0) \): there \( q(\A) = 2\A - \I = \diag(1, -1) \). Any correct proof must keep \( x \) a polynomial variable until the very end, and only then put a matrix in its place.
+**The fake proof of Cayley–Hamilton, again.** "Since \( p_{\A}(x) = \det(x\I - \A) \), substitute \( x = \A \) to get \( p_{\A}(\A) = \det(\A \I - \A) = \det \O = 0 \)." Chapter 7 (the warning at the end of its §10) explained why this is not a proof. The left side \( p_{\A}(\A) \) is a **matrix**, while \( \det(\cdots) \) is a **scalar**, so the equation compares objects of different kinds. And substituting \( \A \) for \( x \) **inside the entries** of \( x\I - \A \) is not what substituting into a polynomial means: the entry \( x - a_{11} \) would have to become the matrix \( \A - a_{11}\I \), and the determinant of a matrix whose entries are matrices is undefined. The same "argument" applied to \( q(x) = \tr(x\I - \A) = nx - \tr \A \) would prove \( q(\A) = \O \), which is false for \( \A = \diag(1, 0) \): there \( q(\A) = 2\A - \I = \diag(1, -1) \). Any correct proof must keep \( x \) a polynomial variable until the very end, and only then put a matrix in its place.
 :::
 
 ## A proof through the adjugate
@@ -49,7 +49,7 @@ Comparing the coefficients of \( x^2 \), \( x \) and \( 1 \) with those of \( \b
 \[
 \I = \I, \qquad -(\A + \adj \A) = -(\tr \A)\,\I, \qquad \A\adj \A = (\det \A)\,\I .
 \]
-Now multiply the first by \( \A^2 \), the second by \( \A \), the third by \( \I \), and add. The right sides add up to \( \A^2 - (\tr \A)\A + (\det \A)\I = p_{\A}(\A) \). The left sides add up to \( \A^2 - \A^2 - \A\adj \A + \A\adj \A \), in which every term cancels against its neighbor. So \( p_{\A}(\A) = 0 \). This is the whole proof; for general \( n \) there are \( n + 1 \) equations and the cancellation is a telescoping sum. The variable \( x \) is never replaced by a matrix: we compare coefficients first, and only then multiply the resulting **matrix** equations by powers of \( \A \).
+Now multiply the first by \( \A^2 \), the second by \( \A \), the third by \( \I \), and add. The right sides add up to \( \A^2 - (\tr \A)\A + (\det \A)\I = p_{\A}(\A) \). The left sides add up to \( \A^2 - \A^2 - \A\adj \A + \A\adj \A \), in which every term cancels against its neighbor. So \( p_{\A}(\A) = \O \). This is the whole proof; for general \( n \) there are \( n + 1 \) equations and the cancellation is a telescoping sum. The variable \( x \) is never replaced by a matrix: we compare coefficients first, and only then multiply the resulting **matrix** equations by powers of \( \A \).
 :::
 
 ::: {.proof of="thm-cayley-hamilton"}
@@ -59,7 +59,7 @@ Let \( p_{\A} = c_nx^n + c_{n-1}x^{n-1} + \dots + c_1x + c_0 \) with \( c_n = 1 
 \[
 \adj(x\I - \A) = \sum_{k=0}^{n-1} x^k \B_k .
 \]
-Put \( \B_{-1} = \B_n = 0 \) for convenience.
+Put \( \B_{-1} = \B_n = \O \) for convenience.
 
 **Step 2: compare coefficients.** By (1), which holds by @thm-adjugate-identity over the commutative ring \( F[x] \) (the remark after it), the \( (i, j) \)-entries of both sides of (1) agree. On the left, by @def-matrix-multiplication,
 \[
@@ -72,11 +72,11 @@ where \( \delta_{il} = 1 \) if \( i = l \) and \( 0 \) otherwise. So for \( 0 \l
 
 **Step 3: telescope.** Multiply equation (2) for \( k \) on the left by \( \A^k \), and add the \( n + 1 \) equations. On the right we get \( \sum_{k=0}^{n} c_k\A^k = p_{\A}(\A) \) by @def-polynomial-of-matrix. On the left, writing \( \S_k = \A^k\B_{k-1} \) for \( 0 \le k \le n + 1 \),
 \[
-\sum_{k=0}^{n} \big(\A^k\B_{k-1} - \A^{k+1}\B_k\big) = \sum_{k=0}^{n} (\S_k - \S_{k+1}) = \S_0 - \S_{n+1} = \B_{-1} - \A^{n+1}\B_n = 0 ,
+\sum_{k=0}^{n} \big(\A^k\B_{k-1} - \A^{k+1}\B_k\big) = \sum_{k=0}^{n} (\S_k - \S_{k+1}) = \S_0 - \S_{n+1} = \B_{-1} - \A^{n+1}\B_n = \O ,
 \]
-since \( \B_{-1} = \B_n = 0 \). Hence \( p_{\A}(\A) = 0 \).
+since \( \B_{-1} = \B_n = \O \). Hence \( p_{\A}(\A) = \O \).
 
-**The operator version.** Let \( \cB \) be a basis of \( V \) and \( \A = \mtx{T}{\cB}{\cB} \). By @def-charpoly-operator, \( p_T = p_{\A} \). By @cor-matrix-of-polynomial-of-operator, \( \mtx{p_T(T)}{\cB}{\cB} = p_T(\A) = p_{\A}(\A) = 0 \), so \( p_T(T) = 0 \) (@thm-linear-maps-isomorphic-to-matrices). This proves the theorem.
+**The operator version.** Let \( \cB \) be a basis of \( V \) and \( \A = \mtx{T}{\cB}{\cB} \). By @def-charpoly-operator, \( p_T = p_{\A} \). By @cor-matrix-of-polynomial-of-operator, \( \mtx{p_T(T)}{\cB}{\cB} = p_T(\A) = p_{\A}(\A) = \O \), so \( p_T(T) = 0 \) (@thm-linear-maps-isomorphic-to-matrices). This proves the theorem.
 :::
 
 Compare with the fake proof. There, \( \A \) was pushed into the entries of \( x\I - \A \). Here, (1) is first unpacked into the \( n + 1 \) matrix equations (2), which contain no \( x \) at all, and \( \A \) enters only when we multiply those equations by \( \A^k \). Every multiplication is on the **left**, so no commutativity of matrices was used; the only commutativity used is inside \( F[x] \), in the adjugate identity.
@@ -114,7 +114,7 @@ The same holds for \( \A \in M_n(F) \) with \( m_{\A} \) and \( p_{\A} \). In pa
 This pays off a promise from Chapter 6: the bound \( n^2 \) of @thm-annihilating-polynomial-exists improves to \( n \), and \( p_T \) is an explicit annihilating polynomial of degree exactly \( n \). It also makes Method 2 of the previous section a finite search that always succeeds. For a matrix with \( p_{\A} = (x - 2)^2(x - 3) \), the corollary leaves exactly two candidates, \( (x - 2)(x - 3) \) and \( (x - 2)^2(x - 3) \), and one matrix product decides between them.
 
 ::: {.warning}
-**Cayley–Hamilton gives an annihilating polynomial, not the minimal one.** From \( p_{\A}(\A) = 0 \) we may **not** conclude \( m_{\A} = p_{\A} \); only \( m_{\A} \mid p_{\A} \). For \( \A = \diag(1, 1, 2) \), \( p_{\A} = (x - 1)^2(x - 2) \) kills \( \A \), and so does the proper divisor \( (x - 1)(x - 2) = m_{\A} \). Nor may we conclude that every divisor of \( p_{\A} \) with the right roots kills \( \A \): for \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \), \( x - 1 \) has the right root and does not.
+**Cayley–Hamilton gives an annihilating polynomial, not the minimal one.** From \( p_{\A}(\A) = \O \) we may **not** conclude \( m_{\A} = p_{\A} \); only \( m_{\A} \mid p_{\A} \). For \( \A = \diag(1, 1, 2) \), \( p_{\A} = (x - 1)^2(x - 2) \) kills \( \A \), and so does the proper divisor \( (x - 1)(x - 2) = m_{\A} \). Nor may we conclude that every divisor of \( p_{\A} \) with the right roots kills \( \A \): for \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \), \( x - 1 \) has the right root and does not.
 :::
 
 The second consequence expresses inverses through powers.
@@ -150,7 +150,7 @@ Let
 \[
 \A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 1 \end{pmatrix} \in M_3(\nQ).
 \]
-Compute \( p_{\A} \) and verify \( p_{\A}(\A) = 0 \). Then use it to find \( \A^{-1} \) and \( \A^5 \), and write down the matrices \( \B_k \) of the proof.
+Compute \( p_{\A} \) and verify \( p_{\A}(\A) = \O \). Then use it to find \( \A^{-1} \) and \( \A^5 \), and write down the matrices \( \B_k \) of the proof.
 :::
 
 ::: {.solution}
@@ -167,7 +167,7 @@ The two minors are \( x(x - 1) \) and \( -1 \), so \( p_{\A} = x(x - 1)^2 - 1 = 
 \[
 \A^2 = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 0 & 1 \\ 2 & 1 & 1 \end{pmatrix}, \qquad \A^3 = \A\,\A^2 = \begin{pmatrix} 2 & 1 & 2 \\ 2 & 1 & 1 \\ 3 & 2 & 2 \end{pmatrix}.
 \]
-Then \( \A^3 - 2\A^2 + \A - \I \) has first row \( (2 - 2 + 1 - 1,\ 1 - 2 + 1,\ 2 - 2 + 0) = (0, 0, 0) \), second row \( (2 - 2 + 0,\ 1 - 0 + 0 - 1,\ 1 - 2 + 1) = (0, 0, 0) \), and third row \( (3 - 4 + 1,\ 2 - 2 + 0,\ 2 - 2 + 1 - 1) = (0, 0, 0) \). So \( p_{\A}(\A) = 0 \), as the theorem predicts.
+Then \( \A^3 - 2\A^2 + \A - \I \) has first row \( (2 - 2 + 1 - 1,\ 1 - 2 + 1,\ 2 - 2 + 0) = (0, 0, 0) \), second row \( (2 - 2 + 0,\ 1 - 0 + 0 - 1,\ 1 - 2 + 1) = (0, 0, 0) \), and third row \( (3 - 4 + 1,\ 2 - 2 + 0,\ 2 - 2 + 1 - 1) = (0, 0, 0) \). So \( p_{\A}(\A) = \O \), as the theorem predicts.
 
 *Inverse.* Here \( c_0 = -1 \), \( c_1 = 1 \), \( c_2 = -2 \). By @cor-inverse-polynomial,
 \[
@@ -219,13 +219,13 @@ Let \( \A \in M_2(\nR) \) with \( \tr \A = 5 \) and \( \det \A = 6 \). Write \( 
 2. True or false: \( \deg m_{\A} \le n \) for every \( \A \in M_n(F) \), \( n \ge 1 \). Justify your answer.
 3. In one sentence, why is "\( p_{\A}(\A) = \det(\A \I - \A) = 0 \)" not a proof?
 4. Suppose \( p_{\A} = (x - 1)^2(x + 2) \). Which polynomials can \( m_{\A} \) be?
-5. True or false: if \( p_{\A}(\A) = 0 \), then \( p_{\A} \) is the minimal polynomial of \( \A \). Justify your answer.
+5. True or false: if \( p_{\A}(\A) = \O \), then \( p_{\A} \) is the minimal polynomial of \( \A \). Justify your answer.
 6. How do you write \( \A^{-1} \) as a polynomial in \( \A \) when \( \A \) is invertible?
 :::
 ::::
 
 ::: {.solution}
-(a) If \( n \ge 1 \) and \( \A \in M_n(F) \), then \( p_{\A}(\A) = 0 \) (@thm-cayley-hamilton).
+(a) If \( n \ge 1 \) and \( \A \in M_n(F) \), then \( p_{\A}(\A) = \O \) (@thm-cayley-hamilton).
 
 (b) True. By @cor-minimal-divides-characteristic, \( m_{\A} \mid p_{\A} \), and \( \deg p_{\A} = n \).
 
@@ -252,7 +252,7 @@ Let \( \A = \begin{pmatrix} 3 & -2 \\ 1 & 0 \end{pmatrix} \in M_2(\nR) \).
 ::::
 
 ::: {.solution}
-(a) \( \tr \A = 3 \) and \( \det \A = 2 \), so \( p_{\A} = x^2 - 3x + 2 = (x - 1)(x - 2) \). By @thm-cayley-hamilton, \( \A^2 - 3\A + 2\I = 0 \), that is, \( \A(3\I - \A) = 2\I \). By @cor-inverse-polynomial,
+(a) \( \tr \A = 3 \) and \( \det \A = 2 \), so \( p_{\A} = x^2 - 3x + 2 = (x - 1)(x - 2) \). By @thm-cayley-hamilton, \( \A^2 - 3\A + 2\I = \O \), that is, \( \A(3\I - \A) = 2\I \). By @cor-inverse-polynomial,
 \[
 \A^{-1} = \tfrac12(3\I - \A) = \begin{pmatrix} 0 & 1 \\ -\frac12 & \frac32 \end{pmatrix}.
 \]
@@ -311,14 +311,14 @@ The minimal polynomials differ, so \( \M_1 \not\sim \M_2 \) by @thm-minimal-poly
 Let \( R \) be a commutative ring (the remark in Chapter 7, §4), and suppose, as for \( F[x] \), that the polynomials in \( x \) with coefficients in \( R \) form a commutative ring \( R[x] \) in which two polynomials are equal exactly when all their coefficients are equal. For \( \A \in M_n(R) \), define \( p_{\A} = \det(x\I - \A) \in R[x] \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Go through the proof of @thm-cayley-hamilton and name, for each step, the fact it uses. Explain why each fact holds over \( R \) and \( R[x] \), and conclude that \( p_{\A}(\A) = 0 \) for every \( \A \in M_n(R) \).
-2. Let \( R = \nR[t] \) and \( \A = \begin{pmatrix} t & 1 \\ t^2 & 0 \end{pmatrix} \). Compute \( p_{\A} \) and verify \( p_{\A}(\A) = 0 \) directly.
+1. Go through the proof of @thm-cayley-hamilton and name, for each step, the fact it uses. Explain why each fact holds over \( R \) and \( R[x] \), and conclude that \( p_{\A}(\A) = \O \) for every \( \A \in M_n(R) \).
+2. Let \( R = \nR[t] \) and \( \A = \begin{pmatrix} t & 1 \\ t^2 & 0 \end{pmatrix} \). Compute \( p_{\A} \) and verify \( p_{\A}(\A) = \O \) directly.
 3. Let \( \A \in M_n(\nZ) \) with \( \det \A = \pm 1 \). Using (a) with \( R = \nZ \), show that \( \A^{-1} \) has integer entries.
 :::
 ::::
 
 ::: {.solution}
-(a) *The shape of \( p_{\A} \).* In the Leibniz sum for \( \det(x\I - \A) \), the identity permutation contributes \( (x - a_{11})\cdots(x - a_{nn}) \), of degree \( n \) with leading coefficient \( 1 \), and every other term omits at least two diagonal entries, so it has degree at most \( n - 2 \). Hence \( p_{\A} = x^n + c_{n-1}x^{n-1} + \dots + c_0 \) with \( c_k \in R \), which is what the proof uses in place of @thm-charpoly-coefficients; only sums and products of entries appear. *Step 1* uses the Leibniz formula over \( R[x] \) (which only multiplies and adds entries) and the degree bounds for sums and products, which hold because the degree of a product of polynomials is at most the sum of the degrees; no inverse is needed for the upper bound. *Step 2* uses the adjugate identity over the commutative ring \( R[x] \), which holds by the remark after @thm-adjugate-identity, and coefficient comparison in \( R[x] \), which is the assumption on \( R[x] \). *Step 3* uses only associativity and distributivity of matrix multiplication over \( R \) and a telescoping sum. No step divides, so each works verbatim over \( R \), and \( p_{\A}(\A) = 0 \).
+(a) *The shape of \( p_{\A} \).* In the Leibniz sum for \( \det(x\I - \A) \), the identity permutation contributes \( (x - a_{11})\cdots(x - a_{nn}) \), of degree \( n \) with leading coefficient \( 1 \), and every other term omits at least two diagonal entries, so it has degree at most \( n - 2 \). Hence \( p_{\A} = x^n + c_{n-1}x^{n-1} + \dots + c_0 \) with \( c_k \in R \), which is what the proof uses in place of @thm-charpoly-coefficients; only sums and products of entries appear. *Step 1* uses the Leibniz formula over \( R[x] \) (which only multiplies and adds entries) and the degree bounds for sums and products, which hold because the degree of a product of polynomials is at most the sum of the degrees; no inverse is needed for the upper bound. *Step 2* uses the adjugate identity over the commutative ring \( R[x] \), which holds by the remark after @thm-adjugate-identity, and coefficient comparison in \( R[x] \), which is the assumption on \( R[x] \). *Step 3* uses only associativity and distributivity of matrix multiplication over \( R \) and a telescoping sum. No step divides, so each works verbatim over \( R \), and \( p_{\A}(\A) = \O \).
 
 (b) \( x\I - \A = \begin{pmatrix} x - t & -1 \\ -t^2 & x \end{pmatrix} \), so \( p_{\A} = x(x - t) - t^2 = x^2 - tx - t^2 \). Then
 \[
@@ -365,19 +365,19 @@ which is the adjugate found in Chapter 7.
 :::: {#exr-cayley-hamilton-c3}
 [C3: Nilpotent matrices of size \( n \)]
 
-Let \( F \) be any field, \( n \ge 1 \), and \( \A \in M_n(F) \) with \( \A^k = 0 \) for some \( k \ge 1 \).
+Let \( F \) be any field, \( n \ge 1 \), and \( \A \in M_n(F) \) with \( \A^k = \O \) for some \( k \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( m_{\A} = x^s \) for some \( s \) with \( 1 \le s \le n \).
-2. Deduce that \( \A^n = 0 \).
-3. Give a \( 3 \times 3 \) example with \( \A^2 \ne 0 \), and explain why no \( 3 \times 3 \) matrix has \( \A^3 \ne 0 = \A^4 \).
+2. Deduce that \( \A^n = \O \).
+3. Give a \( 3 \times 3 \) example with \( \A^2 \ne \O \), and explain why no \( 3 \times 3 \) matrix has \( \A^3 \ne \O = \A^4 \).
 :::
 ::::
 
 ::: {.solution}
 (a) \( x^k \) annihilates \( \A \), so \( m_{\A} \mid x^k \) (@thm-minimal-polynomial-divides). The polynomial \( x \) is monic and irreducible (degree \( 1 \)), so by @lem-monic-divisors, \( m_{\A} = x^s \) with \( 0 \le s \le k \). By @cor-minimal-divides-characteristic (a), \( 1 \le s = \deg m_{\A} \le n \).
 
-(b) \( x^n = x^{n-s}\,x^s \), so \( m_{\A} \mid x^n \) and \( \A^n = 0 \) by @thm-minimal-polynomial-divides.
+(b) \( x^n = x^{n-s}\,x^s \), so \( m_{\A} \mid x^n \) and \( \A^n = \O \) by @thm-minimal-polynomial-divides.
 
-(c) The matrix \( \N \) of the Quick check in Section 5 has \( \N^2 \ne 0 = \N^3 \). If \( \A \in M_3(F) \) satisfies \( \A^4 = 0 \), then \( \A \) is nilpotent and \( \A^3 = 0 \) by (b), so \( \A^3 \ne 0 = \A^4 \) is impossible. Note that no splitting or complex numbers were needed; compare @exr-eigenvalues-and-eigenvectors-c2, which worked over \( \nC \).
+(c) The matrix \( \N \) of the Quick check in Section 5 has \( \N^2 \ne \O = \N^3 \). If \( \A \in M_3(F) \) satisfies \( \A^4 = \O \), then \( \A \) is nilpotent and \( \A^3 = \O \) by (b), so \( \A^3 \ne \O = \A^4 \) is impossible. Note that no splitting or complex numbers were needed; compare @exr-eigenvalues-and-eigenvectors-c2, which worked over \( \nC \).
 :::

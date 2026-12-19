@@ -86,9 +86,9 @@ Everything is one congruence. Chapter 8's block elimination clears \( \B \) and 
 and \( \M/\A \) is Hermitian. Put
 
 \[
-\S = \begin{pmatrix} \I_k & -\A^{-1}\B \\ 0 & \I_l \end{pmatrix} ,
+\S = \begin{pmatrix} \I_k & -\A^{-1}\B \\ \O & \I_l \end{pmatrix} ,
 \qquad
-\S^{*} = \begin{pmatrix} \I_k & 0 \\ -\B^{*}\A^{-1} & \I_l \end{pmatrix} ,
+\S^{*} = \begin{pmatrix} \I_k & \O \\ -\B^{*}\A^{-1} & \I_l \end{pmatrix} ,
 \]
 
 the second because \( \A^{-1} \) is Hermitian. By @thm-block-triangular-inverse, \( \S \) is invertible. Two applications of @thm-block-multiplication give
@@ -96,9 +96,9 @@ the second because \( \A^{-1} \) is Hermitian. By @thm-block-triangular-inverse,
 \[
 \begin{aligned}
 \M\S &= \begin{pmatrix} \A & \B - \A\A^{-1}\B \\ \B^{*} & \C - \B^{*}\A^{-1}\B \end{pmatrix}
-      = \begin{pmatrix} \A & 0 \\ \B^{*} & \M/\A \end{pmatrix} , \\[2pt]
-\S^{*}(\M\S) &= \begin{pmatrix} \A & 0 \\ \B^{*} - \B^{*}\A^{-1}\A & \M/\A \end{pmatrix}
-      = \begin{pmatrix} \A & 0 \\ 0 & \M/\A \end{pmatrix} .
+      = \begin{pmatrix} \A & \O \\ \B^{*} & \M/\A \end{pmatrix} , \\[2pt]
+\S^{*}(\M\S) &= \begin{pmatrix} \A & \O \\ \B^{*} - \B^{*}\A^{-1}\A & \M/\A \end{pmatrix}
+      = \begin{pmatrix} \A & \O \\ \O & \M/\A \end{pmatrix} .
 \end{aligned}
 \tag{$\ast$}
 \]
@@ -185,11 +185,11 @@ whose determinant is \( -1 \). So \( \M'/\A \) is not even positive semidefinite
 One \( 2 \times 2 \) inverse and one \( 2 \times 2 \) product replaced four leading principal minors of a \( 4 \times 4 \) matrix. And when the answer is "no", the congruence hands back an explicit vector, which a determinant test never does.
 
 ::: {.check}
-Let \( \A \succ 0 \). What is \( \M/\A \) when \( \B = 0 \), and what does @thm-block-psd-schur (b) say in that case?
+Let \( \A \succ 0 \). What is \( \M/\A \) when \( \B = \O \), and what does @thm-block-psd-schur (b) say in that case?
 :::
 
 ::: {.solution}
-When \( \B = 0 \) the Schur complement is \( \M/\A = \C - 0 = \C \), so the criterion reads: \( \M \succ 0 \) if and only if \( \C \succ 0 \). That is the right answer, since \( \M = \A \oplus \C \) is then block diagonal and \( (\dagger) \) says its quadratic form is the sum of the two separate quadratic forms. The general case is this case after the change of variable \( \S \).
+When \( \B = \O \) the Schur complement is \( \M/\A = \C - \O = \C \), so the criterion reads: \( \M \succ 0 \) if and only if \( \C \succ 0 \). That is the right answer, since \( \M = \A \oplus \C \) is then block diagonal and \( (\dagger) \) says its quadratic form is the sum of the two separate quadratic forms. The general case is this case after the change of variable \( \S \).
 :::
 
 ::: {.warning}
@@ -219,7 +219,7 @@ Let \( \P, \Q \in M_n(F) \) with \( \P \succ 0 \) and \( \Q \succeq 0 \). Then
 \det(\P + \Q) \ge \det \P > 0 ,
 \]
 
-with equality if and only if \( \Q = 0 \).
+with equality if and only if \( \Q = \O \).
 :::
 
 ::: {.idea}
@@ -247,7 +247,7 @@ Now \( \K \) is Hermitian, so \( \K = \U\diag(\mu_1, \dots, \mu_n)\U^{*} \) with
 
 each factor being \( \ge 1 \). Also \( \det \P > 0 \), since the eigenvalues of \( \P \) are positive (@thm-pd-characterizations (b)) and the determinant is their product. Hence \( \det(\P + \Q) \ge \det \P > 0 \).
 
-For the equality case, the product equals \( 1 \) exactly when every \( \mu_i = 0 \), that is when \( \K = \U\,0\,\U^{*} = 0 \), and then \( \Q = \P^{1/2}\K\P^{1/2} = 0 \). Conversely \( \Q = 0 \) gives equality. This proves the lemma.
+For the equality case, the product equals \( 1 \) exactly when every \( \mu_i = 0 \), that is when \( \K = \U\,\O\,\U^{*} = \O \), and then \( \Q = \P^{1/2}\K\P^{1/2} = \O \). Conversely \( \Q = \O \) gives equality. This proves the lemma.
 :::
 
 ::: {.remark}
@@ -263,7 +263,7 @@ Let \( \M = \begin{psmallmatrix} \A & \B \\ \B^{*} & \C\end{psmallmatrix} \in M_
 \det \M \le \det \A \cdot \det \C .
 \]
 
-If \( \M \succ 0 \), equality holds if and only if \( \B = 0 \).
+If \( \M \succ 0 \), equality holds if and only if \( \B = \O \).
 :::
 
 ::: {.idea}
@@ -277,15 +277,15 @@ Do the definite case first and reach the general case by a limit. For \( \M \suc
 \det \M = \det \A \cdot \det(\M/\A) .
 \]
 
-The matrix \( \A^{-1} \) is positive definite. Indeed the eigenvalues of \( \A \) are positive (@thm-pd-characterizations (b)), so \( \A \) is invertible (@thm-invertible-tfae-eigen); the identity \( (\A^{-1})^{*} = (\A^{*})^{-1} = \A^{-1} \) makes \( \A^{-1} \) Hermitian; and @prp-congruence-positivity (b) with the invertible \( \S = \A^{-1} \) turns \( \S^{*}\A\S = \A^{-1}\A\A^{-1} = \A^{-1} \) into \( \A^{-1} \succ 0 \). (This is @exr-positive-definite-matrices-b3.) So \( \Q \coloneqq \B^{*}\A^{-1}\B \succeq 0 \) by @prp-congruence-positivity (a) with \( \S = \B \). Since \( \C = (\M/\A) + \Q \), @lem-det-psd-increment with \( \P = \M/\A \) gives \( \det \C \ge \det(\M/\A) \), with equality if and only if \( \Q = 0 \). Multiplying by \( \det \A > 0 \),
+The matrix \( \A^{-1} \) is positive definite. Indeed the eigenvalues of \( \A \) are positive (@thm-pd-characterizations (b)), so \( \A \) is invertible (@thm-invertible-tfae-eigen); the identity \( (\A^{-1})^{*} = (\A^{*})^{-1} = \A^{-1} \) makes \( \A^{-1} \) Hermitian; and @prp-congruence-positivity (b) with the invertible \( \S = \A^{-1} \) turns \( \S^{*}\A\S = \A^{-1}\A\A^{-1} = \A^{-1} \) into \( \A^{-1} \succ 0 \). (This is @exr-positive-definite-matrices-b3.) So \( \Q \coloneqq \B^{*}\A^{-1}\B \succeq 0 \) by @prp-congruence-positivity (a) with \( \S = \B \). Since \( \C = (\M/\A) + \Q \), @lem-det-psd-increment with \( \P = \M/\A \) gives \( \det \C \ge \det(\M/\A) \), with equality if and only if \( \Q = \O \). Multiplying by \( \det \A > 0 \),
 
 \[
 \det \M = \det \A\det(\M/\A) \le \det \A\det \C ,
 \]
 
-with equality if and only if \( \B^{*}\A^{-1}\B = 0 \).
+with equality if and only if \( \B^{*}\A^{-1}\B = \O \).
 
-It remains to see that \( \B^{*}\A^{-1}\B = 0 \) holds only for \( \B = 0 \). Let \( \R = (\A^{1/2})^{-1} \), a Hermitian matrix with \( \R^2 = \A^{-1} \), as in the proof of @lem-det-psd-increment. Then \( \B^{*}\A^{-1}\B = (\R\B)^{*}(\R\B) \), whose \( (j, j) \) entry is the squared norm of the \( j \)-th column of \( \R\B \). If the whole matrix is \( 0 \), every column of \( \R\B \) is \( \cvec{0} \), so \( \R\B = 0 \) and \( \B = \A^{1/2}(\R\B) = 0 \). The converse is clear.
+It remains to see that \( \B^{*}\A^{-1}\B = \O \) holds only for \( \B = \O \). Let \( \R = (\A^{1/2})^{-1} \), a Hermitian matrix with \( \R^2 = \A^{-1} \), as in the proof of @lem-det-psd-increment. Then \( \B^{*}\A^{-1}\B = (\R\B)^{*}(\R\B) \), whose \( (j, j) \) entry is the squared norm of the \( j \)-th column of \( \R\B \). If the whole matrix is \( 0 \), every column of \( \R\B \) is \( \cvec{0} \), so \( \R\B = \O \) and \( \B = \A^{1/2}(\R\B) = \O \). The converse is clear.
 
 *Case 2: \( \M \succeq 0 \).* For real \( t > 0 \) the matrix \( \M + t\I_{k+l} \) is Hermitian with \( \cvec{v}^{*}(\M + t\I)\cvec{v} = \cvec{v}^{*}\M\cvec{v} + t\norm{\cvec{v}}^2 > 0 \) for \( \cvec{v} \ne \cvec{0} \), so \( \M + t\I \succ 0 \). Its blocks are \( \A + t\I_k \), \( \B \) and \( \C + t\I_l \), so Case 1 gives
 
@@ -457,7 +457,7 @@ In both cases \( \A = \I_2 \succ 0 \) and \( \B = \begin{psmallmatrix} 1 & 1 \\ 
 
 (b) \( \M_2/\A = \begin{psmallmatrix} 2 & 0 \\ 0 & 1\end{psmallmatrix} - \begin{psmallmatrix} 2 & 0 \\ 0 & 2\end{psmallmatrix} = \begin{psmallmatrix} 0 & 0 \\ 0 & -1\end{psmallmatrix} \). This is the matrix of Section 1's warning: its leading principal minors are \( 0 \) and \( 0 \), and yet it is not positive semidefinite. So \( \M_2 \) is not positive definite, and not even positive semidefinite.
 
-For the witness, \( \cvec{y}_2 = (0, 1) \) gives \( \cvec{y}_2\tp(\M_2/\A)\cvec{y}_2 = -1 \). With \( \S = \begin{psmallmatrix} \I_2 & -\B \\ 0 & \I_2\end{psmallmatrix} \) and \( \cvec{y} = (0, 0, 0, 1) \), the vector \( \cvec{x} = \S\cvec{y} = (-1, 1, 0, 1) \) satisfies \( \cvec{x}\tp\M_2\cvec{x} = -1 \).
+For the witness, \( \cvec{y}_2 = (0, 1) \) gives \( \cvec{y}_2\tp(\M_2/\A)\cvec{y}_2 = -1 \). With \( \S = \begin{psmallmatrix} \I_2 & -\B \\ \O & \I_2\end{psmallmatrix} \) and \( \cvec{y} = (0, 0, 0, 1) \), the vector \( \cvec{x} = \S\cvec{y} = (-1, 1, 0, 1) \) satisfies \( \cvec{x}\tp\M_2\cvec{x} = -1 \).
 :::
 
 :::: {#exr-block-positive-matrices-b2}
@@ -486,7 +486,7 @@ Let
 
 The leading principal minors of \( \M/\A \) are \( 3/2 \) and \( 9/4 - 1/4 = 2 \), both positive, so \( \M/\A \succ 0 \) and \( \M \succ 0 \) by @thm-block-psd-schur (b).
 
-(b) By @thm-schur-determinant, \( \det \M = 2 \cdot 2 = 4 \). Fischer's inequality (@cor-fischer-inequality) for this partition reads \( \det \M \le \det \A\det \C = 2\cdot 4 = 8 \), and indeed \( 4 \le 8 \). The inequality is strict, as it must be, since \( \B \ne 0 \).
+(b) By @thm-schur-determinant, \( \det \M = 2 \cdot 2 = 4 \). Fischer's inequality (@cor-fischer-inequality) for this partition reads \( \det \M \le \det \A\det \C = 2\cdot 4 = 8 \), and indeed \( 4 \le 8 \). The inequality is strict, as it must be, since \( \B \ne \O \).
 :::
 
 :::: {#exr-block-positive-matrices-b3}
@@ -515,7 +515,7 @@ Compute \( \H\tp\H \), and deduce \( \lvert\det \H\rvert \) without expanding th
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if \( \P \succeq 0 \) and \( \cvec{x}^{*}\P\cvec{x} = 0 \), then \( \P\cvec{x} = \cvec{0} \).
-2. Deduce that if \( \M = \begin{psmallmatrix} \A & \B \\ \B^{*} & \C\end{psmallmatrix} \succeq 0 \) and \( \A = 0 \), then \( \B = 0 \).
+2. Deduce that if \( \M = \begin{psmallmatrix} \A & \B \\ \B^{*} & \C\end{psmallmatrix} \succeq 0 \) and \( \A = \O \), then \( \B = \O \).
 3. Deduce that if \( \M \succeq 0 \) and \( \A \) is singular, then \( \M \) is singular. What does Fischer's inequality say in that case?
 :::
 
@@ -525,7 +525,7 @@ Compute \( \H\tp\H \), and deduce \( \lvert\det \H\rvert \) without expanding th
 ::: {.solution}
 (a) By @thm-psd-characterizations (c), \( \P = \N^{*}\N \) for some \( \N \). Then \( 0 = \cvec{x}^{*}\P\cvec{x} = \norm{\N\cvec{x}}^2 \), so \( \N\cvec{x} = \cvec{0} \) and \( \P\cvec{x} = \N^{*}(\N\cvec{x}) = \cvec{0} \).
 
-(b) Let \( \cvec{x} \in F^k \) and put \( \cvec{v} = (\cvec{x}, \cvec{0}) \). As computed in the proof of @thm-block-psd-schur (a), \( \cvec{v}^{*}\M\cvec{v} = \cvec{x}^{*}\A\cvec{x} = 0 \). By (a), \( \M\cvec{v} = \cvec{0} \). But \( \M\cvec{v} = (\A\cvec{x}, \B^{*}\cvec{x}) = (\cvec{0}, \B^{*}\cvec{x}) \), so \( \B^{*}\cvec{x} = \cvec{0} \) for every \( \cvec{x} \in F^k \), that is \( \B^{*} = 0 \) and \( \B = 0 \).
+(b) Let \( \cvec{x} \in F^k \) and put \( \cvec{v} = (\cvec{x}, \cvec{0}) \). As computed in the proof of @thm-block-psd-schur (a), \( \cvec{v}^{*}\M\cvec{v} = \cvec{x}^{*}\A\cvec{x} = 0 \). By (a), \( \M\cvec{v} = \cvec{0} \). But \( \M\cvec{v} = (\A\cvec{x}, \B^{*}\cvec{x}) = (\cvec{0}, \B^{*}\cvec{x}) \), so \( \B^{*}\cvec{x} = \cvec{0} \) for every \( \cvec{x} \in F^k \), that is \( \B^{*} = \O \) and \( \B = \O \).
 
 (c) Choose \( \cvec{x} \ne \cvec{0} \) with \( \A\cvec{x} = \cvec{0} \), which is possible since \( \A \) is singular (@thm-invertible-tfae), and put \( \cvec{v} = (\cvec{x}, \cvec{0}) \ne \cvec{0} \). Then \( \cvec{v}^{*}\M\cvec{v} = \cvec{x}^{*}\A\cvec{x} = 0 \), so \( \M\cvec{v} = \cvec{0} \) by (a), and \( \M \) is singular. Hence \( \det \M = 0 \), while \( \det \A\det \C = 0 \) as well, so @cor-fischer-inequality holds with both sides equal to \( 0 \). It is true, and it says nothing; the informative case is \( \A \succ 0 \).
 :::

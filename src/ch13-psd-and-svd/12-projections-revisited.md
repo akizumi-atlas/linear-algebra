@@ -111,7 +111,7 @@ Let \( V \) be an \( n \)-dimensional inner product space over \( F \) and let \
 \[
 \mtx{P}{\cB}{\cB} = \begin{pmatrix} \I_r & \X \\ 0 & 0 \end{pmatrix}
 \]
-for some \( \X \in M_{r \times (n - r)}(F) \). Moreover \( P \) is an orthogonal projection if and only if \( \X = 0 \).
+for some \( \X \in M_{r \times (n - r)}(F) \). Moreover \( P \) is an orthogonal projection if and only if \( \X = \O \).
 :::
 
 ::: {.idea}
@@ -125,9 +125,9 @@ For \( i \le r \) we have \( \elem{f}_i \in \im P \), so \( P\elem{f}_i = \elem{
 
 For the last claim, \( \cB \) is orthonormal, so \( \mtx{P^{*}}{\cB}{\cB} = (\mtx{P}{\cB}{\cB})^{*} \) by @thm-matrix-of-adjoint, and
 \[
-(\mtx{P}{\cB}{\cB})^{*} = \begin{pmatrix} \I_r & 0 \\ \X^{*} & 0 \end{pmatrix} .
+(\mtx{P}{\cB}{\cB})^{*} = \begin{pmatrix} \I_r & \O \\ \X^{*} & \O \end{pmatrix} .
 \]
-The two matrices agree if and only if \( \X = 0 \). Since an operator is determined by its matrix in a basis, \( P^{*} = P \) if and only if \( \X = 0 \), and \( P^{*} = P \) says \( P \) is an orthogonal projection by @thm-idempotent-orthogonal-iff-selfadjoint.
+The two matrices agree if and only if \( \X = \O \). Since an operator is determined by its matrix in a basis, \( P^{*} = P \) if and only if \( \X = \O \), and \( P^{*} = P \) says \( P \) is an orthogonal projection by @thm-idempotent-orthogonal-iff-selfadjoint.
 :::
 
 The block \( \X \) is not unique, because the two orthonormal bases were not. Replacing them changes \( \X \) into \( \A^{*}\X\B \) for some unitary \( \A \in M_r(F) \) and \( \B \in M_{n-r}(F) \), and that leaves the singular values of \( \X \) alone: since
@@ -220,7 +220,7 @@ What comes next takes the quadratic form \( \cvec{x} \mapsto \inner{\A\cvec{x}}{
 1. Define what it means for \( P \in \Lin{V} \) to be a projection, and what it means for it to be the orthogonal projection onto a subspace \( U \). Which of the two definitions needs an inner product?
 2. State three conditions on a projection \( P \), each equivalent to "\( P \) is an orthogonal projection".
 3. Determine whether the following is correct, and justify your answer: if \( \norm{P\elem{v}} \le \norm{\elem{v}} \) for some non-zero \( \elem{v} \), then the projection \( P \) is orthogonal.
-4. Determine whether the following is correct, and justify your answer: every projection of rank \( r \) on an \( n \)-dimensional inner product space has matrix \( \I_r \oplus 0 \) in some orthonormal basis.
+4. Determine whether the following is correct, and justify your answer: every projection of rank \( r \) on an \( n \)-dimensional inner product space has matrix \( \I_r \oplus \O \) in some orthonormal basis.
 :::
 :::
 
@@ -231,7 +231,7 @@ What comes next takes the quadratic form \( \cvec{x} \mapsto \inner{\A\cvec{x}}{
 
 (c) Incorrect. Take \( \P' = \begin{psmallmatrix} 1 & -1 \\ 0 & 0\end{psmallmatrix} \) on \( \nR^2 \) and \( \cvec{v} = (1, 1) \). Then \( \P'\cvec{v} = \cvec{0} \), so \( \norm{\P'\cvec{v}} = 0 \le \sqrt2 \), yet \( \P' \) is oblique because \( (\P')\tp \ne \P' \). Clause (e) of @thm-idempotent-orthogonal-iff-selfadjoint quantifies over **every** \( \cvec{v} \).
 
-(d) Incorrect in general, and correct exactly for the orthogonal projections. By @thm-idempotent-canonical-form the matrix in a suitable orthonormal basis is \( \begin{psmallmatrix} \I_r & \X \\ 0 & 0\end{psmallmatrix} \), and it is \( \I_r \oplus 0 \) only when \( \X = 0 \). If some orthonormal basis gave \( \I_r \oplus 0 \), that matrix would be Hermitian, so \( P \) would be self-adjoint by @thm-matrix-of-adjoint. The matrix \( \P' \) of part (c) is a counterexample. (In a basis that is merely a basis, \( \I_r \oplus 0 \) is always attainable: that is @cor-projection-matrix.)
+(d) Incorrect in general, and correct exactly for the orthogonal projections. By @thm-idempotent-canonical-form the matrix in a suitable orthonormal basis is \( \begin{psmallmatrix} \I_r & \X \\ \O & \O\end{psmallmatrix} \), and it is \( \I_r \oplus \O \) only when \( \X = \O \). If some orthonormal basis gave \( \I_r \oplus \O \), that matrix would be Hermitian, so \( P \) would be self-adjoint by @thm-matrix-of-adjoint. The matrix \( \P' \) of part (c) is a counterexample. (In a basis that is merely a basis, \( \I_r \oplus \O \) is always attainable: that is @cor-projection-matrix.)
 :::
 
 ### B. Practice
@@ -284,7 +284,7 @@ Hence
 \qquad \X = \begin{pmatrix} -1 \\ 0 \end{pmatrix} .
 \]
 
-(c) \( \X \ne 0 \), so \( \A \) is oblique by @thm-idempotent-canonical-form; indeed \( \ker\A = \Span(\cvec{e}_1) \) is not \( (\im\A)^{\perp} = \Span((1, -1, 0)) \). The rank is the number of ones in the canonical form, namely \( 2 \); equivalently \( \rank\A = \tr\A = 0 + 1 + 1 = 2 \) by @thm-rank-equals-trace-projection.
+(c) \( \X \ne \O \), so \( \A \) is oblique by @thm-idempotent-canonical-form; indeed \( \ker\A = \Span(\cvec{e}_1) \) is not \( (\im\A)^{\perp} = \Span((1, -1, 0)) \). The rank is the number of ones in the canonical form, namely \( 2 \); equivalently \( \rank\A = \tr\A = 0 + 1 + 1 = 2 \) by @thm-rank-equals-trace-projection.
 :::
 
 ::: {#exr-projections-revisited-b3}
@@ -362,7 +362,7 @@ By @lem-frobenius-unitarily-invariant, \( \norm{\P}_F = \norm{\U^{*}\P\U}_F \).
 \]
 since \( \norm{\X}_F^2 \ge 0 \).
 
-(b) Equality holds if and only if \( \norm{\X}_F = 0 \), that is \( \X = 0 \), which by @thm-idempotent-canonical-form is exactly the condition that \( \P \) be an orthogonal projection. (Note that \( r = \rank\P = \tr\P \) by @thm-rank-equals-trace-projection, so the criterion may also be written \( \tr(\P^{*}\P) = \tr\P \).)
+(b) Equality holds if and only if \( \norm{\X}_F = 0 \), that is \( \X = \O \), which by @thm-idempotent-canonical-form is exactly the condition that \( \P \) be an orthogonal projection. (Note that \( r = \rank\P = \tr\P \) by @thm-rank-equals-trace-projection, so the criterion may also be written \( \tr(\P^{*}\P) = \tr\P \).)
 :::
 
 ::: {#exr-projections-revisited-c3}
@@ -397,5 +397,5 @@ For equality, let \( \cvec{z}_0 \) be the unit vector of (a), so \( \X\cvec{z}_0
 \]
 Then \( \norm{\cvec{y}}^2 + \norm{\cvec{z}}^2 = 1 \) and \( \cvec{y} + \X\cvec{z} = (1 + \sigma_1^2)\cvec{u}_0/\sqrt{1 + \sigma_1^2} \), whose norm is \( \sqrt{1 + \sigma_1^2} \).
 
-(c) When \( n = 2 \) and \( r = 1 \), \( \X \) is the \( 1 \times 1 \) matrix \( (x) \), whose only singular value is \( \lvert x\rvert \); the formula becomes \( \sqrt{1 + \lvert x\rvert^2} \). When \( P \) is an orthogonal projection, \( \X = 0 \), so \( \sigma_1 = 0 \) and the largest value is \( 1 \) — an orthogonal projection never lengthens a vector, which is clause (e) of @thm-idempotent-orthogonal-iff-selfadjoint with the sharpest constant.
+(c) When \( n = 2 \) and \( r = 1 \), \( \X \) is the \( 1 \times 1 \) matrix \( (x) \), whose only singular value is \( \lvert x\rvert \); the formula becomes \( \sqrt{1 + \lvert x\rvert^2} \). When \( P \) is an orthogonal projection, \( \X = \O \), so \( \sigma_1 = 0 \) and the largest value is \( 1 \) — an orthogonal projection never lengthens a vector, which is clause (e) of @thm-idempotent-orthogonal-iff-selfadjoint with the sharpest constant.
 :::

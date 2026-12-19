@@ -299,7 +299,7 @@ Since \( e^x > 0 \), \( \exp \) maps \( \nR \) into \( \nR_{>0} \), and \( e^{x+
   ab = (ab)^{-1} = b^{-1}a^{-1} = ba .
 \]
 Hence \( G \) is abelian.
-2. \( (M_2(\nF_2), +) \) is a group by @thm-matrix-addition-properties: addition is associative, \( 0 \) is an identity, and \( -\A \) is an inverse. In additive notation, "\( g^2 = e \)" reads \( \A + \A = 0 \), and indeed \( (\A + \A)_{ij} = a_{ij} + a_{ij} = (1 + 1)a_{ij} = 0 \) in \( \nF_2 \). (This group is abelian anyway, consistent with (a).)
+2. \( (M_2(\nF_2), +) \) is a group by @thm-matrix-addition-properties: addition is associative, \( 0 \) is an identity, and \( -\A \) is an inverse. In additive notation, "\( g^2 = e \)" reads \( \A + \A = \O \), and indeed \( (\A + \A)_{ij} = a_{ij} + a_{ij} = (1 + 1)a_{ij} = 0 \) in \( \nF_2 \). (This group is abelian anyway, consistent with (a).)
 :::
 :::
 

@@ -178,7 +178,7 @@ Write \( \J = \J_{k_1}(\mu_1) \oplus \dots \oplus \J_{k_m}(\mu_m) \), with \( \m
 \]
 by @thm-rank-nullity and @def-geometric-multiplicity.
 
-(c) First, \( m_{\J_k(\nu)} = (x - \nu)^k \) for every \( \nu \in F \): the polynomial \( (x - \nu)^k \) annihilates \( \J_k(\nu) \) because \( \J_k(\nu) - \nu \I = \J_k(0) \) and \( \J_k(0)^k = 0 \), while \( \J_k(0)^{k-1} \ne 0 \), so no smaller power of \( x - \nu \) annihilates it; and \( m_{\J_k(\nu)} \) divides \( p_{\J_k(\nu)} = (x - \nu)^k \) (@cor-minimal-divides-characteristic), hence is a power of \( x - \nu \) (@lem-monic-divisors). Applying @prp-minimal-polynomial-block-diagonal \( m - 1 \) times,
+(c) First, \( m_{\J_k(\nu)} = (x - \nu)^k \) for every \( \nu \in F \): the polynomial \( (x - \nu)^k \) annihilates \( \J_k(\nu) \) because \( \J_k(\nu) - \nu \I = \J_k(0) \) and \( \J_k(0)^k = \O \), while \( \J_k(0)^{k-1} \ne \O \), so no smaller power of \( x - \nu \) annihilates it; and \( m_{\J_k(\nu)} \) divides \( p_{\J_k(\nu)} = (x - \nu)^k \) (@cor-minimal-divides-characteristic), hence is a power of \( x - \nu \) (@lem-monic-divisors). Applying @prp-minimal-polynomial-block-diagonal \( m - 1 \) times,
 \[
 m_T = m_{\J} = \operatorname{lcm}\big((x - \mu_1)^{k_1}, \dots, (x - \mu_m)^{k_m}\big) = \prod_{\nu \in \spec(T)} (x - \nu)^{\,\max\{k_i \,:\, \mu_i = \nu\}},
 \]
@@ -452,7 +452,7 @@ Determine whether each pair of matrices is similar. Justify your answer.
 ::: {.solution}
 (a) Similar: the blocks are the same and only their order differs, which is a change of basis, as noted after @def-jordan-form.
 
-(b) Not similar. Both are nilpotent of rank \( 2 \), but \( \rank(\J_3(0) \oplus \J_1(0))^2 = 1 \) while \( (\J_2(0) \oplus \J_2(0))^2 = 0 \) (@thm-block-diagonal-arithmetic (b)). By @cor-similar-iff-same-jordan-form (or @cor-nilpotent-similar-iff-ranks) they are not similar; their partitions are \( (3,1) \) and \( (2,2) \).
+(b) Not similar. Both are nilpotent of rank \( 2 \), but \( \rank(\J_3(0) \oplus \J_1(0))^2 = 1 \) while \( (\J_2(0) \oplus \J_2(0))^2 = \O \) (@thm-block-diagonal-arithmetic (b)). By @cor-similar-iff-same-jordan-form (or @cor-nilpotent-similar-iff-ranks) they are not similar; their partitions are \( (3,1) \) and \( (2,2) \).
 
 (c) Not similar, although \( p \) and \( m \) agree, as in the remark after @cor-similar-iff-same-jordan-form: \( \rank(\A - \I) = 2 \) for the first and \( 1 \) for the second, so \( g(1) \) is \( 2 \) against \( 3 \).
 

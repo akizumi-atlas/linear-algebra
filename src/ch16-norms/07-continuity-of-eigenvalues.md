@@ -150,7 +150,7 @@ Let \( N_{\infty}(\M) = \max_{i,j}\lvert m_{ij} \rvert \), which is a norm on \(
 ::: {#cor-identity-by-density}
 [Proving an Identity by Density]
 
-Let \( \Phi \colon M_n(\nC) \to M_{r \times s}(\nC) \) be a map each of whose output entries is a polynomial in the entries of the input. If \( \Phi(\A) = 0 \) for every **diagonalizable** \( \A \in M_n(\nC) \), then \( \Phi(\A) = 0 \) for every \( \A \in M_n(\nC) \).
+Let \( \Phi \colon M_n(\nC) \to M_{r \times s}(\nC) \) be a map each of whose output entries is a polynomial in the entries of the input. If \( \Phi(\A) = \O \) for every **diagonalizable** \( \A \in M_n(\nC) \), then \( \Phi(\A) = \O \) for every \( \A \in M_n(\nC) \).
 :::
 
 ::: {.idea}
@@ -158,7 +158,7 @@ Both sides of the identity are continuous in \( \A \), and they agree on the dia
 :::
 
 ::: {.proof}
-Fix \( \A \) and a norm on each side. By @cor-diagonalizable-dense-again choose diagonalizable \( \A_k \) with \( \norm{\A - \A_k} \to 0 \). By @lem-entrywise-polynomial-continuous, \( \norm{\Phi(\A_k) - \Phi(\A)} \to 0 \). Since \( \Phi(\A_k) = 0 \) by hypothesis, that says \( \norm{\Phi(\A)} \to 0 \); but \( \norm{\Phi(\A)} \) does not depend on \( k \), so \( \norm{\Phi(\A)} = 0 \) and \( \Phi(\A) = 0 \) by the positivity clause of @def-norm. This proves the corollary.
+Fix \( \A \) and a norm on each side. By @cor-diagonalizable-dense-again choose diagonalizable \( \A_k \) with \( \norm{\A - \A_k} \to 0 \). By @lem-entrywise-polynomial-continuous, \( \norm{\Phi(\A_k) - \Phi(\A)} \to 0 \). Since \( \Phi(\A_k) = \O \) by hypothesis, that says \( \norm{\Phi(\A)} \to 0 \); but \( \norm{\Phi(\A)} \) does not depend on \( k \), so \( \norm{\Phi(\A)} = 0 \) and \( \Phi(\A) = \O \) by the positivity clause of @def-norm. This proves the corollary.
 :::
 
 The hypothesis "each output entry is a polynomial in the input entries" is the one to check, and it is usually free: any expression built from \( \A \) by addition, multiplication, transposition, conjugate transposition of a real matrix, determinants, adjugates, traces and the coefficients of \( p_{\A} \) qualifies. What does *not* qualify is anything built from an inverse, an eigenvector or a choice of ordering. Here is the strategy in action, on the theorem that Chapter 9 proved the long way.
@@ -166,15 +166,15 @@ The hypothesis "each output entry is a polynomial in the input entries" is the o
 ::: {#exm-cayley-hamilton-by-density}
 [Cayley–Hamilton, by a limit]
 
-Prove that \( p_{\A}(\A) = 0 \) for every \( \A \in M_n(\nC) \), using density rather than the adjugate identity of @thm-adjugate-identity.
+Prove that \( p_{\A}(\A) = \O \) for every \( \A \in M_n(\nC) \), using density rather than the adjugate identity of @thm-adjugate-identity.
 :::
 
 ::: {.solution}
 Put \( \Phi(\A) = p_{\A}(\A) \). Each entry of \( \Phi(\A) \) is a polynomial in the entries of \( \A \): the coefficients \( c_j(\A) \) are, as noted after @lem-entrywise-polynomial-continuous, and \( \Phi(\A) = \A^n + c_{n-1}(\A)\A^{n-1} + \dots + c_0(\A)\I \) is then built from them by products and sums.
 
-Let \( \A \) be diagonalizable, say \( \A = \P\D\P^{-1} \) with \( \D = \diag(d_1, \dots, d_n) \). By @thm-powers-diagonalizable, \( p_{\A}(\A) = \P\,\diag\bigl(p_{\A}(d_1), \dots, p_{\A}(d_n)\bigr)\,\P^{-1} \). Each \( d_i \) is an eigenvalue of \( \A \), hence a root of \( p_{\A} \) (@thm-eigenvalue-characterizations), so every diagonal entry is \( 0 \) and \( \Phi(\A) = 0 \).
+Let \( \A \) be diagonalizable, say \( \A = \P\D\P^{-1} \) with \( \D = \diag(d_1, \dots, d_n) \). By @thm-powers-diagonalizable, \( p_{\A}(\A) = \P\,\diag\bigl(p_{\A}(d_1), \dots, p_{\A}(d_n)\bigr)\,\P^{-1} \). Each \( d_i \) is an eigenvalue of \( \A \), hence a root of \( p_{\A} \) (@thm-eigenvalue-characterizations), so every diagonal entry is \( 0 \) and \( \Phi(\A) = \O \).
 
-By @cor-identity-by-density, \( \Phi(\A) = 0 \) for every \( \A \in M_n(\nC) \), which is @thm-cayley-hamilton over \( \nC \).
+By @cor-identity-by-density, \( \Phi(\A) = \O \) for every \( \A \in M_n(\nC) \), which is @thm-cayley-hamilton over \( \nC \).
 :::
 
 That is the whole strategy: check the identity where the matrix is diagonal in some basis, where everything is a scalar computation, and let density carry it to the rest. It proves nothing new here — @thm-cayley-hamilton holds over every field, and the density argument is confined to \( \nC \) — but the three lines at the end are the part to transfer. @exr-continuity-of-eigenvalues-c2 runs the same argument with a different dense set.
@@ -310,7 +310,7 @@ Let \( \A, \B \in M_n(\nC) \). Use @cor-identity-by-density to prove that \( \tr
 ::: {.solution}
 Fix \( \B \) and put \( \Phi(\A) = \tr(\A\B) - \tr(\B\A) \), a \( 1 \times 1 \) matrix whose single entry is \( \sum_{i,j}(a_{ij}b_{ji} - b_{ij}a_{ji}) \), a polynomial in the entries of \( \A \); so the hypothesis of @cor-identity-by-density holds.
 
-Let \( \A = \P\D\P^{-1} \) be diagonalizable, \( \D = \diag(d_1, \dots, d_n) \), and put \( \X = \P^{-1}\B\P \). By @thm-trace-similarity-invariant, similar matrices have equal traces, and \( \A\B = \P(\D\X)\P^{-1} \) while \( \B\A = \P(\X\D)\P^{-1} \), so \( \tr(\A\B) = \tr(\D\X) \) and \( \tr(\B\A) = \tr(\X\D) \). For a diagonal \( \D \) both of those are \( \sum_i d_ix_{ii} \), by inspection of the diagonal entries of the two products. Hence \( \Phi(\A) = 0 \) for every diagonalizable \( \A \), and @cor-identity-by-density extends it to every \( \A \).
+Let \( \A = \P\D\P^{-1} \) be diagonalizable, \( \D = \diag(d_1, \dots, d_n) \), and put \( \X = \P^{-1}\B\P \). By @thm-trace-similarity-invariant, similar matrices have equal traces, and \( \A\B = \P(\D\X)\P^{-1} \) while \( \B\A = \P(\X\D)\P^{-1} \), so \( \tr(\A\B) = \tr(\D\X) \) and \( \tr(\B\A) = \tr(\X\D) \). For a diagonal \( \D \) both of those are \( \sum_i d_ix_{ii} \), by inspection of the diagonal entries of the two products. Hence \( \Phi(\A) = \O \) for every diagonalizable \( \A \), and @cor-identity-by-density extends it to every \( \A \).
 
 It is a bad way to prove it because the identity is a two-line computation from the definition, \( \tr(\A\B) = \sum_{i,j}a_{ij}b_{ji} = \tr(\B\A) \), valid over every field; the density argument needs \( \nC \), an imported theorem and two corollaries, and delivers less. A density argument earns its keep only when the diagonalizable case is genuinely easier, as in @exm-cayley-hamilton-by-density.
 :::
@@ -320,7 +320,7 @@ It is a bad way to prove it because the identity is a two-line computation from 
 :::: {#exr-continuity-of-eigenvalues-c1}
 [C1: How close to singular a nearby eigenvalue forces you to be]
 
-Let \( \A \in M_n(\nC) \), let \( \norm{\cdot} \) be an operator norm on \( M_n(\nC) \) (@def-operator-norm) and let \( \E \in M_n(\nC) \) with \( \E \neq 0 \).
+Let \( \A \in M_n(\nC) \), let \( \norm{\cdot} \) be an operator norm on \( M_n(\nC) \) (@def-operator-norm) and let \( \E \in M_n(\nC) \) with \( \E \neq \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Suppose \( \mu \) is an eigenvalue of \( \A + \E \) and \( \mu \notin \spec(\A) \). Prove that
@@ -362,7 +362,7 @@ and dividing by \( \norm{\E} > 0 \) gives the claim.
 
 (b) Verbatim the proof of @cor-identity-by-density, with the sequence of diagonalizable matrices replaced by the sequence of invertible matrices supplied by (a) with \( \varepsilon = 1/k \).
 
-(c) Fix \( \B \) and set \( \Phi(\A) = \bigl(c_0(\A\B) - c_0(\B\A), \dots, c_{n-1}(\A\B) - c_{n-1}(\B\A)\bigr) \), a row of \( n \) entries. Each entry of \( \A\B \) and of \( \B\A \) is a polynomial in the entries of \( \A \), and each \( c_j \) is a polynomial in the entries of its argument, so \( \Phi \) satisfies the hypothesis of (b). For invertible \( \A \) we have \( \B\A = \A^{-1}(\A\B)\A \), so \( \A\B \) and \( \B\A \) are similar and \( p_{\A\B} = p_{\B\A} \) by @thm-charpoly-similarity-invariant; that is exactly \( \Phi(\A) = 0 \), and it is @exr-characteristic-polynomial-b3 (a). By (b), \( \Phi(\A) = 0 \) for every \( \A \), and two monic polynomials of degree \( n \) with the same lower coefficients are equal.
+(c) Fix \( \B \) and set \( \Phi(\A) = \bigl(c_0(\A\B) - c_0(\B\A), \dots, c_{n-1}(\A\B) - c_{n-1}(\B\A)\bigr) \), a row of \( n \) entries. Each entry of \( \A\B \) and of \( \B\A \) is a polynomial in the entries of \( \A \), and each \( c_j \) is a polynomial in the entries of its argument, so \( \Phi \) satisfies the hypothesis of (b). For invertible \( \A \) we have \( \B\A = \A^{-1}(\A\B)\A \), so \( \A\B \) and \( \B\A \) are similar and \( p_{\A\B} = p_{\B\A} \) by @thm-charpoly-similarity-invariant; that is exactly \( \Phi(\A) = \O \), and it is @exr-characteristic-polynomial-b3 (a). By (b), \( \Phi(\A) = \O \) for every \( \A \), and two monic polynomials of degree \( n \) with the same lower coefficients are equal.
 :::
 
 :::: {#exr-continuity-of-eigenvalues-c3}
