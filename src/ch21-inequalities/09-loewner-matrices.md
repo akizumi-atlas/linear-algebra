@@ -70,8 +70,8 @@ Every entry is real and the matrix is **symmetric**, because the divided differe
 
 **Examples.** All four use the divided differences computed above.
 
-- \( f(t) = \alpha + \beta t \): every entry is \( \beta \), so \( L_f = \beta\J \), where \( \J \) is the all-ones matrix. Since \( \J = \1\1\tp \) is positive semidefinite, \( L_f \succeq 0 \) exactly when \( \beta \ge 0 \) — which is precisely when the affine function is operator monotone, by @prp-affine-operator-monotone one way and @prp-operator-monotone-increasing the other.
-- \( f(t) = -1/t \) on \( (0, \infty) \): the \( (i,j) \) entry is \( 1/(t_it_j) \), so \( L_f = \d\d\tp \) with \( \d = (1/t_1, \dots, 1/t_n) \). A matrix of the form \( \d\d\tp \) is positive semidefinite, so **every** Loewner matrix of \( -1/t \) is \( \succeq 0 \), at every \( n \). Compare @prp-inverse-operator-monotone.
+- \( f(t) = \alpha + \beta t \): every entry is \( \beta \), so \( L_f = \beta\J \), where \( \J \) is the all-ones matrix. Since \( \J = \cvec{1}\cvec{1}\tp \) is positive semidefinite, \( L_f \succeq 0 \) exactly when \( \beta \ge 0 \) — which is precisely when the affine function is operator monotone, by @prp-affine-operator-monotone one way and @prp-operator-monotone-increasing the other.
+- \( f(t) = -1/t \) on \( (0, \infty) \): the \( (i,j) \) entry is \( 1/(t_it_j) \), so \( L_f = \cvec{d}\cvec{d}\tp \) with \( \cvec{d} = (1/t_1, \dots, 1/t_n) \). A matrix of the form \( \cvec{d}\cvec{d}\tp \) is positive semidefinite, so **every** Loewner matrix of \( -1/t \) is \( \succeq 0 \), at every \( n \). Compare @prp-inverse-operator-monotone.
 - \( f(t) = -1/(t + c) \) with \( c \ge 0 \): the same computation with \( t_i + c \) in place of \( t_i \) gives the rank-one matrix with entries \( 1/((t_i+c)(t_j+c)) \), again \( \succeq 0 \). Compare @cor-shifted-inverse-operator-monotone.
 - \( f(t) = \sqrt t \) on \( (0, \infty) \): the \( (i,j) \) entry is \( 1/(\sqrt{t_i} + \sqrt{t_j}) \). A matrix of the form \( (1/(x_i + x_j)) \) with \( x_i > 0 \) is called a **Cauchy matrix**.
 
@@ -208,13 +208,13 @@ By the extreme value theorem (A4), \( g \) is bounded on the compact interval \(
 
 **Step 1: \( g \) is uniformly continuous on \( J \).** Suppose not. Then there is \( \varepsilon_0 > 0 \) such that for every \( k \ge 1 \) there are \( a_k, b_k \in J \) with \( \lvert a_k - b_k\rvert \le 1/k \) and \( \lvert g(a_k) - g(b_k)\rvert \ge \varepsilon_0 \). By compactness (A3), a subsequence \( a_{k_j} \) converges to some \( a \in J \); then \( b_{k_j} \to a \) too, since \( \lvert b_{k_j} - a_{k_j}\rvert \to 0 \). Continuity of \( g \) at \( a \) gives \( g(a_{k_j}) \to g(a) \) and \( g(b_{k_j}) \to g(a) \), so \( \lvert g(a_{k_j}) - g(b_{k_j})\rvert \to 0 \), contradicting the lower bound \( \varepsilon_0 \).
 
-**Step 2: the mixed basis.** Let \( \X \) and \( \Y \) be Hermitian with spectra in \( J \). By @cor-spectral-complex-matrix over \( \nC \), or @cor-spectral-real-matrix over \( \nR \), there are unitary \( \U, \V \in M_n(F) \) whose columns \( \u_1, \dots, \u_n \) and \( \v_1, \dots, \v_n \) are orthonormal eigenbases, with \( \X\u_i = a_i\u_i \) and \( \Y\v_k = b_k\v_k \), all \( a_i, b_k \in J \). Put \( w_{ik} = \u_i^{*}\v_k \), the entries of the unitary matrix \( \W = \U^{*}\V \); then \( \sum_{i,k}\lvert w_{ik}\rvert^2 = \norm{\W}_F^2 = n \).
+**Step 2: the mixed basis.** Let \( \X \) and \( \Y \) be Hermitian with spectra in \( J \). By @cor-spectral-complex-matrix over \( \nC \), or @cor-spectral-real-matrix over \( \nR \), there are unitary \( \U, \V \in M_n(F) \) whose columns \( \cvec{u}_1, \dots, \cvec{u}_n \) and \( \cvec{v}_1, \dots, \cvec{v}_n \) are orthonormal eigenbases, with \( \X\cvec{u}_i = a_i\cvec{u}_i \) and \( \Y\cvec{v}_k = b_k\cvec{v}_k \), all \( a_i, b_k \in J \). Put \( w_{ik} = \cvec{u}_i^{*}\cvec{v}_k \), the entries of the unitary matrix \( \W = \U^{*}\V \); then \( \sum_{i,k}\lvert w_{ik}\rvert^2 = \norm{\W}_F^2 = n \).
 
-Write \( \X = \sum_j\mu_j\P_j \) for the spectral resolution. Exactly one \( \mu_j \) equals \( a_i \), and \( \u_i \) lies in its eigenspace, so \( \P_j\u_i = \u_i \) for that \( j \) and \( \P_j\u_i = \0 \) for the others, the eigenspaces being orthogonal (@thm-spectral-resolution (a)). Hence \( g(\X)\u_i = g(a_i)\u_i \) by @def-function-of-normal-operator, and likewise \( g(\Y)\v_k = g(b_k)\v_k \); since \( g(a_i) \) is real and \( g(\X) \) is Hermitian, also \( \u_i^{*}g(\X) = g(a_i)\u_i^{*} \). Hence the \( (i,k) \) entry of \( \U^{*}\bigl(g(\X) - g(\Y)\bigr)\V \) is
+Write \( \X = \sum_j\mu_j\P_j \) for the spectral resolution. Exactly one \( \mu_j \) equals \( a_i \), and \( \cvec{u}_i \) lies in its eigenspace, so \( \P_j\cvec{u}_i = \cvec{u}_i \) for that \( j \) and \( \P_j\cvec{u}_i = \cvec{0} \) for the others, the eigenspaces being orthogonal (@thm-spectral-resolution (a)). Hence \( g(\X)\cvec{u}_i = g(a_i)\cvec{u}_i \) by @def-function-of-normal-operator, and likewise \( g(\Y)\cvec{v}_k = g(b_k)\cvec{v}_k \); since \( g(a_i) \) is real and \( g(\X) \) is Hermitian, also \( \cvec{u}_i^{*}g(\X) = g(a_i)\cvec{u}_i^{*} \). Hence the \( (i,k) \) entry of \( \U^{*}\bigl(g(\X) - g(\Y)\bigr)\V \) is
 \[
-\u_i^{*}\bigl(g(\X) - g(\Y)\bigr)\v_k = \bigl(g(a_i) - g(b_k)\bigr)w_{ik} ,
+\cvec{u}_i^{*}\bigl(g(\X) - g(\Y)\bigr)\cvec{v}_k = \bigl(g(a_i) - g(b_k)\bigr)w_{ik} ,
 \]
-and the same computation with \( g \) replaced by the identity function gives \( \u_i^{*}(\X - \Y)\v_k = (a_i - b_k)w_{ik} \). By @lem-frobenius-unitarily-invariant,
+and the same computation with \( g \) replaced by the identity function gives \( \cvec{u}_i^{*}(\X - \Y)\cvec{v}_k = (a_i - b_k)w_{ik} \). By @lem-frobenius-unitarily-invariant,
 \[
 \begin{aligned}
 \norm{g(\X) - g(\Y)}_F^2 &= \sum_{i,k}\lvert g(a_i) - g(b_k)\rvert^2\lvert w_{ik}\rvert^2 , \\
@@ -297,12 +297,12 @@ Dividing the formula of Step 1 by \( s \ne 0 \) and letting \( s \to 0 \), the a
 \]
 Entrywise, this says exactly that each entry of \( \G \) is differentiable at \( s = 0 \), with derivative the corresponding entry of the right-hand side. So \( \G'(0) \) exists in the sense of @def-matrix-valued-derivative and equals \( \sum_{i,j}f[\alpha_i,\alpha_j]\P_i\H\P_j \).
 
-**Step 3: reading it as a Hadamard product.** Let \( \A = \U\D\U^{*} \) with \( \U \) unitary, \( \D = \diag(\lambda_1, \dots, \lambda_n) \), and let \( \u_1, \dots, \u_n \) be the columns of \( \U \), so \( \A\u_p = \lambda_p\u_p \). Each \( \P_i \) is the orthogonal projection onto the eigenspace of \( \alpha_i \), which is spanned by those \( \u_p \) with \( \lambda_p = \alpha_i \); hence \( \P_i = \sum_{p : \lambda_p = \alpha_i}\u_p\u_p^{*} \), and these sums partition \( \{1, \dots, n\} \). Therefore
+**Step 3: reading it as a Hadamard product.** Let \( \A = \U\D\U^{*} \) with \( \U \) unitary, \( \D = \diag(\lambda_1, \dots, \lambda_n) \), and let \( \cvec{u}_1, \dots, \cvec{u}_n \) be the columns of \( \U \), so \( \A\cvec{u}_p = \lambda_p\cvec{u}_p \). Each \( \P_i \) is the orthogonal projection onto the eigenspace of \( \alpha_i \), which is spanned by those \( \cvec{u}_p \) with \( \lambda_p = \alpha_i \); hence \( \P_i = \sum_{p : \lambda_p = \alpha_i}\cvec{u}_p\cvec{u}_p^{*} \), and these sums partition \( \{1, \dots, n\} \). Therefore
 \[
 \sum_{i,j}f[\alpha_i,\alpha_j]\P_i\H\P_j
-= \sum_{p,q}f[\lambda_p, \lambda_q]\,\u_p\u_p^{*}\H\u_q\u_q^{*} .
+= \sum_{p,q}f[\lambda_p, \lambda_q]\,\cvec{u}_p\cvec{u}_p^{*}\H\cvec{u}_q\cvec{u}_q^{*} .
 \]
-Now \( \u_p^{*}\H\u_q = (\U^{*}\H\U)_{pq} \), and for any \( \M \in M_n(F) \) we have \( \U\M\U^{*} = \sum_{p,q}m_{pq}\u_p\u_q^{*} \). Taking \( \M = L_f(\lambda_1,\dots,\lambda_n) \circ (\U^{*}\H\U) \), whose \( (p,q) \) entry is \( f[\lambda_p,\lambda_q](\U^{*}\H\U)_{pq} \), the displayed sum is \( \U\M\U^{*} \). This proves (b), and (a) is the case \( \U = \I \).
+Now \( \cvec{u}_p^{*}\H\cvec{u}_q = (\U^{*}\H\U)_{pq} \), and for any \( \M \in M_n(F) \) we have \( \U\M\U^{*} = \sum_{p,q}m_{pq}\cvec{u}_p\cvec{u}_q^{*} \). Taking \( \M = L_f(\lambda_1,\dots,\lambda_n) \circ (\U^{*}\H\U) \), whose \( (p,q) \) entry is \( f[\lambda_p,\lambda_q](\U^{*}\H\U)_{pq} \), the displayed sum is \( \U\M\U^{*} \). This proves (b), and (a) is the case \( \U = \I \).
 :::
 
 ::: {.remark}
@@ -333,9 +333,9 @@ Let \( I \) be an interval with more than one point, let \( f \in C^1(I) \) and 
 :::
 
 ::: {.idea}
-For (ii) \( \imp \) (i): walk from \( \B \) to \( \A \) along the segment \( \B_s = \B + s(\A - \B) \), and watch the number \( \varphi(s) = \inner{f(\B_s)\x}{\x} \) for a fixed \( \x \). Its derivative is, in the eigenbasis of \( \B_s \), the quadratic form of a Hadamard product of two positive semidefinite matrices: the Loewner matrix, positive by hypothesis, and the direction \( \A - \B \), positive because \( \A \succeq \B \). The Schur product theorem says that such a product is positive semidefinite, so \( \varphi' \ge 0 \), and the mean value theorem does the rest.
+For (ii) \( \imp \) (i): walk from \( \B \) to \( \A \) along the segment \( \B_s = \B + s(\A - \B) \), and watch the number \( \varphi(s) = \inner{f(\B_s)\cvec{x}}{\cvec{x}} \) for a fixed \( \cvec{x} \). Its derivative is, in the eigenbasis of \( \B_s \), the quadratic form of a Hadamard product of two positive semidefinite matrices: the Loewner matrix, positive by hypothesis, and the direction \( \A - \B \), positive because \( \A \succeq \B \). The Schur product theorem says that such a product is positive semidefinite, so \( \varphi' \ge 0 \), and the mean value theorem does the rest.
 
-For (i) \( \imp \) (ii): the derivative formula turns order-preservation into \( L_f \circ \H \succeq 0 \) for every \( \H \succeq 0 \). Choose the one \( \H \) that leaves \( L_f \) alone, namely the all-ones matrix \( \J = \1\1\tp \), which is positive semidefinite and is the identity for \( \circ \).
+For (i) \( \imp \) (ii): the derivative formula turns order-preservation into \( L_f \circ \H \succeq 0 \) for every \( \H \succeq 0 \). Choose the one \( \H \) that leaves \( L_f \) alone, namely the all-ones matrix \( \J = \cvec{1}\cvec{1}\tp \), which is positive semidefinite and is the identity for \( \circ \).
 :::
 
 ::: {.proof}
@@ -345,29 +345,29 @@ For (i) \( \imp \) (ii): the derivative formula turns order-preservation into \(
 \]
 Hence \( \spec(\B_s) \subseteq J \coloneqq [\lambda_n(\B), \lambda_1(\A)] \) for every \( s \in [0,1] \), and \( J \subseteq I \) because its two endpoints are eigenvalues of \( \B \) and of \( \A \), hence lie in \( I \), and \( I \) is an interval.
 
-Fix \( \x \in F^n \) and put \( \varphi(s) = \inner{f(\B_s)\x}{\x} \) for \( s \in [0,1] \), a real number because \( f(\B_s) \) is Hermitian (@thm-functional-calculus-properties (c)).
+Fix \( \cvec{x} \in F^n \) and put \( \varphi(s) = \inner{f(\B_s)\cvec{x}}{\cvec{x}} \) for \( s \in [0,1] \), a real number because \( f(\B_s) \) is Hermitian (@thm-functional-calculus-properties (c)).
 
-*\( \varphi \) is continuous on \( [0,1] \).* We have \( \norm{\B_s - \B_{s'}}_F = \lvert s - s'\rvert\norm{\H}_F \), so @lem-functional-calculus-continuous applied to \( f \) on \( J \) makes \( s \mapsto f(\B_s) \) continuous in the Frobenius norm, and \( \lvert\inner{\M\x}{\x}\rvert \le \norm{\M}_F\norm{\x}^2 \) transfers this to \( \varphi \).
+*\( \varphi \) is continuous on \( [0,1] \).* We have \( \norm{\B_s - \B_{s'}}_F = \lvert s - s'\rvert\norm{\H}_F \), so @lem-functional-calculus-continuous applied to \( f \) on \( J \) makes \( s \mapsto f(\B_s) \) continuous in the Frobenius norm, and \( \lvert\inner{\M\cvec{x}}{\cvec{x}}\rvert \le \norm{\M}_F\norm{\cvec{x}}^2 \) transfers this to \( \varphi \).
 
 *\( \varphi'(s) \ge 0 \) for \( 0 < s < 1 \).* Fix such an \( s \) and put \( s_0 = \min(s, 1-s) > 0 \). For \( \lvert\sigma\rvert < s_0 \) we have \( \B_s + \sigma\H = \B_{s+\sigma} \) with \( s + \sigma \in (0,1) \), so its spectrum lies in \( J \). Thus @thm-derivative-of-a-matrix-function applies to the pair \( \B_s, \H \). Write \( \B_s = \U\D\U^{*} \) with \( \U \) unitary and \( \D = \diag(\lambda_1(\B_s), \dots, \lambda_n(\B_s)) \), and set
 \[
 \C = L_f\bigl(\lambda_1(\B_s), \dots, \lambda_n(\B_s)\bigr), \qquad \M = \U^{*}\H\U .
 \]
-Then \( \C \succeq 0 \) by hypothesis (ii), since the \( \lambda_i(\B_s) \) lie in \( J \subseteq I \), and \( \M \succeq 0 \) by @prp-congruence-positivity (a). By the Schur product theorem (@thm-schur-product (a)), \( \C \circ \M \succeq 0 \). A quadratic form \( \inner{\X\x}{\x} \) is a fixed linear combination of the entries of \( \X \), so an entrywise derivative of a matrix-valued function differentiates it; hence \( \varphi \) is differentiable at \( s \) with
+Then \( \C \succeq 0 \) by hypothesis (ii), since the \( \lambda_i(\B_s) \) lie in \( J \subseteq I \), and \( \M \succeq 0 \) by @prp-congruence-positivity (a). By the Schur product theorem (@thm-schur-product (a)), \( \C \circ \M \succeq 0 \). A quadratic form \( \inner{\X\cvec{x}}{\cvec{x}} \) is a fixed linear combination of the entries of \( \X \), so an entrywise derivative of a matrix-valued function differentiates it; hence \( \varphi \) is differentiable at \( s \) with
 \[
-\varphi'(s) = \inner{\U(\C \circ \M)\U^{*}\x}{\x} = \inner{(\C \circ \M)\y}{\y} \ \ge\ 0 ,
+\varphi'(s) = \inner{\U(\C \circ \M)\U^{*}\cvec{x}}{\cvec{x}} = \inner{(\C \circ \M)\cvec{y}}{\cvec{y}} \ \ge\ 0 ,
 \]
-where \( \y = \U^{*}\x \).
+where \( \cvec{y} = \U^{*}\cvec{x} \).
 
 *Conclusion.* Let \( 0 < a < b < 1 \). By the mean value theorem (A6) applied to \( \varphi \) on \( (0,1) \), there is \( c \) between \( a \) and \( b \) with \( \varphi(b) - \varphi(a) = \varphi'(c)(b - a) \ge 0 \). Letting \( a \to 0^{+} \) and \( b \to 1^{-} \) and using the continuity of \( \varphi \) on \( [0,1] \), we get \( \varphi(1) - \varphi(0) \ge 0 \), that is
 \[
-\inner{f(\A)\x}{\x} \ \ge\ \inner{f(\B)\x}{\x} .
+\inner{f(\A)\cvec{x}}{\cvec{x}} \ \ge\ \inner{f(\B)\cvec{x}}{\cvec{x}} .
 \]
-As \( \x \) was arbitrary, \( f(\A) \succeq f(\B) \) by @def-loewner-order.
+As \( \cvec{x} \) was arbitrary, \( f(\A) \succeq f(\B) \) by @def-loewner-order.
 
 **(i) \( \imp \) (ii).** Suppose first that \( t_1, \dots, t_n \) all lie in the interior of \( I \), an open interval \( (c, d) \). Put
 \[
-\A = \diag(t_1, \dots, t_n) , \qquad \H = \J = \1\1\tp ,
+\A = \diag(t_1, \dots, t_n) , \qquad \H = \J = \cvec{1}\cvec{1}\tp ,
 \]
 so \( \H \succeq 0 \). Let \( \rho > 0 \) be small enough that \( [\min_i t_i - \rho, \max_i t_i + \rho] \subseteq (c,d) \); this is possible because \( c < \min_i t_i \le \max_i t_i < d \). Put \( s_0 = \rho/(\norm{\H}_2 + 1) \) and \( J = [\min_i t_i - \rho, \max_i t_i + \rho] \). By @cor-weyl-perturbation, \( \spec(\A + s\H) \subseteq J \subseteq I \) for \( \lvert s\rvert < s_0 \), so @thm-derivative-of-a-matrix-function applies.
 
@@ -375,9 +375,9 @@ For \( 0 < s < s_0 \) we have \( (\A + s\H) - \A = s\H \succeq 0 \), and both ma
 \[
 \frac{f(\A + s\H) - f(\A)}{s} \ \succeq\ 0 .
 \]
-For each fixed \( \x \) the number \( \inner{\,\cdot\,\x}{\x} \) of the left-hand side is \( \ge 0 \), and it converges as \( s \to 0^{+} \) to the quadratic form of the derivative, by @thm-derivative-of-a-matrix-function (a); a non-strict inequality survives a limit, so the derivative is \( \succeq 0 \). But the derivative is \( L_f(t_1,\dots,t_n) \circ \J = L_f(t_1, \dots, t_n) \), because every entry of \( \J \) is \( 1 \), so \( \J \) is the identity for the Hadamard product (@def-hadamard-product). Hence \( L_f(t_1,\dots,t_n) \succeq 0 \).
+For each fixed \( \cvec{x} \) the number \( \inner{\,\cdot\,\cvec{x}}{\cvec{x}} \) of the left-hand side is \( \ge 0 \), and it converges as \( s \to 0^{+} \) to the quadratic form of the derivative, by @thm-derivative-of-a-matrix-function (a); a non-strict inequality survives a limit, so the derivative is \( \succeq 0 \). But the derivative is \( L_f(t_1,\dots,t_n) \circ \J = L_f(t_1, \dots, t_n) \), because every entry of \( \J \) is \( 1 \), so \( \J \) is the identity for the Hadamard product (@def-hadamard-product). Hence \( L_f(t_1,\dots,t_n) \succeq 0 \).
 
-Now let \( t_1, \dots, t_n \) be arbitrary points of \( I \). Since \( I \) has more than one point, it has an interior point \( m \); put \( t_i^{(k)} = (1 - 1/k)t_i + (1/k)m \) for \( k \ge 1 \). Each \( t_i^{(k)} \) lies in \( I \), being a convex combination of two of its points, and it is an **interior** point: if \( (m - \varepsilon, m + \varepsilon) \subseteq I \), then every point within \( \varepsilon/k \) of \( t_i^{(k)} \) is of the form \( (1-1/k)t_i + (1/k)(m + u) \) with \( \lvert u\rvert < \varepsilon \), hence lies in \( I \). Also \( t_i^{(k)} \to t_i \). By the case just proved, \( L_f(t_1^{(k)}, \dots, t_n^{(k)}) \succeq 0 \) for every \( k \), and by @lem-divided-difference-continuous each entry converges to the corresponding entry of \( L_f(t_1,\dots,t_n) \). For each \( \x \), the quadratic forms are \( \ge 0 \) and converge to the quadratic form of \( L_f(t_1,\dots,t_n) \), which is therefore \( \ge 0 \). This proves the theorem.
+Now let \( t_1, \dots, t_n \) be arbitrary points of \( I \). Since \( I \) has more than one point, it has an interior point \( m \); put \( t_i^{(k)} = (1 - 1/k)t_i + (1/k)m \) for \( k \ge 1 \). Each \( t_i^{(k)} \) lies in \( I \), being a convex combination of two of its points, and it is an **interior** point: if \( (m - \varepsilon, m + \varepsilon) \subseteq I \), then every point within \( \varepsilon/k \) of \( t_i^{(k)} \) is of the form \( (1-1/k)t_i + (1/k)(m + u) \) with \( \lvert u\rvert < \varepsilon \), hence lies in \( I \). Also \( t_i^{(k)} \to t_i \). By the case just proved, \( L_f(t_1^{(k)}, \dots, t_n^{(k)}) \succeq 0 \) for every \( k \), and by @lem-divided-difference-continuous each entry converges to the corresponding entry of \( L_f(t_1,\dots,t_n) \). For each \( \cvec{x} \), the quadratic forms are \( \ge 0 \) and converge to the quadratic form of \( L_f(t_1,\dots,t_n) \), which is therefore \( \ge 0 \). This proves the theorem.
 :::
 
 ::: {.remark}
@@ -482,7 +482,7 @@ Compute \( L_f(1, 2) \) for each of the following, and determine whether it is p
 
 (ii) \( f'(t) = 2t \) and \( f[1,2] = 3 \), so \( L_f(1,2) = \begin{psmallmatrix} 2 & 3 \\ 3 & 4\end{psmallmatrix} \), with determinant \( 8 - 9 = -1 < 0 \). Not positive semidefinite.
 
-(iii) \( f'(t) = 1/t^2 \) and \( f[1,2] = 1/2 \), so \( L_f(1,2) = \begin{psmallmatrix} 1 & 1/2 \\ 1/2 & 1/4\end{psmallmatrix} \), with determinant \( \tfrac14 - \tfrac14 = 0 \) and diagonal entries \( > 0 \). Positive semidefinite, of rank one; indeed it is \( \d\d\tp \) with \( \d = (1, \tfrac12) \).
+(iii) \( f'(t) = 1/t^2 \) and \( f[1,2] = 1/2 \), so \( L_f(1,2) = \begin{psmallmatrix} 1 & 1/2 \\ 1/2 & 1/4\end{psmallmatrix} \), with determinant \( \tfrac14 - \tfrac14 = 0 \) and diagonal entries \( > 0 \). Positive semidefinite, of rank one; indeed it is \( \cvec{d}\cvec{d}\tp \) with \( \cvec{d} = (1, \tfrac12) \).
 
 (iv) \( f'(t) = 1/(2\sqrt t) \) and \( f[1,4] = 1/(1+2) = \tfrac13 \), so \( L_f(1,4) = \begin{psmallmatrix} 1/2 & 1/3 \\ 1/3 & 1/4\end{psmallmatrix} \), with determinant \( \tfrac18 - \tfrac19 = \tfrac{1}{72} > 0 \) and positive diagonal. Positive definite, and in particular \( \succeq 0 \); it is the top-left corner of the matrix of @exm-loewner-matrix-sqrt.
 :::
@@ -633,7 +633,7 @@ Let \( 1 \le m \le n \) and let \( f \colon I \to \nR \); in (b) and (c) assume 
 \[
 \widetilde{\A} = \A \oplus c\I_{n-m}, \qquad \widetilde{\B} = \B \oplus c\I_{n-m} ,
 \]
-both Hermitian in \( M_n(F) \) with spectra in \( I \). Their difference is \( (\A - \B) \oplus \0 \), whose quadratic form at \( (\x, \y) \) is \( \inner{(\A-\B)\x}{\x} \ge 0 \), so \( \widetilde{\A} \succeq \widetilde{\B} \). By hypothesis \( f(\widetilde{\A}) \succeq f(\widetilde{\B}) \). By @lem-functional-calculus-conjugation (c), \( f(\widetilde{\A}) = f(\A) \oplus f(c)\I_{n-m} \) and likewise for \( \B \), so the difference is \( (f(\A) - f(\B)) \oplus \0 \). Evaluating its quadratic form at \( (\x, \0) \) gives \( \inner{(f(\A)-f(\B))\x}{\x} \ge 0 \) for every \( \x \in F^m \), that is \( f(\A) \succeq f(\B) \).
+both Hermitian in \( M_n(F) \) with spectra in \( I \). Their difference is \( (\A - \B) \oplus \O \), whose quadratic form at \( (\cvec{x}, \cvec{y}) \) is \( \inner{(\A-\B)\cvec{x}}{\cvec{x}} \ge 0 \), so \( \widetilde{\A} \succeq \widetilde{\B} \). By hypothesis \( f(\widetilde{\A}) \succeq f(\widetilde{\B}) \). By @lem-functional-calculus-conjugation (c), \( f(\widetilde{\A}) = f(\A) \oplus f(c)\I_{n-m} \) and likewise for \( \B \), so the difference is \( (f(\A) - f(\B)) \oplus \O \). Evaluating its quadratic form at \( (\cvec{x}, \cvec{0}) \) gives \( \inner{(f(\A)-f(\B))\cvec{x}}{\cvec{x}} \ge 0 \) for every \( \cvec{x} \in F^m \), that is \( f(\A) \succeq f(\B) \).
 
 (b) If \( L_f(t_1,\dots,t_n) \succeq 0 \) for all \( t_1, \dots, t_n \in I \), then \( L_f(t_1,\dots,t_m) \succeq 0 \) for all \( t_1, \dots, t_m \in I \). Indeed, given \( t_1, \dots, t_m \), pad the list with any \( t_{m+1}, \dots, t_n \in I \); then \( L_f(t_1,\dots,t_m) \) is the leading principal \( m \times m \) submatrix of \( L_f(t_1,\dots,t_n) \), because the \( (i,j) \) entry of each is \( f[t_i,t_j] \) for \( i, j \le m \). A principal submatrix of a positive semidefinite matrix is positive semidefinite, since its quadratic form is the quadratic form of the big matrix at vectors supported on those coordinates (compare the proof of @thm-psd-characterizations).
 

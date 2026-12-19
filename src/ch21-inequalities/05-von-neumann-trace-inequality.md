@@ -77,7 +77,7 @@ Where does the proof use \( x_p \ge 0 \) and \( y_p \ge 0 \), rather than just t
 :::
 
 ::: {.solution}
-It is used to make \( \Delta x_p = x_p \) and \( \Delta y_p = y_p \) non-negative, which is what allows \( S_{ij} \) to be replaced by the larger \( \min(i,j) \) in the last step. Without it the conclusion fails: take \( p = 2 \), \( \x = (1, -1) \), \( \y = (1, 1) \) and \( \D = \diag(1, 0) \), which is doubly substochastic. The left side is \( 1 \) and the right side is \( 1 - 1 = 0 \), so the asserted inequality \( 1 \le 0 \) is false. The proof breaks at the step named: here \( \Delta x_2 = x_2 = -1 < 0 \) and \( \Delta y_2 = 1 \), so replacing \( S_{22} = 1 \) by \( \min(2,2) = 2 \) lowers the double sum instead of raising it. Throwing weight away helps when a pairing is negative, and that is exactly what non-negativity rules out.
+It is used to make \( \Delta x_p = x_p \) and \( \Delta y_p = y_p \) non-negative, which is what allows \( S_{ij} \) to be replaced by the larger \( \min(i,j) \) in the last step. Without it the conclusion fails: take \( p = 2 \), \( \cvec{x} = (1, -1) \), \( \cvec{y} = (1, 1) \) and \( \D = \diag(1, 0) \), which is doubly substochastic. The left side is \( 1 \) and the right side is \( 1 - 1 = 0 \), so the asserted inequality \( 1 \le 0 \) is false. The proof breaks at the step named: here \( \Delta x_2 = x_2 = -1 < 0 \) and \( \Delta y_2 = 1 \), so replacing \( S_{22} = 1 \) by \( \min(2,2) = 2 \) lowers the double sum instead of raising it. Throwing weight away helps when a pairing is negative, and that is exactly what non-negativity rules out.
 :::
 
 ## The trace inequality
@@ -198,7 +198,7 @@ Both inequalities are one line each once the trace inequality is available. For 
 ::: {.proof}
 Write \( \sigma(\B) \in \nR^{p} \) for the singular value list of \( \B \), and fix a singular value decomposition \( \B = \U\vSigma_{\B}\V^{*} \) (@thm-svd).
 
-\( (\le) \) Let \( \uinorm{\A} \le 1 \). By @thm-von-neumann-trace and then by the defining property of a dual norm (@prp-dual-norm-properties (b), applied to the norm \( \Phi \) of @def-dual-gauge), which gives \( \inner{\x}{\y} \le \Phi(\x)\Phi^{*}(\y) \) for all \( \x, \y \),
+\( (\le) \) Let \( \uinorm{\A} \le 1 \). By @thm-von-neumann-trace and then by the defining property of a dual norm (@prp-dual-norm-properties (b), applied to the norm \( \Phi \) of @def-dual-gauge), which gives \( \inner{\cvec{x}}{\cvec{y}} \le \Phi(\cvec{x})\Phi^{*}(\cvec{y}) \) for all \( \cvec{x}, \cvec{y} \),
 \[
 \begin{aligned}
 \lvert\tr(\B^{*}\A)\rvert &\le \sum_{i=1}^{p}\sigma_i(\A)\sigma_i(\B)
@@ -207,11 +207,11 @@ Write \( \sigma(\B) \in \nR^{p} \) for the singular value list of \( \B \), and 
 \end{aligned}
 \]
 
-\( (\ge) \) By @def-dual-gauge there is \( \x \in \nR^{p} \) with \( \Phi(\x) \le 1 \) and \( \inner{\x}{\sigma(\B)} = \Phi^{*}(\sigma(\B)) \). We may assume \( x_1 \ge \dots \ge x_p \ge 0 \). Indeed, replacing each \( x_i \) by \( \lvert x_i\rvert \) leaves \( \Phi(\x) \) unchanged, by the sign invariance in @def-symmetric-gauge, and does not decrease \( \inner{\x}{\sigma(\B)} \) because every \( \sigma_i(\B) \ge 0 \); sorting the result decreasingly leaves \( \Phi \) unchanged, by the permutation invariance in @def-symmetric-gauge, and does not decrease \( \inner{\x}{\sigma(\B)} \) by the rearrangement inequality (@lem-substochastic-pairing with a permutation matrix). Since \( \Phi^{*}(\sigma(\B)) \) is by definition the largest value of \( \inner{\cdot}{\sigma(\B)} \) on \( \{\Phi \le 1\} \), the value is still exactly \( \Phi^{*}(\sigma(\B)) \). Now put
+\( (\ge) \) By @def-dual-gauge there is \( \cvec{x} \in \nR^{p} \) with \( \Phi(\cvec{x}) \le 1 \) and \( \inner{\cvec{x}}{\sigma(\B)} = \Phi^{*}(\sigma(\B)) \). We may assume \( x_1 \ge \dots \ge x_p \ge 0 \). Indeed, replacing each \( x_i \) by \( \lvert x_i\rvert \) leaves \( \Phi(\cvec{x}) \) unchanged, by the sign invariance in @def-symmetric-gauge, and does not decrease \( \inner{\cvec{x}}{\sigma(\B)} \) because every \( \sigma_i(\B) \ge 0 \); sorting the result decreasingly leaves \( \Phi \) unchanged, by the permutation invariance in @def-symmetric-gauge, and does not decrease \( \inner{\cvec{x}}{\sigma(\B)} \) by the rearrangement inequality (@lem-substochastic-pairing with a permutation matrix). Since \( \Phi^{*}(\sigma(\B)) \) is by definition the largest value of \( \inner{\cdot}{\sigma(\B)} \) on \( \{\Phi \le 1\} \), the value is still exactly \( \Phi^{*}(\sigma(\B)) \). Now put
 \[
 \A \coloneqq \U\,\X\,\V^{*}, \qquad \X \in M_{m\times n}(F) \text{ with } (\X)_{ii} = x_i \ (i \le p)
 \]
-and all other entries \( 0 \). Since \( x_1 \ge \dots \ge x_p \ge 0 \), this is a singular value decomposition of \( \A \), so \( \sigma(\A) = \x \) and \( \uinorm{\A} = \Phi(\x) \le 1 \). It is aligned with the chosen decomposition of \( \B \), so the equality case of @thm-von-neumann-trace gives
+and all other entries \( 0 \). Since \( x_1 \ge \dots \ge x_p \ge 0 \), this is a singular value decomposition of \( \A \), so \( \sigma(\A) = \cvec{x} \) and \( \uinorm{\A} = \Phi(\cvec{x}) \le 1 \). It is aligned with the chosen decomposition of \( \B \), so the equality case of @thm-von-neumann-trace gives
 \[
 \lvert\tr(\B^{*}\A)\rvert = \sum_{i=1}^{p}x_i\sigma_i(\B) = \Phi^{*}(\sigma(\B)) .
 \]
@@ -223,11 +223,11 @@ The remaining claims follow. By @thm-dual-gauge, \( \Phi^{*} \) is a symmetric g
 So the two extreme **normalized** unitarily invariant norms of Section 4 — the smallest, \( \norm{\cdot}_2 \), and the largest, the trace norm, extreme among the normalized ones by @prp-ui-norm-properties (c) — are exchanged by duality, and the Frobenius norm sits at the fixed point in the middle. Since \( \Phi^{**} = \Phi \) (@thm-dual-gauge), dualizing twice returns the original norm.
 
 ::: {.check}
-What does @cor-trace-duality say for \( \B = \e_1\e_1^{*} \), a single matrix unit, and \( \uinorm{\cdot} \) the spectral norm?
+What does @cor-trace-duality say for \( \B = \cvec{e}_1\cvec{e}_1^{*} \), a single matrix unit, and \( \uinorm{\cdot} \) the spectral norm?
 :::
 
 ::: {.solution}
-Here \( \sigma(\B) = (1, 0, \dots, 0) \), and the gauge of the spectral norm is \( \norm{\cdot}_\infty \), whose dual is \( \norm{\cdot}_1 \). So \( \uinorm{\B}^{*} = \norm{(1,0,\dots,0)}_1 = 1 \): the largest value of \( \lvert\tr(\B^{*}\A)\rvert = \lvert a_{11}\rvert \) over matrices with \( \norm{\A}_2 \le 1 \) is \( 1 \), attained at \( \A = \e_1\e_1^{*} \). An entry of a matrix never exceeds its spectral norm, and for a matrix unit that is sharp.
+Here \( \sigma(\B) = (1, 0, \dots, 0) \), and the gauge of the spectral norm is \( \norm{\cdot}_\infty \), whose dual is \( \norm{\cdot}_1 \). So \( \uinorm{\B}^{*} = \norm{(1,0,\dots,0)}_1 = 1 \): the largest value of \( \lvert\tr(\B^{*}\A)\rvert = \lvert a_{11}\rvert \) over matrices with \( \norm{\A}_2 \le 1 \) is \( 1 \), attained at \( \A = \cvec{e}_1\cvec{e}_1^{*} \). An entry of a matrix never exceeds its spectral norm, and for a matrix unit that is sharp.
 :::
 
 ## Exercises
