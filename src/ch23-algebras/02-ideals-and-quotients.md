@@ -120,7 +120,7 @@ An ideal that contains anything non-zero contains a matrix with some entry \( x_
 :::
 
 ::: {.proof}
-Both \( \{0\} \) and \( M_n(F) \) are two-sided ideals. Let \( \cI \) be a two-sided ideal with \( \cI \ne \{0\} \), and choose \( \X \in \cI \) with \( \X \ne 0 \). Then some entry \( x_{jk} \) is non-zero; fix such a pair \( (j, k) \).
+Both \( \{0\} \) and \( M_n(F) \) are two-sided ideals. Let \( \cI \) be a two-sided ideal with \( \cI \ne \{0\} \), and choose \( \X \in \cI \) with \( \X \ne \O \). Then some entry \( x_{jk} \) is non-zero; fix such a pair \( (j, k) \).
 
 Let \( i \) and \( l \) be arbitrary. Since \( \cI \) absorbs multiplication on both sides, \( \E_{ij}\X\E_{kl} \in \cI \), and by @lem-matrix-units this element is \( x_{jk}\E_{il} \). As \( x_{jk} \ne 0 \) it is invertible in \( F \), and \( \cI \) is a subspace, so
 \[

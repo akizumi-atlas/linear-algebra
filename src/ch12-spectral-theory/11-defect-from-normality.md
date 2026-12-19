@@ -420,7 +420,7 @@ Let \( \A \in M_n(\nC) \) satisfy \( \norm{\A}_F^2 = \sum_{i=1}^{n}\lvert\lambda
 \A = \U(\lambda\I)\U^{*} = \lambda\U\U^{*} = \lambda\I .
 \]
 
-(b) A normal matrix satisfies the equality hypothesis (@thm-schur-inequality again), and \( p_{\A} = x^n \) says its only eigenvalue is \( 0 \). By (a), \( \A = 0\cdot\I = 0 \). In words: a normal nilpotent matrix is zero, which is @thm-normal-powers seen from the quantitative side.
+(b) A normal matrix satisfies the equality hypothesis (@thm-schur-inequality again), and \( p_{\A} = x^n \) says its only eigenvalue is \( 0 \). By (a), \( \A = 0\cdot\I = \O \). In words: a normal nilpotent matrix is zero, which is @thm-normal-powers seen from the quantitative side.
 
 (c) Take \( \A = \J_n(\lambda) \) with \( n \ge 2 \). Its characteristic polynomial is \( (x - \lambda)^n \) and it is not \( \lambda\I \), and \( \Delta(\A) = \sqrt{n-1} \neq 0 \) by @exm-defect-jordan-block. So equality in @thm-schur-inequality fails, exactly as it must.
 :::

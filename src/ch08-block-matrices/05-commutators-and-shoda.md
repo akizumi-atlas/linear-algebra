@@ -24,7 +24,7 @@ In words: \( [\A, \B] \) is "\( \A \) then \( \B \)" minus "\( \B \) then \( \A 
 
 **Examples.**
 
-1. **Degenerate cases.** \( [\A, \A] = 0 \) and \( [\A, c\I_n] = c\A - c\A = 0 \) for every \( c \in F \). So the zero matrix is a commutator, in many ways. In \( M_1(F) = F \) every commutator is \( ab - ba = 0 \), so for \( n = 1 \) the only commutator is \( 0 \); this is the smallest case, and it already matches the trace condition, since the only \( 1 \times 1 \) matrix of trace \( 0 \) is \( (0) \).
+1. **Degenerate cases.** \( [\A, \A] = \O \) and \( [\A, c\I_n] = c\A - c\A = \O \) for every \( c \in F \). So the zero matrix is a commutator, in many ways. In \( M_1(F) = F \) every commutator is \( ab - ba = 0 \), so for \( n = 1 \) the only commutator is \( 0 \); this is the smallest case, and it already matches the trace condition, since the only \( 1 \times 1 \) matrix of trace \( 0 \) is \( (0) \).
 2. **Matrix units.** Recall that \( \E_{ij}\E_{kl} \) is \( \E_{il} \) if \( j = k \) and \( 0 \) otherwise (@def-matrix-multiplication). So for \( i \ne k \),
 \[
 [\E_{ij}, \E_{jk}] = \E_{ik} - 0 = \E_{ik}, \qquad\text{and}\qquad [\E_{ij}, \E_{ji}] = \E_{ii} - \E_{jj} \quad (i \ne j).
@@ -299,7 +299,7 @@ The span theorem gives a clean proof of a fact from Chapter 4: a linear function
 
 (b) If \( F \) has characteristic \( 0 \) and \( \A \in M_n(F) \), then \( \A = [\X, \Y] \) for some \( \X, \Y \in M_n(F) \) if and only if \( \tr \A = 0 \) (@thm-shoda).
 
-(c) False. \( [\B, \A] = -[\A, \B] \) (@prp-commutator-properties (a)), so equality holds only when \( [\A, \B] = 0 \). For example \( [\E_{12}, \E_{21}] = \diag(1, -1) \) and \( [\E_{21}, \E_{12}] = \diag(-1, 1) \) over \( \nQ \).
+(c) False. \( [\B, \A] = -[\A, \B] \) (@prp-commutator-properties (a)), so equality holds only when \( [\A, \B] = \O \). For example \( [\E_{12}, \E_{21}] = \diag(1, -1) \) and \( [\E_{21}, \E_{12}] = \diag(-1, 1) \) over \( \nQ \).
 
 (d) False. Over \( \nF_2 \), \( \I_2 \) has trace \( 1 + 1 = 0 \), but it is scalar, so every matrix similar to it equals \( \P^{-1}\I_2\P = \I_2 \), whose diagonal entries are \( 1 \).
 
@@ -381,7 +381,7 @@ Let \( F \) be any field, let \( d_1, \dots, d_n \in F \) be **distinct**, let \
 ::: {.solution}
 (a) By @prp-commutator-properties (a), \( [\D, \X + \X'] = [\D, \X] + [\D, \X'] \) and \( [\D, c\X] = c[\D, \X] \).
 
-(b) By \( (\ast) \), \( L(\X)_{ij} = (d_i - d_j)x_{ij} \). Since \( d_i - d_j \ne 0 \) for \( i \ne j \), \( L(\X) = 0 \) if and only if \( x_{ij} = 0 \) for all \( i \ne j \), that is, \( \X \) is diagonal. Every \( L(\X) \) has zero diagonal. Conversely, if \( \Z \) has zero diagonal, the matrix \( \Y \) with \( y_{ij} = z_{ij}/(d_i - d_j) \) for \( i \ne j \) and \( y_{ii} = 0 \) satisfies \( L(\Y) = \Z \). So \( \im L \) is exactly the set of zero-diagonal matrices.
+(b) By \( (\ast) \), \( L(\X)_{ij} = (d_i - d_j)x_{ij} \). Since \( d_i - d_j \ne 0 \) for \( i \ne j \), \( L(\X) = \O \) if and only if \( x_{ij} = 0 \) for all \( i \ne j \), that is, \( \X \) is diagonal. Every \( L(\X) \) has zero diagonal. Conversely, if \( \Z \) has zero diagonal, the matrix \( \Y \) with \( y_{ij} = z_{ij}/(d_i - d_j) \) for \( i \ne j \) and \( y_{ii} = 0 \) satisfies \( L(\Y) = \Z \). So \( \im L \) is exactly the set of zero-diagonal matrices.
 
 (c) The diagonal matrices have basis \( \E_{11}, \dots, \E_{nn} \), so \( \nullity L = n \). The zero-diagonal matrices have basis \( \E_{ij} \) (\( i \ne j \)), so \( \rank L = n^2 - n \). Their sum is \( n^2 = \dim M_n(F) \), as @thm-rank-nullity requires.
 
@@ -426,18 +426,18 @@ Hence \( \varphi(\A) = c\,\tr \A \) with \( c = \varphi(\E_{11}) \). This recove
 :::: {#exr-commutators-and-shoda-c2}
 [C2: When \( \A \) commutes with \( [\A, \B] \)]
 
-Let \( F \) be a field of characteristic \( 0 \), let \( \A, \B \in M_n(F) \), put \( \C = [\A, \B] \), and suppose that \( \A \C = \C \A \). The goal is to prove that \( \C \) is **nilpotent**, that is, \( \C^s = 0 \) for some \( s \ge 1 \).
+Let \( F \) be a field of characteristic \( 0 \), let \( \A, \B \in M_n(F) \), put \( \C = [\A, \B] \), and suppose that \( \A \C = \C \A \). The goal is to prove that \( \C \) is **nilpotent**, that is, \( \C^s = \O \) for some \( s \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \C^k = [\A, \B \C^{k-1}] \) for every \( k \ge 1 \). Deduce that \( \tr \C^k = 0 \) for every \( k \ge 1 \).
-2. Show that there are an integer \( s \ge 1 \) and \( g \in F[x] \) with \( g(0) \ne 0 \) such that \( \C^sg(\C) = 0 \).
+2. Show that there are an integer \( s \ge 1 \) and \( g \in F[x] \) with \( g(0) \ne 0 \) such that \( \C^sg(\C) = \O \).
 3. Let \( U = \col(\C^s) \) and \( r = \dim U \), and suppose \( r \ge 1 \). Extend a basis of \( U \) to a basis of \( F^n \), and let \( \P \) be the matrix with these columns. Show that
 \[
-\P^{-1}\C \P = \begin{pmatrix} \D & \ast \\ 0 & \N \end{pmatrix}, \qquad \D \in M_r(F),
+\P^{-1}\C \P = \begin{pmatrix} \D & \ast \\ \O & \N \end{pmatrix}, \qquad \D \in M_r(F),
 \]
-with \( \N^s = 0 \) and \( g(\D) = 0 \).
+with \( \N^s = \O \) and \( g(\D) = \O \).
 4. Write \( g = g_0 + xh \) with \( g_0 = g(0) \ne 0 \). Show that \( \I_r \) is a linear combination of \( \D^s, \D^{s+1}, \dots, \D^{d} \) for some \( d \ge s \), and use (a) to reach a contradiction.
-5. Conclude that \( \C^s = 0 \).
+5. Conclude that \( \C^s = \O \).
 :::
 
 *Hint: in (c), compare the columns of \( \P^{-1}\C^k\P \) for \( k = 1 \) and \( k = s \) with the coordinates of vectors of \( U \); in (d), take traces.*
@@ -454,21 +454,21 @@ with \( \N^s = 0 \) and \( g(\D) = 0 \).
 \]
 By @prp-commutator-properties (c), \( \tr \C^k = 0 \).
 
-(b) By @thm-annihilating-polynomial-exists there is a non-zero \( f \in F[x] \) with \( f(\C) = 0 \). Let \( t \ge 0 \) be the largest integer with \( x^t \) dividing \( f \), and write \( f = x^tg \); then \( x \nmid g \), so \( g(0) \ne 0 \) by @thm-remainder-theorem. Put \( s = t + 1 \ge 1 \). By @thm-polynomial-of-matrix-properties, \( \C^sg(\C) = \C\,f(\C) = 0 \).
+(b) By @thm-annihilating-polynomial-exists there is a non-zero \( f \in F[x] \) with \( f(\C) = \O \). Let \( t \ge 0 \) be the largest integer with \( x^t \) dividing \( f \), and write \( f = x^tg \); then \( x \nmid g \), so \( g(0) \ne 0 \) by @thm-remainder-theorem. Put \( s = t + 1 \ge 1 \). By @thm-polynomial-of-matrix-properties, \( \C^sg(\C) = \C\,f(\C) = \O \).
 
-(c) Let \( \P \) have columns \( \cvec{p}_1, \dots, \cvec{p}_n \), where \( (\cvec{p}_1, \dots, \cvec{p}_r) \) is a basis of \( U \); \( \P \) is invertible by @thm-invertible-tfae. For any \( k \ge 1 \), column \( j \) of \( \P^{-1}\C^k\P \) is \( \P^{-1}(\C^k\cvec{p}_j) \), the vector \( \cvec{c} \) with \( \P\cvec{c} = \C^k\cvec{p}_j \), that is, the coefficients of \( \C^k\cvec{p}_j \) in terms of \( \cvec{p}_1, \dots, \cvec{p}_n \) (@thm-matrix-times-vector-columns). If \( \cvec{y} \in U \), then \( \cvec{y} = \C^s\cvec{z} \) and \( \C\cvec{y} = \C^s(\C\cvec{z}) \in U \), so \( \C \) maps \( U \) into \( U \); hence for \( j \le r \) the vector \( \C\cvec{p}_j \) is a combination of \( \cvec{p}_1, \dots, \cvec{p}_r \), and column \( j \) of \( \P^{-1}\C \P \) has zeros below row \( r \). This gives the block form. By @thm-block-multiplication and induction on \( k \), \( (\P^{-1}\C \P)^k = \begin{pmatrix} \D^k & \ast \\ 0 & \N^k \end{pmatrix} \), and by @prp-similarity-invariants (c) this is \( \P^{-1}\C^k\P \); more generally \( \P^{-1}q(\C)\P = \begin{pmatrix} q(\D) & \ast \\ 0 & q(\N) \end{pmatrix} \) for every \( q \in F[x] \).
+(c) Let \( \P \) have columns \( \cvec{p}_1, \dots, \cvec{p}_n \), where \( (\cvec{p}_1, \dots, \cvec{p}_r) \) is a basis of \( U \); \( \P \) is invertible by @thm-invertible-tfae. For any \( k \ge 1 \), column \( j \) of \( \P^{-1}\C^k\P \) is \( \P^{-1}(\C^k\cvec{p}_j) \), the vector \( \cvec{c} \) with \( \P\cvec{c} = \C^k\cvec{p}_j \), that is, the coefficients of \( \C^k\cvec{p}_j \) in terms of \( \cvec{p}_1, \dots, \cvec{p}_n \) (@thm-matrix-times-vector-columns). If \( \cvec{y} \in U \), then \( \cvec{y} = \C^s\cvec{z} \) and \( \C\cvec{y} = \C^s(\C\cvec{z}) \in U \), so \( \C \) maps \( U \) into \( U \); hence for \( j \le r \) the vector \( \C\cvec{p}_j \) is a combination of \( \cvec{p}_1, \dots, \cvec{p}_r \), and column \( j \) of \( \P^{-1}\C \P \) has zeros below row \( r \). This gives the block form. By @thm-block-multiplication and induction on \( k \), \( (\P^{-1}\C \P)^k = \begin{pmatrix} \D^k & \ast \\ \O & \N^k \end{pmatrix} \), and by @prp-similarity-invariants (c) this is \( \P^{-1}\C^k\P \); more generally \( \P^{-1}q(\C)\P = \begin{pmatrix} q(\D) & \ast \\ \O & q(\N) \end{pmatrix} \) for every \( q \in F[x] \).
 
-For \( k = s \), every vector \( \C^s\cvec{p}_j \) lies in \( U \), so every column of \( \P^{-1}\C^s\P \) is zero below row \( r \), and \( \N^s = 0 \). For \( q = g \): for \( j \le r \), \( \cvec{p}_j \in U \) is \( \C^s\cvec{z} \) for some \( \cvec{z} \), so \( g(\C)\cvec{p}_j = g(\C)\C^s\cvec{z} = \cvec{0} \) by (b) and @thm-polynomial-of-matrix-properties. So the first \( r \) columns of \( \P^{-1}g(\C)\P \) are zero, and in particular \( g(\D) = 0 \).
+For \( k = s \), every vector \( \C^s\cvec{p}_j \) lies in \( U \), so every column of \( \P^{-1}\C^s\P \) is zero below row \( r \), and \( \N^s = \O \). For \( q = g \): for \( j \le r \), \( \cvec{p}_j \in U \) is \( \C^s\cvec{z} \) for some \( \cvec{z} \), so \( g(\C)\cvec{p}_j = g(\C)\C^s\cvec{z} = \cvec{0} \) by (b) and @thm-polynomial-of-matrix-properties. So the first \( r \) columns of \( \P^{-1}g(\C)\P \) are zero, and in particular \( g(\D) = \O \).
 
-(d) From \( g(\D) = g_0\I_r + \D h(\D) = 0 \) we get \( \I_r = \D\,h_1(\D) \) with \( h_1 = -g_0^{-1}h \). Since polynomials in \( \D \) commute (@thm-polynomial-of-matrix-properties),
+(d) From \( g(\D) = g_0\I_r + \D h(\D) = \O \) we get \( \I_r = \D\,h_1(\D) \) with \( h_1 = -g_0^{-1}h \). Since polynomials in \( \D \) commute (@thm-polynomial-of-matrix-properties),
 \[
 \I_r = \big(\D\,h_1(\D)\big)^s = \D^s\,h_1(\D)^s = \sum_{k=s}^{d} c_k\D^k
 \]
-for some \( c_k \in F \), as every term of \( x^sh_1(x)^s \) has degree at least \( s \). For \( k \ge s \), \( \N^k = \N^s\N^{k-s} = 0 \), so by (c), @thm-trace-similarity-invariant and @def-trace, \( \tr \C^k = \tr(\P^{-1}\C^k\P) = \tr \D^k + \tr \N^k = \tr \D^k \). Taking traces,
+for some \( c_k \in F \), as every term of \( x^sh_1(x)^s \) has degree at least \( s \). For \( k \ge s \), \( \N^k = \N^s\N^{k-s} = \O \), so by (c), @thm-trace-similarity-invariant and @def-trace, \( \tr \C^k = \tr(\P^{-1}\C^k\P) = \tr \D^k + \tr \N^k = \tr \D^k \). Taking traces,
 \[
 r \cdot 1 = \tr \I_r = \sum_{k=s}^{d} c_k\tr \D^k = \sum_{k=s}^{d} c_k\tr \C^k = 0
 \]
 by (a). But \( r \ge 1 \) and \( F \) has characteristic \( 0 \), so \( r \cdot 1 \ne 0 \), a contradiction.
 
-(e) By (d), \( r = 0 \), so \( \col(\C^s) = \{\cvec{0}\} \) and \( \C^s = 0 \). For example, with \( \A = \E_{12} + \E_{23} \) and \( \B = \diag(0, 1, 2) \) in \( M_3(\nQ) \), \( \C = [\A, \B] = \E_{12} + \E_{23} = \A \), which commutes with \( \A \), and indeed \( \C^3 = 0 \). In Chapter 9 the statement "\( \tr \C^k = 0 \) for all \( k \ge 1 \) forces nilpotency in characteristic \( 0 \)" becomes a statement about eigenvalues.
+(e) By (d), \( r = 0 \), so \( \col(\C^s) = \{\cvec{0}\} \) and \( \C^s = \O \). For example, with \( \A = \E_{12} + \E_{23} \) and \( \B = \diag(0, 1, 2) \) in \( M_3(\nQ) \), \( \C = [\A, \B] = \E_{12} + \E_{23} = \A \), which commutes with \( \A \), and indeed \( \C^3 = \O \). In Chapter 9 the statement "\( \tr \C^k = 0 \) for all \( k \ge 1 \) forces nilpotency in characteristic \( 0 \)" becomes a statement about eigenvalues.
 :::

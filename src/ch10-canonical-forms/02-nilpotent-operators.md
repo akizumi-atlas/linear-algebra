@@ -15,7 +15,7 @@ Let \( V \) be a vector space over \( F \) and \( N \in \Lin{V} \). We say \( N 
 \[
 N^{s} = 0 \qquad \text{for some integer } s \ge 1 .
 \]
-If \( V \ne \{\elem{0}\} \) and \( N \) is nilpotent, the **index of nilpotency** of \( N \) is the **least** such \( s \); equivalently, \( N^{s} = 0 \) and \( N^{s-1} \ne 0 \). A matrix \( \A \in M_n(F) \) is **nilpotent** if \( \A^{s} = 0 \) for some \( s \ge 1 \), that is, if \( T_{\A} \) is nilpotent.
+If \( V \ne \{\elem{0}\} \) and \( N \) is nilpotent, the **index of nilpotency** of \( N \) is the **least** such \( s \); equivalently, \( N^{s} = 0 \) and \( N^{s-1} \ne 0 \). A matrix \( \A \in M_n(F) \) is **nilpotent** if \( \A^{s} = \O \) for some \( s \ge 1 \), that is, if \( T_{\A} \) is nilpotent.
 :::
 
 In words: one **single** exponent must kill **every** vector at once, and the exponent is at least \( 1 \), so the zero operator is nilpotent (index \( 1 \)) but the identity on \( V \ne \{\elem{0}\} \) is not. The index is well defined: the exponents \( s \ge 1 \) with \( N^s = 0 \) form a non-empty set of positive integers, which has a least element (@thm-well-ordering).
@@ -31,7 +31,7 @@ In words: one **single** exponent must kill **every** vector at once, and the ex
 - **All entries non-zero.** \( \A = \begin{pmatrix} 2 & 4 \\ -1 & -2 \end{pmatrix} \) has \( \A^2 = \begin{pmatrix} 4 - 4 & 8 - 8 \\ -2 + 2 & -4 + 4 \end{pmatrix} = 0 \), so \( \A \) is nilpotent of index \( 2 \), although no entry of \( \A \) is \( 0 \). Nilpotency is not visible from the shape of the entries.
 - **The degenerate case.** On a space of dimension \( 1 \) the only nilpotent operator is \( 0 \): if \( N = c\,\id \) and \( N^s = 0 \), then \( c^s = 0 \), so \( c = 0 \). Small as it is, this is why a \( 1 \times 1 \) block in a nilpotent normal form carries a \( 0 \) and nothing else.
 
-**Non-example by minimal change.** Move the \( 1 \) in \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) to the other off-diagonal position and take \( \S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \), the swap of the two coordinates. It is just as sparse, but \( \S^2 = \I \), so \( \S^{2k} = \I \ne 0 \) and \( \S^{2k+1} = \S \ne 0 \) for every \( k \): **no** power vanishes, and the defining clause fails outright. A gentler non-example is \( \diag(0, 1) \), which is singular and has \( 0 \) as an eigenvalue, yet \( \diag(0,1)^k = \diag(0, 1) \ne 0 \); being non-invertible is far from being nilpotent.
+**Non-example by minimal change.** Move the \( 1 \) in \( \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) to the other off-diagonal position and take \( \S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \), the swap of the two coordinates. It is just as sparse, but \( \S^2 = \I \), so \( \S^{2k} = \I \ne \O \) and \( \S^{2k+1} = \S \ne \O \) for every \( k \): **no** power vanishes, and the defining clause fails outright. A gentler non-example is \( \diag(0, 1) \), which is singular and has \( 0 \) as an eigenvalue, yet \( \diag(0,1)^k = \diag(0, 1) \ne 0 \); being non-invertible is far from being nilpotent.
 
 **Why this definition.** The clause "for some \( s \)" cannot be replaced by a fixed exponent without losing the class, since on \( \nR[x]_{\le n} \) differentiation needs \( n + 1 \) steps. On the other hand the exponent may always be taken to be \( \dim V \), as the next proposition shows, so the definition is not as open-ended as it looks. The name says "zero power": *nil* (nothing) and *potens* (power).
 
@@ -212,7 +212,7 @@ This is a linear combination of the members of the basis of \( \ker N \) from St
 (b) Each \( C_i \) is \( N \)-invariant of dimension \( k_i \), and writing \( \cB_{C_i} = (N^{k_i-1}\elem{u}_i, \dots, N\elem{u}_i, \elem{u}_i) \) for its chain, \( \mtx{N|_{C_i}}{\cB_{C_i}}{\cB_{C_i}} = \J_{k_i}(0) \) by @lem-jordan-chain-independent (b). The chains together form the basis \( \cB \) of \( V \), so \( V = C_1 + \dots + C_r \). The sum is direct: if \( \elem{c}_1 + \dots + \elem{c}_r = \elem{0} \) with \( \elem{c}_i \in C_i \), then writing each \( \elem{c}_i \) in terms of its own chain turns this into a linear combination of the members of the basis \( \cB \) equal to \( \elem{0} \), so every coefficient is \( 0 \) and every \( \elem{c}_i = \elem{0} \); now apply @thm-direct-sum-k-criteria ((b) \( \imp \) (a)). Finally @thm-direct-sum-invariant-block-diagonal gives that \( \mtx{N}{\cB}{\cB} \) is block diagonal with blocks \( \mtx{N|_{C_i}}{\cB_{C_i}}{\cB_{C_i}} = \J_{k_i}(0) \).
 :::
 
-The theorem says that a nilpotent operator carries no information beyond the list of chain lengths. In matrix terms: **every nilpotent \( \A \in M_n(F) \) is similar to \( \J_{k_1}(0) \oplus \dots \oplus \J_{k_r}(0) \) for some \( k_1 \ge \dots \ge k_r \ge 1 \) summing to \( n \)** (apply the theorem to \( T_{\A} \) and use @thm-similar-iff-same-operator). The index of nilpotency is \( k_1 \), the largest block (it is also the stabilization index of the kernel chain of @thm-kernel-chain-stabilizes, since \( \ker N^{k_1} = V \)): \( \J_{k}(0)^{k} = 0 \) and \( \J_k(0)^{k-1} \ne 0 \), and powers of a block diagonal matrix act blockwise (@thm-block-diagonal-arithmetic (b)). Two questions remain: are the lengths unique, and how do we find them without finding the chains? One computation answers both.
+The theorem says that a nilpotent operator carries no information beyond the list of chain lengths. In matrix terms: **every nilpotent \( \A \in M_n(F) \) is similar to \( \J_{k_1}(0) \oplus \dots \oplus \J_{k_r}(0) \) for some \( k_1 \ge \dots \ge k_r \ge 1 \) summing to \( n \)** (apply the theorem to \( T_{\A} \) and use @thm-similar-iff-same-operator). The index of nilpotency is \( k_1 \), the largest block (it is also the stabilization index of the kernel chain of @thm-kernel-chain-stabilizes, since \( \ker N^{k_1} = V \)): \( \J_{k}(0)^{k} = \O \) and \( \J_k(0)^{k-1} \ne \O \), and powers of a block diagonal matrix act blockwise (@thm-block-diagonal-arithmetic (b)). Two questions remain: are the lengths unique, and how do we find them without finding the chains? One computation answers both.
 
 ## Block sizes from the ranks of the powers
 
@@ -370,7 +370,7 @@ Show that \( \N \) is nilpotent, find its chain lengths, and find a Jordan basis
 ::: {.solution}
 *Nilpotency and ranks.* Multiplying out,
 \[
-\N^2 = \begin{pmatrix} 1 & -1 & 1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ -1 & 1 & -1 & -1 \end{pmatrix}, \qquad \N^3 = 0 ,
+\N^2 = \begin{pmatrix} 1 & -1 & 1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ -1 & 1 & -1 & -1 \end{pmatrix}, \qquad \N^3 = \O ,
 \]
 the last because every row of \( \N^2 \) is a multiple of \( (1, -1, 1, 1) \), while
 \[
@@ -380,7 +380,7 @@ the last because every row of \( \N^2 \) is a multiple of \( (1, -1, 1, 1) \), w
   &= 0 .
 \end{aligned}
 \]
-Since \( \N^2 \ne 0 \), the index is \( 3 \). Rows \( 2 \) and \( 3 \) of \( \N \) are equal and row \( 4 = -\)row \( 1 \), so \( \rank \N = 2 \), and \( \rank \N^2 = 1 \). Thus
+Since \( \N^2 \ne \O \), the index is \( 3 \). Rows \( 2 \) and \( 3 \) of \( \N \) are equal and row \( 4 = -\)row \( 1 \), so \( \rank \N = 2 \), and \( \rank \N^2 = 1 \). Thus
 \[
 r_0 = 4, \quad r_1 = 2, \quad r_2 = 1, \quad r_3 = 0 .
 \]
@@ -515,7 +515,7 @@ Let
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( \M^2 = 0 \) and compute \( \rank \M \).
+1. Show that \( \M^2 = \O \) and compute \( \rank \M \).
 2. Determine the chain lengths of \( \M \).
 3. Find a Jordan basis and an invertible \( \P \) with \( \P^{-1}\M \P \) a direct sum of blocks \( \J_k(0) \). Verify your answer by checking \( \M \P = \P \J \) column by column.
 :::
@@ -601,5 +601,5 @@ Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), and let \( N \in 
 
 (b) In that basis \( \rank N^j = n - j \) for \( 0 \le j \le n \) (@thm-nilpotent-block-sizes-from-ranks (a) with the single length \( k_1 = n \)), so \( \nullity N = 1 \) by @thm-rank-nullity and the index of nilpotency is \( n \). Hence \( m_N = x^n \) by @prp-nilpotent-basic (b), and \( p_N = x^n \) as well; they coincide, which by @cor-minimal-divides-characteristic is the extreme case \( \deg m_N = n \).
 
-(c) For \( \N = \J_2(0) \oplus \J_1(0) \) on \( F^3 \) we have \( \N^2 = 0 \), so \( \N^{n-1} = \N^2 = 0 \) and the hypothesis \( \N^{n-1} \ne 0 \) fails. Accordingly \( \N \) is not similar to \( \J_3(0) \): its rank is \( 1 \), while \( \rank \J_3(0) = 2 \), and similar matrices have equal ranks (@prp-similarity-invariants (a)). Its partition is \( (2, 1) \), not \( (3) \).
+(c) For \( \N = \J_2(0) \oplus \J_1(0) \) on \( F^3 \) we have \( \N^2 = \O \), so \( \N^{n-1} = \N^2 = \O \) and the hypothesis \( \N^{n-1} \ne \O \) fails. Accordingly \( \N \) is not similar to \( \J_3(0) \): its rank is \( 1 \), while \( \rank \J_3(0) = 2 \), and similar matrices have equal ranks (@prp-similarity-invariants (a)). Its partition is \( (2, 1) \), not \( (3) \).
 :::

@@ -286,7 +286,7 @@ with \( \det \P = 2 \ne 0 \) (expand along the second row). The diagonal \( 3, 3
 :::: {#exr-triangularization-b2}
 [B2: Nilpotent matrices are strictly triangular]
 
-Let \( \A \in M_n(\nC) \), \( n \ge 1 \), with \( \A^k = 0 \) for some \( k \ge 1 \). Prove that \( \A \) is similar to a **strictly** upper triangular matrix, that is, an upper triangular matrix with zero diagonal.
+Let \( \A \in M_n(\nC) \), \( n \ge 1 \), with \( \A^k = \O \) for some \( k \ge 1 \). Prove that \( \A \) is similar to a **strictly** upper triangular matrix, that is, an upper triangular matrix with zero diagonal.
 ::::
 
 ::: {.solution}
@@ -335,9 +335,9 @@ Let \( V \) be finite-dimensional with \( \dim V = n \ge 1 \), and let \( T \in 
 
 (b) By @thm-diagonal-of-triangular-form (a), \( p_T = \prod_{i=1}^{n}(x - d_i) \), so \( p_T(T) = S_n \) by @thm-evaluation-homomorphism (b). By (a), \( S_n \) kills \( U_n = V \), so \( p_T(T) = 0 \).
 
-(c) Let \( \A \in M_n(\nC) \). By @cor-complex-triangularizable, \( T_{\A} \) has a basis in which its matrix is upper triangular, and (b) gives \( p_{\A}(T_{\A}) = 0 \), so \( p_{\A}(\A) = 0 \) by @cor-matrix-of-polynomial-of-operator. For \( \A \in M_n(\nR) \), regard \( \A \) as an element of \( M_n(\nC) \). The Leibniz formula gives the same polynomial \( p_{\A} \) with real coefficients, and \( p_{\A}(\A) \) is computed from the same entries by the same sums and products; it is \( 0 \) by the complex case.
+(c) Let \( \A \in M_n(\nC) \). By @cor-complex-triangularizable, \( T_{\A} \) has a basis in which its matrix is upper triangular, and (b) gives \( p_{\A}(T_{\A}) = 0 \), so \( p_{\A}(\A) = \O \) by @cor-matrix-of-polynomial-of-operator. For \( \A \in M_n(\nR) \), regard \( \A \) as an element of \( M_n(\nC) \). The Leibniz formula gives the same polynomial \( p_{\A} \) with real coefficients, and \( p_{\A}(\A) \) is computed from the same entries by the same sums and products; it is \( 0 \) by the complex case.
 
-(d) Over \( \nF_2 \), \( x^2 + x + 1 \) has no root (its values at \( 0 \) and \( 1 \) are both \( 1 \)), so it does not split, and the matrix is not triangularizable over \( \nF_2 \) by @thm-triangularization. To run the argument we would need a larger field containing \( \nF_2 \) in which the polynomial splits, and we have not constructed one. The adjugate proof of @thm-cayley-hamilton needs no such field. (For instance \( \A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \) has this characteristic polynomial, and indeed \( \A^2 + \A + \I = 0 \) over \( \nF_2 \).)
+(d) Over \( \nF_2 \), \( x^2 + x + 1 \) has no root (its values at \( 0 \) and \( 1 \) are both \( 1 \)), so it does not split, and the matrix is not triangularizable over \( \nF_2 \) by @thm-triangularization. To run the argument we would need a larger field containing \( \nF_2 \) in which the polynomial splits, and we have not constructed one. The adjugate proof of @thm-cayley-hamilton needs no such field. (For instance \( \A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \) has this characteristic polynomial, and indeed \( \A^2 + \A + \I = \O \) over \( \nF_2 \).)
 :::
 
 :::: {#exr-triangularization-c2}
@@ -366,13 +366,13 @@ Let \( \A \in M_n(\nR) \), \( n \ge 1 \), regarded also as a complex matrix.
 :::: {#exr-triangularization-c3}
 [C3: Traces of powers detect nilpotency]
 
-Let \( \C \in M_n(\nC) \), \( n \ge 1 \), with \( \tr(\C^k) = 0 \) for \( k = 1, \dots, n \). The goal is to prove that \( \C^n = 0 \).
+Let \( \C \in M_n(\nC) \), \( n \ge 1 \), with \( \tr(\C^k) = 0 \) for \( k = 1, \dots, n \). The goal is to prove that \( \C^n = \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( d_1, \dots, d_n \) be the diagonal entries of a triangular form of \( \C \). Show that \( d_1^k + \dots + d_n^k = 0 \) for \( k = 1, \dots, n \).
 2. Suppose some \( d_i \ne 0 \). Let \( \mu_1, \dots, \mu_r \) (\( r \ge 1 \)) be the distinct non-zero values among the \( d_i \), and let \( m_j \ge 1 \) be the number of indices \( i \) with \( d_i = \mu_j \). Show that \( \sum_{j=1}^{r} m_j\mu_j^k = 0 \) for \( k = 1, \dots, r \).
 3. Show that the \( r \times r \) matrix with \( (k, j) \)-entry \( \mu_j^k \) is invertible, and derive a contradiction from (b).
-4. Conclude that every \( d_i = 0 \), that \( p_{\C} = x^n \), and that \( \C^n = 0 \).
+4. Conclude that every \( d_i = 0 \), that \( p_{\C} = x^n \), and that \( \C^n = \O \).
 5. Show that the statement fails over \( \nF_2 \).
 :::
 
@@ -386,7 +386,7 @@ Let \( \C \in M_n(\nC) \), \( n \ge 1 \), with \( \tr(\C^k) = 0 \) for \( k = 1,
 
 (c) Let \( \M \) be the matrix with \( (k, j) \)-entry \( \mu_j^k \). The Vandermonde matrix \( \V = \V(\mu_1, \dots, \mu_r) \) has \( (j, k) \)-entry \( \mu_j^{k-1} \), so \( \V\tp \) has \( (k, j) \)-entry \( \mu_j^{k-1} \), and multiplying column \( j \) by \( \mu_j \) gives \( \M = \V\tp\diag(\mu_1, \dots, \mu_r) \). Since the \( \mu_j \) are distinct, \( \V \) is invertible (@cor-vandermonde-nonzero), hence so is \( \V\tp \) (@thm-det-transpose); since the \( \mu_j \) are non-zero, the diagonal matrix is invertible. So \( \M \) is invertible. By (b), \( \M(m_1, \dots, m_r) = \cvec{0} \), so \( (m_1, \dots, m_r) = \cvec{0} \) in \( \nC^r \). But each \( m_j \) is a positive integer, which is non-zero in \( \nC \). This contradiction shows that no \( d_i \) is non-zero.
 
-(d) By (c), all \( d_i = 0 \), so \( p_{\C} = x^n \) by @thm-diagonal-of-triangular-form (a). By @thm-cayley-hamilton, \( \C^n = p_{\C}(\C) = 0 \).
+(d) By (c), all \( d_i = 0 \), so \( p_{\C} = x^n \) by @thm-diagonal-of-triangular-form (a). By @thm-cayley-hamilton, \( \C^n = p_{\C}(\C) = \O \).
 
-(e) Over \( \nF_2 \), \( \C = \I_2 \) has \( \tr \C^k = \tr \I_2 = 1 + 1 = 0 \) for every \( k \), but \( \C^k = \I_2 \ne 0 \). The step that fails is (c): the positive integer \( m_1 = 2 \) is \( 0 \) in \( \nF_2 \). Compare @exr-commutators-and-shoda-c2, where in characteristic \( 0 \) the same conclusion was reached for a commutator by a route that avoids eigenvalues.
+(e) Over \( \nF_2 \), \( \C = \I_2 \) has \( \tr \C^k = \tr \I_2 = 1 + 1 = 0 \) for every \( k \), but \( \C^k = \I_2 \ne \O \). The step that fails is (c): the positive integer \( m_1 = 2 \) is \( 0 \) in \( \nF_2 \). Compare @exr-commutators-and-shoda-c2, where in characteristic \( 0 \) the same conclusion was reached for a commutator by a route that avoids eigenvalues.
 :::

@@ -154,7 +154,7 @@ For \( \B \), \( \B\tp\B = \begin{pmatrix} 25 & 0 \\ 0 & 0\end{pmatrix} \), whos
 \[
 \A = \begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix}, \qquad \B = \begin{pmatrix} 0 & 0 \\ 1 & 1\end{pmatrix} .
 \]
-Then \( \A\B = 0 \), so \( \lvert\A\B\rvert = 0 \), while \( \lvert\A\rvert = \A \) and \( \lvert\B\rvert = \tfrac1{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \), giving
+Then \( \A\B = \O \), so \( \lvert\A\B\rvert = \O \), while \( \lvert\A\rvert = \A \) and \( \lvert\B\rvert = \tfrac1{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix} \), giving
 \[
 \lvert\A\rvert\lvert\B\rvert = \tfrac1{\sqrt2}\begin{pmatrix} 1 & 1 \\ 0 & 0\end{pmatrix} \ne 0 .
 \]
@@ -415,7 +415,7 @@ Let \( \A, \B \in M_n(F) \) with \( \A \succeq 0 \) and \( \B \succeq 0 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \tr(\A\B) = \tr(\A^{1/2}\B\A^{1/2}) \), and deduce that \( \tr(\A\B) \ge 0 \).
-2. Prove that \( \tr(\A\B) = 0 \) if and only if \( \A\B = 0 \).
+2. Prove that \( \tr(\A\B) = 0 \) if and only if \( \A\B = \O \).
 :::
 
 *Hint for (b): a positive semidefinite matrix of trace \( 0 \) is \( 0 \).*
@@ -430,11 +430,11 @@ Now \( \A^{1/2}\B\A^{1/2} = (\A^{1/2})^{*}\B\A^{1/2} \succeq 0 \) by @prp-congru
 
 (b) \( (\impby) \) is clear. \( (\imp) \) Suppose \( \tr(\A\B) = 0 \). By (a), \( \C \coloneqq \A^{1/2}\B\A^{1/2} \succeq 0 \) and \( \tr \C = 0 \), so \( \C = 0 \) by @exr-positive-definite-matrices-c1 (b). Put \( \M = \B^{1/2}\A^{1/2} \). Then
 \[
-\M^{*}\M = \A^{1/2}\B^{1/2}\B^{1/2}\A^{1/2} = \A^{1/2}\B\A^{1/2} = \C = 0 ,
+\M^{*}\M = \A^{1/2}\B^{1/2}\B^{1/2}\A^{1/2} = \A^{1/2}\B\A^{1/2} = \C = \O ,
 \]
-so \( \M = 0 \) by @lem-kernel-normal-equations (its null space is all of \( F^n \), hence so is \( \nul \M \)). Therefore
+so \( \M = \O \) by @lem-kernel-normal-equations (its null space is all of \( F^n \), hence so is \( \nul \M \)). Therefore
 \[
-\A\B = \A^{1/2}(\A^{1/2}\B^{1/2})\B^{1/2} = \A^{1/2}\M^{*}\B^{1/2} = 0 .
+\A\B = \A^{1/2}(\A^{1/2}\B^{1/2})\B^{1/2} = \A^{1/2}\M^{*}\B^{1/2} = \O .
 \]
 :::
 

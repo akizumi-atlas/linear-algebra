@@ -19,7 +19,7 @@ with all entries below the diagonal equal to \( 0 \). In particular the value \(
 :::
 
 ::: {.proof}
-Write \( \J = \J_k(\lambda) = \lambda \I_k + \M \) with \( \M = \J_k(0) \) (@def-jordan-block). Reading off the columns of \( \M \), we have \( \M\cvec{e}_1 = \cvec{0} \) and \( \M\cvec{e}_r = \cvec{e}_{r-1} \) for \( r \ge 2 \), so by induction \( \M^{j}\cvec{e}_r = \cvec{e}_{r-j} \) when \( r > j \) and \( \M^{j}\cvec{e}_r = \cvec{0} \) when \( r \le j \). Hence, for \( 0 \le j \le k-1 \), the matrix \( \M^{j} \) has \( 1 \) in each position \( (r, r+j) \) and \( 0 \) elsewhere, and \( \M^{k} = 0 \). Let \( d = \deg p \). By @thm-polynomial-taylor (b), applied with \( c = \lambda \) and \( n = d \),
+Write \( \J = \J_k(\lambda) = \lambda \I_k + \M \) with \( \M = \J_k(0) \) (@def-jordan-block). Reading off the columns of \( \M \), we have \( \M\cvec{e}_1 = \cvec{0} \) and \( \M\cvec{e}_r = \cvec{e}_{r-1} \) for \( r \ge 2 \), so by induction \( \M^{j}\cvec{e}_r = \cvec{e}_{r-j} \) when \( r > j \) and \( \M^{j}\cvec{e}_r = \cvec{0} \) when \( r \le j \). Hence, for \( 0 \le j \le k-1 \), the matrix \( \M^{j} \) has \( 1 \) in each position \( (r, r+j) \) and \( 0 \) elsewhere, and \( \M^{k} = \O \). Let \( d = \deg p \). By @thm-polynomial-taylor (b), applied with \( c = \lambda \) and \( n = d \),
 \[
 p(x) = \sum_{j=0}^{d} \frac{p^{(j)}(\lambda)}{j!}\,(x - \lambda)^{j} .
 \]
@@ -27,7 +27,7 @@ Substituting \( \J \) for \( x \) — legitimate because evaluation at \( \J \) 
 \[
 p(\J) = \sum_{j=0}^{d} \frac{p^{(j)}(\lambda)}{j!}\,\M^{j} = \sum_{j=0}^{\min(d,\,k-1)} \frac{p^{(j)}(\lambda)}{j!}\,\M^{j},
 \]
-since \( \M^{j} = 0 \) for \( j \ge k \). Each \( \M^{j} \) contributes its coefficient to every position \( (r, r+j) \) and to no other position, which is the claim.
+since \( \M^{j} = \O \) for \( j \ge k \). Each \( \M^{j} \) contributes its coefficient to every position \( (r, r+j) \) and to no other position, which is the claim.
 :::
 
 For \( p = x^{m} \) this reads \( p^{(j)}(\lambda)/j! = \binom{m}{j}\lambda^{m-j} \), so
@@ -100,7 +100,7 @@ exactly as in @exm-hermite-via-crt (a) for \( s_l = 2 \): the remainder of \( g 
 
 The moduli \( (x - \mu_1)^{s_1}, \dots, (x-\mu_d)^{s_d} \) are pairwise coprime: for \( l \ne l' \), any common divisor divides both, and a monic common divisor would be a power of \( x - \mu_l \) and a power of \( x - \mu_{l'} \) with \( \mu_l \ne \mu_{l'} \), hence \( 1 \) (@lem-monic-divisors, @thm-unique-factorization-polynomials). Their product is \( m_{\A} \). So @thm-crt-polynomials (c) provides exactly one \( p \) with \( \deg p < \deg m_{\A} \) and \( p \equiv r_l \pmod{(x-\mu_l)^{s_l}} \) for every \( l \), which by the displayed equivalence is (a).
 
-(b) Let \( q \) satisfy the same equations. By the equivalence again, \( q \equiv r_l \equiv p \pmod{(x-\mu_l)^{s_l}} \) for every \( l \), so @thm-crt-polynomials (b) gives \( m_{\A} \mid q - p \). Writing \( q - p = m_{\A}h \) and evaluating at \( \A \), \( q(\A) - p(\A) = m_{\A}(\A)h(\A) = 0 \) since \( m_{\A}(\A) = 0 \) (@def-minimal-polynomial). Hence \( q(\A) = p(\A) \).
+(b) Let \( q \) satisfy the same equations. By the equivalence again, \( q \equiv r_l \equiv p \pmod{(x-\mu_l)^{s_l}} \) for every \( l \), so @thm-crt-polynomials (b) gives \( m_{\A} \mid q - p \). Writing \( q - p = m_{\A}h \) and evaluating at \( \A \), \( q(\A) - p(\A) = m_{\A}(\A)h(\A) = \O \) since \( m_{\A}(\A) = \O \) (@def-minimal-polynomial). Hence \( q(\A) = p(\A) \).
 
 (c) Let \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_m}(\lambda_m) \) be any Jordan form of \( \A \) and \( \A = \P \J \P^{-1} \). Fix \( i \) and let \( l \) be the index with \( \lambda_i = \mu_l \). By @cor-jordan-invariants (c), \( k_i \le s_l \), so @lem-polynomial-of-jordan-block and the equations in (a) give
 \[
@@ -270,7 +270,7 @@ where the last step moves the constant matrix \( \A \) outside the limit: each e
 
 (c) Put \( \H(t) = e^{t\A}e^{-t\A} \) for \( t \in \nR \). Each entry of \( \H \) is a finite sum of products of differentiable functions, so by (A3) and (b),
 \[
-\H'(t) = \bigl(\A e^{t\A}\bigr)e^{-t\A} + e^{t\A}\bigl(-\A e^{-t\A}\bigr) = \A e^{t\A}e^{-t\A} - \A e^{t\A}e^{-t\A} = 0 ,
+\H'(t) = \bigl(\A e^{t\A}\bigr)e^{-t\A} + e^{t\A}\bigl(-\A e^{-t\A}\bigr) = \A e^{t\A}e^{-t\A} - \A e^{t\A}e^{-t\A} = \O ,
 \]
 where the second equality uses \( e^{t\A}\A = \A e^{t\A} \) from (b). By (A4) every entry of \( \H \) is constant, so \( \H(t) = \H(0) = e^{0}e^{0} = \I \) for all \( t \). At \( t = 1 \), \( e^{\A}e^{-\A} = \I \), and @thm-one-sided-inverse finishes it.
 
@@ -284,7 +284,7 @@ Differentiating entrywise with the product rule (A3) and (b),
 \]
 In the third term replace \( e^{t\A}\B \) by \( \B e^{t\A} \); in the first, use \( (\A+\B)e^{-t(\A+\B)} = e^{-t(\A+\B)}(\A+\B) \) from (b). The three terms become
 \[
-e^{-t(\A+\B)}\bigl(-(\A+\B) + \A + \B\bigr)e^{t\A}e^{t\B} = 0 .
+e^{-t(\A+\B)}\bigl(-(\A+\B) + \A + \B\bigr)e^{t\A}e^{t\B} = \O .
 \]
 By (A4), \( \G \) is constant, so \( \G(t) = \G(0) = \I \). Multiplying on the left by \( e^{t(\A+\B)} \) and using (c), \( e^{t\A}e^{t\B} = e^{t(\A+\B)} \); put \( t = 1 \).
 
@@ -318,7 +318,7 @@ In particular, for a diagonal \( \D = \diag(d_1, \dots, d_n) \), \( e^{t\D} = \d
 :::
 
 ::: {.proof}
-Write \( t\J_k(\lambda) = (t\lambda)\I_k + t\M \) with \( \M = \J_k(0) \). The two summands commute, since \( \I_k \) commutes with everything, so @thm-exponential-properties (d) gives \( e^{t\J_k(\lambda)} = e^{(t\lambda)\I_k}e^{t\M} \). For the first factor, \( \bigl((t\lambda)\I_k\bigr)^{m} = (t\lambda)^{m}\I_k \), so the partial sums are \( \bigl(\sum_{m \le \M}(t\lambda)^{m}/m!\bigr)\I_k \) and \( e^{(t\lambda)\I_k} = e^{\lambda t}\I_k \) by (A1). For the second, \( \M^{j} = 0 \) for \( j \ge k \), so the series terminates:
+Write \( t\J_k(\lambda) = (t\lambda)\I_k + t\M \) with \( \M = \J_k(0) \). The two summands commute, since \( \I_k \) commutes with everything, so @thm-exponential-properties (d) gives \( e^{t\J_k(\lambda)} = e^{(t\lambda)\I_k}e^{t\M} \). For the first factor, \( \bigl((t\lambda)\I_k\bigr)^{m} = (t\lambda)^{m}\I_k \), so the partial sums are \( \bigl(\sum_{m \le \M}(t\lambda)^{m}/m!\bigr)\I_k \) and \( e^{(t\lambda)\I_k} = e^{\lambda t}\I_k \) by (A1). For the second, \( \M^{j} = \O \) for \( j \ge k \), so the series terminates:
 \[
 e^{t\M} = \sum_{j=0}^{k-1}\frac{t^{j}}{j!}\M^{j},
 \]
@@ -403,7 +403,7 @@ The solution spirals outwards: rotation at angular speed \( 2 \), growth at rate
 
 *Check.* \( \cvec{x}'(t) = e^{t}(\cos 2t - 2\sin 2t,\ \sin 2t + 2\cos 2t) \), and \( \A\cvec{x}(t) = e^{t}(\cos 2t - 2\sin 2t,\ 2\cos 2t + \sin 2t) \). They agree, and \( \cvec{x}(0) = (1,0) \).
 
-(b) \( \A = \J_2(2) \) is its own Jordan form. Writing \( \A = 2\I + \M \) with \( \M = \begin{pmatrix} 0&1\\0&0\end{pmatrix} \), the two summands commute and \( \M^2 = 0 \), so @cor-exponential-of-jordan-block with \( k = 2 \) gives
+(b) \( \A = \J_2(2) \) is its own Jordan form. Writing \( \A = 2\I + \M \) with \( \M = \begin{pmatrix} 0&1\\0&0\end{pmatrix} \), the two summands commute and \( \M^2 = \O \), so @cor-exponential-of-jordan-block with \( k = 2 \) gives
 \[
 e^{t\A} = e^{2t}\bigl(\I + t\M\bigr) = e^{2t}\begin{pmatrix} 1 & t \\ 0 & 1\end{pmatrix}.
 \]
@@ -503,7 +503,7 @@ e^{t\A} = \P\diag(e^{4t}, e^{-2t})\P^{-1} = \tfrac12\begin{pmatrix} e^{4t} + e^{
 e^{t\A} = e^{5t}(\I + t\M) = e^{5t}\begin{pmatrix} 1 & t \\ 0 & 1\end{pmatrix}.
 \]
 
-(c) By @cor-exponential-of-jordan-block with \( k = 3 \) and \( \lambda = 3 \), or directly from \( \A = 3\I + \M \) with \( \M = \J_3(0) \) and \( \M^3 = 0 \), giving \( e^{t\A} = e^{3t}\bigl(\I + t\M + \tfrac{t^2}{2}\M^2\bigr) \):
+(c) By @cor-exponential-of-jordan-block with \( k = 3 \) and \( \lambda = 3 \), or directly from \( \A = 3\I + \M \) with \( \M = \J_3(0) \) and \( \M^3 = \O \), giving \( e^{t\A} = e^{3t}\bigl(\I + t\M + \tfrac{t^2}{2}\M^2\bigr) \):
 \[
 e^{t\A} = e^{3t}\begin{pmatrix} 1 & t & \tfrac{t^2}{2} \\ 0 & 1 & t \\ 0 & 0 & 1\end{pmatrix}.
 \]
@@ -559,13 +559,13 @@ f(\A) = \P\diag(1, \sqrt3)\P^{-1} = \tfrac12\begin{pmatrix} 1 + \sqrt3 & -1 + \s
 \]
 Squaring, the diagonal entry is \( \tfrac14\bigl[(1+\sqrt3)^2 + (\sqrt3 - 1)^2\bigr] = \tfrac14(4 + 2\sqrt3 + 4 - 2\sqrt3) = 2 \), and the off-diagonal entry is \( \tfrac14\cdot 2(1+\sqrt3)(\sqrt3-1) = \tfrac12(3 - 1) = 1 \). So \( f(\A)^2 = \A \).
 
-(b) Here \( m_{\B} = (x-1)^2 \), since \( (\B - \I)^2 = 0 \ne \B - \I \), so by @thm-matrix-function-hermite the answer is \( p(\B) \) for the polynomial of degree \( < 2 \) with \( p(1) = f(1) = 0 \) and \( p'(1) = f'(1) = 1 \), namely \( p = x - 1 \). Hence
+(b) Here \( m_{\B} = (x-1)^2 \), since \( (\B - \I)^2 = \O \ne \B - \I \), so by @thm-matrix-function-hermite the answer is \( p(\B) \) for the polynomial of degree \( < 2 \) with \( p(1) = f(1) = 0 \) and \( p'(1) = f'(1) = 1 \), namely \( p = x - 1 \). Hence
 \[
 f(\B) = \B - \I = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}.
 \]
 Its square is \( 0 \), so \( e^{f(\B)} = \I + f(\B) = \begin{pmatrix} 1 & 2 \\ 0 & 1\end{pmatrix} = \B \). The Jordan route gives the same thing: with \( \Q = \diag(2, 1) \) we get \( \Q^{-1}\B \Q = \J_2(1) \), and \( f(\J_2(1)) = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \), so \( f(\B) = \Q f(\J_2(1))\Q^{-1} = \begin{pmatrix} 0 & 2 \\ 0 & 0\end{pmatrix} \).
 
-(c) The matrix is \( \J_2(0) \), with the single eigenvalue \( 0 \) and a block of size \( 2 \). @def-matrix-function-jordan needs \( f \) and \( f' \) at \( 0 \), and \( f(x) = \sqrt x \) is not differentiable at \( 0 \) — the entry \( f'(0) \) does not exist. In fact \( \J_2(0) \) has no square root at all: if \( \X^2 = \J_2(0) \), then \( \X^4 = \J_2(0)^2 = 0 \), so \( \X \) is nilpotent, so \( \X^2 = 0 \) by @prp-nilpotent-basic (a) with \( n = 2 \), contradicting \( \X^2 = \J_2(0) \ne 0 \).
+(c) The matrix is \( \J_2(0) \), with the single eigenvalue \( 0 \) and a block of size \( 2 \). @def-matrix-function-jordan needs \( f \) and \( f' \) at \( 0 \), and \( f(x) = \sqrt x \) is not differentiable at \( 0 \) — the entry \( f'(0) \) does not exist. In fact \( \J_2(0) \) has no square root at all: if \( \X^2 = \J_2(0) \), then \( \X^4 = \J_2(0)^2 = \O \), so \( \X \) is nilpotent, so \( \X^2 = \O \) by @prp-nilpotent-basic (a) with \( n = 2 \), contradicting \( \X^2 = \J_2(0) \ne \O \).
 :::
 
 ### C. Going deeper
@@ -584,7 +584,7 @@ Let \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \) and \( \B = \begin{pm
 ::::
 
 ::: {.solution}
-(a) \( \A^2 = \B^2 = 0 \), so \( e^{\A} = \I + \A = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix} \) and \( e^{\B} = \I + \B = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix} \). Then
+(a) \( \A^2 = \B^2 = \O \), so \( e^{\A} = \I + \A = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix} \) and \( e^{\B} = \I + \B = \begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix} \). Then
 \[
 e^{\A}e^{\B} = \begin{pmatrix} 2 & 1 \\ 1 & 1\end{pmatrix}, \qquad e^{\B}e^{\A} = \begin{pmatrix} 1 & 1 \\ 1 & 2\end{pmatrix}.
 \]

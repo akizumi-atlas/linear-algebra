@@ -532,11 +532,11 @@ Consider lights out on a \( 2 \times 2 \) grid, where pressing a light toggles i
 \[
 \A = \begin{pmatrix} 1 & 1 & 1 & 0 \\ 1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 1 \end{pmatrix}.
 \]
-2. Let \( \J \) be the \( 4 \times 4 \) all-ones matrix and \( \Q \) the permutation matrix exchanging \( 1 \leftrightarrow 4 \) and \( 2 \leftrightarrow 3 \), which has \( 1 \)'s on the anti-diagonal. Then \( \A = \J - \Q = \J + \Q \) over \( \nF_2 \). Every entry of \( \J^2 \) is \( 1 + 1 + 1 + 1 = 0 \), so \( \J^2 = 0 \). Each row and each column of \( \Q \) has a single \( 1 \), so \( \J\Q = \J \) and \( \Q\J = \J \). And \( \Q = \P_\sigma \) for \( \sigma = (1\ 4)(2\ 3) \), with \( \sigma \circ \sigma = \id \), so \( \Q^2 = \P_{\id} = \I \) by @lem-permutation-matrices (a). By @thm-matrix-multiplication-properties,
+2. Let \( \J \) be the \( 4 \times 4 \) all-ones matrix and \( \Q \) the permutation matrix exchanging \( 1 \leftrightarrow 4 \) and \( 2 \leftrightarrow 3 \), which has \( 1 \)'s on the anti-diagonal. Then \( \A = \J - \Q = \J + \Q \) over \( \nF_2 \). Every entry of \( \J^2 \) is \( 1 + 1 + 1 + 1 = 0 \), so \( \J^2 = \O \). Each row and each column of \( \Q \) has a single \( 1 \), so \( \J\Q = \J \) and \( \Q\J = \J \). And \( \Q = \P_\sigma \) for \( \sigma = (1\ 4)(2\ 3) \), with \( \sigma \circ \sigma = \id \), so \( \Q^2 = \P_{\id} = \I \) by @lem-permutation-matrices (a). By @thm-matrix-multiplication-properties,
 \[
-\A^2 = \J^2 + \J\Q + \Q\J + \Q^2 = 0 + \J + \J + \I = \I,
+\A^2 = \J^2 + \J\Q + \Q\J + \Q^2 = \O + \J + \J + \I = \I,
 \]
-because \( \J + \J = 2\J = 0 \) over \( \nF_2 \).
+because \( \J + \J = 2\J = \O \) over \( \nF_2 \).
 3. By (b), \( \A \) is invertible with \( \A^{-1} = \A \). By @thm-inverse-matrix-properties (7), \( \A\cvec{x} = \cvec{b} \) has exactly one solution \( \cvec{x} = \A\cvec{b} \) for every \( \cvec{b} \in \nF_2^4 \). For \( \cvec{b} = \cvec{e}_1 \), \( \cvec{x} = \A\cvec{e}_1 = (1, 1, 1, 0) \): press lights \( 1, 2, 3 \). Check: light 1 is toggled by presses 1, 2, 3, three times, so it goes off; light 2 by presses 1 and 2; light 3 by presses 1 and 3; light 4 by presses 2 and 3; each of these is toggled twice and stays off.
 :::
 :::

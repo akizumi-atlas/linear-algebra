@@ -41,10 +41,10 @@ Let \( \A \in M_{m \times n}(F) \) be non-zero. Then \( \rank \A \) is the **sma
 :::
 
 ::: {.proof}
-Let \( r = \rank \A \); then \( r \ge 1 \) since \( \A \ne 0 \). By @thm-column-row-factorization, a factorization with \( s = r \) exists. Conversely, suppose \( \A = \B\D \) with \( \B \in M_{m \times s}(F) \). By @thm-rank-product-inequality, \( r = \rank(\B\D) \le \rank \B \), and \( \rank \B \le s \) because \( \col(\B) \) is spanned by \( s \) columns (@thm-size-bounds). Hence \( r \le s \).
+Let \( r = \rank \A \); then \( r \ge 1 \) since \( \A \ne \O \). By @thm-column-row-factorization, a factorization with \( s = r \) exists. Conversely, suppose \( \A = \B\D \) with \( \B \in M_{m \times s}(F) \). By @thm-rank-product-inequality, \( r = \rank(\B\D) \le \rank \B \), and \( \rank \B \le s \) because \( \col(\B) \) is spanned by \( s \) columns (@thm-size-bounds). Hence \( r \le s \).
 :::
 
-This gives a second view of "row rank equals column rank". Let \( \A \ne 0 \), and let \( \B \) be the matrix whose \( s = \dim \col(\A) \) columns form a basis of \( \col(\A) \). Each column \( \cvec{a}_j \) of \( \A \) is \( \B\cvec{d}_j \) for its coordinate column \( \cvec{d}_j \) (@thm-matrix-times-vector-columns), so \( \A = \B\D \) with \( \D = \begin{pmatrix} \cvec{d}_1 & \cdots & \cvec{d}_n \end{pmatrix} \). Then every row of \( \A \) is a row of \( \B \) times \( \D \), a combination of the \( s \) rows of \( \D \) (@thm-three-views-of-product (3) and the row form of @thm-matrix-times-vector-columns), so \( \dim \row(\A) \le s = \dim \col(\A) \). Applying the same argument to \( \A\tp \) gives the reverse inequality. In the language of maps, the factorization says that \( \cvec{x} \mapsto \A\cvec{x} \) can be done in two steps, \( F^n \to F^r \to F^m \): first a surjection onto a space of dimension \( r \), then an injection.
+This gives a second view of "row rank equals column rank". Let \( \A \ne \O \), and let \( \B \) be the matrix whose \( s = \dim \col(\A) \) columns form a basis of \( \col(\A) \). Each column \( \cvec{a}_j \) of \( \A \) is \( \B\cvec{d}_j \) for its coordinate column \( \cvec{d}_j \) (@thm-matrix-times-vector-columns), so \( \A = \B\D \) with \( \D = \begin{pmatrix} \cvec{d}_1 & \cdots & \cvec{d}_n \end{pmatrix} \). Then every row of \( \A \) is a row of \( \B \) times \( \D \), a combination of the \( s \) rows of \( \D \) (@thm-three-views-of-product (3) and the row form of @thm-matrix-times-vector-columns), so \( \dim \row(\A) \le s = \dim \col(\A) \). Applying the same argument to \( \A\tp \) gives the reverse inequality. In the language of maps, the factorization says that \( \cvec{x} \mapsto \A\cvec{x} \) can be done in two steps, \( F^n \to F^r \to F^m \): first a surjection onto a space of dimension \( r \), then an injection.
 
 ::: {#exm-column-row-factorization}
 [A column–row factorization]
@@ -90,9 +90,9 @@ In words: we may multiply on the left by **any** invertible matrix and on the ri
 - **Row equivalence.** If \( \B \) is obtained from \( \A \) by row operations, then \( \B = \E\A \) with \( \E \) invertible (@thm-row-equivalent-iff-invertible-multiple), so \( \A \) and \( \B \) are equivalent with \( \Q = \E \) and \( \P = \I_n \). Column operations correspond to multiplying on the right, and they are allowed too.
 - **Similarity.** If \( \B = \P^{-1}\A\P \), then \( \A \) and \( \B \) are equivalent, with \( \Q = \P^{-1} \).
 - **The identity and a swap.** \( \I_2 \) and \( S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) are equivalent, since \( S = S\I_2\I_2 \). They are not similar, because \( \I_2 \) is similar only to itself.
-- **Degenerate case.** The zero matrix \( 0_{m \times n} \) is equivalent only to itself, since \( \Q0\P = 0 \). It is the matrix of the zero map in every pair of bases.
+- **Degenerate case.** The zero matrix \( 0_{m \times n} \) is equivalent only to itself, since \( \Q0\P = \O \). It is the matrix of the zero map in every pair of bases.
 
-**Non-example by minimal change.** Keep \( \B = \Q\A\P \) but drop the requirement that \( \Q \) be invertible. Then every matrix could be sent to the zero matrix with \( \Q = 0 \), and the relation would not even be symmetric: \( 0 = 0 \cdot \I_2 \cdot \I_2 \), but \( \I_2 \ne \Q0\P \) for any \( \Q, \P \). The clause "invertible" is what makes \( \Q\A\P \) a change of basis rather than an arbitrary composition.
+**Non-example by minimal change.** Keep \( \B = \Q\A\P \) but drop the requirement that \( \Q \) be invertible. Then every matrix could be sent to the zero matrix with \( \Q = \O \), and the relation would not even be symmetric: \( \O = \O \cdot \I_2 \cdot \I_2 \), but \( \I_2 \ne \Q0\P \) for any \( \Q, \P \). The clause "invertible" is what makes \( \Q\A\P \) a change of basis rather than an arbitrary composition.
 
 ::: {.warning}
 **Equivalent is much weaker than similar.** The matrices \( \I_2 \) and \( J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) are equivalent, since \( J = J\I_2\I_2 \) and \( J \) is invertible, but they are not similar (see the warning in the previous section). For square matrices, "equivalent" allows a different change of basis on each side, and that freedom destroys almost all the structure an operator has.
@@ -102,7 +102,7 @@ How much structure survives? The rank does, since multiplying by invertible matr
 
 For \( 0 \le r \le \min(m, n) \), let \( \N_r \in M_{m \times n}(F) \) be the block matrix
 \[
-\N_r \coloneqq \begin{pmatrix} \I_r & 0 \\ 0 & 0 \end{pmatrix},
+\N_r \coloneqq \begin{pmatrix} \I_r & \O \\ \O & \O \end{pmatrix},
 \]
 with \( 1 \) in positions \( (1, 1), \dots, (r, r) \) and \( 0 \) everywhere else. Its first \( r \) columns are \( \cvec{e}_1, \dots, \cvec{e}_r \in F^m \), and its remaining columns are zero.
 
@@ -220,14 +220,14 @@ Let \( S' = S|_{\im T} \), so that \( \im S' = \im(ST) \) as in the proof of @th
 where the inequality is @thm-subspace-dimension. Rearranging gives the claim. For matrices, apply it to \( S\cvec{y} = \A\cvec{y} \) on \( W = F^n \) and \( T\cvec{x} = \B\cvec{x} \) on \( V = F^p \): the matrix of \( ST \) in standard bases is \( \A\B \) by @thm-matrix-of-composition, and ranks of maps and matrices agree by @thm-rank-map-equals-rank-matrix.
 :::
 
-If you worked @exr-rank-nullity-c1, you have seen this proof already; we record the result here as a theorem so that later arguments can cite it. A typical use: if \( \A\B = 0 \) with \( \A \in M_{m \times n}(F) \) and \( \B \in M_{n \times p}(F) \), then \( 0 \ge \rank \A + \rank \B - n \), that is,
+If you worked @exr-rank-nullity-c1, you have seen this proof already; we record the result here as a theorem so that later arguments can cite it. A typical use: if \( \A\B = \O \) with \( \A \in M_{m \times n}(F) \) and \( \B \in M_{n \times p}(F) \), then \( 0 \ge \rank \A + \rank \B - n \), that is,
 \[
 \rank \A + \rank \B \le n .
 \]
-For instance, there are no \( \A, \B \in M_3(\nR) \) of rank \( 2 \) with \( \A\B = 0 \).
+For instance, there are no \( \A, \B \in M_3(\nR) \) of rank \( 2 \) with \( \A\B = \O \).
 
 ::: {.warning}
-**The rank of a product depends on the order of the factors.** For \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), \( \A\B = \B \) has rank \( 1 \) but \( \B\A = 0 \) has rank \( 0 \). @thm-rank-product-inequality and Sylvester's inequality bound \( \rank(\A\B) \) from both sides; they do not determine it, and they say nothing that would make \( \rank(\A\B) = \rank(\B\A) \).
+**The rank of a product depends on the order of the factors.** For \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), \( \A\B = \B \) has rank \( 1 \) but \( \B\A = \O \) has rank \( 0 \). @thm-rank-product-inequality and Sylvester's inequality bound \( \rank(\A\B) \) from both sides; they do not determine it, and they say nothing that would make \( \rank(\A\B) = \rank(\B\A) \).
 :::
 
 ## Exercises
@@ -250,7 +250,7 @@ For instance, there are no \( \A, \B \in M_3(\nR) \) of rank \( 2 \) with \( \A\
 ::: {.solution}
 (a) There are invertible \( \Q \in M_m(F) \) and \( \P \in M_n(F) \) with \( \B = \Q\A\P \) (@def-equivalent-matrices).
 
-(b) If \( r = \rank \A \), there are invertible \( \Q, \P \) with \( \Q\A\P = \begin{pmatrix} \I_r & 0 \\ 0 & 0 \end{pmatrix} \); and two \( m \times n \) matrices are equivalent if and only if they have the same rank (@thm-rank-normal-form).
+(b) If \( r = \rank \A \), there are invertible \( \Q, \P \) with \( \Q\A\P = \begin{pmatrix} \I_r & \O \\ \O & \O \end{pmatrix} \); and two \( m \times n \) matrices are equivalent if and only if they have the same rank (@thm-rank-normal-form).
 
 (c) False. \( \I_2 \) and \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) both have rank \( 2 \), so they are equivalent, but \( \I_2 \) is similar only to itself.
 
@@ -292,7 +292,7 @@ Let \( \A = \begin{pmatrix} 1 & -1 & 2 \\ -2 & 2 & -4 \end{pmatrix} \in M_{2 \ti
 :::
 
 ::: {.solution}
-Row 2 is \( -2 \) times row 1, and \( \A \ne 0 \), so \( \rank \A = 1 \). The null space is \( \{ x_1 - x_2 + 2x_3 = 0 \} \); setting the free variables \( x_2, x_3 \) to \( (1, 0) \) and \( (0, 1) \) gives the basis \( \cvec{u}_2 = (1, 1, 0) \), \( \cvec{u}_3 = (-2, 0, 1) \). Extend with \( \cvec{u}_1 = \cvec{e}_1 \): in \( a\cvec{e}_1 + b\cvec{u}_2 + c\cvec{u}_3 = (a + b - 2c, b, c) = \cvec{0} \), the last two entries give \( b = c = 0 \) and then \( a = 0 \), so \( \cB = (\cvec{e}_1, \cvec{u}_2, \cvec{u}_3) \) is a basis of \( \nR^3 \). Its first image is \( \cvec{w}_1 = \A\cvec{e}_1 = (1, -2) \), which we extend to the basis \( \cC = ((1, -2), \cvec{e}_2) \) of \( \nR^2 \) (independent, since \( a(1, -2) + b(0, 1) = (a, -2a + b) = \cvec{0} \) forces \( a = b = 0 \)). Then
+Row 2 is \( -2 \) times row 1, and \( \A \ne \O \), so \( \rank \A = 1 \). The null space is \( \{ x_1 - x_2 + 2x_3 = 0 \} \); setting the free variables \( x_2, x_3 \) to \( (1, 0) \) and \( (0, 1) \) gives the basis \( \cvec{u}_2 = (1, 1, 0) \), \( \cvec{u}_3 = (-2, 0, 1) \). Extend with \( \cvec{u}_1 = \cvec{e}_1 \): in \( a\cvec{e}_1 + b\cvec{u}_2 + c\cvec{u}_3 = (a + b - 2c, b, c) = \cvec{0} \), the last two entries give \( b = c = 0 \) and then \( a = 0 \), so \( \cB = (\cvec{e}_1, \cvec{u}_2, \cvec{u}_3) \) is a basis of \( \nR^3 \). Its first image is \( \cvec{w}_1 = \A\cvec{e}_1 = (1, -2) \), which we extend to the basis \( \cC = ((1, -2), \cvec{e}_2) \) of \( \nR^2 \) (independent, since \( a(1, -2) + b(0, 1) = (a, -2a + b) = \cvec{0} \) forces \( a = b = 0 \)). Then
 \[
 \P = \begin{pmatrix} 1 & 1 & -2 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad \Q = \begin{pmatrix} 1 & 0 \\ -2 & 1 \end{pmatrix}^{-1} = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}.
 \]

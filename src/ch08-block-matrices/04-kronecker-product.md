@@ -260,7 +260,7 @@ for an unknown \( \X \in M_{m \times n}(F) \). Applying \( \vecop \), which is l
 \[
 \big(\I_n \otimes \A + \B\tp \otimes \I_m\big)\,\vecop \X = \vecop \C .
 \]
-So the Sylvester equation has **exactly one** solution for every \( \C \) if and only if the \( mn \times mn \) matrix \( \I_n \otimes \A + \B\tp \otimes \I_m \) is invertible (@thm-invertible-tfae, transported through the isomorphism \( \vecop \)). The equation \( \A \X = \X \A \) of the opening, which describes the matrices commuting with \( \A \), is the case \( \B = -\A \), \( \C = 0 \): its solutions form the null space of \( \I_m \otimes \A - \A\tp \otimes \I_m \).
+So the Sylvester equation has **exactly one** solution for every \( \C \) if and only if the \( mn \times mn \) matrix \( \I_n \otimes \A + \B\tp \otimes \I_m \) is invertible (@thm-invertible-tfae, transported through the isomorphism \( \vecop \)). The equation \( \A \X = \X \A \) of the opening, which describes the matrices commuting with \( \A \), is the case \( \B = -\A \), \( \C = \O \): its solutions form the null space of \( \I_m \otimes \A - \A\tp \otimes \I_m \).
 
 ::: {#exm-sylvester-equation-vec}
 [A Sylvester Equation as a Linear System]
@@ -290,7 +290,7 @@ The coefficient matrix is upper triangular with non-zero diagonal entries \( 2, 
 In this example the coefficient matrix came out triangular, with diagonal entries \( a_{ii} + b_{jj} \). That is no accident when \( \A \) is upper triangular and \( \B \) lower triangular, as @exr-kronecker-product-c2 below shows. In general, whether \( \I_n \otimes \A + \B\tp \otimes \I_m \) is invertible depends on the eigenvalues of \( \A \) and \( \B \): over \( \nC \), the equation \( \A \X - \X \B = \C \) is uniquely solvable for every \( \C \) exactly when \( \A \) and \( \B \) have no common eigenvalue. That criterion needs eigenvalues and is proved in Chapter 12, and its quantitative form appears in Chapter 20.
 
 ::: {.warning}
-**Keep the order and the transpose in \( \vecop(\A \X \B) = (\B\tp \otimes \A)\vecop \X \).** Both \( \A \otimes \B\tp \) and \( \B \otimes \A \) look plausible, and both are wrong. With \( \X = \E_{11} \in M_2(F) \), \( \A = \I_2 \) and \( \B = \E_{21} \), we get \( \A \X \B = \E_{11}\E_{21} = 0 \), and indeed \( (\B\tp \otimes \I_2)\,\cvec{e}_1 = (\E_{12} \otimes \I_2)\cvec{e}_1 = \cvec{0} \), because the first column of \( \E_{12} \otimes \I_2 \) is zero. But \( (\B \otimes \I_2)\,\cvec{e}_1 = (\E_{21} \otimes \I_2)\cvec{e}_1 = \cvec{e}_3 \ne \cvec{0} \). So \( \B \otimes \A \) fails. A similar test with \( \A = \E_{12} \), \( \X = \E_{21} \), \( \B = \I_2 \) refutes \( \A \otimes \B\tp \). If a formula is in doubt, test it on matrix units.
+**Keep the order and the transpose in \( \vecop(\A \X \B) = (\B\tp \otimes \A)\vecop \X \).** Both \( \A \otimes \B\tp \) and \( \B \otimes \A \) look plausible, and both are wrong. With \( \X = \E_{11} \in M_2(F) \), \( \A = \I_2 \) and \( \B = \E_{21} \), we get \( \A \X \B = \E_{11}\E_{21} = \O \), and indeed \( (\B\tp \otimes \I_2)\,\cvec{e}_1 = (\E_{12} \otimes \I_2)\cvec{e}_1 = \cvec{0} \), because the first column of \( \E_{12} \otimes \I_2 \) is zero. But \( (\B \otimes \I_2)\,\cvec{e}_1 = (\E_{21} \otimes \I_2)\cvec{e}_1 = \cvec{e}_3 \ne \cvec{0} \). So \( \B \otimes \A \) fails. A similar test with \( \A = \E_{12} \), \( \X = \E_{21} \), \( \B = \I_2 \) refutes \( \A \otimes \B\tp \). If a formula is in doubt, test it on matrix units.
 :::
 
 The Kronecker product is the coordinate shadow of a basis-free construction: the tensor product of linear maps, in Chapter 15, whose matrix in suitable bases is exactly \( \A \otimes \B \). The dictionary order in \( (\ast) \) will reappear there as an ordering of a basis \( \elem{v}_i \otimes \elem{w}_k \).
@@ -351,12 +351,12 @@ Let \( \A = \begin{pmatrix} 2 & 0 \\ 1 & -1 \end{pmatrix} \) and \( \B = \begin{
 
 (c) By the mixed product rule (@thm-kronecker-properties (c)) with \( \C = \A \) and \( \D = \B \), \( (\A \otimes \B)^2 = \A^2 \otimes \B^2 \). Here \( \A^2 = \begin{pmatrix} 4 & 0 \\ 1 & 1 \end{pmatrix} \) and \( \B^2 = \begin{pmatrix} 1 & 4 \\ 0 & 9 \end{pmatrix} \), so
 \[
-(\A \otimes \B)^2 = \begin{pmatrix} 4\B^2 & 0 \\ \B^2 & \B^2 \end{pmatrix} = \begin{pmatrix} 4 & 16 & 0 & 0 \\ 0 & 36 & 0 & 0 \\ 1 & 4 & 1 & 4 \\ 0 & 9 & 0 & 9 \end{pmatrix}.
+(\A \otimes \B)^2 = \begin{pmatrix} 4\B^2 & \O \\ \B^2 & \B^2 \end{pmatrix} = \begin{pmatrix} 4 & 16 & 0 & 0 \\ 0 & 36 & 0 & 0 \\ 1 & 4 & 1 & 4 \\ 0 & 9 & 0 & 9 \end{pmatrix}.
 \]
 
 (d) \( \A^{-1} = \frac{1}{-2}\begin{pmatrix} -1 & 0 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} \frac12 & 0 \\ \frac12 & -1 \end{pmatrix} \) and \( \B^{-1} = \frac13\begin{pmatrix} 3 & -1 \\ 0 & 1 \end{pmatrix} \) by @thm-two-by-two-inverse. By @thm-kronecker-properties (e),
 \[
-(\A \otimes \B)^{-1} = \A^{-1} \otimes \B^{-1} = \begin{pmatrix} \frac12\B^{-1} & 0 \\ \frac12\B^{-1} & -\B^{-1} \end{pmatrix} = \begin{pmatrix} \frac12 & -\frac16 & 0 & 0 \\ 0 & \frac16 & 0 & 0 \\ \frac12 & -\frac16 & -1 & \frac13 \\ 0 & \frac16 & 0 & -\frac13 \end{pmatrix}.
+(\A \otimes \B)^{-1} = \A^{-1} \otimes \B^{-1} = \begin{pmatrix} \frac12\B^{-1} & \O \\ \frac12\B^{-1} & -\B^{-1} \end{pmatrix} = \begin{pmatrix} \frac12 & -\frac16 & 0 & 0 \\ 0 & \frac16 & 0 & 0 \\ \frac12 & -\frac16 & -1 & \frac13 \\ 0 & \frac16 & 0 & -\frac13 \end{pmatrix}.
 \]
 Multiplying by \( \A \otimes \B \) gives \( \I_4 \).
 :::
@@ -401,7 +401,7 @@ Determine which of the following statements hold for **all** \( \A, \B, \C \in M
 1. \( (\A \otimes \B)(\A \otimes \B) = \A^2 \otimes \B^2 \).
 2. \( (\A + \B) \otimes \C = \A \otimes \C + \B \otimes \C \).
 3. \( (\A \otimes \B)\tp = \B\tp \otimes \A\tp \).
-4. \( \A \otimes \B = 0 \) implies \( \A = 0 \) or \( \B = 0 \).
+4. \( \A \otimes \B = \O \) implies \( \A = \O \) or \( \B = \O \).
 5. \( \tr(\A \otimes \B) = \tr(\B \otimes \A) \).
 6. \( \A \otimes \B + \B \otimes \A = 2(\A \otimes \B) \).
 :::
@@ -414,7 +414,7 @@ Determine which of the following statements hold for **all** \( \A, \B, \C \in M
 
 (c) Fails. By @thm-kronecker-properties (d), \( (\A \otimes \B)\tp = \A\tp \otimes \B\tp \), and this differs from \( \B\tp \otimes \A\tp \) in general. Take \( \A = \begin{pmatrix} 1 & 3 \\ 2 & 4 \end{pmatrix} \) and \( \B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \B\tp \). By \( (\ast) \), the \( (1, 2) \) entry of \( \A\tp \otimes \B\tp \) is \( (\A\tp)_{11}b_{12} = 1 \), while that of \( \B\tp \otimes \A\tp \) is \( b_{11}(\A\tp)_{12} = 0 \). Unlike \( (\A \B)\tp = \B\tp \A\tp \), the order of the factors does not reverse.
 
-(d) Holds. If \( \A \ne 0 \) and \( \B \ne 0 \), then \( \rank \A \ge 1 \) and \( \rank \B \ge 1 \), so \( \rank(\A \otimes \B) \ge 1 \) by @thm-kronecker-rank-trace-det (a), and \( \A \otimes \B \ne 0 \). (Directly: if \( a_{ij} \ne 0 \) and \( b_{kl} \ne 0 \), the entry \( a_{ij}b_{kl} \) of \( \A \otimes \B \) is non-zero.)
+(d) Holds. If \( \A \ne \O \) and \( \B \ne \O \), then \( \rank \A \ge 1 \) and \( \rank \B \ge 1 \), so \( \rank(\A \otimes \B) \ge 1 \) by @thm-kronecker-rank-trace-det (a), and \( \A \otimes \B \ne \O \). (Directly: if \( a_{ij} \ne 0 \) and \( b_{kl} \ne 0 \), the entry \( a_{ij}b_{kl} \) of \( \A \otimes \B \) is non-zero.)
 
 (e) Holds: both equal \( \tr \A\tr \B \) by @thm-kronecker-rank-trace-det (b).
 
@@ -467,7 +467,7 @@ Let \( \A \in M_n(F) \) and \( \B \in M_m(F) \), and put \( \K \coloneqq \A \oti
 
 (d) The diagonal entries \( a_{ii} + b_{kk} \) are \( 1 + 1 = 2 \), \( 1 + 3 = 4 \), \( -1 + 1 = 0 \), \( -1 + 3 = 2 \), so by (c) the equation is not solvable for every \( \C \). Explicitly,
 \[
-\K = \begin{pmatrix} 1\I_2 & 2\I_2 \\ 0\I_2 & -1\I_2 \end{pmatrix} + \begin{pmatrix} \B & 0 \\ 0 & \B \end{pmatrix} = \begin{pmatrix} 2 & 0 & 2 & 0 \\ 0 & 4 & 0 & 2 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 2 \end{pmatrix},
+\K = \begin{pmatrix} 1\I_2 & 2\I_2 \\ 0\I_2 & -1\I_2 \end{pmatrix} + \begin{pmatrix} \B & \O \\ \O & \B \end{pmatrix} = \begin{pmatrix} 2 & 0 & 2 & 0 \\ 0 & 4 & 0 & 2 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 2 \end{pmatrix},
 \]
 whose third row is zero. So \( \K\vecop \X \) always has third entry \( 0 \), and any \( \C \) with \( (\vecop \C)_3 = c_{12} \ne 0 \) has no solution, for example \( \C = \E_{12} \). (Directly: the \( (1, 2) \) entry of \( \B \X + \X \A\tp \) is \( x_{12} + (x_{11}a_{21} + x_{12}a_{22}) = x_{12} - x_{12} = 0 \).)
 :::

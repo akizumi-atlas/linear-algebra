@@ -24,7 +24,7 @@ Let \( \A = (a_{ij}) \) and \( \B = (b_{ij}) \) be real \( m \times n \) matrice
 Vectors are the case \( n = 1 \), so \( \cvec{x} \ge \cvec{0} \), \( \cvec{x} > \cvec{0} \) and \( \lvert\cvec{x}\rvert = (\lvert x_1\rvert, \dots, \lvert x_n\rvert) \) have the same meaning as in Chapter 18 §05.
 :::
 
-In words: (a) compares every pair of corresponding entries, and asks for a strict inequality in **every** position in the strict version. So \( \A > \B \) is much stronger than "\( \A \ge \B \) and \( \A \ne \B \)", and the two must not be confused. Clause (b) is the special case \( \B = 0 \). Clause (c) takes the modulus of each entry separately; it has nothing to do with the absolute value \( (\A^{*}\A)^{1/2} \) of Chapter 13, and in this chapter \( \lvert\M\rvert \) always means the entrywise one.
+In words: (a) compares every pair of corresponding entries, and asks for a strict inequality in **every** position in the strict version. So \( \A > \B \) is much stronger than "\( \A \ge \B \) and \( \A \ne \B \)", and the two must not be confused. Clause (b) is the special case \( \B = \O \). Clause (c) takes the modulus of each entry separately; it has nothing to do with the absolute value \( (\A^{*}\A)^{1/2} \) of Chapter 13, and in this chapter \( \lvert\M\rvert \) always means the entrywise one.
 
 Some examples, simplest first.
 

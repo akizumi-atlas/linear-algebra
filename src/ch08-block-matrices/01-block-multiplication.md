@@ -9,9 +9,9 @@ Take two \( 4 \times 4 \) matrices over \( \nQ \) whose top-right \( 2 \times 2 
 \M = \left(\begin{array}{cc|cc} 1 & 2 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ \hline 1 & 0 & 2 & 1 \\ 2 & 1 & 1 & 1 \end{array}\right), \qquad
 \N = \left(\begin{array}{cc|cc} 1 & -1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ \hline 0 & 1 & 1 & 0 \\ 1 & 1 & 3 & 1 \end{array}\right).
 \]
-The lines cut each matrix into four \( 2 \times 2 \) pieces. Name them: \( \M = \begin{pmatrix} \A & 0 \\ \C & \D \end{pmatrix} \) and \( \N = \begin{pmatrix} \E & 0 \\ \G & \H \end{pmatrix} \), with \( \A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \), \( \C = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} \), and so on. If we pretend that the pieces are numbers and multiply as for \( 2 \times 2 \) matrices, keeping the order of every product, we get
+The lines cut each matrix into four \( 2 \times 2 \) pieces. Name them: \( \M = \begin{pmatrix} \A & \O \\ \C & \D \end{pmatrix} \) and \( \N = \begin{pmatrix} \E & \O \\ \G & \H \end{pmatrix} \), with \( \A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \), \( \C = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} \), and so on. If we pretend that the pieces are numbers and multiply as for \( 2 \times 2 \) matrices, keeping the order of every product, we get
 \[
-\M \N \overset{?}{=} \begin{pmatrix} \A \E + 0\G & \A0 + 0\H \\ \C \E + \D \G & \C0 + \D \H \end{pmatrix} = \begin{pmatrix} \A \E & 0 \\ \C \E + \D \G & \D \H \end{pmatrix}.
+\M \N \overset{?}{=} \begin{pmatrix} \A \E + \O\G & \A0 + \O\H \\ \C \E + \D \G & \C0 + \D \H \end{pmatrix} = \begin{pmatrix} \A \E & \O \\ \C \E + \D \G & \D \H \end{pmatrix}.
 \]
 With \( \A \E = \begin{pmatrix} 3 & -1 \\ 1 & 0 \end{pmatrix} \), \( \C \E + \D \G = \begin{pmatrix} 2 & 2 \\ 4 & 0 \end{pmatrix} \) and \( \D \H = \begin{pmatrix} 5 & 1 \\ 4 & 1 \end{pmatrix} \), this predicts
 \[
@@ -100,11 +100,11 @@ whenever the partitions are conformable. Sums and scalar multiples of matrices w
 **Over a commutative ring.** The proof uses only sums and products of entries and the regrouping of a finite sum. So block multiplication holds verbatim for matrices with entries in any commutative ring \( R \) in the sense of Chapter 7 §4, for instance \( R = F[x] \). Section 3 uses this.
 
 ::: {.warning}
-**Keep the order inside every block product.** The top-left block of the product above is \( \A \A' + \B \C' \), not \( \A'\A + \C'\B \): blocks are matrices, and matrices do not commute. In the hook, \( \C \E + \D \G = \begin{pmatrix} 2 & 2 \\ 4 & 0 \end{pmatrix} \), while \( \E \C + \G \D = \begin{pmatrix} 0 & 0 \\ 4 & 2 \end{pmatrix} \). For the same reason, the formula \( ad - bc \) for a \( 2 \times 2 \) determinant does **not** survive with blocks: in general \( \det\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} \ne \det(\A \D - \B \C) \). Take \( \A = \I_2 \), \( \B = \E_{12} \), \( \C = \E_{21} \), \( \D = \E_{11} \) in \( M_2(\nQ) \). Then \( \A \D - \B \C = \E_{11} - \E_{12}\E_{21} = \E_{11} - \E_{11} = 0 \), with determinant \( 0 \). But
+**Keep the order inside every block product.** The top-left block of the product above is \( \A \A' + \B \C' \), not \( \A'\A + \C'\B \): blocks are matrices, and matrices do not commute. In the hook, \( \C \E + \D \G = \begin{pmatrix} 2 & 2 \\ 4 & 0 \end{pmatrix} \), while \( \E \C + \G \D = \begin{pmatrix} 0 & 0 \\ 4 & 2 \end{pmatrix} \). For the same reason, the formula \( ad - bc \) for a \( 2 \times 2 \) determinant does **not** survive with blocks: in general \( \det\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} \ne \det(\A \D - \B \C) \). Take \( \A = \I_2 \), \( \B = \E_{12} \), \( \C = \E_{21} \), \( \D = \E_{11} \) in \( M_2(\nQ) \). Then \( \A \D - \B \C = \E_{11} - \E_{12}\E_{21} = \E_{11} - \E_{11} = \O \), with determinant \( 0 \). But
 \[
 \M = \begin{pmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 \end{pmatrix},
 \]
-and subtracting row \( 4 \) from row \( 1 \), which does not change the determinant (@thm-det-row-operations), gives the permutation matrix that swaps \( \cvec{e}_1 \) and \( \cvec{e}_4 \), whose determinant is \( -1 \). So \( \det \M = -1 \ne 0 \). Section 3 shows that the formula does hold when \( \C \) and \( \D \) commute; here \( \C \D = \E_{21} \ne 0 = \D \C \).
+and subtracting row \( 4 \) from row \( 1 \), which does not change the determinant (@thm-det-row-operations), gives the permutation matrix that swaps \( \cvec{e}_1 \) and \( \cvec{e}_4 \), whose determinant is \( -1 \). So \( \det \M = -1 \ne 0 \). Section 3 shows that the formula does hold when \( \C \) and \( \D \) commute; here \( \C \D = \E_{21} \ne \O = \D \C \).
 :::
 
 Transposing a block matrix transposes each block and reflects the array of blocks.
@@ -163,7 +163,7 @@ Diagonal matrices are the easiest matrices to compute with: they multiply, power
 
 Let \( k_1, \dots, k_r \) be positive integers and \( \A_i \in M_{k_i}(F) \) **square** for each \( i \). Their **direct sum** \( \A_1 \oplus \dots \oplus \A_r \) is the matrix in \( M_{k_1 + \dots + k_r}(F) \) which, with row partition and column partition both equal to \( k_1, \dots, k_r \), has \( (i, i) \) block \( \A_i \) and \( (i, j) \) block \( 0 \) for \( i \ne j \). A square matrix is **block diagonal with respect to** the partition \( k_1, \dots, k_r \) if it has this form. For two blocks,
 \[
-\A \oplus \B = \begin{pmatrix} \A & 0 \\ 0 & \B \end{pmatrix}.
+\A \oplus \B = \begin{pmatrix} \A & \O \\ \O & \B \end{pmatrix}.
 \]
 :::
 
@@ -172,7 +172,7 @@ In words: the same partition is used for rows and columns, so the diagonal block
 **Examples.**
 
 - **Diagonal matrices.** \( \diag(d_1, \dots, d_n) = (d_1) \oplus \dots \oplus (d_n) \), with all \( k_i = 1 \).
-- **The identity.** \( \I_k \oplus \I_l = \I_{k+l} \), and more generally \( \I_k \oplus 0_l \) is the matrix of a projection (@cor-projection-matrix).
+- **The identity.** \( \I_k \oplus \I_l = \I_{k+l} \), and more generally \( \I_k \oplus \O_l \) is the matrix of a projection (@cor-projection-matrix).
 - **A genuine block.** \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \oplus (2) = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix} \), with partition \( 2, 1 \).
 - **One block.** With \( r = 1 \), \( \A_1 \) itself. Every square matrix is block diagonal with respect to the trivial partition, which is why the partition must always be named.
 
@@ -198,7 +198,7 @@ Let \( \A, \A' \in M_k(F) \), \( \B, \B' \in M_l(F) \) and \( c \in F \). Then:
 :::
 
 ::: {.proof}
-(a) Sums and scalar multiples are computed blockwise, and by @thm-block-multiplication the product has blocks \( \A \A' + 0 \cdot 0 = \A \A' \), \( \A0 + 0\B' = 0 \), \( 0\A' + \B0 = 0 \) and \( 0 \cdot 0 + \B \B' = \B \B' \).
+(a) Sums and scalar multiples are computed blockwise, and by @thm-block-multiplication the product has blocks \( \A \A' + \O \cdot \O = \A \A' \), \( \A0 + \O\B' = \O \), \( \O\A' + \B0 = \O \) and \( \O \cdot \O + \B \B' = \B \B' \).
 
 (b) By induction on \( j \). For \( j = 0 \), \( (\A \oplus \B)^0 = \I_{k+l} = \I_k \oplus \I_l \) by @def-polynomial-of-matrix. If \( (\A \oplus \B)^j = \A^j \oplus \B^j \), then \( (\A \oplus \B)^{j+1} = (\A^j \oplus \B^j)(\A \oplus \B) = \A^{j+1} \oplus \B^{j+1} \) by (a). For \( p = \sum_j c_jx^j \), (a) gives \( p(\A \oplus \B) = \sum_j c_j(\A^j \oplus \B^j) = \big(\sum_j c_j\A^j\big) \oplus \big(\sum_j c_j\B^j\big) = p(\A) \oplus p(\B) \).
 
@@ -211,19 +211,19 @@ By induction on the number of blocks, the same rules hold for \( \A_1 \oplus \do
 
 ## Block triangular matrices
 
-Allow one more non-zero block: \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} \) with \( \A \in M_k(F) \), \( \D \in M_l(F) \) square and \( \B \in M_{k \times l}(F) \). Such a matrix is **block upper triangular**; with the zero block above the diagonal instead, **block lower triangular**. Chapter 7 computed \( \det \M = \det \A\det \D \) (@thm-det-block-triangular). Products and inverses keep the shape.
+Allow one more non-zero block: \( \M = \begin{pmatrix} \A & \B \\ \O & \D \end{pmatrix} \) with \( \A \in M_k(F) \), \( \D \in M_l(F) \) square and \( \B \in M_{k \times l}(F) \). Such a matrix is **block upper triangular**; with the zero block above the diagonal instead, **block lower triangular**. Chapter 7 computed \( \det \M = \det \A\det \D \) (@thm-det-block-triangular). Products and inverses keep the shape.
 
 ::: {#thm-block-triangular-inverse}
 [Block Triangular Products and Inverses]
 
-Let \( k, l \ge 1 \), and let \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} \) and \( \M' = \begin{pmatrix} \A' & \B' \\ 0 & \D' \end{pmatrix} \), with \( \A, \A' \in M_k(F) \), \( \D, \D' \in M_l(F) \) and \( \B, \B' \in M_{k \times l}(F) \).
+Let \( k, l \ge 1 \), and let \( \M = \begin{pmatrix} \A & \B \\ \O & \D \end{pmatrix} \) and \( \M' = \begin{pmatrix} \A' & \B' \\ \O & \D' \end{pmatrix} \), with \( \A, \A' \in M_k(F) \), \( \D, \D' \in M_l(F) \) and \( \B, \B' \in M_{k \times l}(F) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \M \M' = \begin{pmatrix} \A \A' & \A \B' + \B \D' \\ 0 & \D \D' \end{pmatrix} \); in particular it is block upper triangular.
+1. \( \M \M' = \begin{pmatrix} \A \A' & \A \B' + \B \D' \\ \O & \D \D' \end{pmatrix} \); in particular it is block upper triangular.
 2. \( \M \) is invertible if and only if \( \A \) and \( \D \) are both invertible.
 3. In that case
 \[
-\M^{-1} = \begin{pmatrix} \A^{-1} & -\A^{-1}\B \D^{-1} \\ 0 & \D^{-1} \end{pmatrix}.
+\M^{-1} = \begin{pmatrix} \A^{-1} & -\A^{-1}\B \D^{-1} \\ \O & \D^{-1} \end{pmatrix}.
 \]
 :::
 :::
@@ -233,18 +233,18 @@ Where does the formula come from? Solve \( \M\begin{pmatrix} \cvec{x} \\ \cvec{y
 :::
 
 ::: {.proof}
-(a) By @thm-block-multiplication, the blocks of \( \M \M' \) are \( \A \A' + \B0 = \A \A' \), \( \A \B' + \B \D' \), \( 0\A' + \D0 = 0 \) and \( 0\B' + \D \D' = \D \D' \).
+(a) By @thm-block-multiplication, the blocks of \( \M \M' \) are \( \A \A' + \B0 = \A \A' \), \( \A \B' + \B \D' \), \( \O\A' + \D0 = \O \) and \( \O\B' + \D \D' = \D \D' \).
 
 (b) By @thm-det-block-triangular, \( \det \M = \det \A\det \D \). By @thm-det-nonzero-iff-invertible, \( \M \) is invertible if and only if \( \det \A\det \D \ne 0 \), which in a field happens exactly when \( \det \A \ne 0 \) and \( \det \D \ne 0 \) (@thm-field-basic-properties (f) and (d)), that is, when \( \A \) and \( \D \) are both invertible.
 
 (c) Let \( \X \) be the displayed matrix. By (a) with \( \A' = \A^{-1} \), \( \B' = -\A^{-1}\B \D^{-1} \) and \( \D' = \D^{-1} \),
 \[
-\M \X = \begin{pmatrix} \A \A^{-1} & -\A \A^{-1}\B \D^{-1} + \B \D^{-1} \\ 0 & \D \D^{-1} \end{pmatrix} = \begin{pmatrix} \I_k & 0 \\ 0 & \I_l \end{pmatrix} = \I_{k+l} .
+\M \X = \begin{pmatrix} \A \A^{-1} & -\A \A^{-1}\B \D^{-1} + \B \D^{-1} \\ \O & \D \D^{-1} \end{pmatrix} = \begin{pmatrix} \I_k & \O \\ \O & \I_l \end{pmatrix} = \I_{k+l} .
 \]
 By @thm-one-sided-inverse, \( \X = \M^{-1} \).
 :::
 
-Transposing with @prp-block-transpose turns this into the lower triangular version: if \( \A \) and \( \D \) are invertible, then \( \begin{pmatrix} \A & 0 \\ \C & \D \end{pmatrix}^{-1} = \begin{pmatrix} \A^{-1} & 0 \\ -\D^{-1}\C \A^{-1} & \D^{-1} \end{pmatrix} \). A special case is used constantly: \( \begin{pmatrix} \I_k & \X \\ 0 & \I_l \end{pmatrix}^{-1} = \begin{pmatrix} \I_k & -\X \\ 0 & \I_l \end{pmatrix} \) for every \( \X \in M_{k \times l}(F) \). Adding \( \X \) times the second block of coordinates to the first is undone by subtracting it.
+Transposing with @prp-block-transpose turns this into the lower triangular version: if \( \A \) and \( \D \) are invertible, then \( \begin{pmatrix} \A & \O \\ \C & \D \end{pmatrix}^{-1} = \begin{pmatrix} \A^{-1} & \O \\ -\D^{-1}\C \A^{-1} & \D^{-1} \end{pmatrix} \). A special case is used constantly: \( \begin{pmatrix} \I_k & \X \\ \O & \I_l \end{pmatrix}^{-1} = \begin{pmatrix} \I_k & -\X \\ \O & \I_l \end{pmatrix} \) for every \( \X \in M_{k \times l}(F) \). Adding \( \X \) times the second block of coordinates to the first is undone by subtracting it.
 
 ::: {.check}
 The matrix \( \M = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix} \), with row partition \( 2, 1 \) and column partition \( 1, 2 \), has a zero lower-left block and is invertible. Does this contradict @thm-block-triangular-inverse?
@@ -356,7 +356,7 @@ The lower-left block is zero, as @thm-invariant-subspace-block-triangular predic
 2. State the block multiplication formula for \( \begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix}\begin{pmatrix} \A' & \B' \\ \C' & \D' \end{pmatrix} \).
 3. True or false: the top-left block of that product is \( \A'\A + \C'\B \). Justify your answer.
 4. True or false: if \( \A \in M_k(F) \) and \( \B \in M_l(F) \), then \( \A \oplus \B = \B \oplus \A \). Justify your answer.
-5. True or false: if \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} \) with \( \A \), \( \D \) square is invertible, then \( \M^{-1} \) is block upper triangular. Justify your answer.
+5. True or false: if \( \M = \begin{pmatrix} \A & \B \\ \O & \D \end{pmatrix} \) with \( \A \), \( \D \) square is invertible, then \( \M^{-1} \) is block upper triangular. Justify your answer.
 6. In a basis whose first \( k \) vectors form a basis of \( U \), what does a zero lower-left block of \( \mtx{T}{\cB}{\cB} \) say about \( T \)?
 :::
 ::::
@@ -423,7 +423,7 @@ and check one block of \( \M \M^{-1} \).
 ::::
 
 ::: {.solution}
-With the partition \( 2, 2 \), \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} \) with \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \), \( \B = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} \), \( \D = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \). Both \( \det \A = 1 \) and \( \det \D = 1 \) are non-zero, so by @thm-two-by-two-inverse
+With the partition \( 2, 2 \), \( \M = \begin{pmatrix} \A & \B \\ \O & \D \end{pmatrix} \) with \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \), \( \B = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} \), \( \D = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \). Both \( \det \A = 1 \) and \( \det \D = 1 \) are non-zero, so by @thm-two-by-two-inverse
 \[
 \A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}, \qquad \D^{-1} = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix}.
 \]
@@ -470,7 +470,7 @@ Let \( \P = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \
 Let \( n \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For \( \X \in M_n(F) \), let \( \N_{\X} = \begin{pmatrix} 0 & \X \\ 0 & 0 \end{pmatrix} \in M_{2n}(F) \). Show that \( \N_{\X}^2 = 0 \) and that \( \rank \N_{\X} = \rank \X \).
+1. For \( \X \in M_n(F) \), let \( \N_{\X} = \begin{pmatrix} \O & \X \\ \O & \O \end{pmatrix} \in M_{2n}(F) \). Show that \( \N_{\X}^2 = \O \) and that \( \rank \N_{\X} = \rank \X \).
 2. Let \( V \) have dimension \( 2n \), and let \( T \in \Lin{V} \) satisfy \( T^2 = 0 \) and \( \rank T = n \). Show that \( \im T = \ker T \). Choose \( \elem{w}_1, \dots, \elem{w}_n \) with \( (T\elem{w}_1, \dots, T\elem{w}_n) \) a basis of \( \im T \), and put \( \elem{u}_i = T\elem{w}_i \). Prove that \( \cB = (\elem{u}_1, \dots, \elem{u}_n, \elem{w}_1, \dots, \elem{w}_n) \) is a basis of \( V \) and that \( \mtx{T}{\cB}{\cB} = \N_{\I_n} \).
 3. Deduce that for every invertible \( \X \in M_n(F) \), the matrix \( \N_{\X} \) is similar to \( \N_{\I_n} \).
 :::
@@ -483,7 +483,7 @@ Let \( n \ge 1 \).
 
 (b) If \( \elem{v} = T\elem{x} \in \im T \), then \( T\elem{v} = T^2\elem{x} = \elem{0} \), so \( \im T \subseteq \ker T \). By @thm-rank-nullity, \( \dim\ker T = 2n - n = n = \dim\im T \), so \( \im T = \ker T \) by @thm-dim-impl-eq. The vectors \( \elem{w}_i \) exist because \( (T\elem{w}_1, \dots, T\elem{w}_n) \) can be any basis of \( \im T \), each of whose vectors is \( T \) of something.
 
-Let \( \sum_i a_i\elem{u}_i + \sum_i b_i\elem{w}_i = \elem{0} \). Applying \( T \), and using \( T\elem{u}_i = T^2\elem{w}_i = \elem{0} \), gives \( \sum_i b_i\elem{u}_i = \elem{0} \). The \( \elem{u}_i \) form a basis of \( \im T \), so all \( b_i = 0 \), and then \( \sum_i a_i\elem{u}_i = \elem{0} \) gives all \( a_i = 0 \). So \( \cB \) is a linearly independent list of \( 2n = \dim V \) vectors, hence a basis (@thm-right-size-basis). Since \( T\elem{u}_i = \elem{0} \) and \( T\elem{w}_i = \elem{u}_i \), column \( i \le n \) of \( \mtx{T}{\cB}{\cB} \) is zero and column \( n + i \) is \( \cvec{e}_i \). So \( \mtx{T}{\cB}{\cB} = \begin{pmatrix} 0 & \I_n \\ 0 & 0 \end{pmatrix} = \N_{\I_n} \).
+Let \( \sum_i a_i\elem{u}_i + \sum_i b_i\elem{w}_i = \elem{0} \). Applying \( T \), and using \( T\elem{u}_i = T^2\elem{w}_i = \elem{0} \), gives \( \sum_i b_i\elem{u}_i = \elem{0} \). The \( \elem{u}_i \) form a basis of \( \im T \), so all \( b_i = 0 \), and then \( \sum_i a_i\elem{u}_i = \elem{0} \) gives all \( a_i = 0 \). So \( \cB \) is a linearly independent list of \( 2n = \dim V \) vectors, hence a basis (@thm-right-size-basis). Since \( T\elem{u}_i = \elem{0} \) and \( T\elem{w}_i = \elem{u}_i \), column \( i \le n \) of \( \mtx{T}{\cB}{\cB} \) is zero and column \( n + i \) is \( \cvec{e}_i \). So \( \mtx{T}{\cB}{\cB} = \begin{pmatrix} \O & \I_n \\ \O & \O \end{pmatrix} = \N_{\I_n} \).
 
 (c) If \( \X \) is invertible, then by (a) the operator \( T = T_{\N_{\X}} \) on \( F^{2n} \) satisfies \( T^2 = 0 \) and \( \rank T = \rank \N_{\X} = \rank \X = n \) (@thm-rank-map-equals-rank-matrix, and @thm-invertible-tfae for \( \rank \X = n \)). By (b) there is a basis \( \cB \) with \( \mtx{T}{\cB}{\cB} = \N_{\I_n} \). The matrix of \( T \) in the standard basis is \( \N_{\X} \), so \( \N_{\X} \) and \( \N_{\I_n} \) are similar by @thm-similar-iff-same-operator.
 :::
@@ -491,26 +491,26 @@ Let \( \sum_i a_i\elem{u}_i + \sum_i b_i\elem{w}_i = \elem{0} \). Applying \( T 
 :::: {#exr-block-multiplication-c2}
 [C2: Powers of block triangular matrices]
 
-Let \( \A \in M_k(F) \), \( \D \in M_l(F) \) and \( \B \in M_{k \times l}(F) \), and let \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} \).
+Let \( \A \in M_k(F) \), \( \D \in M_l(F) \) and \( \B \in M_{k \times l}(F) \), and let \( \M = \begin{pmatrix} \A & \B \\ \O & \D \end{pmatrix} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that for every \( j \ge 1 \),
 \[
-\M^j = \begin{pmatrix} \A^j & \S_j \\ 0 & \D^j \end{pmatrix}, \qquad \S_j = \sum_{i=0}^{j-1} \A^{i}\B \D^{\,j-1-i} .
+\M^j = \begin{pmatrix} \A^j & \S_j \\ \O & \D^j \end{pmatrix}, \qquad \S_j = \sum_{i=0}^{j-1} \A^{i}\B \D^{\,j-1-i} .
 \]
-2. Deduce that if \( \D = 0 \), then \( \M^j = \begin{pmatrix} \A^j & \A^{j-1}\B \\ 0 & 0 \end{pmatrix} \) for \( j \ge 1 \), and that if moreover \( \A^r = 0 \), then \( \M^{r+1} = 0 \).
-3. For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), \( \B = \begin{pmatrix} 1 \\ 1 \end{pmatrix} \) and \( \D = (0) \), find the least \( j \) with \( \M^j = 0 \).
+2. Deduce that if \( \D = \O \), then \( \M^j = \begin{pmatrix} \A^j & \A^{j-1}\B \\ \O & \O \end{pmatrix} \) for \( j \ge 1 \), and that if moreover \( \A^r = \O \), then \( \M^{r+1} = \O \).
+3. For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \), \( \B = \begin{pmatrix} 1 \\ 1 \end{pmatrix} \) and \( \D = (0) \), find the least \( j \) with \( \M^j = \O \).
 :::
 ::::
 
 ::: {.solution}
 (a) By induction on \( j \). For \( j = 1 \), \( \S_1 = \A^0\B \D^0 = \B \). Suppose the formula holds for \( j \). By @thm-block-triangular-inverse (a),
 \[
-\M^{j+1} = \M^j\M = \begin{pmatrix} \A^j\A & \A^j\B + \S_j\D \\ 0 & \D^j\D \end{pmatrix},
+\M^{j+1} = \M^j\M = \begin{pmatrix} \A^j\A & \A^j\B + \S_j\D \\ \O & \D^j\D \end{pmatrix},
 \]
 and \( \A^j\B + \S_j\D = \A^j\B \D^0 + \sum_{i=0}^{j-1} \A^i\B \D^{\,j-i} = \sum_{i=0}^{j} \A^i\B \D^{\,j-i} = \S_{j+1} \). This completes the induction.
 
-(b) If \( \D = 0 \), every term of \( \S_j \) with \( j - 1 - i \ge 1 \) contains a factor \( \D = 0 \), and only \( i = j - 1 \) survives, with \( \D^0 = \I_l \). So \( \S_j = \A^{j-1}\B \) and \( \D^j = 0 \). If also \( \A^r = 0 \), then \( \M^{r+1} \) has blocks \( \A^{r+1} = 0 \) and \( \A^r\B = 0 \), so \( \M^{r+1} = 0 \).
+(b) If \( \D = \O \), every term of \( \S_j \) with \( j - 1 - i \ge 1 \) contains a factor \( \D = \O \), and only \( i = j - 1 \) survives, with \( \D^0 = \I_l \). So \( \S_j = \A^{j-1}\B \) and \( \D^j = \O \). If also \( \A^r = \O \), then \( \M^{r+1} \) has blocks \( \A^{r+1} = \O \) and \( \A^r\B = \O \), so \( \M^{r+1} = \O \).
 
-(c) Here \( \A^2 = 0 \), so \( \M^3 = 0 \) by (b). But \( \M^2 = \begin{pmatrix} \A^2 & \A \B \\ 0 & 0 \end{pmatrix} \) with \( \A \B = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \ne \O \), so \( \M^2 \ne 0 \); and \( \M \ne 0 \). The least such \( j \) is \( 3 \). Explicitly, \( \M = \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} \) and \( \M^2 = \E_{13} \).
+(c) Here \( \A^2 = \O \), so \( \M^3 = \O \) by (b). But \( \M^2 = \begin{pmatrix} \A^2 & \A \B \\ \O & \O \end{pmatrix} \) with \( \A \B = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \ne \O \), so \( \M^2 \ne \O \); and \( \M \ne \O \). The least such \( j \) is \( 3 \). Explicitly, \( \M = \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} \) and \( \M^2 = \E_{13} \).
 :::

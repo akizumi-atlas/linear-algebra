@@ -322,7 +322,7 @@ So \( \cB \) is an orthonormal basis of eigenvectors of \( f(T) \), which is \( 
 Part (a) is what makes the notation honest. Writing \( \sqrt{T} \), \( e^{T} \) and \( p(T) \) in the same paragraph is legitimate precisely because the polynomial case is common ground: the new definition extends the old one instead of competing with it. It also reconciles this section with Chapter 10. An operator satisfying \( (\ast) \) is diagonalizable, so every Jordan block of its matrix has size \( 1 \), and @def-matrix-function-jordan consults no derivatives at all — it too returns \( \sum_if(\lambda_i)\P_i \). The two constructions of \( f(\A) \) agree for normal \( \A \), and Chapter 10's extra machinery is precisely the price of dropping normality.
 
 ::: {.warning}
-**Outside the normal case, \( f \) on the spectrum is not enough data.** For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \) the only eigenvalue is \( 0 \), so the recipe "\( f(\A) = \sum_if(\lambda_i)\P_i \)" would read \( f(\A) = f(0)\I \) for every \( f \) — and with \( f(x) = x \) it would announce \( \A = 0 \). The recipe is not wrong, it is inapplicable: \( \A \) is not normal, so there is no resolution of the identity to expand in. Chapter 10's definition of \( f(\A) \) has to consult \( f'(0) \) as well (@def-matrix-function-jordan), and that derivative is exactly what the missing orthogonality would have spared us.
+**Outside the normal case, \( f \) on the spectrum is not enough data.** For \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0\end{pmatrix} \) the only eigenvalue is \( 0 \), so the recipe "\( f(\A) = \sum_if(\lambda_i)\P_i \)" would read \( f(\A) = f(0)\I \) for every \( f \) — and with \( f(x) = x \) it would announce \( \A = \O \). The recipe is not wrong, it is inapplicable: \( \A \) is not normal, so there is no resolution of the identity to expand in. Chapter 10's definition of \( f(\A) \) has to consult \( f'(0) \) as well (@def-matrix-function-jordan), and that derivative is exactly what the missing orthogonality would have spared us.
 :::
 
 ::: {.check}
@@ -557,7 +557,7 @@ Find the spectral resolution of each of the following matrices, and check in eac
 \qquad
 \P_1 = \frac13\begin{pmatrix} 2 & -1+i \\ -1-i & 1\end{pmatrix},
 \]
-and \( \A = 1 \cdot \P_1 + 4 \cdot \P_4 \). Both are Hermitian, both square to themselves, \( \P_1\P_4 = 0 \), and \( \P_1 + \P_4 = \I \).
+and \( \A = 1 \cdot \P_1 + 4 \cdot \P_4 \). Both are Hermitian, both square to themselves, \( \P_1\P_4 = \O \), and \( \P_1 + \P_4 = \I \).
 
 (b) \( \S \) is symmetric, and \( \S(1,0,1) = 3(1,0,1) \), \( \S(0,1,0) = 3(0,1,0) \), \( \S(1,0,-1) = (1,0,-1) \), so \( \spec(\S) = \{3, 1\} \) with \( E_1 = \Span((1,0,-1)) \) and \( E_3 = \Span((1,0,1), (0,1,0)) \). Hence
 \[
@@ -573,7 +573,7 @@ and \( \S = \P_1 + 3\P_3 \). The stated properties follow from \( \P_1\tp = \P_1
 \qquad
 \U = e^{\,i\pi/4}\P_{+} + e^{-i\pi/4}\P_{-} .
 \]
-Both are Hermitian and idempotent, \( \P_{+}\P_{-} = 0 \) and \( \P_{+} + \P_{-} = \I \).
+Both are Hermitian and idempotent, \( \P_{+}\P_{-} = \O \) and \( \P_{+} + \P_{-} = \I \).
 :::
 
 :::: {#exr-spectral-resolutions-and-functional-calculus-b2}
@@ -634,7 +634,7 @@ Determine which of the following displays the spectral resolution of the operato
 
 (b) No: the scalars \( \mu_1, \mu_2 \) are not **distinct**, so the hypothesis of @thm-spectral-resolution-unique fails at once. The identity \( 3\Q_1 + 3\Q_2 = 3\I = \A \) is true but uninformative — the eigenvalue \( 3 \) has been split artificially across two projections. The spectral resolution of \( 3\I \) has a single term, \( 3\I = 3 \cdot \id \), since \( \spec(3\I) = \{3\} \) and \( E_3 = \nR^2 \).
 
-(c) No: \( \Q_1 \) is not self-adjoint, since \( \Q_1^{\top} = \tfrac12\begin{pmatrix} 2 & 0 \\ 1 & 0\end{pmatrix} \ne \Q_1 \), so (R1) fails. Everything else holds: \( \Q_1^2 = \Q_1 \), \( \Q_2 = \I - \Q_1 \), \( \Q_1\Q_2 = \Q_2\Q_1 = 0 \) and \( 3\Q_1 + \Q_2 = \A \). There is no correct resolution to offer, because \( \A \) is not normal: \( \A\tp\A = \begin{pmatrix} 9 & 3 \\ 3 & 2\end{pmatrix} \) while \( \A\A\tp = \begin{pmatrix} 10 & 1 \\ 1 & 1\end{pmatrix} \). The projections here are onto \( E_3 = \Span(\cvec{e}_1) \) along \( E_1 = \Span((-1, 2)) \), two lines that are not perpendicular.
+(c) No: \( \Q_1 \) is not self-adjoint, since \( \Q_1^{\top} = \tfrac12\begin{pmatrix} 2 & 0 \\ 1 & 0\end{pmatrix} \ne \Q_1 \), so (R1) fails. Everything else holds: \( \Q_1^2 = \Q_1 \), \( \Q_2 = \I - \Q_1 \), \( \Q_1\Q_2 = \Q_2\Q_1 = \O \) and \( 3\Q_1 + \Q_2 = \A \). There is no correct resolution to offer, because \( \A \) is not normal: \( \A\tp\A = \begin{pmatrix} 9 & 3 \\ 3 & 2\end{pmatrix} \) while \( \A\A\tp = \begin{pmatrix} 10 & 1 \\ 1 & 1\end{pmatrix} \). The projections here are onto \( E_3 = \Span(\cvec{e}_1) \) along \( E_1 = \Span((-1, 2)) \), two lines that are not perpendicular.
 :::
 
 ### C. Going deeper

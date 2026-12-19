@@ -87,7 +87,7 @@ Read the conventions first. Most of what looks like a clash between two symbols 
 | \( \cvec{e}_1, \dots, \cvec{e}_n \) | the standard basis of \( F^n \) | @exm-standard-bases |
 | \( \E_{ij} \) | matrix unit: \( 1 \) in entry \( (i,j) \), zeros elsewhere | @exm-standard-bases |
 | \( \A, \B, \C \), \( a_{ij} \) | matrices, bold upright capitals; their entries, plain | @def-matrix |
-| \( 0_{m \times n} \), \( \I \), \( \I_n \) | zero matrix, plain (bold \( \O \) as a block); identity matrix | @def-zero-matrix, @def-identity-matrix |
+| \( \O \), \( \O_{m \times n} \), \( \I \), \( \I_n \) | zero matrix (bold, like every matrix; the scalar zero is plain \( 0 \)); identity matrix | @def-zero-matrix, @def-identity-matrix |
 | \( \delta_{ij} \) | Kronecker delta: \( 1 \) when \( i = j \), else \( 0 \) | @def-identity-matrix |
 | \( \diag(d_1, \dots, d_n) \) | the diagonal matrix with these diagonal entries | @def-diagonal-matrix |
 | \( \A\tp \), \( \A^{*} \) | transpose; conjugate transpose | @def-transpose, @def-conjugate-transpose |

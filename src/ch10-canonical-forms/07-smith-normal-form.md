@@ -121,7 +121,7 @@ For uniqueness, find a quantity that can be read off both \( \M \) and \( \D \).
 :::
 
 ::: {.proof}
-(a) If \( \M = 0 \), it is already of the stated form. So assume \( \M \ne 0 \).
+(a) If \( \M = \O \), it is already of the stated form. So assume \( \M \ne \O \).
 
 For a non-zero \( \N \in M_n(F[x]) \) put
 \[
@@ -183,7 +183,7 @@ The proof is an algorithm, and it is the one to use by hand: hunt for the entry 
 ::: {.algorithm}
 **Smith normal form of \( \M \in M_n(F[x]) \).**
 
-1. If \( \M = 0 \), stop. Otherwise find a non-zero entry of least degree and move it to position \( (1,1) \) by a row and a column swap; scale row \( 1 \) so that the entry is monic. Call it \( f \).
+1. If \( \M = \O \), stop. Otherwise find a non-zero entry of least degree and move it to position \( (1,1) \) by a row and a column swap; scale row \( 1 \) so that the entry is monic. Call it \( f \).
 2. For each other entry \( g \) in row \( 1 \) or column \( 1 \) with \( f \nmid g \), replace \( g \) by its remainder on division by \( f \) (subtract a multiple of column \( 1 \), resp. row \( 1 \)), move the remainder to the corner, and go back to step 1.
 3. When \( f \) divides all of row \( 1 \) and column \( 1 \), clear them. If some entry \( g \) of the remaining block is not divisible by \( f \), add its row to row \( 1 \) and go back to step 2.
 4. Repeat on the remaining \( (n-1) \times (n-1) \) block.
@@ -339,7 +339,7 @@ we get
 \P(x\I - \A) = (x\I - \B)\,\S . \tag{1}
 \]
 
-**Step 2. \( \S \) is a constant matrix, and \( \P \A = \B \P \).** Suppose \( \S \ne 0 \) and write \( \S = \sum_{k=0}^{d}x^k\S_k \) with \( \S_k \in M_n(F) \) and \( \S_d \ne 0 \). The coefficient of \( x^{d+1} \) in \( (x\I - \B)\S \) is \( \S_d \ne 0 \), while the left-hand side of (1) is \( x\P - \P \A \), whose coefficients vanish beyond \( x^1 \). Hence \( d + 1 \le 1 \), that is \( d = 0 \). So in every case \( \S \in M_n(F) \). Comparing the coefficients of \( x^1 \) in (1) gives \( \P = \S \), and comparing the constant terms gives \( -\P \A = -\B \P \). Therefore
+**Step 2. \( \S \) is a constant matrix, and \( \P \A = \B \P \).** Suppose \( \S \ne \O \) and write \( \S = \sum_{k=0}^{d}x^k\S_k \) with \( \S_k \in M_n(F) \) and \( \S_d \ne \O \). The coefficient of \( x^{d+1} \) in \( (x\I - \B)\S \) is \( \S_d \ne \O \), while the left-hand side of (1) is \( x\P - \P \A \), whose coefficients vanish beyond \( x^1 \). Hence \( d + 1 \le 1 \), that is \( d = 0 \). So in every case \( \S \in M_n(F) \). Comparing the coefficients of \( x^1 \) in (1) gives \( \P = \S \), and comparing the constant terms gives \( -\P \A = -\B \P \). Therefore
 \[
 \P \A = \B \P, \qquad \text{equivalently} \qquad \P(x\I - \A) = (x\I - \B)\P , \tag{2}
 \]
@@ -366,7 +366,7 @@ By the first identity in (4), \( (x\I-\A)\P' = \P'(x\I-\B) \), so the third summ
 \[
 \I - \P \P' = \Y(x\I - \B), \qquad \Y \coloneqq \P \Q' + \Q \P' + \Q(x\I-\A)\Q' \in M_n(F[x]).
 \]
-If \( \Y \ne 0 \), write \( \Y = \sum_{k=0}^{e}x^k\Y_k \) with \( \Y_e \ne 0 \); the coefficient of \( x^{e+1} \) on the right is \( \Y_e \ne 0 \), while the left-hand side is constant. Hence \( \Y = 0 \) and \( \P \P' = \I \). By @thm-one-sided-inverse, \( \P \) is invertible with \( \P^{-1} = \P' \).
+If \( \Y \ne \O \), write \( \Y = \sum_{k=0}^{e}x^k\Y_k \) with \( \Y_e \ne \O \); the coefficient of \( x^{e+1} \) on the right is \( \Y_e \ne \O \), while the left-hand side is constant. Hence \( \Y = \O \) and \( \P \P' = \I \). By @thm-one-sided-inverse, \( \P \) is invertible with \( \P^{-1} = \P' \).
 
 **Step 5. Conclude.** By (2), \( \P \A = \B \P \), so \( \B = \P \A \P^{-1} \) and \( \A \sim \B \). This proves the theorem.
 :::

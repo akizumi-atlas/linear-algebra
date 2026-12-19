@@ -552,7 +552,7 @@ Let \( n \ge 1 \) and \( S = \{ c\I_n : c \in F \} \subseteq M_n(F) \).
 :::
 
 ::: {.solution}
-(a) \( S = \Span(\I_n) \) is a subspace by @thm-span-subspace, of dimension \( 1 \) since \( \I_n \ne 0 \). By @thm-dimension-quotient, \( \dim(M_n(F)/S) = n^2 - 1 \).
+(a) \( S = \Span(\I_n) \) is a subspace by @thm-span-subspace, of dimension \( 1 \) since \( \I_n \ne \O \). By @thm-dimension-quotient, \( \dim(M_n(F)/S) = n^2 - 1 \).
 
 (b) Extend \( (\I_2) \) by \( \E_{11}, \E_{12}, \E_{21} \). If \( a\I_2 + b\E_{11} + c\E_{12} + d\E_{21} = \begin{pmatrix} a + b & c \\ d & a \end{pmatrix} = 0 \), then \( a = c = d = 0 \) and then \( b = 0 \). So the four matrices are independent, hence a basis of \( M_2(F) \) (@thm-right-size-basis), and \( (\E_{11} + S, \E_{12} + S, \E_{21} + S) \) is a basis of \( M_2(F)/S \) by @thm-dimension-quotient.
 

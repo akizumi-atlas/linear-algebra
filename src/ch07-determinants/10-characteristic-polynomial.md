@@ -245,7 +245,7 @@ For which \( c \in \nQ \) is \( c\I - \A \) invertible, where \( \A = \begin{pma
 
 ## A tempting false proof
 
-Here is a statement that is true, and important: **every square matrix satisfies its own characteristic polynomial**, \( p_{\A}(\A) = 0 \). This is the Cayley–Hamilton Theorem, proved in Chapter 9. Here \( p_{\A}(\A) \) means substituting the matrix \( \A \) into the polynomial \( p_{\A} \), replacing each \( x^k \) by \( \A^k \) and the constant term \( a_0 \) by \( a_0\I \) (@def-polynomial-of-matrix). For a \( 2 \times 2 \) matrix it says \( \A^2 - (\tr \A)\A + (\det \A)\I = 0 \), which you can check by multiplying out.
+Here is a statement that is true, and important: **every square matrix satisfies its own characteristic polynomial**, \( p_{\A}(\A) = \O \). This is the Cayley–Hamilton Theorem, proved in Chapter 9. Here \( p_{\A}(\A) \) means substituting the matrix \( \A \) into the polynomial \( p_{\A} \), replacing each \( x^k \) by \( \A^k \) and the constant term \( a_0 \) by \( a_0\I \) (@def-polynomial-of-matrix). For a \( 2 \times 2 \) matrix it says \( \A^2 - (\tr \A)\A + (\det \A)\I = \O \), which you can check by multiplying out.
 
 A one-line "proof" suggests itself, and it is wrong.
 
@@ -277,7 +277,7 @@ The same "argument" proves false statements, which shows it is not a proof. Repl
 
 (b) Degree \( n \), leading coefficient \( 1 \), coefficient \( -\tr \A \) at \( x^{n-1} \), constant term \( (-1)^n\det \A \) (@thm-charpoly-coefficients).
 
-(c) False. \( \det(\A - x\I) = (-1)^3p_{\A}(x) = -p_{\A}(x) \), since each of the three columns changes sign. For \( \A = 0 \), \( \det(-x\I_3) = -x^3 \ne x^3 = p_{\A}(x) \).
+(c) False. \( \det(\A - x\I) = (-1)^3p_{\A}(x) = -p_{\A}(x) \), since each of the three columns changes sign. For \( \A = \O \), \( \det(-x\I_3) = -x^3 \ne x^3 = p_{\A}(x) \).
 
 (d) False. \( \I_2 \) and \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) both have \( p = (x - 1)^2 \) but are not similar.
 
@@ -394,13 +394,13 @@ Its trace is \( -1 \), so @thm-charpoly-coefficients predicts the coefficient \(
 :::: {#exr-characteristic-polynomial-c2}
 [C2: Nilpotent \( 2 \times 2 \) matrices]
 
-Let \( \A \in M_2(F) \) satisfy \( \A^k = 0 \) for some \( k \ge 1 \).
+Let \( \A \in M_2(F) \) satisfy \( \A^k = \O \) for some \( k \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that the constant term of \( p_{\A} \) is \( 0 \).
 2. By multiplying out, verify that \( \A^2 - (\tr \A)\A + (\det \A)\I = 0 \) for every \( \A \in M_2(F) \).
-3. Deduce that \( \tr \A = 0 \), and hence \( p_{\A} = x^2 \) and \( \A^2 = 0 \).
-4. Give an example showing that \( \A^2 = 0 \) does not force \( \A = 0 \).
+3. Deduce that \( \tr \A = 0 \), and hence \( p_{\A} = x^2 \) and \( \A^2 = \O \).
+4. Give an example showing that \( \A^2 = \O \) does not force \( \A = \O \).
 :::
 ::::
 
@@ -409,9 +409,9 @@ Let \( \A \in M_2(F) \) satisfy \( \A^k = 0 \) for some \( k \ge 1 \).
 
 (b) Let \( \A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \). Then \( \A^2 = \begin{pmatrix} a^2 + bc & ab + bd \\ ca + dc & bc + d^2 \end{pmatrix} \) and \( (a + d)\A = \begin{pmatrix} a^2 + ad & ab + bd \\ ac + dc & ad + d^2 \end{pmatrix} \). The difference is \( \begin{pmatrix} bc - ad & 0 \\ 0 & bc - ad \end{pmatrix} = -(\det \A)\I \), as claimed.
 
-(c) By (a) and (b), \( \A^2 = (\tr \A)\A \). By induction, \( \A^m = (\tr \A)^{m-1}\A \) for all \( m \ge 1 \): if it holds for \( m \), then \( \A^{m+1} = (\tr \A)^{m-1}\A^2 = (\tr \A)^m\A \). If \( \A = 0 \), then \( \tr \A = 0 \). If \( \A \ne 0 \), then \( 0 = \A^k = (\tr \A)^{k-1}\A \) forces \( (\tr \A)^{k-1} = 0 \), since a non-zero matrix times a scalar is zero only if the scalar is zero; here \( k \ge 2 \), because \( k = 1 \) would give \( \A = 0 \). Hence \( \tr \A = 0 \) by @thm-field-basic-properties (f), applied repeatedly. So \( p_{\A} = x^2 - 0\cdot x + 0 = x^2 \), and \( \A^2 = (\tr \A)\A = 0 \).
+(c) By (a) and (b), \( \A^2 = (\tr \A)\A \). By induction, \( \A^m = (\tr \A)^{m-1}\A \) for all \( m \ge 1 \): if it holds for \( m \), then \( \A^{m+1} = (\tr \A)^{m-1}\A^2 = (\tr \A)^m\A \). If \( \A = \O \), then \( \tr \A = 0 \). If \( \A \ne \O \), then \( \O = \A^k = (\tr \A)^{k-1}\A \) forces \( (\tr \A)^{k-1} = 0 \), since a non-zero matrix times a scalar is zero only if the scalar is zero; here \( k \ge 2 \), because \( k = 1 \) would give \( \A = \O \). Hence \( \tr \A = 0 \) by @thm-field-basic-properties (f), applied repeatedly. So \( p_{\A} = x^2 - 0\cdot x + 0 = x^2 \), and \( \A^2 = (\tr \A)\A = \O \).
 
-(d) \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) has \( \A^2 = 0 \) and \( \A \ne 0 \).
+(d) \( \A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) has \( \A^2 = \O \) and \( \A \ne \O \).
 :::
 
 :::: {#exr-characteristic-polynomial-c3}

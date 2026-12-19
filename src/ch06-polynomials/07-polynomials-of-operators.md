@@ -62,7 +62,7 @@ q(\A) &= \begin{pmatrix} 8 - 9 & 4 - 3 \\ -4 + 3 & 0 - 3 \end{pmatrix} = \begin{
 \[
 q(\A) = \A(\A - 3\I) = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ -1 & -2 \end{pmatrix} = \begin{pmatrix} -1 & 1 \\ -1 & -3 \end{pmatrix},
 \]
-in agreement with the expansion. The factored form showed at a glance why \( p(\A) = 0 \): the matrix \( \A - 2\I \) squares to zero.
+in agreement with the expansion. The factored form showed at a glance why \( p(\A) = \O \): the matrix \( \A - 2\I \) squares to zero.
 :::
 
 ::: {.warning}
@@ -110,9 +110,9 @@ Find a non-zero polynomial of least possible degree that annihilates \( \B = \be
 \[
 \B^2 = \begin{pmatrix} 4 & 3 & 3 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
 \]
-We look for \( a, b, c \) with \( a\I_3 + b\B + c\B^2 = 0 \). Reading entries: position \( (1, 2) \) gives \( b + 3c = 0 \); position \( (1, 1) \) gives \( a + 2b + 4c = 0 \); position \( (2, 2) \) gives \( a + b + c = 0 \). The positions \( (1, 3) \) and \( (3, 3) \) repeat the \( (1, 2) \) and \( (2, 2) \) equations, and all other entries are \( 0 = 0 \). With \( c = 1 \): \( b = -3 \) and \( a = 2 \), and indeed \( 2 - 6 + 4 = 0 \). So
+We look for \( a, b, c \) with \( a\I_3 + b\B + c\B^2 = \O \). Reading entries: position \( (1, 2) \) gives \( b + 3c = 0 \); position \( (1, 1) \) gives \( a + 2b + 4c = 0 \); position \( (2, 2) \) gives \( a + b + c = 0 \). The positions \( (1, 3) \) and \( (3, 3) \) repeat the \( (1, 2) \) and \( (2, 2) \) equations, and all other entries are \( 0 = 0 \). With \( c = 1 \): \( b = -3 \) and \( a = 2 \), and indeed \( 2 - 6 + 4 = 0 \). So
 \[
-\B^2 - 3\B + 2\I_3 = 0,
+\B^2 - 3\B + 2\I_3 = \O,
 \]
 and \( p = x^2 - 3x + 2 = (x - 1)(x - 2) \) annihilates \( \B \). Check with the factored form: \( \B - \I_3 = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \) and \( \B - 2\I_3 = \begin{pmatrix} 0 & 1 & 1 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix} \), whose product is \( \begin{pmatrix} 0 & 1 - 1 & 1 - 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = 0 \).
 
@@ -289,11 +289,11 @@ The lemma applies just as well when neither factor is linear, and then it finds 
 ::: {#exm-splitting-3x3}
 [A Splitting with a Repeated Factor]
 
-Let \( \A = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} \in M_3(\nQ) \). Verify that \( \A^2(\A - \I_3) = 0 \), and use @thm-kernel-splitting with \( p = x^2 \), \( q = x - 1 \) to split \( \nQ^3 \), giving both projections as polynomials in \( \A \).
+Let \( \A = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} \in M_3(\nQ) \). Verify that \( \A^2(\A - \I_3) = \O \), and use @thm-kernel-splitting with \( p = x^2 \), \( q = x - 1 \) to split \( \nQ^3 \), giving both projections as polynomials in \( \A \).
 :::
 
 ::: {.solution}
-*The relation.* \( \A^2 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} \), and \( \A^3 = \A \cdot \A^2 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} = \A^2 \). So \( \A^2(\A - \I_3) = \A^3 - \A^2 = 0 \).
+*The relation.* \( \A^2 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} \), and \( \A^3 = \A \cdot \A^2 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} = \A^2 \). So \( \A^2(\A - \I_3) = \A^3 - \A^2 = \O \).
 
 *Bézout.* \( x^2 = (x + 1)(x - 1) + 1 \), so \( 1 \cdot x^2 + \bigl(-(x + 1)\bigr)(x - 1) = 1 \): take \( a = 1 \), \( b = -(x + 1) \). Then
 \[
@@ -309,11 +309,11 @@ Let \( \A = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} \
 \]
 and for \( \cvec{v} = (x, y, z) \), the splitting is \( \E_1\cvec{v} + \E_2\cvec{v} = (x, y - z, 0) + (0, z, z) \). One checks directly that \( (x, y - z, 0) \) has third entry \( 0 \) and \( (0, z, z) \) is a multiple of \( (0, 1, 1) \).
 
-Note that \( \ker \A = \Span(\cvec{e}_1) \) is strictly smaller than \( \ker \A^2 \). The factor \( p = x^2 \) could not be replaced by \( x \): the polynomial \( x(x - 1) \) does not annihilate \( \A \), since \( \A^2 - \A \ne 0 \).
+Note that \( \ker \A = \Span(\cvec{e}_1) \) is strictly smaller than \( \ker \A^2 \). The factor \( p = x^2 \) could not be replaced by \( x \): the polynomial \( x(x - 1) \) does not annihilate \( \A \), since \( \A^2 - \A \ne \O \).
 :::
 
 ::: {.warning}
-**Without coprimality the kernels need not fill \( \ker(pq)(T) \), or even form a direct sum.** Let \( T = T_{\N} \) with \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( F^2 \), and \( p = q = x \). Then \( (pq)(T) = \N^2 = 0 \), so \( \ker(pq)(T) = F^2 \). But \( \ker p(T) = \ker q(T) = \ker \N = \Span(\cvec{e}_1) \). The two kernels are equal, so their sum is not direct, and \( \Span(\cvec{e}_1) + \Span(\cvec{e}_1) = \Span(\cvec{e}_1) \ne F^2 \). Here \( \gcd(x, x) = x \), and no identity \( ax + bx = 1 \) exists, since its left side vanishes at \( 0 \).
+**Without coprimality the kernels need not fill \( \ker(pq)(T) \), or even form a direct sum.** Let \( T = T_{\N} \) with \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( F^2 \), and \( p = q = x \). Then \( (pq)(T) = \N^2 = \O \), so \( \ker(pq)(T) = F^2 \). But \( \ker p(T) = \ker q(T) = \ker \N = \Span(\cvec{e}_1) \). The two kernels are equal, so their sum is not direct, and \( \Span(\cvec{e}_1) + \Span(\cvec{e}_1) = \Span(\cvec{e}_1) \ne F^2 \). Here \( \gcd(x, x) = x \), and no identity \( ax + bx = 1 \) exists, since its left side vanishes at \( 0 \).
 :::
 
 ::: {.check}
@@ -371,7 +371,7 @@ Let \( \A = \begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix} \in M_2(\nQ) \).
 ::::
 
 ::: {.solution}
-(a) \( \A^2 = \begin{pmatrix} 1 + 6 & 2 - 2 \\ 3 - 3 & 6 + 1 \end{pmatrix} = 7\I_2 \). Hence \( p(\A) = \A^2 - 7\I_2 = 0 \). For \( q \), divide: \( q = (x^2 - 7) + (x + 2) \), so by @thm-evaluation-homomorphism \( q(\A) = p(\A) + \A + 2\I_2 = \begin{pmatrix} 3 & 2 \\ 3 & 1 \end{pmatrix} \). (Directly: \( 7\I_2 + \A - 5\I_2 = \A + 2\I_2 \).)
+(a) \( \A^2 = \begin{pmatrix} 1 + 6 & 2 - 2 \\ 3 - 3 & 6 + 1 \end{pmatrix} = 7\I_2 \). Hence \( p(\A) = \A^2 - 7\I_2 = \O \). For \( q \), divide: \( q = (x^2 - 7) + (x + 2) \), so by @thm-evaluation-homomorphism \( q(\A) = p(\A) + \A + 2\I_2 = \begin{pmatrix} 3 & 2 \\ 3 & 1 \end{pmatrix} \). (Directly: \( 7\I_2 + \A - 5\I_2 = \A + 2\I_2 \).)
 
 (b) From \( \A^2 = 7\I_2 \), \( \A\bigl(\tfrac17\A\bigr) = \bigl(\tfrac17\A\bigr)\A = \I_2 \). So \( \A \) is invertible with \( \A^{-1} = \tfrac17\A = \begin{pmatrix} \frac17 & \frac27 \\ \frac37 & -\frac17 \end{pmatrix} \).
 :::
@@ -383,7 +383,7 @@ Let \( \C = \begin{pmatrix} 0 & 0 & 2 \\ 1 & 0 & -1 \\ 0 & 1 & 2 \end{pmatrix} \
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Compute \( \C^2 \) and \( \C^3 \), and show that \( (\I_3, \C, \C^2) \) is linearly independent.
-2. Find a linear dependence among \( \I_3, \C, \C^2, \C^3 \), and hence a monic polynomial \( p \) of degree \( 3 \) with \( p(\C) = 0 \).
+2. Find a linear dependence among \( \I_3, \C, \C^2, \C^3 \), and hence a monic polynomial \( p \) of degree \( 3 \) with \( p(\C) = \O \).
 3. Hence show that \( \C \) is invertible and write \( \C^{-1} \) as a polynomial in \( \C \).
 :::
 ::::
@@ -393,13 +393,13 @@ Let \( \C = \begin{pmatrix} 0 & 0 & 2 \\ 1 & 0 & -1 \\ 0 & 1 & 2 \end{pmatrix} \
 \[
 \C^2 = \begin{pmatrix} 0 & 2 & 4 \\ 0 & -1 & 0 \\ 1 & 2 & 3 \end{pmatrix}, \qquad \C^3 = \C \cdot \C^2 = \begin{pmatrix} 2 & 4 & 6 \\ -1 & 0 & 1 \\ 2 & 3 & 6 \end{pmatrix}.
 \]
-Let \( a\I_3 + b\C + c\C^2 = 0 \). The \( (2, 1) \)-entry gives \( b = 0 \); the \( (3, 1) \)-entry gives \( c = 0 \); then the \( (1, 1) \)-entry gives \( a = 0 \). So the list is independent.
+Let \( a\I_3 + b\C + c\C^2 = \O \). The \( (2, 1) \)-entry gives \( b = 0 \); the \( (3, 1) \)-entry gives \( c = 0 \); then the \( (1, 1) \)-entry gives \( a = 0 \). So the list is independent.
 
-(b) Let \( a\I_3 + b\C + c\C^2 + d\C^3 = 0 \). Reading entries: \( (2, 1) \): \( b - d = 0 \); \( (3, 1) \): \( c + 2d = 0 \); \( (1, 1) \): \( a + 2d = 0 \). With \( d = 1 \): \( b = 1 \), \( c = -2 \), \( a = -2 \). Check all entries of \( -2\I_3 + \C - 2\C^2 + \C^3 \): row 1 is \( (-2 + 0 - 0 + 2,\ 0 - 4 + 4,\ 2 - 8 + 6) = (0, 0, 0) \); row 2 is \( (1 - 0 - 1,\ -2 + 0 + 2 + 0,\ -1 - 0 + 1) = (0, 0, 0) \); row 3 is \( (0 - 2 + 2,\ 1 - 4 + 3,\ -2 + 2 - 6 + 6) = (0, 0, 0) \). Hence
+(b) Let \( a\I_3 + b\C + c\C^2 + d\C^3 = \O \). Reading entries: \( (2, 1) \): \( b - d = 0 \); \( (3, 1) \): \( c + 2d = 0 \); \( (1, 1) \): \( a + 2d = 0 \). With \( d = 1 \): \( b = 1 \), \( c = -2 \), \( a = -2 \). Check all entries of \( -2\I_3 + \C - 2\C^2 + \C^3 \): row 1 is \( (-2 + 0 - 0 + 2,\ 0 - 4 + 4,\ 2 - 8 + 6) = (0, 0, 0) \); row 2 is \( (1 - 0 - 1,\ -2 + 0 + 2 + 0,\ -1 - 0 + 1) = (0, 0, 0) \); row 3 is \( (0 - 2 + 2,\ 1 - 4 + 3,\ -2 + 2 - 6 + 6) = (0, 0, 0) \). Hence
 \[
 p = x^3 - 2x^2 + x - 2 = (x - 2)(x^2 + 1)
 \]
-satisfies \( p(\C) = 0 \). By (a) no non-zero polynomial of degree at most \( 2 \) annihilates \( \C \), so \( p \) is the monic generator of \( I_C \) (@thm-annihilator-ideal).
+satisfies \( p(\C) = \O \). By (a) no non-zero polynomial of degree at most \( 2 \) annihilates \( \C \), so \( p \) is the monic generator of \( I_C \) (@thm-annihilator-ideal).
 
 (c) \( \C^3 - 2\C^2 + \C = 2\I_3 \), that is, \( \C\,(\C^2 - 2\C + \I_3) = (\C^2 - 2\C + \I_3)\,\C = 2\I_3 \), using @thm-evaluation-homomorphism (c) for the second equality. Since \( 2 \ne 0 \) in \( \nQ \), \( \C \) is invertible with
 \[
@@ -485,7 +485,7 @@ p_i(T)\bigl(e_i(T)\elem{w}\bigr) &= h_i(T)\,p(T)\elem{w} = \elem{0} .
 :::: {#exr-polynomials-of-operators-c3}
 [C3: The same rotation over \( \nR \) and over \( \nC \)]
 
-Let \( \A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), so that \( \A^2 + \I_2 = 0 \).
+Let \( \A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), so that \( \A^2 + \I_2 = \O \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Over \( \nC \), apply @thm-kernel-splitting to \( T_{\A} \) on \( \nC^2 \) with \( p = x - i \) and \( q = x + i \). Find both kernels and write the projection onto \( \ker(\A - i\I_2) \) as a polynomial in \( \A \).
@@ -494,7 +494,7 @@ Let \( \A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), so that \( \A^2 + 
 ::::
 
 ::: {.solution}
-(a) \( (x + i) - (x - i) = 2i \), so \( \tfrac{i}{2}(x - i) - \tfrac{i}{2}(x + i) = \tfrac{i}{2}(-2i) = 1 \): take \( a = \tfrac{i}{2} \) and \( b = -\tfrac{i}{2} \). So \( p, q \) are coprime, and \( (pq)(\A) = \A^2 + \I_2 = 0 \). By @thm-kernel-splitting (c), \( \nC^2 = \ker(\A - i\I_2) \oplus \ker(\A + i\I_2) \). Solving, \( (\A - i\I_2)(z, w) = (-iz - w,\ z - iw) = \cvec{0} \) gives \( w = -iz \), so \( \ker(\A - i\I_2) = \Span((1, -i)) \); similarly \( \ker(\A + i\I_2) = \Span((1, i)) \). The projection onto \( \ker(\A - i\I_2) \) is
+(a) \( (x + i) - (x - i) = 2i \), so \( \tfrac{i}{2}(x - i) - \tfrac{i}{2}(x + i) = \tfrac{i}{2}(-2i) = 1 \): take \( a = \tfrac{i}{2} \) and \( b = -\tfrac{i}{2} \). So \( p, q \) are coprime, and \( (pq)(\A) = \A^2 + \I_2 = \O \). By @thm-kernel-splitting (c), \( \nC^2 = \ker(\A - i\I_2) \oplus \ker(\A + i\I_2) \). Solving, \( (\A - i\I_2)(z, w) = (-iz - w,\ z - iw) = \cvec{0} \) gives \( w = -iz \), so \( \ker(\A - i\I_2) = \Span((1, -i)) \); similarly \( \ker(\A + i\I_2) = \Span((1, i)) \). The projection onto \( \ker(\A - i\I_2) \) is
 \[
 b(\A)q(\A) = -\tfrac{i}{2}(\A + i\I_2) = \tfrac12(\I_2 - i\A) = \begin{pmatrix} \frac12 & \frac{i}{2} \\ -\frac{i}{2} & \frac12 \end{pmatrix}.
 \]

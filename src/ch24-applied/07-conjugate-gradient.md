@@ -575,7 +575,7 @@ whose matrix is symmetric positive definite (@prp-congruence-positivity) and who
 
 (c) By @thm-cg-optimality (d), \( \cvec{x}^{(k)} \) is the unique minimizer of \( \norm{\cvec{x} - \cvec{x}^{\star}}_{\A} \) over the affine set \( \cvec{x}^{(0)} + \cK_k(\A, \cvec{r}^{(0)}) \).
 
-(d) Correct. By @cor-cg-finite-termination the number of steps is at most the number \( d \) of distinct eigenvalues, here \( 5 \), and the order \( 1000 \) plays no part. The proof is that \( q(\A) = 0 \) for the degree-\( 5 \) polynomial with the distinct eigenvalues as roots, so the Krylov spaces stop growing at dimension \( 5 \).
+(d) Correct. By @cor-cg-finite-termination the number of steps is at most the number \( d \) of distinct eigenvalues, here \( 5 \), and the order \( 1000 \) plays no part. The proof is that \( q(\A) = \O \) for the degree-\( 5 \) polynomial with the distinct eigenvalues as roots, so the Krylov spaces stop growing at dimension \( 5 \).
 
 (e) \( \lvert T_k\rvert \le 1 \) on \( [-1,1] \), and \( T_k(z) \ge \tfrac12(z + \sqrt{z^2-1})^k \) for \( z > 1 \). The second supplies the square root: at \( z = (\kappa+1)/(\kappa-1) \) the number \( z + \sqrt{z^2-1} \) equals \( (\sqrt\kappa+1)/(\sqrt\kappa-1) \), and the square root enters through \( \sqrt{z^2-1} = 2\sqrt\kappa/(\kappa-1) \).
 :::

@@ -329,7 +329,7 @@ The basis is the same; only its order changes. Instead of listing chain by chain
 
 Let \( \lambda \in F \) and let \( w_1 \ge w_2 \ge \dots \ge w_s \ge 1 \) be a partition of an integer \( m \ge 1 \) (@def-partition-of-n). The **basic Weyr matrix** with eigenvalue \( \lambda \) and **Weyr structure** \( (w_1, \dots, w_s) \) is the matrix \( \W \in M_m(F) \), partitioned into blocks according to \( m = w_1 + \dots + w_s \), whose blocks are
 \[
-\W_{jj} = \lambda \I_{w_j}, \qquad \W_{j,j+1} = \begin{pmatrix} \I_{w_{j+1}} \\ 0 \end{pmatrix} \in M_{w_j \times w_{j+1}}(F), \qquad \W_{jl} = 0 \ \text{ otherwise} .
+\W_{jj} = \lambda \I_{w_j}, \qquad \W_{j,j+1} = \begin{pmatrix} \I_{w_{j+1}} \\ \O \end{pmatrix} \in M_{w_j \times w_{j+1}}(F), \qquad \W_{jl} = \O \ \text{ otherwise} .
 \]
 A **Weyr matrix** is a direct sum of basic Weyr matrices. A **Weyr form** of \( T \in \Lin{V} \) is a Weyr matrix \( \W \) with \( \mtx{T}{\cB}{\cB} = \W \) for some basis \( \cB \) of \( V \); for \( \A \in M_n(F) \), a Weyr form of \( \A \) is a Weyr matrix similar to \( \A \).
 :::
@@ -408,7 +408,7 @@ Let \( \W \in M_m(F) \) be a basic Weyr matrix with eigenvalue \( \lambda \) and
 :::
 
 ::: {.idea}
-Write both products blockwise. Because \( \W \) has only one non-zero block in each block row, each block equation is short: \( \E_p \K_{p+1,q} = \K_{p,q-1} \E_{q-1} \), where \( \E_j = \begin{pmatrix} \I_{w_{j+1}} \\ 0 \end{pmatrix} \). Every \( \E_j \) has full column rank, so it can be canceled on the left. Now sweep the block columns from left to right: the first block column forces \( \K_{p1} = 0 \) for \( p > 1 \), and each new column is forced by the previous one.
+Write both products blockwise. Because \( \W \) has only one non-zero block in each block row, each block equation is short: \( \E_p \K_{p+1,q} = \K_{p,q-1} \E_{q-1} \), where \( \E_j = \begin{pmatrix} \I_{w_{j+1}} \\ \O \end{pmatrix} \). Every \( \E_j \) has full column rank, so it can be canceled on the left. Now sweep the block columns from left to right: the first block column forces \( \K_{p1} = \O \) for \( p > 1 \), and each new column is forced by the previous one.
 :::
 
 ::: {.proof}
@@ -419,17 +419,17 @@ Put \( \N = \W - \lambda \I_m \) and \( \E_j = \begin{pmatrix} \I_{w_{j+1}} \\ 0
 &\qquad \text{for all } 1 \le p, q \le s.
 \end{aligned} \tag{$\ast$}
 \]
-Each \( \E_j \) is injective as a map \( F^{w_{j+1}} \to F^{w_j} \), so \( \E_j\X = 0 \) forces \( \X = 0 \) for every matrix \( \X \) with \( w_{j+1} \) rows.
+Each \( \E_j \) is injective as a map \( F^{w_{j+1}} \to F^{w_j} \), so \( \E_j\X = \O \) forces \( \X = \O \) for every matrix \( \X \) with \( w_{j+1} \) rows.
 
-We prove \( \K_{pq} = 0 \) for \( p > q \) by induction on \( q \ge 1 \).
+We prove \( \K_{pq} = \O \) for \( p > q \) by induction on \( q \ge 1 \).
 
 *Case \( q = 1 \).* Let \( p > 1 \). Taking the indices \( (p - 1, 1) \) in \( (\ast) \), the right-hand side involves \( \K_{p-1,0} \), which is undefined and therefore read as \( 0 \). So \( \E_{p-1}\K_{p,1} = 0 \), and \( p - 1 \le s - 1 \) makes \( \E_{p-1} \) one of the listed blocks; injectivity gives \( \K_{p,1} = 0 \).
 
-*Induction step.* Let \( q \ge 2 \) and assume \( \K_{p'q'} = 0 \) whenever \( p' > q' \) and \( q' < q \). Let \( p > q \). Taking the indices \( (p-1, q) \) in \( (\ast) \),
+*Induction step.* Let \( q \ge 2 \) and assume \( \K_{p'q'} = \O \) whenever \( p' > q' \) and \( q' < q \). Let \( p > q \). Taking the indices \( (p-1, q) \) in \( (\ast) \),
 \[
 \E_{p-1}\K_{pq} = \K_{p-1,q-1}\E_{q-1} .
 \]
-Here \( p - 1 > q - 1 \) and \( q - 1 < q \), so \( \K_{p-1,q-1} = 0 \) by the induction hypothesis, and the right-hand side is \( 0 \). Again \( 1 \le p - 1 \le s-1 \), so injectivity of \( \E_{p-1} \) gives \( \K_{pq} = 0 \). This completes the induction and the proof.
+Here \( p - 1 > q - 1 \) and \( q - 1 < q \), so \( \K_{p-1,q-1} = \O \) by the induction hypothesis, and the right-hand side is \( 0 \). Again \( 1 \le p - 1 \le s-1 \), so injectivity of \( \E_{p-1} \) gives \( \K_{pq} = \O \). This completes the induction and the proof.
 :::
 
 ::: {.remark}
@@ -466,7 +466,7 @@ The Weyr structure is the dual partition: \( w_1 = \#\{i : k_i \ge 1\} = 4 \), \
 ::::
 
 ::: {.solution}
-(a) \( \vLambda(\lambda) = \begin{pmatrix} a & -b \\ b & a \end{pmatrix} \in M_2(\nR) \) and \( \C_2(\lambda) = \begin{pmatrix} \vLambda(\lambda) & \I_2 \\ 0 & \vLambda(\lambda) \end{pmatrix} \in M_4(\nR) \); the real Jordan block \( \C_k(\lambda) \) has size \( 2k \) (@def-real-jordan-block).
+(a) \( \vLambda(\lambda) = \begin{pmatrix} a & -b \\ b & a \end{pmatrix} \in M_2(\nR) \) and \( \C_2(\lambda) = \begin{pmatrix} \vLambda(\lambda) & \I_2 \\ \O & \vLambda(\lambda) \end{pmatrix} \in M_4(\nR) \); the real Jordan block \( \C_k(\lambda) \) has size \( 2k \) (@def-real-jordan-block).
 
 (b) Every \( \A \in M_n(\nR) \) is similar, by a **real** invertible matrix, to a direct sum of blocks \( \J_k(\mu) \) for the real eigenvalues \( \mu \) and \( \C_k(\lambda) \) for the conjugate pairs \( \{\lambda, \conj\lambda\} \), and that matrix is unique up to the order of the blocks (@thm-real-jordan-form).
 

@@ -602,7 +602,7 @@ infinitely many of them.
 ::: {#exr-elementary-matrices-and-inverses-c3}
 [C3: Nilpotent perturbations of the identity]
 
-Let \( \A \in M_n(F) \) and suppose \( \A^k = 0 \) for some integer \( k \ge 1 \).
+Let \( \A \in M_n(F) \) and suppose \( \A^k = \O \) for some integer \( k \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \I_n + \A \) is invertible, by using item (b) of @thm-invertible-tfae.
@@ -617,6 +617,6 @@ Let \( \A \in M_n(F) \) and suppose \( \A^k = 0 \) for some integer \( k \ge 1 \
 \[
 (\I_n + \A)\sum_{j=0}^{k-1} (-1)^j \A^j = \sum_{j=0}^{k-1} (-1)^j \A^j + \sum_{j=0}^{k-1} (-1)^j \A^{j+1} = \I_n + (-1)^{k-1}\A^k = \I_n,
 \]
-since the terms \( (-1)^j\A^j \) for \( 1 \le j \le k-1 \) in the first sum cancel against the terms \( (-1)^{j-1}\A^j \) of the second, and \( \A^k = 0 \). By @thm-one-sided-inverse, \( (\I_n + \A)^{-1} = \I_n - \A + \A^2 - \dots + (-1)^{k-1}\A^{k-1} \).
+since the terms \( (-1)^j\A^j \) for \( 1 \le j \le k-1 \) in the first sum cancel against the terms \( (-1)^{j-1}\A^j \) of the second, and \( \A^k = \O \). By @thm-one-sided-inverse, \( (\I_n + \A)^{-1} = \I_n - \A + \A^2 - \dots + (-1)^{k-1}\A^{k-1} \).
 :::
 :::

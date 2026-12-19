@@ -123,7 +123,7 @@ Let \( \L, \L' \in M_n(F) \) be unit lower triangular. Then:
 :::
 
 ::: {.idea}
-Write \( \L = \I + \N \), where \( \N \) has non-zero entries only strictly below the diagonal. Multiplying two such matrices pushes the non-zero entries **further** below the diagonal, so \( \N^n = 0 \). Then the geometric series \( 1/(1 + t) = 1 - t + t^2 - \cdots \) stops after \( n \) terms and gives the inverse exactly.
+Write \( \L = \I + \N \), where \( \N \) has non-zero entries only strictly below the diagonal. Multiplying two such matrices pushes the non-zero entries **further** below the diagonal, so \( \N^n = \O \). Then the geometric series \( 1/(1 + t) = 1 - t + t^2 - \cdots \) stops after \( n \) terms and gives the inverse exactly.
 :::
 
 ::: {.proof}
@@ -145,7 +145,7 @@ For (b), let \( \K = \I - \N + \N^2 - \dots + (-1)^{n-1} \N^{n-1} \). Multiplyin
 \[
 (\I + \N)\K = \I + (-1)^{n-1} \N^{n} = \I,
 \]
-where \( \N^n = 0 \) because \( \N^n \) is \( n \)-low by the Claim applied \( n - 1 \) times. The same computation gives \( \K(\I + \N) = \I \), since \( \N \) commutes with its own powers. Hence \( \L \) is invertible with \( \L^{-1} = \K \). Finally \( \K - \I = \sum_{p=1}^{n-1} (-1)^p \N^p \) is a sum of \( 1 \)-low matrices, by the Claim, so \( \K \) is unit lower triangular. This proves the lemma.
+where \( \N^n = \O \) because \( \N^n \) is \( n \)-low by the Claim applied \( n - 1 \) times. The same computation gives \( \K(\I + \N) = \I \), since \( \N \) commutes with its own powers. Hence \( \L \) is invertible with \( \L^{-1} = \K \). Finally \( \K - \I = \sum_{p=1}^{n-1} (-1)^p \N^p \) is a sum of \( 1 \)-low matrices, by the Claim, so \( \K \) is unit lower triangular. This proves the lemma.
 :::
 
 Transposing everything, the same statements hold for **unit upper triangular** matrices (upper triangular with \( 1 \)'s on the diagonal).

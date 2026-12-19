@@ -235,11 +235,11 @@ A stochastic matrix \( \A \in M_n(\nR) \) is **absorbing** if it has at least on
 
 Number the states so that the \( t \ge 1 \) transient states come first and the \( r \ge 1 \) absorbing states last. Column \( j \) for a transient \( j \) splits into the probabilities of moving to transient states and to absorbing states, and the column of an absorbing state is a standard basis vector. So \( \A \) has the block form
 \[
-\A = \begin{pmatrix} \Q & 0 \\ \R & \I_r \end{pmatrix}, \qquad \Q \in M_t(\nR), \quad \R \in M_{r \times t}(\nR),
+\A = \begin{pmatrix} \Q & \O \\ \R & \I_r \end{pmatrix}, \qquad \Q \in M_t(\nR), \quad \R \in M_{r \times t}(\nR),
 \]
 with \( \Q, \R \ge 0 \) and \( \cvec{1}\tp\Q + \cvec{1}\tp\R = \cvec{1}\tp \). Multiplying blocks and inducting on \( m \),
 \[
-\A^{m} = \begin{pmatrix} \Q^{m} & 0 \\ \R_m & \I_r \end{pmatrix}, \qquad \R_m = \R\big(\I + \Q + \dots + \Q^{m-1}\big) ,
+\A^{m} = \begin{pmatrix} \Q^{m} & \O \\ \R_m & \I_r \end{pmatrix}, \qquad \R_m = \R\big(\I + \Q + \dots + \Q^{m-1}\big) ,
 \]
 since \( \A^{m+1} = \A\A^{m} \) has lower-left block \( \R\Q^{m} + \R_m = \R_{m+1} \). The entry \( (\Q^{m})_{ij} \) is the probability of being at transient state \( i \) after \( m \) steps from transient state \( j \); the column sums of \( \Q^{m} \) are the probabilities of not yet having been absorbed.
 
@@ -262,7 +262,7 @@ The Neumann series now does all the work.
 ::: {#thm-absorbing-chain}
 [Absorbing Chains]
 
-Let \( \A = \begin{pmatrix} \Q & 0 \\ \R & \I_r \end{pmatrix} \) be absorbing, in the block form above. Then:
+Let \( \A = \begin{pmatrix} \Q & \O \\ \R & \I_r \end{pmatrix} \) be absorbing, in the block form above. Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \I - \Q \) is invertible, and the **fundamental matrix** \( \N \coloneqq (\I - \Q)^{-1} = \sum_{k \ge 0}\Q^{k} \) satisfies \( \N \ge 0 \);

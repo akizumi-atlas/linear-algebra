@@ -36,7 +36,7 @@ Clause by clause. The two matrices are **square of the same size \( n \)**, or t
 
 **Examples.**
 
-1. **\( \B = 0 \).** Then \( \L' = 0 \), so \( \L \) is constant. The degenerate case, and it matters: it is the sanity check that the definition does not force motion.
+1. **\( \B = \O \).** Then \( \L' = \O \), so \( \L \) is constant. The degenerate case, and it matters: it is the sanity check that the definition does not force motion.
 2. **Constant \( \B \).** Put \( \L(t) = e^{t\B}\L_0e^{-t\B} \) for a fixed \( \L_0 \). By @thm-exponential-properties (b) and @lem-matrix-product-rule,
 \[
 \L'(t) = \B e^{t\B}\L_0e^{-t\B} + e^{t\B}\L_0(-\B e^{-t\B}) = \B\L - \L\B ,
@@ -48,7 +48,7 @@ A third example is worth a block of its own, because it is the one to hold in mi
 ::: {#exm-lax-nilpotent-curve}
 [A curve of matrices with a frozen spectrum]
 
-Take \( \B = \begin{psmallmatrix} 0 & 1 \\ 0 & 0\end{psmallmatrix} \) and \( \L_0 = \begin{psmallmatrix} 0 & 0 \\ 1 & 0\end{psmallmatrix} \). Since \( \B^2 = 0 \), @def-matrix-exponential gives \( e^{t\B} = \I + t\B \), and the recipe of the previous example produces
+Take \( \B = \begin{psmallmatrix} 0 & 1 \\ 0 & 0\end{psmallmatrix} \) and \( \L_0 = \begin{psmallmatrix} 0 & 0 \\ 1 & 0\end{psmallmatrix} \). Since \( \B^2 = \O \), @def-matrix-exponential gives \( e^{t\B} = \I + t\B \), and the recipe of the previous example produces
 \[
 \L(t) = \begin{pmatrix} 1 & t \\ 0 & 1\end{pmatrix}\begin{pmatrix} 0 & 0 \\ 1 & 0\end{pmatrix}\begin{pmatrix} 1 & -t \\ 0 & 1\end{pmatrix}
 = \begin{pmatrix} t & -t^2 \\ 1 & -t\end{pmatrix} .
@@ -130,7 +130,7 @@ Put \( \M(t) = e^{-t\B}\L(t)e^{t\B} \), a product of three differentiable matrix
 \[
 \begin{aligned}
 \M'(t) &= -\B e^{-t\B}\L e^{t\B} + e^{-t\B}\L' e^{t\B} + e^{-t\B}\L\B e^{t\B}\\
-&= e^{-t\B}\bigl(-\B\L + (\B\L - \L\B) + \L\B\bigr)e^{t\B} = 0 .
+&= e^{-t\B}\bigl(-\B\L + (\B\L - \L\B) + \L\B\bigr)e^{t\B} = \O .
 \end{aligned}
 \]
 By fact (A4) of Chapter 10 §09, every entry of \( \M \) is constant, so \( \M(t) = \M(0) = \L(0) \). Multiplying on the left by \( e^{t\B} \) and on the right by \( e^{-t\B} \), and using \( (e^{t\B})^{-1} = e^{-t\B} \) from @thm-exponential-properties (c), gives the formula. This proves the corollary.
@@ -280,9 +280,9 @@ Every \( \M \in M_n(\nR) \) is \( \M = \K + \U \) for exactly one skew-symmetric
 :::
 
 ::: {.proof}
-*Uniqueness.* It suffices to show that a matrix \( \X \) that is both skew-symmetric and upper triangular is \( 0 \). Its transpose \( \X\tp = -\X \) is lower triangular and upper triangular at once, hence diagonal; so \( \X \) is diagonal with \( x_{ii} = -x_{ii} \), giving \( \X = 0 \). If \( \K_1 + \U_1 = \K_2 + \U_2 \) then \( \K_1 - \K_2 = \U_2 - \U_1 \) is such an \( \X \).
+*Uniqueness.* It suffices to show that a matrix \( \X \) that is both skew-symmetric and upper triangular is \( 0 \). Its transpose \( \X\tp = -\X \) is lower triangular and upper triangular at once, hence diagonal; so \( \X \) is diagonal with \( x_{ii} = -x_{ii} \), giving \( \X = \O \). If \( \K_1 + \U_1 = \K_2 + \U_2 \) then \( \K_1 - \K_2 = \U_2 - \U_1 \) is such an \( \X \).
 
-*Existence for symmetric \( \M \)*, which is the only case we use. Put \( \K = \M_{-} - \M_{+} \), skew-symmetric by the computation after @def-toda-flow, and \( \U = \M - \K \), whose strictly lower part is \( \M_{-} - \M_{-} = 0 \), so it is upper triangular. For a general \( \M \), take \( \K = \M_{-} - (\M_{-})\tp \) and \( \U = \M - \K \); the entries of \( \U \) below the diagonal are \( m_{ij} - m_{ij} = 0 \) for \( i > j \). This proves the lemma.
+*Existence for symmetric \( \M \)*, which is the only case we use. Put \( \K = \M_{-} - \M_{+} \), skew-symmetric by the computation after @def-toda-flow, and \( \U = \M - \K \), whose strictly lower part is \( \M_{-} - \M_{-} = \O \), so it is upper triangular. For a general \( \M \), take \( \K = \M_{-} - (\M_{-})\tp \) and \( \U = \M - \K \); the entries of \( \U \) below the diagonal are \( m_{ij} - m_{ij} = 0 \) for \( i > j \). This proves the lemma.
 :::
 
 ::: {#thm-toda-qr-connection}
@@ -332,7 +332,7 @@ So the QR algorithm, applied to the exponential of a symmetric matrix, is a sequ
 \[
 \L(t) = \Q\tp\L_0\Q = \Q\tp\Q' + \R'\R^{-1} .
 \]
-Now \( \Q\tp\Q = \I \) differentiates to \( (\Q')\tp\Q + \Q\tp\Q' = 0 \), so \( \Q\tp\Q' \) is skew-symmetric, while \( \R'\R^{-1} \) is upper triangular. By @lem-skew-upper-splitting the splitting is unique, so \( \Q\tp\Q' = -\B(\L(t)) \). Differentiating \( \L = \Q\tp\L_0\Q \), inserting \( \Q\Q\tp = \I \) in each term and using \( (\Q')\tp\Q = -\Q\tp\Q' \),
+Now \( \Q\tp\Q = \I \) differentiates to \( (\Q')\tp\Q + \Q\tp\Q' = \O \), so \( \Q\tp\Q' \) is skew-symmetric, while \( \R'\R^{-1} \) is upper triangular. By @lem-skew-upper-splitting the splitting is unique, so \( \Q\tp\Q' = -\B(\L(t)) \). Differentiating \( \L = \Q\tp\L_0\Q \), inserting \( \Q\Q\tp = \I \) in each term and using \( (\Q')\tp\Q = -\Q\tp\Q' \),
 \[
 \L' = (\Q')\tp\L_0\Q + \Q\tp\L_0\Q' = -(\Q\tp\Q')\L + \L(\Q\tp\Q') = [\B(\L), \L] .
 \]
@@ -409,7 +409,7 @@ so \( [\B, \L] = \begin{psmallmatrix} 1 & -2t \\ 0 & -1\end{psmallmatrix} = \L'(
 
 (b) \( \tr\L(t) = t - t = 0 \) and \( \det\L(t) = -t^2 - (-t^2) = 0 \), so \( p_{\L(t)}(x) = x^2 \) for every \( t \). The spectrum is \( \{0\} \) at all times.
 
-(c) Yes. Since \( \B \) is constant, @cor-lax-constant-coefficient applies, and \( e^{t\B} = \I + t\B \) because \( \B^2 = 0 \). So
+(c) Yes. Since \( \B \) is constant, @cor-lax-constant-coefficient applies, and \( e^{t\B} = \I + t\B \) because \( \B^2 = \O \). So
 \[
 \L(t) = \begin{pmatrix} 1 & t \\ 0 & 1\end{pmatrix}\L(0)\begin{pmatrix} 1 & -t \\ 0 & 1\end{pmatrix},
 \qquad \L(0) = \begin{pmatrix} 0 & 0 \\ 1 & 0\end{pmatrix},
@@ -504,7 +504,7 @@ The trace is linear (@thm-trace-properties (1)) and unchanged by a cyclic shift 
 \]
 Now \( \tr(\L^{m-1}\B\L) = \tr(\L\L^{m-1}\B) = \tr(\L^{m}\B) \) by a cyclic shift, and \( \tr(\L^{m-1}\L\B) = \tr(\L^m\B) \) as well, so the bracket contributes \( 0 \). By fact (A6) of Chapter 16's introduction the function is constant on \( I \).
 
-(b) For \( n = 2 \), \( p_{\L(t)}(x) = x^2 - \tau x + \delta \) with \( \tau = \tr\L(t) \) and \( \delta = \det\L(t) \). By Cayley--Hamilton (@thm-cayley-hamilton), \( \L^2 - \tau\L + \delta\I = 0 \); taking traces gives \( \tr(\L^2) - \tau^2 + 2\delta = 0 \), that is
+(b) For \( n = 2 \), \( p_{\L(t)}(x) = x^2 - \tau x + \delta \) with \( \tau = \tr\L(t) \) and \( \delta = \det\L(t) \). By Cayley--Hamilton (@thm-cayley-hamilton), \( \L^2 - \tau\L + \delta\I = \O \); taking traces gives \( \tr(\L^2) - \tau^2 + 2\delta = 0 \), that is
 \[
 \delta = \tfrac12\bigl(\tau^2 - \tr(\L^2)\bigr).
 \]
@@ -514,11 +514,11 @@ Part (a) with \( m = 1 \) makes \( \tau \) constant and with \( m = 2 \) makes \
 :::: {#exr-lax-pairs-and-the-toda-flow-c2}
 [C2: How far \( \B \) is from being determined]
 
-Let \( (\L, \B) \) be a Lax pair on \( I \) and let \( \C \colon I \to M_n(\nC) \) satisfy \( [\C(t), \L(t)] = 0 \) for every \( t \).
+Let \( (\L, \B) \) be a Lax pair on \( I \) and let \( \C \colon I \to M_n(\nC) \) satisfy \( [\C(t), \L(t)] = \O \) for every \( t \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( (\L, \B + \C) \) is also a Lax pair.
-2. Give an example with \( \C \ne 0 \), and conclude that a Lax equation does not determine \( \B \).
+2. Give an example with \( \C \ne \O \), and conclude that a Lax equation does not determine \( \B \).
 3. Prove, using @lem-skew-upper-splitting, that there is nevertheless **exactly one** skew-symmetric \( \B \) for which \( \B + \) (upper triangular) equals a given symmetric \( \L \) — that is, the \( \B(\L) \) of @def-toda-flow is the only natural candidate once "skew-symmetric" and "upper triangular" are the two slots.
 :::
 ::::
@@ -537,7 +537,7 @@ Let \( (\L, \B) \) be a Lax pair on \( I \) and let \( \C \colon I \to M_n(\nC) 
 Let \( (\L, \B) \) be a Lax pair of real matrices on \( I \) with \( \L(t) \) symmetric for every \( t \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( [\B(t) + \B(t)\tp,\ \L(t)] = 0 \) for every \( t \).
+1. Prove that \( [\B(t) + \B(t)\tp,\ \L(t)] = \O \) for every \( t \).
 2. Deduce that \( \bigl(\L, \tfrac12(\B - \B\tp)\bigr) \) is also a Lax pair, so that \( \B \) may always be taken skew-symmetric.
 3. Determine whether the Toda \( \B(\L) \) of @def-toda-flow satisfies the hypothesis of (a). Justify your answer.
 :::
@@ -550,7 +550,7 @@ Let \( (\L, \B) \) be a Lax pair of real matrices on \( I \) with \( \L(t) \) sy
 \]
 Adding this to \( \L' = [\B, \L] \) gives \( 2\L' = [\B, \L] - [\B\tp, \L] \), while subtracting gives \( 0 = [\B, \L] + [\B\tp, \L] = [\B + \B\tp, \L] \).
 
-(b) Put \( \C = -\tfrac12(\B + \B\tp) \). By (a), \( [\B + \B\tp, \L] = 0 \), so \( [\C, \L] = 0 \), and @exr-lax-pairs-and-the-toda-flow-c2 (a) says \( (\L, \B + \C) \) is a Lax pair. But \( \B + \C = \B - \tfrac12(\B + \B\tp) = \tfrac12(\B - \B\tp) \), which is skew-symmetric. So the skew part of \( \B \) already drives the flow, and the symmetric part is inert.
+(b) Put \( \C = -\tfrac12(\B + \B\tp) \). By (a), \( [\B + \B\tp, \L] = \O \), so \( [\C, \L] = \O \), and @exr-lax-pairs-and-the-toda-flow-c2 (a) says \( (\L, \B + \C) \) is a Lax pair. But \( \B + \C = \B - \tfrac12(\B + \B\tp) = \tfrac12(\B - \B\tp) \), which is skew-symmetric. So the skew part of \( \B \) already drives the flow, and the symmetric part is inert.
 
 (c) Yes, and trivially: \( \B(\L) \) is skew-symmetric for symmetric \( \L \), so \( \B(\L) + \B(\L)\tp = 0 \), which commutes with everything. Part (b) says that this is not a lucky feature of the Toda choice but the normal form of any Lax pair with symmetric \( \L \).
 :::

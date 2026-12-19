@@ -192,7 +192,7 @@ Then \( \H \) and \( \K \) are Hermitian, \( \A = \H + i\K \), and for every \( 
 By @def-conjugate-transpose, \( (\A^{*})^{*} = \A \), \( (\B + \C)^{*} = \B^{*} + \C^{*} \) and \( (c\B)^{*} = \conj{c}\B^{*} \). Hence \( \H^{*} = \tfrac12(\A^{*} + \A) = \H \) and \( \K^{*} = \tfrac{1}{-2i}(\A^{*} - \A) = \tfrac{1}{2i}(\A - \A^{*}) = \K \). Also \( \H + i\K = \tfrac12(\A + \A^{*}) + \tfrac12(\A - \A^{*}) = \A \). For \( \cvec{x} \in \nC^n \), \( \cvec{x}^{*}\H\cvec{x} = \inner{\H\cvec{x}}{\cvec{x}} \) is real by @prp-self-adjoint-immediate (a), applied to the self-adjoint operator \( T_{\H} \), and likewise \( \cvec{x}^{*}\K\cvec{x} \). So \( \cvec{x}^{*}\A\cvec{x} = \cvec{x}^{*}\H\cvec{x} + i\,\cvec{x}^{*}\K\cvec{x} \) is the splitting of a complex number into real and imaginary parts.
 :::
 
-For example \( \J_2(0) \) has \( \H = \tfrac12\begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) and \( \K = \tfrac{1}{2i}\begin{psmallmatrix} 0 & 1 \\ -1 & 0 \end{psmallmatrix} = \tfrac12\begin{psmallmatrix} 0 & -i \\ i & 0 \end{psmallmatrix} \), both with eigenvalues \( \pm\tfrac12 \). A Hermitian \( \A \) has \( \K = 0 \), and then \( W(\A) \) lies on the real axis.
+For example \( \J_2(0) \) has \( \H = \tfrac12\begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \) and \( \K = \tfrac{1}{2i}\begin{psmallmatrix} 0 & 1 \\ -1 & 0 \end{psmallmatrix} = \tfrac12\begin{psmallmatrix} 0 & -i \\ i & 0 \end{psmallmatrix} \), both with eigenvalues \( \pm\tfrac12 \). A Hermitian \( \A \) has \( \K = \O \), and then \( W(\A) \) lies on the real axis.
 
 ::: {#thm-toeplitz-hausdorff}
 [Toeplitz–Hausdorff Theorem]
@@ -453,7 +453,7 @@ Let \( \A \in M_n(\nC) \).
 ::::
 
 ::: {.solution}
-(a) \( (\impby) \) If \( \A \) is Hermitian, \( \cvec{x}^{*}\A\cvec{x} = \inner{\A\cvec{x}}{\cvec{x}} \) is real by @prp-self-adjoint-immediate (a). \( (\imp) \) Write \( \A = \H + i\K \) as in @lem-hermitian-parts. If \( W(\A) \subseteq \nR \), then \( \cvec{x}^{*}\K\cvec{x} = \operatorname{Im}(\cvec{x}^{*}\A\cvec{x}) = 0 \) for every unit \( \cvec{x} \). By @prp-rayleigh-basic, \( \lambda_1(\K) \) and \( \lambda_n(\K) \) are values of \( \cvec{x}^{*}\K\cvec{x} \) on unit vectors, so both are \( 0 \), and every eigenvalue of \( \K \) is \( 0 \). By @cor-spectral-complex-matrix, \( \K = \U\,0\,\U^{*} = 0 \). Hence \( \A = \H \) is Hermitian.
+(a) \( (\impby) \) If \( \A \) is Hermitian, \( \cvec{x}^{*}\A\cvec{x} = \inner{\A\cvec{x}}{\cvec{x}} \) is real by @prp-self-adjoint-immediate (a). \( (\imp) \) Write \( \A = \H + i\K \) as in @lem-hermitian-parts. If \( W(\A) \subseteq \nR \), then \( \cvec{x}^{*}\K\cvec{x} = \operatorname{Im}(\cvec{x}^{*}\A\cvec{x}) = 0 \) for every unit \( \cvec{x} \). By @prp-rayleigh-basic, \( \lambda_1(\K) \) and \( \lambda_n(\K) \) are values of \( \cvec{x}^{*}\K\cvec{x} \) on unit vectors, so both are \( 0 \), and every eigenvalue of \( \K \) is \( 0 \). By @cor-spectral-complex-matrix, \( \K = \U\,\O\,\U^{*} = \O \). Hence \( \A = \H \) is Hermitian.
 
 (b) \( (\impby) \) is the example \( W(c\I) = \{c\} \). \( (\imp) \) By @prp-numerical-range-basic (b), \( W(\A - c\I) = W(\A) - c = \{0\} \subseteq \nR \), so \( \A - c\I \) is Hermitian by (a). By @prp-rayleigh-basic its extreme eigenvalues are values of the form on unit vectors, hence both \( 0 \), and as in (a) the Hermitian matrix \( \A - c\I \) with all eigenvalues \( 0 \) is \( 0 \).
 :::

@@ -69,7 +69,7 @@ By @thm-spectral-mapping, \( p_{q(T)} = \prod_i (x - q(\lambda_i)) \) splits. Gr
 ::: {#exm-spectral-mapping-3x3}
 [A Polynomial in a Non-Diagonalizable Matrix]
 
-Let \( \A = \begin{pmatrix} 1 & 1 & 1 \\ 2 & 0 & 1 \\ -3 & 3 & 2 \end{pmatrix} \in M_3(\nR) \), for which @exr-diagonalization-b1 found \( p_{\A} = (x + 1)(x - 2)^2 \) and showed that \( \A \) is not diagonalizable. Without computing any eigenvectors, find \( p_{\A^2} \), \( \tr \A^2 \) and \( \det \A^2 \). Then find \( p_{q(\A)} \) for \( q = x^2 - x - 2 \), and decide whether \( q(\A) = 0 \).
+Let \( \A = \begin{pmatrix} 1 & 1 & 1 \\ 2 & 0 & 1 \\ -3 & 3 & 2 \end{pmatrix} \in M_3(\nR) \), for which @exr-diagonalization-b1 found \( p_{\A} = (x + 1)(x - 2)^2 \) and showed that \( \A \) is not diagonalizable. Without computing any eigenvectors, find \( p_{\A^2} \), \( \tr \A^2 \) and \( \det \A^2 \). Then find \( p_{q(\A)} \) for \( q = x^2 - x - 2 \), and decide whether \( q(\A) = \O \).
 :::
 
 ::: {.solution}
@@ -83,11 +83,11 @@ by @cor-trace-det-of-polynomial. *Check.* Multiplying out,
 \]
 whose trace is \( 0 + 5 + 4 = 9 \); and \( \det \A = (-1)\cdot 2 \cdot 2 = -4 \) by @thm-trace-det-eigenvalues, so \( \det \A^2 = (\det \A)^2 = 16 \) by @thm-det-multiplicative.
 
-*The polynomial \( q \).* Here \( q = (x - 2)(x + 1) \), so \( q(-1) = 0 \) and \( q(2) = 0 \). The list for \( q(\A) \) is \( 0, 0, 0 \), and \( p_{q(\A)} = x^3 \): the only eigenvalue of \( q(\A) \) is \( 0 \). Yet \( q(\A) \ne 0 \). Indeed
+*The polynomial \( q \).* Here \( q = (x - 2)(x + 1) \), so \( q(-1) = 0 \) and \( q(2) = 0 \). The list for \( q(\A) \) is \( 0, 0, 0 \), and \( p_{q(\A)} = x^3 \): the only eigenvalue of \( q(\A) \) is \( 0 \). Yet \( q(\A) \ne \O \). Indeed
 \[
 q(\A) = \A^2 - \A - 2\I = \begin{pmatrix} -3 & 3 & 3 \\ -3 & 3 & 3 \\ 0 & 0 & 0 \end{pmatrix},
 \]
-and one checks \( q(\A)^2 = 0 \). The spectral mapping theorem sees only eigenvalues, and a non-zero matrix can have \( 0 \) as its only eigenvalue. That \( q(\A) \ne 0 \) here is no accident: if \( q(\A) = 0 \), the minimal polynomial of \( \A \) would divide (@thm-minimal-polynomial-divides) \( (x - 2)(x + 1) \), which has distinct roots, and \( \A \) would be diagonalizable by @thm-diagonalizable-iff-minimal-distinct-linear.
+and one checks \( q(\A)^2 = \O \). The spectral mapping theorem sees only eigenvalues, and a non-zero matrix can have \( 0 \) as its only eigenvalue. That \( q(\A) \ne \O \) here is no accident: if \( q(\A) = \O \), the minimal polynomial of \( \A \) would divide (@thm-minimal-polynomial-divides) \( (x - 2)(x + 1) \), which has distinct roots, and \( \A \) would be diagonalizable by @thm-diagonalizable-iff-minimal-distinct-linear.
 :::
 
 ::: {.warning}
@@ -112,10 +112,10 @@ Chapter 8 proved, in @exr-commutators-and-shoda-c2, that a matrix \( \C \) over 
 Let \( n \ge 1 \) and \( \A \in M_n(\nC) \). The following are equivalent:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A \) is nilpotent, that is, \( \A^s = 0 \) for some \( s \ge 1 \);
+1. \( \A \) is nilpotent, that is, \( \A^s = \O \) for some \( s \ge 1 \);
 2. \( \spec(\A) = \{0\} \);
 3. \( p_{\A} = x^n \);
-4. \( \A^n = 0 \);
+4. \( \A^n = \O \);
 5. \( \tr \A^k = 0 \) for \( k = 1, 2, \dots, n \).
 :::
 
@@ -127,11 +127,11 @@ The same holds for \( \A \in M_n(F) \) when \( F \) is a subfield of \( \nC \), 
 :::
 
 ::: {.proof}
-(a) \( \imp \) (b). Let \( \A^{s} = 0 \) with \( s \ge 1 \). If \( \A\cvec{v} = \lambda\cvec{v} \) with \( \cvec{v} \ne \cvec{0} \), then \( \A^{s}\cvec{v} = \lambda^{s}\cvec{v} \) by induction on \( s \), so \( \lambda^{s}\cvec{v} = \cvec{0} \) and \( \lambda^{s} = 0 \) by @thm-zero-product; hence \( \lambda = 0 \), since a product of non-zero scalars is non-zero (@thm-field-basic-properties (f)). So \( \spec(\A) \subseteq \{0\} \). Conversely \( \A \) is not injective: if it were, its \( s \)-fold composite \( \A^{s} \) would be injective too (@thm-composition-preserves (a)), whereas \( \A^{s} = 0 \) is not injective on \( \nC^{n} \ne \{\cvec{0}\} \). Hence \( 0 \in \spec(\A) \) by @thm-eigenvalue-characterizations ((b) \( \imp \) (a)), and \( \spec(\A) = \{0\} \).
+(a) \( \imp \) (b). Let \( \A^{s} = \O \) with \( s \ge 1 \). If \( \A\cvec{v} = \lambda\cvec{v} \) with \( \cvec{v} \ne \cvec{0} \), then \( \A^{s}\cvec{v} = \lambda^{s}\cvec{v} \) by induction on \( s \), so \( \lambda^{s}\cvec{v} = \cvec{0} \) and \( \lambda^{s} = 0 \) by @thm-zero-product; hence \( \lambda = 0 \), since a product of non-zero scalars is non-zero (@thm-field-basic-properties (f)). So \( \spec(\A) \subseteq \{0\} \). Conversely \( \A \) is not injective: if it were, its \( s \)-fold composite \( \A^{s} \) would be injective too (@thm-composition-preserves (a)), whereas \( \A^{s} = \O \) is not injective on \( \nC^{n} \ne \{\cvec{0}\} \). Hence \( 0 \in \spec(\A) \) by @thm-eigenvalue-characterizations ((b) \( \imp \) (a)), and \( \spec(\A) = \{0\} \).
 
 (b) \( \imp \) (c). By @cor-complex-polynomial-splits, \( p_{\A} = (x - z_1)\cdots(x - z_n) \) with \( z_i \in \nC \). Each \( z_i \) is an eigenvalue (@thm-eigenvalue-characterizations), hence \( 0 \), so \( p_{\A} = x^n \).
 
-(c) \( \imp \) (d). By @cor-complex-triangularizable, \( \A = \P \U \P^{-1} \) with \( \P \) invertible and \( \U \) upper triangular, and by @thm-diagonal-of-triangular-form the diagonal entries of \( \U \) are the roots of \( p_{\A} = x^n \), all \( 0 \). Then \( \U\cvec{e}_1 = \cvec{0} \) and \( \U\cvec{e}_j \in \Span(\cvec{e}_1, \dots, \cvec{e}_{j-1}) \) for \( j \ge 2 \), since column \( j \) of \( \U \) has zeros from row \( j \) down. By induction on \( j \), \( \U^j\cvec{e}_j = \cvec{0} \), hence \( \U^n\cvec{e}_j = \U^{n-j}\U^j\cvec{e}_j = \cvec{0} \) for every \( j \), and \( \U^n = 0 \). By @prp-similarity-invariants (c), \( \A^n = \P \U^n\P^{-1} = 0 \).
+(c) \( \imp \) (d). By @cor-complex-triangularizable, \( \A = \P \U \P^{-1} \) with \( \P \) invertible and \( \U \) upper triangular, and by @thm-diagonal-of-triangular-form the diagonal entries of \( \U \) are the roots of \( p_{\A} = x^n \), all \( 0 \). Then \( \U\cvec{e}_1 = \cvec{0} \) and \( \U\cvec{e}_j \in \Span(\cvec{e}_1, \dots, \cvec{e}_{j-1}) \) for \( j \ge 2 \), since column \( j \) of \( \U \) has zeros from row \( j \) down. By induction on \( j \), \( \U^j\cvec{e}_j = \cvec{0} \), hence \( \U^n\cvec{e}_j = \U^{n-j}\U^j\cvec{e}_j = \cvec{0} \) for every \( j \), and \( \U^n = \O \). By @prp-similarity-invariants (c), \( \A^n = \P \U^n\P^{-1} = \O \).
 
 (d) \( \imp \) (a). Take \( s = n \).
 
@@ -143,13 +143,13 @@ The same holds for \( \A \in M_n(F) \) when \( F \) is a subfield of \( \nC \), 
 \]
 In matrix form, \( \W\cvec{m} = \cvec{0} \), where \( \cvec{m} = (m_1, \dots, m_r) \in \nC^r \) and \( \W \in M_r(\nC) \) has \( (k, j) \)-entry \( \mu_j^{\,k} = \mu_j^{\,k-1}\mu_j \). Hence \( \W = V(\mu_1, \dots, \mu_r)\tp\,\diag(\mu_1, \dots, \mu_r) \), where \( V(\mu_1, \dots, \mu_r) \) is the Vandermonde matrix with \( (j, k) \)-entry \( \mu_j^{\,k-1} \) (@thm-vandermonde-determinant). The \( \mu_j \) are distinct, so \( V \) is invertible (@cor-vandermonde-nonzero), and so is \( V\tp \), with inverse \( (V^{-1})\tp \) (@thm-transpose-properties). The \( \mu_j \) are non-zero, so \( \diag(\mu_1, \dots, \mu_r) \) is invertible. Therefore \( \W \) is invertible, and \( \cvec{m} = \W^{-1}\cvec{0} = \cvec{0} \). But \( m_1 \) is a positive integer, and \( m_1 \ne 0 \) in \( \nC \). This contradiction shows that every \( \lambda_i = 0 \), so \( \spec(\A) = \{0\} \).
 
-For a subfield \( F \subseteq \nC \), regard \( \A \) as a complex matrix. Its powers, their traces, its characteristic polynomial and the condition \( \A^s = 0 \) are computed by the same arithmetic in \( F \) and in \( \nC \), so (a), (c), (d) and (e) mean the same thing over \( F \) and over \( \nC \), and the equivalences carry over.
+For a subfield \( F \subseteq \nC \), regard \( \A \) as a complex matrix. Its powers, their traces, its characteristic polynomial and the condition \( \A^s = \O \) are computed by the same arithmetic in \( F \) and in \( \nC \), so (a), (c), (d) and (e) mean the same thing over \( F \) and over \( \nC \), and the equivalences carry over.
 :::
 
-In the setting of @exr-commutators-and-shoda-c2, where \( \C = [\A, \B] \) commutes with \( \A \), part (a) of that exercise gives \( \tr \C^k = 0 \) for all \( k \ge 1 \), and for complex matrices the theorem now shows at once that \( \C^n = 0 \). That exercise remains the route for a general field of characteristic \( 0 \).
+In the setting of @exr-commutators-and-shoda-c2, where \( \C = [\A, \B] \) commutes with \( \A \), part (a) of that exercise gives \( \tr \C^k = 0 \) for all \( k \ge 1 \), and for complex matrices the theorem now shows at once that \( \C^n = \O \). That exercise remains the route for a general field of characteristic \( 0 \).
 
 ::: {.warning}
-**The characteristic matters.** Over \( \nF_p \), the identity \( \I_p \in M_p(\nF_p) \) has \( \tr \I_p^{\,k} = p \cdot 1 = 0 \) for every \( k \), yet \( \I_p^{\,k} = \I_p \ne 0 \). The proof above breaks exactly where it used that the positive integer \( m_1 \) is non-zero in the field: here the multiplicity \( m_1 = p \) of the eigenvalue \( 1 \) is \( 0 \) in \( \nF_p \).
+**The characteristic matters.** Over \( \nF_p \), the identity \( \I_p \in M_p(\nF_p) \) has \( \tr \I_p^{\,k} = p \cdot 1 = 0 \) for every \( k \), yet \( \I_p^{\,k} = \I_p \ne \O \). The proof above breaks exactly where it used that the positive integer \( m_1 \) is non-zero in the field: here the multiplicity \( m_1 = p \) of the eigenvalue \( 1 \) is \( 0 \) in \( \nF_p \).
 :::
 
 ## \( \A \B \) and \( \B \A \)
@@ -174,26 +174,26 @@ Consequently:
 ::: {.idea}
 We want one big matrix that "contains" \( \A \B \) and another that "contains" \( \B \A \), and that are similar to each other. Put them in \( (m + n) \times (m + n) \) block form:
 \[
-\M = \begin{pmatrix} \A \B & 0 \\ \B & 0 \end{pmatrix}, \qquad \N = \begin{pmatrix} 0 & 0 \\ \B & \B \A \end{pmatrix}.
+\M = \begin{pmatrix} \A \B & \O \\ \B & \O \end{pmatrix}, \qquad \N = \begin{pmatrix} \O & \O \\ \B & \B \A \end{pmatrix}.
 \]
-Both are block triangular, so their characteristic polynomials are \( p_{\A \B} \cdot x^n \) and \( x^m \cdot p_{\B \A} \). The invertible block matrix \( \S = \begin{pmatrix} \I_m & \A \\ 0 & \I_n \end{pmatrix} \) turns one into the other: \( \M \S \) and \( \S \N \) are both \( \begin{pmatrix} \A \B & \A \B \A \\ \B & \B \A \end{pmatrix} \).
+Both are block triangular, so their characteristic polynomials are \( p_{\A \B} \cdot x^n \) and \( x^m \cdot p_{\B \A} \). The invertible block matrix \( \S = \begin{pmatrix} \I_m & \A \\ \O & \I_n \end{pmatrix} \) turns one into the other: \( \M \S \) and \( \S \N \) are both \( \begin{pmatrix} \A \B & \A \B \A \\ \B & \B \A \end{pmatrix} \).
 :::
 
 ::: {.proof}
 Let \( \M, \N, \S \in M_{m+n}(F) \) be the block matrices displayed in the Idea, partitioned by \( m, n \) in rows and columns. By @thm-block-multiplication,
 \[
 \begin{aligned}
-\M \S &= \begin{pmatrix} \A \B\cdot \I_m + 0 & \A \B\cdot \A + 0 \\ \B\cdot \I_m + 0 & \B\cdot \A + 0 \end{pmatrix} = \begin{pmatrix} \A \B & \A \B \A \\ \B & \B \A \end{pmatrix}, \\
-\S \N &= \begin{pmatrix} 0 + \A \B & 0 + \A\cdot \B \A \\ 0 + \B & 0 + \B \A \end{pmatrix} = \begin{pmatrix} \A \B & \A \B \A \\ \B & \B \A \end{pmatrix},
+\M \S &= \begin{pmatrix} \A \B\cdot \I_m + \O & \A \B\cdot \A + \O \\ \B\cdot \I_m + \O & \B\cdot \A + \O \end{pmatrix} = \begin{pmatrix} \A \B & \A \B \A \\ \B & \B \A \end{pmatrix}, \\
+\S \N &= \begin{pmatrix} \O + \A \B & \O + \A\cdot \B \A \\ \O + \B & \O + \B \A \end{pmatrix} = \begin{pmatrix} \A \B & \A \B \A \\ \B & \B \A \end{pmatrix},
 \end{aligned}
 \]
-using associativity (@thm-matrix-multiplication-properties). So \( \M \S = \S \N \). The matrix \( \S \) is invertible: by @thm-block-multiplication, \( \begin{pmatrix} \I_m & \A \\ 0 & \I_n \end{pmatrix}\begin{pmatrix} \I_m & -\A \\ 0 & \I_n \end{pmatrix} = \begin{pmatrix} \I_m & -\A + \A \\ 0 & \I_n \end{pmatrix} = \I_{m+n} \), and @thm-one-sided-inverse applies. Hence \( \S^{-1}\M \S = \N \), and \( p_{\M} = p_{\N} \) by @thm-charpoly-similarity-invariant.
+using associativity (@thm-matrix-multiplication-properties). So \( \M \S = \S \N \). The matrix \( \S \) is invertible: by @thm-block-multiplication, \( \begin{pmatrix} \I_m & \A \\ \O & \I_n \end{pmatrix}\begin{pmatrix} \I_m & -\A \\ \O & \I_n \end{pmatrix} = \begin{pmatrix} \I_m & -\A + \A \\ \O & \I_n \end{pmatrix} = \I_{m+n} \), and @thm-one-sided-inverse applies. Hence \( \S^{-1}\M \S = \N \), and \( p_{\M} = p_{\N} \) by @thm-charpoly-similarity-invariant.
 
-Now compute both sides. The matrix \( x\I_{m+n} - \M = \begin{pmatrix} x\I_m - \A \B & 0 \\ -\B & x\I_n \end{pmatrix} \) is lower block triangular with square diagonal blocks, so by @thm-det-block-triangular, which holds over the commutative ring \( F[x] \) (the remarks before @exm-charpoly-small), and by @thm-det-triangular for \( x\I_n \),
+Now compute both sides. The matrix \( x\I_{m+n} - \M = \begin{pmatrix} x\I_m - \A \B & \O \\ -\B & x\I_n \end{pmatrix} \) is lower block triangular with square diagonal blocks, so by @thm-det-block-triangular, which holds over the commutative ring \( F[x] \) (the remarks before @exm-charpoly-small), and by @thm-det-triangular for \( x\I_n \),
 \[
 p_{\M}(x) = \det(x\I_m - \A \B)\,\det(x\I_n) = p_{\A \B}(x)\,x^n .
 \]
-Likewise \( x\I_{m+n} - \N = \begin{pmatrix} x\I_m & 0 \\ -\B & x\I_n - \B \A \end{pmatrix} \) gives \( p_{\N}(x) = x^m\,p_{\B \A}(x) \). Since \( p_{\M} = p_{\N} \), this proves \( x^np_{\A \B} = x^mp_{\B \A} \).
+Likewise \( x\I_{m+n} - \N = \begin{pmatrix} x\I_m & \O \\ -\B & x\I_n - \B \A \end{pmatrix} \) gives \( p_{\N}(x) = x^m\,p_{\B \A}(x) \). Since \( p_{\M} = p_{\N} \), this proves \( x^np_{\A \B} = x^mp_{\B \A} \).
 
 (a) Let \( \lambda \ne 0 \). Then \( \lambda \) is not a root of \( x^n \), so \( \operatorname{mult}_\lambda(x^n) = 0 \), and similarly for \( x^m \). By @thm-multiplicity-of-product,
 \[
@@ -226,7 +226,7 @@ For instance, the all-ones matrix \( \cvec{1}\cvec{1}\tp \in M_n(\nR) \), with \
 \]
 
 ::: {.warning}
-**The zero eigenvalue behaves differently, and \( \A \B \) need not be similar to \( \B \A \).** Take \( \A = \E_{12} \) and \( \B = \E_{11} \) in \( M_2(F) \). Then \( \A \B = \E_{12}\E_{11} = 0 \) and \( \B \A = \E_{11}\E_{12} = \E_{12} \). Both have \( p = x^2 \), as the theorem demands. But \( g_{\A \B}(0) = 2 \) while \( g_{\B \A}(0) = 1 \), and \( \A \B = 0 \) is similar only to \( 0 \), so \( \A \B \not\sim \B \A \). For rectangular matrices even the algebraic multiplicities of \( 0 \) differ, by \( |m - n| \).
+**The zero eigenvalue behaves differently, and \( \A \B \) need not be similar to \( \B \A \).** Take \( \A = \E_{12} \) and \( \B = \E_{11} \) in \( M_2(F) \). Then \( \A \B = \E_{12}\E_{11} = \O \) and \( \B \A = \E_{11}\E_{12} = \E_{12} \). Both have \( p = x^2 \), as the theorem demands. But \( g_{\A \B}(0) = 2 \) while \( g_{\B \A}(0) = 1 \), and \( \A \B = \O \) is similar only to \( 0 \), so \( \A \B \not\sim \B \A \). For rectangular matrices even the algebraic multiplicities of \( 0 \) differ, by \( |m - n| \).
 :::
 
 ::: {.check}
@@ -346,7 +346,7 @@ For \( k = 1 \) this is \( \frac15\begin{pmatrix} 8 - 3 & 8 + 2 \\ 12 + 3 & 12 -
 3. True or false: if \( \A \in M_{2 \times 3}(F) \) and \( \B \in M_{3 \times 2}(F) \), then \( p_{\A \B} = p_{\B \A} \). Justify your answer.
 4. True or false: for all \( \A, \B \in M_n(F) \), \( \A \B \) is similar to \( \B \A \). Justify your answer.
 5. Define a left eigenvector of \( \A \in M_n(F) \), and say how left eigenvectors of \( \A \) are related to \( \A\tp \).
-6. True or false: a matrix \( \A \in M_3(\nC) \) with \( \tr \A = \tr \A^2 = \tr \A^3 = 0 \) satisfies \( \A^3 = 0 \). Justify your answer.
+6. True or false: a matrix \( \A \in M_3(\nC) \) with \( \tr \A = \tr \A^2 = \tr \A^3 = 0 \) satisfies \( \A^3 = \O \). Justify your answer.
 :::
 ::::
 
@@ -357,7 +357,7 @@ For \( k = 1 \) this is \( \frac15\begin{pmatrix} 8 - 3 & 8 + 2 \\ 12 + 3 & 12 -
 
 (c) False. They have different degrees, \( 2 \) and \( 3 \). The correct identity is \( x^3p_{\A \B} = x^2p_{\B \A} \), that is, \( p_{\B \A} = x\,p_{\A \B} \) (@thm-ab-ba-eigenvalues).
 
-(d) False. \( \A = \E_{12} \), \( \B = \E_{11} \) give \( \A \B = 0 \) and \( \B \A = \E_{12} \ne 0 \), and the only matrix similar to \( 0 \) is \( 0 \).
+(d) False. \( \A = \E_{12} \), \( \B = \E_{11} \) give \( \A \B = \O \) and \( \B \A = \E_{12} \ne \O \), and the only matrix similar to \( 0 \) is \( 0 \).
 
 (e) A non-zero \( \cvec{y} \in F^n \) with \( \cvec{y}\tp \A = \lambda\cvec{y}\tp \) for some \( \lambda \in F \). Equivalently, \( \cvec{y} \) is an eigenvector of \( \A\tp \) for \( \lambda \) (@prp-left-eigenvectors-transpose).
 
@@ -383,7 +383,7 @@ The list of eigenvalues of \( \A \) with multiplicity is \( 1, 1, -2 \), since \
 
 (a) With \( q = x^2 + x + 1 \), \( q(1) = 3 \) and \( q(-2) = 4 - 2 + 1 = 3 \). By @thm-spectral-mapping, \( p_{q(\A)} = (x - 3)^3 \), and by @cor-trace-det-of-polynomial, \( \tr q(\A) = 9 \) and \( \det q(\A) = 27 \ne 0 \). So \( \A^2 + \A + \I \) is invertible (@thm-invertible-tfae-det).
 
-(b) With \( r = x^2 + x - 2 = (x - 1)(x + 2) \), \( r(1) = r(-2) = 0 \), so \( p_{r(\A)} = x^3 \) by @thm-spectral-mapping. By @thm-nilpotent-trace-powers ((c) \( \imp \) (d)), \( r(\A)^3 = 0 \), so \( \A^2 + \A - 2\I \) is nilpotent.
+(b) With \( r = x^2 + x - 2 = (x - 1)(x + 2) \), \( r(1) = r(-2) = 0 \), so \( p_{r(\A)} = x^3 \) by @thm-spectral-mapping. By @thm-nilpotent-trace-powers ((c) \( \imp \) (d)), \( r(\A)^3 = \O \), so \( \A^2 + \A - 2\I \) is nilpotent.
 
 (c) By @cor-trace-det-of-polynomial, \( \tr \A^5 = 1 + 1 + (-2)^5 = -30 \). Also \( \det \A = 1 \cdot 1 \cdot (-2) = -2 \ne 0 \) (@thm-trace-det-eigenvalues), so \( \A \) is invertible and \( \det(\A^{-1}) = (\det \A)^{-1} = -\frac12 \) (@cor-det-inverse).
 :::
@@ -501,7 +501,7 @@ Equal characteristic polynomials have the same roots (@thm-eigenvalue-characteri
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( \omega = e^{2\pi i/3} \in \nC \) and \( \C = \diag(1, \omega, \omega^2) \). Show that \( \tr \C = \tr \C^2 = 0 \) but \( \C \) is not nilpotent. Explain why this does not contradict @thm-nilpotent-trace-powers.
 2. Let \( n \ge 2 \). Give a matrix \( \C \in M_n(\nC) \) with \( \tr \C^k = 0 \) for \( k = 1, \dots, n - 1 \) that is not nilpotent.
-3. Let \( \A, \B \in M_n(\nC) \) and suppose \( \C = \A \B - \B \A \) commutes with \( \A \). Prove that \( \C^n = 0 \).
+3. Let \( \A, \B \in M_n(\nC) \) and suppose \( \C = \A \B - \B \A \) commutes with \( \A \). Prove that \( \C^n = \O \).
 4. Over \( \nF_2 \), find a non-nilpotent \( \C \in M_2(\nF_2) \) with \( \tr \C^k = 0 \) for every \( k \ge 1 \).
 :::
 ::::
@@ -511,7 +511,7 @@ Equal characteristic polynomials have the same roots (@thm-eigenvalue-characteri
 
 (b) Let \( \zeta = e^{2\pi i/n} \) and \( \C = \diag(1, \zeta, \dots, \zeta^{n-1}) \). For \( 1 \le k \le n - 1 \), \( \zeta^k \ne 1 \) and \( (\zeta^k)^n = 1 \), so \( \tr \C^k = \sum_{j=0}^{n-1} (\zeta^k)^j = \frac{(\zeta^k)^n - 1}{\zeta^k - 1} = 0 \) by the geometric sum. But \( \C^k \) has the entry \( 1 \) in position \( (1, 1) \) for all \( k \), so \( \C \) is not nilpotent.
 
-(c) By @exr-commutators-and-shoda-c2 (a), \( \tr \C^k = 0 \) for every \( k \ge 1 \), in particular for \( k = 1, \dots, n \). By @thm-nilpotent-trace-powers ((e) \( \imp \) (d)), \( \C^n = 0 \).
+(c) By @exr-commutators-and-shoda-c2 (a), \( \tr \C^k = 0 \) for every \( k \ge 1 \), in particular for \( k = 1, \dots, n \). By @thm-nilpotent-trace-powers ((e) \( \imp \) (d)), \( \C^n = \O \).
 
-(d) \( \C = \I_2 \): \( \tr \C^k = 1 + 1 = 0 \) in \( \nF_2 \) for every \( k \), and \( \C^k = \I_2 \ne 0 \).
+(d) \( \C = \I_2 \): \( \tr \C^k = 1 + 1 = 0 \) in \( \nF_2 \) for every \( k \), and \( \C^k = \I_2 \ne \O \).
 :::

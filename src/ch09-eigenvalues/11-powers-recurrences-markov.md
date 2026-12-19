@@ -112,7 +112,7 @@ Here \( p = x^2 - 4x + 4 = (x - 2)^2 \), and the window matrix is \( \C = \begin
 \[
 \N^2 = \begin{pmatrix} 4 - 4 & -2 + 2 \\ 8 - 8 & -4 + 4 \end{pmatrix} = 0 .
 \]
-*Claim:* \( \C^k = 2^k\I + k2^{k-1}\N \) for all \( k \in \nN \). For \( k = 0 \) both sides are \( \I \). If it holds for \( k \), then, since \( \C = 2\I + \N \) and \( \N^2 = 0 \),
+*Claim:* \( \C^k = 2^k\I + k2^{k-1}\N \) for all \( k \in \nN \). For \( k = 0 \) both sides are \( \I \). If it holds for \( k \), then, since \( \C = 2\I + \N \) and \( \N^2 = \O \),
 \[
 \begin{aligned}
 \C^{k+1} &= \big(2^k\I + k2^{k-1}\N\big)(2\I + \N) \\

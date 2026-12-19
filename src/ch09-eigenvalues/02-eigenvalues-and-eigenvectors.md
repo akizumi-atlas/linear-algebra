@@ -421,7 +421,7 @@ Let \( F \) be a field of characteristic not \( 2 \), and let \( \tau \colon M_2
 ::::
 
 ::: {.solution}
-(a) Let \( \tau(\X) = \lambda \X \) with \( \X \ne 0 \). Since \( (\X\tp)\tp = \X \) (@thm-transpose-properties), \( \X = \tau(\tau(\X)) = \tau(\lambda \X) = \lambda\tau(\X) = \lambda^2\X \). So \( (\lambda^2 - 1)\X = 0 \) with \( \X \ne 0 \), and \( \lambda^2 = 1 \) by @thm-zero-product.
+(a) Let \( \tau(\X) = \lambda \X \) with \( \X \ne \O \). Since \( (\X\tp)\tp = \X \) (@thm-transpose-properties), \( \X = \tau(\tau(\X)) = \tau(\lambda \X) = \lambda\tau(\X) = \lambda^2\X \). So \( (\lambda^2 - 1)\X = \O \) with \( \X \ne \O \), and \( \lambda^2 = 1 \) by @thm-zero-product.
 
 (b) From \( \lambda^2 - 1 = (\lambda - 1)(\lambda + 1) = 0 \), the only candidates are \( 1 \) and \( -1 \), which are different because the characteristic is not \( 2 \). \( E_1(\tau) = \{ \X : \X\tp = \X \} \) is the space of symmetric matrices. Writing \( \X = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \), the condition is \( b = c \), so \( E_1(\tau) = \Span(\E_{11}, \E_{22}, \E_{12} + \E_{21}) \), and these three matrices are independent (compare entries). \( E_{-1}(\tau) = \{ \X : \X\tp = -\X \} \) is the space of skew-symmetric matrices. The condition \( \X\tp = -\X \) says \( a = -a \), \( d = -d \) and \( c = -b \); since \( 2 \ne 0 \), \( a = d = 0 \), so \( E_{-1}(\tau) = \Span(\E_{12} - \E_{21}) \). Both eigenspaces are non-zero, so \( \spec(\tau) = \{1, -1\} \). This agrees with @thm-involution-decomposition: \( \tau^2 = \id \), and \( M_2(F) = E_1(\tau) \oplus E_{-1}(\tau) \), with dimensions \( 3 + 1 = 4 \).
 :::

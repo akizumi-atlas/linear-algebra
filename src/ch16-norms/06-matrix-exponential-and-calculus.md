@@ -93,7 +93,7 @@ Why does @thm-exponential-norm-bound (a) fail for the Frobenius norm, and what i
 :::
 
 ::: {.solution}
-Because \( \norm{\I_n}_F = \sqrt n \), so already at \( \A = 0 \) the claim reads \( \sqrt n \le 1 \). Repeating the proof with the term \( m = 0 \) kept separate gives the correct version for any matrix norm: \( \norm{e^{\A}} \le \norm{\I} + e^{\norm{\A}} - 1 \). This is the same correction as in @exr-neumann-series-c3, and it comes from the same place: only an induced norm has \( \norm{\I} = 1 \).
+Because \( \norm{\I_n}_F = \sqrt n \), so already at \( \A = \O \) the claim reads \( \sqrt n \le 1 \). Repeating the proof with the term \( m = 0 \) kept separate gives the correct version for any matrix norm: \( \norm{e^{\A}} \le \norm{\I} + e^{\norm{\A}} - 1 \). This is the same correction as in @exr-neumann-series-c3, and it comes from the same place: only an induced norm has \( \norm{\I} = 1 \).
 :::
 
 ## Decay in the stable case
@@ -174,7 +174,7 @@ Let \( \A = \begin{pmatrix} -1 & 5 \\ 0 & -1 \end{pmatrix} \). Find \( \mu \), c
 ::: {.solution}
 *The eigenvalues.* \( \A \) is upper triangular with both diagonal entries \( -1 \), so \( \spec(\A) = \{-1\} \) (@thm-diagonal-of-triangular-form (b)) and \( \mu = -1 < 0 \): the matrix is stable.
 
-*The exponential.* Write \( \A = -\I + 5\N \) with \( \N = \begin{psmallmatrix} 0&1\\0&0\end{psmallmatrix} \). The two summands commute and \( \N^{2} = 0 \), so @cor-exponential-of-jordan-block gives
+*The exponential.* Write \( \A = -\I + 5\N \) with \( \N = \begin{psmallmatrix} 0&1\\0&0\end{psmallmatrix} \). The two summands commute and \( \N^{2} = \O \), so @cor-exponential-of-jordan-block gives
 \[
 e^{t\A} = e^{-t}(\I + 5t\N) = e^{-t}\begin{pmatrix} 1 & 5t \\ 0 & 1\end{pmatrix} .
 \]
@@ -381,7 +381,7 @@ whose derivative at \( 0 \) is \( \begin{psmallmatrix} -1 & 0 \\ -1 & 0\end{psma
 :::
 
 ::: {.solution}
-Only in the last line, where \( \adj\A(t_0) \) is rewritten as \( \det\A(t_0)\A(t_0)^{-1} \). The adjugate itself is defined for every square matrix (@def-adjugate), so the first form survives. At a \( t_0 \) with \( \det\A(t_0) = 0 \) it still gives a number: for \( \A(t) = \diag(t, t) \) at \( t_0 = 0 \) we get \( \adj\A(0) = 0 \), so the derivative of \( \det\A(t) = t^{2} \) is \( 0 \) there, which is correct. The second form would read "\( 0 \) times something undefined".
+Only in the last line, where \( \adj\A(t_0) \) is rewritten as \( \det\A(t_0)\A(t_0)^{-1} \). The adjugate itself is defined for every square matrix (@def-adjugate), so the first form survives. At a \( t_0 \) with \( \det\A(t_0) = 0 \) it still gives a number: for \( \A(t) = \diag(t, t) \) at \( t_0 = 0 \) we get \( \adj\A(0) = \O \), so the derivative of \( \det\A(t) = t^{2} \) is \( 0 \) there, which is correct. The second form would read "\( 0 \) times something undefined".
 :::
 
 ## Exercises
@@ -426,7 +426,7 @@ For each matrix, compute \( \norm{e^{\A}}_{\infty} \) exactly and compare with \
 ::::
 
 ::: {.solution}
-(a) \( \A^{2} = 0 \), so the series stops: \( e^{\A} = \I + \A = \begin{psmallmatrix} 1 & 3 \\ 0 & 1\end{psmallmatrix} \), with \( \norm{e^{\A}}_{\infty} = 4 \). Also \( \norm{\A}_{\infty} = 3 \), so the bound is \( e^{3} \approx 20.09 \). Correct, and loose by a factor of about \( 5 \).
+(a) \( \A^{2} = \O \), so the series stops: \( e^{\A} = \I + \A = \begin{psmallmatrix} 1 & 3 \\ 0 & 1\end{psmallmatrix} \), with \( \norm{e^{\A}}_{\infty} = 4 \). Also \( \norm{\A}_{\infty} = 3 \), so the bound is \( e^{3} \approx 20.09 \). Correct, and loose by a factor of about \( 5 \).
 
 (b) \( e^{\A} = \diag(e, e^{-4}) \), so \( \norm{e^{\A}}_{\infty} = e \approx 2.718 \). Here \( \norm{\A}_{\infty} = 4 \) and the bound is \( e^{4} \approx 54.6 \). The bound is governed by the entry of largest modulus, \( -4 \), while the exponential is governed by the largest **real part**, \( 1 \). This is the discrepancy @thm-exponential-decay exists to remove.
 :::
@@ -444,7 +444,7 @@ Let \( \A = \begin{pmatrix} -2 & 4 \\ 0 & -2 \end{pmatrix} \).
 ::::
 
 ::: {.solution}
-(a) \( \A \) is upper triangular with diagonal \( -2, -2 \), so \( \spec(\A) = \{-2\} \) (@thm-diagonal-of-triangular-form (b)) and \( \mu = -2 \). Writing \( \A = -2\I + 4\N \) with \( \N = \begin{psmallmatrix} 0&1\\0&0\end{psmallmatrix} \), the summands commute and \( \N^2 = 0 \), so by @cor-exponential-of-jordan-block
+(a) \( \A \) is upper triangular with diagonal \( -2, -2 \), so \( \spec(\A) = \{-2\} \) (@thm-diagonal-of-triangular-form (b)) and \( \mu = -2 \). Writing \( \A = -2\I + 4\N \) with \( \N = \begin{psmallmatrix} 0&1\\0&0\end{psmallmatrix} \), the summands commute and \( \N^2 = \O \), so by @cor-exponential-of-jordan-block
 \[
 e^{t\A} = e^{-2t}\begin{pmatrix} 1 & 4t \\ 0 & 1 \end{pmatrix},
 \qquad \norm{e^{t\A}}_{\infty} = e^{-2t}(1 + 4t) .
@@ -558,7 +558,7 @@ Let \( \cvec{x} \colon \nR \to \nC^{n} \) be differentiable with \( \cvec{x}' = 
 ::::
 
 ::: {.solution}
-(a) \( V(t) \) is a \( 1 \times 1 \) matrix, and \( V(t)^{*} = \cvec{x}^{*}\X^{*}\cvec{x} = \cvec{x}^{*}\X\cvec{x} = V(t) \) since \( \X \) is Hermitian, so \( V(t) \) is real. Each entry of \( t \mapsto \cvec{x}(t)^{*} \) is the conjugate of an entry of \( \cvec{x} \), hence differentiable with \( (\cvec{x}^{*})' = (\cvec{x}')^{*} = (\A\cvec{x})^{*} = \cvec{x}^{*}\A^{*} \). By @lem-matrix-product-rule, applied twice to the product \( \cvec{x}^{*}\cdot\X\cdot\cvec{x} \) and using \( \X' = 0 \),
+(a) \( V(t) \) is a \( 1 \times 1 \) matrix, and \( V(t)^{*} = \cvec{x}^{*}\X^{*}\cvec{x} = \cvec{x}^{*}\X\cvec{x} = V(t) \) since \( \X \) is Hermitian, so \( V(t) \) is real. Each entry of \( t \mapsto \cvec{x}(t)^{*} \) is the conjugate of an entry of \( \cvec{x} \), hence differentiable with \( (\cvec{x}^{*})' = (\cvec{x}')^{*} = (\A\cvec{x})^{*} = \cvec{x}^{*}\A^{*} \). By @lem-matrix-product-rule, applied twice to the product \( \cvec{x}^{*}\cdot\X\cdot\cvec{x} \) and using \( \X' = \O \),
 \[
 V'(t) = \cvec{x}^{*}\A^{*}\X\cvec{x} + \cvec{x}^{*}\X\A\cvec{x} = \cvec{x}^{*}(\A^{*}\X + \X\A)\cvec{x} .
 \]

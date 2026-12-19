@@ -328,7 +328,7 @@ Is \( T \in \Lin{M_2(\nR)} \), \( T(\A) = \A + \A\tp \), invertible? Use the che
 :::
 
 ::: {.solution}
-No. Let \( \A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \neq 0 \). Then \( \A\tp = -\A \), so \( T(\A) = 0 \), and \( \ker T \neq \{0\} \). Item (c) fails, so \( T \) is not invertible.
+No. Let \( \A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \neq \O \). Then \( \A\tp = -\A \), so \( T(\A) = \O \), and \( \ker T \neq \{0\} \). Item (c) fails, so \( T \) is not invertible.
 :::
 
 Isomorphisms let us move a whole space into \( F^n \). Chapter 4 moves **maps** as well: once bases are chosen, every linear map between finite-dimensional spaces becomes a matrix, and composition becomes matrix multiplication.

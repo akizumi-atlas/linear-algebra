@@ -154,9 +154,9 @@ A matrix can be cut into blocks by a horizontal and a vertical line. When the bl
 
 Let \( \A \in M_k(F) \), \( \D \in M_l(F) \) and \( \B \in M_{k \times l}(F) \), with \( k, l \ge 1 \). Then
 \[
-\det\begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} = \det \A \cdot \det \D ,
+\det\begin{pmatrix} \A & \B \\ \O & \D \end{pmatrix} = \det \A \cdot \det \D ,
 \]
-where \( 0 \) is the \( l \times k \) zero matrix. The same holds for \( \begin{pmatrix} \A & 0 \\ \C & \D \end{pmatrix} \) with \( \C \in M_{l \times k}(F) \).
+where \( 0 \) is the \( l \times k \) zero matrix. The same holds for \( \begin{pmatrix} \A & \O \\ \C & \D \end{pmatrix} \) with \( \C \in M_{l \times k}(F) \).
 :::
 
 ::: {.idea}
@@ -164,7 +164,7 @@ In the Leibniz formula for the whole matrix, a term picks one entry from each co
 :::
 
 ::: {.proof}
-Let \( n = k + l \) and \( \M = \begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} = (m_{ij}) \). By @def-determinant, \( \det \M = \sum_{\sigma \in S_n} \sgn(\sigma) \prod_{j=1}^{n} m_{\sigma(j)j} \). Since \( m_{ij} = 0 \) for \( i > k \ge j \), the term of \( \sigma \) is \( 0 \) unless \( \sigma(j) \le k \) for every \( j \le k \). For such \( \sigma \), the injective map \( \sigma \) sends \( \{1, \dots, k\} \) into itself, hence onto itself (a finite set), and so it sends \( \{k+1, \dots, n\} \) onto itself. Therefore \( \sigma \) determines \( \alpha \in S_k \) and \( \beta \in S_l \) by
+Let \( n = k + l \) and \( \M = \begin{pmatrix} \A & \B \\ \O & \D \end{pmatrix} = (m_{ij}) \). By @def-determinant, \( \det \M = \sum_{\sigma \in S_n} \sgn(\sigma) \prod_{j=1}^{n} m_{\sigma(j)j} \). Since \( m_{ij} = 0 \) for \( i > k \ge j \), the term of \( \sigma \) is \( 0 \) unless \( \sigma(j) \le k \) for every \( j \le k \). For such \( \sigma \), the injective map \( \sigma \) sends \( \{1, \dots, k\} \) into itself, hence onto itself (a finite set), and so it sends \( \{k+1, \dots, n\} \) onto itself. Therefore \( \sigma \) determines \( \alpha \in S_k \) and \( \beta \in S_l \) by
 \[
 \alpha(j) = \sigma(j) \quad (j \le k), \qquad \beta(q) = \sigma(k + q) - k \quad (q \le l),
 \]
@@ -174,7 +174,7 @@ We compare signs through inversions (@def-inversion). A pair \( i < j \) with \(
 \[
 \det \M = \sum_{\alpha \in S_k}\sum_{\beta \in S_l} \sgn(\alpha)\sgn(\beta) \prod_{j=1}^{k} a_{\alpha(j)j} \prod_{q=1}^{l} d_{\beta(q)q} = \det \A \cdot \det \D,
 \]
-using @def-determinant twice. For the lower block triangular case, the transpose of \( \begin{pmatrix} \A & 0 \\ \C & \D \end{pmatrix} \) is \( \begin{pmatrix} \A\tp & \C\tp \\ 0 & \D\tp \end{pmatrix} \), so by @thm-det-transpose and the first case its determinant is \( \det \A\tp \det \D\tp = \det \A \det \D \).
+using @def-determinant twice. For the lower block triangular case, the transpose of \( \begin{pmatrix} \A & \O \\ \C & \D \end{pmatrix} \) is \( \begin{pmatrix} \A\tp & \C\tp \\ \O & \D\tp \end{pmatrix} \), so by @thm-det-transpose and the first case its determinant is \( \det \A\tp \det \D\tp = \det \A \det \D \).
 :::
 
 The proof uses only sums and products of entries, so, like the results flagged in §4–§6, it holds for matrices over any commutative ring; §10 uses this over \( F[x] \). By induction on the number of blocks, a matrix with square blocks \( \A_1, \dots, \A_r \) on the diagonal and zeros below them has determinant \( \det \A_1 \cdots \det \A_r \); @thm-det-triangular is the case where every block is \( 1 \times 1 \).
@@ -186,11 +186,11 @@ For example,
 and the entries \( 5, -3, 0, 7 \) of the upper right block play no role.
 
 ::: {.warning}
-**There is no "block \( ad - bc \)" rule.** For a general block matrix, \( \det\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} \ne \det \A\det \D - \det \B\det \C \). Take \( \A = \D = 0 \) and \( \B = \C = \I_2 \): the \( 4 \times 4 \) matrix \( \begin{pmatrix} 0 & \I_2 \\ \I_2 & 0 \end{pmatrix} \) is the permutation matrix of \( (1\ 3)(2\ 4) \), a product of two transpositions, so its determinant is \( +1 \); the rule would give \( 0 \cdot 0 - 1 \cdot 1 = -1 \). The zero block in the corner is what the theorem needs. The correct formulas for general blocks use Schur complements, in Chapter 8.
+**There is no "block \( ad - bc \)" rule.** For a general block matrix, \( \det\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} \ne \det \A\det \D - \det \B\det \C \). Take \( \A = \D = \O \) and \( \B = \C = \I_2 \): the \( 4 \times 4 \) matrix \( \begin{pmatrix} \O & \I_2 \\ \I_2 & \O \end{pmatrix} \) is the permutation matrix of \( (1\ 3)(2\ 4) \), a product of two transpositions, so its determinant is \( +1 \); the rule would give \( 0 \cdot 0 - 1 \cdot 1 = -1 \). The zero block in the corner is what the theorem needs. The correct formulas for general blocks use Schur complements, in Chapter 8.
 :::
 
 ::: {.check}
-Is \( \det\begin{pmatrix} \A & \B \\ 0 & \D \end{pmatrix} = \det \A \det \D \) meaningful when \( \A \) is \( 2 \times 3 \) and \( \D \) is \( 3 \times 2 \) (so the whole matrix is \( 5 \times 5 \))?
+Is \( \det\begin{pmatrix} \A & \B \\ \O & \D \end{pmatrix} = \det \A \det \D \) meaningful when \( \A \) is \( 2 \times 3 \) and \( \D \) is \( 3 \times 2 \) (so the whole matrix is \( 5 \times 5 \))?
 :::
 
 ::: {.solution}
@@ -265,7 +265,7 @@ So \( \det \A_n = (a - 1)^{n-1}(a + n - 1) \) for every \( a \). For \( n = 3 \)
 1. State the Vandermonde determinant formula, including the order of the factors.
 2. True or false: \( \V(x_1, \dots, x_n) \) is invertible whenever \( x_1, \dots, x_n \) are non-zero. Justify your answer.
 3. Write down the recurrence for the determinant of a tridiagonal matrix, and say which row the proof expands along.
-4. True or false: \( \det\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} = \det \A\det \D \) whenever \( \A \) and \( \D \) are square and \( \B = 0 \). Justify your answer.
+4. True or false: \( \det\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} = \det \A\det \D \) whenever \( \A \) and \( \D \) are square and \( \B = \O \). Justify your answer.
 5. True or false: \( \det(\I_n + \cvec{u}\cvec{v}\tp) = \det(\I_n + \cvec{v}\cvec{u}\tp) \) for all \( \cvec{u}, \cvec{v} \in F^n \). Justify your answer.
 :::
 ::::
@@ -277,7 +277,7 @@ So \( \det \A_n = (a - 1)^{n-1}(a + n - 1) \) for every \( a \). For \( n = 3 \)
 
 (c) \( D_k = a_kD_{k-1} - b_{k-1}c_{k-1}D_{k-2} \), with \( D_0 = 1 \), \( D_1 = a_1 \) (@thm-tridiagonal-recurrence). The proof expands along the last row, which has only two non-zero entries.
 
-(d) True. With \( \B = 0 \) the matrix is lower block triangular, and @thm-det-block-triangular applies.
+(d) True. With \( \B = \O \) the matrix is lower block triangular, and @thm-det-block-triangular applies.
 
 (e) True. Both equal \( 1 + \cvec{v}\tp\cvec{u} = 1 + \cvec{u}\tp\cvec{v} \) by @thm-matrix-determinant-lemma, since \( \cvec{v}\tp\cvec{u} = \sum_i v_iu_i = \cvec{u}\tp\cvec{v} \).
 :::

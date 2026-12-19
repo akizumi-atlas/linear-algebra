@@ -446,7 +446,7 @@ Each of the three matrices is symmetric, so the list lies in \( U \).
 \A = \begin{pmatrix} a & b \\ b & d \end{pmatrix} = a\E_{11} + b(\E_{12} + \E_{21}) + d\E_{22}.
 \]
 
-*Independence.* Let \( a\E_{11} + b(\E_{12} + \E_{21}) + d\E_{22} = 0 \). The left side is \( \begin{pmatrix} a & b \\ b & d \end{pmatrix} \), so comparing entries with the zero matrix gives \( a = b = d = 0 \).
+*Independence.* Let \( a\E_{11} + b(\E_{12} + \E_{21}) + d\E_{22} = \O \). The left side is \( \begin{pmatrix} a & b \\ b & d \end{pmatrix} \), so comparing entries with the zero matrix gives \( a = b = d = 0 \).
 
 Hence the list is a basis of \( U \). Reading off \( a = 2 \), \( b = -1 \), \( d = 5 \), the coordinate vector is \( (2, -1, 5) \).
 :::
