@@ -81,7 +81,7 @@ The product vanishes exactly when a factor does, because a field has no zero div
 In a field, a product is non-zero if and only if every factor is non-zero (@thm-field-basic-properties (f), applied repeatedly). So by @thm-vandermonde-determinant, \( \det \V(x_1, \dots, x_n) \ne 0 \) if and only if \( x_j \ne x_i \) for all \( i < j \). By @thm-det-nonzero-iff-invertible, this is equivalent to invertibility.
 :::
 
-Now the promised two-line proof of @thm-interpolation-unique. Given distinct \( x_0, \dots, x_n \) and values \( y_0, \dots, y_n \), a polynomial \( p = c_0 + c_1x + \dots + c_nx^n \) satisfies \( p(x_i) = y_i \) for all \( i \) if and only if \( \V(x_0, \dots, x_n)\,\c = \y \), since row \( i \) of this system reads \( c_0 + c_1x_i + \dots + c_nx_i^n = y_i \). By @cor-vandermonde-nonzero the matrix is invertible, so the system has exactly one solution \( \c = \V(x_0, \dots, x_n)^{-1}\y \) (@thm-invertible-tfae), and the interpolating polynomial exists and is unique.
+Now the promised two-line proof of @thm-interpolation-unique. Given distinct \( x_0, \dots, x_n \) and values \( y_0, \dots, y_n \), a polynomial \( p = c_0 + c_1x + \dots + c_nx^n \) satisfies \( p(x_i) = y_i \) for all \( i \) if and only if \( \V(x_0, \dots, x_n)\,\cvec{c} = \cvec{y} \), since row \( i \) of this system reads \( c_0 + c_1x_i + \dots + c_nx_i^n = y_i \). By @cor-vandermonde-nonzero the matrix is invertible, so the system has exactly one solution \( \cvec{c} = \V(x_0, \dots, x_n)^{-1}\cvec{y} \) (@thm-invertible-tfae), and the interpolating polynomial exists and is unique.
 
 ::: {.remark}
 This is not a proof from nothing. The root bound of Chapter 6 (@cor-root-bound-general) did the real work inside @thm-vandermonde-determinant, exactly as the root bound did in Chapter 3 (@lem-root-bound). What the determinant adds is an explicit number: it says how close to singular the interpolation problem is, since nodes that nearly coincide make the product small.
@@ -199,35 +199,35 @@ No. The theorem requires \( \A \) and \( \D \) square; here \( \det \A \) and \(
 
 ## Rank-one updates
 
-Changing a matrix by a rank-one matrix \( \u\v\tp \) is the smallest possible change in the sense of rank, and it happens often: updating one observation in statistics, modifying one row of a system, or adding the same number to every entry. The determinant of the updated identity turns out to be a single dot product.
+Changing a matrix by a rank-one matrix \( \cvec{u}\cvec{v}\tp \) is the smallest possible change in the sense of rank, and it happens often: updating one observation in statistics, modifying one row of a system, or adding the same number to every entry. The determinant of the updated identity turns out to be a single dot product.
 
 ::: {#thm-matrix-determinant-lemma}
 [Matrix Determinant Lemma]
 
-Let \( \u, \v \in F^n \). Then
+Let \( \cvec{u}, \cvec{v} \in F^n \). Then
 \[
-\det(\I_n + \u\v\tp) = 1 + \v\tp\u .
+\det(\I_n + \cvec{u}\cvec{v}\tp) = 1 + \cvec{v}\tp\cvec{u} .
 \]
 :::
 
 ::: {.idea}
-Border \( \I_n + \u\v\tp \) by an extra column \( \u \) and an extra row \( (\0\tp, 1) \), giving a block triangular matrix \( \M \) with the same determinant. Then clear the update by elimination with blocks. Rows: add \( \v\tp \) times the top \( n \) rows to the new bottom row (multiply by \( \L \) on the left). Columns: subtract the last column times \( \v\tp \) from the first \( n \) columns (multiply by \( \L' \) on the right). The factors \( \L \), \( \L' \) have determinant \( 1 \), and the result is block triangular with \( \I_n \) and the \( 1 \times 1 \) block \( 1 + \v\tp\u \) on the diagonal.
+Border \( \I_n + \cvec{u}\cvec{v}\tp \) by an extra column \( \cvec{u} \) and an extra row \( (\cvec{0}\tp, 1) \), giving a block triangular matrix \( \M \) with the same determinant. Then clear the update by elimination with blocks. Rows: add \( \cvec{v}\tp \) times the top \( n \) rows to the new bottom row (multiply by \( \L \) on the left). Columns: subtract the last column times \( \cvec{v}\tp \) from the first \( n \) columns (multiply by \( \L' \) on the right). The factors \( \L \), \( \L' \) have determinant \( 1 \), and the result is block triangular with \( \I_n \) and the \( 1 \times 1 \) block \( 1 + \cvec{v}\tp\cvec{u} \) on the diagonal.
 :::
 
 ::: {.proof}
 Consider the \( (n+1) \times (n+1) \) block matrices
 \[
-\L = \begin{pmatrix} \I_n & \0 \\ \v\tp & 1 \end{pmatrix}, \qquad \M = \begin{pmatrix} \I_n + \u\v\tp & \u \\ \0\tp & 1 \end{pmatrix}, \qquad \L' = \begin{pmatrix} \I_n & \0 \\ -\v\tp & 1 \end{pmatrix}.
+\L = \begin{pmatrix} \I_n & \cvec{0} \\ \cvec{v}\tp & 1 \end{pmatrix}, \qquad \M = \begin{pmatrix} \I_n + \cvec{u}\cvec{v}\tp & \cvec{u} \\ \cvec{0}\tp & 1 \end{pmatrix}, \qquad \L' = \begin{pmatrix} \I_n & \cvec{0} \\ -\cvec{v}\tp & 1 \end{pmatrix}.
 \]
 Splitting the sum \( \sum_{j} \) in @thm-three-views-of-product (1) into the indices \( j \le n \) and \( j = n + 1 \) shows that matrices partitioned in this way multiply block by block, like \( 2 \times 2 \) matrices whose entries are blocks. Hence
 \[
-\L\M = \begin{pmatrix} \I_n + \u\v\tp & \u \\ \v\tp + (\v\tp\u)\v\tp & \v\tp\u + 1 \end{pmatrix},
+\L\M = \begin{pmatrix} \I_n + \cvec{u}\cvec{v}\tp & \cvec{u} \\ \cvec{v}\tp + (\cvec{v}\tp\cvec{u})\cvec{v}\tp & \cvec{v}\tp\cvec{u} + 1 \end{pmatrix},
 \]
-where we used \( \v\tp(\u\v\tp) = (\v\tp\u)\v\tp \) by associativity, \( \v\tp\u \) being a \( 1 \times 1 \) matrix, that is, a scalar. Multiplying on the right by \( \L' \),
+where we used \( \cvec{v}\tp(\cvec{u}\cvec{v}\tp) = (\cvec{v}\tp\cvec{u})\cvec{v}\tp \) by associativity, \( \cvec{v}\tp\cvec{u} \) being a \( 1 \times 1 \) matrix, that is, a scalar. Multiplying on the right by \( \L' \),
 \[
-\L\M\L' = \begin{pmatrix} \I_n + \u\v\tp - \u\v\tp & \u \\ \v\tp + (\v\tp\u)\v\tp - (1 + \v\tp\u)\v\tp & 1 + \v\tp\u \end{pmatrix} = \begin{pmatrix} \I_n & \u \\ \0\tp & 1 + \v\tp\u \end{pmatrix}.
+\L\M\L' = \begin{pmatrix} \I_n + \cvec{u}\cvec{v}\tp - \cvec{u}\cvec{v}\tp & \cvec{u} \\ \cvec{v}\tp + (\cvec{v}\tp\cvec{u})\cvec{v}\tp - (1 + \cvec{v}\tp\cvec{u})\cvec{v}\tp & 1 + \cvec{v}\tp\cvec{u} \end{pmatrix} = \begin{pmatrix} \I_n & \cvec{u} \\ \cvec{0}\tp & 1 + \cvec{v}\tp\cvec{u} \end{pmatrix}.
 \]
-By @thm-det-block-triangular, \( \det \L = \det \I_n \cdot 1 = 1 \), \( \det \L' = 1 \), \( \det \M = \det(\I_n + \u\v\tp) \cdot 1 \), and \( \det(\L\M\L') = \det \I_n\,(1 + \v\tp\u) = 1 + \v\tp\u \). By @thm-det-multiplicative, \( \det(\L\M\L') = \det \L\det \M\det \L' = \det(\I_n + \u\v\tp) \). This proves the lemma.
+By @thm-det-block-triangular, \( \det \L = \det \I_n \cdot 1 = 1 \), \( \det \L' = 1 \), \( \det \M = \det(\I_n + \cvec{u}\cvec{v}\tp) \cdot 1 \), and \( \det(\L\M\L') = \det \I_n\,(1 + \cvec{v}\tp\cvec{u}) = 1 + \cvec{v}\tp\cvec{u} \). By @thm-det-multiplicative, \( \det(\L\M\L') = \det \L\det \M\det \L' = \det(\I_n + \cvec{u}\cvec{v}\tp) \). This proves the lemma.
 :::
 
 ::: {#exm-all-ones-perturbed}
@@ -237,13 +237,13 @@ Let \( a \in \nR \) and \( n \ge 1 \), and let \( \A_n \in M_n(\nR) \) have ever
 :::
 
 ::: {.solution}
-Let \( \mathbf{1} = (1, \dots, 1) \in \nR^n \). Every entry of \( \mathbf{1}\mathbf{1}\tp \) is \( 1 \), so \( \A_n = (a - 1)\I_n + \mathbf{1}\mathbf{1}\tp \).
+Let \( \cvec{1} = (1, \dots, 1) \in \nR^n \). Every entry of \( \cvec{1}\cvec{1}\tp \) is \( 1 \), so \( \A_n = (a - 1)\I_n + \cvec{1}\cvec{1}\tp \).
 
-*Case \( a \ne 1 \).* Then \( \A_n = (a - 1)\big(\I_n + \u\mathbf{1}\tp\big) \) with \( \u = \frac{1}{a-1}\mathbf{1} \). Scaling an \( n \times n \) matrix by \( c \) multiplies its determinant by \( c^n \) (multilinearity in each of the \( n \) columns), so by @thm-matrix-determinant-lemma
+*Case \( a \ne 1 \).* Then \( \A_n = (a - 1)\big(\I_n + \cvec{u}\cvec{1}\tp\big) \) with \( \cvec{u} = \frac{1}{a-1}\cvec{1} \). Scaling an \( n \times n \) matrix by \( c \) multiplies its determinant by \( c^n \) (multilinearity in each of the \( n \) columns), so by @thm-matrix-determinant-lemma
 \[
 \det \A_n = (a - 1)^n\Big(1 + \frac{n}{a - 1}\Big) = (a - 1)^{n-1}(a - 1 + n),
 \]
-since \( \mathbf{1}\tp\u = \frac{n}{a-1} \).
+since \( \cvec{1}\tp\cvec{u} = \frac{n}{a-1} \).
 
 *Case \( a = 1 \).* For \( n \ge 2 \), all columns are equal, so \( \det \A_n = 0 \), which the formula also gives. For \( n = 1 \), \( \det \A_1 = 1 \), and the formula gives \( (a - 1)^0 \cdot 1 = 1 \).
 
@@ -251,7 +251,7 @@ So \( \det \A_n = (a - 1)^{n-1}(a + n - 1) \) for every \( a \). For \( n = 3 \)
 :::
 
 ::: {.warning}
-**The lemma is about \( \I_n + \u\v\tp \), not \( \u\v\tp \) or \( \u\tp\v \).** The rank-one matrix \( \u\v\tp \) is \( n \times n \) and, for \( n \ge 2 \), has determinant \( 0 \); the scalar \( \v\tp\u \) is its trace. Do not confuse \( \det(\I_n + \u\v\tp) = 1 + \v\tp\u \) with \( \det(\I_n) + \det(\u\v\tp) = 1 \) (for \( n \ge 2 \)), which is false whenever \( \v\tp\u \ne 0 \): for \( \u = \v = \e_1 \), \( \I_n + \e_1\e_1\tp = \diag(2, 1, \dots, 1) \) has determinant \( 2 \).
+**The lemma is about \( \I_n + \cvec{u}\cvec{v}\tp \), not \( \cvec{u}\cvec{v}\tp \) or \( \cvec{u}\tp\cvec{v} \).** The rank-one matrix \( \cvec{u}\cvec{v}\tp \) is \( n \times n \) and, for \( n \ge 2 \), has determinant \( 0 \); the scalar \( \cvec{v}\tp\cvec{u} \) is its trace. Do not confuse \( \det(\I_n + \cvec{u}\cvec{v}\tp) = 1 + \cvec{v}\tp\cvec{u} \) with \( \det(\I_n) + \det(\cvec{u}\cvec{v}\tp) = 1 \) (for \( n \ge 2 \)), which is false whenever \( \cvec{v}\tp\cvec{u} \ne 0 \): for \( \cvec{u} = \cvec{v} = \cvec{e}_1 \), \( \I_n + \cvec{e}_1\cvec{e}_1\tp = \diag(2, 1, \dots, 1) \) has determinant \( 2 \).
 :::
 
 ## Exercises
@@ -266,7 +266,7 @@ So \( \det \A_n = (a - 1)^{n-1}(a + n - 1) \) for every \( a \). For \( n = 3 \)
 2. True or false: \( \V(x_1, \dots, x_n) \) is invertible whenever \( x_1, \dots, x_n \) are non-zero. Justify your answer.
 3. Write down the recurrence for the determinant of a tridiagonal matrix, and say which row the proof expands along.
 4. True or false: \( \det\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix} = \det \A\det \D \) whenever \( \A \) and \( \D \) are square and \( \B = 0 \). Justify your answer.
-5. True or false: \( \det(\I_n + \u\v\tp) = \det(\I_n + \v\u\tp) \) for all \( \u, \v \in F^n \). Justify your answer.
+5. True or false: \( \det(\I_n + \cvec{u}\cvec{v}\tp) = \det(\I_n + \cvec{v}\cvec{u}\tp) \) for all \( \cvec{u}, \cvec{v} \in F^n \). Justify your answer.
 :::
 ::::
 
@@ -279,7 +279,7 @@ So \( \det \A_n = (a - 1)^{n-1}(a + n - 1) \) for every \( a \). For \( n = 3 \)
 
 (d) True. With \( \B = 0 \) the matrix is lower block triangular, and @thm-det-block-triangular applies.
 
-(e) True. Both equal \( 1 + \v\tp\u = 1 + \u\tp\v \) by @thm-matrix-determinant-lemma, since \( \v\tp\u = \sum_i v_iu_i = \u\tp\v \).
+(e) True. Both equal \( 1 + \cvec{v}\tp\cvec{u} = 1 + \cvec{u}\tp\cvec{v} \) by @thm-matrix-determinant-lemma, since \( \cvec{v}\tp\cvec{u} = \sum_i v_iu_i = \cvec{u}\tp\cvec{v} \).
 :::
 
 ### B. Practice
@@ -311,24 +311,24 @@ Here \( a_k = 2 \) and \( b_{k-1}c_{k-1} = (-1)(-1) = 1 \). By @thm-tridiagonal-
 :::: {#exr-special-determinants-b3}
 [B3: A rank-one update]
 
-Let \( \u = (1, 2, 3) \) and \( \v = (1, -1, 2) \) in \( \nQ^3 \).
+Let \( \cvec{u} = (1, 2, 3) \) and \( \cvec{v} = (1, -1, 2) \) in \( \nQ^3 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Use @thm-matrix-determinant-lemma to find \( \det(\I_3 + \u\v\tp) \).
-2. Write out \( \I_3 + \u\v\tp \) and check your answer by elimination.
-3. Find all \( t \in \nQ \) for which \( \I_3 + t\,\u\v\tp \) is **not** invertible.
+1. Use @thm-matrix-determinant-lemma to find \( \det(\I_3 + \cvec{u}\cvec{v}\tp) \).
+2. Write out \( \I_3 + \cvec{u}\cvec{v}\tp \) and check your answer by elimination.
+3. Find all \( t \in \nQ \) for which \( \I_3 + t\,\cvec{u}\cvec{v}\tp \) is **not** invertible.
 :::
 ::::
 
 ::: {.solution}
-(a) \( \v\tp\u = 1 - 2 + 6 = 5 \), so \( \det(\I_3 + \u\v\tp) = 6 \).
+(a) \( \cvec{v}\tp\cvec{u} = 1 - 2 + 6 = 5 \), so \( \det(\I_3 + \cvec{u}\cvec{v}\tp) = 6 \).
 
-(b) \( \u\v\tp = \begin{pmatrix} 1 & -1 & 2 \\ 2 & -2 & 4 \\ 3 & -3 & 6 \end{pmatrix} \), so \( \I_3 + \u\v\tp = \begin{pmatrix} 2 & -1 & 2 \\ 2 & -1 & 4 \\ 3 & -3 & 7 \end{pmatrix} \). Subtract row \( 1 \) from row \( 2 \), which does not change the determinant (@thm-det-row-operations), to get row \( 2 \) equal to \( (0, 0, 2) \). Expanding along that row,
+(b) \( \cvec{u}\cvec{v}\tp = \begin{pmatrix} 1 & -1 & 2 \\ 2 & -2 & 4 \\ 3 & -3 & 6 \end{pmatrix} \), so \( \I_3 + \cvec{u}\cvec{v}\tp = \begin{pmatrix} 2 & -1 & 2 \\ 2 & -1 & 4 \\ 3 & -3 & 7 \end{pmatrix} \). Subtract row \( 1 \) from row \( 2 \), which does not change the determinant (@thm-det-row-operations), to get row \( 2 \) equal to \( (0, 0, 2) \). Expanding along that row,
 \[
 \det = 2 \cdot (-1)^{2+3}\det\begin{pmatrix} 2 & -1 \\ 3 & -3 \end{pmatrix} = -2(-6 + 3) = 6 .
 \]
 
-(c) \( \I_3 + t\,\u\v\tp = \I_3 + (t\u)\v\tp \), whose determinant is \( 1 + t\,\v\tp\u = 1 + 5t \). It is zero exactly for \( t = -\frac15 \), and by @thm-det-nonzero-iff-invertible that is the only \( t \) for which the matrix is not invertible.
+(c) \( \I_3 + t\,\cvec{u}\cvec{v}\tp = \I_3 + (t\cvec{u})\cvec{v}\tp \), whose determinant is \( 1 + t\,\cvec{v}\tp\cvec{u} = 1 + 5t \). It is zero exactly for \( t = -\frac15 \), and by @thm-det-nonzero-iff-invertible that is the only \( t \) for which the matrix is not invertible.
 :::
 
 ### C. Going deeper
@@ -374,8 +374,8 @@ Let \( a, b, c \in \nC \), let \( \omega = e^{2\pi i/3} \), and let
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For \( k = 0, 1, 2 \), let \( \w_k = (1, \omega^k, \omega^{2k}) \) and \( \lambda_k = a + b\omega^k + c\omega^{2k} \). Show that \( \Z\w_k = \lambda_k\w_k \).
-2. Let \( \W \) be the matrix with columns \( \w_0, \w_1, \w_2 \). Show that \( \Z\W = \W\diag(\lambda_0, \lambda_1, \lambda_2) \) and that \( \det \W \ne 0 \). Deduce \( \det \Z = \lambda_0\lambda_1\lambda_2 \).
+1. For \( k = 0, 1, 2 \), let \( \cvec{w}_k = (1, \omega^k, \omega^{2k}) \) and \( \lambda_k = a + b\omega^k + c\omega^{2k} \). Show that \( \Z\cvec{w}_k = \lambda_k\cvec{w}_k \).
+2. Let \( \W \) be the matrix with columns \( \cvec{w}_0, \cvec{w}_1, \cvec{w}_2 \). Show that \( \Z\W = \W\diag(\lambda_0, \lambda_1, \lambda_2) \) and that \( \det \W \ne 0 \). Deduce \( \det \Z = \lambda_0\lambda_1\lambda_2 \).
 3. Using \( \omega^3 = 1 \) and \( 1 + \omega + \omega^2 = 0 \), deduce \( \det \Z = a^3 + b^3 + c^3 - 3abc \), and check this against the Leibniz formula.
 :::
 
@@ -383,9 +383,9 @@ Circulant matrices of every size are treated in Chapter 12.
 ::::
 
 ::: {.solution}
-(a) By @exm-roots-of-unity, \( \omega^3 = 1 \), so \( \omega^{-k} = \omega^{2k} \) and \( \omega^{-2k} = \omega^{k} \). Row \( 1 \) of \( \Z\w_k \) is \( a + b\omega^k + c\omega^{2k} = \lambda_k \). Row \( 2 \) is \( c + a\omega^k + b\omega^{2k} = \omega^k(c\omega^{-k} + a + b\omega^k) = \omega^k(a + b\omega^k + c\omega^{2k}) = \omega^k\lambda_k \). Row \( 3 \) is \( b + c\omega^k + a\omega^{2k} = \omega^{2k}(b\omega^{-2k} + c\omega^{-k} + a) = \omega^{2k}\lambda_k \). Hence \( \Z\w_k = \lambda_k\w_k \).
+(a) By @exm-roots-of-unity, \( \omega^3 = 1 \), so \( \omega^{-k} = \omega^{2k} \) and \( \omega^{-2k} = \omega^{k} \). Row \( 1 \) of \( \Z\cvec{w}_k \) is \( a + b\omega^k + c\omega^{2k} = \lambda_k \). Row \( 2 \) is \( c + a\omega^k + b\omega^{2k} = \omega^k(c\omega^{-k} + a + b\omega^k) = \omega^k(a + b\omega^k + c\omega^{2k}) = \omega^k\lambda_k \). Row \( 3 \) is \( b + c\omega^k + a\omega^{2k} = \omega^{2k}(b\omega^{-2k} + c\omega^{-k} + a) = \omega^{2k}\lambda_k \). Hence \( \Z\cvec{w}_k = \lambda_k\cvec{w}_k \).
 
-(b) By @thm-three-views-of-product, column \( k \) of \( \Z\W \) is \( \Z\w_k = \lambda_k\w_k \), which is column \( k \) of \( \W\diag(\lambda_0, \lambda_1, \lambda_2) \). The \( (i, k) \)-entry of \( \W \) is \( (\omega^k)^{i-1} \), so \( \W = \V(1, \omega, \omega^2)\tp \). The nodes \( 1, \omega, \omega^2 \) are distinct (they are \( e^{2\pi ik/3} \) for \( k = 0, 1, 2 \)), so \( \det \W = \det \V(1, \omega, \omega^2) \ne 0 \) by @thm-det-transpose and @cor-vandermonde-nonzero. By @thm-det-multiplicative and @thm-det-triangular, \( \det \Z\det \W = \det \W\,\lambda_0\lambda_1\lambda_2 \), and canceling \( \det \W \ne 0 \) gives \( \det \Z = \lambda_0\lambda_1\lambda_2 \).
+(b) By @thm-three-views-of-product, column \( k \) of \( \Z\W \) is \( \Z\cvec{w}_k = \lambda_k\cvec{w}_k \), which is column \( k \) of \( \W\diag(\lambda_0, \lambda_1, \lambda_2) \). The \( (i, k) \)-entry of \( \W \) is \( (\omega^k)^{i-1} \), so \( \W = \V(1, \omega, \omega^2)\tp \). The nodes \( 1, \omega, \omega^2 \) are distinct (they are \( e^{2\pi ik/3} \) for \( k = 0, 1, 2 \)), so \( \det \W = \det \V(1, \omega, \omega^2) \ne 0 \) by @thm-det-transpose and @cor-vandermonde-nonzero. By @thm-det-multiplicative and @thm-det-triangular, \( \det \Z\det \W = \det \W\,\lambda_0\lambda_1\lambda_2 \), and canceling \( \det \W \ne 0 \) gives \( \det \Z = \lambda_0\lambda_1\lambda_2 \).
 
 (c) Multiply out \( \lambda_1\lambda_2 = (a + b\omega + c\omega^2)(a + b\omega^2 + c\omega) \). The nine terms are \( a^2 \), \( ab\omega^2 + ab\omega \), \( ac\omega + ac\omega^2 \), \( b^2\omega^3 \), \( bc\omega^2 \), \( bc\omega^4 = bc\omega \), \( c^2\omega^3 \). Using \( \omega^3 = 1 \) and \( \omega + \omega^2 = -1 \),
 \[
@@ -397,19 +397,19 @@ Then \( \det \Z = (a + b + c)(a^2 + b^2 + c^2 - ab - ac - bc) = a^3 + b^3 + c^3 
 :::: {#exr-special-determinants-c3}
 [C3: Rank-one updates of an invertible matrix]
 
-Let \( \A \in M_n(F) \) be invertible and \( \u, \v \in F^n \).
+Let \( \A \in M_n(F) \) be invertible and \( \cvec{u}, \cvec{v} \in F^n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \det(\A + \u\v\tp) = \det \A\,\big(1 + \v\tp \A^{-1}\u\big) \).
-2. Deduce that \( \A + \u\v\tp \) is invertible if and only if \( \v\tp \A^{-1}\u \ne -1 \).
-3. Give an example over \( \nQ \) with \( n = 2 \) where \( \A \) is invertible, \( \u\v\tp \ne 0 \), and \( \A + \u\v\tp \) is **not** invertible.
+1. Prove that \( \det(\A + \cvec{u}\cvec{v}\tp) = \det \A\,\big(1 + \cvec{v}\tp \A^{-1}\cvec{u}\big) \).
+2. Deduce that \( \A + \cvec{u}\cvec{v}\tp \) is invertible if and only if \( \cvec{v}\tp \A^{-1}\cvec{u} \ne -1 \).
+3. Give an example over \( \nQ \) with \( n = 2 \) where \( \A \) is invertible, \( \cvec{u}\cvec{v}\tp \ne 0 \), and \( \A + \cvec{u}\cvec{v}\tp \) is **not** invertible.
 :::
 ::::
 
 ::: {.solution}
-(a) Since \( \A \) is invertible, \( \A + \u\v\tp = \A(\I_n + \A^{-1}\u\v\tp) = \A\big(\I_n + (\A^{-1}\u)\v\tp\big) \) by @thm-matrix-multiplication-properties. By @thm-det-multiplicative and @thm-matrix-determinant-lemma applied to the vectors \( \A^{-1}\u \) and \( \v \), \( \det(\A + \u\v\tp) = \det \A\,(1 + \v\tp \A^{-1}\u) \).
+(a) Since \( \A \) is invertible, \( \A + \cvec{u}\cvec{v}\tp = \A(\I_n + \A^{-1}\cvec{u}\cvec{v}\tp) = \A\big(\I_n + (\A^{-1}\cvec{u})\cvec{v}\tp\big) \) by @thm-matrix-multiplication-properties. By @thm-det-multiplicative and @thm-matrix-determinant-lemma applied to the vectors \( \A^{-1}\cvec{u} \) and \( \cvec{v} \), \( \det(\A + \cvec{u}\cvec{v}\tp) = \det \A\,(1 + \cvec{v}\tp \A^{-1}\cvec{u}) \).
 
-(b) \( \det \A \ne 0 \) by @thm-det-nonzero-iff-invertible, so \( \det(\A + \u\v\tp) \ne 0 \) exactly when \( 1 + \v\tp \A^{-1}\u \ne 0 \). Apply @thm-det-nonzero-iff-invertible again.
+(b) \( \det \A \ne 0 \) by @thm-det-nonzero-iff-invertible, so \( \det(\A + \cvec{u}\cvec{v}\tp) \ne 0 \) exactly when \( 1 + \cvec{v}\tp \A^{-1}\cvec{u} \ne 0 \). Apply @thm-det-nonzero-iff-invertible again.
 
-(c) Take \( \A = \I_2 \), \( \u = (-1, 0) \), \( \v = (1, 0) \). Then \( \v\tp\u = -1 \), and indeed \( \A + \u\v\tp = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} \) is not invertible.
+(c) Take \( \A = \I_2 \), \( \cvec{u} = (-1, 0) \), \( \cvec{v} = (1, 0) \). Then \( \cvec{v}\tp\cvec{u} = -1 \), and indeed \( \A + \cvec{u}\cvec{v}\tp = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} \) is not invertible.
 :::

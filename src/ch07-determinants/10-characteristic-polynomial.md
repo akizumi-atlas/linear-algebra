@@ -1,6 +1,6 @@
 # The Characteristic Polynomial
 
-For a square matrix \( \A \) over \( F \) and a scalar \( c \in F \), when is \( c\I - \A \) invertible? The question matters: \( c\I - \A \) fails to be invertible exactly when \( \A\v = c\v \) for some non-zero vector \( \v \), the situation Chapter 9 is built around. The determinant answers the question for each single \( c \). This section lets \( c \) vary. Replacing the number \( c \) by a variable \( x \) turns \( \det(c\I - \A) \) into a polynomial, the characteristic polynomial, and the scalars we are looking for become its roots. The price is that \( x\I - \A \) is a matrix of **polynomials**, not of field elements, so we must check which determinant facts survive there. The remarks at the ends of §4, §5 and §6 did exactly that bookkeeping, and here we cash them in.
+For a square matrix \( \A \) over \( F \) and a scalar \( c \in F \), when is \( c\I - \A \) invertible? The question matters: \( c\I - \A \) fails to be invertible exactly when \( \A\cvec{v} = c\cvec{v} \) for some non-zero vector \( \cvec{v} \), the situation Chapter 9 is built around. The determinant answers the question for each single \( c \). This section lets \( c \) vary. Replacing the number \( c \) by a variable \( x \) turns \( \det(c\I - \A) \) into a polynomial, the characteristic polynomial, and the scalars we are looking for become its roots. The price is that \( x\I - \A \) is a matrix of **polynomials**, not of field elements, so we must check which determinant facts survive there. The remarks at the ends of §4, §5 and §6 did exactly that bookkeeping, and here we cash them in.
 
 ## From a number to a variable
 
@@ -213,13 +213,13 @@ We can now answer the opening question. The determinant tests invertibility of \
 Let \( \A \in M_n(F) \) with \( n \ge 1 \), and let \( c \in F \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. The following are equivalent: (i) \( p_{\A}(c) = 0 \); (ii) \( c\I - \A \) is **not** invertible; (iii) there is a **non-zero** \( \v \in F^n \) with \( \A\v = c\v \).
+1. The following are equivalent: (i) \( p_{\A}(c) = 0 \); (ii) \( c\I - \A \) is **not** invertible; (iii) there is a **non-zero** \( \cvec{v} \in F^n \) with \( \A\cvec{v} = c\cvec{v} \).
 2. There are **at most \( n \)** scalars \( c \in F \) with these properties.
 :::
 :::
 
 ::: {.proof}
-(a) By @lem-charpoly-evaluation, \( p_{\A}(c) = \det(c\I - \A) \), which is a determinant of a matrix over the **field** \( F \). By @thm-det-nonzero-iff-invertible, it is zero if and only if \( c\I - \A \) is not invertible; this is (i) \( \eqv \) (ii). By @thm-invertible-tfae, \( c\I - \A \) is not invertible if and only if \( (c\I - \A)\v = \0 \) for some \( \v \ne \0 \), and \( (c\I - \A)\v = c\v - \A\v \) by @thm-matrix-multiplication-properties; this is (ii) \( \eqv \) (iii).
+(a) By @lem-charpoly-evaluation, \( p_{\A}(c) = \det(c\I - \A) \), which is a determinant of a matrix over the **field** \( F \). By @thm-det-nonzero-iff-invertible, it is zero if and only if \( c\I - \A \) is not invertible; this is (i) \( \eqv \) (ii). By @thm-invertible-tfae, \( c\I - \A \) is not invertible if and only if \( (c\I - \A)\cvec{v} = \cvec{0} \) for some \( \cvec{v} \ne \cvec{0} \), and \( (c\I - \A)\cvec{v} = c\cvec{v} - \A\cvec{v} \) by @thm-matrix-multiplication-properties; this is (ii) \( \eqv \) (iii).
 
 (b) By @thm-charpoly-coefficients, \( p_{\A} \) is monic of degree \( n \), in particular non-zero. By @cor-root-bound-general, it has at most \( n \) distinct roots in \( F \), and by (a) these are exactly the scalars in question.
 :::
@@ -228,11 +228,11 @@ Notice where the evaluation happens: **first** substitute \( c \), getting a mat
 
 The same holds for an operator \( T \) on \( V \) with \( \dim V = n \ge 1 \): \( p_T(c) = 0 \) if and only if \( c\,\id_V - T \) is not invertible, by (a) applied to \( \mtx{T}{\cB}{\cB} \) together with @thm-rank-map-equals-rank-matrix (b), since \( \mtx{c\,\id_V - T}{\cB}{\cB} = c\I - \mtx{T}{\cB}{\cB} \).
 
-The scalars \( c \) of this theorem are the **eigenvalues** of \( \A \), and the vectors \( \v \) in (iii) its eigenvectors. They are the subject of Chapter 9, which starts from this theorem.
+The scalars \( c \) of this theorem are the **eigenvalues** of \( \A \), and the vectors \( \cvec{v} \) in (iii) its eigenvectors. They are the subject of Chapter 9, which starts from this theorem.
 
 **Examples.**
 
-- For \( \A \) in @exm-charpoly-small, \( p_{\A} = (x - 1)(x - 3)^2 \), so \( c\I - \A \) is singular exactly for \( c = 1 \) and \( c = 3 \). For instance \( 3\I - \A = \begin{pmatrix} 1 & 0 & -1 \\ -1 & 0 & -1 \\ -1 & 0 & 1 \end{pmatrix} \) has a zero column, and \( \v = \e_2 \) satisfies \( \A\e_2 = 3\e_2 \).
+- For \( \A \) in @exm-charpoly-small, \( p_{\A} = (x - 1)(x - 3)^2 \), so \( c\I - \A \) is singular exactly for \( c = 1 \) and \( c = 3 \). For instance \( 3\I - \A = \begin{pmatrix} 1 & 0 & -1 \\ -1 & 0 & -1 \\ -1 & 0 & 1 \end{pmatrix} \) has a zero column, and \( \cvec{v} = \cvec{e}_2 \) satisfies \( \A\cvec{e}_2 = 3\cvec{e}_2 \).
 - The rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) has \( p_{\R} = x^2 + 1 \). Over \( \nR \) this has no root, so \( c\I - \R \) is invertible for **every** real \( c \): no non-zero real vector is merely stretched by a quarter-turn. Over \( \nC \), the roots \( \pm i \) appear, and for example \( \R(1, -i) = (i, 1) = i\,(1, -i) \). The field matters.
 
 ::: {.check}
@@ -281,7 +281,7 @@ The same "argument" proves false statements, which shows it is not a proof. Repl
 
 (d) False. \( \I_2 \) and \( \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) both have \( p = (x - 1)^2 \) but are not similar.
 
-(e) \( c\I - \A \) is not invertible; equivalently there is a non-zero \( \v \) with \( \A\v = c\v \) (@thm-charpoly-root-iff-singular).
+(e) \( c\I - \A \) is not invertible; equivalently there is a non-zero \( \cvec{v} \) with \( \A\cvec{v} = c\cvec{v} \) (@thm-charpoly-root-iff-singular).
 
 (f) \( p_{\A}(\A) \) is a matrix obtained by substituting \( \A \) into a polynomial, while \( \det(\A\I - \A) \) is a scalar, and substitution into the entries of \( x\I - \A \) is only justified for scalars (@lem-charpoly-evaluation).
 :::
@@ -420,16 +420,16 @@ Let \( \A \in M_2(F) \) satisfy \( \A^k = 0 \) for some \( k \ge 1 \).
 Let \( n \) be odd and \( \A \in M_n(\nR) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that there is \( c \in \nR \) and a non-zero \( \v \in \nR^n \) with \( \A\v = c\v \).
+1. Prove that there is \( c \in \nR \) and a non-zero \( \cvec{v} \in \nR^n \) with \( \A\cvec{v} = c\cvec{v} \).
 2. Show by an example that (a) fails for \( n = 2 \).
 3. Show that (a) holds for every \( \A \in M_n(\nC) \) and every \( n \ge 1 \).
 :::
 ::::
 
 ::: {.solution}
-(a) By @thm-charpoly-coefficients, \( p_{\A} \in \nR[x] \) has odd degree \( n \). By @cor-odd-degree-real-root, it has a real root \( c \). By @thm-charpoly-root-iff-singular, there is a non-zero \( \v \in \nR^n \) with \( \A\v = c\v \).
+(a) By @thm-charpoly-coefficients, \( p_{\A} \in \nR[x] \) has odd degree \( n \). By @cor-odd-degree-real-root, it has a real root \( c \). By @thm-charpoly-root-iff-singular, there is a non-zero \( \cvec{v} \in \nR^n \) with \( \A\cvec{v} = c\cvec{v} \).
 
-(b) The rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) has \( p_{\R} = x^2 + 1 \), with no real root; by @thm-charpoly-root-iff-singular no real \( c \) and non-zero real \( \v \) satisfy \( \R\v = c\v \).
+(b) The rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) has \( p_{\R} = x^2 + 1 \), with no real root; by @thm-charpoly-root-iff-singular no real \( c \) and non-zero real \( \cvec{v} \) satisfy \( \R\cvec{v} = c\cvec{v} \).
 
 (c) \( p_{\A} \in \nC[x] \) has degree \( n \ge 1 \), so it has a root \( c \in \nC \) by @thm-fundamental-theorem-of-algebra. Apply @thm-charpoly-root-iff-singular over \( F = \nC \).
 :::
