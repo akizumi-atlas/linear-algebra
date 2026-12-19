@@ -23,6 +23,6 @@ This chapter supplies it. When the characteristic polynomial splits, every opera
 
 - **Enlarge the kernel.** When \( \ker(T - \lambda I) \) is too small, pass to \( \ker(T - \lambda I)^k \) until the chain stops growing.
 - **Reduce to the nilpotent case.** On each generalized eigenspace, \( T - \lambda I \) is nilpotent, so the whole structure question is about nilpotent operators.
-- **Read the chain off the columns.** The columns of a Jordan block say \( N\v_1 = \0 \) and \( N\v_{j} = \v_{j-1} \): a chain.
+- **Read the chain off the columns.** The columns of a Jordan block say \( N\elem{v}_1 = \elem{0} \) and \( N\elem{v}_{j} = \elem{v}_{j-1} \): a chain.
 - **Count ranks of powers.** The block sizes are second differences of \( \rank N^j \), so they can be found without finding a single chain.
-- **A cyclic vector gives a companion matrix.** If \( \v, T\v, \dots \) span, the matrix of \( T \) is built from one polynomial.
+- **A cyclic vector gives a companion matrix.** If \( \elem{v}, T\elem{v}, \dots \) span, the matrix of \( T \) is built from one polynomial.
