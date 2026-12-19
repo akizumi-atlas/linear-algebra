@@ -308,7 +308,7 @@ Each of these fails some part of the slogan, and it pays to name the exact claus
 Each clause is there because something we rely on breaks without it.
 
 - **Without (F8)**, elimination stalls, as \( 2x = 1 \) over \( \nZ \) showed. Worse, the theorems of the next chapters fail: over \( \nZ \), the analogues of vector spaces (called modules) need not have bases, and "a set of \( n \) independent vectors in an \( n \)-dimensional space spans it" becomes false. This book always works over a field.
-- **Without (F6)**, scalars would not commute with each other. The matrices above show such systems exist, and there are even systems with division but without commutativity. Linear algebra constantly swaps scalars, as in \( a(b\v) = b(a\v) \) for a vector \( \v \) (Chapter 1), so we keep commutativity.
+- **Without (F6)**, scalars would not commute with each other. The matrices above show such systems exist, and there are even systems with division but without commutativity. Linear algebra constantly swaps scalars, as in \( a(b\elem{v}) = b(a\elem{v}) \) for a vector \( \elem{v} \) (Chapter 1), so we keep commutativity.
 - **Without \( 1 \ne 0 \)**, the one-element system \( \{0\} \) would count, and every statement of the form "a field has a non-zero element" would fail. Keeping it costs nothing.
 - **The name** "field" is historical and carries no extra meaning.
 
