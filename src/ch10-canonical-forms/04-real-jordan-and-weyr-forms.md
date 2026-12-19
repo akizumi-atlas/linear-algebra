@@ -49,44 +49,44 @@ The following computation is the whole idea of the section, and we will use it t
 ::: {#lem-realify-jordan-chain}
 [Realifying a Conjugate Pair of Chains]
 
-Let \( \A \in M_n(\nR) \), let \( \lambda = a + bi \) with \( a, b \in \nR \) and \( b \ne 0 \), and let \( (\w_1, \dots, \w_k) \) be a Jordan chain of \( \A \) for \( \lambda \) in \( \nC^n \), so that
+Let \( \A \in M_n(\nR) \), let \( \lambda = a + bi \) with \( a, b \in \nR \) and \( b \ne 0 \), and let \( (\cvec{w}_1, \dots, \cvec{w}_k) \) be a Jordan chain of \( \A \) for \( \lambda \) in \( \nC^n \), so that
 \[
-(\A - \lambda \I)\w_1 = \0 \qquad \text{and} \qquad (\A - \lambda \I)\w_j = \w_{j-1} \quad (2 \le j \le k).
+(\A - \lambda \I)\cvec{w}_1 = \cvec{0} \qquad \text{and} \qquad (\A - \lambda \I)\cvec{w}_j = \cvec{w}_{j-1} \quad (2 \le j \le k).
 \]
-Write \( \w_j = \u_j - i\v_j \) with \( \u_j, \v_j \in \nR^n \), and put \( \u_0 = \v_0 = \0 \). Then:
+Write \( \cvec{w}_j = \cvec{u}_j - i\cvec{v}_j \) with \( \cvec{u}_j, \cvec{v}_j \in \nR^n \), and put \( \cvec{u}_0 = \cvec{v}_0 = \cvec{0} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A\u_j = a\u_j + b\v_j + \u_{j-1} \) and \( \A\v_j = -b\u_j + a\v_j + \v_{j-1} \) for \( 1 \le j \le k \);
-2. \( (\conj{\w_1}, \dots, \conj{\w_k}) \) is a Jordan chain of \( \A \) for \( \conj\lambda \);
-3. the \( 2k \) vectors \( \u_1, \v_1, \dots, \u_k, \v_k \) span, over \( \nC \), the same subspace of \( \nC^n \) as the \( 2k \) vectors \( \w_1, \dots, \w_k, \conj{\w_1}, \dots, \conj{\w_k} \), and one of the two lists is linearly independent over \( \nC \) if and only if the other is;
-4. if the \( 2k \) vectors \( \u_1, \v_1, \dots, \u_k, \v_k \) are linearly independent over \( \nR \), then \( U = \Span(\u_1, \v_1, \dots, \u_k, \v_k) \subseteq \nR^n \) is invariant under \( \A \), and the matrix of \( T_{\A}|_U \) in the ordered basis \( (\u_1, \v_1, \dots, \u_k, \v_k) \) is \( \C_k(\lambda) \).
+1. \( \A\cvec{u}_j = a\cvec{u}_j + b\cvec{v}_j + \cvec{u}_{j-1} \) and \( \A\cvec{v}_j = -b\cvec{u}_j + a\cvec{v}_j + \cvec{v}_{j-1} \) for \( 1 \le j \le k \);
+2. \( (\conj{\cvec{w}_1}, \dots, \conj{\cvec{w}_k}) \) is a Jordan chain of \( \A \) for \( \conj\lambda \);
+3. the \( 2k \) vectors \( \cvec{u}_1, \cvec{v}_1, \dots, \cvec{u}_k, \cvec{v}_k \) span, over \( \nC \), the same subspace of \( \nC^n \) as the \( 2k \) vectors \( \cvec{w}_1, \dots, \cvec{w}_k, \conj{\cvec{w}_1}, \dots, \conj{\cvec{w}_k} \), and one of the two lists is linearly independent over \( \nC \) if and only if the other is;
+4. if the \( 2k \) vectors \( \cvec{u}_1, \cvec{v}_1, \dots, \cvec{u}_k, \cvec{v}_k \) are linearly independent over \( \nR \), then \( U = \Span(\cvec{u}_1, \cvec{v}_1, \dots, \cvec{u}_k, \cvec{v}_k) \subseteq \nR^n \) is invariant under \( \A \), and the matrix of \( T_{\A}|_U \) in the ordered basis \( (\cvec{u}_1, \cvec{v}_1, \dots, \cvec{u}_k, \cvec{v}_k) \) is \( \C_k(\lambda) \).
 :::
 :::
 
 ::: {.idea}
-For (a), write the chain relation as \( \A\w_j = \lambda\w_j + \w_{j-1} \) and compare real and imaginary parts; since \( \A \) is real, \( \A \) acts on the two parts separately, and the only mixing comes from multiplying by \( a + bi \). The minus sign in \( \w_j = \u_j - i\v_j \) is chosen so that the answer comes out with the signs of \( \vLambda(\lambda) \) rather than its transpose. Part (c) is bookkeeping: \( (\u_j, \v_j) \) and \( (\w_j, \conj{\w_j}) \) are obtained from each other by an invertible \( 2 \times 2 \) matrix of scalars. Part (d) just reads off the columns from (a).
+For (a), write the chain relation as \( \A\cvec{w}_j = \lambda\cvec{w}_j + \cvec{w}_{j-1} \) and compare real and imaginary parts; since \( \A \) is real, \( \A \) acts on the two parts separately, and the only mixing comes from multiplying by \( a + bi \). The minus sign in \( \cvec{w}_j = \cvec{u}_j - i\cvec{v}_j \) is chosen so that the answer comes out with the signs of \( \vLambda(\lambda) \) rather than its transpose. Part (c) is bookkeeping: \( (\cvec{u}_j, \cvec{v}_j) \) and \( (\cvec{w}_j, \conj{\cvec{w}_j}) \) are obtained from each other by an invertible \( 2 \times 2 \) matrix of scalars. Part (d) just reads off the columns from (a).
 :::
 
 ::: {.proof}
-(a) Every \( \z \in \nC^n \) is uniquely \( \x + i\y \) with \( \x, \y \in \nR^n \), by @def-complex-numbers applied entry by entry; so \( \u_j, \v_j \) are well defined. The chain relation says \( \A\w_j = \lambda\w_j + \w_{j-1} \) for \( 1 \le j \le k \). Expanding both sides with \( \w_j = \u_j - i\v_j \) and \( \lambda = a + bi \),
+(a) Every \( \cvec{z} \in \nC^n \) is uniquely \( \cvec{x} + i\cvec{y} \) with \( \cvec{x}, \cvec{y} \in \nR^n \), by @def-complex-numbers applied entry by entry; so \( \cvec{u}_j, \cvec{v}_j \) are well defined. The chain relation says \( \A\cvec{w}_j = \lambda\cvec{w}_j + \cvec{w}_{j-1} \) for \( 1 \le j \le k \). Expanding both sides with \( \cvec{w}_j = \cvec{u}_j - i\cvec{v}_j \) and \( \lambda = a + bi \),
 \[
 \begin{aligned}
-\A\u_j - i\A\v_j
-  &= (a + bi)(\u_j - i\v_j) + \u_{j-1} - i\v_{j-1} \\
-  &= \big(a\u_j + b\v_j + \u_{j-1}\big) + i\big(b\u_j - a\v_j - \v_{j-1}\big),
+\A\cvec{u}_j - i\A\cvec{v}_j
+  &= (a + bi)(\cvec{u}_j - i\cvec{v}_j) + \cvec{u}_{j-1} - i\cvec{v}_{j-1} \\
+  &= \big(a\cvec{u}_j + b\cvec{v}_j + \cvec{u}_{j-1}\big) + i\big(b\cvec{u}_j - a\cvec{v}_j - \cvec{v}_{j-1}\big),
 \end{aligned}
 \]
-where we used \( i^2 = -1 \) and, on the left, that \( \A \) has real entries, so \( \A(\u_j - i\v_j) = \A\u_j - i\A\v_j \) with \( \A\u_j, \A\v_j \in \nR^n \). Comparing real parts gives the first identity, and comparing imaginary parts gives \( -\A\v_j = b\u_j - a\v_j - \v_{j-1} \), that is, the second.
+where we used \( i^2 = -1 \) and, on the left, that \( \A \) has real entries, so \( \A(\cvec{u}_j - i\cvec{v}_j) = \A\cvec{u}_j - i\A\cvec{v}_j \) with \( \A\cvec{u}_j, \A\cvec{v}_j \in \nR^n \). Comparing real parts gives the first identity, and comparing imaginary parts gives \( -\A\cvec{v}_j = b\cvec{u}_j - a\cvec{v}_j - \cvec{v}_{j-1} \), that is, the second.
 
-(b) Conjugating the identity \( (\A - \lambda \I)\w_j = \w_{j-1} \) entry by entry and using that \( \A \) is real, \( \conj{\A\z} = \A\conj{\z} \) and \( \conj{\lambda\z} = \conj\lambda\,\conj{\z} \) for every \( \z \in \nC^n \) (@thm-conjugate-properties (a), (b)). Hence \( (\A - \conj\lambda \I)\conj{\w_j} = \conj{\w_{j-1}} \) for \( j \ge 2 \) and \( (\A - \conj\lambda \I)\conj{\w_1} = \0 \), which is the chain condition for \( \conj\lambda \). (That \( \conj{\w_1} \ne \0 \) follows from \( \w_1 \ne \0 \).)
+(b) Conjugating the identity \( (\A - \lambda \I)\cvec{w}_j = \cvec{w}_{j-1} \) entry by entry and using that \( \A \) is real, \( \conj{\A\cvec{z}} = \A\conj{\cvec{z}} \) and \( \conj{\lambda\cvec{z}} = \conj\lambda\,\conj{\cvec{z}} \) for every \( \cvec{z} \in \nC^n \) (@thm-conjugate-properties (a), (b)). Hence \( (\A - \conj\lambda \I)\conj{\cvec{w}_j} = \conj{\cvec{w}_{j-1}} \) for \( j \ge 2 \) and \( (\A - \conj\lambda \I)\conj{\cvec{w}_1} = \cvec{0} \), which is the chain condition for \( \conj\lambda \). (That \( \conj{\cvec{w}_1} \ne \cvec{0} \) follows from \( \cvec{w}_1 \ne \cvec{0} \).)
 
-(c) Since \( \w_j = \u_j - i\v_j \) and \( \conj{\w_j} = \u_j + i\v_j \), we have
+(c) Since \( \cvec{w}_j = \cvec{u}_j - i\cvec{v}_j \) and \( \conj{\cvec{w}_j} = \cvec{u}_j + i\cvec{v}_j \), we have
 \[
-\u_j = \tfrac12\big(\w_j + \conj{\w_j}\big), \qquad \v_j = \tfrac{i}{2}\big(\w_j - \conj{\w_j}\big) .
+\cvec{u}_j = \tfrac12\big(\cvec{w}_j + \conj{\cvec{w}_j}\big), \qquad \cvec{v}_j = \tfrac{i}{2}\big(\cvec{w}_j - \conj{\cvec{w}_j}\big) .
 \]
-So each vector of either list is a \( \nC \)-combination of the other list, and the two spans agree (@thm-span-preservation). The passage from \( (\w_j, \conj{\w_j}) \) to \( (\u_j, \v_j) \) is given, for each \( j \) separately, by the matrix \( \begin{pmatrix} 1/2 & 1/2 \\ i/2 & -i/2 \end{pmatrix} \) of determinant \( -i/2 \ne 0 \), which is invertible; so the change of lists is an invertible linear substitution of the coefficients, and a non-trivial vanishing combination of one list yields one of the other. Hence one list is independent if and only if the other is.
+So each vector of either list is a \( \nC \)-combination of the other list, and the two spans agree (@thm-span-preservation). The passage from \( (\cvec{w}_j, \conj{\cvec{w}_j}) \) to \( (\cvec{u}_j, \cvec{v}_j) \) is given, for each \( j \) separately, by the matrix \( \begin{pmatrix} 1/2 & 1/2 \\ i/2 & -i/2 \end{pmatrix} \) of determinant \( -i/2 \ne 0 \), which is invertible; so the change of lists is an invertible linear substitution of the coefficients, and a non-trivial vanishing combination of one list yields one of the other. Hence one list is independent if and only if the other is.
 
-(d) By (a), every \( \A\u_j \) and every \( \A\v_j \) lies in \( U \), so \( U \) is \( \A \)-invariant (@lem-invariance-on-spanning-list). Order the basis as \( (\u_1, \v_1, \dots, \u_k, \v_k) \) and read off the columns (@def-matrix-of-linear-map). By (a), the column of \( \u_j \) has entry \( a \) at \( \u_j \), \( b \) at \( \v_j \), \( 1 \) at \( \u_{j-1} \) and \( 0 \) elsewhere; the column of \( \v_j \) has \( -b \) at \( \u_j \), \( a \) at \( \v_j \), \( 1 \) at \( \v_{j-1} \) and \( 0 \) elsewhere. Grouping the basis into the consecutive pairs \( (\u_j, \v_j) \), the \( (j, j) \) block is \( \begin{pmatrix} a & -b \\ b & a \end{pmatrix} = \vLambda(\lambda) \), the \( (j-1, j) \) block is \( \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \I_2 \), and all other blocks are zero. That is \( \C_k(\lambda) \) (@def-real-jordan-block).
+(d) By (a), every \( \A\cvec{u}_j \) and every \( \A\cvec{v}_j \) lies in \( U \), so \( U \) is \( \A \)-invariant (@lem-invariance-on-spanning-list). Order the basis as \( (\cvec{u}_1, \cvec{v}_1, \dots, \cvec{u}_k, \cvec{v}_k) \) and read off the columns (@def-matrix-of-linear-map). By (a), the column of \( \cvec{u}_j \) has entry \( a \) at \( \cvec{u}_j \), \( b \) at \( \cvec{v}_j \), \( 1 \) at \( \cvec{u}_{j-1} \) and \( 0 \) elsewhere; the column of \( \cvec{v}_j \) has \( -b \) at \( \cvec{u}_j \), \( a \) at \( \cvec{v}_j \), \( 1 \) at \( \cvec{v}_{j-1} \) and \( 0 \) elsewhere. Grouping the basis into the consecutive pairs \( (\cvec{u}_j, \cvec{v}_j) \), the \( (j, j) \) block is \( \begin{pmatrix} a & -b \\ b & a \end{pmatrix} = \vLambda(\lambda) \), the \( (j-1, j) \) block is \( \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \I_2 \), and all other blocks are zero. That is \( \C_k(\lambda) \) (@def-real-jordan-block).
 :::
 
 Applying the lemma to the block itself tells us what a real Jordan block looks like over \( \nC \).
@@ -102,16 +102,16 @@ In particular \( p_{\C_k(\lambda)} = \big((x - \lambda)(x - \conj\lambda)\big)^{
 :::
 
 ::: {.proof}
-Put \( \A = \C_k(\lambda) \in M_{2k}(\nR) \) and let \( (\u_1, \v_1, \dots, \u_k, \v_k) \) be the standard basis of \( \nR^{2k} \) in this order. Reading the columns of \( \C_k(\lambda) \) gives exactly the identities of @lem-realify-jordan-chain (a). Put \( \w_j = \u_j - i\v_j \), so that \( \w_1 = \e_1 - i\e_2 \ne \0 \). Combining the two real identities,
+Put \( \A = \C_k(\lambda) \in M_{2k}(\nR) \) and let \( (\cvec{u}_1, \cvec{v}_1, \dots, \cvec{u}_k, \cvec{v}_k) \) be the standard basis of \( \nR^{2k} \) in this order. Reading the columns of \( \C_k(\lambda) \) gives exactly the identities of @lem-realify-jordan-chain (a). Put \( \cvec{w}_j = \cvec{u}_j - i\cvec{v}_j \), so that \( \cvec{w}_1 = \cvec{e}_1 - i\cvec{e}_2 \ne \cvec{0} \). Combining the two real identities,
 \[
 \begin{aligned}
-\A\w_j = \A\u_j - i\A\v_j
-  &= (a\u_j + b\v_j + \u_{j-1}) - i(-b\u_j + a\v_j + \v_{j-1}) \\
-  &= (a + bi)\u_j + (b - ai)\v_j + \w_{j-1} \\
-  &= \lambda\w_j + \w_{j-1},
+\A\cvec{w}_j = \A\cvec{u}_j - i\A\cvec{v}_j
+  &= (a\cvec{u}_j + b\cvec{v}_j + \cvec{u}_{j-1}) - i(-b\cvec{u}_j + a\cvec{v}_j + \cvec{v}_{j-1}) \\
+  &= (a + bi)\cvec{u}_j + (b - ai)\cvec{v}_j + \cvec{w}_{j-1} \\
+  &= \lambda\cvec{w}_j + \cvec{w}_{j-1},
 \end{aligned}
 \]
-since \( \lambda(-i\v_j) = (b - ai)\v_j \). So \( (\w_1, \dots, \w_k) \) is a Jordan chain of \( \A \) for \( \lambda \), and by (b) so is \( (\conj{\w_1}, \dots, \conj{\w_k}) \) for \( \conj\lambda \). By (c), the \( 2k \) vectors \( \w_1, \dots, \w_k, \conj{\w_1}, \dots, \conj{\w_k} \) are independent over \( \nC \), because the standard basis is; being \( 2k \) independent vectors in \( \nC^{2k} \), they form a basis (@thm-right-size-basis (a)). On the span of one chain, \( \A - \lambda \I \) has matrix \( \J_k(0) \) by @lem-jordan-chain-independent (b), so \( \A \) has matrix \( \lambda \I_k + \J_k(0) = \J_k(\lambda) \) there, the matrix of a sum of operators being the sum of their matrices (@thm-linear-maps-isomorphic-to-matrices, @def-jordan-block); likewise \( \J_k(\conj\lambda) \) on the span of the conjugate chain. By @thm-direct-sum-invariant-block-diagonal the matrix of \( T_{\A} \) in the combined basis is \( \J_k(\lambda) \oplus \J_k(\conj\lambda) \). Hence \( \C_k(\lambda) \sim \J_k(\lambda) \oplus \J_k(\conj\lambda) \) over \( \nC \) (@thm-similar-iff-same-operator).
+since \( \lambda(-i\cvec{v}_j) = (b - ai)\cvec{v}_j \). So \( (\cvec{w}_1, \dots, \cvec{w}_k) \) is a Jordan chain of \( \A \) for \( \lambda \), and by (b) so is \( (\conj{\cvec{w}_1}, \dots, \conj{\cvec{w}_k}) \) for \( \conj\lambda \). By (c), the \( 2k \) vectors \( \cvec{w}_1, \dots, \cvec{w}_k, \conj{\cvec{w}_1}, \dots, \conj{\cvec{w}_k} \) are independent over \( \nC \), because the standard basis is; being \( 2k \) independent vectors in \( \nC^{2k} \), they form a basis (@thm-right-size-basis (a)). On the span of one chain, \( \A - \lambda \I \) has matrix \( \J_k(0) \) by @lem-jordan-chain-independent (b), so \( \A \) has matrix \( \lambda \I_k + \J_k(0) = \J_k(\lambda) \) there, the matrix of a sum of operators being the sum of their matrices (@thm-linear-maps-isomorphic-to-matrices, @def-jordan-block); likewise \( \J_k(\conj\lambda) \) on the span of the conjugate chain. By @thm-direct-sum-invariant-block-diagonal the matrix of \( T_{\A} \) in the combined basis is \( \J_k(\lambda) \oplus \J_k(\conj\lambda) \). Hence \( \C_k(\lambda) \sim \J_k(\lambda) \oplus \J_k(\conj\lambda) \) over \( \nC \) (@thm-similar-iff-same-operator).
 
 The characteristic polynomial of \( \J_k(\mu) \) is \( (x - \mu)^k \) (@thm-det-triangular), and similar matrices have the same characteristic polynomial (@thm-charpoly-similarity-invariant), so \( p_{\C_k(\lambda)} = (x - \lambda)^k(x - \conj\lambda)^k \). For the minimal polynomial, \( m_{\J_k(\mu)} = (x - \mu)^k \) by @cor-jordan-invariants (c), a single Jordan block being a Jordan form of itself with one block, of size \( k \); so \( m_{\C_k(\lambda)} = \operatorname{lcm}\big((x-\lambda)^k, (x - \conj\lambda)^k\big) = (x-\lambda)^k(x - \conj\lambda)^k \) by @prp-minimal-polynomial-block-diagonal and @thm-minimal-polynomial-similarity, the factors being powers of distinct irreducibles.
 :::
@@ -131,18 +131,18 @@ Two facts about real matrices are needed before the theorem. The first is that a
 ::: {#lem-real-null-space-complexifies}
 [Real and Complex Null Spaces of a Real Matrix]
 
-Let \( \M \in M_n(\nR) \), let \( U = \{\, \x \in \nR^n : \M\x = \0 \,\} \) be its null space over \( \nR \), and let \( \tilde U = \{\, \z \in \nC^n : \M\z = \0 \,\} \) be its null space over \( \nC \). Then:
+Let \( \M \in M_n(\nR) \), let \( U = \{\, \cvec{x} \in \nR^n : \M\cvec{x} = \cvec{0} \,\} \) be its null space over \( \nR \), and let \( \tilde U = \{\, \cvec{z} \in \nC^n : \M\cvec{z} = \cvec{0} \,\} \) be its null space over \( \nC \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. for \( \z = \x + i\y \) with \( \x, \y \in \nR^n \): \( \z \in \tilde U \) if and only if \( \x \in U \) and \( \y \in U \);
+1. for \( \cvec{z} = \cvec{x} + i\cvec{y} \) with \( \cvec{x}, \cvec{y} \in \nR^n \): \( \cvec{z} \in \tilde U \) if and only if \( \cvec{x} \in U \) and \( \cvec{y} \in U \);
 2. every basis of \( U \) over \( \nR \) is a basis of \( \tilde U \) over \( \nC \); in particular \( \dim_\nR U = \dim_\nC \tilde U \) and \( \rank \M \) is the same computed over \( \nR \) and over \( \nC \).
 :::
 :::
 
 ::: {.proof}
-(a) Since \( \M \) is real, \( \M\z = \M\x + i\M\y \) with \( \M\x, \M\y \in \nR^n \). By the uniqueness of real and imaginary parts (@def-complex-numbers), \( \M\z = \0 \) if and only if \( \M\x = \0 \) and \( \M\y = \0 \).
+(a) Since \( \M \) is real, \( \M\cvec{z} = \M\cvec{x} + i\M\cvec{y} \) with \( \M\cvec{x}, \M\cvec{y} \in \nR^n \). By the uniqueness of real and imaginary parts (@def-complex-numbers), \( \M\cvec{z} = \cvec{0} \) if and only if \( \M\cvec{x} = \cvec{0} \) and \( \M\cvec{y} = \cvec{0} \).
 
-(b) Let \( (\x_1, \dots, \x_r) \) be a basis of \( U \) over \( \nR \). *Spanning.* Let \( \z = \x + i\y \in \tilde U \). By (a), \( \x, \y \in U \), so \( \x = \sum_j c_j\x_j \) and \( \y = \sum_j d_j\x_j \) with \( c_j, d_j \in \nR \); hence \( \z = \sum_j (c_j + id_j)\x_j \). *Independence.* Let \( \sum_j \alpha_j\x_j = \0 \) with \( \alpha_j = c_j + id_j \in \nC \). Separating real and imaginary parts, which is legitimate because the \( \x_j \) are real, gives \( \sum_j c_j\x_j = \0 \) and \( \sum_j d_j\x_j = \0 \); independence over \( \nR \) forces every \( c_j = d_j = 0 \). So \( (\x_1, \dots, \x_r) \) is a basis of \( \tilde U \) and \( \dim_\nC \tilde U = r = \dim_\nR U \). The rank statement follows from @thm-rank-nullity-matrix over each field.
+(b) Let \( (\cvec{x}_1, \dots, \cvec{x}_r) \) be a basis of \( U \) over \( \nR \). *Spanning.* Let \( \cvec{z} = \cvec{x} + i\cvec{y} \in \tilde U \). By (a), \( \cvec{x}, \cvec{y} \in U \), so \( \cvec{x} = \sum_j c_j\cvec{x}_j \) and \( \cvec{y} = \sum_j d_j\cvec{x}_j \) with \( c_j, d_j \in \nR \); hence \( \cvec{z} = \sum_j (c_j + id_j)\cvec{x}_j \). *Independence.* Let \( \sum_j \alpha_j\cvec{x}_j = \cvec{0} \) with \( \alpha_j = c_j + id_j \in \nC \). Separating real and imaginary parts, which is legitimate because the \( \cvec{x}_j \) are real, gives \( \sum_j c_j\cvec{x}_j = \cvec{0} \) and \( \sum_j d_j\cvec{x}_j = \cvec{0} \); independence over \( \nR \) forces every \( c_j = d_j = 0 \). So \( (\cvec{x}_1, \dots, \cvec{x}_r) \) is a basis of \( \tilde U \) and \( \dim_\nC \tilde U = r = \dim_\nR U \). The rank statement follows from @thm-rank-nullity-matrix over each field.
 :::
 
 Now the theorem. Read it as the Jordan form with one amendment: a conjugate pair of complex blocks of size \( k \) is replaced by a single real block of size \( 2k \).
@@ -187,9 +187,9 @@ with \( \dim_\nC G_\nu(\A) = a(\nu) \) and \( G_\nu(\A) = \ker(\A - \nu \I)^n \)
 
 **Step 1. Real eigenvalues, handled entirely over \( \nR \).** Fix a real eigenvalue \( \mu = \mu_l \). The matrix \( (\A - \mu \I)^{n} \) is real, so by @lem-real-null-space-complexifies its real null space
 \[
-U_\mu \coloneqq \{\, \x \in \nR^n : (\A - \mu \I)^{n}\x = \0 \,\}
+U_\mu \coloneqq \{\, \cvec{x} \in \nR^n : (\A - \mu \I)^{n}\cvec{x} = \cvec{0} \,\}
 \]
-has a real basis which is a \( \nC \)-basis of \( G_\mu(\A) \); in particular \( \dim_\nR U_\mu = a(\mu) \). The subspace \( U_\mu \) is \( \A \)-invariant, since \( (\A - \mu \I)^n(\A\x) = \A(\A - \mu \I)^n\x = \0 \) for \( \x \in U_\mu \) (@thm-kernel-image-of-polynomial-invariant (b)), and \( N_\mu \coloneqq (\A - \mu \I)|_{U_\mu} \) satisfies \( N_\mu^{\,n} = 0 \), so \( N_\mu \) is nilpotent (@def-nilpotent). By @thm-nilpotent-structure there is a basis \( \cB_\mu \) of the **real** space \( U_\mu \), a concatenation of Jordan chains of \( N_\mu \), with \( \mtx{N_\mu}{\cB_\mu}{\cB_\mu} = \J_{k_1}(0) \oplus \dots \oplus \J_{k_s}(0) \). Since \( T_{\A}|_{U_\mu} = \mu\,\id_{U_\mu} + N_\mu \) and \( \mtx{\id_{U_\mu}}{\cB_\mu}{\cB_\mu} = \I_{k_1} \oplus \dots \oplus \I_{k_s} \), adding the matrices (@thm-linear-maps-isomorphic-to-matrices) blockwise (@thm-block-diagonal-arithmetic (a), @def-jordan-block) gives
+has a real basis which is a \( \nC \)-basis of \( G_\mu(\A) \); in particular \( \dim_\nR U_\mu = a(\mu) \). The subspace \( U_\mu \) is \( \A \)-invariant, since \( (\A - \mu \I)^n(\A\cvec{x}) = \A(\A - \mu \I)^n\cvec{x} = \cvec{0} \) for \( \cvec{x} \in U_\mu \) (@thm-kernel-image-of-polynomial-invariant (b)), and \( N_\mu \coloneqq (\A - \mu \I)|_{U_\mu} \) satisfies \( N_\mu^{\,n} = 0 \), so \( N_\mu \) is nilpotent (@def-nilpotent). By @thm-nilpotent-structure there is a basis \( \cB_\mu \) of the **real** space \( U_\mu \), a concatenation of Jordan chains of \( N_\mu \), with \( \mtx{N_\mu}{\cB_\mu}{\cB_\mu} = \J_{k_1}(0) \oplus \dots \oplus \J_{k_s}(0) \). Since \( T_{\A}|_{U_\mu} = \mu\,\id_{U_\mu} + N_\mu \) and \( \mtx{\id_{U_\mu}}{\cB_\mu}{\cB_\mu} = \I_{k_1} \oplus \dots \oplus \I_{k_s} \), adding the matrices (@thm-linear-maps-isomorphic-to-matrices) blockwise (@thm-block-diagonal-arithmetic (a), @def-jordan-block) gives
 \[
 \mtx{T_{\A}|_{U_\mu}}{\cB_\mu}{\cB_\mu} = \J_{k_1}(\mu) \oplus \dots \oplus \J_{k_s}(\mu),
 \]
@@ -197,15 +197,15 @@ a direct sum of ordinary Jordan blocks. Moreover \( \cB_\mu \), viewed in \( \nC
 
 **Step 2. Conjugate pairs, chosen on one side.** Fix \( t \) and write \( \lambda = \lambda_t \), \( G = G_\lambda(\A) \), \( \conj G = G_{\conj\lambda}(\A) \). By @thm-generalized-eigenspace-decomposition (d), \( (\A - \lambda \I)|_{G} \) is nilpotent, so @thm-nilpotent-structure provides chains whose concatenation is a \( \nC \)-basis of \( G \); as in Step 1 these are Jordan chains of \( \A \) for \( \lambda \), of lengths \( k_1, \dots, k_m \) summing to \( a(\lambda) \).
 
-*Claim: conjugating gives a Jordan basis of \( \conj G \).* Indeed, conjugation maps \( G \) onto \( \conj G \): if \( (\A - \lambda \I)^n\z = \0 \), then \( (\A - \conj\lambda \I)^n\conj\z = \0 \) by the computation in @lem-realify-jordan-chain (b), and conjugating twice returns \( \z \). If \( (\z_1, \dots, \z_d) \) is a \( \nC \)-basis of \( G \), then \( (\conj{\z_1}, \dots, \conj{\z_d}) \) spans \( \conj G \) — any \( \z \in \conj G \) has \( \conj\z \in G \), say \( \conj\z = \sum_j c_j\z_j \), whence \( \z = \sum_j \conj{c_j}\,\conj{\z_j} \) — and it has \( d = \dim_\nC \conj G \) entries, so it is a basis (@thm-right-size-basis (b)). Applying this to the concatenated chains, and using @lem-realify-jordan-chain (b) chain by chain, the conjugated chains form a Jordan basis of \( \conj G \) consisting of chains for \( \conj\lambda \) of the same lengths \( k_1, \dots, k_m \).
+*Claim: conjugating gives a Jordan basis of \( \conj G \).* Indeed, conjugation maps \( G \) onto \( \conj G \): if \( (\A - \lambda \I)^n\cvec{z} = \cvec{0} \), then \( (\A - \conj\lambda \I)^n\conj{\cvec{z}} = \cvec{0} \) by the computation in @lem-realify-jordan-chain (b), and conjugating twice returns \( \cvec{z} \). If \( (\cvec{z}_1, \dots, \cvec{z}_d) \) is a \( \nC \)-basis of \( G \), then \( (\conj{\cvec{z}_1}, \dots, \conj{\cvec{z}_d}) \) spans \( \conj G \) — any \( \cvec{z} \in \conj G \) has \( \conj{\cvec{z}} \in G \), say \( \conj{\cvec{z}} = \sum_j c_j\cvec{z}_j \), whence \( \cvec{z} = \sum_j \conj{c_j}\,\conj{\cvec{z}_j} \) — and it has \( d = \dim_\nC \conj G \) entries, so it is a basis (@thm-right-size-basis (b)). Applying this to the concatenated chains, and using @lem-realify-jordan-chain (b) chain by chain, the conjugated chains form a Jordan basis of \( \conj G \) consisting of chains for \( \conj\lambda \) of the same lengths \( k_1, \dots, k_m \).
 
-**Step 3. Realify each pair of conjugate chains.** Keep \( t \) fixed and let \( (\w_1, \dots, \w_k) \) be one of the chains of Step 2, with \( \w_j = \u_j - i\v_j \), \( \u_j, \v_j \in \nR^n \). By @lem-realify-jordan-chain (c), the \( 2k \) real vectors \( \u_1, \v_1, \dots, \u_k, \v_k \) have the same \( \nC \)-span as the \( 2k \) chain vectors \( \w_1, \dots, \w_k, \conj{\w_1}, \dots, \conj{\w_k} \). Do this for each of the \( m \) chains attached to \( \lambda_t \), and for each \( t \).
+**Step 3. Realify each pair of conjugate chains.** Keep \( t \) fixed and let \( (\cvec{w}_1, \dots, \cvec{w}_k) \) be one of the chains of Step 2, with \( \cvec{w}_j = \cvec{u}_j - i\cvec{v}_j \), \( \cvec{u}_j, \cvec{v}_j \in \nR^n \). By @lem-realify-jordan-chain (c), the \( 2k \) real vectors \( \cvec{u}_1, \cvec{v}_1, \dots, \cvec{u}_k, \cvec{v}_k \) have the same \( \nC \)-span as the \( 2k \) chain vectors \( \cvec{w}_1, \dots, \cvec{w}_k, \conj{\cvec{w}_1}, \dots, \conj{\cvec{w}_k} \). Do this for each of the \( m \) chains attached to \( \lambda_t \), and for each \( t \).
 
 **Step 4. The collected real vectors form a basis of \( \nR^n \).** Let \( \cB \) be the list obtained by writing, one after another: the real Jordan bases \( \cB_{\mu_1}, \dots, \cB_{\mu_p} \) of Step 1, and then, for each \( t \) and each chain of Step 2, the block of \( 2k \) real vectors of Step 3. Its length is
 \[
 \sum_{l=1}^{p} a(\mu_l) + \sum_{t=1}^{q} \sum_{\text{chains}} 2k = \sum_{l=1}^{p}a(\mu_l) + \sum_{t=1}^{q}2a(\lambda_t) = n
 \]
-by \( (\ast) \), since the chain lengths for \( \lambda_t \) sum to \( a(\lambda_t) \). Its \( \nC \)-span contains a \( \nC \)-basis of each \( G_{\mu_l}(\A) \) (Step 1) and, for each \( t \), all the vectors \( \w_j \) and \( \conj{\w_j} \) (Step 3), which together form a \( \nC \)-basis of \( G_{\lambda_t}(\A) \oplus G_{\conj{\lambda_t}}(\A) \) by Step 2. So the \( \nC \)-span of \( \cB \) is all of \( \nC^n \), and \( \cB \) has exactly \( n \) entries, so \( \cB \) is a \( \nC \)-basis of \( \nC^n \) (@thm-right-size-basis (b)). In particular \( \cB \) is linearly independent over \( \nC \), hence over \( \nR \), and being a list of \( n \) independent vectors in \( \nR^n \) it is a basis of \( \nR^n \) (@thm-right-size-basis (a)).
+by \( (\ast) \), since the chain lengths for \( \lambda_t \) sum to \( a(\lambda_t) \). Its \( \nC \)-span contains a \( \nC \)-basis of each \( G_{\mu_l}(\A) \) (Step 1) and, for each \( t \), all the vectors \( \cvec{w}_j \) and \( \conj{\cvec{w}_j} \) (Step 3), which together form a \( \nC \)-basis of \( G_{\lambda_t}(\A) \oplus G_{\conj{\lambda_t}}(\A) \) by Step 2. So the \( \nC \)-span of \( \cB \) is all of \( \nC^n \), and \( \cB \) has exactly \( n \) entries, so \( \cB \) is a \( \nC \)-basis of \( \nC^n \) (@thm-right-size-basis (b)). In particular \( \cB \) is linearly independent over \( \nC \), hence over \( \nR \), and being a list of \( n \) independent vectors in \( \nR^n \) it is a basis of \( \nR^n \) (@thm-right-size-basis (a)).
 
 **Step 5. The matrix.** Each segment of \( \cB \) spans an \( \A \)-invariant real subspace: the spaces \( U_{\mu_l} \) by Step 1, and the spaces \( U \) of @lem-realify-jordan-chain (d) by Step 3 and the independence just proved. Their direct sum is \( \nR^n \), since \( \cB \) is a basis. By @thm-direct-sum-invariant-block-diagonal, \( \mtx{T_{\A}}{\cB}{\cB} \) is block diagonal with the matrices of the restrictions as diagonal blocks, which are \( \J_k(\mu_l) \)'s by Step 1 and \( \C_k(\lambda_t) \)'s by @lem-realify-jordan-chain (d). Taking \( \P \) to be the real matrix whose columns are the vectors of \( \cB \) gives \( \P^{-1}\A \P = \mtx{T_{\A}}{\cB}{\cB} \) (@thm-similar-iff-same-operator), which proves (a).
 
@@ -215,7 +215,7 @@ by \( (\ast) \), since the chain lengths for \( \lambda_t \) sum to \( a(\lambda
 So over \( \nR \) the dream of Chapter 2 comes true in the amended form: **every real square matrix is similar over \( \nR \) to a matrix that is block diagonal with blocks \( \J_k(\mu) \) and \( \C_k(\lambda) \)**, and the only new feature is the \( 2 \times 2 \) rotation-scaling block. Counting: a real eigenvalue \( \mu \) contributes \( a(\mu) \) to the size and \( g(\mu) \) blocks; a pair \( \{\lambda, \conj\lambda\} \) contributes \( 2a(\lambda) \) to the size and \( g(\lambda) \) real blocks. For an operator \( T \) on a real vector space \( V \) the same statement holds, applied to \( \mtx{T}{\cC}{\cC} \) for any basis \( \cC \) of \( V \): the theorem produces a real Jordan matrix similar to it, hence equal to \( \mtx{T}{\cB}{\cB} \) for another basis \( \cB \) of \( V \) (@thm-similar-iff-same-operator). The complexification \( V_\nC \) of @def-complexification is where the complex chains live; for \( V = \nR^n \) it is \( \nC^n \) (@exm-complexification-rn), which is the case written out above.
 
 ::: {.warning}
-**A real Jordan matrix is not triangular, and the real form is not obtained by "ignoring" the imaginary parts.** The real Jordan form of a matrix with a non-real eigenvalue **cannot** be triangular, since a triangular real matrix has its diagonal entries as eigenvalues, all real (@thm-diagonal-of-triangular-form). Nor is \( \vLambda(\lambda) \) a diagonal matrix in disguise: it has no real eigenvector. And the real basis is not the real part of the complex one: each complex chain vector \( \w_j \) contributes **two** real vectors, \( \operatorname{Re}\w_j \) and \( -\operatorname{Im}\w_j \), and dropping either of them destroys the invariance.
+**A real Jordan matrix is not triangular, and the real form is not obtained by "ignoring" the imaginary parts.** The real Jordan form of a matrix with a non-real eigenvalue **cannot** be triangular, since a triangular real matrix has its diagonal entries as eigenvalues, all real (@thm-diagonal-of-triangular-form). Nor is \( \vLambda(\lambda) \) a diagonal matrix in disguise: it has no real eigenvector. And the real basis is not the real part of the complex one: each complex chain vector \( \cvec{w}_j \) contributes **two** real vectors, \( \operatorname{Re}\cvec{w}_j \) and \( -\operatorname{Im}\cvec{w}_j \), and dropping either of them destroys the invariance.
 :::
 
 ::: {#exm-real-jordan-4x4}
@@ -235,7 +235,7 @@ Find the real Jordan form of \( \A \) (@thm-real-jordan-form) and an invertible 
 \[
 \M = \begin{pmatrix} -1-i & -1 & 1 & 0 \\ 1 & -1-i & 0 & 1 \\ -1 & 0 & 1-i & -1 \\ 0 & -1 & 1 & 1-i \end{pmatrix}.
 \]
-Solve \( \M\z = \0 \) using rows \( 2 \), \( 1 \) and \( 4 \) in that order. Row \( 2 \) gives \( z_1 = (1+i)z_2 - z_4 \); row \( 1 \) gives \( z_3 = (1+i)z_1 + z_2 \). Substituting the first into the second, and writing \( s = z_2 \), \( u = z_4 \),
+Solve \( \M\cvec{z} = \cvec{0} \) using rows \( 2 \), \( 1 \) and \( 4 \) in that order. Row \( 2 \) gives \( z_1 = (1+i)z_2 - z_4 \); row \( 1 \) gives \( z_3 = (1+i)z_1 + z_2 \). Substituting the first into the second, and writing \( s = z_2 \), \( u = z_4 \),
 \[
 z_1 = (1+i)s - u, \qquad z_3 = (1+i)\big((1+i)s - u\big) + s = (1 + 2i)s - (1+i)u ,
 \]
@@ -243,54 +243,54 @@ using \( (1+i)^2 = 2i \). Row \( 4 \) reads \( -z_2 + z_3 + (1-i)z_4 = 0 \), whi
 \[
 -s + (1+2i)s - (1+i)u + (1-i)u = 2is - 2iu = 0 ,
 \]
-so \( s = u \). Row \( 3 \) is then automatic: with \( s = u = 1 \) we get \( \z = (i, 1, i, 1) \), and row \( 3 \) gives \( -i + (1-i)i - 1 = -i + i + 1 - 1 = 0 \). So
+so \( s = u \). Row \( 3 \) is then automatic: with \( s = u = 1 \) we get \( \cvec{z} = (i, 1, i, 1) \), and row \( 3 \) gives \( -i + (1-i)i - 1 = -i + i + 1 - 1 = 0 \). So
 \[
 \ker \M = \Span\big((i, 1, i, 1)\big), \qquad g(\lambda) = 1 .
 \]
-Hence there is exactly one \( \lambda \)-block over \( \nC \) (@cor-jordan-invariants (b)), of size \( a(\lambda) = 2 \), and the real Jordan form is \( \C_2(1 + i) \). For the basis we need the chain: take \( \w_1 = (i, 1, i, 1) \) and solve \( \M\w_2 = \w_1 \). Try \( \w_2 = (0, 0, z_3, z_4) \), so that only columns \( 3 \) and \( 4 \) of \( \M \) are used. Row \( 1 \) then reads \( z_3 = i \) and row \( 2 \) reads \( z_4 = 1 \), so \( \w_2 = (0, 0, i, 1) \) is the only candidate of this shape. Rows \( 3 \) and \( 4 \) confirm it:
+Hence there is exactly one \( \lambda \)-block over \( \nC \) (@cor-jordan-invariants (b)), of size \( a(\lambda) = 2 \), and the real Jordan form is \( \C_2(1 + i) \). For the basis we need the chain: take \( \cvec{w}_1 = (i, 1, i, 1) \) and solve \( \M\cvec{w}_2 = \cvec{w}_1 \). Try \( \cvec{w}_2 = (0, 0, z_3, z_4) \), so that only columns \( 3 \) and \( 4 \) of \( \M \) are used. Row \( 1 \) then reads \( z_3 = i \) and row \( 2 \) reads \( z_4 = 1 \), so \( \cvec{w}_2 = (0, 0, i, 1) \) is the only candidate of this shape. Rows \( 3 \) and \( 4 \) confirm it:
 \[
 (1 - i)i - 1 = (i + 1) - 1 = i \quad\text{and}\quad i + (1 - i) = 1 ,
 \]
-which are the third and fourth entries of \( \w_1 \). So \( (\w_1, \w_2) \) is a Jordan chain of \( \A \) for \( 1 + i \).
+which are the third and fourth entries of \( \cvec{w}_1 \). So \( (\cvec{w}_1, \cvec{w}_2) \) is a Jordan chain of \( \A \) for \( 1 + i \).
 
-*Normalizing the chain.* If \( (\w_1, \w_2) \) is a chain, so is \( (c\w_1, c\w_2) \) for any \( c \ne 0 \), since the chain relations are linear. Taking \( c = -i \) clears the denominators of the realification:
+*Normalizing the chain.* If \( (\cvec{w}_1, \cvec{w}_2) \) is a chain, so is \( (c\cvec{w}_1, c\cvec{w}_2) \) for any \( c \ne 0 \), since the chain relations are linear. Taking \( c = -i \) clears the denominators of the realification:
 \[
-\w_1' = -i(i,1,i,1) = (1, -i, 1, -i), \qquad \w_2' = -i(0,0,i,1) = (0, 0, 1, -i).
+\cvec{w}_1' = -i(i,1,i,1) = (1, -i, 1, -i), \qquad \cvec{w}_2' = -i(0,0,i,1) = (0, 0, 1, -i).
 \]
-Now read off \( \w_j' = \u_j - i\v_j \) with \( \u_j, \v_j \) real, as @lem-realify-jordan-chain requires:
+Now read off \( \cvec{w}_j' = \cvec{u}_j - i\cvec{v}_j \) with \( \cvec{u}_j, \cvec{v}_j \) real, as @lem-realify-jordan-chain requires:
 \[
-\u_1 = (1,0,1,0), \quad \v_1 = (0,1,0,1), \qquad \u_2 = (0,0,1,0), \quad \v_2 = (0,0,0,1).
+\cvec{u}_1 = (1,0,1,0), \quad \cvec{v}_1 = (0,1,0,1), \qquad \cvec{u}_2 = (0,0,1,0), \quad \cvec{v}_2 = (0,0,0,1).
 \]
 
-*The answer.* With \( \cB = (\u_1, \v_1, \u_2, \v_2) \),
+*The answer.* With \( \cB = (\cvec{u}_1, \cvec{v}_1, \cvec{u}_2, \cvec{v}_2) \),
 \[
 \P = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \end{pmatrix}, \qquad \P^{-1}\A \P = \C_2(1+i) = \begin{pmatrix} 1 & -1 & 1 & 0 \\ 1 & 1 & 0 & 1 \\ 0 & 0 & 1 & -1 \\ 0 & 0 & 1 & 1 \end{pmatrix} .
 \]
 \( \P \) is lower triangular with ones on the diagonal, so \( \det \P = 1 \) (@thm-det-triangular) and \( \P \) is invertible.
 
-*The check, column by column.* Writing \( \c_1, \dots, \c_4 \) for the columns of \( \P \), the identity \( \A \P = \P\,\C_2(1+i) \) says
+*The check, column by column.* Writing \( \cvec{c}_1, \dots, \cvec{c}_4 \) for the columns of \( \P \), the identity \( \A \P = \P\,\C_2(1+i) \) says
 \[
 \begin{aligned}
-\A\c_1 &= \c_1 + \c_2, \\
-\A\c_2 &= -\c_1 + \c_2, \\
-\A\c_3 &= \c_1 + \c_3 + \c_4, \\
-\A\c_4 &= \c_2 - \c_3 + \c_4 ,
+\A\cvec{c}_1 &= \cvec{c}_1 + \cvec{c}_2, \\
+\A\cvec{c}_2 &= -\cvec{c}_1 + \cvec{c}_2, \\
+\A\cvec{c}_3 &= \cvec{c}_1 + \cvec{c}_3 + \cvec{c}_4, \\
+\A\cvec{c}_4 &= \cvec{c}_2 - \cvec{c}_3 + \cvec{c}_4 ,
 \end{aligned}
 \]
 read off the four columns of \( \C_2(1+i) \); these are exactly the identities of @lem-realify-jordan-chain (a) with \( a = b = 1 \). Two of them in full:
 \[
 \begin{aligned}
-\A\c_1 = \A(1,0,1,0)
+\A\cvec{c}_1 = \A(1,0,1,0)
   &= (0 + 1,\ 1 + 0,\ -1 + 2,\ 0 + 1) = (1,1,1,1) \\
-  &= (1,0,1,0) + (0,1,0,1) = \c_1 + \c_2,
+  &= (1,0,1,0) + (0,1,0,1) = \cvec{c}_1 + \cvec{c}_2,
 \end{aligned}
 \]
 adding columns \( 1 \) and \( 3 \) of \( \A \); and
 \[
 \begin{aligned}
-\A\c_3 = \A(0,0,1,0)
+\A\cvec{c}_3 = \A(0,0,1,0)
   &= (1, 0, 2, 1) = (1,0,1,0) + (0,0,1,0) + (0,0,0,1) \\
-  &= \c_1 + \c_3 + \c_4 ,
+  &= \cvec{c}_1 + \cvec{c}_3 + \cvec{c}_4 ,
 \end{aligned}
 \]
 the third column of \( \A \). The remaining two are the same kind of one-line computation.
@@ -376,25 +376,25 @@ Both parts come from one observation: a Weyr basis is a Jordan basis in a differ
 ::: {.proof}
 \( (\imp) \) A Weyr matrix is upper triangular, so if \( T \) has a Weyr form then \( T \) is triangularizable and \( p_T \) splits (@def-triangularizable, @thm-triangularization).
 
-\( (\impby) \) Suppose \( p_T \) splits, and let \( \lambda \) be an eigenvalue. By @thm-jordan-canonical-form there is a Jordan basis; fix its part inside \( G_\lambda(T) \), a concatenation of Jordan chains of \( N = T - \lambda\,\id_V \) of lengths \( k_1 \ge k_2 \ge \dots \ge k_r \ge 1 \) summing to \( a(\lambda) \) (@thm-nilpotent-structure, after reindexing so that the lengths decrease). Write \( \b_{i,1}, \dots, \b_{i,k_i} \) for the \( i \)-th chain in the order of @def-jordan-chain, so that
+\( (\impby) \) Suppose \( p_T \) splits, and let \( \lambda \) be an eigenvalue. By @thm-jordan-canonical-form there is a Jordan basis; fix its part inside \( G_\lambda(T) \), a concatenation of Jordan chains of \( N = T - \lambda\,\id_V \) of lengths \( k_1 \ge k_2 \ge \dots \ge k_r \ge 1 \) summing to \( a(\lambda) \) (@thm-nilpotent-structure, after reindexing so that the lengths decrease). Write \( \elem{b}_{i,1}, \dots, \elem{b}_{i,k_i} \) for the \( i \)-th chain in the order of @def-jordan-chain, so that
 \[
-N\b_{i,1} = \0, \qquad N\b_{i,j} = \b_{i,j-1} \quad (2 \le j \le k_i) .
+N\elem{b}_{i,1} = \elem{0}, \qquad N\elem{b}_{i,j} = \elem{b}_{i,j-1} \quad (2 \le j \le k_i) .
 \]
 Put \( s = k_1 \) and, for \( 1 \le j \le s \), let \( w_j = \#\{\, i : k_i \ge j \,\} \), the length of the \( j \)-th column of the Young diagram; then \( w_1 \ge \dots \ge w_s \ge 1 \) is the dual partition of \( (k_1, \dots, k_r) \) (@def-partition-of-n), a partition of \( a(\lambda) \). Because the \( k_i \) decrease, \( \{\, i : k_i \ge j \,\} = \{1, 2, \dots, w_j\} \). Let
 \[
-\cC_j = \big(\b_{1,j}, \b_{2,j}, \dots, \b_{w_j, j}\big)
+\cC_j = \big(\elem{b}_{1,j}, \elem{b}_{2,j}, \dots, \elem{b}_{w_j, j}\big)
 \]
 be the \( j \)-th column, and let \( \cB_\lambda \) be the list \( \cC_1, \cC_2, \dots, \cC_s \) written one after another: a reordering of the chosen basis of \( G_\lambda(T) \), hence a basis of it.
 
-Read the columns of \( \mtx{T|_{G_\lambda}}{\cB_\lambda}{\cB_\lambda} \). For \( j = 1 \), \( T\b_{i,1} = \lambda\b_{i,1} \). For \( j \ge 2 \), \( T\b_{i,j} = \lambda\b_{i,j} + \b_{i,j-1} \), and \( \b_{i,j-1} \) is the \( i \)-th entry of \( \cC_{j-1} \), which exists because \( i \le w_j \le w_{j-1} \). In the block partition of \( \cB_\lambda \) by the groups \( \cC_1, \dots, \cC_s \), this says: the \( (j,j) \) block is \( \lambda \I_{w_j} \); the \( (j-1,j) \) block sends the \( i \)-th basis vector of group \( j \) to the \( i \)-th of group \( j-1 \) for \( i = 1, \dots, w_j \), so it is \( \begin{pmatrix} \I_{w_j} \\ 0 \end{pmatrix} \); and every other block is \( 0 \). That is the basic Weyr matrix with eigenvalue \( \lambda \) and structure \( (w_1, \dots, w_s) \) (@def-weyr-form). Writing the lists \( \cB_\lambda \) for the distinct eigenvalues one after another and using \( V = \bigoplus_\lambda G_\lambda(T) \) (@thm-generalized-eigenspace-decomposition) with @thm-direct-sum-invariant-block-diagonal, the resulting basis \( \cB \) makes \( \mtx{T}{\cB}{\cB} \) a direct sum of basic Weyr matrices, one per eigenvalue.
+Read the columns of \( \mtx{T|_{G_\lambda}}{\cB_\lambda}{\cB_\lambda} \). For \( j = 1 \), \( T\elem{b}_{i,1} = \lambda\elem{b}_{i,1} \). For \( j \ge 2 \), \( T\elem{b}_{i,j} = \lambda\elem{b}_{i,j} + \elem{b}_{i,j-1} \), and \( \elem{b}_{i,j-1} \) is the \( i \)-th entry of \( \cC_{j-1} \), which exists because \( i \le w_j \le w_{j-1} \). In the block partition of \( \cB_\lambda \) by the groups \( \cC_1, \dots, \cC_s \), this says: the \( (j,j) \) block is \( \lambda \I_{w_j} \); the \( (j-1,j) \) block sends the \( i \)-th basis vector of group \( j \) to the \( i \)-th of group \( j-1 \) for \( i = 1, \dots, w_j \), so it is \( \begin{pmatrix} \I_{w_j} \\ 0 \end{pmatrix} \); and every other block is \( 0 \). That is the basic Weyr matrix with eigenvalue \( \lambda \) and structure \( (w_1, \dots, w_s) \) (@def-weyr-form). Writing the lists \( \cB_\lambda \) for the distinct eigenvalues one after another and using \( V = \bigoplus_\lambda G_\lambda(T) \) (@thm-generalized-eigenspace-decomposition) with @thm-direct-sum-invariant-block-diagonal, the resulting basis \( \cB \) makes \( \mtx{T}{\cB}{\cB} \) a direct sum of basic Weyr matrices, one per eigenvalue.
 
-(b) Let \( \W \) be a Weyr form of \( T \) with one basic block per eigenvalue, and fix \( \lambda \) with basic block of structure \( (w_1, \dots, w_s) \) and size \( m \). Let \( \cB \) be a basis with \( \mtx{T}{\cB}{\cB} = \W \), and name the basis vectors inside the \( \lambda \)-block \( \c_{i,j} \), where \( j \) indexes the groups and \( i = 1, \dots, w_j \) the entries within a group. The blocks of @def-weyr-form say precisely that
+(b) Let \( \W \) be a Weyr form of \( T \) with one basic block per eigenvalue, and fix \( \lambda \) with basic block of structure \( (w_1, \dots, w_s) \) and size \( m \). Let \( \cB \) be a basis with \( \mtx{T}{\cB}{\cB} = \W \), and name the basis vectors inside the \( \lambda \)-block \( \elem{c}_{i,j} \), where \( j \) indexes the groups and \( i = 1, \dots, w_j \) the entries within a group. The blocks of @def-weyr-form say precisely that
 \[
-N\c_{i,1} = \0, \qquad N\c_{i,j} = \c_{i,j-1} \quad (j \ge 2), \qquad N = T - \lambda\,\id_V ,
+N\elem{c}_{i,1} = \elem{0}, \qquad N\elem{c}_{i,j} = \elem{c}_{i,j-1} \quad (j \ge 2), \qquad N = T - \lambda\,\id_V ,
 \]
-while on the span \( V' \) of the basis vectors belonging to the other basic blocks the operator \( N \) is invertible: \( V' \) is \( T \)-invariant and the matrix of \( N|_{V'} \) is \( \W' - \lambda \I \), where \( \W' \) is a direct sum of basic Weyr matrices with eigenvalues \( \mu \ne \lambda \), hence upper triangular with all diagonal entries \( \mu - \lambda \ne 0 \), so of non-zero determinant (@thm-det-triangular, @thm-det-nonzero-iff-invertible). Hence \( N^{j} \) kills \( \c_{i,l} \) for \( l \le j \) and sends \( \c_{i,l} \mapsto \c_{i,l-j} \) for \( l > j \). Write \( V = U \oplus V' \) with \( U = \Span(\c_{i,l}) \); both summands are \( N \)-invariant, so \( \ker N^j = (\ker N^j \cap U) \oplus (\ker N^j \cap V') \), and the second summand is \( \{\0\} \) because \( N^j|_{V'} \) is invertible. Inside \( U \) the displayed action gives
+while on the span \( V' \) of the basis vectors belonging to the other basic blocks the operator \( N \) is invertible: \( V' \) is \( T \)-invariant and the matrix of \( N|_{V'} \) is \( \W' - \lambda \I \), where \( \W' \) is a direct sum of basic Weyr matrices with eigenvalues \( \mu \ne \lambda \), hence upper triangular with all diagonal entries \( \mu - \lambda \ne 0 \), so of non-zero determinant (@thm-det-triangular, @thm-det-nonzero-iff-invertible). Hence \( N^{j} \) kills \( \elem{c}_{i,l} \) for \( l \le j \) and sends \( \elem{c}_{i,l} \mapsto \elem{c}_{i,l-j} \) for \( l > j \). Write \( V = U \oplus V' \) with \( U = \Span(\elem{c}_{i,l}) \); both summands are \( N \)-invariant, so \( \ker N^j = (\ker N^j \cap U) \oplus (\ker N^j \cap V') \), and the second summand is \( \{\elem{0}\} \) because \( N^j|_{V'} \) is invertible. Inside \( U \) the displayed action gives
 \[
-\ker N^{j} = \Span\big(\c_{i,l} : l \le j\big), \qquad \dim\ker N^{j} = w_1 + \dots + w_j
+\ker N^{j} = \Span\big(\elem{c}_{i,l} : l \le j\big), \qquad \dim\ker N^{j} = w_1 + \dots + w_j
 \]
 for \( 0 \le j \le s \), the spanning vectors being members of the basis \( \cB \) and hence independent; and \( \ker N^j = \ker N^s \) for \( j \ge s \). Subtracting consecutive values gives \( w_j = \dim\ker N^{j} - \dim\ker N^{j-1} \) as claimed, a number depending only on \( T \) and \( \lambda \). By @cor-jordan-invariants (d) this is also \( \#\{i : k_i \ge j\} \) for the \( \lambda \)-block sizes \( k_i \) of the Jordan form, that is, the dual partition. Since the structures are determined, so is \( \W \) up to the order in which its basic blocks are listed.
 :::
@@ -493,17 +493,17 @@ For each real matrix, find the complex eigenvalues, the real Jordan form (@thm-r
 ::::
 
 ::: {.solution}
-(a) \( p_{\A_1} = x^2 - (\tr \A_1)x + \det \A_1 = x^2 - 2x + 5 = (x-1)^2 + 4 \), so the eigenvalues are \( 1 \pm 2i \) and the real Jordan form is \( \vLambda(1 + 2i) = \begin{pmatrix} 1 & -2 \\ 2 & 1 \end{pmatrix} \). For \( \lambda = 1 + 2i \), \( \A_1 - \lambda \I = \begin{pmatrix} -2i & 2 \\ -2 & -2i \end{pmatrix} \), and the first row gives \( z_2 = iz_1 \); take \( \w = (1, i) \). Then \( \w = \u - i\v \) with \( \u = (1, 0) \) and \( \v = (0, -1) \), so
+(a) \( p_{\A_1} = x^2 - (\tr \A_1)x + \det \A_1 = x^2 - 2x + 5 = (x-1)^2 + 4 \), so the eigenvalues are \( 1 \pm 2i \) and the real Jordan form is \( \vLambda(1 + 2i) = \begin{pmatrix} 1 & -2 \\ 2 & 1 \end{pmatrix} \). For \( \lambda = 1 + 2i \), \( \A_1 - \lambda \I = \begin{pmatrix} -2i & 2 \\ -2 & -2i \end{pmatrix} \), and the first row gives \( z_2 = iz_1 \); take \( \cvec{w} = (1, i) \). Then \( \cvec{w} = \cvec{u} - i\cvec{v} \) with \( \cvec{u} = (1, 0) \) and \( \cvec{v} = (0, -1) \), so
 \[
 \P = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad \P^{-1}\A_1\P = \begin{pmatrix} 1 & -2 \\ 2 & 1 \end{pmatrix}.
 \]
-Check: \( \A_1\u = (1, -2) = \u + 2\v \) and \( \A_1\v = (-2, -1) = -2\u + \v \), which are the two columns of \( \vLambda(1+2i) \) as @lem-realify-jordan-chain (a) predicts with \( a = 1, b = 2 \).
+Check: \( \A_1\cvec{u} = (1, -2) = \cvec{u} + 2\cvec{v} \) and \( \A_1\cvec{v} = (-2, -1) = -2\cvec{u} + \cvec{v} \), which are the two columns of \( \vLambda(1+2i) \) as @lem-realify-jordan-chain (a) predicts with \( a = 1, b = 2 \).
 
-(b) \( p_{\A_2} = x^2 - 2x + (-3 + 5) = x^2 - 2x + 2 \), with roots \( 1 \pm i \); the real Jordan form is \( \vLambda(1 + i) = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} \). For \( \lambda = 1 + i \), the second row of \( \A_2 - \lambda \I = \begin{pmatrix} 2 - i & -5 \\ 1 & -2-i \end{pmatrix} \) gives \( z_1 = (2+i)z_2 \); take \( \w = (2 + i, 1) \). Then \( \u = (2,1) \) and \( \v = -\operatorname{Im}\w = (-1, 0) \), so
+(b) \( p_{\A_2} = x^2 - 2x + (-3 + 5) = x^2 - 2x + 2 \), with roots \( 1 \pm i \); the real Jordan form is \( \vLambda(1 + i) = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} \). For \( \lambda = 1 + i \), the second row of \( \A_2 - \lambda \I = \begin{pmatrix} 2 - i & -5 \\ 1 & -2-i \end{pmatrix} \) gives \( z_1 = (2+i)z_2 \); take \( \cvec{w} = (2 + i, 1) \). Then \( \cvec{u} = (2,1) \) and \( \cvec{v} = -\operatorname{Im}\cvec{w} = (-1, 0) \), so
 \[
 \P = \begin{pmatrix} 2 & -1 \\ 1 & 0 \end{pmatrix}, \qquad \det \P = 1, \qquad \P^{-1}\A_2\P = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}.
 \]
-Check: \( \A_2\u = (6 - 5, 2 - 1) = (1,1) = \u + \v \) and \( \A_2\v = (-3, -1) = -\u + \v \).
+Check: \( \A_2\cvec{u} = (6 - 5, 2 - 1) = (1,1) = \cvec{u} + \cvec{v} \) and \( \A_2\cvec{v} = (-3, -1) = -\cvec{u} + \cvec{v} \).
 :::
 
 :::: {#exr-real-jordan-and-weyr-forms-b2}
@@ -534,7 +534,7 @@ with the \( 3 \times 2 \) block \( \begin{pmatrix} \I_2 \\ 0 \end{pmatrix} \) an
 \[
 \W = \begin{pmatrix} 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix},
 \]
-which is \( \J_2(0) \oplus \J_2(0) \) with its basis reordered as \( (\e_1, \e_3, \e_2, \e_4) \).
+which is \( \J_2(0) \oplus \J_2(0) \) with its basis reordered as \( (\cvec{e}_1, \cvec{e}_3, \cvec{e}_2, \cvec{e}_4) \).
 :::
 
 :::: {#exr-real-jordan-and-weyr-forms-b3}
@@ -622,7 +622,7 @@ of dimension \( 5 \). The lower-left \( 1 \times 2 \) block is \( (k_{31}, k_{32
 \[
 \left\{ \begin{pmatrix} a & b & c \\ 0 & a & 0 \\ 0 & h & i \end{pmatrix} \right\},
 \]
-also of dimension \( 5 \). Take \( \K_0 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} \), which commutes with \( \J \) (it is the case \( a = b = c = i = 0 \), \( h = 1 \)). Its only non-zero entry sits in position \( (3,2) \), below the diagonal, so \( \K_0 \) is not upper triangular. The partition it violates is \( 3 = 2 + 1 \), the Weyr partition of this operator: the lower-left \( 1 \times 2 \) block of \( \K_0 \) is \( (0, 1) \ne \0 \). So the conclusion of @prp-weyr-commutant genuinely fails for the Jordan form, while (a) confirms it for the Weyr form (@thm-weyr-form) of the same operator.
+also of dimension \( 5 \). Take \( \K_0 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} \), which commutes with \( \J \) (it is the case \( a = b = c = i = 0 \), \( h = 1 \)). Its only non-zero entry sits in position \( (3,2) \), below the diagonal, so \( \K_0 \) is not upper triangular. The partition it violates is \( 3 = 2 + 1 \), the Weyr partition of this operator: the lower-left \( 1 \times 2 \) block of \( \K_0 \) is \( (0, 1) \ne \cvec{0} \). So the conclusion of @prp-weyr-commutant genuinely fails for the Jordan form, while (a) confirms it for the Weyr form (@thm-weyr-form) of the same operator.
 
 (c) Both have dimension \( 5 \). They must agree, because \( \J \) and \( \W \) are similar (both are nilpotent with \( \rank = 1 \) and \( \rank^2 = 0 \), so @cor-nilpotent-similar-iff-ranks applies): if \( \W = \P^{-1}\J \P \), then \( \K \mapsto \P^{-1}\K \P \) is a bijection from the commutant of \( \J \) to that of \( \W \), and it is linear and invertible, hence preserves dimension.
 :::

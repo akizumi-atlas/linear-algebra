@@ -8,13 +8,13 @@ Take the standing counterexample of Chapter 9,
 \[
 \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \in M_2(F),
 \]
-and let \( \N = \J - 2\I \). The only eigenvalue is \( 2 \), and \( E_2(\J) = \ker \N = \Span(\e_1) \) is a line: one eigenvector direction where we need two, so \( \J \) is not diagonalizable over any field (@thm-diagonalization (e)).
+and let \( \N = \J - 2\I \). The only eigenvalue is \( 2 \), and \( E_2(\J) = \ker \N = \Span(\cvec{e}_1) \) is a line: one eigenvector direction where we need two, so \( \J \) is not diagonalizable over any field (@thm-diagonalization (e)).
 
-Now look at what \( \N \) does to the missing direction \( \e_2 \). One application does not kill \( \e_2 \), but two do:
+Now look at what \( \N \) does to the missing direction \( \cvec{e}_2 \). One application does not kill \( \cvec{e}_2 \), but two do:
 \[
-\N\e_2 = \e_1, \qquad \N^2\e_2 = \N\e_1 = \0 .
+\N\cvec{e}_2 = \cvec{e}_1, \qquad \N^2\cvec{e}_2 = \N\cvec{e}_1 = \cvec{0} .
 \]
-So \( \e_2 \) is killed by \( \N^2 \), and \( \ker \N^2 = F^2 \) is everything. The eigenspace was too small, but the kernel of the **square** is as big as we could wish.
+So \( \cvec{e}_2 \) is killed by \( \N^2 \), and \( \ker \N^2 = F^2 \) is everything. The eigenspace was too small, but the kernel of the **square** is as big as we could wish.
 
 This is the whole idea. Instead of asking for vectors killed by \( T - \lambda\,\id_V \), ask for vectors killed by **some power** of \( T - \lambda\,\id_V \). The eigenvectors are still there (they are killed at the first step), and there may be more.
 
@@ -25,15 +25,15 @@ This is the whole idea. Instead of asking for vectors killed by \( T - \lambda\,
 ::: {#def-generalized-eigenvector}
 [Generalized Eigenvector]
 
-Let \( V \) be a vector space over \( F \), let \( T \in \Lin{V} \) and \( \lambda \in F \). A **generalized eigenvector** of \( T \) for \( \lambda \) is a vector \( \v \in V \) with \( \v \ne \0 \) such that
+Let \( V \) be a vector space over \( F \), let \( T \in \Lin{V} \) and \( \lambda \in F \). A **generalized eigenvector** of \( T \) for \( \lambda \) is a vector \( \elem{v} \in V \) with \( \elem{v} \ne \elem{0} \) such that
 \[
-(T - \lambda\,\id_V)^k\,\v = \0 \qquad \text{for some integer } k \ge 1 .
+(T - \lambda\,\id_V)^k\,\elem{v} = \elem{0} \qquad \text{for some integer } k \ge 1 .
 \]
 :::
 
-In words: the vector must be **non-zero**, exactly as for an eigenvector; the scalar \( \lambda \) must lie **in \( F \)**; and the power \( k \) is not fixed in advance — it may depend on \( \v \). Taking \( k = 1 \) recovers the eigenvector condition, so **every eigenvector for \( \lambda \) is a generalized eigenvector for \( \lambda \)**.
+In words: the vector must be **non-zero**, exactly as for an eigenvector; the scalar \( \lambda \) must lie **in \( F \)**; and the power \( k \) is not fixed in advance — it may depend on \( \elem{v} \). Taking \( k = 1 \) recovers the eigenvector condition, so **every eigenvector for \( \lambda \) is a generalized eigenvector for \( \lambda \)**.
 
-Collecting all of them, together with \( \0 \), gives the space we are after.
+Collecting all of them, together with \( \elem{0} \), gives the space we are after.
 
 ::: {#def-generalized-eigenspace}
 [Generalized Eigenspace]
@@ -41,40 +41,40 @@ Collecting all of them, together with \( \0 \), gives the space we are after.
 Let \( V \) be a vector space over \( F \), let \( T \in \Lin{V} \) and \( \lambda \in F \). The **generalized eigenspace** of \( T \) for \( \lambda \) is
 \[
 \begin{aligned}
-G_\lambda(T) &\coloneqq \{\, \v \in V : (T - \lambda\,\id_V)^k\,\v = \0 \text{ for some integer } k \ge 1 \,\} \\
+G_\lambda(T) &\coloneqq \{\, \elem{v} \in V : (T - \lambda\,\id_V)^k\,\elem{v} = \elem{0} \text{ for some integer } k \ge 1 \,\} \\
   &= \bigcup_{k \ge 1} \ker (T - \lambda\,\id_V)^k .
 \end{aligned}
 \]
 For \( \A \in M_n(F) \) we write \( G_\lambda(\A) = G_\lambda(T_{\A}) \).
 :::
 
-So \( G_\lambda(T) \) consists of \( \0 \) together with all generalized eigenvectors for \( \lambda \). Writing \( N = T - \lambda\,\id_V \) for the rest of this subsection, the definition says \( G_\lambda(T) = \ker N \cup \ker N^2 \cup \ker N^3 \cup \dots \).
+So \( G_\lambda(T) \) consists of \( \elem{0} \) together with all generalized eigenvectors for \( \lambda \). Writing \( N = T - \lambda\,\id_V \) for the rest of this subsection, the definition says \( G_\lambda(T) = \ker N \cup \ker N^2 \cup \ker N^3 \cup \dots \).
 
-**Well-definedness: it really is a subspace.** A union of subspaces is almost never a subspace (@prp-union-subspaces), so this needs a check. What saves us is that the union is **increasing**: if \( N^k\v = \0 \), then \( N^{k+1}\v = N(N^k\v) = N\0 = \0 \), so
+**Well-definedness: it really is a subspace.** A union of subspaces is almost never a subspace (@prp-union-subspaces), so this needs a check. What saves us is that the union is **increasing**: if \( N^k\elem{v} = \elem{0} \), then \( N^{k+1}\elem{v} = N(N^k\elem{v}) = N\elem{0} = \elem{0} \), so
 \[
 \ker N \subseteq \ker N^2 \subseteq \ker N^3 \subseteq \dots
 \]
-Now use the subspace test (@thm-subspace-test). We have \( \0 \in \ker N \subseteq G_\lambda(T) \), so the set is non-empty. If \( \u, \v \in G_\lambda(T) \), say \( N^j\u = \0 \) and \( N^k\v = \0 \), put \( m = \max(j, k) \); then \( \u, \v \in \ker N^m \) by the inclusions above, and \( \ker N^m \) is a subspace, so \( \u + \v \) and \( c\u \) lie in \( \ker N^m \subseteq G_\lambda(T) \) for every \( c \in F \). Hence \( G_\lambda(T) \) is a subspace of \( V \).
+Now use the subspace test (@thm-subspace-test). We have \( \elem{0} \in \ker N \subseteq G_\lambda(T) \), so the set is non-empty. If \( \elem{u}, \elem{v} \in G_\lambda(T) \), say \( N^j\elem{u} = \elem{0} \) and \( N^k\elem{v} = \elem{0} \), put \( m = \max(j, k) \); then \( \elem{u}, \elem{v} \in \ker N^m \) by the inclusions above, and \( \ker N^m \) is a subspace, so \( \elem{u} + \elem{v} \) and \( c\elem{u} \) lie in \( \ker N^m \subseteq G_\lambda(T) \) for every \( c \in F \). Hence \( G_\lambda(T) \) is a subspace of \( V \).
 
 **Examples.**
 
-- **The standing counterexample.** For \( \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \), we computed \( \ker(\J - 2\I) = \Span(\e_1) \) and \( \ker(\J - 2\I)^2 = F^2 \). So \( G_2(\J) = F^2 \), while \( E_2(\J) \) is only a line. The generalized eigenspace is strictly bigger than the eigenspace, and it is all of \( F^2 \).
-- **A diagonalizable operator gains nothing.** Let \( \A = \diag(2, 5) \) over \( \nQ \). Then \( (\A - 2\I)^k = \diag(0, 3^k) \), whose kernel is \( \Span(\e_1) \) for every \( k \ge 1 \). So \( G_2(\A) = E_2(\A) = \Span(\e_1) \), and likewise \( G_5(\A) = E_5(\A) = \Span(\e_2) \). Enlarging an eigenspace of a diagonalizable operator does nothing, a fact we prove in general below.
+- **The standing counterexample.** For \( \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \), we computed \( \ker(\J - 2\I) = \Span(\cvec{e}_1) \) and \( \ker(\J - 2\I)^2 = F^2 \). So \( G_2(\J) = F^2 \), while \( E_2(\J) \) is only a line. The generalized eigenspace is strictly bigger than the eigenspace, and it is all of \( F^2 \).
+- **A diagonalizable operator gains nothing.** Let \( \A = \diag(2, 5) \) over \( \nQ \). Then \( (\A - 2\I)^k = \diag(0, 3^k) \), whose kernel is \( \Span(\cvec{e}_1) \) for every \( k \ge 1 \). So \( G_2(\A) = E_2(\A) = \Span(\cvec{e}_1) \), and likewise \( G_5(\A) = E_5(\A) = \Span(\cvec{e}_2) \). Enlarging an eigenspace of a diagonalizable operator does nothing, a fact we prove in general below.
 - **Differentiation.** Let \( D \in \Lin{F[x]_{\le n}} \) be differentiation. Then \( D^{n+1} = 0 \) (@exm-differentiation-nilpotent), so **every** polynomial is killed by a power of \( D \), that is, of \( D - 0\,\id \), and \( G_0(D) = F[x]_{\le n} \). By contrast \( E_0(D) = \ker D \) is the line of constants when \( F = \nR \). Here the generalized eigenspace for the single eigenvalue \( 0 \) is the whole space, of dimension \( n + 1 \).
-- **A scalar not among the eigenvalues.** For the same \( \A = \diag(2, 5) \) and \( \lambda = 7 \), the matrix \( (\A - 7\I)^k = \diag((-5)^k, (-2)^k) \) is invertible, so its kernel is \( \{\0\} \) for every \( k \). Hence \( G_7(\A) = \{\0\} \). The definition makes sense for every \( \lambda \in F \), and gives the zero space unless \( \lambda \) is an eigenvalue.
-- **A degenerate case.** On a space of dimension \( 1 \), every operator is \( \lambda\,\id \) for one scalar \( \lambda \), and \( G_\lambda = V \), \( G_\mu = \{\0\} \) for \( \mu \ne \lambda \). Small as it is, this is the model for a \( 1 \times 1 \) Jordan block.
-- **No eigenvalues at all.** The rotation \( R \) of \( \nR^2 \) by a right angle has no real eigenvalue (@exm-rotation-invariant-subspaces), and indeed \( G_\lambda(R) = \{\0\} \) for every \( \lambda \in \nR \): if \( (R - \lambda \I)^k\v = \0 \) with \( \v \ne \0 \), then \( R - \lambda \I \) would not be injective, so \( \lambda \) would be an eigenvalue. Over \( \nC \), where \( p_R = x^2 + 1 = (x - i)(x + i) \) splits, \( G_i(R) \) and \( G_{-i}(R) \) are the two eigenlines.
+- **A scalar not among the eigenvalues.** For the same \( \A = \diag(2, 5) \) and \( \lambda = 7 \), the matrix \( (\A - 7\I)^k = \diag((-5)^k, (-2)^k) \) is invertible, so its kernel is \( \{\cvec{0}\} \) for every \( k \). Hence \( G_7(\A) = \{\cvec{0}\} \). The definition makes sense for every \( \lambda \in F \), and gives the zero space unless \( \lambda \) is an eigenvalue.
+- **A degenerate case.** On a space of dimension \( 1 \), every operator is \( \lambda\,\id \) for one scalar \( \lambda \), and \( G_\lambda = V \), \( G_\mu = \{\elem{0}\} \) for \( \mu \ne \lambda \). Small as it is, this is the model for a \( 1 \times 1 \) Jordan block.
+- **No eigenvalues at all.** The rotation \( R \) of \( \nR^2 \) by a right angle has no real eigenvalue (@exm-rotation-invariant-subspaces), and indeed \( G_\lambda(R) = \{\cvec{0}\} \) for every \( \lambda \in \nR \): if \( (R - \lambda \I)^k\cvec{v} = \cvec{0} \) with \( \cvec{v} \ne \cvec{0} \), then \( R - \lambda \I \) would not be injective, so \( \lambda \) would be an eigenvalue. Over \( \nC \), where \( p_R = x^2 + 1 = (x - i)(x + i) \) splits, \( G_i(R) \) and \( G_{-i}(R) \) are the two eigenlines.
 
-**Non-example by minimal change.** Keep \( \A = \diag(2, 5) \) over \( \nQ \) and take \( \v = (1, 1) \). This vector **is** killed by a polynomial in \( \A \) whose roots are eigenvalues:
+**Non-example by minimal change.** Keep \( \A = \diag(2, 5) \) over \( \nQ \) and take \( \cvec{v} = (1, 1) \). This vector **is** killed by a polynomial in \( \A \) whose roots are eigenvalues:
 \[
-(\A - 2\I)(\A - 5\I)\v = \0 ,
+(\A - 2\I)(\A - 5\I)\cvec{v} = \cvec{0} ,
 \]
-as one checks entry by entry. But it is a generalized eigenvector for **neither** eigenvalue: \( (\A - 2\I)^k\v = (0, 3^k) \ne \0 \) and \( (\A - 5\I)^k\v = ((-3)^k, 0) \ne \0 \) for every \( k \ge 1 \). The failing clause is that the definition demands a power of a **single** factor \( T - \lambda\,\id_V \), not a product of different factors. (Of course \( \v = \e_1 + \e_2 \) is a *sum* of two generalized eigenvectors; that is the decomposition theorem below, not the definition.)
+as one checks entry by entry. But it is a generalized eigenvector for **neither** eigenvalue: \( (\A - 2\I)^k\cvec{v} = (0, 3^k) \ne \cvec{0} \) and \( (\A - 5\I)^k\cvec{v} = ((-3)^k, 0) \ne \cvec{0} \) for every \( k \ge 1 \). The failing clause is that the definition demands a power of a **single** factor \( T - \lambda\,\id_V \), not a product of different factors. (Of course \( \cvec{v} = \cvec{e}_1 + \cvec{e}_2 \) is a *sum* of two generalized eigenvectors; that is the decomposition theorem below, not the definition.)
 
 **Why this definition.** Three clauses are doing work. The vector must be non-zero, or every \( G_\lambda \) would contain a "generalized eigenvector" and the word would carry no information. The exponent must be allowed to grow, because nothing tells us in advance how many steps a vector needs: for \( D \) on \( \nR[x]_{\le n} \) the polynomial \( x^n \) needs \( n + 1 \) steps. And the power is a power of one factor, which is what makes \( G_\lambda \) one piece attached to one eigenvalue. The name is the honest one: these are the vectors that behave like eigenvectors after enough applications of \( T - \lambda\,\id_V \).
 
 ::: {.warning}
-**\( G_\lambda(T) \) is usually bigger than \( E_\lambda(T) \), and "generalized eigenvector" includes the ordinary ones.** The inclusion \( E_\lambda(T) \subseteq G_\lambda(T) \) always holds, and it is strict exactly when \( T \) has too few eigenvectors for \( \lambda \): for \( \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \), \( \dim E_2 = 1 \) and \( \dim G_2 = 2 \). So a generalized eigenvector need not satisfy \( T\v = \lambda\v \): the vector \( \e_2 \) satisfies \( \J\e_2 = \e_1 + 2\e_2 \). Conversely, do not read "generalized" as "not an eigenvector": every eigenvector is a generalized eigenvector.
+**\( G_\lambda(T) \) is usually bigger than \( E_\lambda(T) \), and "generalized eigenvector" includes the ordinary ones.** The inclusion \( E_\lambda(T) \subseteq G_\lambda(T) \) always holds, and it is strict exactly when \( T \) has too few eigenvectors for \( \lambda \): for \( \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \), \( \dim E_2 = 1 \) and \( \dim G_2 = 2 \). So a generalized eigenvector need not satisfy \( T\elem{v} = \lambda\elem{v} \): the vector \( \cvec{e}_2 \) satisfies \( \J\cvec{e}_2 = \cvec{e}_1 + 2\cvec{e}_2 \). Conversely, do not read "generalized" as "not an eigenvector": every eigenvector is a generalized eigenvector.
 :::
 
 ## The kernel chain stabilizes
@@ -84,7 +84,7 @@ The definition of \( G_\lambda(T) \) is an infinite union, which is awkward: to 
 ::: {#thm-kernel-chain-stabilizes}
 [The Kernel Chain Stabilizes]
 
-Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \), let \( N \in \Lin{V} \), and write \( K_k = \ker N^k \) for \( k \ge 0 \), so that \( K_0 = \{\0\} \). Then:
+Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n \), let \( N \in \Lin{V} \), and write \( K_k = \ker N^k \) for \( k \ge 0 \), so that \( K_0 = \{\elem{0}\} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( K_0 \subseteq K_1 \subseteq K_2 \subseteq \dots \), and every \( K_k \) is \( N \)-invariant;
@@ -99,17 +99,17 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n
 :::
 
 ::: {.idea}
-The only real point is (b): equality at one step propagates. Read it backwards. To put \( \v \in K_{m+j+1} \) into \( K_{m+j} \), look at \( \w = N^j\v \). It lies in \( K_{m+1} \), which by hypothesis is \( K_m \), and that is exactly the statement \( N^{m+j}\v = \0 \). Then (c) and (d) are bookkeeping: while the inclusions are strict the dimensions go up by at least \( 1 \), so strictness cannot survive past step \( n \).
+The only real point is (b): equality at one step propagates. Read it backwards. To put \( \elem{v} \in K_{m+j+1} \) into \( K_{m+j} \), look at \( \elem{w} = N^j\elem{v} \). It lies in \( K_{m+1} \), which by hypothesis is \( K_m \), and that is exactly the statement \( N^{m+j}\elem{v} = \elem{0} \). Then (c) and (d) are bookkeeping: while the inclusions are strict the dimensions go up by at least \( 1 \), so strictness cannot survive past step \( n \).
 :::
 
 ::: {.proof}
-(a) If \( N^k\v = \0 \), then \( N^{k+1}\v = N(N^k\v) = \0 \), so \( K_k \subseteq K_{k+1} \). Each \( K_k = \ker N^k \) is the kernel of a polynomial in \( N \), hence \( N \)-invariant by @thm-kernel-image-of-polynomial-invariant (b).
+(a) If \( N^k\elem{v} = \elem{0} \), then \( N^{k+1}\elem{v} = N(N^k\elem{v}) = \elem{0} \), so \( K_k \subseteq K_{k+1} \). Each \( K_k = \ker N^k \) is the kernel of a polynomial in \( N \), hence \( N \)-invariant by @thm-kernel-image-of-polynomial-invariant (b).
 
-(b) Suppose \( K_m = K_{m+1} \). We prove \( K_{m+j} = K_m \) by induction on \( j \ge 0 \). For \( j = 0 \) there is nothing to prove. Assume \( K_{m+j} = K_m \), and let \( \v \in K_{m+j+1} \). Then
+(b) Suppose \( K_m = K_{m+1} \). We prove \( K_{m+j} = K_m \) by induction on \( j \ge 0 \). For \( j = 0 \) there is nothing to prove. Assume \( K_{m+j} = K_m \), and let \( \elem{v} \in K_{m+j+1} \). Then
 \[
-N^{m+1}(N^j\v) = N^{m+j+1}\v = \0 ,
+N^{m+1}(N^j\elem{v}) = N^{m+j+1}\elem{v} = \elem{0} ,
 \]
-so \( N^j\v \in K_{m+1} = K_m \), which says \( N^{m+j}\v = N^m(N^j\v) = \0 \). Hence \( \v \in K_{m+j} = K_m \). Together with \( K_m \subseteq K_{m+j+1} \) from (a), this gives \( K_{m+j+1} = K_m \).
+so \( N^j\elem{v} \in K_{m+1} = K_m \), which says \( N^{m+j}\elem{v} = N^m(N^j\elem{v}) = \elem{0} \). Hence \( \elem{v} \in K_{m+j} = K_m \). Together with \( K_m \subseteq K_{m+j+1} \) from (a), this gives \( K_{m+j+1} = K_m \).
 
 (c) First, some \( m \) with \( 0 \le m \le n \) satisfies \( K_m = K_{m+1} \). Otherwise \( K_m \subsetneq K_{m+1} \) for every \( m = 0, 1, \dots, n \), so \( \dim K_{m+1} \ge \dim K_m + 1 \) for those \( m \), and hence \( \dim K_{n+1} \ge n + 1 \), contradicting \( \dim K_{n+1} \le \dim V = n \) (@thm-subspace-dimension). By the well-ordering principle (@thm-well-ordering) there is a least such index; call it \( s \), and \( s \le n \). For \( k < s \) minimality gives \( K_k \ne K_{k+1} \), so the inclusion \( K_k \subseteq K_{k+1} \) of (a) is strict. For \( k \ge s \), (b) gives \( K_k = K_s \).
 
@@ -121,7 +121,7 @@ Can \( \ker N \subsetneq \ker N^2 = \ker N^3 \) happen? Can \( \ker N = \ker N^2
 :::
 
 ::: {.solution}
-The first can: for \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( F^2 \) we have \( \ker \N = \Span(\e_1) \) and \( \ker \N^2 = F^2 = \ker \N^3 \), since \( \N^2 = 0 \). Here \( s = 2 \).
+The first can: for \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( F^2 \) we have \( \ker \N = \Span(\cvec{e}_1) \) and \( \ker \N^2 = F^2 = \ker \N^3 \), since \( \N^2 = 0 \). Here \( s = 2 \).
 
 The second cannot, by @thm-kernel-chain-stabilizes (b) with \( m = 1 \): equality at one step forces equality at every later step. This is why the theorem says the strict inclusions come **first** and the equalities **after**; the chain never resumes growing.
 :::
@@ -136,8 +136,8 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n
 ::: {.enumerate options="label=(\alph*)"}
 1. \( G_\lambda(T) = \ker N^{s} = \ker N^{n} \);
 2. \( G_\lambda(T) \) is \( T \)-invariant, and \( E_\lambda(T) \subseteq G_\lambda(T) \);
-3. \( G_\lambda(T) \ne \{\0\} \) if and only if \( \lambda \) is an eigenvalue of \( T \);
-4. if \( \v \in G_\lambda(T) \) is non-zero and \( k \ge 1 \) is **least** with \( N^k\v = \0 \), then \( N^{k-1}\v \) is an eigenvector of \( T \) for \( \lambda \).
+3. \( G_\lambda(T) \ne \{\elem{0}\} \) if and only if \( \lambda \) is an eigenvalue of \( T \);
+4. if \( \elem{v} \in G_\lambda(T) \) is non-zero and \( k \ge 1 \) is **least** with \( N^k\elem{v} = \elem{0} \), then \( N^{k-1}\elem{v} \) is an eigenvector of \( T \) for \( \lambda \).
 :::
 :::
 
@@ -146,12 +146,12 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n
 
 (b) By (a), \( G_\lambda(T) = \ker N^n \) is the kernel of a polynomial in \( T \), so \( T \) maps it into itself (@thm-kernel-image-of-polynomial-invariant (b)). And \( E_\lambda(T) = \ker N \subseteq \ker N^n \).
 
-(c) \( (\impby) \) If \( \lambda \) is an eigenvalue, then \( E_\lambda(T) \ne \{\0\} \) (@thm-eigenvalue-characterizations), and \( E_\lambda(T) \subseteq G_\lambda(T) \) by (b). \( (\imp) \) If \( \v \in G_\lambda(T) \) is non-zero, take \( k \ge 1 \) least with \( N^k\v = \0 \), which exists by the definition of \( G_\lambda(T) \) and @thm-well-ordering. Then \( \w = N^{k-1}\v \ne \0 \) by minimality of \( k \) (for \( k = 1 \) this reads \( \w = \v \ne \0 \)), while \( N\w = N^k\v = \0 \). So \( \w \in \ker N \) is non-zero and \( \lambda \) is an eigenvalue.
+(c) \( (\impby) \) If \( \lambda \) is an eigenvalue, then \( E_\lambda(T) \ne \{\elem{0}\} \) (@thm-eigenvalue-characterizations), and \( E_\lambda(T) \subseteq G_\lambda(T) \) by (b). \( (\imp) \) If \( \elem{v} \in G_\lambda(T) \) is non-zero, take \( k \ge 1 \) least with \( N^k\elem{v} = \elem{0} \), which exists by the definition of \( G_\lambda(T) \) and @thm-well-ordering. Then \( \elem{w} = N^{k-1}\elem{v} \ne \elem{0} \) by minimality of \( k \) (for \( k = 1 \) this reads \( \elem{w} = \elem{v} \ne \elem{0} \)), while \( N\elem{w} = N^k\elem{v} = \elem{0} \). So \( \elem{w} \in \ker N \) is non-zero and \( \lambda \) is an eigenvalue.
 
-(d) This is the computation just made: \( \w = N^{k-1}\v \) is non-zero and lies in \( \ker N = E_\lambda(T) \).
+(d) This is the computation just made: \( \elem{w} = N^{k-1}\elem{v} \) is non-zero and lies in \( \ker N = E_\lambda(T) \).
 :::
 
-Part (d) is a move worth remembering: **to get a genuine eigenvector out of a generalized one, apply \( T - \lambda\,\id_V \) as many times as possible without reaching \( \0 \).** It is the reason the enlargement never produces eigenvalues out of thin air, and it will start every Jordan chain in Section 2.
+Part (d) is a move worth remembering: **to get a genuine eigenvector out of a generalized one, apply \( T - \lambda\,\id_V \) as many times as possible without reaching \( \elem{0} \).** It is the reason the enlargement never produces eigenvalues out of thin air, and it will start every Jordan chain in Section 2.
 
 ## The generalized eigenspace decomposition
 
@@ -201,9 +201,9 @@ with each \( V_i \) invariant and non-zero. By @cor-primary-components-dimension
 
 \( (\subseteq) \) It suffices to prove \( \dim G \le a \): then \( V_i \subseteq G \) and \( \dim V_i = a \ge \dim G \) force \( \dim V_i = \dim G \), and @thm-dim-impl-eq, applied to the subspace \( V_i \) of \( G \), gives \( V_i = G \).
 
-First, *the only eigenvalue of \( T|_G \) is \( \lambda \)*. Indeed, \( G \) is \( T \)-invariant (@cor-generalized-eigenspace-is-kernel (b)), so the restriction makes sense (@def-restriction-operator). Let \( \mu \in F \) be an eigenvalue of \( T|_G \), with eigenvector \( \v \in G \), \( \v \ne \0 \). From \( T\v = \mu\v \) we get \( N\v = (\mu - \lambda)\v \), hence \( N^n\v = (\mu - \lambda)^n\v \) by induction. But \( G = \ker N^n \) by @cor-generalized-eigenspace-is-kernel (a), so \( (\mu - \lambda)^n\v = \0 \) with \( \v \ne \0 \), which forces the scalar \( (\mu - \lambda)^n \) to be \( 0 \) (@thm-zero-product), and so \( \mu = \lambda \), since a field has no zero divisors (@thm-field-basic-properties).
+First, *the only eigenvalue of \( T|_G \) is \( \lambda \)*. Indeed, \( G \) is \( T \)-invariant (@cor-generalized-eigenspace-is-kernel (b)), so the restriction makes sense (@def-restriction-operator). Let \( \mu \in F \) be an eigenvalue of \( T|_G \), with eigenvector \( \elem{v} \in G \), \( \elem{v} \ne \elem{0} \). From \( T\elem{v} = \mu\elem{v} \) we get \( N\elem{v} = (\mu - \lambda)\elem{v} \), hence \( N^n\elem{v} = (\mu - \lambda)^n\elem{v} \) by induction. But \( G = \ker N^n \) by @cor-generalized-eigenspace-is-kernel (a), so \( (\mu - \lambda)^n\elem{v} = \elem{0} \) with \( \elem{v} \ne \elem{0} \), which forces the scalar \( (\mu - \lambda)^n \) to be \( 0 \) (@thm-zero-product), and so \( \mu = \lambda \), since a field has no zero divisors (@thm-field-basic-properties).
 
-Now compare characteristic polynomials. \( G \ne \{\0\} \), since \( \lambda \) is an eigenvalue of \( T \) (@cor-generalized-eigenspace-is-kernel (c)). If \( G = V \), then every root of \( p_T \) is an eigenvalue of \( T = T|_G \) (@thm-eigenvalue-characterizations), so \( \lambda \) is the only root; as \( p_T \) splits and is monic of degree \( n \) (@thm-charpoly-coefficients), \( p_T = (x - \lambda)^n \) and \( a = n = \dim G \). If \( G \ne V \), then @thm-invariant-subspace-matrix (b) applies to the invariant subspace \( G \) and gives
+Now compare characteristic polynomials. \( G \ne \{\elem{0}\} \), since \( \lambda \) is an eigenvalue of \( T \) (@cor-generalized-eigenspace-is-kernel (c)). If \( G = V \), then every root of \( p_T \) is an eigenvalue of \( T = T|_G \) (@thm-eigenvalue-characterizations), so \( \lambda \) is the only root; as \( p_T \) splits and is monic of degree \( n \) (@thm-charpoly-coefficients), \( p_T = (x - \lambda)^n \) and \( a = n = \dim G \). If \( G \ne V \), then @thm-invariant-subspace-matrix (b) applies to the invariant subspace \( G \) and gives
 \[
 p_T = p_{T|_G}\; p_{\bar T} ,
 \]
@@ -249,24 +249,24 @@ Since \( a_{\A}(2) = 3 > 2 \), the matrix is not diagonalizable (@thm-diagonaliz
 \]
 which has rank \( 1 \), so \( \ker \N^2 \) has dimension \( 3 \) and is the hyperplane
 \[
-\ker \N^2 = \{\, \x : x_1 = x_4 \,\}= \Span\big(\e_2,\ \e_3,\ \e_1 + \e_4\big).
+\ker \N^2 = \{\, \cvec{x} : x_1 = x_4 \,\}= \Span\big(\cvec{e}_2,\ \cvec{e}_3,\ \cvec{e}_1 + \cvec{e}_4\big).
 \]
 The chain of kernels has dimensions \( 0, 2, 3 \) so far. Since \( \ker \N^2 \subseteq G_2(\A) \) and \( \dim G_2(\A) = a_{\A}(2) = 3 = \dim \ker \N^2 \) by part (c) of the theorem, we get \( G_2(\A) = \ker \N^2 \), and the stabilization index is \( s = 2 \). One can see the stabilization by hand as well: multiplying out gives \( \N^3 = 3\N^2 \), so \( \ker \N^3 = \ker \N^2 \) directly.
 
-*The second generalized eigenspace.* Here \( a_{\A}(5) = 1 \), so \( \dim G_5(\A) = 1 \) and \( G_5(\A) = E_5(\A) \) by part (b) — its \( s \) must be \( 1 \). Solving \( (\A - 5\I)\x = \0 \) gives \( G_5(\A) = E_5(\A) = \Span\big((0, 1, -1, 1)\big) \). As a check, \( \A(0, 1, -1, 1) = (1 + 1 - 2,\ 3 + 1 + 1,\ -1 - 3 - 1,\ 1 + 1 + 3) = (0, 5, -5, 5) \).
+*The second generalized eigenspace.* Here \( a_{\A}(5) = 1 \), so \( \dim G_5(\A) = 1 \) and \( G_5(\A) = E_5(\A) \) by part (b) — its \( s \) must be \( 1 \). Solving \( (\A - 5\I)\cvec{x} = \cvec{0} \) gives \( G_5(\A) = E_5(\A) = \Span\big((0, 1, -1, 1)\big) \). As a check, \( \A(0, 1, -1, 1) = (1 + 1 - 2,\ 3 + 1 + 1,\ -1 - 3 - 1,\ 1 + 1 + 3) = (0, 5, -5, 5) \).
 
 *The decomposition.* \( \nQ^4 = G_2(\A) \oplus G_5(\A) \), of dimensions \( 3 + 1 = 4 \), and the sum is direct because \( (0, 1, -1, 1) \notin G_2(\A) \): its first and last coordinates are \( 0 \ne 1 \).
 
 *The minimal polynomial.* The stabilization indices are \( s_1 = 2 \) at \( \lambda = 2 \) and \( s_2 = 1 \) at \( \lambda = 5 \), and part (d) of the theorem identifies these indices as the exponents in \( m_{\A} \), so \( m_{\A} = (x - 2)^2(x - 5) \). Consistently, \( (\A - 2\I)(\A - 5\I) \ne 0 \): the two factors are coprime, so the kernel of the product is \( \ker(\A - 2\I) \oplus \ker(\A - 5\I) \) (@thm-kernel-splitting (a)), of dimension \( 2 + 1 = 3 < 4 \).
 
-*A basis adapted to the splitting.* Take \( \cB = \big(\e_2,\ \e_3,\ \e_1 + \e_4,\ (0, 1, -1, 1)\big) \), a basis of \( G_2 \) followed by one of \( G_5 \). By part (e), \( \mtx{T_{\A}}{\cB}{\cB} \) is block diagonal with a \( 3 \times 3 \) block and the \( 1 \times 1 \) block \( (5) \).
+*A basis adapted to the splitting.* Take \( \cB = \big(\cvec{e}_2,\ \cvec{e}_3,\ \cvec{e}_1 + \cvec{e}_4,\ (0, 1, -1, 1)\big) \), a basis of \( G_2 \) followed by one of \( G_5 \). By part (e), \( \mtx{T_{\A}}{\cB}{\cB} \) is block diagonal with a \( 3 \times 3 \) block and the \( 1 \times 1 \) block \( (5) \).
 :::
 
 ::: {.warning}
-**The dimension of \( G_\lambda \) is the algebraic multiplicity, not the number of steps the chain takes.** In the example, \( \dim G_2 = 3 \) while the chain \( \{\0\} \subsetneq \ker \N \subsetneq \ker \N^2 = G_2 \) stabilizes after \( s = 2 \) steps. The two numbers measure different things: \( a(\lambda) = \dim G_\lambda \) is the total size of the piece, and \( s \) is the exponent of \( x - \lambda \) in the minimal polynomial. All that holds in general is \( 1 \le s \le a(\lambda) \) and \( g(\lambda) \le a(\lambda) \) (@thm-geometric-le-algebraic).
+**The dimension of \( G_\lambda \) is the algebraic multiplicity, not the number of steps the chain takes.** In the example, \( \dim G_2 = 3 \) while the chain \( \{\cvec{0}\} \subsetneq \ker \N \subsetneq \ker \N^2 = G_2 \) stabilizes after \( s = 2 \) steps. The two numbers measure different things: \( a(\lambda) = \dim G_\lambda \) is the total size of the piece, and \( s \) is the exponent of \( x - \lambda \) in the minimal polynomial. All that holds in general is \( 1 \le s \le a(\lambda) \) and \( g(\lambda) \le a(\lambda) \) (@thm-geometric-le-algebraic).
 :::
 
-Finally, a word on what we may not yet assume. The decomposition needs \( p_T \) to split, which is automatic over \( \nC \) (@cor-complex-polynomial-splits) but fails, for instance, for a rotation of \( \nR^2 \), whose generalized eigenspaces over \( \nR \) are all \( \{\0\} \) and certainly do not fill \( \nR^2 \). Operators over an arbitrary field need the coarser primary decomposition of Chapter 9, whose pieces we return to in Section 6.
+Finally, a word on what we may not yet assume. The decomposition needs \( p_T \) to split, which is automatic over \( \nC \) (@cor-complex-polynomial-splits) but fails, for instance, for a rotation of \( \nR^2 \), whose generalized eigenspaces over \( \nR \) are all \( \{\cvec{0}\} \) and certainly do not fill \( \nR^2 \). Operators over an arbitrary field need the coarser primary decomposition of Chapter 9, whose pieces we return to in Section 6.
 
 ## Exercises
 
@@ -278,19 +278,19 @@ Finally, a word on what we may not yet assume. The decomposition needs \( p_T \)
 ::: {.enumerate options="label=(\alph*)"}
 1. Define a generalized eigenvector and the generalized eigenspace \( G_\lambda(T) \).
 2. State what @thm-kernel-chain-stabilizes says about the chain \( \ker N \subseteq \ker N^2 \subseteq \dots \), including the bound on where it stabilizes.
-3. True or false: every generalized eigenvector of \( T \) for \( \lambda \) satisfies \( T\v = \lambda\v \). Justify your answer.
-4. True or false: if \( \lambda \) is not an eigenvalue of \( T \), then \( G_\lambda(T) = \{\0\} \). Justify your answer.
+3. True or false: every generalized eigenvector of \( T \) for \( \lambda \) satisfies \( T\elem{v} = \lambda\elem{v} \). Justify your answer.
+4. True or false: if \( \lambda \) is not an eigenvalue of \( T \), then \( G_\lambda(T) = \{\elem{0}\} \). Justify your answer.
 5. Let \( \dim V = 6 \) and let \( p_T = (x - 1)^4(x - 3)^2 \) split over \( F \). What are \( \dim G_1(T) \) and \( \dim G_3(T) \)?
 6. In the situation of (e), what can you say about \( \dim E_1(T) \)?
 :::
 ::::
 
 ::: {.solution}
-(a) A generalized eigenvector of \( T \) for \( \lambda \in F \) is a **non-zero** \( \v \in V \) with \( (T - \lambda\,\id_V)^k\v = \0 \) for **some** \( k \ge 1 \) (@def-generalized-eigenvector); \( G_\lambda(T) \) is the set of all of them together with \( \0 \), that is, \( \bigcup_{k \ge 1}\ker(T - \lambda\,\id_V)^k \) (@def-generalized-eigenspace).
+(a) A generalized eigenvector of \( T \) for \( \lambda \in F \) is a **non-zero** \( \elem{v} \in V \) with \( (T - \lambda\,\id_V)^k\elem{v} = \elem{0} \) for **some** \( k \ge 1 \) (@def-generalized-eigenvector); \( G_\lambda(T) \) is the set of all of them together with \( \elem{0} \), that is, \( \bigcup_{k \ge 1}\ker(T - \lambda\,\id_V)^k \) (@def-generalized-eigenspace).
 
 (b) The kernels increase; once two consecutive ones are equal, all later ones equal them; the strict inclusions come first, and the chain has stabilized by step \( \dim V \), so \( G_\lambda(T) = \ker(T - \lambda\,\id_V)^{\dim V} \).
 
-(c) False. For \( \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \), the vector \( \e_2 \) lies in \( G_2(\J) \) but \( \J\e_2 = \e_1 + 2\e_2 \ne 2\e_2 \). Only the vectors of \( E_\lambda(T) \subseteq G_\lambda(T) \) satisfy the eigenvector equation.
+(c) False. For \( \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \), the vector \( \cvec{e}_2 \) lies in \( G_2(\J) \) but \( \J\cvec{e}_2 = \cvec{e}_1 + 2\cvec{e}_2 \ne 2\cvec{e}_2 \). Only the vectors of \( E_\lambda(T) \subseteq G_\lambda(T) \) satisfy the eigenvector equation.
 
 (d) True, by @cor-generalized-eigenspace-is-kernel (c).
 
@@ -315,13 +315,13 @@ For each operator, find all generalized eigenspaces, and compare each with the c
 ::::
 
 ::: {.solution}
-(a) \( p_{\A_1} = (x - 3)^2 \), so \( 3 \) is the only eigenvalue, and \( G_\lambda = \{\0\} \) for \( \lambda \ne 3 \) (@cor-generalized-eigenspace-is-kernel (c)). Since \( (\A_1 - 3\I)^2 = 0 \), \( G_3(\A_1) = \nQ^2 \), while \( E_3(\A_1) = \ker\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \Span(\e_1) \) is a line.
+(a) \( p_{\A_1} = (x - 3)^2 \), so \( 3 \) is the only eigenvalue, and \( G_\lambda = \{\cvec{0}\} \) for \( \lambda \ne 3 \) (@cor-generalized-eigenspace-is-kernel (c)). Since \( (\A_1 - 3\I)^2 = 0 \), \( G_3(\A_1) = \nQ^2 \), while \( E_3(\A_1) = \ker\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \Span(\cvec{e}_1) \) is a line.
 
-(b) From \( m_{\A_2} = (x - 1)^2(x - 2) \) and @thm-generalized-eigenspace-decomposition (a), \( G_1 = \ker(\A_2 - \I)^2 \) and \( G_2 = \ker(\A_2 - 2\I) \). Chapter 9 computed these: \( G_1 = \Span((-1, 1, 0), (0, 0, 1)) \), the plane \( x + y = 0 \), and \( G_2 = \Span((0, -1, 1)) \). The eigenspace \( E_1(\A_2) = \Span((-1, 1, 0)) \) is a line strictly inside \( G_1 \), while \( E_2(\A_2) = G_2 \) because \( s_2 = 1 \). All other \( G_\lambda \) are \( \{\0\} \).
+(b) From \( m_{\A_2} = (x - 1)^2(x - 2) \) and @thm-generalized-eigenspace-decomposition (a), \( G_1 = \ker(\A_2 - \I)^2 \) and \( G_2 = \ker(\A_2 - 2\I) \). Chapter 9 computed these: \( G_1 = \Span((-1, 1, 0), (0, 0, 1)) \), the plane \( x + y = 0 \), and \( G_2 = \Span((0, -1, 1)) \). The eigenspace \( E_1(\A_2) = \Span((-1, 1, 0)) \) is a line strictly inside \( G_1 \), while \( E_2(\A_2) = G_2 \) because \( s_2 = 1 \). All other \( G_\lambda \) are \( \{\cvec{0}\} \).
 
-(c) \( D^4 = 0 \) (@exm-differentiation-nilpotent), so \( G_0(D) = \nR[x]_{\le 3} \), of dimension \( 4 \), while \( E_0(D) = \ker D = \nR \) is the line of constants. Since \( p_D = x^4 \) has \( 0 \) as its only root, every other generalized eigenspace is \( \{\0\} \).
+(c) \( D^4 = 0 \) (@exm-differentiation-nilpotent), so \( G_0(D) = \nR[x]_{\le 3} \), of dimension \( 4 \), while \( E_0(D) = \ker D = \nR \) is the line of constants. Since \( p_D = x^4 \) has \( 0 \) as its only root, every other generalized eigenspace is \( \{\cvec{0}\} \).
 
-(d) Over \( \nR \), \( p_{\R} = x^2 + 1 \) has no root, so \( \R \) has no eigenvalue and \( G_\lambda(\R) = \{\0\} \) for every \( \lambda \in \nR \). The generalized eigenspaces do **not** fill \( \nR^2 \); the hypothesis that \( p_{\R} \) splits fails. Over \( \nC \), \( p_{\R} = (x - i)(x + i) \) splits with \( a(i) = a(-i) = 1 \), so \( G_i(\R) = E_i(\R) = \Span((1, -i)) \) and \( G_{-i}(\R) = E_{-i}(\R) = \Span((1, i)) \), and \( \nC^2 = G_i \oplus G_{-i} \). (Check: \( \R(1, -i) = (i, 1) = i(1, -i) \).)
+(d) Over \( \nR \), \( p_{\R} = x^2 + 1 \) has no root, so \( \R \) has no eigenvalue and \( G_\lambda(\R) = \{\cvec{0}\} \) for every \( \lambda \in \nR \). The generalized eigenspaces do **not** fill \( \nR^2 \); the hypothesis that \( p_{\R} \) splits fails. Over \( \nC \), \( p_{\R} = (x - i)(x + i) \) splits with \( a(i) = a(-i) = 1 \), so \( G_i(\R) = E_i(\R) = \Span((1, -i)) \) and \( G_{-i}(\R) = E_{-i}(\R) = \Span((1, i)) \), and \( \nC^2 = G_i \oplus G_{-i} \). (Check: \( \R(1, -i) = (i, 1) = i(1, -i) \).)
 :::
 
 :::: {#exr-generalized-eigenspaces-b2}
@@ -337,7 +337,7 @@ Let \( V \) be finite-dimensional with \( \dim V = n \), and let \( N \in \Lin{V
 ::::
 
 ::: {.solution}
-(a) \( \im N^{k+1} = \{ N^{k+1}\v : \v \in V \} = \{ N^k(N\v) : \v \in V \} \subseteq \im N^k \). Each \( \im N^k \) is the image of a polynomial in \( N \), hence \( N \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)).
+(a) \( \im N^{k+1} = \{ N^{k+1}\elem{v} : \elem{v} \in V \} = \{ N^k(N\elem{v}) : \elem{v} \in V \} \subseteq \im N^k \). Each \( \im N^k \) is the image of a polynomial in \( N \), hence \( N \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)).
 
 (b) By @thm-rank-nullity, \( \dim\im N^{k} + \dim\ker N^{k} = n \) for every \( k \). The inclusions \( \im N^{m+1} \subseteq \im N^m \) and \( \ker N^m \subseteq \ker N^{m+1} \) are equalities exactly when the dimensions agree (@thm-dim-impl-eq), and \( \dim\im N^m = \dim\im N^{m+1} \) if and only if \( \dim\ker N^m = \dim\ker N^{m+1} \) by the displayed identity.
 
@@ -362,15 +362,15 @@ Let
 ::: {.solution}
 (a) \( \A \) is upper triangular, so \( p_{\A} = (x - 1)^2(x - 2)^2 \) (@thm-det-triangular), and \( a_{\A}(1) = a_{\A}(2) = 2 \).
 
-(b) \( \A - \I = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix} \) has rank \( 3 \) (rows \( 1, 2, 4 \) are independent and row \( 3 \) is the sum of rows \( 2 \) and \( 4 \)), so \( E_1(\A) = \Span(\e_1) \). Squaring,
+(b) \( \A - \I = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix} \) has rank \( 3 \) (rows \( 1, 2, 4 \) are independent and row \( 3 \) is the sum of rows \( 2 \) and \( 4 \)), so \( E_1(\A) = \Span(\cvec{e}_1) \). Squaring,
 \[
 (\A - \I)^2 = \begin{pmatrix} 0 & 0 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 1 \end{pmatrix},
 \]
-of rank \( 2 \), with kernel \( \Span(\e_1, \e_2) \); so \( G_1(\A) = \Span(\e_1, \e_2) \), of dimension \( 2 = a_{\A}(1) \). (Membership can be seen directly: \( (\A - \I)\e_2 = \e_1 \) and \( (\A - \I)\e_1 = \0 \).)
+of rank \( 2 \), with kernel \( \Span(\cvec{e}_1, \cvec{e}_2) \); so \( G_1(\A) = \Span(\cvec{e}_1, \cvec{e}_2) \), of dimension \( 2 = a_{\A}(1) \). (Membership can be seen directly: \( (\A - \I)\cvec{e}_2 = \cvec{e}_1 \) and \( (\A - \I)\cvec{e}_1 = \cvec{0} \).)
 
 Similarly \( \A - 2\I = \begin{pmatrix} -1 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix} \) has rank \( 3 \), so \( E_2(\A) \) is a line; solving gives \( E_2(\A) = \Span((1, 1, 1, 0)) \). And \( (\A - 2\I)^2 = \begin{pmatrix} 1 & -2 & 1 & 0 \\ 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} \) has rank \( 2 \); its kernel is cut out by \( x_1 - 2x_2 + x_3 = 0 \) and \( x_2 - x_3 + x_4 = 0 \), so \( G_2(\A) = \Span((1, 1, 1, 0), (-2, -1, 0, 1)) \), of dimension \( 2 = a_{\A}(2) \). (Check: \( (\A - 2\I)(-2, -1, 0, 1) = (1, 1, 1, 0) \), the eigenvector.)
 
-(c) The four vectors \( \e_1, \e_2, (1,1,1,0), (-2,-1,0,1) \) form a basis of \( \nQ^4 \): the matrix with these columns is upper triangular with diagonal \( 1, 1, 1, 1 \), hence invertible. So the sum is direct and equals \( \nQ^4 \), as @thm-generalized-eigenspace-decomposition (a) predicts. Both stabilization indices are \( 2 \) (the eigenspaces are lines, the generalized eigenspaces planes), so \( m_{\A} = (x - 1)^2(x - 2)^2 = p_{\A} \).
+(c) The four vectors \( \cvec{e}_1, \cvec{e}_2, (1,1,1,0), (-2,-1,0,1) \) form a basis of \( \nQ^4 \): the matrix with these columns is upper triangular with diagonal \( 1, 1, 1, 1 \), hence invertible. So the sum is direct and equals \( \nQ^4 \), as @thm-generalized-eigenspace-decomposition (a) predicts. Both stabilization indices are \( 2 \) (the eigenspaces are lines, the generalized eigenspaces planes), so \( m_{\A} = (x - 1)^2(x - 2)^2 = p_{\A} \).
 :::
 
 ### C. Going deeper
@@ -381,23 +381,23 @@ Similarly \( \A - 2\I = \begin{pmatrix} -1 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 \\ 0 & 
 Let \( V \) be finite-dimensional with \( \dim V = n \), and let \( N \in \Lin{V} \) be **any** operator. Put \( U = \ker N^n \) and \( W = \im N^n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( U \cap W = \{\0\} \), and deduce \( V = U \oplus W \).
+1. Prove that \( U \cap W = \{\elem{0}\} \), and deduce \( V = U \oplus W \).
 2. Prove that \( U \) and \( W \) are \( N \)-invariant, that \( N|_U \) is nilpotent, and that \( N|_W \) is invertible.
 3. Identify \( U \) as a generalized eigenspace of \( N \).
 4. Compute \( U \) and \( W \) for \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 1 \end{pmatrix} \in M_2(\nQ) \).
 :::
 
-*Hint: for (a), if \( \v = N^n\w \) and \( N^n\v = \0 \), look at which kernel \( \w \) lies in.*
+*Hint: for (a), if \( \elem{v} = N^n\elem{w} \) and \( N^n\elem{v} = \elem{0} \), look at which kernel \( \elem{w} \) lies in.*
 ::::
 
 ::: {.solution}
-(a) Let \( \v \in U \cap W \), say \( \v = N^n\w \) with \( N^n\v = \0 \). Then \( N^{2n}\w = N^n\v = \0 \), so \( \w \in \ker N^{2n} = \ker N^n \) by @thm-kernel-chain-stabilizes (d), and therefore \( \v = N^n\w = \0 \). By @thm-rank-nullity, \( \dim U + \dim W = n \), so \( \dim(U + W) = \dim U + \dim W - \dim(U \cap W) = n \) (@thm-dimension-formula-subspace-dim), whence \( U + W = V \) (@thm-dim-impl-eq) and the sum is direct (@thm-direct-sum-criteria).
+(a) Let \( \elem{v} \in U \cap W \), say \( \elem{v} = N^n\elem{w} \) with \( N^n\elem{v} = \elem{0} \). Then \( N^{2n}\elem{w} = N^n\elem{v} = \elem{0} \), so \( \elem{w} \in \ker N^{2n} = \ker N^n \) by @thm-kernel-chain-stabilizes (d), and therefore \( \elem{v} = N^n\elem{w} = \elem{0} \). By @thm-rank-nullity, \( \dim U + \dim W = n \), so \( \dim(U + W) = \dim U + \dim W - \dim(U \cap W) = n \) (@thm-dimension-formula-subspace-dim), whence \( U + W = V \) (@thm-dim-impl-eq) and the sum is direct (@thm-direct-sum-criteria).
 
 (b) Both are invariant by @thm-kernel-image-of-polynomial-invariant (b). On \( U \) we have \( (N|_U)^n = 0 \) by definition of \( U \), so \( N|_U \) is nilpotent. On \( W \), the map \( N|_W \colon W \to W \) is surjective: \( N(W) = N(\im N^n) = \im N^{n+1} = \im N^n = W \) by @exr-generalized-eigenspaces-b2 (c). A surjective operator on a finite-dimensional space is invertible (@cor-rank-nullity-consequences (e)).
 
 (c) \( U = \ker N^n = G_0(N) \), by @cor-generalized-eigenspace-is-kernel (a) with \( \lambda = 0 \). So the Fitting decomposition splits \( V \) into the generalized eigenspace for \( 0 \) and a part on which \( N \) is invertible.
 
-(d) Here \( n = 2 \) and \( \N^2 = \begin{pmatrix} 0 & 1 \\ 0 & 1 \end{pmatrix} = \N \), so \( U = \ker \N = \Span(\e_1) \) and \( W = \im \N = \Span((1, 1)) \). Indeed \( \nQ^2 = \Span(\e_1) \oplus \Span((1,1)) \), \( \N \) is zero on \( U \), and \( \N(1, 1) = (1, 1) \), so \( \N|_W \) is the identity.
+(d) Here \( n = 2 \) and \( \N^2 = \begin{pmatrix} 0 & 1 \\ 0 & 1 \end{pmatrix} = \N \), so \( U = \ker \N = \Span(\cvec{e}_1) \) and \( W = \im \N = \Span((1, 1)) \). Indeed \( \nQ^2 = \Span(\cvec{e}_1) \oplus \Span((1,1)) \), \( \N \) is zero on \( U \), and \( \N(1, 1) = (1, 1) \), so \( \N|_W \) is the identity.
 :::
 
 :::: {#exr-generalized-eigenspaces-c2}
@@ -413,13 +413,13 @@ Let \( V \) be finite-dimensional, and let \( S, T \in \Lin{V} \) with \( ST = T
 ::::
 
 ::: {.solution}
-(a) Since \( ST = TS \), \( S \) commutes with every polynomial in \( T \) (@thm-evaluation-homomorphism (d)), in particular with \( N^k \), where \( N = T - \lambda\,\id_V \). Let \( \v \in G_\lambda(T) \), say \( N^k\v = \0 \). Then
+(a) Since \( ST = TS \), \( S \) commutes with every polynomial in \( T \) (@thm-evaluation-homomorphism (d)), in particular with \( N^k \), where \( N = T - \lambda\,\id_V \). Let \( \elem{v} \in G_\lambda(T) \), say \( N^k\elem{v} = \elem{0} \). Then
 \[
-N^k(S\v) = S(N^k\v) = S\0 = \0 ,
+N^k(S\elem{v}) = S(N^k\elem{v}) = S\elem{0} = \elem{0} ,
 \]
-so \( S\v \in \ker N^k \subseteq G_\lambda(T) \). (This is @thm-kernel-image-of-polynomial-invariant (a) with \( R = N^k \).)
+so \( S\elem{v} \in \ker N^k \subseteq G_\lambda(T) \). (This is @thm-kernel-image-of-polynomial-invariant (a) with \( R = N^k \).)
 
 (b) Invariance under polynomials in \( T \) is @thm-kernel-image-of-polynomial-invariant (b), and invariance under \( S \) is (a). If \( p_T \) splits, then \( V = \bigoplus_i G_{\lambda_i}(T) \) with \( \dim G_{\lambda_i}(T) = a_T(\lambda_i) \) (@thm-generalized-eigenspace-decomposition), and a basis assembled from bases of the summands makes both matrices block diagonal, by @thm-direct-sum-invariant-block-diagonal applied to \( T \) and to \( S \).
 
-(c) Take \( T = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \) and \( S = T \). They commute, \( E_2(T) = \Span(\e_1) \) is a line, \( G_2(T) = \nQ^2 \), and \( S \) is not a scalar matrix. Consistently with @thm-commuting-preserves-eigenspaces, \( S \) maps the line \( \Span(\e_1) \) into itself, and by (a) it maps \( G_2(T) = \nQ^2 \) into itself, which says nothing. The lesson is that (a) is informative only when \( G_\lambda(T) \ne V \).
+(c) Take \( T = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \) and \( S = T \). They commute, \( E_2(T) = \Span(\cvec{e}_1) \) is a line, \( G_2(T) = \nQ^2 \), and \( S \) is not a scalar matrix. Consistently with @thm-commuting-preserves-eigenspaces, \( S \) maps the line \( \Span(\cvec{e}_1) \) into itself, and by (a) it maps \( G_2(T) = \nQ^2 \) into itself, which says nothing. The lesson is that (a) is informative only when \( G_\lambda(T) \ne V \).
 :::

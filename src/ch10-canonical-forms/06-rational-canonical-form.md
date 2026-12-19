@@ -6,103 +6,103 @@ Everything so far has needed the characteristic polynomial to split. Section 5 r
 
 The goal, stated before its parts are named:
 
-**Every operator on a non-zero finite-dimensional space decomposes the space into cyclic subspaces \( Z(\v_1; T), \dots, Z(\v_r; T) \) whose annihilators form a divisibility chain \( d_1 \mid d_2 \mid \dots \mid d_r = m_T \), and that chain is determined by \( T \).**
+**Every operator on a non-zero finite-dimensional space decomposes the space into cyclic subspaces \( Z(\elem{v}_1; T), \dots, Z(\elem{v}_r; T) \) whose annihilators form a divisibility chain \( d_1 \mid d_2 \mid \dots \mid d_r = m_T \), and that chain is determined by \( T \).**
 
 In the adapted basis the matrix is then \( \C(d_1) \oplus \dots \oplus \C(d_r) \), by @thm-cyclic-subspace-basis (b) and @thm-direct-sum-invariant-block-diagonal. So the whole content is the decomposition, and it is the hardest theorem of the chapter. The route has three steps, and each one is a tool we already have.
 
 - **Step 1 (one prime at a time).** Chapter 9's primary decomposition splits \( V = V_1 \oplus \dots \oplus V_k \), where \( m_{T|_{V_i}} = p_i^{e_i} \) is a power of a single monic irreducible (@thm-primary-decomposition). Nothing more is needed from the general theory.
-- **Step 2 (inside one prime power).** On a piece with \( m_T = p^e \), the operator \( P = p(T) \) is nilpotent, and the structure theorem for nilpotent operators was proved by induction, with \( \im N \) as the smaller space to which the hypothesis applies (@thm-nilpotent-structure). We run the same induction with \( P \) in place of \( N \) and cyclic subspaces \( Z(\u; T) \) in place of the spans of chains. The outcome is a decomposition into cyclic pieces whose annihilators are powers \( p^{e_1} \ge p^{e_2} \ge \dots \) of the one prime.
+- **Step 2 (inside one prime power).** On a piece with \( m_T = p^e \), the operator \( P = p(T) \) is nilpotent, and the structure theorem for nilpotent operators was proved by induction, with \( \im N \) as the smaller space to which the hypothesis applies (@thm-nilpotent-structure). We run the same induction with \( P \) in place of \( N \) and cyclic subspaces \( Z(\elem{u}; T) \) in place of the spans of chains. The outcome is a decomposition into cyclic pieces whose annihilators are powers \( p^{e_1} \ge p^{e_2} \ge \dots \) of the one prime.
 - **Step 3 (regroup across primes).** A cyclic piece for \( p_1 \) and a cyclic piece for \( p_2 \) can be **merged**: the sum of their generators has annihilator the product, by @lem-annihilator-of-sum. Merging the largest piece of every prime gives \( d_r = m_T \), the next largest give \( d_{r-1} \), and so on; the divisibility chain is automatic because within one prime the exponents decrease.
 
 Uniqueness is a count, exactly as for the nilpotent case: the dimensions \( \dim\ker p(T)^k \) are visible in the decomposition and see nothing but the exponents.
 
 ## One prime at a time
 
-Here is Step 2. Compare it with @thm-nilpotent-structure, which is the special case \( p = x \): there the pieces are spanned by Jordan chains \( \u, N\u, \dots \), and here by \( \u, T\u, T^2\u, \dots \).
+Here is Step 2. Compare it with @thm-nilpotent-structure, which is the special case \( p = x \): there the pieces are spanned by Jordan chains \( \elem{u}, N\elem{u}, \dots \), and here by \( \elem{u}, T\elem{u}, T^2\elem{u}, \dots \).
 
 ::: {#thm-primary-cyclic-decomposition}
 [Cyclic Decomposition for a Single Prime Power]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and suppose
+Let \( V \ne \{\elem{0}\} \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and suppose
 \[
 m_T = p^{e}, \qquad p \in F[x] \text{ monic irreducible of degree } d, \quad e \ge 1 .
 \]
-Then there are an integer \( m \ge 1 \), vectors \( \u_1, \dots, \u_m \in V \) and exponents
+Then there are an integer \( m \ge 1 \), vectors \( \elem{u}_1, \dots, \elem{u}_m \in V \) and exponents
 \[
 e = k_1 \ge k_2 \ge \dots \ge k_m \ge 1
 \]
 such that
 \[
-V = Z(\u_1; T) \oplus Z(\u_2; T) \oplus \dots \oplus Z(\u_m; T), \qquad m_{T,\u_i} = p^{k_i} \quad (1 \le i \le m) .
+V = Z(\elem{u}_1; T) \oplus Z(\elem{u}_2; T) \oplus \dots \oplus Z(\elem{u}_m; T), \qquad m_{T,\elem{u}_i} = p^{k_i} \quad (1 \le i \le m) .
 \]
 In particular \( \dim V = d(k_1 + \dots + k_m) \).
 :::
 
 ::: {.idea}
-Induction on \( \dim V \), with the smaller object found inside: \( W = \im p(T) \). It is \( T \)-invariant, the minimal polynomial of \( T|_W \) is \( p^{e-1} \), and \( \dim W < \dim V \) because \( p(T) \) is not injective. So \( W \) already breaks into cyclic pieces \( Z(\w_i; T) \). Each is one step short of what we want: \( \w_i = p(T)\u_i \) for some \( \u_i \in V \), and \( Z(\u_i; T) \) is a longer piece, with annihilator \( p \) times that of \( \w_i \). What is still missing is counted by \( U = \ker p(T) \), on which \( T \) has **irreducible** minimal polynomial \( p \), so that \( U \) is a direct sum of cyclic pieces of dimension \( d \) each and no proper cyclic piece inside one of them exists — that is the case \( e = 1 \), settled first. The ends \( p^{k_i-1}(T)\u_i \) of the lengthened pieces sit inside \( U \); complete them to a decomposition of \( U \), and the extra generators supply the pieces with annihilator \( p \). Then Rank–Nullity makes the dimensions add up exactly, and directness is proved by applying \( p(T) \) once, as in the nilpotent case.
+Induction on \( \dim V \), with the smaller object found inside: \( W = \im p(T) \). It is \( T \)-invariant, the minimal polynomial of \( T|_W \) is \( p^{e-1} \), and \( \dim W < \dim V \) because \( p(T) \) is not injective. So \( W \) already breaks into cyclic pieces \( Z(\elem{w}_i; T) \). Each is one step short of what we want: \( \elem{w}_i = p(T)\elem{u}_i \) for some \( \elem{u}_i \in V \), and \( Z(\elem{u}_i; T) \) is a longer piece, with annihilator \( p \) times that of \( \elem{w}_i \). What is still missing is counted by \( U = \ker p(T) \), on which \( T \) has **irreducible** minimal polynomial \( p \), so that \( U \) is a direct sum of cyclic pieces of dimension \( d \) each and no proper cyclic piece inside one of them exists — that is the case \( e = 1 \), settled first. The ends \( p^{k_i-1}(T)\elem{u}_i \) of the lengthened pieces sit inside \( U \); complete them to a decomposition of \( U \), and the extra generators supply the pieces with annihilator \( p \). Then Rank–Nullity makes the dimensions add up exactly, and directness is proved by applying \( p(T) \) once, as in the nilpotent case.
 :::
 
 ::: {.proof}
 We argue by induction on \( n = \dim V \ge 1 \), the statement being: for every field \( F \), every monic irreducible \( p \in F[x] \), every \( e \ge 1 \) and every \( T \) on a space of dimension \( n \) with \( m_T = p^e \), a decomposition as described exists.
 
-Write \( P = p(T) \) and \( U = \ker P \), and recall that \( Z(\v; T|_{V'}) = Z(\v; T) \) whenever \( V' \) is a \( T \)-invariant subspace containing \( \v \), since the two operators agree on \( \v \) and on everything \( T \) produces from it.
+Write \( P = p(T) \) and \( U = \ker P \), and recall that \( Z(\elem{v}; T|_{V'}) = Z(\elem{v}; T) \) whenever \( V' \) is a \( T \)-invariant subspace containing \( \elem{v} \), since the two operators agree on \( \elem{v} \) and on everything \( T \) produces from it.
 
-*The case \( e = 1 \).* Then \( m_T = p \) is irreducible. For \( \u \ne \0 \) we have \( m_{T,\u} \mid m_T = p \) (@thm-cyclic-subspace-basis (d)) and \( m_{T,\u} \ne 1 \), so \( m_{T,\u} = p \) and \( \dim Z(\u; T) = d \) by @thm-cyclic-subspace-basis (a). Two consequences.
+*The case \( e = 1 \).* Then \( m_T = p \) is irreducible. For \( \elem{u} \ne \elem{0} \) we have \( m_{T,\elem{u}} \mid m_T = p \) (@thm-cyclic-subspace-basis (d)) and \( m_{T,\elem{u}} \ne 1 \), so \( m_{T,\elem{u}} = p \) and \( \dim Z(\elem{u}; T) = d \) by @thm-cyclic-subspace-basis (a). Two consequences.
 
-*Every cyclic piece is minimal.* If \( W \subseteq Z(\u; T) \) is \( T \)-invariant and \( W \ne \{\0\} \), pick \( \w \in W \) with \( \w \ne \0 \). Then \( Z(\w; T) \subseteq W \) (@prp-cyclic-subspace-smallest (c)) and \( \dim Z(\w; T) = d = \dim Z(\u; T) \), so \( Z(\w; T) = Z(\u; T) \) by @thm-dim-impl-eq, and \( W = Z(\u; T) \). So the only \( T \)-invariant subspaces of \( Z(\u; T) \) are \( \{\0\} \) and \( Z(\u; T) \).
+*Every cyclic piece is minimal.* If \( W \subseteq Z(\elem{u}; T) \) is \( T \)-invariant and \( W \ne \{\elem{0}\} \), pick \( \elem{w} \in W \) with \( \elem{w} \ne \elem{0} \). Then \( Z(\elem{w}; T) \subseteq W \) (@prp-cyclic-subspace-smallest (c)) and \( \dim Z(\elem{w}; T) = d = \dim Z(\elem{u}; T) \), so \( Z(\elem{w}; T) = Z(\elem{u}; T) \) by @thm-dim-impl-eq, and \( W = Z(\elem{u}; T) \). So the only \( T \)-invariant subspaces of \( Z(\elem{u}; T) \) are \( \{\elem{0}\} \) and \( Z(\elem{u}; T) \).
 
-*The pieces fill \( V \).* Among all lists \( \u_1, \dots, \u_m \) of non-zero vectors for which \( Z(\u_1; T) + \dots + Z(\u_m; T) \) is direct, choose one with \( m \) as large as possible; this is possible because such a sum has dimension \( md \le \dim V \) (@thm-direct-sum-k-criteria). Write \( S \) for that sum. If \( S \ne V \), pick \( \v \in V \setminus S \). The subspace \( Z(\v; T) \cap S \) is \( T \)-invariant (@prp-invariant-sum-intersection), lies inside \( Z(\v; T) \) and does not contain \( \v \), so it is \( \{\0\} \) by the previous paragraph. Then \( S + Z(\v; T) \) is direct — a relation \( \c_1 + \dots + \c_m + \c = \0 \) with \( \c_j \in Z(\u_j; T) \) and \( \c \in Z(\v; T) \) puts \( \c \in Z(\v; T) \cap S = \{\0\} \), and directness of \( S \) kills the rest (@thm-direct-sum-k-criteria) — contradicting the maximality of \( m \). Hence \( V = Z(\u_1; T) \oplus \dots \oplus Z(\u_m; T) \) with every \( m_{T,\u_i} = p \), and every \( k_i = 1 = e \).
+*The pieces fill \( V \).* Among all lists \( \elem{u}_1, \dots, \elem{u}_m \) of non-zero vectors for which \( Z(\elem{u}_1; T) + \dots + Z(\elem{u}_m; T) \) is direct, choose one with \( m \) as large as possible; this is possible because such a sum has dimension \( md \le \dim V \) (@thm-direct-sum-k-criteria). Write \( S \) for that sum. If \( S \ne V \), pick \( \elem{v} \in V \setminus S \). The subspace \( Z(\elem{v}; T) \cap S \) is \( T \)-invariant (@prp-invariant-sum-intersection), lies inside \( Z(\elem{v}; T) \) and does not contain \( \elem{v} \), so it is \( \{\elem{0}\} \) by the previous paragraph. Then \( S + Z(\elem{v}; T) \) is direct — a relation \( \elem{c}_1 + \dots + \elem{c}_m + \elem{c} = \elem{0} \) with \( \elem{c}_j \in Z(\elem{u}_j; T) \) and \( \elem{c} \in Z(\elem{v}; T) \) puts \( \elem{c} \in Z(\elem{v}; T) \cap S = \{\elem{0}\} \), and directness of \( S \) kills the rest (@thm-direct-sum-k-criteria) — contradicting the maximality of \( m \). Hence \( V = Z(\elem{u}_1; T) \oplus \dots \oplus Z(\elem{u}_m; T) \) with every \( m_{T,\elem{u}_i} = p \), and every \( k_i = 1 = e \).
 
 This settles \( e = 1 \), and in particular the base case \( n = 1 \), where \( m_T \) is linear.
 
 *The case \( e \ge 2 \).* Let \( n \ge 2 \) and assume the statement for all dimensions less than \( n \).
 
-**Step 1. Cyclic pieces inside \( \im P \).** Put \( W = \im P \). Since \( e \ge 2 \), the polynomial \( p \) does not annihilate \( T \) (else \( m_T = p^e \) would divide \( p \), @thm-minimal-polynomial-divides), so \( P \ne 0 \) and \( W \ne \{\0\} \). Also \( P \) is not injective: otherwise \( P^{e} = m_T(T) = 0 \) would be injective on \( V \ne \{\0\} \) (@thm-composition-preserves), which is false. So \( 1 \le \dim W < n \) by @thm-rank-nullity. The subspace \( W \) is \( T \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)), and
+**Step 1. Cyclic pieces inside \( \im P \).** Put \( W = \im P \). Since \( e \ge 2 \), the polynomial \( p \) does not annihilate \( T \) (else \( m_T = p^e \) would divide \( p \), @thm-minimal-polynomial-divides), so \( P \ne 0 \) and \( W \ne \{\elem{0}\} \). Also \( P \) is not injective: otherwise \( P^{e} = m_T(T) = 0 \) would be injective on \( V \ne \{\elem{0}\} \) (@thm-composition-preserves), which is false. So \( 1 \le \dim W < n \) by @thm-rank-nullity. The subspace \( W \) is \( T \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)), and
 \[
 m_{T|_W} = p^{e-1} .
 \]
-Indeed \( p^{e-1}(T) \) kills \( W \), because \( p^{e-1}(T)P\v = m_T(T)\v = \0 \) for every \( \v \); and \( p^{e-2}(T) \) does not, because \( p^{e-2}(T)P \ne 0 \) — that operator is \( p^{e-1}(T) \), which is non-zero since \( m_T = p^e \nmid p^{e-1} \) — so some \( P\v \in W \) survives it. Hence \( m_{T|_W} \) is a monic divisor of \( p^{e-1} \) but not of \( p^{e-2} \), and @lem-monic-divisors leaves only \( p^{e-1} \). By the induction hypothesis applied to \( T|_W \),
+Indeed \( p^{e-1}(T) \) kills \( W \), because \( p^{e-1}(T)P\elem{v} = m_T(T)\elem{v} = \elem{0} \) for every \( \elem{v} \); and \( p^{e-2}(T) \) does not, because \( p^{e-2}(T)P \ne 0 \) — that operator is \( p^{e-1}(T) \), which is non-zero since \( m_T = p^e \nmid p^{e-1} \) — so some \( P\elem{v} \in W \) survives it. Hence \( m_{T|_W} \) is a monic divisor of \( p^{e-1} \) but not of \( p^{e-2} \), and @lem-monic-divisors leaves only \( p^{e-1} \). By the induction hypothesis applied to \( T|_W \),
 \[
-W = Z(\w_1; T) \oplus \dots \oplus Z(\w_q; T), \qquad m_{T,\w_i} = p^{l_i}, \qquad e - 1 = l_1 \ge \dots \ge l_q \ge 1 .
+W = Z(\elem{w}_1; T) \oplus \dots \oplus Z(\elem{w}_q; T), \qquad m_{T,\elem{w}_i} = p^{l_i}, \qquad e - 1 = l_1 \ge \dots \ge l_q \ge 1 .
 \]
 
-**Step 2. Lengthen each piece by one step.** Each \( \w_i \) lies in \( W = \im P \), so we may choose \( \u_i \in V \) with \( P\u_i = \w_i \), for \( i = 1, \dots, q \). Put \( k_i = l_i + 1 \). Then \( p^{k_i}(T)\u_i = p^{l_i}(T)\w_i = \0 \), so \( m_{T,\u_i} \mid p^{k_i} \); and \( p^{l_i}(T)\u_i \ne \0 \), since otherwise \( p^{l_i - 1}(T)\w_i = p^{l_i}(T)\u_i = \0 \), contradicting \( m_{T,\w_i} = p^{l_i} \). By @lem-monic-divisors,
+**Step 2. Lengthen each piece by one step.** Each \( \elem{w}_i \) lies in \( W = \im P \), so we may choose \( \elem{u}_i \in V \) with \( P\elem{u}_i = \elem{w}_i \), for \( i = 1, \dots, q \). Put \( k_i = l_i + 1 \). Then \( p^{k_i}(T)\elem{u}_i = p^{l_i}(T)\elem{w}_i = \elem{0} \), so \( m_{T,\elem{u}_i} \mid p^{k_i} \); and \( p^{l_i}(T)\elem{u}_i \ne \elem{0} \), since otherwise \( p^{l_i - 1}(T)\elem{w}_i = p^{l_i}(T)\elem{u}_i = \elem{0} \), contradicting \( m_{T,\elem{w}_i} = p^{l_i} \). By @lem-monic-divisors,
 \[
-m_{T,\u_i} = p^{k_i} = p^{l_i + 1} \qquad (1 \le i \le q) .
+m_{T,\elem{u}_i} = p^{k_i} = p^{l_i + 1} \qquad (1 \le i \le q) .
 \]
 
-**Step 3. Fill up \( \ker P \).** Put \( \z_i = p^{l_i}(T)\u_i \) for \( i \le q \). Each is non-zero by Step 2, lies in \( U = \ker P \) because \( P\z_i = p^{k_i}(T)\u_i = \0 \), and lies in \( Z(\w_i; T) \), since \( l_i \ge 1 \) gives \( \z_i = p^{l_i-1}(T)p(T)\u_i = p^{l_i-1}(T)\w_i \). Consequently \( Z(\z_i; T) \subseteq Z(\w_i; T) \) (@prp-cyclic-subspace-smallest (b), (c)), so the sum \( Z(\z_1;T) + \dots + Z(\z_q;T) \) is direct: a vanishing sum of vectors \( \c_i \in Z(\z_i;T) \subseteq Z(\w_i;T) \) forces every \( \c_i = \0 \) by the directness of Step 1 (@thm-direct-sum-k-criteria).
+**Step 3. Fill up \( \ker P \).** Put \( \elem{z}_i = p^{l_i}(T)\elem{u}_i \) for \( i \le q \). Each is non-zero by Step 2, lies in \( U = \ker P \) because \( P\elem{z}_i = p^{k_i}(T)\elem{u}_i = \elem{0} \), and lies in \( Z(\elem{w}_i; T) \), since \( l_i \ge 1 \) gives \( \elem{z}_i = p^{l_i-1}(T)p(T)\elem{u}_i = p^{l_i-1}(T)\elem{w}_i \). Consequently \( Z(\elem{z}_i; T) \subseteq Z(\elem{w}_i; T) \) (@prp-cyclic-subspace-smallest (b), (c)), so the sum \( Z(\elem{z}_1;T) + \dots + Z(\elem{z}_q;T) \) is direct: a vanishing sum of vectors \( \elem{c}_i \in Z(\elem{z}_i;T) \subseteq Z(\elem{w}_i;T) \) forces every \( \elem{c}_i = \elem{0} \) by the directness of Step 1 (@thm-direct-sum-k-criteria).
 
-Now \( U \ne \{\0\} \), \( U \) is \( T \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)), and \( p(T|_U) = 0 \) with \( p \) irreducible, so \( m_{T|_U} = p \) as in the case \( e = 1 \). Among all lists \( (\z_1, \dots, \z_q, \z_{q+1}, \dots, \z_s) \) of non-zero vectors of \( U \) extending \( \z_1, \dots, \z_q \) and with \( Z(\z_1;T) + \dots + Z(\z_s;T) \) direct, choose one with \( s \) as large as possible; this is possible because each summand has dimension \( d \), by the case \( e = 1 \) applied to \( T|_U \), so \( s d \le \dim U \). Let \( S \) be that direct sum. If \( S \ne U \), pick \( \y \in U \setminus S \). The subspace \( Z(\y;T) \cap S \) is \( T \)-invariant (@prp-invariant-sum-intersection), lies inside \( Z(\y;T) \), and does not contain \( \y \); by the case \( e = 1 \), applied to \( T|_U \), it is therefore \( \{\0\} \). Then \( S + Z(\y;T) \) is direct — a relation \( \c_1 + \dots + \c_s + \c = \0 \) with \( \c_j \in Z(\z_j;T) \) and \( \c \in Z(\y;T) \) puts \( \c \in Z(\y;T) \cap S = \{\0\} \), and directness of \( S \) kills the rest (@thm-direct-sum-k-criteria) — contradicting the maximality of \( s \). Hence
+Now \( U \ne \{\elem{0}\} \), \( U \) is \( T \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)), and \( p(T|_U) = 0 \) with \( p \) irreducible, so \( m_{T|_U} = p \) as in the case \( e = 1 \). Among all lists \( (\elem{z}_1, \dots, \elem{z}_q, \elem{z}_{q+1}, \dots, \elem{z}_s) \) of non-zero vectors of \( U \) extending \( \elem{z}_1, \dots, \elem{z}_q \) and with \( Z(\elem{z}_1;T) + \dots + Z(\elem{z}_s;T) \) direct, choose one with \( s \) as large as possible; this is possible because each summand has dimension \( d \), by the case \( e = 1 \) applied to \( T|_U \), so \( s d \le \dim U \). Let \( S \) be that direct sum. If \( S \ne U \), pick \( \elem{y} \in U \setminus S \). The subspace \( Z(\elem{y};T) \cap S \) is \( T \)-invariant (@prp-invariant-sum-intersection), lies inside \( Z(\elem{y};T) \), and does not contain \( \elem{y} \); by the case \( e = 1 \), applied to \( T|_U \), it is therefore \( \{\elem{0}\} \). Then \( S + Z(\elem{y};T) \) is direct — a relation \( \elem{c}_1 + \dots + \elem{c}_s + \elem{c} = \elem{0} \) with \( \elem{c}_j \in Z(\elem{z}_j;T) \) and \( \elem{c} \in Z(\elem{y};T) \) puts \( \elem{c} \in Z(\elem{y};T) \cap S = \{\elem{0}\} \), and directness of \( S \) kills the rest (@thm-direct-sum-k-criteria) — contradicting the maximality of \( s \). Hence
 \[
-U = Z(\z_1; T) \oplus \dots \oplus Z(\z_s; T), \qquad m_{T,\z_j} = p \ \text{ for every } j .
+U = Z(\elem{z}_1; T) \oplus \dots \oplus Z(\elem{z}_s; T), \qquad m_{T,\elem{z}_j} = p \ \text{ for every } j .
 \]
-Put \( m = s \), and for \( q < i \le m \) put \( \u_i = \z_i \) and \( k_i = 1 \), so that \( m_{T,\u_i} = p^{k_i} \) for those \( i \) as well.
+Put \( m = s \), and for \( q < i \le m \) put \( \elem{u}_i = \elem{z}_i \) and \( k_i = 1 \), so that \( m_{T,\elem{u}_i} = p^{k_i} \) for those \( i \) as well.
 
-**Step 4. The pieces fill \( V \).** First count. By @thm-cyclic-subspace-basis (a), \( \dim Z(\u_i; T) = \deg p^{k_i} = dk_i \). Hence
+**Step 4. The pieces fill \( V \).** First count. By @thm-cyclic-subspace-basis (a), \( \dim Z(\elem{u}_i; T) = \deg p^{k_i} = dk_i \). Hence
 \[
 \begin{aligned}
-\sum_{i=1}^{m} \dim Z(\u_i;T)
+\sum_{i=1}^{m} \dim Z(\elem{u}_i;T)
   &= \sum_{i=1}^{q} d(l_i + 1) + (m - q)d \\
   &= \Big(\sum_{i=1}^{q} dl_i\Big) + md = \dim W + \dim U = n ,
 \end{aligned}
 \]
-where \( \sum_i dl_i = \sum_i \dim Z(\w_i;T) = \dim W \) by Step 1, \( md = \sum_j \dim Z(\z_j;T) = \dim U \) by Step 3, and the last equality is @thm-rank-nullity.
+where \( \sum_i dl_i = \sum_i \dim Z(\elem{w}_i;T) = \dim W \) by Step 1, \( md = \sum_j \dim Z(\elem{z}_j;T) = \dim U \) by Step 3, and the last equality is @thm-rank-nullity.
 
-Next, directness. Let \( \y_1 + \dots + \y_m = \0 \) with \( \y_i \in Z(\u_i;T) \), say \( \y_i = f_i(T)\u_i \) (@prp-cyclic-subspace-smallest (a)). Apply \( P \). For \( i > q \) we get \( P\y_i = f_i(T)P\u_i = \0 \), since \( \u_i \in U \). For \( i \le q \) we get \( P\y_i = f_i(T)\w_i \in Z(\w_i;T) \). So
+Next, directness. Let \( \elem{y}_1 + \dots + \elem{y}_m = \elem{0} \) with \( \elem{y}_i \in Z(\elem{u}_i;T) \), say \( \elem{y}_i = f_i(T)\elem{u}_i \) (@prp-cyclic-subspace-smallest (a)). Apply \( P \). For \( i > q \) we get \( P\elem{y}_i = f_i(T)P\elem{u}_i = \elem{0} \), since \( \elem{u}_i \in U \). For \( i \le q \) we get \( P\elem{y}_i = f_i(T)\elem{w}_i \in Z(\elem{w}_i;T) \). So
 \[
-\sum_{i=1}^{q} f_i(T)\w_i = \0 ,
+\sum_{i=1}^{q} f_i(T)\elem{w}_i = \elem{0} ,
 \]
-and the directness of Step 1 forces \( f_i(T)\w_i = \0 \) for every \( i \le q \), that is, \( p^{l_i} \mid f_i \) (@def-t-annihilator). Write \( f_i = p^{l_i}g_i \) for \( i \le q \); then
+and the directness of Step 1 forces \( f_i(T)\elem{w}_i = \elem{0} \) for every \( i \le q \), that is, \( p^{l_i} \mid f_i \) (@def-t-annihilator). Write \( f_i = p^{l_i}g_i \) for \( i \le q \); then
 \[
-\y_i = g_i(T)\,p^{l_i}(T)\u_i = g_i(T)\z_i \in Z(\z_i; T) \qquad (i \le q) .
+\elem{y}_i = g_i(T)\,p^{l_i}(T)\elem{u}_i = g_i(T)\elem{z}_i \in Z(\elem{z}_i; T) \qquad (i \le q) .
 \]
-For \( i > q \), \( \y_i \in Z(\u_i;T) = Z(\z_i;T) \) by definition. So the relation \( \y_1 + \dots + \y_m = \0 \) is a relation between vectors of the independent subspaces \( Z(\z_1;T), \dots, Z(\z_m;T) \) of Step 3, and every \( \y_i = \0 \). By @thm-direct-sum-k-criteria ((b) \( \imp \) (a)) the sum \( \sum_i Z(\u_i;T) \) is direct, and by the count its dimension is \( n \), so it is all of \( V \) (@thm-dim-impl-eq).
+For \( i > q \), \( \elem{y}_i \in Z(\elem{u}_i;T) = Z(\elem{z}_i;T) \) by definition. So the relation \( \elem{y}_1 + \dots + \elem{y}_m = \elem{0} \) is a relation between vectors of the independent subspaces \( Z(\elem{z}_1;T), \dots, Z(\elem{z}_m;T) \) of Step 3, and every \( \elem{y}_i = \elem{0} \). By @thm-direct-sum-k-criteria ((b) \( \imp \) (a)) the sum \( \sum_i Z(\elem{u}_i;T) \) is direct, and by the count its dimension is \( n \), so it is all of \( V \) (@thm-dim-impl-eq).
 
 Finally the exponents. We have \( k_1 = l_1 + 1 = e \), the \( k_i \) with \( i \le q \) decrease because the \( l_i \) do, and the remaining ones equal \( 1 \le k_q \); so after listing the pieces in this order, \( e = k_1 \ge \dots \ge k_m \ge 1 \). The dimension formula \( \dim V = d\sum_i k_i \) is the count above. This completes the induction.
 :::
 
-Two sanity checks. For \( p = x \), so that \( T \) is nilpotent with \( m_T = x^e \), the theorem returns @thm-nilpotent-structure: \( Z(\u; T) = \Span(\u, T\u, \dots, T^{k-1}\u) \) is the span of a Jordan chain written backwards, and \( d = 1 \), so \( \dim V = \sum_i k_i \). And for \( e = 1 \) it returns @exr-primary-decomposition-c2: all pieces have dimension \( d \), so \( d \mid \dim V \).
+Two sanity checks. For \( p = x \), so that \( T \) is nilpotent with \( m_T = x^e \), the theorem returns @thm-nilpotent-structure: \( Z(\elem{u}; T) = \Span(\elem{u}, T\elem{u}, \dots, T^{k-1}\elem{u}) \) is the span of a Jordan chain written backwards, and \( d = 1 \), so \( \dim V = \sum_i k_i \). And for \( e = 1 \) it returns @exr-primary-decomposition-c2: all pieces have dimension \( d \), so \( d \mid \dim V \).
 
 ## Invariant factors
 
@@ -111,9 +111,9 @@ Now Steps 1 and 3 of the plan. Merging pieces across different primes is where @
 ::: {#thm-cyclic-decomposition}
 [Cyclic Decomposition Theorem]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \) and let \( T \in \Lin{V} \). Then there are an integer \( r \ge 1 \), vectors \( \v_1, \dots, \v_r \in V \) and monic **non-constant** polynomials \( d_1, \dots, d_r \in F[x] \) such that
+Let \( V \ne \{\elem{0}\} \) be a finite-dimensional vector space over \( F \) and let \( T \in \Lin{V} \). Then there are an integer \( r \ge 1 \), vectors \( \elem{v}_1, \dots, \elem{v}_r \in V \) and monic **non-constant** polynomials \( d_1, \dots, d_r \in F[x] \) such that
 \[
-V = Z(\v_1; T) \oplus \dots \oplus Z(\v_r; T), \qquad m_{T,\v_j} = d_j ,
+V = Z(\elem{v}_1; T) \oplus \dots \oplus Z(\elem{v}_r; T), \qquad m_{T,\elem{v}_j} = d_j ,
 \]
 and
 
@@ -121,7 +121,7 @@ and
 1. \( d_1 \mid d_2 \mid \dots \mid d_r \);
 2. \( d_r = m_T \);
 3. \( d_1d_2\cdots d_r = p_T \); in particular \( \sum_j \deg d_j = \dim V \);
-4. there is a **finer** decomposition \( V = \bigoplus_{i,j} Z(\v_{ij}; T) \) into cyclic subspaces whose annihilators \( m_{T,\v_{ij}} \) are powers of monic irreducibles, and the list of these prime powers, with repetitions, consists exactly of the prime powers occurring in the factorizations of \( d_1, \dots, d_r \).
+4. there is a **finer** decomposition \( V = \bigoplus_{i,j} Z(\elem{v}_{ij}; T) \) into cyclic subspaces whose annihilators \( m_{T,\elem{v}_{ij}} \) are powers of monic irreducibles, and the list of these prime powers, with repetitions, consists exactly of the prime powers occurring in the factorizations of \( d_1, \dots, d_r \).
 :::
 :::
 
@@ -130,45 +130,45 @@ Run the plan. Primary decomposition gives one piece per prime; @thm-primary-cycl
 :::
 
 ::: {.proof}
-**Step 1.** By @thm-unique-factorization-polynomials, \( m_T = p_1^{e_1}\cdots p_k^{e_k} \) with \( p_1, \dots, p_k \) distinct monic irreducibles and \( e_i \ge 1 \); here \( \deg m_T \ge 1 \) since \( V \ne \{\0\} \) (@thm-minimal-polynomial-divides). By @thm-primary-decomposition, \( V = V_1 \oplus \dots \oplus V_k \) with \( V_i \) non-zero and \( T \)-invariant and \( m_{T|_{V_i}} = p_i^{e_i} \).
+**Step 1.** By @thm-unique-factorization-polynomials, \( m_T = p_1^{e_1}\cdots p_k^{e_k} \) with \( p_1, \dots, p_k \) distinct monic irreducibles and \( e_i \ge 1 \); here \( \deg m_T \ge 1 \) since \( V \ne \{\elem{0}\} \) (@thm-minimal-polynomial-divides). By @thm-primary-decomposition, \( V = V_1 \oplus \dots \oplus V_k \) with \( V_i \) non-zero and \( T \)-invariant and \( m_{T|_{V_i}} = p_i^{e_i} \).
 
-**Step 2.** Fix \( i \) and apply @thm-primary-cyclic-decomposition to \( T|_{V_i} \). Since \( Z(\v; T|_{V_i}) = Z(\v; T) \) for \( \v \in V_i \), it gives vectors \( \v_{i1}, \dots, \v_{i m_i} \in V_i \) and exponents \( e_i = e_{i1} \ge \dots \ge e_{i m_i} \ge 1 \) with
+**Step 2.** Fix \( i \) and apply @thm-primary-cyclic-decomposition to \( T|_{V_i} \). Since \( Z(\elem{v}; T|_{V_i}) = Z(\elem{v}; T) \) for \( \elem{v} \in V_i \), it gives vectors \( \elem{v}_{i1}, \dots, \elem{v}_{i m_i} \in V_i \) and exponents \( e_i = e_{i1} \ge \dots \ge e_{i m_i} \ge 1 \) with
 \[
-V_i = Z(\v_{i1}; T) \oplus \dots \oplus Z(\v_{i m_i}; T), \qquad m_{T,\v_{ij}} = p_i^{e_{ij}} .
+V_i = Z(\elem{v}_{i1}; T) \oplus \dots \oplus Z(\elem{v}_{i m_i}; T), \qquad m_{T,\elem{v}_{ij}} = p_i^{e_{ij}} .
 \]
-Combining with Step 1, \( V \) is the direct sum of **all** the subspaces \( Z(\v_{ij}; T) \): a basis of \( V \) is obtained by concatenating bases of the \( V_i \), each of which is a concatenation of bases of its own pieces, so @thm-direct-sum-k-criteria ((d) \( \imp \) (a)) applies.
+Combining with Step 1, \( V \) is the direct sum of **all** the subspaces \( Z(\elem{v}_{ij}; T) \): a basis of \( V \) is obtained by concatenating bases of the \( V_i \), each of which is a concatenation of bases of its own pieces, so @thm-direct-sum-k-criteria ((d) \( \imp \) (a)) applies.
 
 **Step 3.** Let \( r = \max_i m_i \) and, for \( 1 \le j \le r \), put \( j' = r + 1 - j \) and
 \[
-d_j = \prod_{i \,:\, m_i \ge j'} p_i^{e_{i j'}}, \qquad \v_j = \sum_{i \,:\, m_i \ge j'} \v_{i j'} .
+d_j = \prod_{i \,:\, m_i \ge j'} p_i^{e_{i j'}}, \qquad \elem{v}_j = \sum_{i \,:\, m_i \ge j'} \elem{v}_{i j'} .
 \]
 So \( d_r \) collects the largest exponent of every prime and \( d_1 \) the smallest ones still present.
 
 *The divisibility chain.* The exponent of \( p_i \) in \( d_j \) is \( e_{ij'} \) if \( m_i \ge j' \) and \( 0 \) otherwise. As \( j \) increases, \( j' \) decreases, so this exponent is non-decreasing in \( j \) (the exponents \( e_{i1} \ge e_{i2} \ge \dots \) decrease in the second index, and a \( 0 \) is followed only by values \( \ge 0 \)). Hence \( d_j \mid d_{j+1} \) for every \( j \) (@lem-monic-divisors), which is (a). Taking \( j = r \), so \( j' = 1 \), gives \( d_r = \prod_i p_i^{e_{i1}} = \prod_i p_i^{e_i} = m_T \), which is (b). Each \( d_j \) is non-constant: choosing \( i_0 \) with \( m_{i_0} = r \), we have \( m_{i_0} \ge j' \) for every \( j \), so the factor \( p_{i_0}^{e_{i_0 j'}} \) occurs in \( d_j \), with exponent at least \( 1 \).
 
-*The annihilators and the pieces.* For fixed \( j \), the polynomials \( p_i^{e_{ij'}} \) appearing in \( d_j \) are pairwise coprime, being powers of distinct monic irreducibles: a monic common divisor of \( p_i^{a} \) and \( p_{i'}^{b} \) with \( i \ne i' \) is a power of each, hence \( 1 \) by the uniqueness of factorization (@lem-monic-divisors, @thm-unique-factorization-polynomials (b)). So @lem-annihilator-of-sum gives \( m_{T,\v_j} = d_j \). Moreover
+*The annihilators and the pieces.* For fixed \( j \), the polynomials \( p_i^{e_{ij'}} \) appearing in \( d_j \) are pairwise coprime, being powers of distinct monic irreducibles: a monic common divisor of \( p_i^{a} \) and \( p_{i'}^{b} \) with \( i \ne i' \) is a power of each, hence \( 1 \) by the uniqueness of factorization (@lem-monic-divisors, @thm-unique-factorization-polynomials (b)). So @lem-annihilator-of-sum gives \( m_{T,\elem{v}_j} = d_j \). Moreover
 \[
-Z(\v_j; T) = \bigoplus_{i \,:\, m_i \ge j'} Z(\v_{ij'}; T) :
+Z(\elem{v}_j; T) = \bigoplus_{i \,:\, m_i \ge j'} Z(\elem{v}_{ij'}; T) :
 \]
-the left side is contained in the right, because the right side is a \( T \)-invariant subspace containing \( \v_j \) (@prp-invariant-sum-intersection, @prp-cyclic-subspace-smallest (c)), and the two have the same dimension,
+the left side is contained in the right, because the right side is a \( T \)-invariant subspace containing \( \elem{v}_j \) (@prp-invariant-sum-intersection, @prp-cyclic-subspace-smallest (c)), and the two have the same dimension,
 \[
-\dim Z(\v_j;T) = \deg d_j = \sum_{i} \deg p_i^{e_{ij'}} = \sum_{i} \dim Z(\v_{ij'};T),
+\dim Z(\elem{v}_j;T) = \deg d_j = \sum_{i} \deg p_i^{e_{ij'}} = \sum_{i} \dim Z(\elem{v}_{ij'};T),
 \]
 by @thm-cyclic-subspace-basis (a) and @thm-direct-sum-k-criteria ((a) \( \imp \) (e)); so they are equal (@thm-dim-impl-eq).
 
-*The decomposition.* Each subspace \( Z(\v_{i j_0};T) \), with \( 1 \le j_0 \le m_i \), occurs in exactly one of the sums just displayed, namely the one with \( j = r + 1 - j_0 \); so every pair \( (i, j_0) \) is used exactly once and
+*The decomposition.* Each subspace \( Z(\elem{v}_{i j_0};T) \), with \( 1 \le j_0 \le m_i \), occurs in exactly one of the sums just displayed, namely the one with \( j = r + 1 - j_0 \); so every pair \( (i, j_0) \) is used exactly once and
 \[
-\sum_{j=1}^{r} Z(\v_j; T) = \sum_{i,j} Z(\v_{ij}; T) = V ,
+\sum_{j=1}^{r} Z(\elem{v}_j; T) = \sum_{i,j} Z(\elem{v}_{ij}; T) = V ,
 \]
-and \( \sum_j \dim Z(\v_j;T) = \sum_{i,j}\dim Z(\v_{ij};T) = \dim V \). By @thm-direct-sum-k-criteria ((e) \( \imp \) (a)) the sum over \( j \) is direct, and it equals \( V \).
+and \( \sum_j \dim Z(\elem{v}_j;T) = \sum_{i,j}\dim Z(\elem{v}_{ij};T) = \dim V \). By @thm-direct-sum-k-criteria ((e) \( \imp \) (a)) the sum over \( j \) is direct, and it equals \( V \).
 
-(c) Each \( Z(\v_j;T) \) is \( T \)-invariant and non-zero, so choose a basis \( \cB_j \) of \( Z(\v_j;T) \) for each \( j \) and let \( \cB \) be \( \cB_1, \dots, \cB_r \) written one after another. By @thm-direct-sum-invariant-block-diagonal, \( \cB \) is a basis of \( V \) and \( \mtx{T}{\cB}{\cB} = \mtx{T|_{Z(\v_1;T)}}{\cB_1}{\cB_1} \oplus \dots \oplus \mtx{T|_{Z(\v_r;T)}}{\cB_r}{\cB_r} \). Then \( x\I - \mtx{T}{\cB}{\cB} \) is block diagonal with the blocks \( x\I - \mtx{T|_{Z(\v_j;T)}}{\cB_j}{\cB_j} \), so @thm-det-block-triangular, applied \( r - 1 \) times, gives
+(c) Each \( Z(\elem{v}_j;T) \) is \( T \)-invariant and non-zero, so choose a basis \( \cB_j \) of \( Z(\elem{v}_j;T) \) for each \( j \) and let \( \cB \) be \( \cB_1, \dots, \cB_r \) written one after another. By @thm-direct-sum-invariant-block-diagonal, \( \cB \) is a basis of \( V \) and \( \mtx{T}{\cB}{\cB} = \mtx{T|_{Z(\elem{v}_1;T)}}{\cB_1}{\cB_1} \oplus \dots \oplus \mtx{T|_{Z(\elem{v}_r;T)}}{\cB_r}{\cB_r} \). Then \( x\I - \mtx{T}{\cB}{\cB} \) is block diagonal with the blocks \( x\I - \mtx{T|_{Z(\elem{v}_j;T)}}{\cB_j}{\cB_j} \), so @thm-det-block-triangular, applied \( r - 1 \) times, gives
 \[
-p_T = \det\big(x\I - \mtx{T}{\cB}{\cB}\big) = \prod_{j=1}^{r} p_{T|_{Z(\v_j;T)}}
+p_T = \det\big(x\I - \mtx{T}{\cB}{\cB}\big) = \prod_{j=1}^{r} p_{T|_{Z(\elem{v}_j;T)}}
 \]
-(@def-charpoly-operator). By @thm-cyclic-subspace-basis (c), \( p_{T|_{Z(\v_j;T)}} = m_{T,\v_j} = d_j \). Hence \( p_T = d_1\cdots d_r \), and comparing degrees gives \( \sum_j \deg d_j = \deg p_T = \dim V \) (@thm-charpoly-coefficients).
+(@def-charpoly-operator). By @thm-cyclic-subspace-basis (c), \( p_{T|_{Z(\elem{v}_j;T)}} = m_{T,\elem{v}_j} = d_j \). Hence \( p_T = d_1\cdots d_r \), and comparing degrees gives \( \sum_j \deg d_j = \deg p_T = \dim V \) (@thm-charpoly-coefficients).
 
-(d) Step 2 already produced the finer decomposition \( V = \bigoplus_{i,j} Z(\v_{ij};T) \), with \( m_{T,\v_{ij}} = p_i^{e_{ij}} \) a prime power. By the definition of \( d_j \) in Step 3, the exponent of \( p_i \) in \( d_j \) is \( e_{i,r+1-j} \) when \( m_i \ge r + 1 - j \) and \( 0 \) otherwise, and each pair \( (i,j) \) with \( 1 \le j \le m_i \) is used exactly once. So the prime powers occurring in \( d_1, \dots, d_r \) are exactly the polynomials \( p_i^{e_{ij}} \), with the same repetitions.
+(d) Step 2 already produced the finer decomposition \( V = \bigoplus_{i,j} Z(\elem{v}_{ij};T) \), with \( m_{T,\elem{v}_{ij}} = p_i^{e_{ij}} \) a prime power. By the definition of \( d_j \) in Step 3, the exponent of \( p_i \) in \( d_j \) is \( e_{i,r+1-j} \) when \( m_i \ge r + 1 - j \) and \( 0 \) otherwise, and each pair \( (i,j) \) with \( 1 \le j \le m_i \) is used exactly once. So the prime powers occurring in \( d_1, \dots, d_r \) are exactly the polynomials \( p_i^{e_{ij}} \), with the same repetitions.
 :::
 
 The polynomials in the chain, and the prime powers they are built from, are the data we are after — but first we must know that they do not depend on the decomposition we happened to construct. The count that settles this is the count of Section 2 in disguise: there the chain lengths were read off from the ranks of the powers of \( N \), and here the exponents are read off from the dimensions of the kernels of the powers of \( p(T) \). Write \( v_p(f) \) for the exponent of a monic irreducible \( p \) in the factorization of a non-zero \( f \in F[x] \), so that \( v_p(f) \ge 1 \) exactly when \( p \mid f \).
@@ -176,9 +176,9 @@ The polynomials in the chain, and the prime powers they are built from, are the 
 ::: {#prp-elementary-divisors-from-kernels}
 [Counting the Exponents]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \), let \( T \in \Lin{V} \), and suppose
+Let \( V \ne \{\elem{0}\} \) be finite-dimensional over \( F \), let \( T \in \Lin{V} \), and suppose
 \[
-V = Z(\u_1; T) \oplus \dots \oplus Z(\u_N; T), \qquad m_{T,\u_i} = g_i ,
+V = Z(\elem{u}_1; T) \oplus \dots \oplus Z(\elem{u}_N; T), \qquad m_{T,\elem{u}_i} = g_i ,
 \]
 with every \( g_i \) monic and non-constant. Then for every monic irreducible \( p \in F[x] \):
 
@@ -193,33 +193,33 @@ with every \( g_i \) monic and non-constant. Then for every monic irreducible \(
 :::
 
 ::: {.idea}
-Kernels respect the decomposition, so we may work inside one piece. There a vector is \( h(T)\u \), and it is killed by \( p(T)^k \) exactly when \( g \mid p^kh \), which after canceling the common factor \( \gcd(g, p^k) \) says that \( h \) is a multiple of \( g/\gcd(g,p^k) \). The surviving vectors are therefore a cyclic subspace again, generated by that multiple of \( \u \), and its annihilator is \( \gcd(g, p^k) = p^{\min(k, v_p(g))} \). Summing over the pieces and taking differences in \( k \) then counts exponents.
+Kernels respect the decomposition, so we may work inside one piece. There a vector is \( h(T)\elem{u} \), and it is killed by \( p(T)^k \) exactly when \( g \mid p^kh \), which after canceling the common factor \( \gcd(g, p^k) \) says that \( h \) is a multiple of \( g/\gcd(g,p^k) \). The surviving vectors are therefore a cyclic subspace again, generated by that multiple of \( \elem{u} \), and its annihilator is \( \gcd(g, p^k) = p^{\min(k, v_p(g))} \). Summing over the pieces and taking differences in \( k \) then counts exponents.
 :::
 
 ::: {.proof}
-(a) Write \( Z_i = Z(\u_i;T) \) and \( S = p(T)^k \). Each \( Z_i \) is \( T \)-invariant, hence \( S \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)). If \( \v = \v_1 + \dots + \v_N \) with \( \v_i \in Z_i \), then \( S\v = S\v_1 + \dots + S\v_N \) with \( S\v_i \in Z_i \), so \( S\v = \0 \) if and only if every \( S\v_i = \0 \), by the uniqueness of the splitting (@thm-direct-sum-k-criteria). Therefore
+(a) Write \( Z_i = Z(\elem{u}_i;T) \) and \( S = p(T)^k \). Each \( Z_i \) is \( T \)-invariant, hence \( S \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)). If \( \elem{v} = \elem{v}_1 + \dots + \elem{v}_N \) with \( \elem{v}_i \in Z_i \), then \( S\elem{v} = S\elem{v}_1 + \dots + S\elem{v}_N \) with \( S\elem{v}_i \in Z_i \), so \( S\elem{v} = \elem{0} \) if and only if every \( S\elem{v}_i = \elem{0} \), by the uniqueness of the splitting (@thm-direct-sum-k-criteria). Therefore
 \[
 \ker S = (\ker S \cap Z_1) \oplus \dots \oplus (\ker S \cap Z_N),
 \]
-and it suffices to compute each \( \dim(\ker S \cap Z_i) \). Fix \( i \) and write \( \u = \u_i \), \( g = g_i \), \( Z = Z_i \). Put
+and it suffices to compute each \( \dim(\ker S \cap Z_i) \). Fix \( i \) and write \( \elem{u} = \elem{u}_i \), \( g = g_i \), \( Z = Z_i \). Put
 \[
 c = \gcd(g, p^{k}) = p^{\min(k,\, v_p(g))} \qquad\text{and}\qquad t = g/c ,
 \]
 the formula for \( c \) holding because a monic common divisor of \( g \) and \( p^k \) is a power of \( p \) (@lem-monic-divisors) dividing both, and \( p^{s} \mid g \) exactly when \( s \le v_p(g) \) (@thm-unique-factorization-polynomials).
 
-Every element of \( Z \) is \( h(T)\u \) for some \( h \in F[x] \) (@prp-cyclic-subspace-smallest (a)), and
+Every element of \( Z \) is \( h(T)\elem{u} \) for some \( h \in F[x] \) (@prp-cyclic-subspace-smallest (a)), and
 \[
-p(T)^{k}h(T)\u = \0 \eqv g \mid p^{k}h \eqv t \mid h ,
+p(T)^{k}h(T)\elem{u} = \elem{0} \eqv g \mid p^{k}h \eqv t \mid h ,
 \]
 where the second equivalence holds because \( g = ct \) and \( p^k = c\,(p^k/c) \) with \( \gcd(t, p^k/c) = 1 \): from \( ct \mid c(p^k/c)h \) we get \( t \mid (p^k/c)h \), hence \( t \mid h \) (@thm-coprime-divides-product), and conversely \( t \mid h \) gives \( g = ct \mid c\,h \mid p^{k}h \) since \( c \mid p^k \). So
 \[
-\ker S \cap Z = \{\, h(T)\u : t \mid h \,\} = \{\, s(T)\big(t(T)\u\big) : s \in F[x] \,\} = Z\big(t(T)\u;\, T\big) .
+\ker S \cap Z = \{\, h(T)\elem{u} : t \mid h \,\} = \{\, s(T)\big(t(T)\elem{u}\big) : s \in F[x] \,\} = Z\big(t(T)\elem{u};\, T\big) .
 \]
-Its generator has annihilator \( c \): for \( s \in F[x] \), \( s(T)t(T)\u = \0 \) if and only if \( g \mid st \), that is, \( c \mid s \), because \( g = ct \). Taking \( s = 1 \) shows that \( t(T)\u \ne \0 \) unless \( c = 1 \), so @thm-cyclic-subspace-basis (a) applies whenever \( c \ne 1 \) and gives
+Its generator has annihilator \( c \): for \( s \in F[x] \), \( s(T)t(T)\elem{u} = \elem{0} \) if and only if \( g \mid st \), that is, \( c \mid s \), because \( g = ct \). Taking \( s = 1 \) shows that \( t(T)\elem{u} \ne \elem{0} \) unless \( c = 1 \), so @thm-cyclic-subspace-basis (a) applies whenever \( c \ne 1 \) and gives
 \[
 \dim(\ker S \cap Z_i) = \deg c = \min\big(k, v_p(g_i)\big)\deg p ,
 \]
-where for \( c = 1 \) the cyclic subspace is \( \{\0\} \) of dimension \( 0 \), in agreement. Adding over \( i \) gives (a).
+where for \( c = 1 \) the cyclic subspace is \( \{\elem{0}\} \) of dimension \( 0 \), in agreement. Adding over \( i \) gives (a).
 
 (b) Subtract the values of (a) at \( k \) and \( k-1 \). Each term \( \min(k, v_p(g_i)) - \min(k-1, v_p(g_i)) \) equals \( 1 \) if \( v_p(g_i) \ge k \) and \( 0 \) otherwise, so the difference is \( \deg p \) times the number of indices \( i \) with \( v_p(g_i) \ge k \). The left-hand side is defined from \( T \), \( p \) and \( k \) alone.
 :::
@@ -227,11 +227,11 @@ where for \( c = 1 \) the cyclic subspace is \( \{\0\} \) of dimension \( 0 \), 
 ::: {#cor-invariant-factors-unique}
 [Uniqueness of the Chain and of the Prime Powers]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \) and \( T \in \Lin{V} \).
+Let \( V \ne \{\elem{0}\} \) be finite-dimensional over \( F \) and \( T \in \Lin{V} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Any two decompositions as in @thm-cyclic-decomposition give the **same** ordered list \( d_1 \mid \dots \mid d_r \).
-2. Any decomposition \( V = Z(\u_1;T) \oplus \dots \oplus Z(\u_N;T) \) whose annihilators \( m_{T,\u_i} \) are powers of monic irreducibles gives the same list of annihilators, up to order, namely the prime powers occurring in \( d_1, \dots, d_r \).
+2. Any decomposition \( V = Z(\elem{u}_1;T) \oplus \dots \oplus Z(\elem{u}_N;T) \) whose annihilators \( m_{T,\elem{u}_i} \) are powers of monic irreducibles gives the same list of annihilators, up to order, namely the prime powers occurring in \( d_1, \dots, d_r \).
 3. Explicitly, writing
    \[
    c_p(k) = \frac{\dim\ker p(T)^{k} - \dim\ker p(T)^{k-1}}{\deg p} \qquad (p \text{ monic irreducible},\ k \ge 1),
@@ -249,7 +249,7 @@ Divisibility puts the zeros first: in the list \( v_p(d_1) \le \dots \le v_p(d_r
 :::
 
 ::: {.proof}
-(a) and (c). Let \( V = \bigoplus_{j=1}^{r} Z(\v_j;T) \) be such a decomposition, with annihilators \( d_1 \mid \dots \mid d_r \), all monic and non-constant. Fix a monic irreducible \( p \). By @prp-elementary-divisors-from-kernels (b), applied to this decomposition,
+(a) and (c). Let \( V = \bigoplus_{j=1}^{r} Z(\elem{v}_j;T) \) be such a decomposition, with annihilators \( d_1 \mid \dots \mid d_r \), all monic and non-constant. Fix a monic irreducible \( p \). By @prp-elementary-divisors-from-kernels (b), applied to this decomposition,
 \[
 c_p(k) = \#\{\, j : v_p(d_j) \ge k \,\} \qquad (k \ge 1) ,
 \]
@@ -263,7 +263,7 @@ v_p(d_j) = \#\{\, k \ge 1 : c_p(k) \ge r + 1 - j \,\} ,
 \]
 a finite number, since \( c_p(k) = 0 \) for \( k > \deg m_T \). This proves (c). Finally each \( d_j \) is monic with determined exponents \( v_p(d_j) \) for every \( p \), so \( d_j \) is determined (@thm-unique-factorization-polynomials), which proves (a).
 
-(b) Let \( V = \bigoplus_{i} Z(\u_i;T) \) with \( m_{T,\u_i} = q_i^{f_i} \), \( q_i \) monic irreducible and \( f_i \ge 1 \). For a monic irreducible \( p \) we have \( v_p(q_i^{f_i}) = f_i \) if \( q_i = p \) and \( 0 \) otherwise. Applying @prp-elementary-divisors-from-kernels (b) to this decomposition and to the one in (a) gives, for every \( p \) and every \( k \ge 1 \),
+(b) Let \( V = \bigoplus_{i} Z(\elem{u}_i;T) \) with \( m_{T,\elem{u}_i} = q_i^{f_i} \), \( q_i \) monic irreducible and \( f_i \ge 1 \). For a monic irreducible \( p \) we have \( v_p(q_i^{f_i}) = f_i \) if \( q_i = p \) and \( 0 \) otherwise. Applying @prp-elementary-divisors-from-kernels (b) to this decomposition and to the one in (a) gives, for every \( p \) and every \( k \ge 1 \),
 \[
 \#\{\, i : q_i = p,\ f_i \ge k \,\} = c_p(k) = \#\{\, j : v_p(d_j) \ge k \,\} .
 \]
@@ -273,7 +273,7 @@ Hence, for each \( p \), the exponents \( f_i \) with \( q_i = p \) and the posi
 ::: {#def-invariant-factors}
 [Invariant Factors, Elementary Divisors]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \) and \( T \in \Lin{V} \). The **invariant factors** of \( T \) are the monic non-constant polynomials
+Let \( V \ne \{\elem{0}\} \) be finite-dimensional over \( F \) and \( T \in \Lin{V} \). The **invariant factors** of \( T \) are the monic non-constant polynomials
 \[
 d_1 \mid d_2 \mid \dots \mid d_r
 \]
@@ -305,7 +305,7 @@ Everything is now assembled. Writing the matrix down is @thm-cyclic-subspace-bas
 ::: {#thm-rational-canonical-form}
 [Rational Canonical Form]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over **any** field \( F \), and let \( T \in \Lin{V} \) have invariant factors \( d_1 \mid d_2 \mid \dots \mid d_r \). Then there is a basis \( \cB \) of \( V \) with
+Let \( V \ne \{\elem{0}\} \) be a finite-dimensional vector space over **any** field \( F \), and let \( T \in \Lin{V} \) have invariant factors \( d_1 \mid d_2 \mid \dots \mid d_r \). Then there is a basis \( \cB \) of \( V \) with
 \[
 \mtx{T}{\cB}{\cB} = \C(d_1) \oplus \C(d_2) \oplus \dots \oplus \C(d_r) ,
 \]
@@ -313,9 +313,9 @@ and this matrix is determined by \( T \). It is called the **rational canonical 
 :::
 
 ::: {.proof}
-By @thm-cyclic-decomposition, \( V = Z(\v_1;T) \oplus \dots \oplus Z(\v_r;T) \) with \( m_{T,\v_j} = d_j \). Each piece is \( T \)-invariant and non-zero, and by @thm-cyclic-subspace-basis (a), (b) the list \( \cB_j = (\v_j, T\v_j, \dots, T^{\deg d_j - 1}\v_j) \) is a basis of \( Z(\v_j;T) \) in which the matrix of the restriction is \( \C(d_j) \). Let \( \cB \) be \( \cB_1, \dots, \cB_r \) written one after another; by @thm-direct-sum-invariant-block-diagonal, \( \cB \) is a basis of \( V \) and \( \mtx{T}{\cB}{\cB} = \C(d_1) \oplus \dots \oplus \C(d_r) \). The blocks are determined by \( T \), since the \( d_j \) are (@cor-invariant-factors-unique (a)).
+By @thm-cyclic-decomposition, \( V = Z(\elem{v}_1;T) \oplus \dots \oplus Z(\elem{v}_r;T) \) with \( m_{T,\elem{v}_j} = d_j \). Each piece is \( T \)-invariant and non-zero, and by @thm-cyclic-subspace-basis (a), (b) the list \( \cB_j = (\elem{v}_j, T\elem{v}_j, \dots, T^{\deg d_j - 1}\elem{v}_j) \) is a basis of \( Z(\elem{v}_j;T) \) in which the matrix of the restriction is \( \C(d_j) \). Let \( \cB \) be \( \cB_1, \dots, \cB_r \) written one after another; by @thm-direct-sum-invariant-block-diagonal, \( \cB \) is a basis of \( V \) and \( \mtx{T}{\cB}{\cB} = \C(d_1) \oplus \dots \oplus \C(d_r) \). The blocks are determined by \( T \), since the \( d_j \) are (@cor-invariant-factors-unique (a)).
 
-For a matrix \( \A \in M_n(F) \), apply this to \( T_{\A} \) and use @thm-similar-iff-same-operator. For the uniqueness in the matrix form, suppose \( \A \sim \C(f_1) \oplus \dots \oplus \C(f_s) \) with \( f_1 \mid \dots \mid f_s \) monic and non-constant. By @thm-similar-iff-same-operator there is a basis \( \cC \) of \( F^n \) with \( \mtx{T_{\A}}{\cC}{\cC} = \C(f_1) \oplus \dots \oplus \C(f_s) \). Let \( \cC_j \) be the segment of \( \cC \) belonging to the \( j \)-th block and let \( U_j \) be its span; then \( F^n = U_1 \oplus \dots \oplus U_s \) with each \( U_j \) invariant and \( \mtx{T_{\A}|_{U_j}}{\cC_j}{\cC_j} = \C(f_j) \) (@thm-direct-sum-invariant-block-diagonal). By @thm-companion-char-min, @thm-minimal-polynomial-similarity and @def-charpoly-operator, \( m_{T_{\A}|_{U_j}} = p_{T_{\A}|_{U_j}} = f_j \), so \( T_{\A}|_{U_j} \) is cyclic (@thm-cyclic-iff-min-equals-char) and \( U_j = Z(\u_j; T_{\A}) \) for some \( \u_j \) with \( m_{T_{\A},\u_j} = f_j \) (@thm-cyclic-subspace-basis (c)). This is a decomposition as in @thm-cyclic-decomposition, so \( (f_1, \dots, f_s) = (d_1, \dots, d_r) \) by @cor-invariant-factors-unique (a). Hence the matrix is the rational canonical form of \( \A \).
+For a matrix \( \A \in M_n(F) \), apply this to \( T_{\A} \) and use @thm-similar-iff-same-operator. For the uniqueness in the matrix form, suppose \( \A \sim \C(f_1) \oplus \dots \oplus \C(f_s) \) with \( f_1 \mid \dots \mid f_s \) monic and non-constant. By @thm-similar-iff-same-operator there is a basis \( \cC \) of \( F^n \) with \( \mtx{T_{\A}}{\cC}{\cC} = \C(f_1) \oplus \dots \oplus \C(f_s) \). Let \( \cC_j \) be the segment of \( \cC \) belonging to the \( j \)-th block and let \( U_j \) be its span; then \( F^n = U_1 \oplus \dots \oplus U_s \) with each \( U_j \) invariant and \( \mtx{T_{\A}|_{U_j}}{\cC_j}{\cC_j} = \C(f_j) \) (@thm-direct-sum-invariant-block-diagonal). By @thm-companion-char-min, @thm-minimal-polynomial-similarity and @def-charpoly-operator, \( m_{T_{\A}|_{U_j}} = p_{T_{\A}|_{U_j}} = f_j \), so \( T_{\A}|_{U_j} \) is cyclic (@thm-cyclic-iff-min-equals-char) and \( U_j = Z(\cvec{u}_j; T_{\A}) \) for some \( \cvec{u}_j \) with \( m_{T_{\A},\cvec{u}_j} = f_j \) (@thm-cyclic-subspace-basis (c)). This is a decomposition as in @thm-cyclic-decomposition, so \( (f_1, \dots, f_s) = (d_1, \dots, d_r) \) by @cor-invariant-factors-unique (a). Hence the matrix is the rational canonical form of \( \A \).
 :::
 
 This pays off the promise made in Section 3: **there is a canonical form over every field.** No hypothesis on \( F \) was used, and none is needed. The form is canonical in the strong sense: the blocks come in a prescribed order, dictated by divisibility, so two operators have the *same* form, not merely similar forms.
@@ -356,7 +356,7 @@ Cutting the pieces as finely as possible gives a second form, usually with more 
 ::: {#thm-elementary-divisor-form}
 [Elementary Divisor Form]
 
-Let \( V \ne \{\0\} \) be finite-dimensional over \( F \), let \( T \in \Lin{V} \), and let \( q_1, \dots, q_N \) be the elementary divisors of \( T \). Then there is a basis \( \cB \) of \( V \) with
+Let \( V \ne \{\elem{0}\} \) be finite-dimensional over \( F \), let \( T \in \Lin{V} \), and let \( q_1, \dots, q_N \) be the elementary divisors of \( T \). Then there is a basis \( \cB \) of \( V \) with
 \[
 \mtx{T}{\cB}{\cB} = \C(q_1) \oplus \C(q_2) \oplus \dots \oplus \C(q_N) ,
 \]
@@ -364,7 +364,7 @@ and the blocks are determined by \( T \) up to their order.
 :::
 
 ::: {.proof}
-By @thm-cyclic-decomposition (d) there is a decomposition \( V = \bigoplus_{i,j} Z(\v_{ij}; T) \) into cyclic subspaces whose annihilators are prime powers, and by @cor-invariant-factors-unique (b) those annihilators are exactly the elementary divisors \( q_1, \dots, q_N \) of \( T \), up to order. Take the basis of @thm-cyclic-subspace-basis (a) in each piece and concatenate; @thm-cyclic-subspace-basis (b) and @thm-direct-sum-invariant-block-diagonal give the displayed matrix. The list of blocks depends on \( T \) alone, again by @cor-invariant-factors-unique (b).
+By @thm-cyclic-decomposition (d) there is a decomposition \( V = \bigoplus_{i,j} Z(\elem{v}_{ij}; T) \) into cyclic subspaces whose annihilators are prime powers, and by @cor-invariant-factors-unique (b) those annihilators are exactly the elementary divisors \( q_1, \dots, q_N \) of \( T \), up to order. Take the basis of @thm-cyclic-subspace-basis (a) in each piece and concatenate; @thm-cyclic-subspace-basis (b) and @thm-direct-sum-invariant-block-diagonal give the displayed matrix. The list of blocks depends on \( T \) alone, again by @cor-invariant-factors-unique (b).
 :::
 
 When the characteristic polynomial splits, this is the Jordan form in disguise, because a companion block for a power of a linear polynomial is a Jordan block.
@@ -382,7 +382,7 @@ Consequently, if \( p_T \) splits over \( F \), then the elementary divisors of 
 ::: {.proof}
 Put \( \J = \J_k(\lambda) \). Then \( \J - \lambda \I = \J_k(0) \) satisfies \( \J_k(0)^k = 0 \ne \J_k(0)^{k-1} \), so \( (x - \lambda)^k \) annihilates \( \J \) and no smaller power does; by @lem-monic-divisors and @thm-minimal-polynomial-divides, \( m_{\J} = (x-\lambda)^k \). Also \( p_{\J} = (x - \lambda)^k \) (@thm-det-triangular), so \( m_{\J} = p_{\J} \) and \( \J \) is cyclic (@thm-cyclic-iff-min-equals-char). By the last sentence of that theorem, \( \J \) is similar to \( \C(m_{\J}) = \C\big((x-\lambda)^k\big) \).
 
-Now suppose \( p_T \) splits and let \( \cB \) be a Jordan basis, with \( \mtx{T}{\cB}{\cB} = \J_{k_1}(\mu_1) \oplus \dots \oplus \J_{k_m}(\mu_m) \) (@thm-jordan-canonical-form). Each block corresponds to a \( T \)-invariant subspace \( U_l \), spanned by the segment \( \cB_l \) of \( \cB \) belonging to it, with \( V = U_1 \oplus \dots \oplus U_m \) and \( \mtx{T|_{U_l}}{\cB_l}{\cB_l} = \J_{k_l}(\mu_l) \). By the first paragraph, \( m_{T|_{U_l}} = p_{T|_{U_l}} = (x - \mu_l)^{k_l} \), so \( T|_{U_l} \) is cyclic: there is \( \v_l \in U_l \) with \( U_l = Z(\v_l; T) \) and \( m_{T,\v_l} = (x-\mu_l)^{k_l} \) (@thm-cyclic-iff-min-equals-char, @thm-cyclic-subspace-basis (c)). Since \( x - \mu_l \) is irreducible, being of degree \( 1 \), this exhibits \( V \) as a direct sum of cyclic subspaces with prime-power annihilators, so by @cor-invariant-factors-unique (b) the elementary divisors of \( T \) are exactly the polynomials \( (x - \mu_l)^{k_l} \). Replacing each Jordan block by the similar companion block, or conversely, therefore turns one form into the other.
+Now suppose \( p_T \) splits and let \( \cB \) be a Jordan basis, with \( \mtx{T}{\cB}{\cB} = \J_{k_1}(\mu_1) \oplus \dots \oplus \J_{k_m}(\mu_m) \) (@thm-jordan-canonical-form). Each block corresponds to a \( T \)-invariant subspace \( U_l \), spanned by the segment \( \cB_l \) of \( \cB \) belonging to it, with \( V = U_1 \oplus \dots \oplus U_m \) and \( \mtx{T|_{U_l}}{\cB_l}{\cB_l} = \J_{k_l}(\mu_l) \). By the first paragraph, \( m_{T|_{U_l}} = p_{T|_{U_l}} = (x - \mu_l)^{k_l} \), so \( T|_{U_l} \) is cyclic: there is \( \elem{v}_l \in U_l \) with \( U_l = Z(\elem{v}_l; T) \) and \( m_{T,\elem{v}_l} = (x-\mu_l)^{k_l} \) (@thm-cyclic-iff-min-equals-char, @thm-cyclic-subspace-basis (c)). Since \( x - \mu_l \) is irreducible, being of degree \( 1 \), this exhibits \( V \) as a direct sum of cyclic subspaces with prime-power annihilators, so by @cor-invariant-factors-unique (b) the elementary divisors of \( T \) are exactly the polynomials \( (x - \mu_l)^{k_l} \). Replacing each Jordan block by the similar companion block, or conversely, therefore turns one form into the other.
 :::
 
 ::: {.remark}
@@ -493,15 +493,15 @@ Find the invariant factors of \( \A \), its rational canonical form (@thm-ration
 ::: {.solution}
 *The characteristic polynomial.* In \( 2 \times 2 \) blocks, \( \A = \begin{pmatrix} \R & \I_2 \\ 0 & \R \end{pmatrix} \) with \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), so \( x\I - \A \) is block upper triangular and \( p_{\A} = (\det(x\I_2 - \R))^2 = (x^2+1)^2 \) (@thm-det-block-triangular), as stated.
 
-*The minimal polynomial.* By @thm-minimal-polynomial-divides and @lem-monic-divisors, \( m_{\A} \) is \( x^2+1 \) or \( (x^2+1)^2 \). Compute \( \A^2 \): its columns are \( \A \) applied to the columns of \( \A \). With \( \c_1, \dots, \c_4 \) the columns of \( \A \),
+*The minimal polynomial.* By @thm-minimal-polynomial-divides and @lem-monic-divisors, \( m_{\A} \) is \( x^2+1 \) or \( (x^2+1)^2 \). Compute \( \A^2 \): its columns are \( \A \) applied to the columns of \( \A \). With \( \cvec{c}_1, \dots, \cvec{c}_4 \) the columns of \( \A \),
 \[
-\A\c_1 = \A(0,1,0,0) = (-1,0,0,0), \qquad \A\c_2 = \A(-1,0,0,0) = (0,-1,0,0),
+\A\cvec{c}_1 = \A(0,1,0,0) = (-1,0,0,0), \qquad \A\cvec{c}_2 = \A(-1,0,0,0) = (0,-1,0,0),
 \]
 \[
 \begin{aligned}
-\A\c_3 = \A(1,0,0,1)
+\A\cvec{c}_3 = \A(1,0,0,1)
   &= (0,1,0,0) + (0,1,-1,0) = (0,2,-1,0), \\
-\A\c_4 = \A(0,1,-1,0)
+\A\cvec{c}_4 = \A(0,1,-1,0)
   &= (-1,0,0,0) + (-1,0,0,-1) = (-2,0,0,-1).
 \end{aligned}
 \]
@@ -515,11 +515,11 @@ Hence \( m_{\A} = (x^2+1)^2 = p_{\A} \), and \( \A \) is cyclic (@thm-cyclic-iff
 \]
 The elementary divisor form (@thm-elementary-divisor-form) is the same matrix, since \( x^2+1 \) is irreducible over \( \nQ \) and \( d_1 \) is already a prime power.
 
-*A cyclic vector.* By @thm-cyclic-iff-min-equals-char we need \( \v \) with \( m_{\A,\v} = m_{\A} \); since \( \A^2 + \I \ne 0 \), pick \( \v \) with \( (\A^2+\I)\v \ne \0 \). The third column of \( \A^2 + \I \) is non-zero, so \( \v = \e_3 \) works: then \( (\A^2+\I)\v \ne \0 \), so \( m_{\A,\v} \nmid x^2+1 \), and as \( m_{\A,\v} \) divides \( (x^2+1)^2 \) it must equal \( (x^2+1)^2 \) (@lem-monic-divisors). Its chain is
+*A cyclic vector.* By @thm-cyclic-iff-min-equals-char we need \( \cvec{v} \) with \( m_{\A,\cvec{v}} = m_{\A} \); since \( \A^2 + \I \ne 0 \), pick \( \cvec{v} \) with \( (\A^2+\I)\cvec{v} \ne \cvec{0} \). The third column of \( \A^2 + \I \) is non-zero, so \( \cvec{v} = \cvec{e}_3 \) works: then \( (\A^2+\I)\cvec{v} \ne \cvec{0} \), so \( m_{\A,\cvec{v}} \nmid x^2+1 \), and as \( m_{\A,\cvec{v}} \) divides \( (x^2+1)^2 \) it must equal \( (x^2+1)^2 \) (@lem-monic-divisors). Its chain is
 \[
 \begin{aligned}
-\v &= (0,0,1,0), \quad \A\v = (1,0,0,1), \quad \A^2\v = (0,2,-1,0), \\
-\A^3\v &= \A(0,2,-1,0) = (-2,0,0,0) + (-1,0,0,-1) = (-3,0,0,-1) ,
+\cvec{v} &= (0,0,1,0), \quad \A\cvec{v} = (1,0,0,1), \quad \A^2\cvec{v} = (0,2,-1,0), \\
+\A^3\cvec{v} &= \A(0,2,-1,0) = (-2,0,0,0) + (-1,0,0,-1) = (-3,0,0,-1) ,
 \end{aligned}
 \]
 reading columns of \( \A \) as before. Hence
@@ -536,13 +536,13 @@ reading columns of \( \A \) as before. Hence
 \]
 the second determinant vanishing because it has a zero row, and the first being \( 2\det\begin{pmatrix} 1 & -3 \\ 1 & -1 \end{pmatrix} = 2 \cdot 2 = 4 \) by expansion along its second row.
 
-*The check.* The identity \( \A \P = \P\,\C(d_1) \) reads column by column as \( \A\v = \A\v \), \( \A(\A\v) = \A^2\v \), \( \A(\A^2\v) = \A^3\v \) — true by construction — and
+*The check.* The identity \( \A \P = \P\,\C(d_1) \) reads column by column as \( \A\cvec{v} = \A\cvec{v} \), \( \A(\A\cvec{v}) = \A^2\cvec{v} \), \( \A(\A^2\cvec{v}) = \A^3\cvec{v} \) — true by construction — and
 \[
-\A(\A^3\v) = -\v - 2\A^2\v ,
+\A(\A^3\cvec{v}) = -\cvec{v} - 2\A^2\cvec{v} ,
 \]
-which is the annihilator relation \( \A^4 + 2\A^2 + \I = 0 \) applied to \( \v \). Verifying it directly: \( \A(-3,0,0,-1) = -3(0,1,0,0) - (0,1,-1,0) = (0,-4,1,0) \), while
+which is the annihilator relation \( \A^4 + 2\A^2 + \I = 0 \) applied to \( \cvec{v} \). Verifying it directly: \( \A(-3,0,0,-1) = -3(0,1,0,0) - (0,1,-1,0) = (0,-4,1,0) \), while
 \[
--\v - 2\A^2\v = -(0,0,1,0) - 2(0,2,-1,0) = (0, -4, 2 - 1, 0) = (0,-4,1,0) . \checkmark
+-\cvec{v} - 2\A^2\cvec{v} = -(0,0,1,0) - 2(0,2,-1,0) = (0, -4, 2 - 1, 0) = (0,-4,1,0) . \checkmark
 \]
 :::
 
@@ -564,7 +564,7 @@ which is the annihilator relation \( \A^4 + 2\A^2 + \I = 0 \) applied to \( \v \
 ::::
 
 ::: {.solution}
-(a) For \( V \ne \{\0\} \) finite-dimensional and \( T \in \Lin{V} \), there are \( \v_1, \dots, \v_r \) with \( V = Z(\v_1;T) \oplus \dots \oplus Z(\v_r;T) \) and \( m_{T,\v_j} = d_j \), where \( d_1 \mid d_2 \mid \dots \mid d_r \) are monic and non-constant, \( d_r = m_T \) and \( d_1\cdots d_r = p_T \) (@thm-cyclic-decomposition).
+(a) For \( V \ne \{\elem{0}\} \) finite-dimensional and \( T \in \Lin{V} \), there are \( \elem{v}_1, \dots, \elem{v}_r \) with \( V = Z(\elem{v}_1;T) \oplus \dots \oplus Z(\elem{v}_r;T) \) and \( m_{T,\elem{v}_j} = d_j \), where \( d_1 \mid d_2 \mid \dots \mid d_r \) are monic and non-constant, \( d_r = m_T \) and \( d_1\cdots d_r = p_T \) (@thm-cyclic-decomposition).
 
 (b) The invariant factors are the polynomials \( d_1 \mid \dots \mid d_r \) of that theorem; the elementary divisors are the prime powers occurring in their factorizations, listed with repetition (@def-invariant-factors). Both are determined by \( T \) (@cor-invariant-factors-unique).
 
@@ -574,7 +574,7 @@ which is the annihilator relation \( \A^4 + 2\A^2 + \I = 0 \) applied to \( \v \
 
 (e) Elementary divisors are powers of \( x - 3 \) with largest exponent \( 2 \) and exponents summing to \( 5 \): so \( (x-3)^2, (x-3)^2, x-3 \). The exponents, in decreasing order, are \( 2, 2, 1 \); numbering the columns backwards gives \( d_3 = (x-3)^2 = m_T \), \( d_2 = (x-3)^2 \) and \( d_1 = x - 3 \).
 
-(f) True. \( r = 1 \) means \( V = Z(\v_1;T) \), that is, \( \v_1 \) is a cyclic vector; conversely if \( \v \) is cyclic, then \( d_1 = m_{T,\v} = m_T = p_T \) is the only invariant factor, by @thm-cyclic-iff-min-equals-char and the uniqueness in @cor-invariant-factors-unique.
+(f) True. \( r = 1 \) means \( V = Z(\elem{v}_1;T) \), that is, \( \elem{v}_1 \) is a cyclic vector; conversely if \( \elem{v} \) is cyclic, then \( d_1 = m_{T,\elem{v}} = m_T = p_T \) is the only invariant factor, by @thm-cyclic-iff-min-equals-char and the uniqueness in @cor-invariant-factors-unique.
 :::
 
 ### B. Practice
@@ -628,7 +628,7 @@ For each matrix, find \( p_{\A} \), \( m_{\A} \), the invariant factors, the rat
 ::::
 
 ::: {.solution}
-(a) Reading the columns, \( \A_1\e_1 = \e_3 \), \( \A_1\e_3 = \e_2 \) and \( \A_1\e_2 = \e_1 \), so \( \A_1^3 = \I \) and the polynomial \( x^3 - 1 \) annihilates \( \A_1 \). Also \( \A_1^2\e_1 = \A_1\e_3 = \e_2 \), so \( (\e_1, \A_1\e_1, \A_1^2\e_1) = (\e_1, \e_3, \e_2) \) is a basis of \( \nQ^3 \) and \( \e_1 \) is a cyclic vector. Hence \( \deg m_{\A_1} = 3 \) (@thm-cyclic-iff-min-equals-char), and since \( m_{\A_1} \) is monic of degree \( 3 \) dividing \( x^3 - 1 \), we get \( m_{\A_1} = p_{\A_1} = x^3 - 1 \). The single invariant factor is \( d_1 = x^3 - 1 \), and the rational canonical form is
+(a) Reading the columns, \( \A_1\cvec{e}_1 = \cvec{e}_3 \), \( \A_1\cvec{e}_3 = \cvec{e}_2 \) and \( \A_1\cvec{e}_2 = \cvec{e}_1 \), so \( \A_1^3 = \I \) and the polynomial \( x^3 - 1 \) annihilates \( \A_1 \). Also \( \A_1^2\cvec{e}_1 = \A_1\cvec{e}_3 = \cvec{e}_2 \), so \( (\cvec{e}_1, \A_1\cvec{e}_1, \A_1^2\cvec{e}_1) = (\cvec{e}_1, \cvec{e}_3, \cvec{e}_2) \) is a basis of \( \nQ^3 \) and \( \cvec{e}_1 \) is a cyclic vector. Hence \( \deg m_{\A_1} = 3 \) (@thm-cyclic-iff-min-equals-char), and since \( m_{\A_1} \) is monic of degree \( 3 \) dividing \( x^3 - 1 \), we get \( m_{\A_1} = p_{\A_1} = x^3 - 1 \). The single invariant factor is \( d_1 = x^3 - 1 \), and the rational canonical form is
 \[
 \C(x^3-1) = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} .
 \]
