@@ -128,9 +128,9 @@ Let \( \A \in M_n(\nC) \), let \( \mu = \max\{\operatorname{Re}\lambda : \lambda
 \[
 \norm{e^{t\A}} \le C\,e^{\nu t} \qquad \text{for every } t \ge 0 .
 \]
-In particular, if \( \A \) is **stable** then \( \nu \) may be taken negative, and every solution of \( \x' = \A\x \) satisfies
+In particular, if \( \A \) is **stable** then \( \nu \) may be taken negative, and every solution of \( \cvec{x}' = \A\cvec{x} \) satisfies
 \[
-\norm{\x(t)} \le C e^{\nu t}\norm{\x(0)} \xrightarrow[t \to \infty]{} 0 .
+\norm{\cvec{x}(t)} \le C e^{\nu t}\norm{\cvec{x}(0)} \xrightarrow[t \to \infty]{} 0 .
 \]
 :::
 
@@ -162,7 +162,7 @@ C = C_0\,e^{\norm{\A} + \lvert\nu\rvert} \ge 1
 \]
 works for every \( t \ge 0 \).
 
-For the last statement, suppose \( \A \) is stable, so \( \mu < 0 \), and choose \( \nu \in (\mu, 0) \). By @thm-linear-ode-solution the unique solution with the given initial value is \( \x(t) = e^{t\A}\x(0) \), so \( \norm{\x(t)} \le \norm{e^{t\A}}\norm{\x(0)} \le Ce^{\nu t}\norm{\x(0)} \) by @thm-operator-norm-properties (a). Since \( \nu < 0 \), \( e^{\nu t} \to 0 \) as \( t \to \infty \) — this is fact (A5) of Chapter 10 §09 with \( j = 0 \), quoted there and quoted again here — so \( \norm{\x(t)} \to 0 \), and by @cor-entrywise-convergence-is-the-convergence the vectors \( \x(t) \) tend to \( \0 \). This proves the theorem.
+For the last statement, suppose \( \A \) is stable, so \( \mu < 0 \), and choose \( \nu \in (\mu, 0) \). By @thm-linear-ode-solution the unique solution with the given initial value is \( \cvec{x}(t) = e^{t\A}\cvec{x}(0) \), so \( \norm{\cvec{x}(t)} \le \norm{e^{t\A}}\norm{\cvec{x}(0)} \le Ce^{\nu t}\norm{\cvec{x}(0)} \) by @thm-operator-norm-properties (a). Since \( \nu < 0 \), \( e^{\nu t} \to 0 \) as \( t \to \infty \) — this is fact (A5) of Chapter 10 §09 with \( j = 0 \), quoted there and quoted again here — so \( \norm{\cvec{x}(t)} \to 0 \), and by @cor-entrywise-convergence-is-the-convergence the vectors \( \cvec{x}(t) \) tend to \( \cvec{0} \). This proves the theorem.
 :::
 
 ::: {#exm-decay-with-a-transient}
@@ -190,9 +190,9 @@ The rate \( e^{-t/2} \) is honest and the constant pays for the hump.
 :::
 
 ::: {.remark}
-**What this settles from Chapter 12 §10, and what it does not.** That section introduced the Lyapunov equation \( \A\X + \X\A^{*} = -\Q \) and the word *stable* (@def-lyapunov-equation). It then stated, without proof, that a stable \( \A \) and a positive definite \( \Q \) produce a positive definite solution \( \X \), and conversely; it assigned the positivity half to Chapter 13, and assigned to this chapter "the consequence for differential equations — that a stable \( \A \) makes every solution of \( \dot{\x} = \A\x \) decay, with \( \x^{*}\X\x \) as the quantity that measures the decay".
+**What this settles from Chapter 12 §10, and what it does not.** That section introduced the Lyapunov equation \( \A\X + \X\A^{*} = -\Q \) and the word *stable* (@def-lyapunov-equation). It then stated, without proof, that a stable \( \A \) and a positive definite \( \Q \) produce a positive definite solution \( \X \), and conversely; it assigned the positivity half to Chapter 13, and assigned to this chapter "the consequence for differential equations — that a stable \( \A \) makes every solution of \( \dot{\cvec{x}} = \A\cvec{x} \) decay, with \( \cvec{x}^{*}\X\cvec{x} \) as the quantity that measures the decay".
 
-@thm-exponential-decay delivers the decay, with a rate, and does so without the Lyapunov equation at all. What it does not deliver is the existence of a positive definite \( \X \) for a stable \( \A \): that statement is not proved anywhere in this book, and nothing here depends on it. What can be said cheaply is the other half of the connection: **any** positive definite \( \X \) satisfying \( \A^{*}\X + \X\A = -\Q \) with \( \Q \succ 0 \) does measure the decay, in the sense that \( \x^{*}\X\x \) is strictly decreasing along every non-zero solution of \( \x' = \A\x \). That is @exr-matrix-exponential-and-calculus-c3, and it is three lines once the product rule below is available. Note the transpose: the equation the decay computation wants is @def-lyapunov-equation for the pair \( (\A^{*}, \Q) \), and \( \A \) is stable if and only if \( \A^{*} \) is, since the eigenvalues of \( \A^{*} \) are the conjugates of those of \( \A \).
+@thm-exponential-decay delivers the decay, with a rate, and does so without the Lyapunov equation at all. What it does not deliver is the existence of a positive definite \( \X \) for a stable \( \A \): that statement is not proved anywhere in this book, and nothing here depends on it. What can be said cheaply is the other half of the connection: **any** positive definite \( \X \) satisfying \( \A^{*}\X + \X\A = -\Q \) with \( \Q \succ 0 \) does measure the decay, in the sense that \( \cvec{x}^{*}\X\cvec{x} \) is strictly decreasing along every non-zero solution of \( \cvec{x}' = \A\cvec{x} \). That is @exr-matrix-exponential-and-calculus-c3, and it is three lines once the product rule below is available. Note the transpose: the equation the decay computation wants is @def-lyapunov-equation for the pair \( (\A^{*}, \Q) \), and \( \A \) is stable if and only if \( \A^{*} \) is, since the eigenvalues of \( \A^{*} \) are the conjugates of those of \( \A \).
 :::
 
 ## Differentiating a matrix-valued function
@@ -299,11 +299,11 @@ If moreover \( \A(t_0) \) is invertible, this equals \( \det\A(t_0)\,\tr\bigl(\A
 :::
 
 ::: {.idea}
-Use the Leibniz formula, which writes \( \det \) as a sum of \( n! \) products of \( n \) entries, one from each column. The product rule differentiates each such product into \( n \) terms, the \( j \)-th of which has column \( j \) differentiated and the rest untouched. Collecting by \( j \) gives \( n \) determinants, the \( j \)-th being \( \A \) with its \( j \)-th column replaced by \( \a_j' \). Expanding that determinant along column \( j \) (@thm-laplace-expansion) produces \( \sum_i a_{ij}'C_{ij} \), and summing over \( j \) gives a double sum which is precisely a trace against the adjugate.
+Use the Leibniz formula, which writes \( \det \) as a sum of \( n! \) products of \( n \) entries, one from each column. The product rule differentiates each such product into \( n \) terms, the \( j \)-th of which has column \( j \) differentiated and the rest untouched. Collecting by \( j \) gives \( n \) determinants, the \( j \)-th being \( \A \) with its \( j \)-th column replaced by \( \cvec{a}_j' \). Expanding that determinant along column \( j \) (@thm-laplace-expansion) produces \( \sum_i a_{ij}'C_{ij} \), and summing over \( j \) gives a double sum which is precisely a trace against the adjugate.
 :::
 
 ::: {.proof}
-For \( n = 1 \) the statement reads \( \frac{d}{dt}\big|_{t_0}a_{11}(t) = a_{11}'(t_0) \), since \( \adj\A = (1) \) by @def-adjugate, so assume \( n \ge 2 \); that is what lets us speak of cofactors. Write \( \A(t) = (a_{ij}(t)) \) with columns \( \a_1(t), \dots, \a_n(t) \), and write \( C_{ij} \) for the cofactors of \( \A(t_0) \) (@def-minor-cofactor). By @thm-leibniz-formula-alternating,
+For \( n = 1 \) the statement reads \( \frac{d}{dt}\big|_{t_0}a_{11}(t) = a_{11}'(t_0) \), since \( \adj\A = (1) \) by @def-adjugate, so assume \( n \ge 2 \); that is what lets us speak of cofactors. Write \( \A(t) = (a_{ij}(t)) \) with columns \( \cvec{a}_1(t), \dots, \cvec{a}_n(t) \), and write \( C_{ij} \) for the cofactors of \( \A(t_0) \) (@def-minor-cofactor). By @thm-leibniz-formula-alternating,
 \[
 \det\A(t) = \sum_{\sigma \in S_n}\sgn(\sigma)\,a_{\sigma(1)1}(t)\cdots a_{\sigma(n)n}(t) ,
 \]
@@ -312,7 +312,7 @@ a finite sum of products of \( n \) functions each differentiable at \( t_0 \). 
 \frac{d}{dt}\Big|_{t_0}\det\A
 = \sum_{j=1}^{n}\ \sum_{\sigma \in S_n}\sgn(\sigma)\,a_{\sigma(j)j}'(t_0)\prod_{l \ne j}a_{\sigma(l)l}(t_0) ,
 \]
-where the outer sum collects, for each \( j \), the terms in which the \( j \)-th factor was the one differentiated. By @thm-leibniz-formula-alternating read backwards, the inner sum is the determinant of the matrix \( \A_j \) obtained from \( \A(t_0) \) by replacing its \( j \)-th column with \( \a_j'(t_0) \). Expanding \( \det\A_j \) along that column with @thm-laplace-expansion (a), and using that the cofactors of column \( j \) do not involve column \( j \) and are therefore the cofactors \( C_{ij} \) of \( \A(t_0) \) itself,
+where the outer sum collects, for each \( j \), the terms in which the \( j \)-th factor was the one differentiated. By @thm-leibniz-formula-alternating read backwards, the inner sum is the determinant of the matrix \( \A_j \) obtained from \( \A(t_0) \) by replacing its \( j \)-th column with \( \cvec{a}_j'(t_0) \). Expanding \( \det\A_j \) along that column with @thm-laplace-expansion (a), and using that the cofactors of column \( j \) do not involve column \( j \) and are therefore the cofactors \( C_{ij} \) of \( \A(t_0) \) itself,
 \[
 \det \A_j = \sum_{i=1}^{n}a_{ij}'(t_0)\,C_{ij} .
 \]
@@ -546,24 +546,24 @@ Let \( \A, \X, \Q \in M_n(\nC) \) with \( \X \) and \( \Q \) positive definite (
 \[
 \A^{*}\X + \X\A = -\Q .
 \]
-Let \( \x \colon \nR \to \nC^{n} \) be differentiable with \( \x' = \A\x \), and put \( V(t) = \x(t)^{*}\X\x(t) \).
+Let \( \cvec{x} \colon \nR \to \nC^{n} \) be differentiable with \( \cvec{x}' = \A\cvec{x} \), and put \( V(t) = \cvec{x}(t)^{*}\X\cvec{x}(t) \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( V \) is real-valued and differentiable, with \( V'(t) = \x(t)^{*}(\A^{*}\X + \X\A)\x(t) \).
-2. Deduce that if \( \x(0) \ne \0 \), then \( V \) is strictly decreasing.
+1. Prove that \( V \) is real-valued and differentiable, with \( V'(t) = \cvec{x}(t)^{*}(\A^{*}\X + \X\A)\cvec{x}(t) \).
+2. Deduce that if \( \cvec{x}(0) \ne \cvec{0} \), then \( V \) is strictly decreasing.
 3. Explain how this relates to the Lyapunov equation of @def-lyapunov-equation, whose unknown sits between \( \A \) and \( \A^{*} \) the other way round.
 :::
 
-*Hint for (a): \( \x^{*} \) is a \( 1 \times n \) matrix-valued function, and \( \conj{f}' = \conj{f'} \) for a differentiable \( f \colon \nR \to \nC \).*
+*Hint for (a): \( \cvec{x}^{*} \) is a \( 1 \times n \) matrix-valued function, and \( \conj{f}' = \conj{f'} \) for a differentiable \( f \colon \nR \to \nC \).*
 ::::
 
 ::: {.solution}
-(a) \( V(t) \) is a \( 1 \times 1 \) matrix, and \( V(t)^{*} = \x^{*}\X^{*}\x = \x^{*}\X\x = V(t) \) since \( \X \) is Hermitian, so \( V(t) \) is real. Each entry of \( t \mapsto \x(t)^{*} \) is the conjugate of an entry of \( \x \), hence differentiable with \( (\x^{*})' = (\x')^{*} = (\A\x)^{*} = \x^{*}\A^{*} \). By @lem-matrix-product-rule, applied twice to the product \( \x^{*}\cdot\X\cdot\x \) and using \( \X' = 0 \),
+(a) \( V(t) \) is a \( 1 \times 1 \) matrix, and \( V(t)^{*} = \cvec{x}^{*}\X^{*}\cvec{x} = \cvec{x}^{*}\X\cvec{x} = V(t) \) since \( \X \) is Hermitian, so \( V(t) \) is real. Each entry of \( t \mapsto \cvec{x}(t)^{*} \) is the conjugate of an entry of \( \cvec{x} \), hence differentiable with \( (\cvec{x}^{*})' = (\cvec{x}')^{*} = (\A\cvec{x})^{*} = \cvec{x}^{*}\A^{*} \). By @lem-matrix-product-rule, applied twice to the product \( \cvec{x}^{*}\cdot\X\cdot\cvec{x} \) and using \( \X' = 0 \),
 \[
-V'(t) = \x^{*}\A^{*}\X\x + \x^{*}\X\A\x = \x^{*}(\A^{*}\X + \X\A)\x .
+V'(t) = \cvec{x}^{*}\A^{*}\X\cvec{x} + \cvec{x}^{*}\X\A\cvec{x} = \cvec{x}^{*}(\A^{*}\X + \X\A)\cvec{x} .
 \]
 
-(b) By hypothesis \( V'(t) = -\x(t)^{*}\Q\x(t) \). If \( \x(t_1) = \0 \) for some \( t_1 \), then by @thm-linear-ode-solution \( \x(t) = e^{t\A}\x(0) \) for every \( t \), and \( e^{t_1\A} \) is invertible by @thm-exponential-properties (c), so \( \x(0) = \0 \), contradicting the hypothesis. So \( \x(t) \ne \0 \) for every \( t \), and \( \Q \succ 0 \) gives \( \x(t)^{*}\Q\x(t) > 0 \), hence \( V'(t) < 0 \) for every \( t \). A differentiable real function with everywhere negative derivative is strictly decreasing; that last step is the mean value theorem, one more fact of one-variable calculus quoted here and not proved.
+(b) By hypothesis \( V'(t) = -\cvec{x}(t)^{*}\Q\cvec{x}(t) \). If \( \cvec{x}(t_1) = \cvec{0} \) for some \( t_1 \), then by @thm-linear-ode-solution \( \cvec{x}(t) = e^{t\A}\cvec{x}(0) \) for every \( t \), and \( e^{t_1\A} \) is invertible by @thm-exponential-properties (c), so \( \cvec{x}(0) = \cvec{0} \), contradicting the hypothesis. So \( \cvec{x}(t) \ne \cvec{0} \) for every \( t \), and \( \Q \succ 0 \) gives \( \cvec{x}(t)^{*}\Q\cvec{x}(t) > 0 \), hence \( V'(t) < 0 \) for every \( t \). A differentiable real function with everywhere negative derivative is strictly decreasing; that last step is the mean value theorem, one more fact of one-variable calculus quoted here and not proved.
 
 (c) @def-lyapunov-equation writes the equation as \( \A\X + \X\A^{*} = -\Q \); the equation used here is that one for the pair \( (\A^{*}, \Q) \). The two are interchanged by replacing \( \A \) with \( \A^{*} \), which changes nothing about stability, since the eigenvalues of \( \A^{*} \) are the complex conjugates of those of \( \A \) and conjugation preserves real parts. So the decay of \( V \) is exactly the statement Chapter 12 §10 pointed forward to, for whichever of the two conventions one adopts — granted a positive definite solution \( \X \), whose existence is not proved in this book.
 :::

@@ -1,6 +1,6 @@
 # Inverting a Perturbation of the Identity
 
-Chapter 10 §10 summed the series \( \I + \A + \A^2 + \dots \) and identified its sum as \( (\I - \A)^{-1} \), under the exact hypothesis that every eigenvalue of \( \A \) has modulus less than \( 1 \). What it could not say is how large that inverse is. This section reruns the argument with a norm in hand. The hypothesis becomes cruder — \( \norm{\A} < 1 \) instead of \( \rho(\A) < 1 \) — and the conclusion becomes quantitative, which is the trade this chapter keeps making. The payoff is immediate: the invertible matrices turn out to form an open set, inversion turns out to be continuous, and a first estimate appears for how far the solution of \( \A\x = \b \) moves when \( \A \) and \( \b \) are disturbed.
+Chapter 10 §10 summed the series \( \I + \A + \A^2 + \dots \) and identified its sum as \( (\I - \A)^{-1} \), under the exact hypothesis that every eigenvalue of \( \A \) has modulus less than \( 1 \). What it could not say is how large that inverse is. This section reruns the argument with a norm in hand. The hypothesis becomes cruder — \( \norm{\A} < 1 \) instead of \( \rho(\A) < 1 \) — and the conclusion becomes quantitative, which is the trade this chapter keeps making. The payoff is immediate: the invertible matrices turn out to form an open set, inversion turns out to be continuous, and a first estimate appears for how far the solution of \( \A\cvec{x} = \cvec{b} \) moves when \( \A \) and \( \cvec{b} \) are disturbed.
 
 **Throughout, \( \norm{\cdot} \) is the operator norm on \( M_n(\nC) \) induced by a norm on \( \nC^{n} \)** (@def-operator-norm), so that \( \norm{\I} = 1 \) and \( \norm{\X\Y} \le \norm{\X}\norm{\Y} \) by @thm-operator-norm-properties (c) and (d). Both properties are used in every proof below, and the first of them is not free: the closing warning shows what happens without it.
 
@@ -108,7 +108,7 @@ we have \( \rho(\A) = 0 \), so Chapter 10's theorem applies and returns \( \sum_
 
 In the other direction, when this section's theorem does apply it says strictly more: a ceiling on the inverse, a rate at which the partial sums approach it, and a floor as well. Chapter 10 could not have stated any of the three, having no way to measure a matrix.
 
-There is a third thing to say, and it dissolves most of the apparent conflict. If \( \rho(\A) < 1 \), then by @thm-norm-close-to-spectral-radius there is a norm \( \norm{\cdot}_t \) with \( \norm{\A}_t \le \rho(\A) + \varepsilon < 1 \), and @thm-neumann-series applies **in that norm**. For the matrix above, taking \( \D = \diag(1, 4) \) and \( \norm{\x}_t = \norm{\D\x}_{\infty} \) gives \( \norm{\A}_t = \norm{\D\A\D^{-1}}_{\infty} = \tfrac12 \), so the bound reads \( \norm{(\I-\A)^{-1}}_t \le 2 \); and indeed \( \D(\I + \A)\D^{-1} = \begin{psmallmatrix} 1 & 1/2 \\ 0 & 1\end{psmallmatrix} \) has \( \infty \)-norm \( \tfrac32 \le 2 \). So the quantitative theorem can always be brought to bear on a matrix Chapter 10 accepts — at the cost of changing the norm, and the bound it then produces is a bound in that new norm, which may be a strange unit of measurement.
+There is a third thing to say, and it dissolves most of the apparent conflict. If \( \rho(\A) < 1 \), then by @thm-norm-close-to-spectral-radius there is a norm \( \norm{\cdot}_t \) with \( \norm{\A}_t \le \rho(\A) + \varepsilon < 1 \), and @thm-neumann-series applies **in that norm**. For the matrix above, taking \( \D = \diag(1, 4) \) and \( \norm{\cvec{x}}_t = \norm{\D\cvec{x}}_{\infty} \) gives \( \norm{\A}_t = \norm{\D\A\D^{-1}}_{\infty} = \tfrac12 \), so the bound reads \( \norm{(\I-\A)^{-1}}_t \le 2 \); and indeed \( \D(\I + \A)\D^{-1} = \begin{psmallmatrix} 1 & 1/2 \\ 0 & 1\end{psmallmatrix} \) has \( \infty \)-norm \( \tfrac32 \le 2 \). So the quantitative theorem can always be brought to bear on a matrix Chapter 10 accepts — at the cost of changing the norm, and the bound it then produces is a bound in that new norm, which may be a strange unit of measurement.
 
 ::: {.check}
 Both theorems need a hypothesis. Which of the two hypotheses, \( \rho(\A) < 1 \) and \( \norm{\A} < 1 \), can be checked by looking at the entries of \( \A \) and doing no linear algebra?
@@ -201,49 +201,49 @@ Chapter 12 §01 proved that every matrix has diagonalizable matrices arbitrarily
 
 ## Perturbing a solve
 
-The question the rest of the chapter circles is this. A linear system \( \A\x = \b \) is solved; the data \( \A \) and \( \b \) were only known approximately; how wrong can \( \x \) be? With @cor-invertible-matrices-open available the answer is three lines, and it already contains the quantity §08 will name.
+The question the rest of the chapter circles is this. A linear system \( \A\cvec{x} = \cvec{b} \) is solved; the data \( \A \) and \( \cvec{b} \) were only known approximately; how wrong can \( \cvec{x} \) be? With @cor-invertible-matrices-open available the answer is three lines, and it already contains the quantity §08 will name.
 
 ::: {#thm-perturbed-inverse-bound}
 [Relative Error in a Perturbed Solve]
 
-Let \( \A \in M_n(\nC) \) be invertible, let \( \b \ne \0 \), and let \( \x \) be the solution of \( \A\x = \b \). Let \( \E \in M_n(\nC) \) and \( \f \in \nC^{n} \) be perturbations with
+Let \( \A \in M_n(\nC) \) be invertible, let \( \cvec{b} \ne \cvec{0} \), and let \( \cvec{x} \) be the solution of \( \A\cvec{x} = \cvec{b} \). Let \( \E \in M_n(\nC) \) and \( \cvec{f} \in \nC^{n} \) be perturbations with
 \[
 r = \norm{\A^{-1}}\norm{\E} < 1 ,
 \]
-and let \( \widetilde{\x} \) be the solution of \( (\A + \E)\widetilde{\x} = \b + \f \), which exists and is unique by @cor-invertible-matrices-open. Then
+and let \( \widetilde{\cvec{x}} \) be the solution of \( (\A + \E)\widetilde{\cvec{x}} = \cvec{b} + \cvec{f} \), which exists and is unique by @cor-invertible-matrices-open. Then
 \[
-\frac{\norm{\widetilde{\x} - \x}}{\norm{\x}}
+\frac{\norm{\widetilde{\cvec{x}} - \cvec{x}}}{\norm{\cvec{x}}}
 \le \frac{\norm{\A}\,\norm{\A^{-1}}}{1 - r}
-\left( \frac{\norm{\E}}{\norm{\A}} + \frac{\norm{\f}}{\norm{\b}} \right) .
+\left( \frac{\norm{\E}}{\norm{\A}} + \frac{\norm{\cvec{f}}}{\norm{\cvec{b}}} \right) .
 \]
 :::
 
 ::: {.idea}
-Subtract the two equations to isolate \( \A(\widetilde{\x} - \x) \); what is left on the other side is \( \f - \E\widetilde{\x} \). Apply \( \A^{-1} \) and take norms. The one awkward term is \( \norm{\widetilde{\x}} \), which is not data; write \( \widetilde{\x} = \x + (\widetilde{\x} - \x) \) and move the resulting copy of \( \norm{\widetilde{\x} - \x} \) to the left, which is where the factor \( 1/(1-r) \) comes from. Finally \( \norm{\b} \le \norm{\A}\norm{\x} \) converts \( 1/\norm{\x} \) into \( \norm{\A}/\norm{\b} \), and the two perturbations appear only through their relative sizes.
+Subtract the two equations to isolate \( \A(\widetilde{\cvec{x}} - \cvec{x}) \); what is left on the other side is \( \cvec{f} - \E\widetilde{\cvec{x}} \). Apply \( \A^{-1} \) and take norms. The one awkward term is \( \norm{\widetilde{\cvec{x}}} \), which is not data; write \( \widetilde{\cvec{x}} = \cvec{x} + (\widetilde{\cvec{x}} - \cvec{x}) \) and move the resulting copy of \( \norm{\widetilde{\cvec{x}} - \cvec{x}} \) to the left, which is where the factor \( 1/(1-r) \) comes from. Finally \( \norm{\cvec{b}} \le \norm{\A}\norm{\cvec{x}} \) converts \( 1/\norm{\cvec{x}} \) into \( \norm{\A}/\norm{\cvec{b}} \), and the two perturbations appear only through their relative sizes.
 :::
 
 ::: {.proof}
-Write \( \d = \widetilde{\x} - \x \). Subtracting \( \A\x = \b \) from \( (\A+\E)\widetilde{\x} = \b + \f \) gives \( \A\widetilde{\x} + \E\widetilde{\x} - \A\x = \f \), that is, \( \A\d = \f - \E\widetilde{\x} \). Since \( \A \) is invertible, \( \d = \A^{-1}(\f - \E\widetilde{\x}) \), and @thm-operator-norm-properties (a) with subadditivity gives
+Write \( \cvec{d} = \widetilde{\cvec{x}} - \cvec{x} \). Subtracting \( \A\cvec{x} = \cvec{b} \) from \( (\A+\E)\widetilde{\cvec{x}} = \cvec{b} + \cvec{f} \) gives \( \A\widetilde{\cvec{x}} + \E\widetilde{\cvec{x}} - \A\cvec{x} = \cvec{f} \), that is, \( \A\cvec{d} = \cvec{f} - \E\widetilde{\cvec{x}} \). Since \( \A \) is invertible, \( \cvec{d} = \A^{-1}(\cvec{f} - \E\widetilde{\cvec{x}}) \), and @thm-operator-norm-properties (a) with subadditivity gives
 \[
-\norm{\d} \le \norm{\A^{-1}}\bigl(\norm{\f} + \norm{\E}\,\norm{\widetilde{\x}}\bigr) .
+\norm{\cvec{d}} \le \norm{\A^{-1}}\bigl(\norm{\cvec{f}} + \norm{\E}\,\norm{\widetilde{\cvec{x}}}\bigr) .
 \]
-Now \( \norm{\widetilde{\x}} \le \norm{\x} + \norm{\d} \), so
+Now \( \norm{\widetilde{\cvec{x}}} \le \norm{\cvec{x}} + \norm{\cvec{d}} \), so
 \[
-\norm{\d} \le \norm{\A^{-1}}\norm{\f} + \norm{\A^{-1}}\norm{\E}\norm{\x} + r\norm{\d} ,
+\norm{\cvec{d}} \le \norm{\A^{-1}}\norm{\cvec{f}} + \norm{\A^{-1}}\norm{\E}\norm{\cvec{x}} + r\norm{\cvec{d}} ,
 \]
-using \( \norm{\A^{-1}}\norm{\E} = r \) on the last term. Since \( r < 1 \) we may subtract \( r\norm{\d} \) and divide by \( 1 - r > 0 \):
+using \( \norm{\A^{-1}}\norm{\E} = r \) on the last term. Since \( r < 1 \) we may subtract \( r\norm{\cvec{d}} \) and divide by \( 1 - r > 0 \):
 \[
-\norm{\d} \le \frac{\norm{\A^{-1}}}{1-r}\bigl(\norm{\f} + \norm{\E}\norm{\x}\bigr) .
+\norm{\cvec{d}} \le \frac{\norm{\A^{-1}}}{1-r}\bigl(\norm{\cvec{f}} + \norm{\E}\norm{\cvec{x}}\bigr) .
 \]
-Divide by \( \norm{\x} \), which is non-zero because \( \b \ne \0 \):
+Divide by \( \norm{\cvec{x}} \), which is non-zero because \( \cvec{b} \ne \cvec{0} \):
 \[
-\frac{\norm{\d}}{\norm{\x}} \le \frac{\norm{\A^{-1}}}{1-r}
-\left( \frac{\norm{\f}}{\norm{\x}} + \norm{\E} \right) .
+\frac{\norm{\cvec{d}}}{\norm{\cvec{x}}} \le \frac{\norm{\A^{-1}}}{1-r}
+\left( \frac{\norm{\cvec{f}}}{\norm{\cvec{x}}} + \norm{\E} \right) .
 \]
-Finally \( \norm{\b} = \norm{\A\x} \le \norm{\A}\norm{\x} \), so \( 1/\norm{\x} \le \norm{\A}/\norm{\b} \). Substituting this in the first term and writing \( \norm{\E} = \norm{\A}\cdot\norm{\E}/\norm{\A} \) in the second gives the stated inequality. This proves the theorem.
+Finally \( \norm{\cvec{b}} = \norm{\A\cvec{x}} \le \norm{\A}\norm{\cvec{x}} \), so \( 1/\norm{\cvec{x}} \le \norm{\A}/\norm{\cvec{b}} \). Substituting this in the first term and writing \( \norm{\E} = \norm{\A}\cdot\norm{\E}/\norm{\A} \) in the second gives the stated inequality. This proves the theorem.
 :::
 
-The shape of the conclusion is the point. On the right, the two perturbations appear only as **relative** sizes, \( \norm{\E}/\norm{\A} \) and \( \norm{\f}/\norm{\b} \); on the left is the relative size of the error. Between them stands one number built from \( \A \) alone,
+The shape of the conclusion is the point. On the right, the two perturbations appear only as **relative** sizes, \( \norm{\E}/\norm{\A} \) and \( \norm{\cvec{f}}/\norm{\cvec{b}} \); on the left is the relative size of the error. Between them stands one number built from \( \A \) alone,
 \[
 \norm{\A}\,\norm{\A^{-1}} ,
 \]
@@ -255,23 +255,23 @@ inflated slightly by \( 1/(1-r) \), which is close to \( 1 \) whenever the pertu
 Let
 \[
 \A = \begin{pmatrix} 2 & 1 \\ 1 & 1\end{pmatrix}, \quad
-\b = \begin{pmatrix} 3 \\ 2\end{pmatrix}, \quad
-\E = \begin{pmatrix} 0 & 0 \\ 0 & 1/10 \end{pmatrix}, \quad \f = \0 .
+\cvec{b} = \begin{pmatrix} 3 \\ 2\end{pmatrix}, \quad
+\E = \begin{pmatrix} 0 & 0 \\ 0 & 1/10 \end{pmatrix}, \quad \cvec{f} = \cvec{0} .
 \]
 Solve both systems in the \( \infty \)-norm, compute the relative error, and compare it with @thm-perturbed-inverse-bound.
 :::
 
 ::: {.solution}
-*The two solutions.* \( \det \A = 1 \), so \( \A^{-1} = \begin{psmallmatrix} 1 & -1 \\ -1 & 2\end{psmallmatrix} \) by @thm-two-by-two-inverse, and \( \x = \A^{-1}\b = (3 - 2,\ -3 + 4) = (1, 1) \). For the perturbed matrix, \( \A + \E = \begin{psmallmatrix} 2 & 1 \\ 1 & 11/10 \end{psmallmatrix} \) has determinant \( \tfrac{22}{10} - 1 = \tfrac65 \), so
+*The two solutions.* \( \det \A = 1 \), so \( \A^{-1} = \begin{psmallmatrix} 1 & -1 \\ -1 & 2\end{psmallmatrix} \) by @thm-two-by-two-inverse, and \( \cvec{x} = \A^{-1}\cvec{b} = (3 - 2,\ -3 + 4) = (1, 1) \). For the perturbed matrix, \( \A + \E = \begin{psmallmatrix} 2 & 1 \\ 1 & 11/10 \end{psmallmatrix} \) has determinant \( \tfrac{22}{10} - 1 = \tfrac65 \), so
 \[
-\widetilde{\x} = \tfrac56\begin{pmatrix} 11/10 & -1 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} 3 \\ 2\end{pmatrix}
+\widetilde{\cvec{x}} = \tfrac56\begin{pmatrix} 11/10 & -1 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} 3 \\ 2\end{pmatrix}
 = \tfrac56\begin{pmatrix} 13/10 \\ 1 \end{pmatrix}
 = \begin{pmatrix} 13/12 \\ 5/6 \end{pmatrix} .
 \]
 
-*The error.* \( \widetilde{\x} - \x = (\tfrac1{12}, -\tfrac16) \), so \( \norm{\widetilde{\x} - \x}_{\infty} = \tfrac16 \) and, since \( \norm{\x}_{\infty} = 1 \), the relative error is \( \tfrac16 \approx 0.167 \).
+*The error.* \( \widetilde{\cvec{x}} - \cvec{x} = (\tfrac1{12}, -\tfrac16) \), so \( \norm{\widetilde{\cvec{x}} - \cvec{x}}_{\infty} = \tfrac16 \) and, since \( \norm{\cvec{x}}_{\infty} = 1 \), the relative error is \( \tfrac16 \approx 0.167 \).
 
-*The bound.* The absolute row sums give \( \norm{\A}_{\infty} = 3 \) and \( \norm{\A^{-1}}_{\infty} = 3 \), so \( \norm{\A}_{\infty}\norm{\A^{-1}}_{\infty} = 9 \). Also \( \norm{\E}_{\infty} = \tfrac1{10} \) and \( r = 3\cdot\tfrac1{10} = \tfrac3{10} < 1 \). With \( \f = \0 \) the bound is
+*The bound.* The absolute row sums give \( \norm{\A}_{\infty} = 3 \) and \( \norm{\A^{-1}}_{\infty} = 3 \), so \( \norm{\A}_{\infty}\norm{\A^{-1}}_{\infty} = 9 \). Also \( \norm{\E}_{\infty} = \tfrac1{10} \) and \( r = 3\cdot\tfrac1{10} = \tfrac3{10} < 1 \). With \( \cvec{f} = \cvec{0} \) the bound is
 \[
 \frac{9}{1 - \tfrac3{10}}\cdot\frac{1/10}{3} = \frac{9}{7/10}\cdot\frac1{30} = \frac37 \approx 0.429 .
 \]
@@ -341,15 +341,15 @@ The absolute row sums are \( 2 \) and \( 2 \), so \( \norm{(\I-\A)^{-1}}_{\infty
 :::: {#exr-neumann-series-b2}
 [B2: A perturbed right-hand side]
 
-Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 2\end{pmatrix} \), \( \b = (4, 3) \) and \( \f = (1/10, 0) \), with \( \E = 0 \). Solve both systems, compute the relative error in the \( \infty \)-norm, and compare with @thm-perturbed-inverse-bound.
+Let \( \A = \begin{pmatrix} 3 & 1 \\ 1 & 2\end{pmatrix} \), \( \cvec{b} = (4, 3) \) and \( \cvec{f} = (1/10, 0) \), with \( \E = 0 \). Solve both systems, compute the relative error in the \( \infty \)-norm, and compare with @thm-perturbed-inverse-bound.
 ::::
 
 ::: {.solution}
-\( \det \A = 5 \), so \( \A^{-1} = \tfrac15\begin{psmallmatrix} 2 & -1 \\ -1 & 3\end{psmallmatrix} \) by @thm-two-by-two-inverse, and \( \x = \A^{-1}\b = \tfrac15(8 - 3, -4 + 9) = (1, 1) \).
+\( \det \A = 5 \), so \( \A^{-1} = \tfrac15\begin{psmallmatrix} 2 & -1 \\ -1 & 3\end{psmallmatrix} \) by @thm-two-by-two-inverse, and \( \cvec{x} = \A^{-1}\cvec{b} = \tfrac15(8 - 3, -4 + 9) = (1, 1) \).
 
-With \( \b + \f = (\tfrac{41}{10}, 3) \) we get \( \widetilde{\x} = \tfrac15(\tfrac{82}{10} - 3, -\tfrac{41}{10} + 9) = (\tfrac{52}{50}, \tfrac{49}{50}) \). Hence \( \widetilde{\x} - \x = (\tfrac{2}{50}, -\tfrac{1}{50}) \) and \( \norm{\widetilde{\x} - \x}_{\infty} = \tfrac1{25} = 0.04 \), a relative error of \( 0.04 \) since \( \norm{\x}_{\infty} = 1 \).
+With \( \cvec{b} + \cvec{f} = (\tfrac{41}{10}, 3) \) we get \( \widetilde{\cvec{x}} = \tfrac15(\tfrac{82}{10} - 3, -\tfrac{41}{10} + 9) = (\tfrac{52}{50}, \tfrac{49}{50}) \). Hence \( \widetilde{\cvec{x}} - \cvec{x} = (\tfrac{2}{50}, -\tfrac{1}{50}) \) and \( \norm{\widetilde{\cvec{x}} - \cvec{x}}_{\infty} = \tfrac1{25} = 0.04 \), a relative error of \( 0.04 \) since \( \norm{\cvec{x}}_{\infty} = 1 \).
 
-For the bound: \( \norm{\A}_{\infty} = 4 \), \( \norm{\A^{-1}}_{\infty} = \tfrac45 \), so \( \norm{\A}_{\infty}\norm{\A^{-1}}_{\infty} = \tfrac{16}{5} \). Here \( \E = 0 \), so \( r = 0 \), and \( \norm{\f}_{\infty}/\norm{\b}_{\infty} = \tfrac{1/10}{4} = \tfrac1{40} \). The bound is \( \tfrac{16}{5}\cdot\tfrac1{40} = \tfrac2{25} = 0.08 \). So \( 0.04 \le 0.08 \), loose by a factor of exactly \( 2 \).
+For the bound: \( \norm{\A}_{\infty} = 4 \), \( \norm{\A^{-1}}_{\infty} = \tfrac45 \), so \( \norm{\A}_{\infty}\norm{\A^{-1}}_{\infty} = \tfrac{16}{5} \). Here \( \E = 0 \), so \( r = 0 \), and \( \norm{\cvec{f}}_{\infty}/\norm{\cvec{b}}_{\infty} = \tfrac{1/10}{4} = \tfrac1{40} \). The bound is \( \tfrac{16}{5}\cdot\tfrac1{40} = \tfrac2{25} = 0.08 \). So \( 0.04 \le 0.08 \), loose by a factor of exactly \( 2 \).
 :::
 
 :::: {#exr-neumann-series-b3}
