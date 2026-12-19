@@ -4,7 +4,7 @@ Once the eigenvalues of \( T \) are known, what can we say about the eigenvalues
 
 ## Eigenvalues of a polynomial in \( T \)
 
-One half of the answer needs no theory. If \( T\v = \lambda\v \) with \( \v \ne \0 \), then \( T^k\v = \lambda^k\v \) for every \( k \), and so \( q(T)\v = q(\lambda)\v \) for every \( q \in F[x] \) (@exr-eigenvalues-and-eigenvectors-b3). So **\( q \) maps eigenvalues of \( T \) to eigenvalues of \( q(T) \)**, over every field and in every dimension.
+One half of the answer needs no theory. If \( T\elem{v} = \lambda\elem{v} \) with \( \elem{v} \ne \elem{0} \), then \( T^k\elem{v} = \lambda^k\elem{v} \) for every \( k \), and so \( q(T)\elem{v} = q(\lambda)\elem{v} \) for every \( q \in F[x] \) (@exr-eigenvalues-and-eigenvectors-b3). So **\( q \) maps eigenvalues of \( T \) to eigenvalues of \( q(T) \)**, over every field and in every dimension.
 
 The other half, that **every** eigenvalue of \( q(T) \) arises this way, can fail. Part (c) of @exr-eigenvalues-and-eigenvectors-b3 already met the rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) on \( \nR^2 \): it has no real eigenvalue, while \( \R^2 = -\I \) has the eigenvalue \( -1 \). The eigenvalues of \( \R \) that would map to \( -1 \), namely \( \pm i \), are missing from \( \nR \). So we expect the full statement to need a characteristic polynomial that splits. With that hypothesis we even get the multiplicities, because a triangular form shows all the eigenvalues at once on its diagonal.
 
@@ -127,11 +127,11 @@ The same holds for \( \A \in M_n(F) \) when \( F \) is a subfield of \( \nC \), 
 :::
 
 ::: {.proof}
-(a) \( \imp \) (b). Let \( \A^{s} = 0 \) with \( s \ge 1 \). If \( \A\v = \lambda\v \) with \( \v \ne \0 \), then \( \A^{s}\v = \lambda^{s}\v \) by induction on \( s \), so \( \lambda^{s}\v = \0 \) and \( \lambda^{s} = 0 \) by @thm-zero-product; hence \( \lambda = 0 \), since a product of non-zero scalars is non-zero (@thm-field-basic-properties (f)). So \( \spec(\A) \subseteq \{0\} \). Conversely \( \A \) is not injective: if it were, its \( s \)-fold composite \( \A^{s} \) would be injective too (@thm-composition-preserves (a)), whereas \( \A^{s} = 0 \) is not injective on \( \nC^{n} \ne \{\0\} \). Hence \( 0 \in \spec(\A) \) by @thm-eigenvalue-characterizations ((b) \( \imp \) (a)), and \( \spec(\A) = \{0\} \).
+(a) \( \imp \) (b). Let \( \A^{s} = 0 \) with \( s \ge 1 \). If \( \A\cvec{v} = \lambda\cvec{v} \) with \( \cvec{v} \ne \cvec{0} \), then \( \A^{s}\cvec{v} = \lambda^{s}\cvec{v} \) by induction on \( s \), so \( \lambda^{s}\cvec{v} = \cvec{0} \) and \( \lambda^{s} = 0 \) by @thm-zero-product; hence \( \lambda = 0 \), since a product of non-zero scalars is non-zero (@thm-field-basic-properties (f)). So \( \spec(\A) \subseteq \{0\} \). Conversely \( \A \) is not injective: if it were, its \( s \)-fold composite \( \A^{s} \) would be injective too (@thm-composition-preserves (a)), whereas \( \A^{s} = 0 \) is not injective on \( \nC^{n} \ne \{\cvec{0}\} \). Hence \( 0 \in \spec(\A) \) by @thm-eigenvalue-characterizations ((b) \( \imp \) (a)), and \( \spec(\A) = \{0\} \).
 
 (b) \( \imp \) (c). By @cor-complex-polynomial-splits, \( p_{\A} = (x - z_1)\cdots(x - z_n) \) with \( z_i \in \nC \). Each \( z_i \) is an eigenvalue (@thm-eigenvalue-characterizations), hence \( 0 \), so \( p_{\A} = x^n \).
 
-(c) \( \imp \) (d). By @cor-complex-triangularizable, \( \A = \P \U \P^{-1} \) with \( \P \) invertible and \( \U \) upper triangular, and by @thm-diagonal-of-triangular-form the diagonal entries of \( \U \) are the roots of \( p_{\A} = x^n \), all \( 0 \). Then \( \U\e_1 = \0 \) and \( \U\e_j \in \Span(\e_1, \dots, \e_{j-1}) \) for \( j \ge 2 \), since column \( j \) of \( \U \) has zeros from row \( j \) down. By induction on \( j \), \( \U^j\e_j = \0 \), hence \( \U^n\e_j = \U^{n-j}\U^j\e_j = \0 \) for every \( j \), and \( \U^n = 0 \). By @prp-similarity-invariants (c), \( \A^n = \P \U^n\P^{-1} = 0 \).
+(c) \( \imp \) (d). By @cor-complex-triangularizable, \( \A = \P \U \P^{-1} \) with \( \P \) invertible and \( \U \) upper triangular, and by @thm-diagonal-of-triangular-form the diagonal entries of \( \U \) are the roots of \( p_{\A} = x^n \), all \( 0 \). Then \( \U\cvec{e}_1 = \cvec{0} \) and \( \U\cvec{e}_j \in \Span(\cvec{e}_1, \dots, \cvec{e}_{j-1}) \) for \( j \ge 2 \), since column \( j \) of \( \U \) has zeros from row \( j \) down. By induction on \( j \), \( \U^j\cvec{e}_j = \cvec{0} \), hence \( \U^n\cvec{e}_j = \U^{n-j}\U^j\cvec{e}_j = \cvec{0} \) for every \( j \), and \( \U^n = 0 \). By @prp-similarity-invariants (c), \( \A^n = \P \U^n\P^{-1} = 0 \).
 
 (d) \( \imp \) (a). Take \( s = n \).
 
@@ -141,7 +141,7 @@ The same holds for \( \A \in M_n(F) \) when \( F \) is a subfield of \( \nC \), 
 \[
 \sum_{j=1}^{r} m_j\,\mu_j^{\,k} = \tr \A^k = 0 .
 \]
-In matrix form, \( \W\m = \0 \), where \( \m = (m_1, \dots, m_r) \in \nC^r \) and \( \W \in M_r(\nC) \) has \( (k, j) \)-entry \( \mu_j^{\,k} = \mu_j^{\,k-1}\mu_j \). Hence \( \W = V(\mu_1, \dots, \mu_r)\tp\,\diag(\mu_1, \dots, \mu_r) \), where \( V(\mu_1, \dots, \mu_r) \) is the Vandermonde matrix with \( (j, k) \)-entry \( \mu_j^{\,k-1} \) (@thm-vandermonde-determinant). The \( \mu_j \) are distinct, so \( V \) is invertible (@cor-vandermonde-nonzero), and so is \( V\tp \), with inverse \( (V^{-1})\tp \) (@thm-transpose-properties). The \( \mu_j \) are non-zero, so \( \diag(\mu_1, \dots, \mu_r) \) is invertible. Therefore \( \W \) is invertible, and \( \m = \W^{-1}\0 = \0 \). But \( m_1 \) is a positive integer, and \( m_1 \ne 0 \) in \( \nC \). This contradiction shows that every \( \lambda_i = 0 \), so \( \spec(\A) = \{0\} \).
+In matrix form, \( \W\cvec{m} = \cvec{0} \), where \( \cvec{m} = (m_1, \dots, m_r) \in \nC^r \) and \( \W \in M_r(\nC) \) has \( (k, j) \)-entry \( \mu_j^{\,k} = \mu_j^{\,k-1}\mu_j \). Hence \( \W = V(\mu_1, \dots, \mu_r)\tp\,\diag(\mu_1, \dots, \mu_r) \), where \( V(\mu_1, \dots, \mu_r) \) is the Vandermonde matrix with \( (j, k) \)-entry \( \mu_j^{\,k-1} \) (@thm-vandermonde-determinant). The \( \mu_j \) are distinct, so \( V \) is invertible (@cor-vandermonde-nonzero), and so is \( V\tp \), with inverse \( (V^{-1})\tp \) (@thm-transpose-properties). The \( \mu_j \) are non-zero, so \( \diag(\mu_1, \dots, \mu_r) \) is invertible. Therefore \( \W \) is invertible, and \( \cvec{m} = \W^{-1}\cvec{0} = \cvec{0} \). But \( m_1 \) is a positive integer, and \( m_1 \ne 0 \) in \( \nC \). This contradiction shows that every \( \lambda_i = 0 \), so \( \spec(\A) = \{0\} \).
 
 For a subfield \( F \subseteq \nC \), regard \( \A \) as a complex matrix. Its powers, their traces, its characteristic polynomial and the condition \( \A^s = 0 \) are computed by the same arithmetic in \( F \) and in \( \nC \), so (a), (c), (d) and (e) mean the same thing over \( F \) and over \( \nC \), and the equivalences carry over.
 :::
@@ -206,22 +206,22 @@ A scalar is an eigenvalue exactly when its algebraic multiplicity is positive (@
 
 This pays off the promise of @exr-characteristic-polynomial-b3: \( p_{\A \B} = p_{\B \A} \) for **all** square \( \A \) and \( \B \), invertible or not. Comparing coefficients (@thm-charpoly-coefficients) recovers \( \tr(\A \B) = \tr(\B \A) \) and \( \det(\A \B) = \det(\B \A) \) once more.
 
-The eigenvectors travel between the two products as well, and by hand. If \( \A \B\w = \lambda\w \) with \( \lambda \ne 0 \), then
+The eigenvectors travel between the two products as well, and by hand. If \( \A \B\cvec{w} = \lambda\cvec{w} \) with \( \lambda \ne 0 \), then
 \[
-\B \A(\B\w) = \B(\A \B\w) = \lambda\,\B\w ,
+\B \A(\B\cvec{w}) = \B(\A \B\cvec{w}) = \lambda\,\B\cvec{w} ,
 \]
-and \( \B\w \ne \0 \), since \( \A(\B\w) = \lambda\w \ne \0 \). So \( \B\w \) is an eigenvector of \( \B \A \) for the same \( \lambda \): multiplying an eigenvector of \( \A \B \) by \( \B \) produces one of \( \B \A \). For \( \lambda = 0 \) the recipe can fail, because \( \B\w \) may be \( \0 \) — which is the warning below in another guise.
+and \( \B\cvec{w} \ne \cvec{0} \), since \( \A(\B\cvec{w}) = \lambda\cvec{w} \ne \cvec{0} \). So \( \B\cvec{w} \) is an eigenvector of \( \B \A \) for the same \( \lambda \): multiplying an eigenvector of \( \A \B \) by \( \B \) produces one of \( \B \A \). For \( \lambda = 0 \) the recipe can fail, because \( \B\cvec{w} \) may be \( \cvec{0} \) — which is the warning below in another guise.
 
-**A rank-one example.** Let \( \u, \v \in F^n \) with \( n \ge 2 \). Take \( \A = \u \in M_{n \times 1}(F) \) and \( \B = \v\tp \in M_{1 \times n}(F) \). Then \( \A \B = \u\v\tp \) is \( n \times n \), and \( \B \A = \v\tp\u \) is the \( 1 \times 1 \) matrix whose entry is the number \( c = \v\tp\u \), so \( p_{\B \A} = x - c \). Applying the theorem with its \( m \) equal to our \( n \), and its \( n \) equal to \( 1 \), gives \( x\,p_{\u\v\tp} = x^n(x - c) \), and canceling \( x \),
+**A rank-one example.** Let \( \cvec{u}, \cvec{v} \in F^n \) with \( n \ge 2 \). Take \( \A = \cvec{u} \in M_{n \times 1}(F) \) and \( \B = \cvec{v}\tp \in M_{1 \times n}(F) \). Then \( \A \B = \cvec{u}\cvec{v}\tp \) is \( n \times n \), and \( \B \A = \cvec{v}\tp\cvec{u} \) is the \( 1 \times 1 \) matrix whose entry is the number \( c = \cvec{v}\tp\cvec{u} \), so \( p_{\B \A} = x - c \). Applying the theorem with its \( m \) equal to our \( n \), and its \( n \) equal to \( 1 \), gives \( x\,p_{\cvec{u}\cvec{v}\tp} = x^n(x - c) \), and canceling \( x \),
 \[
-p_{\u\v\tp}(x) = x^{n-1}\,(x - \v\tp\u).
+p_{\cvec{u}\cvec{v}\tp}(x) = x^{n-1}\,(x - \cvec{v}\tp\cvec{u}).
 \]
-For instance, the all-ones matrix \( \1\1\tp \in M_n(\nR) \), with \( \1 = (1, \dots, 1) \), has \( p = x^{n-1}(x - n) \): eigenvalue \( 0 \) with multiplicity \( n - 1 \), and eigenvalue \( n \). Evaluating at \( -1 \) recovers @thm-matrix-determinant-lemma:
+For instance, the all-ones matrix \( \cvec{1}\cvec{1}\tp \in M_n(\nR) \), with \( \cvec{1} = (1, \dots, 1) \), has \( p = x^{n-1}(x - n) \): eigenvalue \( 0 \) with multiplicity \( n - 1 \), and eigenvalue \( n \). Evaluating at \( -1 \) recovers @thm-matrix-determinant-lemma:
 \[
 \begin{aligned}
-\det(\I + \u\v\tp)
-  &= (-1)^n\det(-\I - \u\v\tp) = (-1)^n\,p_{\u\v\tp}(-1) \\
-  &= (-1)^n(-1)^{n-1}(-1 - \v\tp\u) = 1 + \v\tp\u .
+\det(\I + \cvec{u}\cvec{v}\tp)
+  &= (-1)^n\det(-\I - \cvec{u}\cvec{v}\tp) = (-1)^n\,p_{\cvec{u}\cvec{v}\tp}(-1) \\
+  &= (-1)^n(-1)^{n-1}(-1 - \cvec{v}\tp\cvec{u}) = 1 + \cvec{v}\tp\cvec{u} .
 \end{aligned}
 \]
 
@@ -239,23 +239,23 @@ By @thm-ab-ba-eigenvalues with \( m = 2 \), \( n = 5 \), \( x^5p_{\A \B} = x^2p_
 
 ## Left eigenvectors
 
-An eigenvector multiplies \( \A \) from the right: \( \A\v = \lambda\v \). Row vectors can multiply from the left, and in applications, especially Markov chains, the row version is often the one with a meaning.
+An eigenvector multiplies \( \A \) from the right: \( \A\cvec{v} = \lambda\cvec{v} \). Row vectors can multiply from the left, and in applications, especially Markov chains, the row version is often the one with a meaning.
 
 *A left eigenvector is a row that \( \A \) only stretches when it acts from the right of the row.*
 
 ::: {#def-left-eigenvector}
 [Left Eigenvector]
 
-Let \( \A \in M_n(F) \) and \( \lambda \in F \). A **left eigenvector** of \( \A \) for \( \lambda \) is a **non-zero** \( \y \in F^n \) with
+Let \( \A \in M_n(F) \) and \( \lambda \in F \). A **left eigenvector** of \( \A \) for \( \lambda \) is a **non-zero** \( \cvec{y} \in F^n \) with
 \[
-\y\tp \A = \lambda\,\y\tp .
+\cvec{y}\tp \A = \lambda\,\cvec{y}\tp .
 \]
 To distinguish them, the eigenvectors of @def-eigenvalue are also called **right eigenvectors**.
 :::
 
-In words: \( \y\tp \) is a \( 1 \times n \) row, \( \y\tp \A \) is again a row, and we ask that it be a multiple of \( \y\tp \). For example, \( \A = \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix} \) and \( \y = (1, 1) \) give \( \y\tp \A = \begin{pmatrix} 4 & 4 \end{pmatrix} = 4\y\tp \), so \( (1, 1) \) is a left eigenvector for \( 4 \), whereas the right eigenvectors for \( 4 \) are the multiples of \( (2, 3) \) (@exm-eigenvalues-2x2). For a diagonal matrix, \( \e_i \) is both a left and a right eigenvector for the \( i \)-th diagonal entry. And \( \y = \0 \) always satisfies the equation, which is why it is excluded, exactly as for right eigenvectors.
+In words: \( \cvec{y}\tp \) is a \( 1 \times n \) row, \( \cvec{y}\tp \A \) is again a row, and we ask that it be a multiple of \( \cvec{y}\tp \). For example, \( \A = \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix} \) and \( \cvec{y} = (1, 1) \) give \( \cvec{y}\tp \A = \begin{pmatrix} 4 & 4 \end{pmatrix} = 4\cvec{y}\tp \), so \( (1, 1) \) is a left eigenvector for \( 4 \), whereas the right eigenvectors for \( 4 \) are the multiples of \( (2, 3) \) (@exm-eigenvalues-2x2). For a diagonal matrix, \( \cvec{e}_i \) is both a left and a right eigenvector for the \( i \)-th diagonal entry. And \( \cvec{y} = \cvec{0} \) always satisfies the equation, which is why it is excluded, exactly as for right eigenvectors.
 
-**Non-example by minimal change.** For the same \( \A \), change \( \y = (1, 1) \) to \( \y = (1, -1) \). Then \( \y\tp \A = \begin{pmatrix} 1 - 3 & 2 - 2 \end{pmatrix} = \begin{pmatrix} -2 & 0 \end{pmatrix} \), which is not a multiple of \( \begin{pmatrix} 1 & -1 \end{pmatrix} \): the row is non-zero, but the defining equation \( \y\tp \A = \lambda\y\tp \) has no solution \( \lambda \). Note that \( (1, -1) \) **is** a right eigenvector of \( \A \), for \( -1 \); the two notions do not agree.
+**Non-example by minimal change.** For the same \( \A \), change \( \cvec{y} = (1, 1) \) to \( \cvec{y} = (1, -1) \). Then \( \cvec{y}\tp \A = \begin{pmatrix} 1 - 3 & 2 - 2 \end{pmatrix} = \begin{pmatrix} -2 & 0 \end{pmatrix} \), which is not a multiple of \( \begin{pmatrix} 1 & -1 \end{pmatrix} \): the row is non-zero, but the defining equation \( \cvec{y}\tp \A = \lambda\cvec{y}\tp \) has no solution \( \lambda \). Note that \( (1, -1) \) **is** a right eigenvector of \( \A \), for \( -1 \); the two notions do not agree.
 
 Transposing turns the definition into one we know.
 
@@ -265,13 +265,13 @@ Transposing turns the definition into one we know.
 Let \( \A \in M_n(F) \) and \( \lambda \in F \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \y \) is a left eigenvector of \( \A \) for \( \lambda \) if and only if \( \y \) is an eigenvector of \( \A\tp \) for \( \lambda \).
+1. \( \cvec{y} \) is a left eigenvector of \( \A \) for \( \lambda \) if and only if \( \cvec{y} \) is an eigenvector of \( \A\tp \) for \( \lambda \).
 2. \( \A \) has a left eigenvector for \( \lambda \) if and only if \( \lambda \in \spec(\A) \). Moreover \( p_{\A\tp} = p_{\A} \), and \( a_{\A\tp}(\lambda) = a_{\A}(\lambda) \), \( g_{\A\tp}(\lambda) = g_{\A}(\lambda) \).
 :::
 :::
 
 ::: {.proof}
-(a) By @thm-transpose-properties, \( (\y\tp \A)\tp = \A\tp\y \) and \( (\lambda\y\tp)\tp = \lambda\y \). Since transposing twice gives back the original, \( \y\tp \A = \lambda\y\tp \) if and only if \( \A\tp\y = \lambda\y \).
+(a) By @thm-transpose-properties, \( (\cvec{y}\tp \A)\tp = \A\tp\cvec{y} \) and \( (\lambda\cvec{y}\tp)\tp = \lambda\cvec{y} \). Since transposing twice gives back the original, \( \cvec{y}\tp \A = \lambda\cvec{y}\tp \) if and only if \( \A\tp\cvec{y} = \lambda\cvec{y} \).
 
 (b) First, \( p_{\A\tp} = p_{\A} \): by @thm-transpose-properties, \( (x\I - \A)\tp = x\I - \A\tp \), and transposing does not change a determinant (@thm-det-transpose, which holds over the commutative ring \( F[x] \) by the remark after it), so
 \[
@@ -284,20 +284,20 @@ Hence \( a_{\A\tp}(\lambda) = a_{\A}(\lambda) \), and \( \spec(\A\tp) = \spec(\A
 For an operator \( T \) on \( V \), left eigenvectors correspond to eigenvectors of the dual map \( T' \) on \( V^{*} \) (Chapter 5), whose matrix in the dual bases is the transpose (@thm-matrix-of-dual-map): an eigenvector of \( T' \) is a functional \( \varphi \ne 0 \) with \( \varphi \circ T = \lambda\varphi \).
 :::
 
-Left and right eigenvectors for the **same** eigenvalue are usually unrelated, as \( (1, 1) \) and \( (2, 3) \) show. For **different** eigenvalues, though, they are always orthogonal in the sense of the plain product \( \y\tp\v \).
+Left and right eigenvectors for the **same** eigenvalue are usually unrelated, as \( (1, 1) \) and \( (2, 3) \) show. For **different** eigenvalues, though, they are always orthogonal in the sense of the plain product \( \cvec{y}\tp\cvec{v} \).
 
 ::: {#thm-left-right-biorthogonal}
 [Left and Right Eigenvectors Are Biorthogonal]
 
-Let \( \A \in M_n(F) \), let \( \y \) be a left eigenvector of \( \A \) for \( \mu \), and let \( \v \) be a right eigenvector of \( \A \) for \( \lambda \). If \( \lambda \ne \mu \), then \( \y\tp\v = 0 \).
+Let \( \A \in M_n(F) \), let \( \cvec{y} \) be a left eigenvector of \( \A \) for \( \mu \), and let \( \cvec{v} \) be a right eigenvector of \( \A \) for \( \lambda \). If \( \lambda \ne \mu \), then \( \cvec{y}\tp\cvec{v} = 0 \).
 :::
 
 ::: {.proof}
-Compute the \( 1 \times 1 \) matrix \( \y\tp \A\v \) in two ways, using associativity (@thm-matrix-multiplication-properties):
+Compute the \( 1 \times 1 \) matrix \( \cvec{y}\tp \A\cvec{v} \) in two ways, using associativity (@thm-matrix-multiplication-properties):
 \[
-\mu\,\y\tp\v = (\y\tp \A)\v = \y\tp \A\v = \y\tp(\A\v) = \lambda\,\y\tp\v .
+\mu\,\cvec{y}\tp\cvec{v} = (\cvec{y}\tp \A)\cvec{v} = \cvec{y}\tp \A\cvec{v} = \cvec{y}\tp(\A\cvec{v}) = \lambda\,\cvec{y}\tp\cvec{v} .
 \]
-Hence \( (\lambda - \mu)\,\y\tp\v = 0 \). Since \( \lambda - \mu \ne 0 \), this forces \( \y\tp\v = 0 \) (@thm-field-basic-properties).
+Hence \( (\lambda - \mu)\,\cvec{y}\tp\cvec{v} = 0 \). Since \( \lambda - \mu \ne 0 \), this forces \( \cvec{y}\tp\cvec{v} = 0 \) (@thm-field-basic-properties).
 :::
 
 For the example, \( (1, 1) \) is a left eigenvector for \( 4 \) and \( (1, -1) \) a right eigenvector for \( -1 \), and indeed \( 1 - 1 = 0 \).
@@ -307,27 +307,27 @@ For a diagonalizable matrix the left eigenvectors come for free with the diagona
 ::: {#prp-left-right-eigen-expansion}
 [Expansion in Left and Right Eigenvectors]
 
-Let \( \A = \P \D \P^{-1} \) with \( \P \in M_n(F) \) invertible and \( \D = \diag(\lambda_1, \dots, \lambda_n) \). Let \( \v_1, \dots, \v_n \) be the columns of \( \P \), and let \( \y_1\tp, \dots, \y_n\tp \) be the rows of \( \P^{-1} \). Then:
+Let \( \A = \P \D \P^{-1} \) with \( \P \in M_n(F) \) invertible and \( \D = \diag(\lambda_1, \dots, \lambda_n) \). Let \( \cvec{v}_1, \dots, \cvec{v}_n \) be the columns of \( \P \), and let \( \cvec{y}_1\tp, \dots, \cvec{y}_n\tp \) be the rows of \( \P^{-1} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \v_i \) is a right eigenvector and \( \y_i \) a left eigenvector of \( \A \) for \( \lambda_i \);
-2. \( \y_i\tp\v_j = 1 \) if \( i = j \) and \( 0 \) if \( i \ne j \);
+1. \( \cvec{v}_i \) is a right eigenvector and \( \cvec{y}_i \) a left eigenvector of \( \A \) for \( \lambda_i \);
+2. \( \cvec{y}_i\tp\cvec{v}_j = 1 \) if \( i = j \) and \( 0 \) if \( i \ne j \);
 3. for every \( q \in F[x] \),
 \[
-q(\A) = \sum_{i=1}^{n} q(\lambda_i)\,\v_i\y_i\tp, \qquad\text{in particular}\qquad \A^k = \sum_{i=1}^{n} \lambda_i^{\,k}\,\v_i\y_i\tp \quad (k \in \nN).
+q(\A) = \sum_{i=1}^{n} q(\lambda_i)\,\cvec{v}_i\cvec{y}_i\tp, \qquad\text{in particular}\qquad \A^k = \sum_{i=1}^{n} \lambda_i^{\,k}\,\cvec{v}_i\cvec{y}_i\tp \quad (k \in \nN).
 \]
 :::
 :::
 
 ::: {.proof}
-(a) From \( \A \P = \P \D \), column \( i \) reads \( \A\v_i = \lambda_i\v_i \) (Section 4), and \( \v_i \ne \0 \) because \( \P \) is invertible. From \( \P^{-1}\A = \D \P^{-1} \), row \( i \) reads \( \y_i\tp \A = \lambda_i\y_i\tp \) (@thm-three-views-of-product), and \( \y_i \ne \0 \) because \( \P^{-1} \) is invertible.
+(a) From \( \A \P = \P \D \), column \( i \) reads \( \A\cvec{v}_i = \lambda_i\cvec{v}_i \) (Section 4), and \( \cvec{v}_i \ne \cvec{0} \) because \( \P \) is invertible. From \( \P^{-1}\A = \D \P^{-1} \), row \( i \) reads \( \cvec{y}_i\tp \A = \lambda_i\cvec{y}_i\tp \) (@thm-three-views-of-product), and \( \cvec{y}_i \ne \cvec{0} \) because \( \P^{-1} \) is invertible.
 
-(b) The \( (i, j) \)-entry of \( \P^{-1}\P = \I \) is row \( i \) of \( \P^{-1} \) times column \( j \) of \( \P \), that is, \( \y_i\tp\v_j \).
+(b) The \( (i, j) \)-entry of \( \P^{-1}\P = \I \) is row \( i \) of \( \P^{-1} \) times column \( j \) of \( \P \), that is, \( \cvec{y}_i\tp\cvec{v}_j \).
 
-(c) By @thm-powers-diagonalizable, \( q(\A) = \P\,q(\D)\,\P^{-1} \). The columns of \( \P\,q(\D) \) are \( q(\lambda_i)\v_i \), and the rows of \( \P^{-1} \) are \( \y_i\tp \), so @cor-outer-product-expansion gives \( q(\A) = \sum_i q(\lambda_i)\v_i\y_i\tp \). Take \( q = x^k \).
+(c) By @thm-powers-diagonalizable, \( q(\A) = \P\,q(\D)\,\P^{-1} \). The columns of \( \P\,q(\D) \) are \( q(\lambda_i)\cvec{v}_i \), and the rows of \( \P^{-1} \) are \( \cvec{y}_i\tp \), so @cor-outer-product-expansion gives \( q(\A) = \sum_i q(\lambda_i)\cvec{v}_i\cvec{y}_i\tp \). Take \( q = x^k \).
 :::
 
-Part (b) is biorthogonality with a normalization: \( \y_i\tp\v_i = 1 \). Part (c) splits \( \A \) into rank-one pieces \( \v_i\y_i\tp \), one per eigenvalue, and each piece is simply multiplied by \( \lambda_i^k \) when \( \A \) is raised to the power \( k \). In the running example, \( \P = \begin{pmatrix} 2 & 1 \\ 3 & -1 \end{pmatrix} \) and \( \D = \diag(4, -1) \) give \( \P^{-1} = \frac15\begin{pmatrix} 1 & 1 \\ 3 & -2 \end{pmatrix} \), so \( \y_1 = \frac15(1, 1) \) and \( \y_2 = \frac15(3, -2) \), and
+Part (b) is biorthogonality with a normalization: \( \cvec{y}_i\tp\cvec{v}_i = 1 \). Part (c) splits \( \A \) into rank-one pieces \( \cvec{v}_i\cvec{y}_i\tp \), one per eigenvalue, and each piece is simply multiplied by \( \lambda_i^k \) when \( \A \) is raised to the power \( k \). In the running example, \( \P = \begin{pmatrix} 2 & 1 \\ 3 & -1 \end{pmatrix} \) and \( \D = \diag(4, -1) \) give \( \P^{-1} = \frac15\begin{pmatrix} 1 & 1 \\ 3 & -2 \end{pmatrix} \), so \( \cvec{y}_1 = \frac15(1, 1) \) and \( \cvec{y}_2 = \frac15(3, -2) \), and
 \[
 \A^k = \frac{4^k}{5}\begin{pmatrix} 2 & 2 \\ 3 & 3 \end{pmatrix} + \frac{(-1)^k}{5}\begin{pmatrix} 3 & -2 \\ -3 & 2 \end{pmatrix}.
 \]
@@ -359,7 +359,7 @@ For \( k = 1 \) this is \( \frac15\begin{pmatrix} 8 - 3 & 8 + 2 \\ 12 + 3 & 12 -
 
 (d) False. \( \A = \E_{12} \), \( \B = \E_{11} \) give \( \A \B = 0 \) and \( \B \A = \E_{12} \ne 0 \), and the only matrix similar to \( 0 \) is \( 0 \).
 
-(e) A non-zero \( \y \in F^n \) with \( \y\tp \A = \lambda\y\tp \) for some \( \lambda \in F \). Equivalently, \( \y \) is an eigenvector of \( \A\tp \) for \( \lambda \) (@prp-left-eigenvectors-transpose).
+(e) A non-zero \( \cvec{y} \in F^n \) with \( \cvec{y}\tp \A = \lambda\cvec{y}\tp \) for some \( \lambda \in F \). Equivalently, \( \cvec{y} \) is an eigenvector of \( \A\tp \) for \( \lambda \) (@prp-left-eigenvectors-transpose).
 
 (f) True. By @thm-nilpotent-trace-powers with \( n = 3 \), (e) \( \imp \) (d).
 :::
@@ -413,7 +413,7 @@ p_{\B \A} &= (x + 2)\det\begin{pmatrix} x - 1 & -1 \\ -1 & x - 1 \end{pmatrix} \
 \]
 Then \( x^3p_{\A \B} = x^5 - 4x^3 = x^2(x^3 - 4x) = x^2p_{\B \A} \).
 
-(b) The eigenvalues of \( \B \A \) are the roots of \( x(x - 2)(x + 2) \): \( 0, 2, -2 \), matching @thm-ab-ba-eigenvalues (the non-zero ones are those of \( \A \B \)). If \( \A \B\w = \lambda\w \), then \( \B \A(\B\w) = \B(\A \B\w) = \lambda \B\w \), so \( \B\w \) is an eigenvector of \( \B \A \) as long as \( \B\w \ne \0 \). For \( \lambda = 2 \): \( \w = (1, 0) \), \( \B\w = (1, 0, 1) \), and \( \B \A(1, 0, 1) = (2, 0, 2) \). For \( \lambda = -2 \): \( \A \B + 2\I = \begin{pmatrix} 4 & 1 \\ 0 & 0 \end{pmatrix} \) gives \( \w = (1, -4) \), \( \B\w = (1, 4, -3) \), and \( \B \A(1, 4, -3) = (1 - 3, -8, 1 + 8 - 3) = (-2, -8, 6) = -2(1, 4, -3) \).
+(b) The eigenvalues of \( \B \A \) are the roots of \( x(x - 2)(x + 2) \): \( 0, 2, -2 \), matching @thm-ab-ba-eigenvalues (the non-zero ones are those of \( \A \B \)). If \( \A \B\cvec{w} = \lambda\cvec{w} \), then \( \B \A(\B\cvec{w}) = \B(\A \B\cvec{w}) = \lambda \B\cvec{w} \), so \( \B\cvec{w} \) is an eigenvector of \( \B \A \) as long as \( \B\cvec{w} \ne \cvec{0} \). For \( \lambda = 2 \): \( \cvec{w} = (1, 0) \), \( \B\cvec{w} = (1, 0, 1) \), and \( \B \A(1, 0, 1) = (2, 0, 2) \). For \( \lambda = -2 \): \( \A \B + 2\I = \begin{pmatrix} 4 & 1 \\ 0 & 0 \end{pmatrix} \) gives \( \cvec{w} = (1, -4) \), \( \B\cvec{w} = (1, 4, -3) \), and \( \B \A(1, 4, -3) = (1 - 3, -8, 1 + 8 - 3) = (-2, -8, 6) = -2(1, 4, -3) \).
 :::
 
 :::: {#exr-spectral-mapping-b3}
@@ -423,7 +423,7 @@ Let \( \A = \begin{pmatrix} 0 & 1 \\ -6 & 5 \end{pmatrix} \in M_2(\nR) \), whose
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Find a left eigenvector of \( \A \) for each eigenvalue.
-2. Verify @thm-left-right-biorthogonal for these vectors, and rescale the left eigenvectors so that \( \y_i\tp\v_i = 1 \).
+2. Verify @thm-left-right-biorthogonal for these vectors, and rescale the left eigenvectors so that \( \cvec{y}_i\tp\cvec{v}_i = 1 \).
 3. Hence write \( \A^k \) as a combination of two rank-one matrices, and check the formula for \( k = 0 \) and \( k = 1 \).
 :::
 ::::
@@ -431,9 +431,9 @@ Let \( \A = \begin{pmatrix} 0 & 1 \\ -6 & 5 \end{pmatrix} \in M_2(\nR) \), whose
 ::: {.solution}
 (a) By @prp-left-eigenvectors-transpose, we need eigenvectors of \( \A\tp = \begin{pmatrix} 0 & -6 \\ 1 & 5 \end{pmatrix} \). For \( 2 \): \( \A\tp - 2\I = \begin{pmatrix} -2 & -6 \\ 1 & 3 \end{pmatrix} \) gives \( y_1 = -3y_2 \), so \( (3, -1) \). For \( 3 \): \( \A\tp - 3\I = \begin{pmatrix} -3 & -6 \\ 1 & 2 \end{pmatrix} \) gives \( y_1 = -2y_2 \), so \( (2, -1) \). Check: \( \begin{pmatrix} 3 & -1 \end{pmatrix}\A = \begin{pmatrix} 6 & -2 \end{pmatrix} \) and \( \begin{pmatrix} 2 & -1 \end{pmatrix}\A = \begin{pmatrix} 6 & -3 \end{pmatrix} \).
 
-(b) \( (3, -1)\cdot(1, 3) = 0 \) and \( (2, -1)\cdot(1, 2) = 0 \), as the theorem predicts for different eigenvalues. Also \( (3, -1)\cdot(1, 2) = 1 \) and \( (2, -1)\cdot(1, 3) = -1 \), so take \( \y_1 = (3, -1) \) and \( \y_2 = (-2, 1) \).
+(b) \( (3, -1)\cdot(1, 3) = 0 \) and \( (2, -1)\cdot(1, 2) = 0 \), as the theorem predicts for different eigenvalues. Also \( (3, -1)\cdot(1, 2) = 1 \) and \( (2, -1)\cdot(1, 3) = -1 \), so take \( \cvec{y}_1 = (3, -1) \) and \( \cvec{y}_2 = (-2, 1) \).
 
-(c) With \( \P = \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix} \), the rows of \( \P^{-1} = \begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix} \) are exactly \( \y_1\tp, \y_2\tp \), and by @prp-left-right-eigen-expansion,
+(c) With \( \P = \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix} \), the rows of \( \P^{-1} = \begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix} \) are exactly \( \cvec{y}_1\tp, \cvec{y}_2\tp \), and by @prp-left-right-eigen-expansion,
 \[
 \A^k = 2^k\begin{pmatrix} 1 \\ 2 \end{pmatrix}\begin{pmatrix} 3 & -1 \end{pmatrix} + 3^k\begin{pmatrix} 1 \\ 3 \end{pmatrix}\begin{pmatrix} -2 & 1 \end{pmatrix} = 2^k\begin{pmatrix} 3 & -1 \\ 6 & -2 \end{pmatrix} + 3^k\begin{pmatrix} -2 & 1 \\ -6 & 3 \end{pmatrix}.
 \]

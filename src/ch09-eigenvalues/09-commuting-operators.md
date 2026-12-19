@@ -12,11 +12,11 @@ The question for this section is the converse: if \( ST = TS \), can we find a c
 - **Diagonal matrices** commute with each other, and so do block diagonal matrices whose corresponding blocks commute (@thm-block-diagonal-arithmetic).
 - **A non-commuting pair.** \( \E_{12} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) and \( \E_{21} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \) give \( \E_{12}\E_{21} = \E_{11} \ne \E_{22} = \E_{21}\E_{12} \).
 
-The last pair already shows that something must be assumed. Over any field, the eigenvectors of \( \E_{12} \) are the non-zero multiples of \( \e_1 \), and those of \( \E_{21} \) are the non-zero multiples of \( \e_2 \). They share no eigenvector at all, let alone a basis of them.
+The last pair already shows that something must be assumed. Over any field, the eigenvectors of \( \E_{12} \) are the non-zero multiples of \( \cvec{e}_1 \), and those of \( \E_{21} \) are the non-zero multiples of \( \cvec{e}_2 \). They share no eigenvector at all, let alone a basis of them.
 
 ## Commuting operators preserve eigenspaces
 
-How does the hypothesis \( ST = TS \) interact with eigenvectors? Take \( T\v = \lambda\v \) and ask what \( T \) does to \( S\v \). There is no \( S \) in the eigenvector equation yet, so we apply \( S \) to both sides.
+How does the hypothesis \( ST = TS \) interact with eigenvectors? Take \( T\elem{v} = \lambda\elem{v} \) and ask what \( T \) does to \( S\elem{v} \). There is no \( S \) in the eigenvector equation yet, so we apply \( S \) to both sides.
 
 ::: {#thm-commuting-preserves-eigenspaces}
 [Commuting Operators Preserve Eigenspaces]
@@ -25,39 +25,39 @@ Let \( V \) be a vector space over \( F \), and let \( S, T \in \Lin{V} \) with 
 :::
 
 ::: {.proof}
-Let \( \v \in E_\lambda(T) \), so \( T\v = \lambda\v \). Since \( ST = TS \) and \( S \) is linear,
+Let \( \elem{v} \in E_\lambda(T) \), so \( T\elem{v} = \lambda\elem{v} \). Since \( ST = TS \) and \( S \) is linear,
 \[
-T(S\v) = (TS)\v = (ST)\v = S(\lambda\v) = \lambda\,S\v .
+T(S\elem{v}) = (TS)\elem{v} = (ST)\elem{v} = S(\lambda\elem{v}) = \lambda\,S\elem{v} .
 \]
-Hence \( S\v \in E_\lambda(T) \) by @def-eigenspace. This shows that \( S \) maps \( E_\lambda(T) \) into itself.
+Hence \( S\elem{v} \in E_\lambda(T) \) by @def-eigenspace. This shows that \( S \) maps \( E_\lambda(T) \) into itself.
 :::
 
-No finite dimension is needed, and \( \lambda \) need not be an eigenvalue (then \( E_\lambda(T) = \{\0\} \) and there is nothing to prove). By symmetry, every eigenspace of \( S \) is \( T \)-invariant too.
+No finite dimension is needed, and \( \lambda \) need not be an eigenvalue (then \( E_\lambda(T) = \{\elem{0}\} \) and there is nothing to prove). By symmetry, every eigenspace of \( S \) is \( T \)-invariant too.
 
-In matrix language the theorem is a statement about block shapes. Take \( T = \diag(1, 1, 2) \) on \( F^3 \), with \( E_1(T) = \Span(\e_1, \e_2) \) and \( E_2(T) = \Span(\e_3) \), and let \( S \) be any matrix with \( ST = TS \). Both eigenspaces are \( S \)-invariant, and \( F^3 = E_1(T) \oplus E_2(T) \), so by @thm-direct-sum-invariant-block-diagonal the matrix \( S \) is block diagonal:
+In matrix language the theorem is a statement about block shapes. Take \( T = \diag(1, 1, 2) \) on \( F^3 \), with \( E_1(T) = \Span(\cvec{e}_1, \cvec{e}_2) \) and \( E_2(T) = \Span(\cvec{e}_3) \), and let \( S \) be any matrix with \( ST = TS \). Both eigenspaces are \( S \)-invariant, and \( F^3 = E_1(T) \oplus E_2(T) \), so by @thm-direct-sum-invariant-block-diagonal the matrix \( S \) is block diagonal:
 \[
 S = \begin{pmatrix} s_{11} & s_{12} & 0 \\ s_{21} & s_{22} & 0 \\ 0 & 0 & s_{33} \end{pmatrix}.
 \]
 Conversely, every matrix of this shape commutes with \( T \), since \( T = \I_2 \oplus (2) \) and \( \I_2 \) commutes with every \( 2 \times 2 \) block (@thm-block-diagonal-arithmetic). Inside the repeated eigenspace \( S \) can be anything; this freedom is what the rest of the section has to deal with.
 
-**Non-example.** Take \( T = \diag(1, 2) \) and the swap \( S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \). Then \( S\e_1 = \e_2 \notin E_1(T) = \Span(\e_1) \), so \( E_1(T) \) is not \( S \)-invariant. The theorem is not contradicted: \( ST = \begin{pmatrix} 0 & 2 \\ 1 & 0 \end{pmatrix} \) and \( TS = \begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix} \) differ.
+**Non-example.** Take \( T = \diag(1, 2) \) and the swap \( S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \). Then \( S\cvec{e}_1 = \cvec{e}_2 \notin E_1(T) = \Span(\cvec{e}_1) \), so \( E_1(T) \) is not \( S \)-invariant. The theorem is not contradicted: \( ST = \begin{pmatrix} 0 & 2 \\ 1 & 0 \end{pmatrix} \) and \( TS = \begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix} \) differ.
 
 ::: {.check}
 Let \( T = \I_2 \) and \( S = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) over \( \nR \). Do \( S \) and \( T \) commute? Is every eigenvector of \( T \) an eigenvector of \( S \)? Do \( S \) and \( T \) have a common eigenvector?
 :::
 
 ::: {.solution}
-Yes, \( \I_2 \) commutes with every \( 2 \times 2 \) matrix. No: every non-zero vector is an eigenvector of \( \I_2 \), but \( S\e_2 = (1, 1) \) is not a multiple of \( \e_2 \). Yes: \( \e_1 \) is an eigenvector of both, for the eigenvalues \( 1 \) and \( 1 \). The theorem says \( S \) maps \( E_1(T) = \nR^2 \) into itself, which is true but empty of information; the common eigenvector must be **searched for** inside that eigenspace, and here it is an eigenvector of \( S \).
+Yes, \( \I_2 \) commutes with every \( 2 \times 2 \) matrix. No: every non-zero vector is an eigenvector of \( \I_2 \), but \( S\cvec{e}_2 = (1, 1) \) is not a multiple of \( \cvec{e}_2 \). Yes: \( \cvec{e}_1 \) is an eigenvector of both, for the eigenvalues \( 1 \) and \( 1 \). The theorem says \( S \) maps \( E_1(T) = \nR^2 \) into itself, which is true but empty of information; the common eigenvector must be **searched for** inside that eigenspace, and here it is an eigenvector of \( S \).
 :::
 
 ## A common eigenvector
 
-Here is the plan for finding a common eigenvector of commuting \( S \) and \( T \). Pick an eigenvalue \( \lambda \) of \( T \) and put \( U = E_\lambda(T) \ne \{\0\} \). By @thm-commuting-preserves-eigenspaces, \( S \) restricts to an operator \( S|_U \) on \( U \). If \( S|_U \) has an eigenvector \( \u \), then \( S\u = \mu\u \) and, since \( \u \in U \), also \( T\u = \lambda\u \). So everything reduces to whether \( S|_U \) has an eigenvalue. Over \( \nC \) it does (@thm-complex-operator-has-eigenvalue). Over a general field we need to know that the characteristic polynomial of a restriction splits when that of \( S \) does. We record this, together with the same fact for the induced operator on the quotient, since triangularization will need both.
+Here is the plan for finding a common eigenvector of commuting \( S \) and \( T \). Pick an eigenvalue \( \lambda \) of \( T \) and put \( U = E_\lambda(T) \ne \{\elem{0}\} \). By @thm-commuting-preserves-eigenspaces, \( S \) restricts to an operator \( S|_U \) on \( U \). If \( S|_U \) has an eigenvector \( \elem{u} \), then \( S\elem{u} = \mu\elem{u} \) and, since \( \elem{u} \in U \), also \( T\elem{u} = \lambda\elem{u} \). So everything reduces to whether \( S|_U \) has an eigenvalue. Over \( \nC \) it does (@thm-complex-operator-has-eigenvalue). Over a general field we need to know that the characteristic polynomial of a restriction splits when that of \( S \) does. We record this, together with the same fact for the induced operator on the quotient, since triangularization will need both.
 
 ::: {#lem-invariant-charpoly-splits}
 [Restrictions and Quotients Inherit Splitting]
 
-Let \( V \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and let \( U \) be a \( T \)-invariant subspace with \( \{\0\} \ne U \ne V \). If \( p_T \) splits over \( F \), then \( p_{T|_U} \) and \( p_{\bar T} \) split over \( F \), where \( \bar T \) is the induced operator on \( V/U \).
+Let \( V \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and let \( U \) be a \( T \)-invariant subspace with \( \{\elem{0}\} \ne U \ne V \). If \( p_T \) splits over \( F \), then \( p_{T|_U} \) and \( p_{\bar T} \) split over \( F \), where \( \bar T \) is the induced operator on \( V/U \).
 :::
 
 ::: {.idea}
@@ -86,7 +86,7 @@ Now the common eigenvector. We prove it for a whole family of commuting operator
 ::: {#thm-commuting-common-eigenvector}
 [Commuting Operators Have a Common Eigenvector]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family such that \( p_T \) splits over \( F \) for every \( T \in \cF \). Then there is a non-zero \( \v \in V \) that is an eigenvector of **every** \( T \in \cF \). This applies to every commuting family when \( F = \nC \).
+Let \( V \ne \{\elem{0}\} \) be a finite-dimensional vector space over \( F \), and let \( \cF \subseteq \Lin{V} \) be a non-empty commuting family such that \( p_T \) splits over \( F \) for every \( T \in \cF \). Then there is a non-zero \( \elem{v} \in V \) that is an eigenvector of **every** \( T \in \cF \). This applies to every commuting family when \( F = \nC \).
 :::
 
 ::: {.idea}
@@ -96,13 +96,13 @@ For two operators, the plan above works: an eigenvector of \( S|_U \) with \( U 
 ::: {.proof}
 Call a subspace **\( \cF \)-invariant** if it is \( T \)-invariant for every \( T \in \cF \). The space \( V \) is a non-zero \( \cF \)-invariant subspace, so among all non-zero \( \cF \)-invariant subspaces there is one, \( W \), of smallest dimension.
 
-Let \( T \in \cF \). Then \( T|_W \) is an operator on \( W \ne \{\0\} \), and \( p_{T|_W} \) splits: if \( W = V \) this is the hypothesis, and otherwise it is @lem-invariant-charpoly-splits. Since \( p_{T|_W} \) is monic of degree \( \dim W \ge 1 \), it has a root \( \lambda \in F \), which is an eigenvalue of \( T|_W \) by @thm-eigenvalue-characterizations. Put
+Let \( T \in \cF \). Then \( T|_W \) is an operator on \( W \ne \{\elem{0}\} \), and \( p_{T|_W} \) splits: if \( W = V \) this is the hypothesis, and otherwise it is @lem-invariant-charpoly-splits. Since \( p_{T|_W} \) is monic of degree \( \dim W \ge 1 \), it has a root \( \lambda \in F \), which is an eigenvalue of \( T|_W \) by @thm-eigenvalue-characterizations. Put
 \[
-W' = \{ \w \in W : T\w = \lambda\w \} = W \cap E_\lambda(T),
+W' = \{ \elem{w} \in W : T\elem{w} = \lambda\elem{w} \} = W \cap E_\lambda(T),
 \]
-which is non-zero because it contains an eigenvector of \( T|_W \). For every \( S \in \cF \), both \( W \) and \( E_\lambda(T) \) are \( S \)-invariant, the first by the choice of \( W \) and the second by @thm-commuting-preserves-eigenspaces; so \( W' \) is \( S \)-invariant by @prp-invariant-sum-intersection. Hence \( W' \) is a non-zero \( \cF \)-invariant subspace contained in \( W \), and by the minimality of \( \dim W \), \( \dim W' = \dim W \). By @thm-dim-impl-eq, \( W' = W \), that is, \( T\w = \lambda\w \) for every \( \w \in W \).
+which is non-zero because it contains an eigenvector of \( T|_W \). For every \( S \in \cF \), both \( W \) and \( E_\lambda(T) \) are \( S \)-invariant, the first by the choice of \( W \) and the second by @thm-commuting-preserves-eigenspaces; so \( W' \) is \( S \)-invariant by @prp-invariant-sum-intersection. Hence \( W' \) is a non-zero \( \cF \)-invariant subspace contained in \( W \), and by the minimality of \( \dim W \), \( \dim W' = \dim W \). By @thm-dim-impl-eq, \( W' = W \), that is, \( T\elem{w} = \lambda\elem{w} \) for every \( \elem{w} \in W \).
 
-So every \( T \in \cF \) acts on \( W \) as multiplication by a scalar \( \lambda_T \). Any non-zero \( \v \in W \) then satisfies \( T\v = \lambda_T\v \) for every \( T \in \cF \), as claimed. Over \( \nC \) every characteristic polynomial splits (@cor-complex-polynomial-splits), so the hypothesis holds automatically.
+So every \( T \in \cF \) acts on \( W \) as multiplication by a scalar \( \lambda_T \). Any non-zero \( \elem{v} \in W \) then satisfies \( T\elem{v} = \lambda_T\elem{v} \) for every \( T \in \cF \), as claimed. Over \( \nC \) every characteristic polynomial splits (@cor-complex-polynomial-splits), so the hypothesis holds automatically.
 :::
 
 The proof never had to name the eigenvalues. It found a subspace on which every operator of the family is a scalar, and the scalars came for free.
@@ -124,21 +124,21 @@ In particular, if \( \A_1, \dots, \A_r \in M_n(\nC) \) commute pairwise, there i
 :::
 
 ::: {.idea}
-**Take one common eigenvector, extend, recurse.** ① @thm-commuting-common-eigenvector gives \( \v_1 \), an eigenvector of every \( T \in \cF \), so \( U = \Span(\v_1) \) is invariant under the family. ② On \( V/U \), the induced operators still commute, and their characteristic polynomials still split. ③ By induction on the dimension, one basis of \( V/U \) triangularizes all of them. ④ Lift it back and put \( \v_1 \) in front; the block triangular form of Section 1 does the rest.
+**Take one common eigenvector, extend, recurse.** ① @thm-commuting-common-eigenvector gives \( \elem{v}_1 \), an eigenvector of every \( T \in \cF \), so \( U = \Span(\elem{v}_1) \) is invariant under the family. ② On \( V/U \), the induced operators still commute, and their characteristic polynomials still split. ③ By induction on the dimension, one basis of \( V/U \) triangularizes all of them. ④ Lift it back and put \( \elem{v}_1 \) in front; the block triangular form of Section 1 does the rest.
 :::
 
 ::: {.proof}
 We use induction on \( n \). If \( n = 1 \), every \( 1 \times 1 \) matrix is upper triangular, so any basis works.
 
-Let \( n \ge 2 \), and assume the theorem for spaces of dimension \( n - 1 \). By @thm-commuting-common-eigenvector there is \( \v_1 \ne \0 \) with \( T\v_1 = \lambda_T\v_1 \) for every \( T \in \cF \). Let \( U = \Span(\v_1) \); it is \( T \)-invariant for every \( T \in \cF \) (@prp-one-dimensional-invariant), and \( \{\0\} \ne U \ne V \) since \( \dim U = 1 < n \). For \( T \in \cF \) let \( \bar T \) be the induced operator on \( V/U \) (@def-restriction-operator), and put \( \bar\cF = \{ \bar T : T \in \cF \} \).
+Let \( n \ge 2 \), and assume the theorem for spaces of dimension \( n - 1 \). By @thm-commuting-common-eigenvector there is \( \elem{v}_1 \ne \elem{0} \) with \( T\elem{v}_1 = \lambda_T\elem{v}_1 \) for every \( T \in \cF \). Let \( U = \Span(\elem{v}_1) \); it is \( T \)-invariant for every \( T \in \cF \) (@prp-one-dimensional-invariant), and \( \{\elem{0}\} \ne U \ne V \) since \( \dim U = 1 < n \). For \( T \in \cF \) let \( \bar T \) be the induced operator on \( V/U \) (@def-restriction-operator), and put \( \bar\cF = \{ \bar T : T \in \cF \} \).
 
-The family \( \bar\cF \) is commuting: for \( S, T \in \cF \) and \( \v \in V \),
+The family \( \bar\cF \) is commuting: for \( S, T \in \cF \) and \( \elem{v} \in V \),
 \[
-\bar S\bar T(\v + U) = \bar S(T\v + U) = ST\v + U = TS\v + U = \bar T\bar S(\v + U).
+\bar S\bar T(\elem{v} + U) = \bar S(T\elem{v} + U) = ST\elem{v} + U = TS\elem{v} + U = \bar T\bar S(\elem{v} + U).
 \]
-Each \( p_{\bar T} \) splits by @lem-invariant-charpoly-splits, and \( \dim V/U = n - 1 \) by @thm-dimension-quotient. By the induction hypothesis there are \( \w_2, \dots, \w_n \in V \) such that \( \bar\cB = (\w_2 + U, \dots, \w_n + U) \) is a basis of \( V/U \) in which every \( \mtx{\bar T}{\bar\cB}{\bar\cB} \) is upper triangular.
+Each \( p_{\bar T} \) splits by @lem-invariant-charpoly-splits, and \( \dim V/U = n - 1 \) by @thm-dimension-quotient. By the induction hypothesis there are \( \elem{w}_2, \dots, \elem{w}_n \in V \) such that \( \bar\cB = (\elem{w}_2 + U, \dots, \elem{w}_n + U) \) is a basis of \( V/U \) in which every \( \mtx{\bar T}{\bar\cB}{\bar\cB} \) is upper triangular.
 
-Let \( \cB = (\v_1, \w_2, \dots, \w_n) \). It is linearly independent: if \( a_1\v_1 + a_2\w_2 + \dots + a_n\w_n = \0 \), then passing to \( V/U \), where \( \v_1 + U \) is the zero coset, gives \( a_2(\w_2 + U) + \dots + a_n(\w_n + U) = \0 \), so \( a_2 = \dots = a_n = 0 \) by the independence of \( \bar\cB \); then \( a_1\v_1 = \0 \) with \( \v_1 \ne \0 \) gives \( a_1 = 0 \). A linearly independent list of length \( n = \dim V \) is a basis (@thm-right-size-basis). Now \( \cB \) is a basis of \( U \) extended to a basis of \( V \), and \( \bar\cB \) is exactly the list of cosets in @thm-invariant-subspace-matrix. Hence for every \( T \in \cF \),
+Let \( \cB = (\elem{v}_1, \elem{w}_2, \dots, \elem{w}_n) \). It is linearly independent: if \( a_1\elem{v}_1 + a_2\elem{w}_2 + \dots + a_n\elem{w}_n = \elem{0} \), then passing to \( V/U \), where \( \elem{v}_1 + U \) is the zero coset, gives \( a_2(\elem{w}_2 + U) + \dots + a_n(\elem{w}_n + U) = \elem{0} \), so \( a_2 = \dots = a_n = 0 \) by the independence of \( \bar\cB \); then \( a_1\elem{v}_1 = \elem{0} \) with \( \elem{v}_1 \ne \elem{0} \) gives \( a_1 = 0 \). A linearly independent list of length \( n = \dim V \) is a basis (@thm-right-size-basis). Now \( \cB \) is a basis of \( U \) extended to a basis of \( V \), and \( \bar\cB \) is exactly the list of cosets in @thm-invariant-subspace-matrix. Hence for every \( T \in \cF \),
 \[
 \mtx{T}{\cB}{\cB} = \begin{pmatrix} \lambda_T & \ast \\ 0 & \mtx{\bar T}{\bar\cB}{\bar\cB} \end{pmatrix},
 \]
@@ -207,25 +207,25 @@ Check that \( \A \B = \B \A \), and find an invertible \( \P \) such that \( \P^
 \[
 p_{\A}(x) = (x - 1)\det\begin{pmatrix} x - 1 & -2 \\ 0 & x - 3 \end{pmatrix} = (x - 1)^2(x - 3).
 \]
-For \( \lambda = 1 \), \( \A - \I = \begin{pmatrix} 0 & 0 & 0 \\ -2 & 0 & 2 \\ -2 & 0 & 2 \end{pmatrix} \) has rank \( 1 \) and reduces to \( x = z \), so \( E_1(\A) \) is the plane with basis \( \u_1 = (0, 1, 0) \), \( \u_2 = (1, 0, 1) \). For \( \lambda = 3 \), \( \A - 3\I = \begin{pmatrix} -2 & 0 & 0 \\ -2 & -2 & 2 \\ -2 & 0 & 0 \end{pmatrix} \) gives \( x = 0 \) and \( y = z \), so \( E_3(\A) = \Span((0, 1, 1)) \). Since \( g(1) = 2 = a(1) \) and \( g(3) = 1 = a(3) \), \( \A \) is diagonalizable. The same computation for \( \B \) gives \( p_{\B} = (x - 1)^2(x - 3) \), with \( \B - \I = \begin{pmatrix} 0 & -2 & 2 \\ 0 & 0 & 0 \\ 0 & -2 & 2 \end{pmatrix} \) of rank \( 1 \) and \( \B - 3\I \) of rank \( 2 \), so \( \B \) is diagonalizable as well.
+For \( \lambda = 1 \), \( \A - \I = \begin{pmatrix} 0 & 0 & 0 \\ -2 & 0 & 2 \\ -2 & 0 & 2 \end{pmatrix} \) has rank \( 1 \) and reduces to \( x = z \), so \( E_1(\A) \) is the plane with basis \( \cvec{u}_1 = (0, 1, 0) \), \( \cvec{u}_2 = (1, 0, 1) \). For \( \lambda = 3 \), \( \A - 3\I = \begin{pmatrix} -2 & 0 & 0 \\ -2 & -2 & 2 \\ -2 & 0 & 0 \end{pmatrix} \) gives \( x = 0 \) and \( y = z \), so \( E_3(\A) = \Span((0, 1, 1)) \). Since \( g(1) = 2 = a(1) \) and \( g(3) = 1 = a(3) \), \( \A \) is diagonalizable. The same computation for \( \B \) gives \( p_{\B} = (x - 1)^2(x - 3) \), with \( \B - \I = \begin{pmatrix} 0 & -2 & 2 \\ 0 & 0 & 0 \\ 0 & -2 & 2 \end{pmatrix} \) of rank \( 1 \) and \( \B - 3\I \) of rank \( 2 \), so \( \B \) is diagonalizable as well.
 
-A basis of eigenvectors of \( \A \) need not work for \( \B \): \( \B\u_1 = (-2, 1, -2) \) is not a multiple of \( \u_1 \). This is where the search inside the eigenspace comes in.
+A basis of eigenvectors of \( \A \) need not work for \( \B \): \( \B\cvec{u}_1 = (-2, 1, -2) \) is not a multiple of \( \cvec{u}_1 \). This is where the search inside the eigenspace comes in.
 
-*The one-dimensional eigenspace.* \( E_3(\A) \) is \( \B \)-invariant (@thm-commuting-preserves-eigenspaces) and one-dimensional, so \( \v_3 = (0, 1, 1) \) is an eigenvector of \( \B \): indeed \( \B\v_3 = (0, 1, 1) = 1\cdot\v_3 \).
+*The one-dimensional eigenspace.* \( E_3(\A) \) is \( \B \)-invariant (@thm-commuting-preserves-eigenspaces) and one-dimensional, so \( \cvec{v}_3 = (0, 1, 1) \) is an eigenvector of \( \B \): indeed \( \B\cvec{v}_3 = (0, 1, 1) = 1\cdot\cvec{v}_3 \).
 
 *The plane \( E_1(\A) \).* It is \( \B \)-invariant, and
 \[
-\B\u_1 = (-2, 1, -2) = \u_1 - 2\u_2, \qquad \B\u_2 = (3, 0, 3) = 3\u_2 .
+\B\cvec{u}_1 = (-2, 1, -2) = \cvec{u}_1 - 2\cvec{u}_2, \qquad \B\cvec{u}_2 = (3, 0, 3) = 3\cvec{u}_2 .
 \]
-So the matrix of \( \B|_{E_1(\A)} \) in the basis \( (\u_1, \u_2) \) is \( \M = \begin{pmatrix} 1 & 0 \\ -2 & 3 \end{pmatrix} \), whose columns are the coordinates just found. It is lower triangular with eigenvalues \( 1 \) and \( 3 \). From \( \M - \I = \begin{pmatrix} 0 & 0 \\ -2 & 2 \end{pmatrix} \) the eigenvector is \( (1, 1) \), which stands for \( \u_1 + \u_2 = (1, 1, 1) \); from \( \M - 3\I = \begin{pmatrix} -2 & 0 \\ -2 & 0 \end{pmatrix} \) it is \( (0, 1) \), which stands for \( \u_2 = (1, 0, 1) \).
+So the matrix of \( \B|_{E_1(\A)} \) in the basis \( (\cvec{u}_1, \cvec{u}_2) \) is \( \M = \begin{pmatrix} 1 & 0 \\ -2 & 3 \end{pmatrix} \), whose columns are the coordinates just found. It is lower triangular with eigenvalues \( 1 \) and \( 3 \). From \( \M - \I = \begin{pmatrix} 0 & 0 \\ -2 & 2 \end{pmatrix} \) the eigenvector is \( (1, 1) \), which stands for \( \cvec{u}_1 + \cvec{u}_2 = (1, 1, 1) \); from \( \M - 3\I = \begin{pmatrix} -2 & 0 \\ -2 & 0 \end{pmatrix} \) it is \( (0, 1) \), which stands for \( \cvec{u}_2 = (1, 0, 1) \).
 
-*The common basis.* Put \( \v_1 = (1, 0, 1) \), \( \v_2 = (1, 1, 1) \), \( \v_3 = (0, 1, 1) \) as columns:
+*The common basis.* Put \( \cvec{v}_1 = (1, 0, 1) \), \( \cvec{v}_2 = (1, 1, 1) \), \( \cvec{v}_3 = (0, 1, 1) \) as columns:
 \[
 \P = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \qquad \P^{-1}\A \P = \diag(1, 1, 3), \qquad \P^{-1}\B \P = \diag(3, 1, 1).
 \]
-*Check.* \( \A\v_1 = \v_1 \), \( \A\v_2 = \v_2 \), \( \A\v_3 = (0, 3, 3) = 3\v_3 \); \( \B\v_1 = (3, 0, 3) = 3\v_1 \), \( \B\v_2 = \v_2 \), \( \B\v_3 = \v_3 \). Expanding along the first row, \( \det \P = 1(1 - 1) - 1(0 - 1) + 0 = 1 \ne 0 \), so \( \P \) is invertible, with \( \P^{-1} = \begin{pmatrix} 0 & -1 & 1 \\ 1 & 1 & -1 \\ -1 & 0 & 1 \end{pmatrix} \).
+*Check.* \( \A\cvec{v}_1 = \cvec{v}_1 \), \( \A\cvec{v}_2 = \cvec{v}_2 \), \( \A\cvec{v}_3 = (0, 3, 3) = 3\cvec{v}_3 \); \( \B\cvec{v}_1 = (3, 0, 3) = 3\cvec{v}_1 \), \( \B\cvec{v}_2 = \cvec{v}_2 \), \( \B\cvec{v}_3 = \cvec{v}_3 \). Expanding along the first row, \( \det \P = 1(1 - 1) - 1(0 - 1) + 0 = 1 \ne 0 \), so \( \P \) is invertible, with \( \P^{-1} = \begin{pmatrix} 0 & -1 & 1 \\ 1 & 1 & -1 \\ -1 & 0 & 1 \end{pmatrix} \).
 
-Notice that neither matrix alone determines \( \P \): \( \A \) cannot tell \( \v_1 \) from \( \v_2 \), and \( \B \) cannot tell \( \v_2 \) from \( \v_3 \). Together they pin down all three lines.
+Notice that neither matrix alone determines \( \P \): \( \A \) cannot tell \( \cvec{v}_1 \) from \( \cvec{v}_2 \), and \( \B \) cannot tell \( \cvec{v}_2 \) from \( \cvec{v}_3 \). Together they pin down all three lines.
 :::
 
 ::: {.warning}
@@ -249,7 +249,7 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge
 
 \( (\impby) \) Suppose \( \cF \) is commuting. If \( \cF \) is empty, any basis works; assume not.
 
-**Step 1: finitely many operators.** We prove by induction on \( r \ge 1 \): for every non-zero finite-dimensional space \( W \) and all pairwise commuting diagonalizable \( T_1, \dots, T_r \in \Lin{W} \), some basis of \( W \) consists of eigenvectors of every \( T_i \). For \( r = 1 \) this is @thm-diagonalization. Let \( r \ge 2 \), and let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T_1 \), with \( U_j = E_{\lambda_j}(T_1) \ne \{\0\} \). By @thm-diagonalization (c), \( W = U_1 \oplus \dots \oplus U_k \). Each \( U_j \) is \( T_i \)-invariant for every \( i \) (@thm-commuting-preserves-eigenspaces), each \( T_i|_{U_j} \) is diagonalizable (@cor-restriction-diagonalizable), and the restrictions \( T_2|_{U_j}, \dots, T_r|_{U_j} \) commute pairwise, since they agree with \( T_2, \dots, T_r \) on \( U_j \). By the induction hypothesis, \( U_j \) has a basis \( \cB_j \) of common eigenvectors of \( T_2, \dots, T_r \); they are eigenvectors of \( T_1 \) too, as non-zero vectors of \( U_j \). The list \( \cB_1, \dots, \cB_k \) is a basis of \( W \) by @thm-direct-sum-k-criteria ((a) \( \imp \) (d)). This completes the induction.
+**Step 1: finitely many operators.** We prove by induction on \( r \ge 1 \): for every non-zero finite-dimensional space \( W \) and all pairwise commuting diagonalizable \( T_1, \dots, T_r \in \Lin{W} \), some basis of \( W \) consists of eigenvectors of every \( T_i \). For \( r = 1 \) this is @thm-diagonalization. Let \( r \ge 2 \), and let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T_1 \), with \( U_j = E_{\lambda_j}(T_1) \ne \{\elem{0}\} \). By @thm-diagonalization (c), \( W = U_1 \oplus \dots \oplus U_k \). Each \( U_j \) is \( T_i \)-invariant for every \( i \) (@thm-commuting-preserves-eigenspaces), each \( T_i|_{U_j} \) is diagonalizable (@cor-restriction-diagonalizable), and the restrictions \( T_2|_{U_j}, \dots, T_r|_{U_j} \) commute pairwise, since they agree with \( T_2, \dots, T_r \) on \( U_j \). By the induction hypothesis, \( U_j \) has a basis \( \cB_j \) of common eigenvectors of \( T_2, \dots, T_r \); they are eigenvectors of \( T_1 \) too, as non-zero vectors of \( U_j \). The list \( \cB_1, \dots, \cB_k \) is a basis of \( W \) by @thm-direct-sum-k-criteria ((a) \( \imp \) (d)). This completes the induction.
 
 **Step 2: a finite spanning subfamily.** Let \( N = \dim\Lin{V} = (\dim V)^2 \) (@thm-linear-maps-isomorphic-to-matrices). Every linearly independent list in \( \Lin{V} \) has length at most \( N \) (@thm-basis-extension), so among the linearly independent lists of members of \( \cF \) there is one of greatest length, say \( (T_1, \dots, T_r) \), with \( r \ge 1 \) because a single non-zero member is independent (if every member of \( \cF \) is \( 0 \), any basis works). For every \( T \in \cF \), the list \( (T_1, \dots, T_r, T) \) is longer, hence dependent, so \( T \in \Span(T_1, \dots, T_r) \) by @lem-append-independent.
 
@@ -278,7 +278,7 @@ A typical infinite family is \( \{ p(T) : p \in F[x] \} \) for a diagonalizable 
 ::: {.solution}
 (a) If \( S, T \in \Lin{V} \) and \( ST = TS \), then \( E_\lambda(T) \) is \( S \)-invariant for every \( \lambda \in F \) (@thm-commuting-preserves-eigenspaces).
 
-(b) False. \( T = \I_2 \) commutes with \( S = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \); the vector \( \e_2 \) is an eigenvector of \( T \), but \( S\e_2 = (1, 1) \) is not a multiple of \( \e_2 \).
+(b) False. \( T = \I_2 \) commutes with \( S = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \); the vector \( \cvec{e}_2 \) is an eigenvector of \( T \), but \( S\cvec{e}_2 = (1, 1) \) is not a multiple of \( \cvec{e}_2 \).
 
 (c) False. The rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) commutes with itself and has no real eigenvector, since \( p_{\R} = x^2 + 1 \) has no real root.
 
@@ -313,15 +313,15 @@ Let
 \]
 For instance, the \( (3, 1) \)-entry of \( \A \B \) is row \( (1, -1, 2) \) of \( \A \) times column \( (2, -1, 2) \) of \( \B \), namely \( 2 + 1 + 4 = 7 \), and that of \( \B \A \) is row \( (2, -2, 5) \) of \( \B \) times column \( (1, 0, 1) \) of \( \A \), namely \( 2 + 0 + 5 = 7 \).
 
-(b) \( \A \) is lower triangular, so \( p_{\A} = (x - 1)^2(x - 2) \). \( \A - \I = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 1 & -1 & 1 \end{pmatrix} \) has rank \( 1 \), so \( E_1(\A) = \{ (x, y, z) : x - y + z = 0 \} \) with basis \( \u_1 = (1, 1, 0) \), \( \u_2 = (-1, 0, 1) \). \( \A - 2\I = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 1 & -1 & 0 \end{pmatrix} \) gives \( E_2(\A) = \Span(\e_3) \).
+(b) \( \A \) is lower triangular, so \( p_{\A} = (x - 1)^2(x - 2) \). \( \A - \I = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 1 & -1 & 1 \end{pmatrix} \) has rank \( 1 \), so \( E_1(\A) = \{ (x, y, z) : x - y + z = 0 \} \) with basis \( \cvec{u}_1 = (1, 1, 0) \), \( \cvec{u}_2 = (-1, 0, 1) \). \( \A - 2\I = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 1 & -1 & 0 \end{pmatrix} \) gives \( E_2(\A) = \Span(\cvec{e}_3) \).
 
-A common eigenvector is an eigenvector of \( \A \), so it lies in \( E_1(\A) \) or \( E_2(\A) \), and it must be an eigenvector of \( \B \) there. On the line \( E_2(\A) \): \( \B\e_3 = (0, 0, 5) = 5\e_3 \), so every non-zero multiple of \( \e_3 \) is a common eigenvector. On the plane \( E_1(\A) \), which is \( \B \)-invariant by @thm-commuting-preserves-eigenspaces:
+A common eigenvector is an eigenvector of \( \A \), so it lies in \( E_1(\A) \) or \( E_2(\A) \), and it must be an eigenvector of \( \B \) there. On the line \( E_2(\A) \): \( \B\cvec{e}_3 = (0, 0, 5) = 5\cvec{e}_3 \), so every non-zero multiple of \( \cvec{e}_3 \) is a common eigenvector. On the plane \( E_1(\A) \), which is \( \B \)-invariant by @thm-commuting-preserves-eigenspaces:
 \[
-\B\u_1 = (3, 3, 0) = 3\u_1, \qquad \B\u_2 = (-2, 1, 3) = \u_1 + 3\u_2 .
+\B\cvec{u}_1 = (3, 3, 0) = 3\cvec{u}_1, \qquad \B\cvec{u}_2 = (-2, 1, 3) = \cvec{u}_1 + 3\cvec{u}_2 .
 \]
-So in the basis \( \cB = (\u_1, \u_2) \), \( \mtx{\B|_{E_1(\A)}}{\cB}{\cB} = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix} \). Its only eigenvalue is \( 3 \), and its eigenvectors are the non-zero multiples of \( (1, 0) \), that is, of \( \u_1 \). Hence the common eigenvectors are exactly the non-zero multiples of \( (1, 1, 0) \) and the non-zero multiples of \( (0, 0, 1) \).
+So in the basis \( \cB = (\cvec{u}_1, \cvec{u}_2) \), \( \mtx{\B|_{E_1(\A)}}{\cB}{\cB} = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix} \). Its only eigenvalue is \( 3 \), and its eigenvectors are the non-zero multiples of \( (1, 0) \), that is, of \( \cvec{u}_1 \). Hence the common eigenvectors are exactly the non-zero multiples of \( (1, 1, 0) \) and the non-zero multiples of \( (0, 0, 1) \).
 
-(c) By (b), any list of common eigenvectors lies in \( \Span((1, 1, 0), \e_3) \), a plane, so no three of them form a basis of \( \nR^3 \). Hence no basis diagonalizes both. The failing hypothesis is that \( \B \) is diagonalizable: \( p_{\B} = (x - 3)^2(x - 5) \) (from the block computation, \( p_{\B} = p_{\B|_{E_1(\A)}}\,p_{\bar \B} \), or directly), and \( \B - 3\I = \begin{pmatrix} -1 & 1 & 0 \\ -1 & 1 & 0 \\ 2 & -2 & 2 \end{pmatrix} \) has rank \( 2 \), so \( g_{\B}(3) = 1 < 2 = a_{\B}(3) \).
+(c) By (b), any list of common eigenvectors lies in \( \Span((1, 1, 0), \cvec{e}_3) \), a plane, so no three of them form a basis of \( \nR^3 \). Hence no basis diagonalizes both. The failing hypothesis is that \( \B \) is diagonalizable: \( p_{\B} = (x - 3)^2(x - 5) \) (from the block computation, \( p_{\B} = p_{\B|_{E_1(\A)}}\,p_{\bar \B} \), or directly), and \( \B - 3\I = \begin{pmatrix} -1 & 1 & 0 \\ -1 & 1 & 0 \\ 2 & -2 & 2 \end{pmatrix} \) has rank \( 2 \), so \( g_{\B}(3) = 1 < 2 = a_{\B}(3) \).
 :::
 
 :::: {#exr-commuting-operators-b2}
@@ -354,9 +354,9 @@ For each pair of real matrices, determine whether they are simultaneously diagon
 ::::
 
 ::: {.solution}
-(a) \( (\impby) \) Diagonal matrices commute. \( (\imp) \) Suppose \( \B \D = \D \B \). The eigenspaces of \( \D \) are \( E_1(\D) = \Span(\e_1) \), \( E_2(\D) = \Span(\e_2) \) and \( E_3(\D) = \Span(\e_3) \). By @thm-commuting-preserves-eigenspaces each is \( \B \)-invariant, so \( \B\e_j \in \Span(\e_j) \) for each \( j \). The \( j \)-th column of \( \B \) is \( \B\e_j \), so it has zeros off the diagonal, and \( \B \) is diagonal. (Directly: \( (\D \B)_{ij} = i\,b_{ij} \) and \( (\B \D)_{ij} = b_{ij}\,j \), so \( (i - j)b_{ij} = 0 \), and \( b_{ij} = 0 \) for \( i \ne j \).)
+(a) \( (\impby) \) Diagonal matrices commute. \( (\imp) \) Suppose \( \B \D = \D \B \). The eigenspaces of \( \D \) are \( E_1(\D) = \Span(\cvec{e}_1) \), \( E_2(\D) = \Span(\cvec{e}_2) \) and \( E_3(\D) = \Span(\cvec{e}_3) \). By @thm-commuting-preserves-eigenspaces each is \( \B \)-invariant, so \( \B\cvec{e}_j \in \Span(\cvec{e}_j) \) for each \( j \). The \( j \)-th column of \( \B \) is \( \B\cvec{e}_j \), so it has zeros off the diagonal, and \( \B \) is diagonal. (Directly: \( (\D \B)_{ij} = i\,b_{ij} \) and \( (\B \D)_{ij} = b_{ij}\,j \), so \( (i - j)b_{ij} = 0 \), and \( b_{ij} = 0 \) for \( i \ne j \).)
 
-(b) As computed in the text for \( \diag(1, 1, 2) \), \( \B \D' = \D'\B \) exactly when \( \B = \begin{pmatrix} b_{11} & b_{12} & 0 \\ b_{21} & b_{22} & 0 \\ 0 & 0 & b_{33} \end{pmatrix} \) with arbitrary entries: \( E_1(\D') = \Span(\e_1, \e_2) \) and \( E_2(\D') = \Span(\e_3) \) are \( \B \)-invariant, which by @thm-direct-sum-invariant-block-diagonal forces this shape, and conversely \( \D' = \I_2 \oplus (2) \) commutes with every such block matrix (@thm-block-diagonal-arithmetic). For example \( \B = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix} \) commutes with \( \D' \), and it is not diagonalizable: \( p_{\B} = x(x - 1)^2 \) and \( \B - \I \) has rank \( 2 \), so \( g(1) = 1 < 2 = a(1) \).
+(b) As computed in the text for \( \diag(1, 1, 2) \), \( \B \D' = \D'\B \) exactly when \( \B = \begin{pmatrix} b_{11} & b_{12} & 0 \\ b_{21} & b_{22} & 0 \\ 0 & 0 & b_{33} \end{pmatrix} \) with arbitrary entries: \( E_1(\D') = \Span(\cvec{e}_1, \cvec{e}_2) \) and \( E_2(\D') = \Span(\cvec{e}_3) \) are \( \B \)-invariant, which by @thm-direct-sum-invariant-block-diagonal forces this shape, and conversely \( \D' = \I_2 \oplus (2) \) commutes with every such block matrix (@thm-block-diagonal-arithmetic). For example \( \B = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix} \) commutes with \( \D' \), and it is not diagonalizable: \( p_{\B} = x(x - 1)^2 \) and \( \B - \I \) has rank \( 2 \), so \( g(1) = 1 < 2 = a(1) \).
 :::
 
 ### C. Going deeper
@@ -376,7 +376,7 @@ Let \( \A \in M_n(F) \), \( n \ge 1 \), have \( n \) distinct eigenvalues \( \la
 ::::
 
 ::: {.solution}
-(a) By @cor-distinct-eigenvalues-diagonalizable, \( \A \) is diagonalizable, say \( \P^{-1}\A \P = \D \) with \( \D \) diagonal. A diagonal matrix is upper triangular, so its diagonal entries are the eigenvalues of \( \A \), each occurring as often as its algebraic multiplicity (@thm-diagonal-of-triangular-form (b)); here there are \( n \) distinct eigenvalues and \( n \) diagonal places, so each occurs once, and after permuting the columns of \( \P \) and the diagonal entries of \( \D \) together we may assume \( \D = \diag(\lambda_1, \dots, \lambda_n) \). Let \( \v_i \) be column \( i \) of \( \P \). Each \( E_{\lambda_i}(\A) \) has dimension at least \( 1 \), and the dimensions add up to at most \( n \) (@cor-eigenspaces-direct-sum), so each has dimension exactly \( 1 \) and \( E_{\lambda_i}(\A) = \Span(\v_i) \). Every eigenvector of \( \A \) for \( \lambda_i \) is a non-zero multiple of \( \v_i \). By @thm-commuting-preserves-eigenspaces, \( \B\v_i \in \Span(\v_i) \), so \( \B\v_i = \mu_i\v_i \) for some \( \mu_i \in F \), and \( \v_i \), with every non-zero multiple of it, is an eigenvector of \( \B \). The columns of \( \P \) form a basis of eigenvectors of \( \B \), so \( \P^{-1}\B \P = \diag(\mu_1, \dots, \mu_n) \) and \( \B \) is diagonalizable.
+(a) By @cor-distinct-eigenvalues-diagonalizable, \( \A \) is diagonalizable, say \( \P^{-1}\A \P = \D \) with \( \D \) diagonal. A diagonal matrix is upper triangular, so its diagonal entries are the eigenvalues of \( \A \), each occurring as often as its algebraic multiplicity (@thm-diagonal-of-triangular-form (b)); here there are \( n \) distinct eigenvalues and \( n \) diagonal places, so each occurs once, and after permuting the columns of \( \P \) and the diagonal entries of \( \D \) together we may assume \( \D = \diag(\lambda_1, \dots, \lambda_n) \). Let \( \cvec{v}_i \) be column \( i \) of \( \P \). Each \( E_{\lambda_i}(\A) \) has dimension at least \( 1 \), and the dimensions add up to at most \( n \) (@cor-eigenspaces-direct-sum), so each has dimension exactly \( 1 \) and \( E_{\lambda_i}(\A) = \Span(\cvec{v}_i) \). Every eigenvector of \( \A \) for \( \lambda_i \) is a non-zero multiple of \( \cvec{v}_i \). By @thm-commuting-preserves-eigenspaces, \( \B\cvec{v}_i \in \Span(\cvec{v}_i) \), so \( \B\cvec{v}_i = \mu_i\cvec{v}_i \) for some \( \mu_i \in F \), and \( \cvec{v}_i \), with every non-zero multiple of it, is an eigenvector of \( \B \). The columns of \( \P \) form a basis of eigenvectors of \( \B \), so \( \P^{-1}\B \P = \diag(\mu_1, \dots, \mu_n) \) and \( \B \) is diagonalizable.
 
 (b) The nodes \( \lambda_1, \dots, \lambda_n \) are distinct, so by @thm-lagrange-interpolation there is \( q \in F[x] \) with \( \deg q \le n - 1 \) and \( q(\lambda_i) = \mu_i \) for every \( i \). By @thm-powers-diagonalizable,
 \[
@@ -408,5 +408,5 @@ Recall that \( \N \in M_n(F) \) is **nilpotent** if \( \N^a = 0 \) for some \( a
 
 (c) Let \( \N = \E_{12} \) and \( \M = \E_{21} \) in \( M_2(F) \). Both square to \( 0 \). But \( \N\M = \E_{11} \) satisfies \( \E_{11}^k = \E_{11} \ne 0 \) for all \( k \ge 1 \), and \( \N + \M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) satisfies \( (\N + \M)^2 = \I \), so \( (\N + \M)^k \) is \( \I \) or \( \N + \M \), never \( 0 \). Neither is nilpotent, and indeed \( \N\M = \E_{11} \ne \E_{22} = \M \N \).
 
-(d) By @thm-simultaneous-triangularization there is an invertible \( \P \in M_n(\nC) \) with \( \U = \P^{-1}\N\P \) and \( \U' = \P^{-1}\M \P \) upper triangular. Since \( \N \) is nilpotent, \( \spec(\N) = \{0\} \) (@exr-eigenvalues-and-eigenvectors-c2), so every diagonal entry of \( \U \) is \( 0 \) by @thm-diagonal-of-triangular-form; likewise for \( \U' \). So \( \U + \U' = \P^{-1}(\N + \M)\P \) is upper triangular with zero diagonal. A matrix \( \X \) of this kind is nilpotent: \( \X\e_1 = \0 \) and \( \X\e_j \in \Span(\e_1, \dots, \e_{j-1}) \), so by induction \( \X^j\e_j = \0 \) and \( \X^n = 0 \). Hence \( (\N + \M)^n = \P(\U + \U')^n\P^{-1} = 0 \).
+(d) By @thm-simultaneous-triangularization there is an invertible \( \P \in M_n(\nC) \) with \( \U = \P^{-1}\N\P \) and \( \U' = \P^{-1}\M \P \) upper triangular. Since \( \N \) is nilpotent, \( \spec(\N) = \{0\} \) (@exr-eigenvalues-and-eigenvectors-c2), so every diagonal entry of \( \U \) is \( 0 \) by @thm-diagonal-of-triangular-form; likewise for \( \U' \). So \( \U + \U' = \P^{-1}(\N + \M)\P \) is upper triangular with zero diagonal. A matrix \( \X \) of this kind is nilpotent: \( \X\cvec{e}_1 = \cvec{0} \) and \( \X\cvec{e}_j \in \Span(\cvec{e}_1, \dots, \cvec{e}_{j-1}) \), so by induction \( \X^j\cvec{e}_j = \cvec{0} \) and \( \X^n = 0 \). Hence \( (\N + \M)^n = \P(\U + \U')^n\P^{-1} = 0 \).
 :::

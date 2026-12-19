@@ -21,11 +21,11 @@ In words: for an operator, we are free to choose **any** basis, and we ask wheth
 **Examples.**
 
 - **Diagonal matrices** are diagonalizable, with \( \P = \I \). So is every scalar operator \( c\,\id_V \), whose matrix is \( c\I \) in every basis.
-- **The degenerate cases.** Every \( 1 \times 1 \) matrix is diagonal. On \( V = \{\0\} \), the empty basis gives the empty matrix, which counts as diagonal. These cases are harmless, but they remind us that diagonalizability is a question about repeated eigenvalues and missing eigenvectors, which need room to occur.
+- **The degenerate cases.** Every \( 1 \times 1 \) matrix is diagonal. On \( V = \{\elem{0}\} \), the empty basis gives the empty matrix, which counts as diagonal. These cases are harmless, but they remind us that diagonalizability is a question about repeated eigenvalues and missing eigenvectors, which need room to occur.
 - **A \( 2 \times 2 \) matrix.** In @exm-eigenvalues-2x2, \( \A = \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix} \) has eigenvectors \( (2, 3) \) for \( 4 \) and \( (1, -1) \) for \( -1 \). They form a basis of \( \nR^2 \), so \( \A \) is diagonalizable, with \( \P = \begin{pmatrix} 2 & 1 \\ 3 & -1 \end{pmatrix} \) and \( \D = \diag(4, -1) \); we check this below.
 - **Projections and involutions.** A projection \( P \) satisfies \( V = \im P \oplus \ker P \) with \( P \) the identity on \( \im P \) and zero on \( \ker P \) (@thm-projection-direct-sum). A basis of \( \im P \) followed by a basis of \( \ker P \) is a basis \( \cB \) with \( \mtx{P}{\cB}{\cB} = \diag(1, \dots, 1, 0, \dots, 0) \). In characteristic not \( 2 \), an involution splits \( V = E_{+} \oplus E_{-} \) (@thm-involution-decomposition), and gives \( \diag(1, \dots, 1, -1, \dots, -1) \) in the same way.
 
-**Non-example by minimal change.** Change the \( (1, 2) \)-entry of \( \I_2 \) from \( 0 \) to \( 1 \), giving \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) over any field \( F \). It is still triangular with the single eigenvalue \( 1 \), and still invertible. What fails is the existence of a basis of eigenvectors: \( E_1(\J) = \ker\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \Span(\e_1) \) is a line, so every eigenvector of \( \J \) is a multiple of \( \e_1 \), and no two eigenvectors are independent. By the unwinding in Section 2, no basis \( \cB \) makes \( \mtx{T_{\J}}{\cB}{\cB} \) diagonal. (Directly: if \( \P^{-1}\J \P = \D \) were diagonal, its diagonal entries would be eigenvalues of \( \J \), so \( \D = \I \), and then \( \J = \P \I \P^{-1} = \I \), which is false.)
+**Non-example by minimal change.** Change the \( (1, 2) \)-entry of \( \I_2 \) from \( 0 \) to \( 1 \), giving \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) over any field \( F \). It is still triangular with the single eigenvalue \( 1 \), and still invertible. What fails is the existence of a basis of eigenvectors: \( E_1(\J) = \ker\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \Span(\cvec{e}_1) \) is a line, so every eigenvector of \( \J \) is a multiple of \( \cvec{e}_1 \), and no two eigenvectors are independent. By the unwinding in Section 2, no basis \( \cB \) makes \( \mtx{T_{\J}}{\cB}{\cB} \) diagonal. (Directly: if \( \P^{-1}\J \P = \D \) were diagonal, its diagonal entries would be eigenvalues of \( \J \), so \( \D = \I \), and then \( \J = \P \I \P^{-1} = \I \), which is false.)
 
 **Why this definition.** We ask for similarity to a diagonal matrix, not equality, because the basis is ours to choose; a matrix like \( \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix} \) has nothing diagonal about it until the right basis is found. We insist that \( \P \) and \( \D \) have entries in \( F \), because otherwise the word would not depend on the field and would hide a real phenomenon: the rotation \( \R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \) has no real eigenvector, so it is not diagonalizable over \( \nR \), while over \( \nC \) it becomes \( \diag(i, -i) \) (Section 2). The name says what the definition promises: the operator can be **made** diagonal.
 
@@ -53,7 +53,7 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n
 In that case, if \( \cB \) is a basis of eigenvectors, then \( \mtx{T}{\cB}{\cB} \) is diagonal, its diagonal entries are the eigenvalues of the corresponding basis vectors, and each \( \lambda_i \) appears on the diagonal exactly \( a_T(\lambda_i) = g_T(\lambda_i) \) times.
 :::
 
-(For \( k = 0 \) the sum in (c) is \( \{\0\} \) and the sum in (d) is \( 0 \); all five conditions are then false, since \( n \ge 1 \).)
+(For \( k = 0 \) the sum in (c) is \( \{\elem{0}\} \) and the sum in (d) is \( 0 \); all five conditions are then false, since \( n \ge 1 \).)
 
 ::: {.idea}
 **Plan:** prove (a) \( \imp \) (b) \( \imp \) (c) \( \imp \) (d) \( \imp \) (e) \( \imp \) (b) \( \imp \) (a).
@@ -68,7 +68,7 @@ The hard work was done in Sections 2 and 3; this proof only assembles it.
 :::
 
 ::: {.proof}
-(a) \( \eqv \) (b). Let \( \cB = (\v_1, \dots, \v_n) \) be a basis of \( V \). By @def-matrix-of-linear-map, column \( j \) of \( \mtx{T}{\cB}{\cB} \) is \( \coord{T\v_j}{\cB} \), and this column is \( d_j\e_j \) if and only if \( T\v_j = d_j\v_j \). Hence \( \mtx{T}{\cB}{\cB} = \diag(d_1, \dots, d_n) \) if and only if \( T\v_j = d_j\v_j \) for every \( j \). Since basis vectors are non-zero, this says that every \( \v_j \) is an eigenvector of \( T \), for the eigenvalue \( d_j \). So a basis makes \( \mtx{T}{\cB}{\cB} \) diagonal exactly when it consists of eigenvectors, which also proves the final statement about the diagonal entries, apart from the count.
+(a) \( \eqv \) (b). Let \( \cB = (\elem{v}_1, \dots, \elem{v}_n) \) be a basis of \( V \). By @def-matrix-of-linear-map, column \( j \) of \( \mtx{T}{\cB}{\cB} \) is \( \coord{T\elem{v}_j}{\cB} \), and this column is \( d_j\cvec{e}_j \) if and only if \( T\elem{v}_j = d_j\elem{v}_j \). Hence \( \mtx{T}{\cB}{\cB} = \diag(d_1, \dots, d_n) \) if and only if \( T\elem{v}_j = d_j\elem{v}_j \) for every \( j \). Since basis vectors are non-zero, this says that every \( \elem{v}_j \) is an eigenvector of \( T \), for the eigenvalue \( d_j \). So a basis makes \( \mtx{T}{\cB}{\cB} \) diagonal exactly when it consists of eigenvectors, which also proves the final statement about the diagonal entries, apart from the count.
 
 (b) \( \imp \) (c). Let \( \cB \) be a basis of eigenvectors. Each vector of \( \cB \) lies in \( E_{\lambda_i}(T) \) for some \( i \), so \( \cB \subseteq E_{\lambda_1}(T) + \dots + E_{\lambda_k}(T) \). This sum is a subspace (@thm-subspace-sum) containing a spanning list of \( V \), so it equals \( V \). By @cor-eigenspaces-direct-sum the sum is direct.
 
@@ -98,7 +98,7 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n
 :::
 
 ::: {.proof}
-Let \( \lambda_1, \dots, \lambda_n \) be the eigenvalues. Each \( \lambda_i \) is an eigenvalue, so \( E_{\lambda_i}(T) \ne \{\0\} \) (@def-eigenspace) and \( \dim E_{\lambda_i}(T) \ge 1 \), so \( \sum_i \dim E_{\lambda_i}(T) \ge n \), and by @cor-eigenspaces-direct-sum the sum is at most \( n \). Hence it equals \( n \), and \( T \) is diagonalizable by @thm-diagonalization ((d) \( \imp \) (a)).
+Let \( \lambda_1, \dots, \lambda_n \) be the eigenvalues. Each \( \lambda_i \) is an eigenvalue, so \( E_{\lambda_i}(T) \ne \{\elem{0}\} \) (@def-eigenspace) and \( \dim E_{\lambda_i}(T) \ge 1 \), so \( \sum_i \dim E_{\lambda_i}(T) \ge n \), and by @cor-eigenspaces-direct-sum the sum is at most \( n \). Hence it equals \( n \), and \( T \) is diagonalizable by @thm-diagonalization ((d) \( \imp \) (a)).
 :::
 
 So a matrix whose characteristic polynomial has \( n \) distinct roots in \( F \) is diagonalizable over \( F \); for example \( \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} \) is, because its eigenvalues \( 2 \) and \( 3 \) are distinct. This is the generic situation, but it is only a sufficient condition.
@@ -117,7 +117,7 @@ The first has distinct eigenvalues \( 3, 5 \), so it is diagonalizable by @cor-d
 
 ## Computing \( \P \) and \( \D \)
 
-For a matrix \( \A \in M_n(F) \), a basis of eigenvectors turns into the matrices \( \P \) and \( \D \) of @def-diagonalizable directly. Let \( (\v_1, \dots, \v_n) \) be a basis of \( F^n \) with \( \A\v_j = d_j\v_j \), let \( \P \) be the matrix with **columns** \( \v_1, \dots, \v_n \), and \( \D = \diag(d_1, \dots, d_n) \). By the column view of matrix multiplication (@thm-three-views-of-product), column \( j \) of \( \A \P \) is \( \A\v_j = d_j\v_j \), and column \( j \) of \( \P \D \) is \( \P(d_j\e_j) = d_j\v_j \). So
+For a matrix \( \A \in M_n(F) \), a basis of eigenvectors turns into the matrices \( \P \) and \( \D \) of @def-diagonalizable directly. Let \( (\cvec{v}_1, \dots, \cvec{v}_n) \) be a basis of \( F^n \) with \( \A\cvec{v}_j = d_j\cvec{v}_j \), let \( \P \) be the matrix with **columns** \( \cvec{v}_1, \dots, \cvec{v}_n \), and \( \D = \diag(d_1, \dots, d_n) \). By the column view of matrix multiplication (@thm-three-views-of-product), column \( j \) of \( \A \P \) is \( \A\cvec{v}_j = d_j\cvec{v}_j \), and column \( j \) of \( \P \D \) is \( \P(d_j\cvec{e}_j) = d_j\cvec{v}_j \). So
 \[
 \A \P = \P \D .
 \]
@@ -210,11 +210,11 @@ The Fibonacci numbers are defined by \( F_0 = 0 \), \( F_1 = 1 \) and \( F_{k+2}
 :::
 
 ::: {.solution}
-*A vector recurrence.* Put \( \x_k = (F_{k+1}, F_k) \in \nR^2 \). The recurrence says
+*A vector recurrence.* Put \( \cvec{x}_k = (F_{k+1}, F_k) \in \nR^2 \). The recurrence says
 \[
-\x_{k+1} = \begin{pmatrix} F_{k+2} \\ F_{k+1} \end{pmatrix} = \begin{pmatrix} F_{k+1} + F_k \\ F_{k+1} \end{pmatrix} = \A\x_k, \qquad \A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}.
+\cvec{x}_{k+1} = \begin{pmatrix} F_{k+2} \\ F_{k+1} \end{pmatrix} = \begin{pmatrix} F_{k+1} + F_k \\ F_{k+1} \end{pmatrix} = \A\cvec{x}_k, \qquad \A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}.
 \]
-By induction on \( k \), \( \x_k = \A^k\x_0 \) with \( \x_0 = (1, 0) \).
+By induction on \( k \), \( \cvec{x}_k = \A^k\cvec{x}_0 \) with \( \cvec{x}_0 = (1, 0) \).
 
 *Eigenvalues.* \( \tr \A = 1 \) and \( \det \A = -1 \), so \( p_{\A}(x) = x^2 - x - 1 \), with the two real roots
 \[
@@ -228,15 +228,15 @@ They are distinct, so \( \A \) is diagonalizable over \( \nR \) (@cor-distinct-e
 \]
 where \( \det \P = \varphi - \psi = \sqrt5 \ne 0 \) and \( \P^{-1} \) comes from @thm-two-by-two-inverse.
 
-*The power.* By @thm-powers-diagonalizable, \( \x_k = \P \D^k\P^{-1}\x_0 \). Working from the right:
+*The power.* By @thm-powers-diagonalizable, \( \cvec{x}_k = \P \D^k\P^{-1}\cvec{x}_0 \). Working from the right:
 \[
 \begin{aligned}
-\P^{-1}\x_0 &= \frac{1}{\sqrt5}\begin{pmatrix} 1 \\ -1 \end{pmatrix}, \\
-\D^k\P^{-1}\x_0 &= \frac{1}{\sqrt5}\begin{pmatrix} \varphi^k \\ -\psi^k \end{pmatrix}, \\
-\P \D^k\P^{-1}\x_0 &= \frac{1}{\sqrt5}\begin{pmatrix} \varphi^{k+1} - \psi^{k+1} \\ \varphi^k - \psi^k \end{pmatrix}.
+\P^{-1}\cvec{x}_0 &= \frac{1}{\sqrt5}\begin{pmatrix} 1 \\ -1 \end{pmatrix}, \\
+\D^k\P^{-1}\cvec{x}_0 &= \frac{1}{\sqrt5}\begin{pmatrix} \varphi^k \\ -\psi^k \end{pmatrix}, \\
+\P \D^k\P^{-1}\cvec{x}_0 &= \frac{1}{\sqrt5}\begin{pmatrix} \varphi^{k+1} - \psi^{k+1} \\ \varphi^k - \psi^k \end{pmatrix}.
 \end{aligned}
 \]
-The second entry of \( \x_k \) is \( F_k \), so
+The second entry of \( \cvec{x}_k \) is \( F_k \), so
 \[
 F_k = \frac{\varphi^k - \psi^k}{\sqrt5} = \frac{1}{\sqrt5}\left[\left(\frac{1 + \sqrt5}{2}\right)^{k} - \left(\frac{1 - \sqrt5}{2}\right)^{k}\right].
 \]
@@ -394,9 +394,9 @@ For \( t \in \nR \), let \( \A_t = \begin{pmatrix} 1 & 1 & 0 \\ 0 & t & 0 \\ 0 &
 
 *Case \( t = 1 \).* Then \( a(1) = 2 \), and \( \A_1 - \I = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix} \) has rank \( 2 \), so \( g(1) = 1 < 2 \). Not diagonalizable.
 
-*Case \( t = 2 \).* Then \( a(2) = 2 \), and \( \A_2 - 2\I = \begin{pmatrix} -1 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \) has rank \( 1 \), so \( g(2) = 2 = a(2) \); also \( g(1) = a(1) = 1 \). Diagonalizable, with eigenvectors \( \e_1 \) for \( 1 \) and \( (1, 1, 0), \e_3 \) for \( 2 \).
+*Case \( t = 2 \).* Then \( a(2) = 2 \), and \( \A_2 - 2\I = \begin{pmatrix} -1 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \) has rank \( 1 \), so \( g(2) = 2 = a(2) \); also \( g(1) = a(1) = 1 \). Diagonalizable, with eigenvectors \( \cvec{e}_1 \) for \( 1 \) and \( (1, 1, 0), \cvec{e}_3 \) for \( 2 \).
 
-Hence \( \A_t \) is diagonalizable over \( \nR \) if and only if \( t \ne 1 \). In both exceptional cases a diagonal entry is repeated, but only for \( t = 1 \) is an eigenvector lost: the entry \( 1 \) in position \( (1, 2) \) couples \( \e_1 \) and \( \e_2 \), and it matters only when their diagonal entries agree.
+Hence \( \A_t \) is diagonalizable over \( \nR \) if and only if \( t \ne 1 \). In both exceptional cases a diagonal entry is repeated, but only for \( t = 1 \) is an eigenvector lost: the entry \( 1 \) in position \( (1, 2) \) couples \( \cvec{e}_1 \) and \( \cvec{e}_2 \), and it matters only when their diagonal entries agree.
 :::
 
 ### C. Going deeper
@@ -414,7 +414,7 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \), and \( k \ge 1 \).
 ::::
 
 ::: {.solution}
-(a) Let \( \A\v = \lambda\v \) with \( \v \ne \0 \). By @exr-eigenvalues-and-eigenvectors-b3 (a), \( \v = \I\v = \A^k\v = \lambda^k\v \), so \( (\lambda^k - 1)\v = \0 \) and \( \lambda^k = 1 \) by @thm-zero-product.
+(a) Let \( \A\cvec{v} = \lambda\cvec{v} \) with \( \cvec{v} \ne \cvec{0} \). By @exr-eigenvalues-and-eigenvectors-b3 (a), \( \cvec{v} = \I\cvec{v} = \A^k\cvec{v} = \lambda^k\cvec{v} \), so \( (\lambda^k - 1)\cvec{v} = \cvec{0} \) and \( \lambda^k = 1 \) by @thm-zero-product.
 
 (b) Write \( \A = \P \D \P^{-1} \) with \( \D = \diag(d_1, \dots, d_n) \) (@def-diagonalizable). The \( d_i \) are eigenvalues of \( \A \): \( \D \) and \( \A \) are similar, so \( p_{\D} = p_{\A} \) (@thm-charpoly-similarity-invariant), and each \( d_i \) is a root of \( p_{\D} = \prod_j (x - d_j) \). So \( d_i^k = 1 \) for all \( i \), and by @thm-powers-diagonalizable, \( \A^k = \P\,\diag(d_1^k, \dots, d_n^k)\,\P^{-1} = \P \I \P^{-1} = \I \).
 
