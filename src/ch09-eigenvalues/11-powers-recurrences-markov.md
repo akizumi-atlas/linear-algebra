@@ -1,22 +1,22 @@
 # Powers, Recurrences and Markov Chains
 
-Section 4 promised that diagonalization is a tool for computation, and the Fibonacci numbers gave a first taste. This section collects three situations in which a quantity evolves in discrete steps by a fixed linear rule: a vector recurrence \( \x_{k+1} = \A\x_k \), a scalar recurrence such as \( a_{k+3} = 2a_{k+2} + a_{k+1} - 2a_k \), and a system that moves at random between finitely many states. In each case the state after \( k \) steps is a matrix power applied to the starting state, and the eigenvalues decide what happens in the long run. We use only the explicit formula \( \A^k = \P \D^k\P^{-1} \) and limits of sequences of numbers, one entry at a time.
+Section 4 promised that diagonalization is a tool for computation, and the Fibonacci numbers gave a first taste. This section collects three situations in which a quantity evolves in discrete steps by a fixed linear rule: a vector recurrence \( \cvec{x}_{k+1} = \A\cvec{x}_k \), a scalar recurrence such as \( a_{k+3} = 2a_{k+2} + a_{k+1} - 2a_k \), and a system that moves at random between finitely many states. In each case the state after \( k \) steps is a matrix power applied to the starting state, and the eigenvalues decide what happens in the long run. We use only the explicit formula \( \A^k = \P \D^k\P^{-1} \) and limits of sequences of numbers, one entry at a time.
 
 ## Vector recurrences
 
-A **linear recurrence** of first order is a rule \( \x_{k+1} = \A\x_k \) for \( k \in \nN \), with \( \A \in M_n(F) \) fixed and a starting vector \( \x_0 \in F^n \). By induction on \( k \), the unique sequence obeying the rule is \( \x_k = \A^k\x_0 \). The question is how to see this power, and diagonalization answers it by changing to coordinates in which \( \A \) acts coordinate by coordinate.
+A **linear recurrence** of first order is a rule \( \cvec{x}_{k+1} = \A\cvec{x}_k \) for \( k \in \nN \), with \( \A \in M_n(F) \) fixed and a starting vector \( \cvec{x}_0 \in F^n \). By induction on \( k \), the unique sequence obeying the rule is \( \cvec{x}_k = \A^k\cvec{x}_0 \). The question is how to see this power, and diagonalization answers it by changing to coordinates in which \( \A \) acts coordinate by coordinate.
 
 ::: {#thm-linear-recurrence-solution}
 [Solving a Diagonalizable Recurrence]
 
-Let \( \A \in M_n(F) \) be diagonalizable, with \( \A = \P \D \P^{-1} \), \( \D = \diag(\lambda_1, \dots, \lambda_n) \), and let \( \v_1, \dots, \v_n \) be the columns of \( \P \). Let \( \x_0 \in F^n \), and let \( (c_1, \dots, c_n) = \P^{-1}\x_0 \), so that \( \x_0 = c_1\v_1 + \dots + c_n\v_n \). Then the sequence defined by \( \x_{k+1} = \A\x_k \) is
+Let \( \A \in M_n(F) \) be diagonalizable, with \( \A = \P \D \P^{-1} \), \( \D = \diag(\lambda_1, \dots, \lambda_n) \), and let \( \cvec{v}_1, \dots, \cvec{v}_n \) be the columns of \( \P \). Let \( \cvec{x}_0 \in F^n \), and let \( (c_1, \dots, c_n) = \P^{-1}\cvec{x}_0 \), so that \( \cvec{x}_0 = c_1\cvec{v}_1 + \dots + c_n\cvec{v}_n \). Then the sequence defined by \( \cvec{x}_{k+1} = \A\cvec{x}_k \) is
 \[
-\x_k = \A^k\x_0 = c_1\lambda_1^k\,\v_1 + c_2\lambda_2^k\,\v_2 + \dots + c_n\lambda_n^k\,\v_n \qquad (k \in \nN).
+\cvec{x}_k = \A^k\cvec{x}_0 = c_1\lambda_1^k\,\cvec{v}_1 + c_2\lambda_2^k\,\cvec{v}_2 + \dots + c_n\lambda_n^k\,\cvec{v}_n \qquad (k \in \nN).
 \]
 :::
 
 ::: {.proof}
-By induction on \( k \), \( \x_k = \A^k\x_0 \): this holds for \( k = 0 \) since \( \A^0 = \I \), and \( \x_{k+1} = \A\x_k = \A\cdot \A^k\x_0 = \A^{k+1}\x_0 \). By @thm-powers-diagonalizable, \( \A^k\x_0 = \P \D^k\P^{-1}\x_0 = \P \D^k\c \) with \( \c = (c_1, \dots, c_n) \). Now \( \D^k\c = (\lambda_1^kc_1, \dots, \lambda_n^kc_n) \), and by @thm-matrix-times-vector-columns, \( \P \) times this vector is \( \sum_i \lambda_i^kc_i\,\v_i \). Finally, \( \P\c = \x_0 \) says \( \x_0 = \sum_i c_i\v_i \), by the same result.
+By induction on \( k \), \( \cvec{x}_k = \A^k\cvec{x}_0 \): this holds for \( k = 0 \) since \( \A^0 = \I \), and \( \cvec{x}_{k+1} = \A\cvec{x}_k = \A\cdot \A^k\cvec{x}_0 = \A^{k+1}\cvec{x}_0 \). By @thm-powers-diagonalizable, \( \A^k\cvec{x}_0 = \P \D^k\P^{-1}\cvec{x}_0 = \P \D^k\cvec{c} \) with \( \cvec{c} = (c_1, \dots, c_n) \). Now \( \D^k\cvec{c} = (\lambda_1^kc_1, \dots, \lambda_n^kc_n) \), and by @thm-matrix-times-vector-columns, \( \P \) times this vector is \( \sum_i \lambda_i^kc_i\,\cvec{v}_i \). Finally, \( \P\cvec{c} = \cvec{x}_0 \) says \( \cvec{x}_0 = \sum_i c_i\cvec{v}_i \), by the same result.
 :::
 
 In words: expand the starting vector in a basis of eigenvectors; each coordinate is then multiplied by its own eigenvalue at every step, independently of the others. Over \( \nR \) or \( \nC \), where absolute values are available, the long-run behavior is visible at once. Terms with \( |\lambda_i| < 1 \) die out, terms with \( |\lambda_i| > 1 \) grow, and the largest \( |\lambda_i| \) with \( c_i \ne 0 \) wins. The worked Fibonacci example (@exm-fibonacci-binet) is the case \( n = 2 \).
@@ -36,7 +36,7 @@ Such a sequence is determined by its **initial values** \( a_0, \dots, a_{n-1} \
 \[
 p(x) = x^n + c_{n-1}x^{n-1} + \dots + c_1x + c_0
 \]
-is called the **characteristic polynomial of the recurrence**; the name is justified below. Put \( \x_k = (a_k, a_{k+1}, \dots, a_{k+n-1}) \in F^n \). Then \( (\ast) \) says exactly \( \x_{k+1} = \C\x_k \), where
+is called the **characteristic polynomial of the recurrence**; the name is justified below. Put \( \cvec{x}_k = (a_k, a_{k+1}, \dots, a_{k+n-1}) \in F^n \). Then \( (\ast) \) says exactly \( \cvec{x}_{k+1} = \C\cvec{x}_k \), where
 \[
 \C = \begin{pmatrix} 0 & 1 & 0 & \cdots & 0 \\ 0 & 0 & 1 & \cdots & 0 \\ \vdots & & & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 1 \\ -c_0 & -c_1 & -c_2 & \cdots & -c_{n-1} \end{pmatrix}:
 \]
@@ -59,15 +59,15 @@ Why powers of the roots? A geometric sequence \( a_k = \lambda^k \) satisfies \(
 ::: {.proof}
 \( (\impby) \) For each \( i \) and \( k \), \( \lambda_i^{k+n} + c_{n-1}\lambda_i^{k+n-1} + \dots + c_0\lambda_i^k = \lambda_i^k\,p(\lambda_i) = 0 \). If \( a_k = \sum_i b_i\lambda_i^k \), then the left side of \( (\ast) \) is \( \sum_i b_i \cdot 0 = 0 \), after regrouping the finite sums.
 
-\( (\imp) \) Let \( (a_k) \) satisfy \( (\ast) \), and let \( \x_k \) and \( \C \) be as above, so \( \x_{k+1} = \C\x_k \). For each \( i \), let \( \w_i = (1, \lambda_i, \lambda_i^2, \dots, \lambda_i^{n-1}) \). Then \( \C\w_i = \lambda_i\w_i \): for \( r \le n - 1 \), entry \( r \) of \( \C\w_i \) is entry \( r + 1 \) of \( \w_i \), which is \( \lambda_i^r = \lambda_i \cdot \lambda_i^{r-1} \); and the last entry is \( -(c_0 + c_1\lambda_i + \dots + c_{n-1}\lambda_i^{n-1}) = \lambda_i^n - p(\lambda_i) = \lambda_i^n = \lambda_i \cdot \lambda_i^{n-1} \). Let \( \W \) be the matrix with columns \( \w_1, \dots, \w_n \). Its \( (r, i) \)-entry is \( \lambda_i^{r-1} \), so \( \W = \V(\lambda_1, \dots, \lambda_n)\tp \) in the notation of @thm-vandermonde-determinant, and \( \W \) is invertible, since the \( \lambda_i \) are distinct: \( \det \W = \det \V(\lambda_1, \dots, \lambda_n) \ne 0 \) by @thm-det-transpose and @thm-vandermonde-determinant, and @thm-det-nonzero-iff-invertible applies. The columns of \( \C \W \) are \( \lambda_i\w_i \), which are the columns of \( \W\,\diag(\lambda_1, \dots, \lambda_n) \), so \( \C = \W\,\diag(\lambda_1, \dots, \lambda_n)\,\W^{-1} \).
+\( (\imp) \) Let \( (a_k) \) satisfy \( (\ast) \), and let \( \cvec{x}_k \) and \( \C \) be as above, so \( \cvec{x}_{k+1} = \C\cvec{x}_k \). For each \( i \), let \( \cvec{w}_i = (1, \lambda_i, \lambda_i^2, \dots, \lambda_i^{n-1}) \). Then \( \C\cvec{w}_i = \lambda_i\cvec{w}_i \): for \( r \le n - 1 \), entry \( r \) of \( \C\cvec{w}_i \) is entry \( r + 1 \) of \( \cvec{w}_i \), which is \( \lambda_i^r = \lambda_i \cdot \lambda_i^{r-1} \); and the last entry is \( -(c_0 + c_1\lambda_i + \dots + c_{n-1}\lambda_i^{n-1}) = \lambda_i^n - p(\lambda_i) = \lambda_i^n = \lambda_i \cdot \lambda_i^{n-1} \). Let \( \W \) be the matrix with columns \( \cvec{w}_1, \dots, \cvec{w}_n \). Its \( (r, i) \)-entry is \( \lambda_i^{r-1} \), so \( \W = \V(\lambda_1, \dots, \lambda_n)\tp \) in the notation of @thm-vandermonde-determinant, and \( \W \) is invertible, since the \( \lambda_i \) are distinct: \( \det \W = \det \V(\lambda_1, \dots, \lambda_n) \ne 0 \) by @thm-det-transpose and @thm-vandermonde-determinant, and @thm-det-nonzero-iff-invertible applies. The columns of \( \C \W \) are \( \lambda_i\cvec{w}_i \), which are the columns of \( \W\,\diag(\lambda_1, \dots, \lambda_n) \), so \( \C = \W\,\diag(\lambda_1, \dots, \lambda_n)\,\W^{-1} \).
 
-By @thm-linear-recurrence-solution, with \( (b_1, \dots, b_n) = \W^{-1}\x_0 \),
+By @thm-linear-recurrence-solution, with \( (b_1, \dots, b_n) = \W^{-1}\cvec{x}_0 \),
 \[
-\x_k = b_1\lambda_1^k\,\w_1 + \dots + b_n\lambda_n^k\,\w_n .
+\cvec{x}_k = b_1\lambda_1^k\,\cvec{w}_1 + \dots + b_n\lambda_n^k\,\cvec{w}_n .
 \]
-The first entry of \( \x_k \) is \( a_k \), and the first entry of each \( \w_i \) is \( 1 \), so \( a_k = \sum_i b_i\lambda_i^k \).
+The first entry of \( \cvec{x}_k \) is \( a_k \), and the first entry of each \( \cvec{w}_i \) is \( 1 \), so \( a_k = \sum_i b_i\lambda_i^k \).
 
-For uniqueness, suppose \( a_k = \sum_i b_i\lambda_i^k \) for all \( k \). Taking \( k = 0, \dots, n - 1 \) gives \( \W\b = (a_0, \dots, a_{n-1}) = \x_0 \), so \( \b = \W^{-1}\x_0 \) is determined by the initial values.
+For uniqueness, suppose \( a_k = \sum_i b_i\lambda_i^k \) for all \( k \). Taking \( k = 0, \dots, n - 1 \) gives \( \W\cvec{b} = (a_0, \dots, a_{n-1}) = \cvec{x}_0 \), so \( \cvec{b} = \W^{-1}\cvec{x}_0 \) is determined by the initial values.
 :::
 
 So solving a recurrence with distinct roots comes down to three steps: find the roots of \( p \), write the general form \( \sum b_i\lambda_i^k \), and fit \( b_1, \dots, b_n \) to the initial values by solving a Vandermonde system.
@@ -119,7 +119,7 @@ Here \( p = x^2 - 4x + 4 = (x - 2)^2 \), and the window matrix is \( \C = \begin
   &= 2^{k+1}\I + 2^k\N + k2^k\N + k2^{k-1}\N^2 = 2^{k+1}\I + (k + 1)2^k\N .
 \end{aligned}
 \]
-Now \( \x_k = \C^k\x_0 \) with \( \x_0 = (a_0, a_1) \), and \( a_k \) is the first entry. Row \( 1 \) of \( \C^k \) is \( \big(2^k - 2k2^{k-1},\ k2^{k-1}\big) = \big((1 - k)2^k,\ k2^{k-1}\big) \), so
+Now \( \cvec{x}_k = \C^k\cvec{x}_0 \) with \( \cvec{x}_0 = (a_0, a_1) \), and \( a_k \) is the first entry. Row \( 1 \) of \( \C^k \) is \( \big(2^k - 2k2^{k-1},\ k2^{k-1}\big) = \big((1 - k)2^k,\ k2^{k-1}\big) \), so
 \[
 a_k = (1 - k)2^ka_0 + k2^{k-1}a_1 = \Big(a_0 + \big(\tfrac{a_1}{2} - a_0\big)k\Big)2^k .
 \]
@@ -130,7 +130,7 @@ So the solutions are exactly the sequences \( a_k = (b_1 + b_2k)2^k \) with \( b
 
 Now a system that moves at random. A shared bicycle is parked each night at one of a few stations; a machine is either working or under repair. We do not know the state for sure, but we know the probability of each state, and a fixed table of probabilities for moving from one state to another in one step.
 
-Take states \( 1, \dots, n \). Record the probabilities of the states at step \( k \) as a column \( \x_k \in \nR^n \), and let \( a_{ij} \) be the probability of moving to state \( i \) in one step, given that the system is in state \( j \). The probability of being in state \( i \) at step \( k + 1 \) is the sum over the previous state \( j \) of "was in \( j \)" times "moved from \( j \) to \( i \)", that is, \( \sum_j a_{ij}(\x_k)_j \). So \( \x_{k+1} = \A\x_k \): a linear recurrence. The matrix \( \A \) has two features: its entries are probabilities, and from each state \( j \) the system must go **somewhere**, so column \( j \) adds up to \( 1 \).
+Take states \( 1, \dots, n \). Record the probabilities of the states at step \( k \) as a column \( \cvec{x}_k \in \nR^n \), and let \( a_{ij} \) be the probability of moving to state \( i \) in one step, given that the system is in state \( j \). The probability of being in state \( i \) at step \( k + 1 \) is the sum over the previous state \( j \) of "was in \( j \)" times "moved from \( j \) to \( i \)", that is, \( \sum_j a_{ij}(\cvec{x}_k)_j \). So \( \cvec{x}_{k+1} = \A\cvec{x}_k \): a linear recurrence. The matrix \( \A \) has two features: its entries are probabilities, and from each state \( j \) the system must go **somewhere**, so column \( j \) adds up to \( 1 \).
 
 *A stochastic matrix is a table of transition probabilities, one column for each starting state.*
 
@@ -140,12 +140,12 @@ Take states \( 1, \dots, n \). Record the probabilities of the states at step \(
 Let \( n \ge 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. A vector \( \x \in \nR^n \) is a **probability vector** if \( x_i \ge 0 \) for every \( i \) and \( x_1 + \dots + x_n = 1 \).
+1. A vector \( \cvec{x} \in \nR^n \) is a **probability vector** if \( x_i \ge 0 \) for every \( i \) and \( x_1 + \dots + x_n = 1 \).
 2. A matrix \( \A \in M_n(\nR) \) is **stochastic** if every column of \( \A \) is a probability vector: \( a_{ij} \ge 0 \) for **all** \( i, j \), and \( \sum_{i=1}^{n} a_{ij} = 1 \) for **every** \( j \).
 :::
 :::
 
-In words: the entries are non-negative and each **column** sums to \( 1 \). With \( \1 = (1, \dots, 1) \in \nR^n \), the column condition reads \( \1\tp \A = \1\tp \), and \( \1\tp\x = 1 \) says that the entries of \( \x \) add up to \( 1 \).
+In words: the entries are non-negative and each **column** sums to \( 1 \). With \( \cvec{1} = (1, \dots, 1) \in \nR^n \), the column condition reads \( \cvec{1}\tp \A = \cvec{1}\tp \), and \( \cvec{1}\tp\cvec{x} = 1 \) says that the entries of \( \cvec{x} \) add up to \( 1 \).
 
 **Examples.**
 
@@ -155,32 +155,32 @@ In words: the entries are non-negative and each **column** sums to \( 1 \). With
 
 **Non-example by minimal change.** Transpose the first example: \( \begin{pmatrix} 9/10 & 1/10 \\ 1/5 & 4/5 \end{pmatrix} \) still has non-negative entries, and its **rows** sum to \( 1 \), but its first column sums to \( 11/10 \). It fails the column condition. Likewise \( \begin{pmatrix} 3/2 & 0 \\ -1/2 & 1 \end{pmatrix} \) has columns summing to \( 1 \) but a negative entry.
 
-**Why this convention.** Many books write probability vectors as **rows** and multiply on the left, \( \x_{k+1}\tp = \x_k\tp \M \); their "stochastic" matrices have rows summing to \( 1 \), and they are the transposes of ours. We keep column vectors and \( \x_{k+1} = \A\x_k \), in line with the rest of the book, so our stochastic matrices are **column-stochastic**. Translating between the conventions is a transpose, which changes neither eigenvalues nor their algebraic multiplicities (@prp-left-eigenvectors-transpose).
+**Why this convention.** Many books write probability vectors as **rows** and multiply on the left, \( \cvec{x}_{k+1}\tp = \cvec{x}_k\tp \M \); their "stochastic" matrices have rows summing to \( 1 \), and they are the transposes of ours. We keep column vectors and \( \cvec{x}_{k+1} = \A\cvec{x}_k \), in line with the rest of the book, so our stochastic matrices are **column-stochastic**. Translating between the conventions is a transpose, which changes neither eigenvalues nor their algebraic multiplicities (@prp-left-eigenvectors-transpose).
 
-The first properties follow from \( \1\tp \A = \1\tp \).
+The first properties follow from \( \cvec{1}\tp \A = \cvec{1}\tp \).
 
 ::: {#prp-stochastic-properties}
 [Basic Properties of Stochastic Matrices]
 
-Let \( \A, \B \in M_n(\nR) \) be stochastic and \( \x \in \nR^n \) a probability vector. Then:
+Let \( \A, \B \in M_n(\nR) \) be stochastic and \( \cvec{x} \in \nR^n \) a probability vector. Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A\x \) is a probability vector;
+1. \( \A\cvec{x} \) is a probability vector;
 2. \( \A \B \) is stochastic, and so is \( \A^k \) for every \( k \in \nN \);
-3. \( \1 \) is a left eigenvector of \( \A \) for the eigenvalue \( 1 \); in particular \( 1 \in \spec(\A) \).
+3. \( \cvec{1} \) is a left eigenvector of \( \A \) for the eigenvalue \( 1 \); in particular \( 1 \in \spec(\A) \).
 :::
 :::
 
 ::: {.proof}
-(a) Each entry \( (\A\x)_i = \sum_j a_{ij}x_j \) is a sum of products of non-negative numbers, so it is non-negative. By associativity, \( \1\tp(\A\x) = (\1\tp \A)\x = \1\tp\x = 1 \).
+(a) Each entry \( (\A\cvec{x})_i = \sum_j a_{ij}x_j \) is a sum of products of non-negative numbers, so it is non-negative. By associativity, \( \cvec{1}\tp(\A\cvec{x}) = (\cvec{1}\tp \A)\cvec{x} = \cvec{1}\tp\cvec{x} = 1 \).
 
-(b) By @thm-three-views-of-product, column \( j \) of \( \A \B \) is \( \A\b_j \), where \( \b_j \) is column \( j \) of \( \B \), a probability vector. By (a), \( \A\b_j \) is a probability vector, so \( \A \B \) is stochastic. By induction on \( k \), \( \A^k \) is stochastic: \( \A^0 = \I \) is, and \( \A^{k+1} = \A^k\A \).
+(b) By @thm-three-views-of-product, column \( j \) of \( \A \B \) is \( \A\cvec{b}_j \), where \( \cvec{b}_j \) is column \( j \) of \( \B \), a probability vector. By (a), \( \A\cvec{b}_j \) is a probability vector, so \( \A \B \) is stochastic. By induction on \( k \), \( \A^k \) is stochastic: \( \A^0 = \I \) is, and \( \A^{k+1} = \A^k\A \).
 
-(c) \( \1\tp \A = \1\tp \) with \( \1 \ne \0 \) is @def-left-eigenvector with \( \lambda = 1 \), and @prp-left-eigenvectors-transpose gives \( 1 \in \spec(\A) \).
+(c) \( \cvec{1}\tp \A = \cvec{1}\tp \) with \( \cvec{1} \ne \cvec{0} \) is @def-left-eigenvector with \( \lambda = 1 \), and @prp-left-eigenvectors-transpose gives \( 1 \in \spec(\A) \).
 :::
 
 ::: {.warning}
-**The all-ones vector is a left eigenvector, not a right one.** For \( \A = \begin{pmatrix} 9/10 & 1/5 \\ 1/10 & 4/5 \end{pmatrix} \), \( \A\1 = (11/10, 9/10) \ne \1 \). The right eigenvectors for \( 1 \) are the multiples of \( (2, 1) \), and they carry the interesting information: the long-run probabilities. Only when the **rows** also sum to \( 1 \) is \( \1 \) a right eigenvector.
+**The all-ones vector is a left eigenvector, not a right one.** For \( \A = \begin{pmatrix} 9/10 & 1/5 \\ 1/10 & 4/5 \end{pmatrix} \), \( \A\cvec{1} = (11/10, 9/10) \ne \cvec{1} \). The right eigenvectors for \( 1 \) are the multiples of \( (2, 1) \), and they carry the interesting information: the long-run probabilities. Only when the **rows** also sum to \( 1 \) is \( \cvec{1} \) a right eigenvector.
 :::
 
 ## Markov chains
@@ -188,10 +188,10 @@ Let \( \A, \B \in M_n(\nR) \) be stochastic and \( \x \in \nR^n \) a probability
 ::: {#def-markov-chain}
 [Markov Chain, Steady State]
 
-Let \( \A \in M_n(\nR) \) be stochastic. The **Markov chain** with **transition matrix** \( \A \) and initial probability vector \( \x_0 \) is the sequence of probability vectors \( \x_{k+1} = \A\x_k \), that is, \( \x_k = \A^k\x_0 \). A **steady state** of \( \A \) is a probability vector \( \v \) with \( \A\v = \v \).
+Let \( \A \in M_n(\nR) \) be stochastic. The **Markov chain** with **transition matrix** \( \A \) and initial probability vector \( \cvec{x}_0 \) is the sequence of probability vectors \( \cvec{x}_{k+1} = \A\cvec{x}_k \), that is, \( \cvec{x}_k = \A^k\cvec{x}_0 \). A **steady state** of \( \A \) is a probability vector \( \cvec{v} \) with \( \A\cvec{v} = \cvec{v} \).
 :::
 
-Each \( \x_k \) is a probability vector by @prp-stochastic-properties. A steady state is a right eigenvector for the eigenvalue \( 1 \), scaled so that its entries add up to \( 1 \) and required to have non-negative entries; if the chain starts there, it stays there.
+Each \( \cvec{x}_k \) is a probability vector by @prp-stochastic-properties. A steady state is a right eigenvector for the eigenvalue \( 1 \), scaled so that its entries add up to \( 1 \) and required to have non-negative entries; if the chain starts there, it stays there.
 
 To talk about the long run we need limits, and we use the simplest kind. A sequence of complex matrices \( \M_k \in M_{m \times n}(\nC) \) **converges entrywise** to \( \M \) if, for every position \( (r, s) \), the number sequence \( (\M_k)_{rs} \) converges to \( \M_{rs} \). We use four facts about sequences of complex numbers from calculus: sums and constant multiples of convergent sequences converge to the sums and multiples of the limits; \( z_k \to 0 \) if and only if \( |z_k| \to 0 \); \( r^k \to 0 \) for real \( 0 \le r < 1 \); and a convergent sequence of real numbers \( \ge 0 \) has a real limit \( \ge 0 \). In particular, if \( |\lambda| < 1 \), then \( |\lambda^k| = |\lambda|^k \to 0 \) (@thm-conjugate-properties), so \( \lambda^k \to 0 \).
 
@@ -224,10 +224,10 @@ using @thm-two-by-two-inverse with \( \det \P = -3 \).
 \[
 \A^k \to \frac13\begin{pmatrix} 2 & 2 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2/3 \\ 1/3 \end{pmatrix}\begin{pmatrix} 1 & 1 \end{pmatrix}.
 \]
-Starting from \( \x_0 = \e_1 \), \( \x_k = \A^k\e_1 = \big(\frac{2 + t}{3}, \frac{1 - t}{3}\big) \to \big(\frac23, \frac13\big) \). In the long run the machine works on two days out of three. The limit does not depend on the start: for any probability vector \( \x_0 = (s, 1 - s) \), \( \A^k\x_0 \to \frac13(2s + 2(1 - s),\ s + (1 - s)) = (\frac23, \frac13) \). The vector \( \v = (\frac23, \frac13) \) is the steady state, the eigenvector \( (2, 1) \) scaled to sum \( 1 \).
+Starting from \( \cvec{x}_0 = \cvec{e}_1 \), \( \cvec{x}_k = \A^k\cvec{e}_1 = \big(\frac{2 + t}{3}, \frac{1 - t}{3}\big) \to \big(\frac23, \frac13\big) \). In the long run the machine works on two days out of three. The limit does not depend on the start: for any probability vector \( \cvec{x}_0 = (s, 1 - s) \), \( \A^k\cvec{x}_0 \to \frac13(2s + 2(1 - s),\ s + (1 - s)) = (\frac23, \frac13) \). The vector \( \cvec{v} = (\frac23, \frac13) \) is the steady state, the eigenvector \( (2, 1) \) scaled to sum \( 1 \).
 :::
 
-The example shows the general mechanism. The eigenvalue \( 1 \) survives in \( \D^k \), all others fade, and the surviving rank-one piece is (right eigenvector for \( 1 \)) times (left eigenvector for \( 1 \)), which for a stochastic matrix is the steady state times \( \1\tp \).
+The example shows the general mechanism. The eigenvalue \( 1 \) survives in \( \D^k \), all others fade, and the surviving rank-one piece is (right eigenvector for \( 1 \)) times (left eigenvector for \( 1 \)), which for a stochastic matrix is the steady state times \( \cvec{1}\tp \).
 
 ::: {#thm-markov-limit-diagonalizable}
 [Long-Run Behavior of a Diagonalizable Markov Chain]
@@ -235,33 +235,33 @@ The example shows the general mechanism. The eigenvalue \( 1 \) survives in \( \
 Let \( \A \in M_n(\nR) \), \( n \ge 1 \), be stochastic. Suppose that \( \A \) is diagonalizable over \( \nC \), that \( a_{\A}(1) = 1 \), and that every other eigenvalue \( \lambda \in \nC \) of \( \A \) has \( |\lambda| < 1 \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \A \) has exactly one steady state \( \v \);
-2. \( \A^k \to \v\1\tp \) entrywise as \( k \to \infty \);
-3. for every probability vector \( \x_0 \), the Markov chain \( \x_k = \A^k\x_0 \) converges entrywise to \( \v \).
+1. \( \A \) has exactly one steady state \( \cvec{v} \);
+2. \( \A^k \to \cvec{v}\cvec{1}\tp \) entrywise as \( k \to \infty \);
+3. for every probability vector \( \cvec{x}_0 \), the Markov chain \( \cvec{x}_k = \A^k\cvec{x}_0 \) converges entrywise to \( \cvec{v} \).
 :::
 :::
 
 ::: {.idea}
-Use the expansion \( \A^k = \sum_i \lambda_i^k\,\v_i\y_i\tp \) of Section 10. The terms with \( |\lambda_i| < 1 \) tend to \( 0 \), which leaves the single term for \( \lambda_1 = 1 \). Its left eigenvector \( \y_1 \) must be a multiple of \( \1 \), because the left eigenvectors for \( 1 \) form a line and \( \1 \) is one of them. Rescaling turns \( \v_1\y_1\tp \) into \( \v\1\tp \), and the non-negativity of \( \v \) comes for free as a limit of non-negative entries.
+Use the expansion \( \A^k = \sum_i \lambda_i^k\,\cvec{v}_i\cvec{y}_i\tp \) of Section 10. The terms with \( |\lambda_i| < 1 \) tend to \( 0 \), which leaves the single term for \( \lambda_1 = 1 \). Its left eigenvector \( \cvec{y}_1 \) must be a multiple of \( \cvec{1} \), because the left eigenvectors for \( 1 \) form a line and \( \cvec{1} \) is one of them. Rescaling turns \( \cvec{v}_1\cvec{y}_1\tp \) into \( \cvec{v}\cvec{1}\tp \), and the non-negativity of \( \cvec{v} \) comes for free as a limit of non-negative entries.
 :::
 
 ::: {.proof}
-Since \( \A \) is diagonalizable over \( \nC \), there are an invertible \( \P \in M_n(\nC) \) and \( \D = \diag(\lambda_1, \dots, \lambda_n) \) with \( \A = \P \D \P^{-1} \). A diagonal matrix is upper triangular, so each eigenvalue occurs on the diagonal of \( \D \) as often as its algebraic multiplicity (@thm-diagonal-of-triangular-form (b)); in particular \( 1 \) occurs exactly once, because \( a_{\A}(1) = 1 \). Permuting the columns of \( \P \) and the diagonal entries of \( \D \) together leaves \( \A = \P \D \P^{-1} \) intact, so we may assume \( \lambda_1 = 1 \), and then \( |\lambda_i| < 1 \) for \( i \ge 2 \) by hypothesis. Let \( \v_i \) be the columns of \( \P \) and \( \y_i\tp \) the rows of \( \P^{-1} \). By @prp-left-right-eigen-expansion, for every \( k \),
+Since \( \A \) is diagonalizable over \( \nC \), there are an invertible \( \P \in M_n(\nC) \) and \( \D = \diag(\lambda_1, \dots, \lambda_n) \) with \( \A = \P \D \P^{-1} \). A diagonal matrix is upper triangular, so each eigenvalue occurs on the diagonal of \( \D \) as often as its algebraic multiplicity (@thm-diagonal-of-triangular-form (b)); in particular \( 1 \) occurs exactly once, because \( a_{\A}(1) = 1 \). Permuting the columns of \( \P \) and the diagonal entries of \( \D \) together leaves \( \A = \P \D \P^{-1} \) intact, so we may assume \( \lambda_1 = 1 \), and then \( |\lambda_i| < 1 \) for \( i \ge 2 \) by hypothesis. Let \( \cvec{v}_i \) be the columns of \( \P \) and \( \cvec{y}_i\tp \) the rows of \( \P^{-1} \). By @prp-left-right-eigen-expansion, for every \( k \),
 \[
-\A^k = \v_1\y_1\tp + \sum_{i=2}^{n} \lambda_i^k\,\v_i\y_i\tp .
+\A^k = \cvec{v}_1\cvec{y}_1\tp + \sum_{i=2}^{n} \lambda_i^k\,\cvec{v}_i\cvec{y}_i\tp .
 \]
-Each entry of the sum is \( \sum_{i \ge 2} \lambda_i^k\,z_i \) for fixed complex numbers \( z_i \), and \( \lambda_i^k \to 0 \) for \( i \ge 2 \). Hence \( \A^k \to \L = \v_1\y_1\tp \) entrywise.
+Each entry of the sum is \( \sum_{i \ge 2} \lambda_i^k\,z_i \) for fixed complex numbers \( z_i \), and \( \lambda_i^k \to 0 \) for \( i \ge 2 \). Hence \( \A^k \to \L = \cvec{v}_1\cvec{y}_1\tp \) entrywise.
 
-*The shape of \( \L \).* By @prp-left-right-eigen-expansion, \( \y_1 \) is a left eigenvector for \( 1 \), and so is \( \1 \) (@prp-stochastic-properties). Both lie in \( E_1(\A\tp) \subseteq \nC^n \) (@prp-left-eigenvectors-transpose (a)), which has dimension \( g_{\A\tp}(1) = g_{\A}(1) \le a_{\A}(1) = 1 \) by @prp-left-eigenvectors-transpose (b) and @thm-geometric-le-algebraic. Since \( \1 \ne \0 \), \( \y_1 = c\1 \) for some \( c \in \nC \). Put \( \v = c\v_1 \). Then \( \L = \v\1\tp \), \( \A\v = c\,\A\v_1 = \v \), and \( \1\tp\v = \y_1\tp\v_1 = 1 \) by @prp-left-right-eigen-expansion (b).
+*The shape of \( \L \).* By @prp-left-right-eigen-expansion, \( \cvec{y}_1 \) is a left eigenvector for \( 1 \), and so is \( \cvec{1} \) (@prp-stochastic-properties). Both lie in \( E_1(\A\tp) \subseteq \nC^n \) (@prp-left-eigenvectors-transpose (a)), which has dimension \( g_{\A\tp}(1) = g_{\A}(1) \le a_{\A}(1) = 1 \) by @prp-left-eigenvectors-transpose (b) and @thm-geometric-le-algebraic. Since \( \cvec{1} \ne \cvec{0} \), \( \cvec{y}_1 = c\cvec{1} \) for some \( c \in \nC \). Put \( \cvec{v} = c\cvec{v}_1 \). Then \( \L = \cvec{v}\cvec{1}\tp \), \( \A\cvec{v} = c\,\A\cvec{v}_1 = \cvec{v} \), and \( \cvec{1}\tp\cvec{v} = \cvec{y}_1\tp\cvec{v}_1 = 1 \) by @prp-left-right-eigen-expansion (b).
 
-*\( \v \) is a steady state.* Column \( 1 \) of \( \L = \v\1\tp \) is \( \v \). It is the limit of column \( 1 \) of \( \A^k \), and \( \A^k \) is stochastic (@prp-stochastic-properties), so every entry of \( \v \) is a limit of real numbers \( \ge 0 \), hence real and \( \ge 0 \). With \( \1\tp\v = 1 \), \( \v \) is a probability vector, and \( \A\v = \v \).
+*\( \cvec{v} \) is a steady state.* Column \( 1 \) of \( \L = \cvec{v}\cvec{1}\tp \) is \( \cvec{v} \). It is the limit of column \( 1 \) of \( \A^k \), and \( \A^k \) is stochastic (@prp-stochastic-properties), so every entry of \( \cvec{v} \) is a limit of real numbers \( \ge 0 \), hence real and \( \ge 0 \). With \( \cvec{1}\tp\cvec{v} = 1 \), \( \cvec{v} \) is a probability vector, and \( \A\cvec{v} = \cvec{v} \).
 
-*Uniqueness.* If \( \w \) is a steady state, then \( \w \in E_1(\A) \), a subspace of \( \nC^n \) of dimension \( g_{\A}(1) \le 1 \) that contains \( \v \ne \0 \). So \( \w = s\v \) for some \( s \in \nC \), and \( 1 = \1\tp\w = s\,\1\tp\v = s \). Hence \( \w = \v \). This proves (a) and (b).
+*Uniqueness.* If \( \cvec{w} \) is a steady state, then \( \cvec{w} \in E_1(\A) \), a subspace of \( \nC^n \) of dimension \( g_{\A}(1) \le 1 \) that contains \( \cvec{v} \ne \cvec{0} \). So \( \cvec{w} = s\cvec{v} \) for some \( s \in \nC \), and \( 1 = \cvec{1}\tp\cvec{w} = s\,\cvec{1}\tp\cvec{v} = s \). Hence \( \cvec{w} = \cvec{v} \). This proves (a) and (b).
 
-(c) Entry \( r \) of \( \A^k\x_0 \) is \( \sum_s (\A^k)_{rs}(\x_0)_s \), which by (b) converges to \( \sum_s v_r(\x_0)_s = v_r\,(\1\tp\x_0) = v_r \).
+(c) Entry \( r \) of \( \A^k\cvec{x}_0 \) is \( \sum_s (\A^k)_{rs}(\cvec{x}_0)_s \), which by (b) converges to \( \sum_s v_r(\cvec{x}_0)_s = v_r\,(\cvec{1}\tp\cvec{x}_0) = v_r \).
 :::
 
-In practice: find the eigenvalues, check the hypotheses, and compute \( \v \) by solving \( (\A - \I)\v = \0 \) and scaling. Then (c) gives the long run **without** computing \( \P^{-1} \) at all.
+In practice: find the eigenvalues, check the hypotheses, and compute \( \cvec{v} \) by solving \( (\A - \I)\cvec{v} = \cvec{0} \) and scaling. Then (c) gives the long run **without** computing \( \P^{-1} \) at all.
 
 ::: {#exm-three-state-markov}
 [Bicycles at Three Stations]
@@ -280,13 +280,13 @@ for instance a bicycle at station \( 3 \) stays there with probability \( 3/4 \)
 \A\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix} = \frac14\begin{pmatrix} -2 \\ 0 \\ 2 \end{pmatrix}, \qquad
 \A\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix} = \frac14\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}.
 \]
-So \( 1, \frac12, \frac14 \) are eigenvalues, with eigenvectors \( \v_1 = (1, 2, 3) \), \( \v_2 = (-1, 0, 1) \), \( \v_3 = (-1, 1, 0) \). A \( 3 \times 3 \) matrix has at most three eigenvalues (@cor-eigenspaces-direct-sum), so these are all; they are distinct, so \( \A \) is diagonalizable (@cor-distinct-eigenvalues-diagonalizable) and \( a_{\A}(1) = 1 \). As a check, \( \tr \A = \frac74 = 1 + \frac12 + \frac14 \). The hypotheses of @thm-markov-limit-diagonalizable hold.
+So \( 1, \frac12, \frac14 \) are eigenvalues, with eigenvectors \( \cvec{v}_1 = (1, 2, 3) \), \( \cvec{v}_2 = (-1, 0, 1) \), \( \cvec{v}_3 = (-1, 1, 0) \). A \( 3 \times 3 \) matrix has at most three eigenvalues (@cor-eigenspaces-direct-sum), so these are all; they are distinct, so \( \A \) is diagonalizable (@cor-distinct-eigenvalues-diagonalizable) and \( a_{\A}(1) = 1 \). As a check, \( \tr \A = \frac74 = 1 + \frac12 + \frac14 \). The hypotheses of @thm-markov-limit-diagonalizable hold.
 
 *The expansion.* With \( \P = \begin{pmatrix} 1 & -1 & -1 \\ 2 & 0 & 1 \\ 3 & 1 & 0 \end{pmatrix} \), whose determinant is \( -6 \),
 \[
 \P^{-1} = \begin{pmatrix} 1/6 & 1/6 & 1/6 \\ -1/2 & -1/2 & 1/2 \\ -1/3 & 2/3 & -1/3 \end{pmatrix},
 \]
-as multiplying out \( \P^{-1}\P = \I \) confirms. The first row is \( \frac16\1\tp \), a multiple of \( \1\tp \) as the proof of the theorem predicts. By @prp-left-right-eigen-expansion,
+as multiplying out \( \P^{-1}\P = \I \) confirms. The first row is \( \frac16\cvec{1}\tp \), a multiple of \( \cvec{1}\tp \) as the proof of the theorem predicts. By @prp-left-right-eigen-expansion,
 \[
 \A^k = \frac16\begin{pmatrix} 1 & 1 & 1 \\ 2 & 2 & 2 \\ 3 & 3 & 3 \end{pmatrix} + \frac{1}{2^{k}}\cdot\frac12\begin{pmatrix} 1 & 1 & -1 \\ 0 & 0 & 0 \\ -1 & -1 & 1 \end{pmatrix} + \frac{1}{4^{k}}\cdot\frac13\begin{pmatrix} 1 & -2 & 1 \\ -1 & 2 & -1 \\ 0 & 0 & 0 \end{pmatrix}.
 \]
@@ -294,13 +294,13 @@ For example, the \( (1, 1) \)-entry of \( \A^k \) is \( \frac16 + \frac12\cdot 2
 
 *The limit.* As \( k \to \infty \), \( 2^{-k} \to 0 \) and \( 4^{-k} \to 0 \), so
 \[
-\A^k \to \frac16\begin{pmatrix} 1 & 1 & 1 \\ 2 & 2 & 2 \\ 3 & 3 & 3 \end{pmatrix} = \v\1\tp, \qquad \v = \Big(\frac16, \frac13, \frac12\Big).
+\A^k \to \frac16\begin{pmatrix} 1 & 1 & 1 \\ 2 & 2 & 2 \\ 3 & 3 & 3 \end{pmatrix} = \cvec{v}\cvec{1}\tp, \qquad \cvec{v} = \Big(\frac16, \frac13, \frac12\Big).
 \]
-Wherever the bicycle starts, in the long run it is at station \( 1 \), \( 2 \), \( 3 \) with probabilities \( \frac16, \frac13, \frac12 \). Directly, \( \v = \frac16\v_1 \) and \( \A\v = \v \). The slowest-fading term is the one with \( \frac12 \): each entry's gap to its limit roughly halves every night.
+Wherever the bicycle starts, in the long run it is at station \( 1 \), \( 2 \), \( 3 \) with probabilities \( \frac16, \frac13, \frac12 \). Directly, \( \cvec{v} = \frac16\cvec{v}_1 \) and \( \A\cvec{v} = \cvec{v} \). The slowest-fading term is the one with \( \frac12 \): each entry's gap to its limit roughly halves every night.
 :::
 
 ::: {.warning}
-**A stochastic matrix need not have convergent powers.** The swap \( \S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) is stochastic, and \( \S^k \) is \( \I \) for even \( k \) and \( \S \) for odd \( k \), so \( \S^k \) does not converge. Starting from \( \x_0 = \e_1 \), the chain alternates \( \e_1, \e_2, \e_1, \dots \) forever, although \( \S \) has the steady state \( (\frac12, \frac12) \). The theorem does not apply: \( \S \) has the eigenvalue \( -1 \), with \( |-1| = 1 \). At the other extreme, \( \I_2 \) has convergent powers, but \( a(1) = 2 \), every probability vector is a steady state, and the limit of \( \x_k \) depends on \( \x_0 \).
+**A stochastic matrix need not have convergent powers.** The swap \( \S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) is stochastic, and \( \S^k \) is \( \I \) for even \( k \) and \( \S \) for odd \( k \), so \( \S^k \) does not converge. Starting from \( \cvec{x}_0 = \cvec{e}_1 \), the chain alternates \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_1, \dots \) forever, although \( \S \) has the steady state \( (\frac12, \frac12) \). The theorem does not apply: \( \S \) has the eigenvalue \( -1 \), with \( |-1| = 1 \). At the other extreme, \( \I_2 \) has convergent powers, but \( a(1) = 2 \), every probability vector is a steady state, and the limit of \( \cvec{x}_k \) depends on \( \cvec{x}_0 \).
 :::
 
 Chapter 19 proves the Perron–Frobenius theorem, which gives the conclusions of @thm-markov-limit-diagonalizable for every stochastic matrix with some power having all entries positive, without assuming diagonalizability and without computing eigenvalues. The exercises prove the first ingredient: no eigenvalue of a stochastic matrix has \( |\lambda| > 1 \).
@@ -310,12 +310,12 @@ Is \( \A = \begin{pmatrix} 1/2 & 1/3 \\ 1/2 & 2/3 \end{pmatrix} \) stochastic? I
 :::
 
 ::: {.solution}
-Yes: the entries are non-negative and the columns sum to \( 1 \). From \( (\A - \I)\v = \0 \), the first row gives \( -\frac12v_1 + \frac13v_2 = 0 \), so \( v_2 = \frac32v_1 \). Scaling to sum \( 1 \): \( v_1 + \frac32v_1 = 1 \) gives \( \v = (\frac25, \frac35) \). (The eigenvalues are \( 1 \) and \( \tr \A - 1 = \frac16 \); they are distinct, so \( \A \) is diagonalizable with \( a_{\A}(1) = 1 \), and \( \v \) is the only steady state and the long-run distribution, by @thm-markov-limit-diagonalizable.)
+Yes: the entries are non-negative and the columns sum to \( 1 \). From \( (\A - \I)\cvec{v} = \cvec{0} \), the first row gives \( -\frac12v_1 + \frac13v_2 = 0 \), so \( v_2 = \frac32v_1 \). Scaling to sum \( 1 \): \( v_1 + \frac32v_1 = 1 \) gives \( \cvec{v} = (\frac25, \frac35) \). (The eigenvalues are \( 1 \) and \( \tr \A - 1 = \frac16 \); they are distinct, so \( \A \) is diagonalizable with \( a_{\A}(1) = 1 \), and \( \cvec{v} \) is the only steady state and the long-run distribution, by @thm-markov-limit-diagonalizable.)
 :::
 
 ## A population model
 
-Not every matrix of this kind is stochastic. In a population divided into age classes, individuals are born, age, and die, and the total need not be preserved. A **Leslie matrix** records, in its first row, the average number of offspring per individual of each age class, and just below the diagonal, the fraction surviving into the next class. The population vector evolves by \( \x_{k+1} = \L\x_k \), and @thm-linear-recurrence-solution describes the long run.
+Not every matrix of this kind is stochastic. In a population divided into age classes, individuals are born, age, and die, and the total need not be preserved. A **Leslie matrix** records, in its first row, the average number of offspring per individual of each age class, and just below the diagonal, the fraction surviving into the next class. The population vector evolves by \( \cvec{x}_{k+1} = \L\cvec{x}_k \), and @thm-linear-recurrence-solution describes the long run.
 
 ::: {#exm-leslie-population}
 [Three Age Classes]
@@ -324,7 +324,7 @@ A species is counted once a year in three age classes: young, juvenile and adult
 \[
 \L = \begin{pmatrix} 0 & 7/2 & 3 \\ 1/2 & 0 & 0 \\ 0 & 1/2 & 0 \end{pmatrix}.
 \]
-Starting from \( \x_0 = (20, 10, 5) \) (in hundreds of animals), find \( \x_k \) and describe the long-run growth and age distribution.
+Starting from \( \cvec{x}_0 = (20, 10, 5) \) (in hundreds of animals), find \( \cvec{x}_k \) and describe the long-run growth and age distribution.
 :::
 
 ::: {.solution}
@@ -345,13 +345,13 @@ For instance \( \L(9, 3, 1) = \big(\frac{21}{2} + 3, \frac92, \frac32\big) = \fr
 
 *The initial vector.* Solving \( c_1(9, 3, 1) + c_2(4, -2, 1) + c_3(1, -1, 1) = (20, 10, 5) \) gives \( c_1 = 3 \), \( c_2 = -3 \), \( c_3 = 5 \): indeed \( (27 - 12 + 5,\ 9 + 6 - 5,\ 3 - 3 + 5) = (20, 10, 5) \). By @thm-linear-recurrence-solution,
 \[
-\x_k = 3\Big(\frac32\Big)^k\begin{pmatrix} 9 \\ 3 \\ 1 \end{pmatrix} - 3(-1)^k\begin{pmatrix} 4 \\ -2 \\ 1 \end{pmatrix} + 5\Big(-\frac12\Big)^k\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}.
+\cvec{x}_k = 3\Big(\frac32\Big)^k\begin{pmatrix} 9 \\ 3 \\ 1 \end{pmatrix} - 3(-1)^k\begin{pmatrix} 4 \\ -2 \\ 1 \end{pmatrix} + 5\Big(-\frac12\Big)^k\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}.
 \]
-*Check.* For \( k = 1 \): \( \big(\frac{81}{2} + 12 - \frac52,\ \frac{27}{2} - 6 + \frac52,\ \frac92 + 3 - \frac52\big) = (50, 10, 5) \), and directly \( \L\x_0 = (35 + 15, 10, 5) \).
+*Check.* For \( k = 1 \): \( \big(\frac{81}{2} + 12 - \frac52,\ \frac{27}{2} - 6 + \frac52,\ \frac92 + 3 - \frac52\big) = (50, 10, 5) \), and directly \( \L\cvec{x}_0 = (35 + 15, 10, 5) \).
 
 *The long run.* Divide by \( (3/2)^k \):
 \[
-\Big(\frac23\Big)^k\x_k = 3\begin{pmatrix} 9 \\ 3 \\ 1 \end{pmatrix} - 3\Big(-\frac23\Big)^k\begin{pmatrix} 4 \\ -2 \\ 1 \end{pmatrix} + 5\Big(-\frac13\Big)^k\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} \longrightarrow \begin{pmatrix} 27 \\ 9 \\ 3 \end{pmatrix},
+\Big(\frac23\Big)^k\cvec{x}_k = 3\begin{pmatrix} 9 \\ 3 \\ 1 \end{pmatrix} - 3\Big(-\frac23\Big)^k\begin{pmatrix} 4 \\ -2 \\ 1 \end{pmatrix} + 5\Big(-\frac13\Big)^k\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} \longrightarrow \begin{pmatrix} 27 \\ 9 \\ 3 \end{pmatrix},
 \]
 since \( |{-\frac23}| < 1 \) and \( |{-\frac13}| < 1 \). So the population eventually grows by the factor \( \frac32 \) each year, and the age classes approach the proportions \( 9 : 3 : 1 \), the entries of the eigenvector for the largest eigenvalue. The eigenvalue \( -1 \) makes the population oscillate from year to year, but its effect is bounded while the dominant term grows, so its share fades.
 :::
@@ -366,7 +366,7 @@ since \( |{-\frac23}| < 1 \) and \( |{-\frac13}| < 1 \). So the population event
 ::: {.enumerate options="label=(\alph*)"}
 1. Define a stochastic matrix, and say which convention (rows or columns) this book uses.
 2. True or false: for every stochastic \( \A \), the powers \( \A^k \) converge entrywise. Justify your answer.
-3. True or false: \( \1 \) is a right eigenvector of every stochastic matrix. Justify your answer.
+3. True or false: \( \cvec{1} \) is a right eigenvector of every stochastic matrix. Justify your answer.
 4. True or false: every stochastic matrix is invertible. Justify your answer.
 5. Write down the general solution of \( a_{k+2} = 5a_{k+1} - 6a_k \) over \( \nR \).
 6. In @thm-linear-recurrence-solution, what are the numbers \( c_1, \dots, c_n \)?
@@ -374,17 +374,17 @@ since \( |{-\frac23}| < 1 \) and \( |{-\frac13}| < 1 \). So the population event
 ::::
 
 ::: {.solution}
-(a) \( \A \in M_n(\nR) \) is stochastic if all entries are non-negative and every **column** sums to \( 1 \) (@def-stochastic-matrix). This book uses columns, with \( \x_{k+1} = \A\x_k \).
+(a) \( \A \in M_n(\nR) \) is stochastic if all entries are non-negative and every **column** sums to \( 1 \) (@def-stochastic-matrix). This book uses columns, with \( \cvec{x}_{k+1} = \A\cvec{x}_k \).
 
 (b) False. The swap \( \S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) has \( \S^k \) alternating between \( \I \) and \( \S \).
 
-(c) False. \( \A = \begin{pmatrix} 1 & 1/2 \\ 0 & 1/2 \end{pmatrix} \) is stochastic, and \( \A\1 = (3/2, 1/2) \) is not a multiple of \( \1 \). It is a **left** eigenvector (@prp-stochastic-properties).
+(c) False. \( \A = \begin{pmatrix} 1 & 1/2 \\ 0 & 1/2 \end{pmatrix} \) is stochastic, and \( \A\cvec{1} = (3/2, 1/2) \) is not a multiple of \( \cvec{1} \). It is a **left** eigenvector (@prp-stochastic-properties).
 
 (d) False. \( \begin{pmatrix} 1/2 & 1/2 \\ 1/2 & 1/2 \end{pmatrix} \) is stochastic with determinant \( 0 \).
 
 (e) \( p = x^2 - 5x + 6 = (x - 2)(x - 3) \), so by @thm-scalar-recurrence-distinct-roots the solutions are \( a_k = b_12^k + b_23^k \) with \( b_1, b_2 \in \nR \).
 
-(f) The coordinates of \( \x_0 \) in the basis of eigenvectors \( \v_1, \dots, \v_n \): \( (c_1, \dots, c_n) = \P^{-1}\x_0 \).
+(f) The coordinates of \( \cvec{x}_0 \) in the basis of eigenvectors \( \cvec{v}_1, \dots, \cvec{v}_n \): \( (c_1, \dots, c_n) = \P^{-1}\cvec{x}_0 \).
 :::
 
 ### B. Practice
@@ -419,24 +419,24 @@ Let
 ::: {.enumerate options="label=(\alph*)"}
 1. Verify that \( \A \) is stochastic, and find its steady state.
 2. Verify that \( (-1, 0, 1) \) and \( (1, -2, 1) \) are eigenvectors of \( \A \), and find their eigenvalues.
-3. Hence find the entrywise limit of \( \A^k \), and the limit of the chain started at \( \x_0 = \e_2 \).
+3. Hence find the entrywise limit of \( \A^k \), and the limit of the chain started at \( \cvec{x}_0 = \cvec{e}_2 \).
 :::
 ::::
 
 ::: {.solution}
-(a) All entries are non-negative; the columns sum to \( \frac12 + \frac14 + \frac14 = 1 \), \( \frac12 + 0 + \frac12 = 1 \) and \( \frac14 + \frac14 + \frac12 = 1 \). For the steady state, solve \( (\A - \I)\v = \0 \):
+(a) All entries are non-negative; the columns sum to \( \frac12 + \frac14 + \frac14 = 1 \), \( \frac12 + 0 + \frac12 = 1 \) and \( \frac14 + \frac14 + \frac12 = 1 \). For the steady state, solve \( (\A - \I)\cvec{v} = \cvec{0} \):
 \[
 \A - \I = \begin{pmatrix} -1/2 & 1/2 & 1/4 \\ 1/4 & -1 & 1/4 \\ 1/4 & 1/2 & -1/2 \end{pmatrix}.
 \]
-Multiplying the rows by \( 4 \): \( -2v_1 + 2v_2 + v_3 = 0 \), \( v_1 - 4v_2 + v_3 = 0 \), \( v_1 + 2v_2 - 2v_3 = 0 \). Subtracting the second from the third gives \( 6v_2 - 3v_3 = 0 \), so \( v_3 = 2v_2 \); then the second gives \( v_1 = 4v_2 - 2v_2 = 2v_2 \), and the first holds: \( -4v_2 + 2v_2 + 2v_2 = 0 \). So \( E_1(\A) = \Span((2, 1, 2)) \), and scaling to sum \( 1 \), the steady state is \( \v = (\frac25, \frac15, \frac25) \).
+Multiplying the rows by \( 4 \): \( -2v_1 + 2v_2 + v_3 = 0 \), \( v_1 - 4v_2 + v_3 = 0 \), \( v_1 + 2v_2 - 2v_3 = 0 \). Subtracting the second from the third gives \( 6v_2 - 3v_3 = 0 \), so \( v_3 = 2v_2 \); then the second gives \( v_1 = 4v_2 - 2v_2 = 2v_2 \), and the first holds: \( -4v_2 + 2v_2 + 2v_2 = 0 \). So \( E_1(\A) = \Span((2, 1, 2)) \), and scaling to sum \( 1 \), the steady state is \( \cvec{v} = (\frac25, \frac15, \frac25) \).
 
 (b) \( \A(-1, 0, 1) = (-\frac12 + \frac14,\ -\frac14 + \frac14,\ -\frac14 + \frac12) = (-\frac14, 0, \frac14) = \frac14(-1, 0, 1) \), eigenvalue \( \frac14 \). \( \A(1, -2, 1) = (\frac12 - 1 + \frac14,\ \frac14 + \frac14,\ \frac14 - 1 + \frac12) = (-\frac14, \frac12, -\frac14) = -\frac14(1, -2, 1) \), eigenvalue \( -\frac14 \).
 
 (c) The eigenvalues \( 1, \frac14, -\frac14 \) are distinct, so they are all the eigenvalues of \( \A \), \( \A \) is diagonalizable (@cor-distinct-eigenvalues-diagonalizable), \( a_{\A}(1) = 1 \), and the other two have absolute value \( \frac14 < 1 \). By @thm-markov-limit-diagonalizable,
 \[
-\A^k \to \v\1\tp = \frac15\begin{pmatrix} 2 & 2 & 2 \\ 1 & 1 & 1 \\ 2 & 2 & 2 \end{pmatrix},
+\A^k \to \cvec{v}\cvec{1}\tp = \frac15\begin{pmatrix} 2 & 2 & 2 \\ 1 & 1 & 1 \\ 2 & 2 & 2 \end{pmatrix},
 \]
-and every chain, in particular the one started at \( \e_2 \), converges to \( \v = (\frac25, \frac15, \frac25) \).
+and every chain, in particular the one started at \( \cvec{e}_2 \), converges to \( \cvec{v} = (\frac25, \frac15, \frac25) \).
 :::
 
 :::: {#exr-powers-recurrences-markov-b3}
@@ -477,11 +477,11 @@ Let \( \A \in M_n(\nR) \) be stochastic, regarded as a complex matrix, and let \
 4. Show by an example that (c) fails if a diagonal entry is \( 0 \).
 :::
 
-*Hint: take a left eigenvector \( \y \) for \( \lambda \) and an index \( i \) with \( |y_i| \) as large as possible.*
+*Hint: take a left eigenvector \( \cvec{y} \) for \( \lambda \) and an index \( i \) with \( |y_i| \) as large as possible.*
 ::::
 
 ::: {.solution}
-(a) By @prp-left-eigenvectors-transpose (over \( \nC \)), there is \( \y \in \nC^n \), \( \y \ne \0 \), with \( \A\tp\y = \lambda\y \). Choose \( i \) with \( |y_i| \ge |y_j| \) for all \( j \); then \( |y_i| > 0 \), since \( \y \ne \0 \). Entry \( i \) of \( \A\tp\y = \lambda\y \) reads \( \sum_j a_{ji}y_j = \lambda y_i \), because row \( i \) of \( \A\tp \) is column \( i \) of \( \A \). By @thm-conjugate-properties (d) and @thm-complex-triangle-inequality, applied to the \( n \)-term sum by induction on \( n \), and since \( a_{ji} \ge 0 \) and column \( i \) sums to \( 1 \),
+(a) By @prp-left-eigenvectors-transpose (over \( \nC \)), there is \( \cvec{y} \in \nC^n \), \( \cvec{y} \ne \cvec{0} \), with \( \A\tp\cvec{y} = \lambda\cvec{y} \). Choose \( i \) with \( |y_i| \ge |y_j| \) for all \( j \); then \( |y_i| > 0 \), since \( \cvec{y} \ne \cvec{0} \). Entry \( i \) of \( \A\tp\cvec{y} = \lambda\cvec{y} \) reads \( \sum_j a_{ji}y_j = \lambda y_i \), because row \( i \) of \( \A\tp \) is column \( i \) of \( \A \). By @thm-conjugate-properties (d) and @thm-complex-triangle-inequality, applied to the \( n \)-term sum by induction on \( n \), and since \( a_{ji} \ge 0 \) and column \( i \) sums to \( 1 \),
 \[
 |\lambda|\,|y_i| = \Big|\sum_{j} a_{ji}y_j\Big| \le \sum_{j} a_{ji}|y_j| \le \sum_j a_{ji}|y_i| = |y_i| .
 \]
@@ -523,9 +523,9 @@ with \( \det \P = -(p + q) \ne 0 \). By @thm-powers-diagonalizable,
 \]
 Since \( |r| < 1 \), \( r^k \to 0 \), and
 \[
-\A^k \to \frac{1}{p + q}\begin{pmatrix} q & q \\ p & p \end{pmatrix}, \qquad \v = \Big(\frac{q}{p + q}, \frac{p}{p + q}\Big).
+\A^k \to \frac{1}{p + q}\begin{pmatrix} q & q \\ p & p \end{pmatrix}, \qquad \cvec{v} = \Big(\frac{q}{p + q}, \frac{p}{p + q}\Big).
 \]
-The limit is \( \v\1\tp \), and \( \v \) is the steady state, in agreement with @thm-markov-limit-diagonalizable.
+The limit is \( \cvec{v}\cvec{1}\tp \), and \( \cvec{v} \) is the steady state, in agreement with @thm-markov-limit-diagonalizable.
 
 (c) If no entry is zero, then \( 1 - p > 0 \) and \( p > 0 \), so \( 0 < p < 1 \), and likewise \( 0 < q < 1 \); hence \( 0 < p + q < 2 \) and (b) applies. If \( p + q = 0 \), then \( p = q = 0 \) and \( \A = \I \): the powers converge (to \( \I \)), but every probability vector is a steady state. If \( p + q = 2 \), then \( p = q = 1 \) and \( \A \) is the swap, whose powers do not converge.
 :::

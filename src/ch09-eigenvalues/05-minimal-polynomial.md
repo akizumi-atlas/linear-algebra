@@ -39,11 +39,11 @@ Let \( V \) be finite-dimensional and \( T \in \Lin{V} \). For every \( p \in F[
 \[
 p(T) = 0 \eqv m_T \mid p .
 \]
-In particular, a non-zero polynomial that annihilates \( T \) has degree at least \( \deg m_T \). If \( V \ne \{\0\} \), then \( \deg m_T \ge 1 \).
+In particular, a non-zero polynomial that annihilates \( T \) has degree at least \( \deg m_T \). If \( V \ne \{\elem{0}\} \), then \( \deg m_T \ge 1 \).
 :::
 
 ::: {.proof}
-By @def-minimal-polynomial, \( p(T) = 0 \) means \( p \in \langle m_T \rangle \), that is, \( p = q\,m_T \) for some \( q \in F[x] \), that is, \( m_T \mid p \). If \( p \ne 0 \) and \( m_T \mid p \), then \( \deg m_T \le \deg p \) by @prp-divisibility-properties (c). Finally, the only monic polynomial of degree \( 0 \) is the constant \( 1 \), and \( 1(T) = \id_V \ne 0 \) when \( V \ne \{\0\} \); so \( m_T \ne 1 \) and \( \deg m_T \ge 1 \).
+By @def-minimal-polynomial, \( p(T) = 0 \) means \( p \in \langle m_T \rangle \), that is, \( p = q\,m_T \) for some \( q \in F[x] \), that is, \( m_T \mid p \). If \( p \ne 0 \) and \( m_T \mid p \), then \( \deg m_T \le \deg p \) by @prp-divisibility-properties (c). Finally, the only monic polynomial of degree \( 0 \) is the constant \( 1 \), and \( 1(T) = \id_V \ne 0 \) when \( V \ne \{\elem{0}\} \); so \( m_T \ne 1 \) and \( \deg m_T \ge 1 \).
 :::
 
 This is the move we will use again and again: **a polynomial relation becomes a divisibility.** If we learn that \( T^3 = T \), we do not need to know anything else about \( T \) to conclude that \( m_T \mid x^3 - x = x(x - 1)(x + 1) \). That leaves only finitely many candidates for \( m_T \). To list candidates like these we need to know the monic divisors of a factored polynomial, and unique factorization describes them exactly.
@@ -75,7 +75,7 @@ Each such product divides \( f \), with cofactor \( p_1^{e_1 - f_1} \cdots p_k^{
 - **A matrix with too few eigenvectors.** Let \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) over any field. Then \( \J - \I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \ne 0 \), and \( (\J - \I)^2 = 0 \). So \( m_{\J} \) is a monic divisor of \( (x - 1)^2 \), namely \( 1 \), \( x - 1 \) or \( (x - 1)^2 \), and the first two do not annihilate \( \J \). Hence \( m_{\J} = (x - 1)^2 \), which equals \( p_{\J} \).
 - **Projections.** Chapter 6 found, by this plan, that a projection \( P \) with \( P \ne 0 \) and \( P \ne \id_V \) has \( m_P = x^2 - x \) (the examples after @thm-annihilator-ideal).
 - **Differentiation.** Let \( D \) be differentiation on \( \nR[x]_{\le n} \). Then \( D^{n+1} = 0 \) and \( D^n \ne 0 \) (@exm-differentiation-nilpotent). By @lem-monic-divisors, the monic divisors of \( x^{n+1} \) are the powers \( x^j \) with \( 0 \le j \le n + 1 \). For \( j \le n \), \( D^j \ne 0 \), since \( D^n = D^{n-j}D^j \) would otherwise be \( 0 \). Hence \( m_D = x^{n+1} \), of degree \( n + 1 = \dim \nR[x]_{\le n} \).
-- **Degenerate cases.** On \( V \ne \{\0\} \), the identity has \( m = x - 1 \) and the zero operator has \( m = x \): each is killed by a polynomial of degree \( 1 \), which is the least possible degree. More generally \( m_{c\,\id_V} = x - c \), and every \( 1 \times 1 \) matrix \( (c) \) has \( m = x - c \). On \( V = \{\0\} \), even the constant \( 1 \) annihilates, so \( m_T = 1 \). This last case is the reason for the hypothesis \( V \ne \{\0\} \) in @thm-minimal-polynomial-divides.
+- **Degenerate cases.** On \( V \ne \{\elem{0}\} \), the identity has \( m = x - 1 \) and the zero operator has \( m = x \): each is killed by a polynomial of degree \( 1 \), which is the least possible degree. More generally \( m_{c\,\id_V} = x - c \), and every \( 1 \times 1 \) matrix \( (c) \) has \( m = x - c \). On \( V = \{\elem{0}\} \), even the constant \( 1 \) annihilates, so \( m_T = 1 \). This last case is the reason for the hypothesis \( V \ne \{\elem{0}\} \) in @thm-minimal-polynomial-divides.
 
 **Non-example by minimal change.** For \( \J \) above, take \( q = x - 1 \) instead of \( (x - 1)^2 \). It is still monic, it has the least degree a minimal polynomial can have on a non-zero space, and its only root is the eigenvalue \( 1 \) of \( \J \). What fails is the clause \( q(\J) = 0 \): \( q(\J) = \J - \I \ne 0 \). In the other direction, \( (x - 1)^3 \) is monic and does annihilate \( \J \), but it fails the clause \( I_{\J} = \langle q \rangle \): the annihilating polynomial \( (x - 1)^2 \) is not a multiple of \( (x - 1)^3 \).
 
@@ -84,7 +84,7 @@ Find the minimal polynomial of \( 2\I_3 \) and of \( \N = \begin{pmatrix} 0 & 1 
 :::
 
 ::: {.solution}
-\( 2\I_3 - 2\I_3 = 0 \), so \( m_{2\I_3} \) divides \( x - 2 \); it is not \( 1 \), since \( \I_3 \ne 0 \). Hence \( m_{2\I_3} = x - 2 \). For \( \N \): \( \N\e_1 = \0 \), \( \N\e_2 = \e_1 \), \( \N\e_3 = \e_2 \), so \( \N^2\e_3 = \e_1 \ne \0 \) and \( \N^3 \) kills \( \e_1, \e_2, \e_3 \). Thus \( \N^3 = 0 \ne \N^2 \). By @lem-monic-divisors, \( m_{\N} \in \{1, x, x^2, x^3\} \), and only \( x^3 \) annihilates \( \N \) (the others give \( \I_3, \N, \N^2 \ne 0 \)). So \( m_{\N} = x^3 \).
+\( 2\I_3 - 2\I_3 = 0 \), so \( m_{2\I_3} \) divides \( x - 2 \); it is not \( 1 \), since \( \I_3 \ne 0 \). Hence \( m_{2\I_3} = x - 2 \). For \( \N \): \( \N\cvec{e}_1 = \cvec{0} \), \( \N\cvec{e}_2 = \cvec{e}_1 \), \( \N\cvec{e}_3 = \cvec{e}_2 \), so \( \N^2\cvec{e}_3 = \cvec{e}_1 \ne \cvec{0} \) and \( \N^3 \) kills \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \). Thus \( \N^3 = 0 \ne \N^2 \). By @lem-monic-divisors, \( m_{\N} \in \{1, x, x^2, x^3\} \), and only \( x^3 \) annihilates \( \N \) (the others give \( \I_3, \N, \N^2 \ne 0 \)). So \( m_{\N} = x^3 \).
 :::
 
 **Why this definition.** Each clause has a job.
@@ -108,21 +108,21 @@ Let \( V \) be finite-dimensional, \( T \in \Lin{V} \) and \( \lambda \in F \). 
 :::
 
 ::: {.idea}
-\( (\impby) \) is a one-liner: apply \( m_T(T) = 0 \) to an eigenvector \( \v \). Since \( T \) scales \( \v \) by \( \lambda \), every polynomial in \( T \) scales \( \v \) by the value of the polynomial at \( \lambda \). For \( (\imp) \), a root gives a factor: \( m_T = (x - \lambda)q \). The cofactor \( q \) has smaller degree, so by minimality it does **not** kill \( T \), and some vector \( \w \) survives it. Then \( q(T)\w \) is non-zero and is killed by \( T - \lambda\,\id_V \). The eigenvector is manufactured by the part of \( m_T \) we removed.
+\( (\impby) \) is a one-liner: apply \( m_T(T) = 0 \) to an eigenvector \( \elem{v} \). Since \( T \) scales \( \elem{v} \) by \( \lambda \), every polynomial in \( T \) scales \( \elem{v} \) by the value of the polynomial at \( \lambda \). For \( (\imp) \), a root gives a factor: \( m_T = (x - \lambda)q \). The cofactor \( q \) has smaller degree, so by minimality it does **not** kill \( T \), and some vector \( \elem{w} \) survives it. Then \( q(T)\elem{w} \) is non-zero and is killed by \( T - \lambda\,\id_V \). The eigenvector is manufactured by the part of \( m_T \) we removed.
 :::
 
 ::: {.proof}
-\( (\impby) \) Let \( \v \ne \0 \) with \( T\v = \lambda\v \). Then \( T^{j}\v = \lambda^{j}\v \) for every \( j \ge 0 \), by induction: it holds for \( j = 0 \), and \( T^{j+1}\v = T^{j}(T\v) = T^{j}(\lambda\v) = \lambda T^{j}\v = \lambda^{j+1}\v \), the first equality by @def-polynomial-of-operator. Writing \( p = \sum_j c_jx^j \), @def-polynomial-of-operator gives \( p(T)\v = \sum_j c_jT^{j}\v = p(\lambda)\v \) for every \( p \in F[x] \). With \( p = m_T \),
+\( (\impby) \) Let \( \elem{v} \ne \elem{0} \) with \( T\elem{v} = \lambda\elem{v} \). Then \( T^{j}\elem{v} = \lambda^{j}\elem{v} \) for every \( j \ge 0 \), by induction: it holds for \( j = 0 \), and \( T^{j+1}\elem{v} = T^{j}(T\elem{v}) = T^{j}(\lambda\elem{v}) = \lambda T^{j}\elem{v} = \lambda^{j+1}\elem{v} \), the first equality by @def-polynomial-of-operator. Writing \( p = \sum_j c_jx^j \), @def-polynomial-of-operator gives \( p(T)\elem{v} = \sum_j c_jT^{j}\elem{v} = p(\lambda)\elem{v} \) for every \( p \in F[x] \). With \( p = m_T \),
 \[
-\0 = m_T(T)\v = m_T(\lambda)\v .
+\elem{0} = m_T(T)\elem{v} = m_T(\lambda)\elem{v} .
 \]
-Since \( \v \ne \0 \), @thm-zero-product gives \( m_T(\lambda) = 0 \).
+Since \( \elem{v} \ne \elem{0} \), @thm-zero-product gives \( m_T(\lambda) = 0 \).
 
-\( (\imp) \) Suppose \( m_T(\lambda) = 0 \). By @thm-remainder-theorem (b), \( m_T = (x - \lambda)q \) for some \( q \in F[x] \), and \( q \) is monic with \( \deg q = \deg m_T - 1 \) by @thm-degree-of-product. By @thm-minimal-polynomial-divides, a non-zero polynomial of degree less than \( \deg m_T \) does not annihilate \( T \); so \( q(T) \ne 0 \), and there is \( \w \in V \) with \( \v \coloneqq q(T)\w \ne \0 \). By @thm-evaluation-homomorphism (b),
+\( (\imp) \) Suppose \( m_T(\lambda) = 0 \). By @thm-remainder-theorem (b), \( m_T = (x - \lambda)q \) for some \( q \in F[x] \), and \( q \) is monic with \( \deg q = \deg m_T - 1 \) by @thm-degree-of-product. By @thm-minimal-polynomial-divides, a non-zero polynomial of degree less than \( \deg m_T \) does not annihilate \( T \); so \( q(T) \ne 0 \), and there is \( \elem{w} \in V \) with \( \elem{v} \coloneqq q(T)\elem{w} \ne \elem{0} \). By @thm-evaluation-homomorphism (b),
 \[
-(T - \lambda\,\id_V)\v = (T - \lambda\,\id_V)\,q(T)\w = m_T(T)\w = \0 .
+(T - \lambda\,\id_V)\elem{v} = (T - \lambda\,\id_V)\,q(T)\elem{w} = m_T(T)\elem{w} = \elem{0} .
 \]
-So \( T\v = \lambda\v \) with \( \v \ne \0 \), and \( \lambda \) is an eigenvalue of \( T \).
+So \( T\elem{v} = \lambda\elem{v} \) with \( \elem{v} \ne \elem{0} \), and \( \lambda \) is an eigenvalue of \( T \).
 
 If \( \dim V \ge 1 \), the eigenvalues of \( T \) are exactly the roots of \( p_T \) in \( F \) (@thm-eigenvalue-characterizations, (a) \( \eqv \) (e)), so \( m_T \) and \( p_T \) have the same roots in \( F \). This proves the theorem.
 :::
@@ -131,8 +131,8 @@ So the minimal polynomial knows the spectrum, just as the characteristic polynom
 
 Two consequences are worth stating.
 
-- **Invertibility.** Taking \( \lambda = 0 \): for \( V \ne \{\0\} \), \( T \) is invertible if and only if \( m_T(0) \ne 0 \). Indeed \( m_T(0) = 0 \) if and only if \( 0 \in \spec(T) \), if and only if \( T = T - 0\,\id_V \) is not invertible (@thm-eigenvalue-characterizations, (a) \( \eqv \) (c) with \( \lambda = 0 \); for matrices this is @thm-invertible-tfae-eigen). Chapter 6 proved the same statement without eigenvalues (@exr-polynomials-of-operators-c1 (c)).
-- **Over \( \nC \).** If \( F = \nC \) and \( V \ne \{\0\} \), then \( m_T \) splits (@cor-complex-polynomial-splits), and its roots are the distinct eigenvalues \( \lambda_1, \dots, \lambda_k \). So
+- **Invertibility.** Taking \( \lambda = 0 \): for \( V \ne \{\elem{0}\} \), \( T \) is invertible if and only if \( m_T(0) \ne 0 \). Indeed \( m_T(0) = 0 \) if and only if \( 0 \in \spec(T) \), if and only if \( T = T - 0\,\id_V \) is not invertible (@thm-eigenvalue-characterizations, (a) \( \eqv \) (c) with \( \lambda = 0 \); for matrices this is @thm-invertible-tfae-eigen). Chapter 6 proved the same statement without eigenvalues (@exr-polynomials-of-operators-c1 (c)).
+- **Over \( \nC \).** If \( F = \nC \) and \( V \ne \{\elem{0}\} \), then \( m_T \) splits (@cor-complex-polynomial-splits), and its roots are the distinct eigenvalues \( \lambda_1, \dots, \lambda_k \). So
   \[
   m_T = (x - \lambda_1)^{s_1} \cdots (x - \lambda_k)^{s_k} \qquad \text{with every } s_i \ge 1 .
   \]
@@ -317,7 +317,7 @@ Hence decide whether \( \A_3 \) and \( \A_4 \) are similar.
   &= \begin{pmatrix} -1 & -1 & -1 \\ 1 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix} \ne 0 .
 \end{aligned}
 \]
-Next candidate: multiplying this on the left by \( \A_3 - \I \), the rows of the result are \( (1, 1, 1)\M \), \( (0, 0, -1)\M \) and \( (-1, -1, 0)\M \), where \( \M \) is the matrix just found. Since the rows of \( \M \) sum to zero and its third row is zero, all three products are \( \0 \). So \( (\A_3 - \I)^2(\A_3 - 2\I) = 0 \), and by @lem-monic-divisors, \( m_{\A_3} = (x - 1)^2(x - 2) \).
+Next candidate: multiplying this on the left by \( \A_3 - \I \), the rows of the result are \( (1, 1, 1)\M \), \( (0, 0, -1)\M \) and \( (-1, -1, 0)\M \), where \( \M \) is the matrix just found. Since the rows of \( \M \) sum to zero and its third row is zero, all three products are \( \cvec{0} \). So \( (\A_3 - \I)^2(\A_3 - 2\I) = 0 \), and by @lem-monic-divisors, \( m_{\A_3} = (x - 1)^2(x - 2) \).
 
 (d) Again \( (x - 1)(x - 2) \mid m_{\A_4} \), and
 \[
@@ -331,21 +331,21 @@ Hence \( m_{\A_3} \ne m_{\A_4} \), and by @thm-minimal-polynomial-similarity \( 
 :::: {#exr-minimal-polynomial-b2}
 [B2: Operators with \( T^2 = T \)]
 
-Let \( V \ne \{\0\} \) be finite-dimensional and \( T \in \Lin{V} \) with \( T^2 = T \).
+Let \( V \ne \{\elem{0}\} \) be finite-dimensional and \( T \in \Lin{V} \) with \( T^2 = T \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( m_T \in \{ x,\ x - 1,\ x(x - 1) \} \).
 2. Show that \( m_T = x \) exactly when \( T = 0 \), and \( m_T = x - 1 \) exactly when \( T = \id_V \).
-3. What is \( m_T \) on \( V = \{\0\} \)?
+3. What is \( m_T \) on \( V = \{\elem{0}\} \)?
 :::
 ::::
 
 ::: {.solution}
-(a) \( x^2 - x = x(x - 1) \) annihilates \( T \), so \( m_T \mid x(x - 1) \) by @thm-minimal-polynomial-divides. By @lem-monic-divisors, the monic divisors are \( 1, x, x - 1, x(x - 1) \). Since \( V \ne \{\0\} \), \( \deg m_T \ge 1 \), so \( m_T \ne 1 \).
+(a) \( x^2 - x = x(x - 1) \) annihilates \( T \), so \( m_T \mid x(x - 1) \) by @thm-minimal-polynomial-divides. By @lem-monic-divisors, the monic divisors are \( 1, x, x - 1, x(x - 1) \). Since \( V \ne \{\elem{0}\} \), \( \deg m_T \ge 1 \), so \( m_T \ne 1 \).
 
 (b) If \( m_T = x \), then \( T = m_T(T) = 0 \). Conversely, if \( T = 0 \), then \( x \) annihilates \( T \), so \( m_T \mid x \), and \( m_T = x \) by (a). Likewise \( m_T = x - 1 \) if and only if \( T - \id_V = 0 \). In all other cases \( m_T = x(x - 1) \).
 
-(c) On \( V = \{\0\} \), \( 1(T) = \id_V = 0 \), so \( m_T = 1 \).
+(c) On \( V = \{\elem{0}\} \), \( 1(T) = \id_V = 0 \), so \( m_T = 1 \).
 :::
 
 :::: {#exr-minimal-polynomial-b3}
@@ -354,23 +354,23 @@ Let \( V \ne \{\0\} \) be finite-dimensional and \( T \in \Lin{V} \) with \( T^2
 Let \( n \ge 2 \), \( p = x^n + a_{n-1}x^{n-1} + \dots + a_1x + a_0 \in F[x] \), and let \( \C = \C(p) \) be its companion matrix (@exr-characteristic-polynomial-c1).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( \C\e_k = \e_{k+1} \) for \( 1 \le k \le n - 1 \), so \( \C^k\e_1 = \e_{k+1} \) for \( 0 \le k \le n - 1 \).
+1. Show that \( \C\cvec{e}_k = \cvec{e}_{k+1} \) for \( 1 \le k \le n - 1 \), so \( \C^k\cvec{e}_1 = \cvec{e}_{k+1} \) for \( 0 \le k \le n - 1 \).
 2. Deduce that no non-zero polynomial of degree less than \( n \) annihilates \( \C \).
-3. Show that \( p(\C)\e_1 = \0 \), and hence \( p(\C)\e_{k+1} = \0 \) for all \( k \le n - 1 \).
+3. Show that \( p(\C)\cvec{e}_1 = \cvec{0} \), and hence \( p(\C)\cvec{e}_{k+1} = \cvec{0} \) for all \( k \le n - 1 \).
 4. Deduce that \( m_{\C} = p = p_{\C} \).
 :::
 ::::
 
 ::: {.solution}
-(a) Column \( k \) of \( \C \), for \( k \le n - 1 \), has a single \( 1 \) in row \( k + 1 \), so \( \C\e_k = \e_{k+1} \). By induction on \( k \), \( \C^k\e_1 = \C(\C^{k-1}\e_1) = \C\e_k = \e_{k+1} \).
+(a) Column \( k \) of \( \C \), for \( k \le n - 1 \), has a single \( 1 \) in row \( k + 1 \), so \( \C\cvec{e}_k = \cvec{e}_{k+1} \). By induction on \( k \), \( \C^k\cvec{e}_1 = \C(\C^{k-1}\cvec{e}_1) = \C\cvec{e}_k = \cvec{e}_{k+1} \).
 
-(b) Let \( q = \sum_{k=0}^{d} b_kx^k \ne 0 \) with \( d \le n - 1 \). By (a), \( q(\C)\e_1 = \sum_k b_k\C^k\e_1 = \sum_k b_k\e_{k+1} \), which is not \( \0 \) because some \( b_k \ne 0 \). So \( q(\C) \ne 0 \).
+(b) Let \( q = \sum_{k=0}^{d} b_kx^k \ne 0 \) with \( d \le n - 1 \). By (a), \( q(\C)\cvec{e}_1 = \sum_k b_k\C^k\cvec{e}_1 = \sum_k b_k\cvec{e}_{k+1} \), which is not \( \cvec{0} \) because some \( b_k \ne 0 \). So \( q(\C) \ne 0 \).
 
-(c) By (a), \( \C^n\e_1 = \C\e_n \), the last column \( (-a_0, \dots, -a_{n-1}) = -\sum_{k=0}^{n-1} a_k\e_{k+1} \). Hence
+(c) By (a), \( \C^n\cvec{e}_1 = \C\cvec{e}_n \), the last column \( (-a_0, \dots, -a_{n-1}) = -\sum_{k=0}^{n-1} a_k\cvec{e}_{k+1} \). Hence
 \[
-p(\C)\e_1 = \C^n\e_1 + \sum_{k=0}^{n-1} a_k\C^k\e_1 = -\sum_k a_k\e_{k+1} + \sum_k a_k\e_{k+1} = \0 .
+p(\C)\cvec{e}_1 = \C^n\cvec{e}_1 + \sum_{k=0}^{n-1} a_k\C^k\cvec{e}_1 = -\sum_k a_k\cvec{e}_{k+1} + \sum_k a_k\cvec{e}_{k+1} = \cvec{0} .
 \]
-For \( k \le n - 1 \), polynomials in \( \C \) commute (@thm-evaluation-homomorphism (c)), so \( p(\C)\e_{k+1} = p(\C)\C^k\e_1 = \C^kp(\C)\e_1 = \0 \).
+For \( k \le n - 1 \), polynomials in \( \C \) commute (@thm-evaluation-homomorphism (c)), so \( p(\C)\cvec{e}_{k+1} = p(\C)\C^k\cvec{e}_1 = \C^kp(\C)\cvec{e}_1 = \cvec{0} \).
 
 (d) By (c), \( p(\C) \) kills the standard basis, so \( p(\C) = 0 \) and \( m_{\C} \mid p \). By (b), \( \deg m_{\C} \ge n = \deg p \). Two monic polynomials, one dividing the other, with \( \deg m_{\C} \ge \deg p \), are equal (@prp-divisibility-properties (c), (d)). So \( m_{\C} = p \), and \( p = p_{\C} \) by @exr-characteristic-polynomial-c1 (b). Every monic polynomial of degree \( n \ge 2 \) is therefore the minimal polynomial of some \( n \times n \) matrix.
 :::
@@ -380,11 +380,11 @@ For \( k \le n - 1 \), polynomials in \( \C \) commute (@thm-evaluation-homomorp
 :::: {#exr-minimal-polynomial-c1}
 [C1: Cyclic vectors]
 
-Let \( \dim V = n \ge 1 \) and \( T \in \Lin{V} \). A vector \( \v \) is a **cyclic vector** for \( T \) if \( (\v, T\v, \dots, T^{n-1}\v) \) is a basis of \( V \).
+Let \( \dim V = n \ge 1 \) and \( T \in \Lin{V} \). A vector \( \elem{v} \) is a **cyclic vector** for \( T \) if \( (\elem{v}, T\elem{v}, \dots, T^{n-1}\elem{v}) \) is a basis of \( V \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if \( T \) has a cyclic vector, then \( \deg m_T \ge n \).
-2. Suppose \( \v \) is cyclic and \( T^n\v = -(a_0\v + a_1T\v + \dots + a_{n-1}T^{n-1}\v) \). Show that the matrix of \( T \) in the basis \( (\v, \dots, T^{n-1}\v) \) is the companion matrix of \( p = x^n + a_{n-1}x^{n-1} + \dots + a_0 \) (for \( n \ge 2 \)), and deduce \( m_T = p_T = p \).
+2. Suppose \( \elem{v} \) is cyclic and \( T^n\elem{v} = -(a_0\elem{v} + a_1T\elem{v} + \dots + a_{n-1}T^{n-1}\elem{v}) \). Show that the matrix of \( T \) in the basis \( (\elem{v}, \dots, T^{n-1}\elem{v}) \) is the companion matrix of \( p = x^n + a_{n-1}x^{n-1} + \dots + a_0 \) (for \( n \ge 2 \)), and deduce \( m_T = p_T = p \).
 3. Find a cyclic vector for \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \), and show that \( \I_2 \) has none.
 :::
 
@@ -392,11 +392,11 @@ Let \( \dim V = n \ge 1 \) and \( T \in \Lin{V} \). A vector \( \v \) is a **cyc
 ::::
 
 ::: {.solution}
-(a) Let \( q = \sum_{k=0}^{d} b_kx^k \ne 0 \) with \( d \le n - 1 \). Then \( q(T)\v = \sum_k b_kT^k\v \ne \0 \), because the vectors \( T^k\v \), \( k \le n - 1 \), are independent and some \( b_k \ne 0 \). So \( q(T) \ne 0 \), and by @thm-minimal-polynomial-divides, \( \deg m_T \ge n \).
+(a) Let \( q = \sum_{k=0}^{d} b_kx^k \ne 0 \) with \( d \le n - 1 \). Then \( q(T)\elem{v} = \sum_k b_kT^k\elem{v} \ne \elem{0} \), because the vectors \( T^k\elem{v} \), \( k \le n - 1 \), are independent and some \( b_k \ne 0 \). So \( q(T) \ne 0 \), and by @thm-minimal-polynomial-divides, \( \deg m_T \ge n \).
 
-(b) Let \( \cB = (\v, T\v, \dots, T^{n-1}\v) \). For \( k \le n - 2 \), \( T(T^k\v) = T^{k+1}\v \), the \( (k + 2) \)-th basis vector, so column \( k + 1 \) of \( \mtx{T}{\cB}{\cB} \) is \( \e_{k+2} \). The last column is \( \coord{T^n\v}{\cB} = (-a_0, \dots, -a_{n-1}) \). This is \( \C(p) \). By @thm-minimal-polynomial-similarity and @exr-minimal-polynomial-b3 (d), \( m_T = m_{\C(p)} = p \). By @def-charpoly-operator and @exr-characteristic-polynomial-c1 (b), \( p_T = p_{\C(p)} = p \). (For \( n = 1 \), \( T\v = -a_0\v \) and \( T = -a_0\,\id_V \), so \( m_T = p_T = x + a_0 \) directly.)
+(b) Let \( \cB = (\elem{v}, T\elem{v}, \dots, T^{n-1}\elem{v}) \). For \( k \le n - 2 \), \( T(T^k\elem{v}) = T^{k+1}\elem{v} \), the \( (k + 2) \)-th basis vector, so column \( k + 1 \) of \( \mtx{T}{\cB}{\cB} \) is \( \cvec{e}_{k+2} \). The last column is \( \coord{T^n\elem{v}}{\cB} = (-a_0, \dots, -a_{n-1}) \). This is \( \C(p) \). By @thm-minimal-polynomial-similarity and @exr-minimal-polynomial-b3 (d), \( m_T = m_{\C(p)} = p \). By @def-charpoly-operator and @exr-characteristic-polynomial-c1 (b), \( p_T = p_{\C(p)} = p \). (For \( n = 1 \), \( T\elem{v} = -a_0\elem{v} \) and \( T = -a_0\,\id_V \), so \( m_T = p_T = x + a_0 \) directly.)
 
-(c) \( \J\e_2 = (1, 1) \), and \( (\e_2, (1, 1)) \) is independent, so \( \e_2 \) is cyclic. For \( \I_2 \), every \( \v \) has \( \I_2\v = \v \), so \( (\v, \I_2\v) \) is dependent. This matches (a): \( \deg m_{\I_2} = 1 < 2 \).
+(c) \( \J\cvec{e}_2 = (1, 1) \), and \( (\cvec{e}_2, (1, 1)) \) is independent, so \( \cvec{e}_2 \) is cyclic. For \( \I_2 \), every \( \cvec{v} \) has \( \I_2\cvec{v} = \cvec{v} \), so \( (\cvec{v}, \I_2\cvec{v}) \) is dependent. This matches (a): \( \deg m_{\I_2} = 1 < 2 \).
 :::
 
 :::: {#exr-minimal-polynomial-c2}
@@ -405,21 +405,21 @@ Let \( \dim V = n \ge 1 \) and \( T \in \Lin{V} \). A vector \( \v \) is a **cyc
 Let \( V \) be finite-dimensional, \( T \in \Lin{V} \), and \( U \) a \( T \)-invariant subspace, with restriction \( T|_U \) and induced operator \( \bar T \) on \( V/U \) (@def-restriction-operator).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( p(T|_U) = p(T)|_U \) and \( p(\bar T)(\v + U) = p(T)\v + U \) for every \( p \in F[x] \).
+1. Prove that \( p(T|_U) = p(T)|_U \) and \( p(\bar T)(\elem{v} + U) = p(T)\elem{v} + U \) for every \( p \in F[x] \).
 2. Deduce that \( m_{T|_U} \mid m_T \) and \( m_{\bar T} \mid m_T \).
 3. Prove that \( m_T \mid m_{T|_U}\,m_{\bar T} \).
-4. For \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) and \( U = \Span(\e_1) \), compute all three minimal polynomials, and show that \( m_T \) need not equal \( \operatorname{lcm}(m_{T|_U}, m_{\bar T}) \).
+4. For \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \) and \( U = \Span(\cvec{e}_1) \), compute all three minimal polynomials, and show that \( m_T \) need not equal \( \operatorname{lcm}(m_{T|_U}, m_{\bar T}) \).
 :::
 
-*Hint: for (c), apply \( m_{\bar T}(T) \) to \( \v \) and ask where the result lies.*
+*Hint: for (c), apply \( m_{\bar T}(T) \) to \( \elem{v} \) and ask where the result lies.*
 ::::
 
 ::: {.solution}
-(a) First, \( (T|_U)^k = T^k|_U \) by induction on \( k \): for \( \u \in U \), \( (T|_U)^{k+1}\u = T|_U\big((T|_U)^k\u\big) = T(T^k\u) = T^{k+1}\u \). Taking linear combinations, \( p(T|_U)\u = p(T)\u \). For the quotient, \( \bar T^k(\v + U) = T^k\v + U \) by the same induction, using @def-restriction-operator (b) at each step, and \( p(\bar T)(\v + U) = \sum_k c_k(T^k\v + U) = p(T)\v + U \) by the coset operations (@thm-quotient-space-operations-well-defined).
+(a) First, \( (T|_U)^k = T^k|_U \) by induction on \( k \): for \( \elem{u} \in U \), \( (T|_U)^{k+1}\elem{u} = T|_U\big((T|_U)^k\elem{u}\big) = T(T^k\elem{u}) = T^{k+1}\elem{u} \). Taking linear combinations, \( p(T|_U)\elem{u} = p(T)\elem{u} \). For the quotient, \( \bar T^k(\elem{v} + U) = T^k\elem{v} + U \) by the same induction, using @def-restriction-operator (b) at each step, and \( p(\bar T)(\elem{v} + U) = \sum_k c_k(T^k\elem{v} + U) = p(T)\elem{v} + U \) by the coset operations (@thm-quotient-space-operations-well-defined).
 
-(b) By (a), \( m_T(T|_U) = m_T(T)|_U = 0 \) and \( m_T(\bar T)(\v + U) = \0 + U \) for all \( \v \). By @thm-minimal-polynomial-divides, applied to \( T|_U \in \Lin{U} \) and to \( \bar T \in \Lin{V/U} \), both finite-dimensional, \( m_{T|_U} \mid m_T \) and \( m_{\bar T} \mid m_T \).
+(b) By (a), \( m_T(T|_U) = m_T(T)|_U = 0 \) and \( m_T(\bar T)(\elem{v} + U) = \elem{0} + U \) for all \( \elem{v} \). By @thm-minimal-polynomial-divides, applied to \( T|_U \in \Lin{U} \) and to \( \bar T \in \Lin{V/U} \), both finite-dimensional, \( m_{T|_U} \mid m_T \) and \( m_{\bar T} \mid m_T \).
 
-(c) Let \( \v \in V \). By (a), \( m_{\bar T}(T)\v + U = m_{\bar T}(\bar T)(\v + U) = \0 + U \), so \( \u \coloneqq m_{\bar T}(T)\v \in U \). By (a) again, \( m_{T|_U}(T)\u = m_{T|_U}(T|_U)\u = \0 \). Hence \( (m_{T|_U}\,m_{\bar T})(T)\v = m_{T|_U}(T)\,m_{\bar T}(T)\v = \0 \) (@thm-evaluation-homomorphism (b)). As \( \v \) was arbitrary, \( m_{T|_U}m_{\bar T} \) annihilates \( T \), and \( m_T \mid m_{T|_U}m_{\bar T} \) by @thm-minimal-polynomial-divides.
+(c) Let \( \elem{v} \in V \). By (a), \( m_{\bar T}(T)\elem{v} + U = m_{\bar T}(\bar T)(\elem{v} + U) = \elem{0} + U \), so \( \elem{u} \coloneqq m_{\bar T}(T)\elem{v} \in U \). By (a) again, \( m_{T|_U}(T)\elem{u} = m_{T|_U}(T|_U)\elem{u} = \elem{0} \). Hence \( (m_{T|_U}\,m_{\bar T})(T)\elem{v} = m_{T|_U}(T)\,m_{\bar T}(T)\elem{v} = \elem{0} \) (@thm-evaluation-homomorphism (b)). As \( \elem{v} \) was arbitrary, \( m_{T|_U}m_{\bar T} \) annihilates \( T \), and \( m_T \mid m_{T|_U}m_{\bar T} \) by @thm-minimal-polynomial-divides.
 
-(d) \( \J\e_1 = \e_1 \), so \( T|_U = \id_U \) and \( m_{T|_U} = x - 1 \). The quotient \( F^2/U \) has basis \( \e_2 + U \), and \( \bar T(\e_2 + U) = (1, 1) + U = \e_2 + U \), so \( \bar T = \id \) and \( m_{\bar T} = x - 1 \). But \( m_{\J} = (x - 1)^2 \), computed earlier. So \( m_{\J} = m_{T|_U}m_{\bar T} \), while \( \operatorname{lcm}(m_{T|_U}, m_{\bar T}) = x - 1 \ne m_{\J} \). Compare @prp-minimal-polynomial-block-diagonal: when \( U \) has an invariant complement the lcm is right, but in general it is not.
+(d) \( \J\cvec{e}_1 = \cvec{e}_1 \), so \( T|_U = \id_U \) and \( m_{T|_U} = x - 1 \). The quotient \( F^2/U \) has basis \( \cvec{e}_2 + U \), and \( \bar T(\cvec{e}_2 + U) = (1, 1) + U = \cvec{e}_2 + U \), so \( \bar T = \id \) and \( m_{\bar T} = x - 1 \). But \( m_{\J} = (x - 1)^2 \), computed earlier. So \( m_{\J} = m_{T|_U}m_{\bar T} \), while \( \operatorname{lcm}(m_{T|_U}, m_{\bar T}) = x - 1 \ne m_{\J} \). Compare @prp-minimal-polynomial-block-diagonal: when \( U \) has an invariant complement the lcm is right, but in general it is not.
 :::

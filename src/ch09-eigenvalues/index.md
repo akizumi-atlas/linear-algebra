@@ -22,7 +22,7 @@ Not every operator has enough eigenvectors, and the chapter explains precisely w
 
 ## Named moves
 
-- **Ask when the matrix is diagonal.** Unwinding the columns of a diagonal matrix gives the eigenvector equation \( T\v = \lambda\v \).
+- **Ask when the matrix is diagonal.** Unwinding the columns of a diagonal matrix gives the eigenvector equation \( T\elem{v} = \lambda\elem{v} \).
 - **Eigenvalue means a kernel.** \( \lambda \) is an eigenvalue exactly when \( T - \lambda I \) is not injective.
 - **Apply \( T - \lambda I \) to a relation.** Kills one eigenvector and shortens a dependence, the heart of "distinct eigenvalues give independent eigenvectors".
 - **Turn a relation into a divisibility.** If \( p(T) = 0 \), then the minimal polynomial divides \( p \).
