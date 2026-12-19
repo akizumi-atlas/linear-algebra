@@ -4,9 +4,9 @@ Chapter 1 ended its discussion of complements with a promise: a splitting \( V =
 
 ## Projections
 
-Suppose \( V = U \oplus W \). By @def-direct-sum, every \( \v \in V \) can be written as \( \v = \u + \w \) with \( \u \in U \) and \( \w \in W \) in **exactly one** way. So the rule "\( \v \mapsto \u \)", keep the \( U \)-piece and throw away the \( W \)-piece, is a well-defined function \( V \to V \). In \( \nR^3 = \{\text{the } xy\text{-plane}\} \oplus \{\text{the } z\text{-axis}\} \), it sends \( (a, b, c) \) to \( (a, b, 0) \): the shadow of a point on the floor when light falls straight down.
+Suppose \( V = U \oplus W \). By @def-direct-sum, every \( \elem{v} \in V \) can be written as \( \elem{v} = \elem{u} + \elem{w} \) with \( \elem{u} \in U \) and \( \elem{w} \in W \) in **exactly one** way. So the rule "\( \elem{v} \mapsto \elem{u} \)", keep the \( U \)-piece and throw away the \( W \)-piece, is a well-defined function \( V \to V \). In \( \nR^3 = \{\text{the } xy\text{-plane}\} \oplus \{\text{the } z\text{-axis}\} \), it sends \( (a, b, c) \) to \( (a, b, 0) \): the shadow of a point on the floor when light falls straight down.
 
-What property does such a map have that singles it out? Apply it twice. The output \( \u \) already lies in \( U \), and its splitting is \( \u = \u + \0 \), so applying the rule again returns \( \u \). Doing it twice is the same as doing it once. We take this as the definition, because it can be checked without knowing \( U \) and \( W \) in advance.
+What property does such a map have that singles it out? Apply it twice. The output \( \elem{u} \) already lies in \( U \), and its splitting is \( \elem{u} = \elem{u} + \elem{0} \), so applying the rule again returns \( \elem{u} \). Doing it twice is the same as doing it once. We take this as the definition, because it can be checked without knowing \( U \) and \( W \) in advance.
 
 *A projection is an operator that leaves alone everything it has already produced.*
 
@@ -17,10 +17,10 @@ Let \( V \) be a vector space over \( F \). An operator \( P \in \Lin{V} \) is a
 \[
 P^2 = P,
 \]
-that is, \( P(P\v) = P\v \) **for every** \( \v \in V \).
+that is, \( P(P\elem{v}) = P\elem{v} \) **for every** \( \elem{v} \in V \).
 :::
 
-In words: \( P^2 \) is the composite \( PP \) (@def-polynomial-of-operator), so the condition says that \( P \) fixes each of its own outputs. Equivalently, \( P\x = \x \) **for every** \( \x \in \im P \): if \( \x = P\v \), then \( P\x = P^2(\v) = P\v = \x \), and conversely this for \( \x = P\v \) is \( P^2(\v) = P\v \). No inner product and no notion of angle is involved. The projections of this section are often called **oblique** projections, to distinguish them from the orthogonal projections met later, in the chapters on inner product spaces.
+In words: \( P^2 \) is the composite \( PP \) (@def-polynomial-of-operator), so the condition says that \( P \) fixes each of its own outputs. Equivalently, \( P\elem{x} = \elem{x} \) **for every** \( \elem{x} \in \im P \): if \( \elem{x} = P\elem{v} \), then \( P\elem{x} = P^2(\elem{v}) = P\elem{v} = \elem{x} \), and conversely this for \( \elem{x} = P\elem{v} \) is \( P^2(\elem{v}) = P\elem{v} \). No inner product and no notion of angle is involved. The projections of this section are often called **oblique** projections, to distinguish them from the orthogonal projections met later, in the chapters on inner product spaces.
 
 **Examples.**
 
@@ -44,22 +44,22 @@ Let \( V \) be a vector space.
    V = \im P \oplus \ker P,
    \]
    \( P \) is the identity on \( \im P \), and \( P \) is zero on \( \ker P \).
-2. Conversely, suppose \( V = U \oplus W \). Then there is **exactly one** operator \( P \in \Lin{V} \) with \( P\u = \u \) for all \( \u \in U \) and \( P\w = \0 \) for all \( \w \in W \), namely \( P(\u + \w) = \u \). It is a projection, with \( \im P = U \) and \( \ker P = W \). It is called the **projection onto \( U \) along \( W \)**.
+2. Conversely, suppose \( V = U \oplus W \). Then there is **exactly one** operator \( P \in \Lin{V} \) with \( P\elem{u} = \elem{u} \) for all \( \elem{u} \in U \) and \( P\elem{w} = \elem{0} \) for all \( \elem{w} \in W \), namely \( P(\elem{u} + \elem{w}) = \elem{u} \). It is a projection, with \( \im P = U \) and \( \ker P = W \). It is called the **projection onto \( U \) along \( W \)**.
 :::
 :::
 
 ::: {.idea}
-For (a), every vector splits as "what \( P \) keeps" plus "what \( P \) removes": \( \v = P\v + (\v - P\v) \). The first piece is in the image by definition, and \( P^2 = P \) is exactly what puts the second piece in the kernel. For (b), uniqueness of the splitting makes the rule a function, and uniqueness again makes it linear.
+For (a), every vector splits as "what \( P \) keeps" plus "what \( P \) removes": \( \elem{v} = P\elem{v} + (\elem{v} - P\elem{v}) \). The first piece is in the image by definition, and \( P^2 = P \) is exactly what puts the second piece in the kernel. For (b), uniqueness of the splitting makes the rule a function, and uniqueness again makes it linear.
 :::
 
 ::: {.proof}
-(a) Let \( \v \in V \). Then \( \v = P\v + (\v - P\v) \), where \( P\v \in \im P \) and \( P(\v - P\v) = P\v - P^2(\v) = \0 \) because \( P^2 = P \). Hence \( V = \im P + \ker P \). If \( \x \in \im P \cap \ker P \), then \( \x = P\x \), as shown after @def-projection-operator, and \( P\x = \0 \); so \( \x = \0 \). By @thm-direct-sum-criteria, \( V = \im P \oplus \ker P \). We have also seen that \( P \) fixes \( \im P \), and \( P \) is zero on \( \ker P \) by definition.
+(a) Let \( \elem{v} \in V \). Then \( \elem{v} = P\elem{v} + (\elem{v} - P\elem{v}) \), where \( P\elem{v} \in \im P \) and \( P(\elem{v} - P\elem{v}) = P\elem{v} - P^2(\elem{v}) = \elem{0} \) because \( P^2 = P \). Hence \( V = \im P + \ker P \). If \( \elem{x} \in \im P \cap \ker P \), then \( \elem{x} = P\elem{x} \), as shown after @def-projection-operator, and \( P\elem{x} = \elem{0} \); so \( \elem{x} = \elem{0} \). By @thm-direct-sum-criteria, \( V = \im P \oplus \ker P \). We have also seen that \( P \) fixes \( \im P \), and \( P \) is zero on \( \ker P \) by definition.
 
-(b) *Existence.* By @def-direct-sum, each \( \v \in V \) has exactly one splitting \( \v = \u + \w \), so \( P\v \coloneqq \u \) defines a function \( V \to V \). It is linear: if \( \v = \u + \w \) and \( \v' = \u' + \w' \), then \( \v + \v' = (\u + \u') + (\w + \w') \) and \( a\v = a\u + a\w \) are splittings, because \( U \) and \( W \) are subspaces, so by uniqueness \( P(\v + \v') = \u + \u' = P\v + P\v' \) and \( P(a\v) = a\u = aP\v \). For \( \u \in U \) the splitting is \( \u = \u + \0 \), so \( P\u = \u \); for \( \w \in W \) it is \( \w = \0 + \w \), so \( P\w = \0 \).
+(b) *Existence.* By @def-direct-sum, each \( \elem{v} \in V \) has exactly one splitting \( \elem{v} = \elem{u} + \elem{w} \), so \( P\elem{v} \coloneqq \elem{u} \) defines a function \( V \to V \). It is linear: if \( \elem{v} = \elem{u} + \elem{w} \) and \( \elem{v}' = \elem{u}' + \elem{w}' \), then \( \elem{v} + \elem{v}' = (\elem{u} + \elem{u}') + (\elem{w} + \elem{w}') \) and \( a\elem{v} = a\elem{u} + a\elem{w} \) are splittings, because \( U \) and \( W \) are subspaces, so by uniqueness \( P(\elem{v} + \elem{v}') = \elem{u} + \elem{u}' = P\elem{v} + P\elem{v}' \) and \( P(a\elem{v}) = a\elem{u} = aP\elem{v} \). For \( \elem{u} \in U \) the splitting is \( \elem{u} = \elem{u} + \elem{0} \), so \( P\elem{u} = \elem{u} \); for \( \elem{w} \in W \) it is \( \elem{w} = \elem{0} + \elem{w} \), so \( P\elem{w} = \elem{0} \).
 
-*Properties.* Every value \( P\v \) lies in \( U \), and every \( \u \in U \) is \( P\u \); so \( \im P = U \). Then \( P(P\v) = P\v \) because \( P \) fixes \( U \); so \( P^2 = P \). Finally \( P(\u + \w) = \u \) is \( \0 \) exactly when \( \u = \0 \), that is, when \( \v = \w \in W \); so \( \ker P = W \).
+*Properties.* Every value \( P\elem{v} \) lies in \( U \), and every \( \elem{u} \in U \) is \( P\elem{u} \); so \( \im P = U \). Then \( P(P\elem{v}) = P\elem{v} \) because \( P \) fixes \( U \); so \( P^2 = P \). Finally \( P(\elem{u} + \elem{w}) = \elem{u} \) is \( \elem{0} \) exactly when \( \elem{u} = \elem{0} \), that is, when \( \elem{v} = \elem{w} \in W \); so \( \ker P = W \).
 
-*Uniqueness.* If \( P' \in \Lin{V} \) is identity on \( U \) and zero on \( W \), then \( P'(\u + \w) = P'\u + P'\w = \u \) by linearity, so \( P' = P \).
+*Uniqueness.* If \( P' \in \Lin{V} \) is identity on \( U \) and zero on \( W \), then \( P'(\elem{u} + \elem{w}) = P'\elem{u} + P'\elem{w} = \elem{u} \) by linearity, so \( P' = P \).
 :::
 
 So a projection **is** a direct sum decomposition \( V = U \oplus W \), recorded as an operator: \( U \) is its image and \( W \) its kernel. Given \( P \), the decomposition is \( \im P \oplus \ker P \); given the decomposition, \( P \) is the projection onto \( U \) along \( W \). The two constructions undo each other, by the "exactly one" in (b).
@@ -73,15 +73,15 @@ Now the promise from Chapter 1. There, the \( x \)-axis \( U \) in \( \nR^2 \) h
   \node[above] at (-2.2, 0) {$U$};
   \draw[thick, dashed, black!55] (0, -1.2) -- (0, 2.5) node[above, black] {$W$};
   \draw[thick, dash dot, black!55] (-1.2, -1.2) -- (2.4, 2.4) node[above right, black] {$W'$};
-  \fill (1, 2) circle (1.8pt) node[above] {$\v = (1, 2)$};
+  \fill (1, 2) circle (1.8pt) node[above] {$\cvec{v} = (1, 2)$};
   \draw[->, thick, dashed] (1, 2) -- (1, 0.06);
   \draw[->, thick, dash dot] (1, 2) -- (-0.96, 0.04);
-  \fill (1, 0) circle (1.8pt) node[below right] {$P\v = (1, 0)$};
-  \fill (-1, 0) circle (1.8pt) node[below left] {$P'\v = (-1, 0)$};
+  \fill (1, 0) circle (1.8pt) node[below right] {$P\cvec{v} = (1, 0)$};
+  \fill (-1, 0) circle (1.8pt) node[below left] {$P'\cvec{v} = (-1, 0)$};
 \end{tikzpicture}
 \end{center}
 
-To project \( \v \) onto \( U \) along a complement, slide \( \v \) parallel to that complement until it hits \( U \). Along the \( y \)-axis, \( (1, 2) = (1, 0) + (0, 2) \) gives \( P\v = (1, 0) \) (dashed arrow). Along \( W' \), \( (1, 2) = (-1, 0) + (2, 2) \) gives \( P'\v = (-1, 0) \) (dash-dotted arrow). In general \( P(x, y) = (x, 0) \) and \( P'(x, y) = (x - y, 0) \), with standard matrices \( \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \begin{pmatrix} 1 & -1 \\ 0 & 0 \end{pmatrix} \).
+To project \( \cvec{v} \) onto \( U \) along a complement, slide \( \cvec{v} \) parallel to that complement until it hits \( U \). Along the \( y \)-axis, \( (1, 2) = (1, 0) + (0, 2) \) gives \( P\cvec{v} = (1, 0) \) (dashed arrow). Along \( W' \), \( (1, 2) = (-1, 0) + (2, 2) \) gives \( P'\cvec{v} = (-1, 0) \) (dash-dotted arrow). In general \( P(x, y) = (x, 0) \) and \( P'(x, y) = (x - y, 0) \), with standard matrices \( \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \) and \( \begin{pmatrix} 1 & -1 \\ 0 & 0 \end{pmatrix} \).
 
 ::: {.warning}
 **"Projection onto \( U \)" is incomplete: the direction "along \( W \)" matters.** The two operators above are both projections, both have image \( U \), and they are different: \( P(1, 2) = (1, 0) \) but \( P'(1, 2) = (-1, 0) \). Since \( U \) has infinitely many complements in \( \nR^2 \), it is the image of infinitely many projections. A projection is determined by its image **and** its kernel together.
@@ -92,7 +92,7 @@ In finite dimension, the direct sum \( V = \im P \oplus \ker P \) hands us a bas
 ::: {#cor-projection-matrix}
 [The matrix of a projection]
 
-Let \( V \) be finite-dimensional and \( P \in \Lin{V} \) a projection with \( \rank P = r \). Let \( (\u_1, \dots, \u_r) \) be a basis of \( \im P \) and \( (\w_1, \dots, \w_s) \) a basis of \( \ker P \). Then \( \cB = (\u_1, \dots, \u_r, \w_1, \dots, \w_s) \) is a basis of \( V \), and
+Let \( V \) be finite-dimensional and \( P \in \Lin{V} \) a projection with \( \rank P = r \). Let \( (\elem{u}_1, \dots, \elem{u}_r) \) be a basis of \( \im P \) and \( (\elem{w}_1, \dots, \elem{w}_s) \) a basis of \( \ker P \). Then \( \cB = (\elem{u}_1, \dots, \elem{u}_r, \elem{w}_1, \dots, \elem{w}_s) \) is a basis of \( V \), and
 \[
 \mtx{P}{\cB}{\cB} = \begin{pmatrix} \I_r & 0 \\ 0 & 0 \end{pmatrix} = \diag(1, \dots, 1, 0, \dots, 0),
 \]
@@ -100,7 +100,7 @@ with \( r \) ones.
 :::
 
 ::: {.proof}
-By @thm-projection-direct-sum (a), \( V = \im P \oplus \ker P \), so the concatenated list \( \cB \) is a basis of \( V \) by @thm-direct-sum-k-criteria ((a) \( \imp \) (d)). Since \( P\u_i = \u_i \) and \( P\w_j = \0 \), the columns of \( \mtx{P}{\cB}{\cB} \) are \( \e_1, \dots, \e_r \) followed by \( s \) zero columns (@def-matrix-of-linear-map).
+By @thm-projection-direct-sum (a), \( V = \im P \oplus \ker P \), so the concatenated list \( \cB \) is a basis of \( V \) by @thm-direct-sum-k-criteria ((a) \( \imp \) (d)). Since \( P\elem{u}_i = \elem{u}_i \) and \( P\elem{w}_j = \elem{0} \), the columns of \( \mtx{P}{\cB}{\cB} \) are \( \cvec{e}_1, \dots, \cvec{e}_r \) followed by \( s \) zero columns (@def-matrix-of-linear-map).
 :::
 
 Conversely, an operator whose matrix in some basis is \( \diag(1, \dots, 1, 0, \dots, 0) \) is a projection, since that matrix squares to itself. With the change-of-basis square, this gives a way to write down any projection in standard coordinates.
@@ -118,7 +118,7 @@ P(a, b, c) = \Big(\tfrac{2a - b - c}{3},\ \tfrac{-a + 2b - c}{3},\ \tfrac{-a - b
 \]
 *Adapted basis.* \( (1, -1, 0) \) and \( (0, -1, 1) \) lie in \( U \) and are independent (look at the first and third entries), so they form a basis of the \( 2 \)-dimensional plane \( U \). With \( \cB = ((1, -1, 0), (0, -1, 1), (1, 1, 1)) \), @cor-projection-matrix gives \( \mtx{P}{\cB}{\cB} = \diag(1, 1, 0) \), and by @thm-change-of-basis-maps \( \mtx{P}{\cE}{\cE} = M\,\diag(1, 1, 0)\,M^{-1} \) with \( M = \mtx{\id}{\cB}{\cE} \), whose columns are the vectors of \( \cB \). Multiplying out gives the same matrix as the direct route.
 
-*Check.* Let \( \A \) be the matrix found. The first column of \( \A^2 \) is \( \A \) applied to \( \frac13(2, -1, -1) \), which is \( \frac19(4 + 1 + 1,\ -2 - 2 + 1,\ -2 + 1 - 2) = \frac13(2, -1, -1) \), the first column of \( \A \); the other columns work the same way by symmetry of the entries. Also \( \A(1, 1, 1) = \0 \) and \( \A(1, -1, 0) = (1, -1, 0) \), as a projection onto \( U \) along \( L \) must satisfy. The division by \( 3 \) needs \( 3 \ne 0 \) in the field, which holds over \( \nR \).
+*Check.* Let \( \A \) be the matrix found. The first column of \( \A^2 \) is \( \A \) applied to \( \frac13(2, -1, -1) \), which is \( \frac19(4 + 1 + 1,\ -2 - 2 + 1,\ -2 + 1 - 2) = \frac13(2, -1, -1) \), the first column of \( \A \); the other columns work the same way by symmetry of the entries. Also \( \A(1, 1, 1) = \cvec{0} \) and \( \A(1, -1, 0) = (1, -1, 0) \), as a projection onto \( U \) along \( L \) must satisfy. The division by \( 3 \) needs \( 3 \ne 0 \) in the field, which holds over \( \nR \).
 :::
 
 ::: {.check}
@@ -142,7 +142,7 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V \ge
 \[
 \tr T \coloneqq \tr \mtx{T}{\cB}{\cB},
 \]
-where \( \cB \) is **any** basis of \( V \). (For \( V = \{\0\} \) we set \( \tr T = 0 \).)
+where \( \cB \) is **any** basis of \( V \). (For \( V = \{\elem{0}\} \) we set \( \tr T = 0 \).)
 :::
 
 In words: to find \( \tr T \), choose a basis, write down the matrix of \( T \) with that **same** basis on input and output, and add the diagonal entries.
@@ -195,7 +195,7 @@ If \( F \) has characteristic \( 0 \), or characteristic \( p > \dim V \), then 
 :::
 
 ::: {.proof}
-Let \( r = \rank P \). If \( V = \{\0\} \), both sides are \( 0 \). Otherwise, by @cor-projection-matrix there is a basis \( \cB \) with \( \mtx{P}{\cB}{\cB} = \diag(1, \dots, 1, 0, \dots, 0) \) with \( r \) ones, so \( \tr P = r \cdot 1 \) by @def-trace-operator.
+Let \( r = \rank P \). If \( V = \{\elem{0}\} \), both sides are \( 0 \). Otherwise, by @cor-projection-matrix there is a basis \( \cB \) with \( \mtx{P}{\cB}{\cB} = \diag(1, \dots, 1, 0, \dots, 0) \) with \( r \) ones, so \( \tr P = r \cdot 1 \) by @def-trace-operator.
 
 For the second statement, let \( n = \dim V \). Since \( 0 \le r \le n \) and \( r \cdot 1 = \tr P \), it remains to show uniqueness. Suppose \( k \cdot 1 = l \cdot 1 \) for integers \( 0 \le l \le k \le n \). By @lem-integer-multiples, \( (k - l) \cdot 1 + l \cdot 1 = k \cdot 1 = l \cdot 1 \), and adding \( -(l \cdot 1) \) to both sides gives \( (k - l) \cdot 1 = 0 \). If \( k - l > 0 \), then by @def-characteristic the characteristic of \( F \) is non-zero and at most \( k - l \le n \), which contradicts the hypothesis. Hence \( k = l \). In \( \nR \) and \( \nC \), \( r \cdot 1 \) is the number \( r \).
 :::
@@ -206,7 +206,7 @@ The hypothesis cannot be dropped. Over \( \nF_2 \), the identity of \( \nF_2^2 \
 
 A projection satisfies \( P^2 = P \). The other simple polynomial relation is \( T^2 = \id_V \): doing \( T \) twice changes nothing. Such an operator is called an **involution**. Examples are the reflection \( R(x, y) = (y, x) \), the transpose \( \A \mapsto \A\tp \) on \( M_n(F) \), and \( f(x) \mapsto f(-x) \) on functions \( \nR \to \nR \). In Chapter 1 the last two produced direct sums: symmetric plus skew-symmetric matrices (@exm-direct-sum-of-matrix), and even plus odd functions (@exm-even-odd-functions). The next theorem explains both at once. For an involution \( T \), write
 \[
-E_{+} \coloneqq \{ \v \in V : T\v = \v \}, \qquad E_{-} \coloneqq \{ \v \in V : T\v = -\v \}.
+E_{+} \coloneqq \{ \elem{v} \in V : T\elem{v} = \elem{v} \}, \qquad E_{-} \coloneqq \{ \elem{v} \in V : T\elem{v} = -\elem{v} \}.
 \]
 These are subspaces, since \( E_{+} = \ker(T - \id_V) \) and \( E_{-} = \ker(T + \id_V) \) (@thm-prop-kernel).
 
@@ -221,23 +221,23 @@ and the projection onto \( E_{+} \) along \( E_{-} \) is \( \frac12(\id_V + T) \
 :::
 
 ::: {.idea}
-Copy the even/odd split: \( \v = \frac12(\v + T\v) + \frac12(\v - T\v) \). Applying \( T \) swaps \( \v \) and \( T\v \), so the first piece is fixed and the second changes sign. Both halves of the argument divide by \( 2 \), which is where the characteristic enters.
+Copy the even/odd split: \( \elem{v} = \frac12(\elem{v} + T\elem{v}) + \frac12(\elem{v} - T\elem{v}) \). Applying \( T \) swaps \( \elem{v} \) and \( T\elem{v} \), so the first piece is fixed and the second changes sign. Both halves of the argument divide by \( 2 \), which is where the characteristic enters.
 :::
 
 ::: {.proof}
-Since the characteristic is not \( 2 \), \( 2 = 1 + 1 \ne 0 \) in \( F \) (@def-characteristic), so \( \frac12 \) exists. Let \( \v \in V \), and put \( \v_{+} = \frac12(\v + T\v) \) and \( \v_{-} = \frac12(\v - T\v) \). Then \( \v = \v_{+} + \v_{-} \), and by linearity and \( T^2 = \id_V \),
+Since the characteristic is not \( 2 \), \( 2 = 1 + 1 \ne 0 \) in \( F \) (@def-characteristic), so \( \frac12 \) exists. Let \( \elem{v} \in V \), and put \( \elem{v}_{+} = \frac12(\elem{v} + T\elem{v}) \) and \( \elem{v}_{-} = \frac12(\elem{v} - T\elem{v}) \). Then \( \elem{v} = \elem{v}_{+} + \elem{v}_{-} \), and by linearity and \( T^2 = \id_V \),
 \[
-T\v_{+} = \tfrac12(T\v + \v) = \v_{+}, \qquad T\v_{-} = \tfrac12(T\v - \v) = -\v_{-} .
+T\elem{v}_{+} = \tfrac12(T\elem{v} + \elem{v}) = \elem{v}_{+}, \qquad T\elem{v}_{-} = \tfrac12(T\elem{v} - \elem{v}) = -\elem{v}_{-} .
 \]
-So \( \v_{+} \in E_{+} \), \( \v_{-} \in E_{-} \), and \( V = E_{+} + E_{-} \). If \( \v \in E_{+} \cap E_{-} \), then \( \v = T\v = -\v \), so \( 2\v = \0 \) and \( \v = \frac12(2\v) = \0 \). By @thm-direct-sum-criteria, \( V = E_{+} \oplus E_{-} \).
+So \( \elem{v}_{+} \in E_{+} \), \( \elem{v}_{-} \in E_{-} \), and \( V = E_{+} + E_{-} \). If \( \elem{v} \in E_{+} \cap E_{-} \), then \( \elem{v} = T\elem{v} = -\elem{v} \), so \( 2\elem{v} = \elem{0} \) and \( \elem{v} = \frac12(2\elem{v}) = \elem{0} \). By @thm-direct-sum-criteria, \( V = E_{+} \oplus E_{-} \).
 
-The operator \( \frac12(\id_V + T) \) is linear by @thm-linear-maps-vector-space, sends \( \v \) to \( \v_{+} \), fixes \( E_{+} \) (where \( T\v = \v \)) and kills \( E_{-} \) (where \( T\v = -\v \)). By the uniqueness in @thm-projection-direct-sum (b), it is the projection onto \( E_{+} \) along \( E_{-} \).
+The operator \( \frac12(\id_V + T) \) is linear by @thm-linear-maps-vector-space, sends \( \elem{v} \) to \( \elem{v}_{+} \), fixes \( E_{+} \) (where \( T\elem{v} = \elem{v} \)) and kills \( E_{-} \) (where \( T\elem{v} = -\elem{v} \)). By the uniqueness in @thm-projection-direct-sum (b), it is the projection onto \( E_{+} \) along \( E_{-} \).
 :::
 
 For the transpose, \( E_{+} \) is the symmetric and \( E_{-} \) the skew-symmetric matrices; for \( f(x) \mapsto f(-x) \), they are the even and odd functions; for the reflection \( R(x, y) = (y, x) \), they are the mirror line \( y = x \) and the perpendicular line \( y = -x \), and the adapted basis \( ((1, 1), (1, -1)) \) is the one of @exm-reflection-diagonal-basis. In finite dimension, a basis of \( E_{+} \) followed by a basis of \( E_{-} \) gives \( \mtx{T}{\cB}{\cB} = \diag(1, \dots, 1, -1, \dots, -1) \), and so \( \tr T = (\dim E_{+}) \cdot 1 - (\dim E_{-}) \cdot 1 \). In Chapter 9 the non-zero vectors of \( E_{+} \) and \( E_{-} \) will be called eigenvectors with eigenvalues \( 1 \) and \( -1 \).
 
 ::: {.warning}
-**In characteristic \( 2 \) an involution need not split the space.** Over \( \nF_2 \), let \( T\x = \J\x \) with \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \). Then \( \J^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} = \I_2 \), since \( 2 = 0 \). But \( -1 = 1 \), so \( E_{-} = E_{+} = \ker(\J - \I_2) = \Span(\e_1) \), and \( E_{+} + E_{-} = \Span(\e_1) \ne \nF_2^2 \).
+**In characteristic \( 2 \) an involution need not split the space.** Over \( \nF_2 \), let \( T\cvec{x} = \J\cvec{x} \) with \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \). Then \( \J^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} = \I_2 \), since \( 2 = 0 \). But \( -1 = 1 \), so \( E_{-} = E_{+} = \ker(\J - \I_2) = \Span(\cvec{e}_1) \), and \( E_{+} + E_{-} = \Span(\cvec{e}_1) \ne \nF_2^2 \).
 :::
 
 ## Exercises
@@ -268,7 +268,7 @@ For the transpose, \( E_{+} \) is the symmetric and \( E_{-} \) the skew-symmetr
 
 (e) False. Over \( \nF_2 \), \( \id \) on \( \nF_2^2 \) has rank \( 2 \) and the zero operator has rank \( 0 \), but both have trace \( 0 \). It is true when the characteristic is \( 0 \) or larger than \( \dim V \) (@thm-rank-equals-trace-projection).
 
-(f) Twice: to define \( \v_{\pm} = \frac12(\v \pm T\v) \), and to pass from \( 2\v = \0 \) to \( \v = \0 \). Both need \( 2 \ne 0 \) in \( F \).
+(f) Twice: to define \( \elem{v}_{\pm} = \frac12(\elem{v} \pm T\elem{v}) \), and to pass from \( 2\elem{v} = \elem{0} \) to \( \elem{v} = \elem{0} \). Both need \( 2 \ne 0 \) in \( F \).
 :::
 
 ### B. Practice
@@ -286,13 +286,13 @@ Let \( U = \{ (x, y, z) \in \nR^3 : x + y - z = 0 \} \) and \( L = \Span((1, 1, 
 :::
 
 ::: {.solution}
-(a) \( U \) is the kernel of \( (x, y, z) \mapsto x + y - z \), which is non-zero; its image is then a non-zero subspace of \( \nR \), hence all of \( \nR \) (@thm-dim-impl-eq), so \( \dim U = 3 - 1 = 2 \) by @thm-rank-nullity. If \( t(1, 1, 1) \in U \), then \( t + t - t = t = 0 \), so \( U \cap L = \{\0\} \). By @thm-direct-sum-criteria, \( \dim(U + L) = 2 + 1 = 3 \), so \( U + L = \nR^3 \) by @thm-dim-impl-eq, and \( \nR^3 = U \oplus L \).
+(a) \( U \) is the kernel of \( (x, y, z) \mapsto x + y - z \), which is non-zero; its image is then a non-zero subspace of \( \nR \), hence all of \( \nR \) (@thm-dim-impl-eq), so \( \dim U = 3 - 1 = 2 \) by @thm-rank-nullity. If \( t(1, 1, 1) \in U \), then \( t + t - t = t = 0 \), so \( U \cap L = \{\cvec{0}\} \). By @thm-direct-sum-criteria, \( \dim(U + L) = 2 + 1 = 3 \), so \( U + L = \nR^3 \) by @thm-dim-impl-eq, and \( \nR^3 = U \oplus L \).
 
-(b) Split \( (a, b, c) = \u + t(1, 1, 1) \) with \( \u = (a - t, b - t, c - t) \in U \): the condition \( (a - t) + (b - t) - (c - t) = 0 \) gives \( t = a + b - c \). So
+(b) Split \( (a, b, c) = \cvec{u} + t(1, 1, 1) \) with \( \cvec{u} = (a - t, b - t, c - t) \in U \): the condition \( (a - t) + (b - t) - (c - t) = 0 \) gives \( t = a + b - c \). So
 \[
 P(a, b, c) = (-b + c,\ -a + c,\ -a - b + 2c), \qquad \A = \begin{pmatrix} 0 & -1 & 1 \\ -1 & 0 & 1 \\ -1 & -1 & 2 \end{pmatrix}.
 \]
-Check: \( \A(1, 1, 1) = \0 \), and for the vectors \( (1, 0, 1), (0, 1, 1) \in U \), \( \A(1, 0, 1) = (1, 0, 1) \) and \( \A(0, 1, 1) = (0, 1, 1) \).
+Check: \( \A(1, 1, 1) = \cvec{0} \), and for the vectors \( (1, 0, 1), (0, 1, 1) \in U \), \( \A(1, 0, 1) = (1, 0, 1) \) and \( \A(0, 1, 1) = (0, 1, 1) \).
 
 (c) Row by row,
 \[
@@ -316,7 +316,7 @@ Let \( P \in \Lin{V} \) be a projection.
 ::: {.solution}
 (a) By @thm-composition-linear (composition distributes over sums of maps), \( (\id_V - P)^2 = \id_V - 2P + P^2 = \id_V - 2P + P = \id_V - P \).
 
-(b) (\( \subseteq \)) \( P((\id_V - P)(\v)) = P\v - P^2(\v) = \0 \), so \( \im(\id_V - P) \subseteq \ker P \). (\( \supseteq \)) If \( P\v = \0 \), then \( \v = (\id_V - P)(\v) \in \im(\id_V - P) \). For the kernel: \( (\id_V - P)(\v) = \0 \) means \( \v = P\v \). Such \( \v \) lies in \( \im P \), and conversely every \( \x \in \im P \) satisfies \( P\x = \x \), as shown after @def-projection-operator. So \( \ker(\id_V - P) = \im P \).
+(b) (\( \subseteq \)) \( P((\id_V - P)(\elem{v})) = P\elem{v} - P^2(\elem{v}) = \elem{0} \), so \( \im(\id_V - P) \subseteq \ker P \). (\( \supseteq \)) If \( P\elem{v} = \elem{0} \), then \( \elem{v} = (\id_V - P)(\elem{v}) \in \im(\id_V - P) \). For the kernel: \( (\id_V - P)(\elem{v}) = \elem{0} \) means \( \elem{v} = P\elem{v} \). Such \( \elem{v} \) lies in \( \im P \), and conversely every \( \elem{x} \in \im P \) satisfies \( P\elem{x} = \elem{x} \), as shown after @def-projection-operator. So \( \ker(\id_V - P) = \im P \).
 
 (c) By @thm-projection-direct-sum (b), \( \im P = U \) and \( \ker P = W \). By (a) and (b), \( \id_V - P \) is a projection with image \( W \) and kernel \( U \). By the uniqueness in @thm-projection-direct-sum (b), applied to \( V = W \oplus U \), it is the projection onto \( W \) along \( U \).
 :::
@@ -361,7 +361,7 @@ Let \( F \) have characteristic not \( 2 \), and let \( P, Q \in \Lin{V} \) be p
 
 \( (\imp) \) If \( (P + Q)^2 = P + Q \), then \( PQ + QP = 0 \). Multiplying on the left by \( P \) and using \( P^2 = P \) gives \( PQ + PQP = 0 \); multiplying on the right by \( P \) gives \( PQP + QP = 0 \). Subtracting, \( PQ - QP = 0 \), so \( PQ = QP \). Then \( 2PQ = PQ + QP = 0 \), and since \( 2 \ne 0 \) in \( F \), \( PQ = 0 \). Hence also \( QP = 0 \).
 
-(b) Over \( \nF_2 \), let \( P = Q = \id_V \) with \( V \ne \{\0\} \). Then \( P + Q = 2\id_V = 0 \), which is a projection, but \( PQ = \id_V \ne 0 \). The step from \( 2PQ = 0 \) to \( PQ = 0 \) is the one that fails.
+(b) Over \( \nF_2 \), let \( P = Q = \id_V \) with \( V \ne \{\elem{0}\} \). Then \( P + Q = 2\id_V = 0 \), which is a projection, but \( PQ = \id_V \ne 0 \). The step from \( 2PQ = 0 \) to \( PQ = 0 \) is the one that fails.
 
 (c) By @thm-rank-equals-trace-projection over \( \nR \), and @thm-trace-operator-properties,
 \[
