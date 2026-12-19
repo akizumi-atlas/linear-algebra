@@ -13,28 +13,28 @@ One small fact is used in every proof below, and it is the reason the index book
 ::: {#lem-rayleigh-on-eigenspan}
 [The Quotient on a Span of Eigenvectors]
 
-Let \( \A \in M_n(F) \) be Hermitian and let \( (\u_1, \dots, \u_n) \) be an orthonormal basis of \( F^n \) with \( \A\u_p = \lambda_p(\A)\u_p \) for every \( p \). Fix \( i \) with \( 1 \le i \le n \).
+Let \( \A \in M_n(F) \) be Hermitian and let \( (\cvec{u}_1, \dots, \cvec{u}_n) \) be an orthonormal basis of \( F^n \) with \( \A\cvec{u}_p = \lambda_p(\A)\cvec{u}_p \) for every \( p \). Fix \( i \) with \( 1 \le i \le n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( \x \ne \0 \) lies in \( \Span\{\u_i, \u_{i+1}, \dots, \u_n\} \), then \( R_{\A}(\x) \le \lambda_i(\A) \).
-2. If \( \x \ne \0 \) lies in \( \Span\{\u_1, \u_2, \dots, \u_i\} \), then \( R_{\A}(\x) \ge \lambda_i(\A) \).
+1. If \( \cvec{x} \ne \cvec{0} \) lies in \( \Span\{\cvec{u}_i, \cvec{u}_{i+1}, \dots, \cvec{u}_n\} \), then \( R_{\A}(\cvec{x}) \le \lambda_i(\A) \).
+2. If \( \cvec{x} \ne \cvec{0} \) lies in \( \Span\{\cvec{u}_1, \cvec{u}_2, \dots, \cvec{u}_i\} \), then \( R_{\A}(\cvec{x}) \ge \lambda_i(\A) \).
 :::
 :::
 
 ::: {.proof}
 Such a basis exists by the spectral theorem: @cor-spectral-complex-matrix over \( \nC \), where a Hermitian matrix is normal and its eigenvalues may be listed in any prescribed order, and @cor-spectral-real-matrix over \( \nR \), where Hermitian means symmetric.
 
-(a) Write \( \x = \sum_{p \ge i}c_p\u_p \), with the \( c_p \) not all zero. Since the \( \u_p \) are orthonormal,
+(a) Write \( \cvec{x} = \sum_{p \ge i}c_p\cvec{u}_p \), with the \( c_p \) not all zero. Since the \( \cvec{u}_p \) are orthonormal,
 \[
 \begin{aligned}
-\inner{\A\x}{\x} &= \Bigl\langle \sum_{p \ge i}c_p\lambda_p(\A)\u_p,\ \sum_{q \ge i}c_q\u_q\Bigr\rangle
+\inner{\A\cvec{x}}{\cvec{x}} &= \Bigl\langle \sum_{p \ge i}c_p\lambda_p(\A)\cvec{u}_p,\ \sum_{q \ge i}c_q\cvec{u}_q\Bigr\rangle
 = \sum_{p \ge i}\lambda_p(\A)\lvert c_p\rvert^2 , \\
-\norm{\x}^2 &= \sum_{p \ge i}\lvert c_p\rvert^2 .
+\norm{\cvec{x}}^2 &= \sum_{p \ge i}\lvert c_p\rvert^2 .
 \end{aligned}
 \]
-Every index in these sums satisfies \( p \ge i \), so \( \lambda_p(\A) \le \lambda_i(\A) \) by the decreasing indexing, and therefore \( \inner{\A\x}{\x} \le \lambda_i(\A)\norm{\x}^2 \). Since \( \x \ne \0 \) we have \( \norm{\x}^2 > 0 \) and may divide, which gives \( R_{\A}(\x) \le \lambda_i(\A) \) by @def-rayleigh-quotient.
+Every index in these sums satisfies \( p \ge i \), so \( \lambda_p(\A) \le \lambda_i(\A) \) by the decreasing indexing, and therefore \( \inner{\A\cvec{x}}{\cvec{x}} \le \lambda_i(\A)\norm{\cvec{x}}^2 \). Since \( \cvec{x} \ne \cvec{0} \) we have \( \norm{\cvec{x}}^2 > 0 \) and may divide, which gives \( R_{\A}(\cvec{x}) \le \lambda_i(\A) \) by @def-rayleigh-quotient.
 
-(b) The same computation with \( \x = \sum_{p \le i}c_p\u_p \) gives \( \inner{\A\x}{\x} = \sum_{p \le i}\lambda_p(\A)\lvert c_p\rvert^2 \), and now every index satisfies \( p \le i \), so \( \lambda_p(\A) \ge \lambda_i(\A) \) and the inequality reverses. This proves the lemma.
+(b) The same computation with \( \cvec{x} = \sum_{p \le i}c_p\cvec{u}_p \) gives \( \inner{\A\cvec{x}}{\cvec{x}} = \sum_{p \le i}\lambda_p(\A)\lvert c_p\rvert^2 \), and now every index satisfies \( p \le i \), so \( \lambda_p(\A) \ge \lambda_i(\A) \) and the inequality reverses. This proves the lemma.
 :::
 
 The two halves are the two ways of using an eigenvector span: (a) caps a quotient from above, (b) props it up from below. The proof of Weyl's inequalities needs only (a), applied to a single vector for two different matrices at once; (b) is the form in which the same fact enters the witness half of a min–max argument.
@@ -86,9 +86,9 @@ Part (b) is not a new proof. Negating a Hermitian matrix reverses its eigenvalue
 :::
 
 ::: {.proof}
-**(a)** Put \( k = i + j - 1 \), so \( 1 \le k \le n \). By the spectral theorem choose an orthonormal basis \( (\u_1, \dots, \u_n) \) of eigenvectors of \( \A \) with \( \A\u_p = \lambda_p(\A)\u_p \), and an orthonormal basis \( (\v_1, \dots, \v_n) \) of eigenvectors of \( \B \) with \( \B\v_q = \lambda_q(\B)\v_q \). Set
+**(a)** Put \( k = i + j - 1 \), so \( 1 \le k \le n \). By the spectral theorem choose an orthonormal basis \( (\cvec{u}_1, \dots, \cvec{u}_n) \) of eigenvectors of \( \A \) with \( \A\cvec{u}_p = \lambda_p(\A)\cvec{u}_p \), and an orthonormal basis \( (\cvec{v}_1, \dots, \cvec{v}_n) \) of eigenvectors of \( \B \) with \( \B\cvec{v}_q = \lambda_q(\B)\cvec{v}_q \). Set
 \[
-U = \Span\{\u_i, \dots, \u_n\}, \qquad V = \Span\{\v_j, \dots, \v_n\} ,
+U = \Span\{\cvec{u}_i, \dots, \cvec{u}_n\}, \qquad V = \Span\{\cvec{v}_j, \dots, \cvec{v}_n\} ,
 \]
 so that \( \dim U = n - i + 1 \) and \( \dim V = n - j + 1 \), the two lists being independent as parts of a basis.
 
@@ -96,7 +96,7 @@ Let \( W \le F^n \) be **any** subspace with \( \dim W = k \). Then
 \[
 \dim W + \dim U = (i + j - 1) + (n - i + 1) = n + j > n ,
 \]
-since \( j \ge 1 \), so \( W \cap U \ne \{\0\} \) by @lem-subspace-intersection. More than that is needed, namely how large \( W \cap U \) is, and the dimension formula @thm-dimension-formula-subspace-dim supplies it:
+since \( j \ge 1 \), so \( W \cap U \ne \{\cvec{0}\} \) by @lem-subspace-intersection. More than that is needed, namely how large \( W \cap U \) is, and the dimension formula @thm-dimension-formula-subspace-dim supplies it:
 \[
 \dim(W \cap U) = \dim W + \dim U - \dim(W + U) \ \ge\ (n + j) - n = j ,
 \]
@@ -106,12 +106,12 @@ because \( W + U \) is a subspace of \( F^n \). Therefore
 \]
 and a second application of @lem-subspace-intersection, to the subspaces \( W \cap U \) and \( V \), produces a vector
 \[
-\x \in W \cap U \cap V, \qquad \x \ne \0 .
+\cvec{x} \in W \cap U \cap V, \qquad \cvec{x} \ne \cvec{0} .
 \]
 
-Now evaluate. Since \( \x \in U \), part (a) of @lem-rayleigh-on-eigenspan gives \( R_{\A}(\x) \le \lambda_i(\A) \); since \( \x \in V \), the same part applied to \( \B \) gives \( R_{\B}(\x) \le \lambda_j(\B) \). The inner product is additive in its first slot, so \( \inner{(\A+\B)\x}{\x} = \inner{\A\x}{\x} + \inner{\B\x}{\x} \) and hence \( R_{\A+\B}(\x) = R_{\A}(\x) + R_{\B}(\x) \). Since \( \x \) is a non-zero vector of \( W \),
+Now evaluate. Since \( \cvec{x} \in U \), part (a) of @lem-rayleigh-on-eigenspan gives \( R_{\A}(\cvec{x}) \le \lambda_i(\A) \); since \( \cvec{x} \in V \), the same part applied to \( \B \) gives \( R_{\B}(\cvec{x}) \le \lambda_j(\B) \). The inner product is additive in its first slot, so \( \inner{(\A+\B)\cvec{x}}{\cvec{x}} = \inner{\A\cvec{x}}{\cvec{x}} + \inner{\B\cvec{x}}{\cvec{x}} \) and hence \( R_{\A+\B}(\cvec{x}) = R_{\A}(\cvec{x}) + R_{\B}(\cvec{x}) \). Since \( \cvec{x} \) is a non-zero vector of \( W \),
 \[
-\min_{\0 \ne \y \in W} R_{\A+\B}(\y) \ \le\ R_{\A+\B}(\x) \ \le\ \lambda_i(\A) + \lambda_j(\B) .
+\min_{\cvec{0} \ne \cvec{y} \in W} R_{\A+\B}(\cvec{y}) \ \le\ R_{\A+\B}(\cvec{x}) \ \le\ \lambda_i(\A) + \lambda_j(\B) .
 \]
 The subspace \( W \) of dimension \( k \) was arbitrary, so the maximum of the left-hand side over all such \( W \) obeys the same bound; and that maximum is \( \lambda_k(\A+\B) \) by the max–min half of @thm-courant-fischer. This proves (a).
 
@@ -143,7 +143,7 @@ Take \( i = j = 1 \) in (a) and \( i = j = n \) in (b). What do the two inequali
 :::
 
 ::: {.solution}
-They say \( \lambda_1(\A+\B) \le \lambda_1(\A) + \lambda_1(\B) \) and \( \lambda_n(\A+\B) \ge \lambda_n(\A) + \lambda_n(\B) \). For \( i = j = n \) the index on the left of (b) is \( n + n - n = n \), as required. These are the statements that the largest eigenvalue is subadditive and the smallest superadditive, which one can also read straight off @lem-extreme-eigenvalues-quadratic-form: \( \inner{(\A+\B)\x}{\x} = \inner{\A\x}{\x} + \inner{\B\x}{\x} \le \lambda_1(\A) + \lambda_1(\B) \) for every unit \( \x \). Weyl's inequalities are what happens when this easy observation is run at every index instead of only at the two ends.
+They say \( \lambda_1(\A+\B) \le \lambda_1(\A) + \lambda_1(\B) \) and \( \lambda_n(\A+\B) \ge \lambda_n(\A) + \lambda_n(\B) \). For \( i = j = n \) the index on the left of (b) is \( n + n - n = n \), as required. These are the statements that the largest eigenvalue is subadditive and the smallest superadditive, which one can also read straight off @lem-extreme-eigenvalues-quadratic-form: \( \inner{(\A+\B)\cvec{x}}{\cvec{x}} = \inner{\A\cvec{x}}{\cvec{x}} + \inner{\B\cvec{x}}{\cvec{x}} \le \lambda_1(\A) + \lambda_1(\B) \) for every unit \( \cvec{x} \). Weyl's inequalities are what happens when this easy observation is run at every index instead of only at the two ends.
 :::
 
 ::: {.warning}
@@ -201,7 +201,7 @@ With \( n = 3 \), family (a) applies when \( i + j \le 4 \) and family (b) when 
 | \( (3,2) \) | \( 1 \ge -2 + 1 = -1 \) |
 | \( (3,3) \) | \( -1 \ge -2 + 0 = -2 \) |
 
-Every inequality holds, and every one of them is strict. At \( (1,1) \) one can see why. Equality there would mean a unit \( \x \) with \( R_{\A+\B}(\x) = \lambda_1(\A) + \lambda_1(\B) \); since \( R_{\A}(\x) \le \lambda_1(\A) \) and \( R_{\B}(\x) \le \lambda_1(\B) \) by @lem-rayleigh-on-eigenspan (a) at \( i = 1 \), both would have to be equalities, and the computation in that proof shows that equality in \( \sum_p \lambda_p\lvert c_p\rvert^2 \le \lambda_1\sum_p \lvert c_p\rvert^2 \) forces \( c_p = 0 \) at every \( p \) with \( \lambda_p < \lambda_1 \). So \( \x \) would lie in the \( \lambda_1 \)-eigenspace of \( \A \) and in that of \( \B \). Those are the lines through \( (1,1,1) \) and through \( (1,1,0) \) — as \( \A(1,1,1) = 4(1,1,1) \) and \( \B(1,1,0) = 5(1,1,0) \), and both eigenvalues are simple — and two distinct lines meet only at \( \0 \).
+Every inequality holds, and every one of them is strict. At \( (1,1) \) one can see why. Equality there would mean a unit \( \cvec{x} \) with \( R_{\A+\B}(\cvec{x}) = \lambda_1(\A) + \lambda_1(\B) \); since \( R_{\A}(\cvec{x}) \le \lambda_1(\A) \) and \( R_{\B}(\cvec{x}) \le \lambda_1(\B) \) by @lem-rayleigh-on-eigenspan (a) at \( i = 1 \), both would have to be equalities, and the computation in that proof shows that equality in \( \sum_p \lambda_p\lvert c_p\rvert^2 \le \lambda_1\sum_p \lvert c_p\rvert^2 \) forces \( c_p = 0 \) at every \( p \) with \( \lambda_p < \lambda_1 \). So \( \cvec{x} \) would lie in the \( \lambda_1 \)-eigenspace of \( \A \) and in that of \( \B \). Those are the lines through \( (1,1,1) \) and through \( (1,1,0) \) — as \( \A(1,1,1) = 4(1,1,1) \) and \( \B(1,1,0) = 5(1,1,0) \), and both eigenvalues are simple — and two distinct lines meet only at \( \cvec{0} \).
 :::
 
 ## Perturbing one matrix
@@ -283,12 +283,12 @@ and the constant \( 1 \) is the smallest one for which this holds.
 The \( \infty \)-norm of a vector is the largest modulus of its entries, so the left-hand side is \( \max_i\lvert\lambda_i(\A+\E) - \lambda_i(\A)\rvert \), and the inequality is @cor-weyl-perturbation read over all \( i \) at once. For the last clause, \( \E = t\I \) with \( t > 0 \) makes both sides equal to \( t \), so no constant below \( 1 \) can work. This proves the corollary.
 :::
 
-Chapter 16 §08 measured a linear system by \( \kappa(\A) = \norm{\A}\norm{\A^{-1}} \) (@def-condition-number), the worst factor by which \( \A \) magnifies a relative error in the data. The corollary above is the corresponding statement for a different problem — not "solve \( \A\x = \b \)" but "report the eigenvalues of \( \A \)" — and the factor there is \( 1 \), in absolute rather than relative terms. The difference between absolute and relative matters here, and it is worth being exact. \( \A = \diag(10^{6}, 10^{-6}) \) is Hermitian with \( \kappa_2(\A) = 10^{12} \), so solving with it is a delicate business, and yet its eigenvalues move by at most \( \norm{\E}_2 \) under any Hermitian \( \E \), exactly as those of every other Hermitian matrix do. **Ill-conditioning of the linear system says nothing about the *absolute* conditioning of the eigenvalues.** In *relative* terms the two numbers meet again. The Hermitian perturbation \( \E = -10^{-6}\,\e_2\e_2\tp \) has relative size \( \norm{\E}_2/\norm{\A}_2 = 10^{-12} \) and sends the eigenvalue \( 10^{-6} \) to \( 0 \), a relative change of \( 100\% \): an amplification of exactly \( 10^{12} = \kappa_2(\A) \). In general, for an invertible Hermitian \( \A \), @cor-weyl-perturbation bounds the relative change of the eigenvalue of smallest modulus by \( \norm{\E}_2/\sigma_n(\A) \), which is \( \kappa_2(\A) \) times the relative size of \( \E \), and a rank-one \( \E \) along its eigenvector attains it. So for Hermitian matrices, \( \kappa_2 \) *is* the relative condition number of the smallest eigenvalue.
+Chapter 16 §08 measured a linear system by \( \kappa(\A) = \norm{\A}\norm{\A^{-1}} \) (@def-condition-number), the worst factor by which \( \A \) magnifies a relative error in the data. The corollary above is the corresponding statement for a different problem — not "solve \( \A\cvec{x} = \cvec{b} \)" but "report the eigenvalues of \( \A \)" — and the factor there is \( 1 \), in absolute rather than relative terms. The difference between absolute and relative matters here, and it is worth being exact. \( \A = \diag(10^{6}, 10^{-6}) \) is Hermitian with \( \kappa_2(\A) = 10^{12} \), so solving with it is a delicate business, and yet its eigenvalues move by at most \( \norm{\E}_2 \) under any Hermitian \( \E \), exactly as those of every other Hermitian matrix do. **Ill-conditioning of the linear system says nothing about the *absolute* conditioning of the eigenvalues.** In *relative* terms the two numbers meet again. The Hermitian perturbation \( \E = -10^{-6}\,\cvec{e}_2\cvec{e}_2\tp \) has relative size \( \norm{\E}_2/\norm{\A}_2 = 10^{-12} \) and sends the eigenvalue \( 10^{-6} \) to \( 0 \), a relative change of \( 100\% \): an amplification of exactly \( 10^{12} = \kappa_2(\A) \). In general, for an invertible Hermitian \( \A \), @cor-weyl-perturbation bounds the relative change of the eigenvalue of smallest modulus by \( \norm{\E}_2/\sigma_n(\A) \), which is \( \kappa_2(\A) \) times the relative size of \( \E \), and a rank-one \( \E \) along its eigenvector attains it. So for Hermitian matrices, \( \kappa_2 \) *is* the relative condition number of the smallest eigenvalue.
 
 The contrast that makes the corollary worth having is with @exm-jordan-block-perturbation. There \( \A = \J_k(0) \) and \( \E = \varepsilon\E_{k1} \), and the eigenvalues move a distance \( \varepsilon^{1/k} \) while \( \norm{\E}_2 = \varepsilon \), an amplification of \( \varepsilon^{-(k-1)/k} \) that is unbounded as \( \varepsilon \to 0^{+} \). Neither matrix there is Hermitian, and @cor-weyl-perturbation explains which hypothesis is doing the work: for \( k = 2 \) the perturbed matrix \( \begin{psmallmatrix} 0 & 1 \\ \varepsilon & 0\end{psmallmatrix} \) has the perfectly real eigenvalues \( \pm\sqrt{\varepsilon} \), so the conclusion of @cor-weyl-perturbation can be *stated* for it, and it is false — \( \sqrt{\varepsilon} > \varepsilon \) for \( 0 < \varepsilon < 1 \), by a factor of \( 1000 \) at \( \varepsilon = 10^{-6} \).
 
 ::: {.warning}
-**Both matrices must be Hermitian, and "small" is no substitute.** If \( \A \) is not Hermitian, the corollary fails even when \( \E \) is: take \( \A = \J_2(0) \) and the Hermitian \( \E = \varepsilon\begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \), with \( \norm{\E}_2 = \varepsilon \). Then \( \A + \E = \begin{psmallmatrix} 0 & 1+\varepsilon \\ \varepsilon & 0\end{psmallmatrix} \) has the real eigenvalues \( \pm\sqrt{\varepsilon(1+\varepsilon)} \), which have moved from \( 0 \) by more than \( \varepsilon \). If \( \E \) is not Hermitian, the conclusion usually cannot even be stated: \( \A = \0 \) is Hermitian and \( \E = \begin{psmallmatrix} 0 & -1 \\ 1 & 0\end{psmallmatrix} \) has \( \norm{\E}_2 = 1 \), but \( \A + \E \) has eigenvalues \( \pm i \), so there is no decreasing list \( \lambda_i(\A+\E) \) of real numbers to compare with anything. A bound for a diagonalizable \( \A \) and an arbitrary \( \E \) does exist — the theorem of Bauer and Fike, in Chapter 20 — and it carries an extra factor that measures how far the eigenvector basis of \( \A \) is from orthonormal.
+**Both matrices must be Hermitian, and "small" is no substitute.** If \( \A \) is not Hermitian, the corollary fails even when \( \E \) is: take \( \A = \J_2(0) \) and the Hermitian \( \E = \varepsilon\begin{psmallmatrix} 0 & 1 \\ 1 & 0\end{psmallmatrix} \), with \( \norm{\E}_2 = \varepsilon \). Then \( \A + \E = \begin{psmallmatrix} 0 & 1+\varepsilon \\ \varepsilon & 0\end{psmallmatrix} \) has the real eigenvalues \( \pm\sqrt{\varepsilon(1+\varepsilon)} \), which have moved from \( 0 \) by more than \( \varepsilon \). If \( \E \) is not Hermitian, the conclusion usually cannot even be stated: \( \A = \O \) is Hermitian and \( \E = \begin{psmallmatrix} 0 & -1 \\ 1 & 0\end{psmallmatrix} \) has \( \norm{\E}_2 = 1 \), but \( \A + \E \) has eigenvalues \( \pm i \), so there is no decreasing list \( \lambda_i(\A+\E) \) of real numbers to compare with anything. A bound for a diagonalizable \( \A \) and an arbitrary \( \E \) does exist — the theorem of Bauer and Fike, in Chapter 20 — and it carries an extra factor that measures how far the eigenvector basis of \( \A \) is from orthonormal.
 :::
 
 ::: {#exm-weyl-perturbation-estimate}
@@ -381,10 +381,10 @@ Read together, the two inequalities say that the two eigenvalue lists interlace 
 \[
 \lambda_{i+r}(\A+\B) \ \le\ \lambda_i(\A) \ \le\ \lambda_{i-r}(\A+\B) ,
 \]
-whenever all three indices make sense. For \( r = 0 \) this collapses to \( \lambda_i(\A+\B) = \lambda_i(\A) \), correctly, since a Hermitian matrix of rank \( 0 \) is \( \0 \). For \( r = 1 \) it is the statement that adding a Hermitian rank-one matrix moves each eigenvalue by at most one place in the list. That case is the subject of Section 5, and Section 9 returns to low-rank perturbations when it finishes the approximation theorem that Chapter 13 §10 could only state in the Frobenius norm.
+whenever all three indices make sense. For \( r = 0 \) this collapses to \( \lambda_i(\A+\B) = \lambda_i(\A) \), correctly, since a Hermitian matrix of rank \( 0 \) is \( \O \). For \( r = 1 \) it is the statement that adding a Hermitian rank-one matrix moves each eigenvalue by at most one place in the list. That case is the subject of Section 5, and Section 9 returns to low-rank perturbations when it finishes the approximation theorem that Chapter 13 §10 could only state in the Frobenius norm.
 
 ::: {.remark}
-The bound is about the *index*, not the *value*. A rank-one \( \B \) can be enormous: \( \B = 10^{6}\,\e_1\e_1^{*} \) has rank \( 1 \), and \( \lambda_1(\A + \B) \) lies within \( \norm{\A}_2 \) of \( 10^{6} \), by @cor-weyl-perturbation with the roles of the two matrices exchanged. What @cor-weyl-rank-bound guarantees is that the others are trapped all the same: \( \lambda_{k+1}(\A) \le \lambda_k(\A+\B) \le \lambda_{k-1}(\A) \) for \( 2 \le k \le n-1 \), however large the one that escapes.
+The bound is about the *index*, not the *value*. A rank-one \( \B \) can be enormous: \( \B = 10^{6}\,\cvec{e}_1\cvec{e}_1^{*} \) has rank \( 1 \), and \( \lambda_1(\A + \B) \) lies within \( \norm{\A}_2 \) of \( 10^{6} \), by @cor-weyl-perturbation with the roles of the two matrices exchanged. What @cor-weyl-rank-bound guarantees is that the others are trapped all the same: \( \lambda_{k+1}(\A) \le \lambda_k(\A+\B) \le \lambda_{k-1}(\A) \) for \( 2 \le k \le n-1 \), however large the one that escapes.
 :::
 
 ## Exercises
@@ -486,11 +486,11 @@ Let \( \A \in M_5(\nC) \) be Hermitian with \( \lambda(\A) = (5, 4, 3, 2, 1) \),
 ::: {.solution}
 Take \( r = 2 \). The first inequality reads \( \lambda_{i+2}(\A+\B) \le \lambda_i(\A) \), and it mentions \( \lambda_3(\A+\B) \) only at \( i = 1 \), giving \( \lambda_3(\A+\B) \le \lambda_1(\A) = 5 \). The second reads \( \lambda_i(\A) \le \lambda_{i-2}(\A+\B) \), and it mentions \( \lambda_3(\A+\B) \) only at \( i = 5 \), giving \( \lambda_3(\A+\B) \ge \lambda_5(\A) = 1 \). So the corollary gives exactly \( \lambda_3(\A+\B) \in [1, 5] \).
 
-Both ends are attained. Write \( \A = \U\diag(5,4,3,2,1)\U^{*} \) with \( \U \) unitary (@cor-spectral-complex-matrix) and let \( \q_1, \dots, \q_5 \) be its columns, an orthonormal eigenbasis.
+Both ends are attained. Write \( \A = \U\diag(5,4,3,2,1)\U^{*} \) with \( \U \) unitary (@cor-spectral-complex-matrix) and let \( \cvec{q}_1, \dots, \cvec{q}_5 \) be its columns, an orthonormal eigenbasis.
 
-For the upper bound take \( \B = 4(\q_4\q_4^{*} + \q_5\q_5^{*}) \), which is Hermitian of rank \( 2 \). It adds \( 4 \) to the fourth and fifth eigenvalues and leaves the rest alone, so \( \A + \B = \U\diag(5,4,3,6,5)\U^{*} \), whose eigenvalue list sorted decreasingly is \( (6, 5, 5, 4, 3) \). Hence \( \lambda_3(\A+\B) = 5 = \lambda_1(\A) \).
+For the upper bound take \( \B = 4(\cvec{q}_4\cvec{q}_4^{*} + \cvec{q}_5\cvec{q}_5^{*}) \), which is Hermitian of rank \( 2 \). It adds \( 4 \) to the fourth and fifth eigenvalues and leaves the rest alone, so \( \A + \B = \U\diag(5,4,3,6,5)\U^{*} \), whose eigenvalue list sorted decreasingly is \( (6, 5, 5, 4, 3) \). Hence \( \lambda_3(\A+\B) = 5 = \lambda_1(\A) \).
 
-For the lower bound take \( \B = -4(\q_1\q_1^{*} + \q_2\q_2^{*}) \), again Hermitian of rank \( 2 \). Then \( \A + \B = \U\diag(1, 0, 3, 2, 1)\U^{*} \), sorted \( (3, 2, 1, 1, 0) \), so \( \lambda_3(\A+\B) = 1 = \lambda_5(\A) \).
+For the lower bound take \( \B = -4(\cvec{q}_1\cvec{q}_1^{*} + \cvec{q}_2\cvec{q}_2^{*}) \), again Hermitian of rank \( 2 \). Then \( \A + \B = \U\diag(1, 0, 3, 2, 1)\U^{*} \), sorted \( (3, 2, 1, 1, 0) \), so \( \lambda_3(\A+\B) = 1 = \lambda_5(\A) \).
 :::
 
 ### C. Going deeper

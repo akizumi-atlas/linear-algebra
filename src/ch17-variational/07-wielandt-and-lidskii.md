@@ -12,20 +12,20 @@ Here is the question that drives the section. Let \( \A \) and \( \B \) be Hermi
 \]
 be, in terms of \( \A - \B \)? One answer is immediate. By @cor-weyl-monotone, applied to \( \B \) and the Hermitian matrix \( \A - \B \), each single difference satisfies \( \lambda_i(\A) - \lambda_i(\B) \le \lambda_1(\A - \B) \). Adding \( k \) of these gives the bound \( k\,\lambda_1(\A - \B) \).
 
-That bound is poor, and a rank-one example shows by how much. Let \( \A = \B + \u\u^{*} \) with \( \norm{\u} = 1 \). By @thm-rank-one-interlacing every shift \( \lambda_i(\A) - \lambda_i(\B) \) is \( \ge 0 \), and by @cor-eigenvalue-shift-total the shifts add up to exactly \( \norm{\u}^2 = 1 \). So **every** partial sum of shifts is at most \( 1 \), whatever the index set. The eigenvalues of \( \u\u^{*} \) are \( 1, 0, \dots, 0 \), so \( 1 = \lambda_1 + \dots + \lambda_k \) of \( \A - \B \) for every \( k \). The summed Weyl bound says \( k \), which is wrong by a factor of \( k \).
+That bound is poor, and a rank-one example shows by how much. Let \( \A = \B + \cvec{u}\cvec{u}^{*} \) with \( \norm{\cvec{u}} = 1 \). By @thm-rank-one-interlacing every shift \( \lambda_i(\A) - \lambda_i(\B) \) is \( \ge 0 \), and by @cor-eigenvalue-shift-total the shifts add up to exactly \( \norm{\cvec{u}}^2 = 1 \). So **every** partial sum of shifts is at most \( 1 \), whatever the index set. The eigenvalues of \( \cvec{u}\cvec{u}^{*} \) are \( 1, 0, \dots, 0 \), so \( 1 = \lambda_1 + \dots + \lambda_k \) of \( \A - \B \) for every \( k \). The summed Weyl bound says \( k \), which is wrong by a factor of \( k \).
 
 The bound we would like is therefore
 \[
 \sum_{j=1}^{k}\lambda_{i_j}(\A) - \sum_{j=1}^{k}\lambda_{i_j}(\B)
 \ \le\ \sum_{j=1}^{k}\lambda_j(\A - \B) ,
 \]
-and the obstruction is visible in the proof of Weyl's inequality. That proof finds, for each index, **one** good vector. Summing \( k \) such bounds uses \( k \) unrelated vectors, and the only control over \( \sum_j\inner{(\A-\B)\x_j}{\x_j} \) for unrelated unit vectors is \( k\,\lambda_1(\A-\B) \). If the \( \x_j \) were **orthonormal**, @thm-ky-fan would bound the same sum by \( \lambda_1 + \dots + \lambda_k \) of \( \A - \B \). So we need a single orthonormal list \( \x_1, \dots, \x_k \) that is simultaneously good for \( \A \) and good for \( \B \):
+and the obstruction is visible in the proof of Weyl's inequality. That proof finds, for each index, **one** good vector. Summing \( k \) such bounds uses \( k \) unrelated vectors, and the only control over \( \sum_j\inner{(\A-\B)\cvec{x}_j}{\cvec{x}_j} \) for unrelated unit vectors is \( k\,\lambda_1(\A-\B) \). If the \( \cvec{x}_j \) were **orthonormal**, @thm-ky-fan would bound the same sum by \( \lambda_1 + \dots + \lambda_k \) of \( \A - \B \). So we need a single orthonormal list \( \cvec{x}_1, \dots, \cvec{x}_k \) that is simultaneously good for \( \A \) and good for \( \B \):
 \[
-\sum_{j}\inner{\A\x_j}{\x_j} \ \ge\ \sum_j\lambda_{i_j}(\A) ,
+\sum_{j}\inner{\A\cvec{x}_j}{\cvec{x}_j} \ \ge\ \sum_j\lambda_{i_j}(\A) ,
 \qquad
-\sum_{j}\inner{\B\x_j}{\x_j} \ \le\ \sum_j\lambda_{i_j}(\B) .
+\sum_{j}\inner{\B\cvec{x}_j}{\cvec{x}_j} \ \le\ \sum_j\lambda_{i_j}(\B) .
 \]
-The first requirement is easy to meet: it will hold whenever each \( \x_j \) lies in the span \( W_j \) of the top \( i_j \) eigenvectors of \( \A \). Those spans are nested, \( W_1 \subseteq W_2 \subseteq \dots \subseteq W_k \), and from \( \B \)'s point of view they are an arbitrary nested chain of subspaces. The second requirement is then a question about \( \B \) alone: **inside any nested chain of subspaces of these dimensions, is there an orthonormal list whose sum for \( \B \) is small?** Wielandt's theorem answers yes, and the chain needs a name.
+The first requirement is easy to meet: it will hold whenever each \( \cvec{x}_j \) lies in the span \( W_j \) of the top \( i_j \) eigenvectors of \( \A \). Those spans are nested, \( W_1 \subseteq W_2 \subseteq \dots \subseteq W_k \), and from \( \B \)'s point of view they are an arbitrary nested chain of subspaces. The second requirement is then a question about \( \B \) alone: **inside any nested chain of subspaces of these dimensions, is there an orthonormal list whose sum for \( \B \) is small?** Wielandt's theorem answers yes, and the chain needs a name.
 
 ## Flags and adapted lists
 
@@ -42,30 +42,30 @@ W_1 \subseteq W_2 \subseteq \dots \subseteq W_k
 \qquad\text{and}\qquad
 \dim W_j = i_j \ \text{ for every } j .
 \]
-A list \( (\x_1, \dots, \x_k) \) of vectors of \( F^n \) is **adapted to** \( \cW \) if it is **orthonormal** and \( \x_j \in W_j \) for **every** \( j \).
+A list \( (\cvec{x}_1, \dots, \cvec{x}_k) \) of vectors of \( F^n \) is **adapted to** \( \cW \) if it is **orthonormal** and \( \cvec{x}_j \in W_j \) for **every** \( j \).
 :::
 
 In words. The subspaces are nested, and the \( j \)-th one has dimension equal to the \( j \)-th **index** \( i_j \), not to \( j \); since the indices strictly increase, so do the dimensions, and each inclusion is proper. An adapted list has exactly one vector per subspace; the \( j \)-th vector may be taken anywhere in \( W_j \), including in the smaller \( W_1, \dots, W_{j-1} \), but the whole list must be orthonormal.
 
-**Every flag has an adapted list.** Choose a basis of \( W_1 \), extend it to a basis of \( W_2 \) (@thm-basis-extension), then to \( W_3 \), and so on up to \( W_k \). This gives a basis \( \v_1, \dots, \v_{i_k} \) of \( W_k \) whose first \( i_j \) members span \( W_j \). Applying @thm-gram-schmidt yields an orthonormal list \( \e_1, \dots, \e_{i_k} \) with \( \Span(\e_1, \dots, \e_{i_j}) = W_j \) for each \( j \), and \( (\e_{i_1}, \dots, \e_{i_k}) \) is adapted to \( \cW \).
+**Every flag has an adapted list.** Choose a basis of \( W_1 \), extend it to a basis of \( W_2 \) (@thm-basis-extension), then to \( W_3 \), and so on up to \( W_k \). This gives a basis \( \cvec{v}_1, \dots, \cvec{v}_{i_k} \) of \( W_k \) whose first \( i_j \) members span \( W_j \). Applying @thm-gram-schmidt yields an orthonormal list \( \cvec{e}_1, \dots, \cvec{e}_{i_k} \) with \( \Span(\cvec{e}_1, \dots, \cvec{e}_{i_j}) = W_j \) for each \( j \), and \( (\cvec{e}_{i_1}, \dots, \cvec{e}_{i_k}) \) is adapted to \( \cW \).
 
 Four cases to keep in mind.
 
 - **One index.** For \( k = 1 \) a flag is a single subspace \( W_1 \) of dimension \( i_1 \), and an adapted list is a single unit vector in it.
 - **An initial segment.** For the index set \( (1, 2, \dots, k) \), \( W_j \) has dimension \( j \). An adapted list is then an orthonormal basis of \( W_k \) whose first \( j \) vectors span \( W_j \), since \( j \) orthonormal vectors in the \( j \)-dimensional \( W_j \) span it. With \( k = n \) this is Chapter 9's complete flag.
-- **The eigenflag.** Let \( (\u_1, \dots, \u_n) \) be an orthonormal basis of \( F^n \) with \( \A\u_p = \lambda_p(\A)\u_p \), and put \( W_j = \Span(\u_1, \dots, \u_{i_j}) \). This is a flag of type \( (i_1, \dots, i_k) \), and \( (\u_{i_1}, \dots, \u_{i_k}) \) is adapted to it, since \( \u_{i_j} \) is among the vectors spanning \( W_j \).
+- **The eigenflag.** Let \( (\cvec{u}_1, \dots, \cvec{u}_n) \) be an orthonormal basis of \( F^n \) with \( \A\cvec{u}_p = \lambda_p(\A)\cvec{u}_p \), and put \( W_j = \Span(\cvec{u}_1, \dots, \cvec{u}_{i_j}) \). This is a flag of type \( (i_1, \dots, i_k) \), and \( (\cvec{u}_{i_1}, \dots, \cvec{u}_{i_k}) \) is adapted to it, since \( \cvec{u}_{i_j} \) is among the vectors spanning \( W_j \).
 - **The degenerate case \( k = n \).** Then \( i_j = j \) is forced, \( W_n = F^n \), and an adapted list is an orthonormal basis of \( F^n \) whose first \( j \) vectors span \( W_j \).
 
-A minimal change breaks adaptedness. For the eigenflag of type \( (1, 3) \) in \( F^3 \), namely \( \Span(\u_1) \subseteq F^3 \), the list \( (\u_1, \u_3) \) is adapted. Swap the two vectors to get \( (\u_3, \u_1) \). It is still orthonormal and its members still lie in \( W_2 = F^3 \), but the clause \( \x_1 \in W_1 \) fails: \( \u_3 \notin \Span(\u_1) \).
+A minimal change breaks adaptedness. For the eigenflag of type \( (1, 3) \) in \( F^3 \), namely \( \Span(\cvec{u}_1) \subseteq F^3 \), the list \( (\cvec{u}_1, \cvec{u}_3) \) is adapted. Swap the two vectors to get \( (\cvec{u}_3, \cvec{u}_1) \). It is still orthonormal and its members still lie in \( W_2 = F^3 \), but the clause \( \cvec{x}_1 \in W_1 \) fails: \( \cvec{u}_3 \notin \Span(\cvec{u}_1) \).
 
-Why this definition? Orthonormality is what makes \( \sum_j \inner{\A\x_j}{\x_j} \) the trace of a compression, which is what @thm-ky-fan controls. The nesting will let us orthonormalize a list by Gram–Schmidt without moving any vector out of its own subspace, since Gram–Schmidt keeps the \( j \)-th vector in the span of the first \( j \).
+Why this definition? Orthonormality is what makes \( \sum_j \inner{\A\cvec{x}_j}{\cvec{x}_j} \) the trace of a compression, which is what @thm-ky-fan controls. The nesting will let us orthonormalize a list by Gram–Schmidt without moving any vector out of its own subspace, since Gram–Schmidt keeps the \( j \)-th vector in the span of the first \( j \).
 
 ::: {.check}
-In \( \nR^3 \), take the flag \( W_1 = \Span(\e_1) \subseteq W_2 = \Span(\e_1, \e_2, \e_3) \), of type \( (1, 3) \). Which of these lists are adapted to it: (a) \( (\e_1, \e_3) \); (b) \( (\e_3, \e_1) \); (c) \( (\e_1, \e_1 + \e_2) \); (d) \( (-\e_1, \tfrac{1}{\sqrt2}(\e_2 - \e_3)) \)?
+In \( \nR^3 \), take the flag \( W_1 = \Span(\cvec{e}_1) \subseteq W_2 = \Span(\cvec{e}_1, \cvec{e}_2, \cvec{e}_3) \), of type \( (1, 3) \). Which of these lists are adapted to it: (a) \( (\cvec{e}_1, \cvec{e}_3) \); (b) \( (\cvec{e}_3, \cvec{e}_1) \); (c) \( (\cvec{e}_1, \cvec{e}_1 + \cvec{e}_2) \); (d) \( (-\cvec{e}_1, \tfrac{1}{\sqrt2}(\cvec{e}_2 - \cvec{e}_3)) \)?
 :::
 
 ::: {.solution}
-(a) Yes: orthonormal, \( \e_1 \in W_1 \) and \( \e_3 \in W_2 \). (b) No: \( \x_1 = \e_3 \) is not in \( W_1 \). (c) No: the list is not orthonormal, since \( \inner{\e_1}{\e_1 + \e_2} = 1 \) and \( \norm{\e_1 + \e_2} = \sqrt2 \). (d) Yes: \( -\e_1 \in W_1 \), the second vector has length \( 1 \) and is orthogonal to \( \e_1 \), and every vector lies in \( W_2 = \nR^3 \).
+(a) Yes: orthonormal, \( \cvec{e}_1 \in W_1 \) and \( \cvec{e}_3 \in W_2 \). (b) No: \( \cvec{x}_1 = \cvec{e}_3 \) is not in \( W_1 \). (c) No: the list is not orthonormal, since \( \inner{\cvec{e}_1}{\cvec{e}_1 + \cvec{e}_2} = 1 \) and \( \norm{\cvec{e}_1 + \cvec{e}_2} = \sqrt2 \). (d) Yes: \( -\cvec{e}_1 \in W_1 \), the second vector has length \( 1 \) and is orthogonal to \( \cvec{e}_1 \), and every vector lies in \( W_2 = \nR^3 \).
 :::
 
 ## Wielandt's minimax principle
@@ -78,112 +78,112 @@ The eigenflag guarantees every adapted list a large sum, and no flag of the same
 Let \( \A \in M_n(F) \) be Hermitian, with \( F = \nR \) or \( \nC \), and let \( 1 \le i_1 < \dots < i_k \le n \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For **every** flag \( \cW \) of type \( (i_1, \dots, i_k) \) there is a list \( (\x_1, \dots, \x_k) \) adapted to \( \cW \) with
+1. For **every** flag \( \cW \) of type \( (i_1, \dots, i_k) \) there is a list \( (\cvec{x}_1, \dots, \cvec{x}_k) \) adapted to \( \cW \) with
    \[
-   \sum_{j=1}^{k}\inner{\A\x_j}{\x_j} \ \le\ \sum_{j=1}^{k}\lambda_{i_j}(\A) .
+   \sum_{j=1}^{k}\inner{\A\cvec{x}_j}{\cvec{x}_j} \ \le\ \sum_{j=1}^{k}\lambda_{i_j}(\A) .
    \]
-2. Let \( (\u_1, \dots, \u_n) \) be an orthonormal basis with \( \A\u_p = \lambda_p(\A)\u_p \) for every \( p \), and let \( \cW^{\A} \) be the flag \( W_j = \Span(\u_1, \dots, \u_{i_j}) \). Then **every** list \( (\x_1, \dots, \x_k) \) adapted to \( \cW^{\A} \) satisfies
+2. Let \( (\cvec{u}_1, \dots, \cvec{u}_n) \) be an orthonormal basis with \( \A\cvec{u}_p = \lambda_p(\A)\cvec{u}_p \) for every \( p \), and let \( \cW^{\A} \) be the flag \( W_j = \Span(\cvec{u}_1, \dots, \cvec{u}_{i_j}) \). Then **every** list \( (\cvec{x}_1, \dots, \cvec{x}_k) \) adapted to \( \cW^{\A} \) satisfies
    \[
-   \sum_{j=1}^{k}\inner{\A\x_j}{\x_j} \ \ge\ \sum_{j=1}^{k}\lambda_{i_j}(\A) ,
+   \sum_{j=1}^{k}\inner{\A\cvec{x}_j}{\cvec{x}_j} \ \ge\ \sum_{j=1}^{k}\lambda_{i_j}(\A) ,
    \]
-   with equality for \( \x_j = \u_{i_j} \).
+   with equality for \( \cvec{x}_j = \cvec{u}_{i_j} \).
 3. Consequently
    \[
    \sum_{j=1}^{k}\lambda_{i_j}(\A)
-   = \max_{\cW}\ \min_{(\x_1, \dots, \x_k)}\ \sum_{j=1}^{k}\inner{\A\x_j}{\x_j} ,
+   = \max_{\cW}\ \min_{(\cvec{x}_1, \dots, \cvec{x}_k)}\ \sum_{j=1}^{k}\inner{\A\cvec{x}_j}{\cvec{x}_j} ,
    \]
    where \( \cW \) runs over all flags of type \( (i_1, \dots, i_k) \) in \( F^n \), and for each \( \cW \) the list runs over all lists adapted to \( \cW \). The inner minimum exists for every \( \cW \), and the outer maximum is attained at \( \cW^{\A} \).
 :::
 :::
 
 ::: {.idea}
-Two inequalities of different characters, as in @thm-courant-fischer. In both, the sum \( \sum_j\inner{\A\x_j}{\x_j} \) is the trace of the compression \( \B \) of \( \A \) to the span of the list, so it is \( \sum_j\lambda_j(\B) \). Both parts therefore come down to comparing \( \lambda_j(\B) \) with \( \lambda_{i_j}(\A) \), one \( j \) at a time, by Courant–Fischer applied to the small matrix \( \B \).
+Two inequalities of different characters, as in @thm-courant-fischer. In both, the sum \( \sum_j\inner{\A\cvec{x}_j}{\cvec{x}_j} \) is the trace of the compression \( \B \) of \( \A \) to the span of the list, so it is \( \sum_j\lambda_j(\B) \). Both parts therefore come down to comparing \( \lambda_j(\B) \) with \( \lambda_{i_j}(\A) \), one \( j \) at a time, by Courant–Fischer applied to the small matrix \( \B \).
 
-For (b), the first \( j \) vectors of the list lie in \( \Span(\u_1, \dots, \u_{i_j}) \), where \( R_{\A} \ge \lambda_{i_j}(\A) \), so \( \lambda_j(\B) \ge \lambda_{i_j}(\A) \).
+For (b), the first \( j \) vectors of the list lie in \( \Span(\cvec{u}_1, \dots, \cvec{u}_{i_j}) \), where \( R_{\A} \ge \lambda_{i_j}(\A) \), so \( \lambda_j(\B) \ge \lambda_{i_j}(\A) \).
 
-For (a), we need a list whose span \( X \) meets each bottom span \( L_{i_j} = \Span(\u_{i_j}, \dots, \u_n) \) in dimension at least \( k - j + 1 \), since \( R_{\A} \le \lambda_{i_j}(\A) \) there. For a **single** \( j \), @lem-subspace-intersection gives such a meeting. For all \( j \) at once, with one \( X \), it does not: the vectors chosen for different \( j \) can collide, and the example after the proof shows that they do. The remedy is to count in coordinates. Record, for each vector, the first eigenvector coordinate at which it is non-zero; vectors with different first coordinates are independent; and a greedy choice of these first coordinates achieves every count at once.
+For (a), we need a list whose span \( X \) meets each bottom span \( L_{i_j} = \Span(\cvec{u}_{i_j}, \dots, \cvec{u}_n) \) in dimension at least \( k - j + 1 \), since \( R_{\A} \le \lambda_{i_j}(\A) \) there. For a **single** \( j \), @lem-subspace-intersection gives such a meeting. For all \( j \) at once, with one \( X \), it does not: the vectors chosen for different \( j \) can collide, and the example after the proof shows that they do. The remedy is to count in coordinates. Record, for each vector, the first eigenvector coordinate at which it is non-zero; vectors with different first coordinates are independent; and a greedy choice of these first coordinates achieves every count at once.
 
 **Step roadmap.** A preliminary claim turns bounds on \( R_{\A} \) over subspaces into bounds on the eigenvalues of a compression. **Step 1** proves (b). **Step 2** introduces leading indices and makes the greedy selection. **Step 3** orthonormalizes the selected vectors and proves (a). **Step 4** proves that the inner minimum exists, which is the only place analysis enters, and deduces (c).
 :::
 
 ::: {.proof}
-Let \( (\u_1, \dots, \u_n) \) be an orthonormal basis of \( F^n \) with \( \A\u_p = \lambda_p(\A)\u_p \) for every \( p \); such a basis exists by @cor-spectral-complex-matrix over \( \nC \) or @cor-spectral-real-matrix over \( \nR \). For part (b) take the basis named there; for part (a) any such basis will do. Abbreviate \( \lambda_p = \lambda_p(\A) \). For \( 1 \le p \le n \) put
+Let \( (\cvec{u}_1, \dots, \cvec{u}_n) \) be an orthonormal basis of \( F^n \) with \( \A\cvec{u}_p = \lambda_p(\A)\cvec{u}_p \) for every \( p \); such a basis exists by @cor-spectral-complex-matrix over \( \nC \) or @cor-spectral-real-matrix over \( \nR \). For part (b) take the basis named there; for part (a) any such basis will do. Abbreviate \( \lambda_p = \lambda_p(\A) \). For \( 1 \le p \le n \) put
 \[
-L_p = \Span(\u_p, \u_{p+1}, \dots, \u_n), \qquad L_{n+1} = \{\0\} .
+L_p = \Span(\cvec{u}_p, \cvec{u}_{p+1}, \dots, \cvec{u}_n), \qquad L_{n+1} = \{\cvec{0}\} .
 \]
-By @lem-rayleigh-on-eigenspan, \( R_{\A}(\x) \le \lambda_p \) for every non-zero \( \x \in L_p \), and \( R_{\A}(\x) \ge \lambda_p \) for every non-zero \( \x \in \Span(\u_1, \dots, \u_p) \).
+By @lem-rayleigh-on-eigenspan, \( R_{\A}(\cvec{x}) \le \lambda_p \) for every non-zero \( \cvec{x} \in L_p \), and \( R_{\A}(\cvec{x}) \ge \lambda_p \) for every non-zero \( \cvec{x} \in \Span(\cvec{u}_1, \dots, \cvec{u}_p) \).
 
 ::: {.claim}
-**Claim 1 (compression bounds).** Let \( (\y_1, \dots, \y_k) \) be orthonormal, let \( Y \) be its span, let \( \Q \in M_{n \times k}(F) \) have columns \( \y_1, \dots, \y_k \), and let \( \B = \Q^{*}\A\Q \) be the compression of @def-compression. Let \( 1 \le m \le k \) and \( c \in \nR \).
+**Claim 1 (compression bounds).** Let \( (\cvec{y}_1, \dots, \cvec{y}_k) \) be orthonormal, let \( Y \) be its span, let \( \Q \in M_{n \times k}(F) \) have columns \( \cvec{y}_1, \dots, \cvec{y}_k \), and let \( \B = \Q^{*}\A\Q \) be the compression of @def-compression. Let \( 1 \le m \le k \) and \( c \in \nR \).
 
-(i) If \( S \subseteq Y \) is a subspace with \( \dim S = m \) and \( R_{\A}(\x) \ge c \) for every non-zero \( \x \in S \), then \( \lambda_m(\B) \ge c \).
+(i) If \( S \subseteq Y \) is a subspace with \( \dim S = m \) and \( R_{\A}(\cvec{x}) \ge c \) for every non-zero \( \cvec{x} \in S \), then \( \lambda_m(\B) \ge c \).
 
-(ii) If \( S \subseteq Y \) is a subspace with \( \dim S = k - m + 1 \) and \( R_{\A}(\x) \le c \) for every non-zero \( \x \in S \), then \( \lambda_m(\B) \le c \).
+(ii) If \( S \subseteq Y \) is a subspace with \( \dim S = k - m + 1 \) and \( R_{\A}(\cvec{x}) \le c \) for every non-zero \( \cvec{x} \in S \), then \( \lambda_m(\B) \le c \).
 
-Moreover \( \sum_{j=1}^{k}\inner{\A\y_j}{\y_j} = \tr\B = \sum_{j=1}^{k}\lambda_j(\B) \).
+Moreover \( \sum_{j=1}^{k}\inner{\A\cvec{y}_j}{\cvec{y}_j} = \tr\B = \sum_{j=1}^{k}\lambda_j(\B) \).
 :::
 
 ::: {.proof}
-The matrix \( \B \) is Hermitian, and the map \( \c \mapsto \Q\c \) is a linear bijection \( F^k \to Y \) with \( R_{\B}(\c) = R_{\A}(\Q\c) \) for \( \c \ne \0 \), as computed in the proof of @lem-rayleigh-range-on-subspace. Let \( S' = \{\c \in F^k : \Q\c \in S\} \); it is a subspace, and \( \c \mapsto \Q\c \) maps it bijectively onto \( S \), so \( \dim S' = \dim S \).
+The matrix \( \B \) is Hermitian, and the map \( \cvec{c} \mapsto \Q\cvec{c} \) is a linear bijection \( F^k \to Y \) with \( R_{\B}(\cvec{c}) = R_{\A}(\Q\cvec{c}) \) for \( \cvec{c} \ne \cvec{0} \), as computed in the proof of @lem-rayleigh-range-on-subspace. Let \( S' = \{\cvec{c} \in F^k : \Q\cvec{c} \in S\} \); it is a subspace, and \( \cvec{c} \mapsto \Q\cvec{c} \) maps it bijectively onto \( S \), so \( \dim S' = \dim S \).
 
-(i) By the max–min line of @thm-courant-fischer for \( \B \in M_k(F) \), \( \lambda_m(\B) \) is the largest of the numbers \( \min_{\0\ne\c\in T}R_{\B}(\c) \) over subspaces \( T \subseteq F^k \) of dimension \( m \). Taking \( T = S' \),
+(i) By the max–min line of @thm-courant-fischer for \( \B \in M_k(F) \), \( \lambda_m(\B) \) is the largest of the numbers \( \min_{\cvec{0}\ne\cvec{c}\in T}R_{\B}(\cvec{c}) \) over subspaces \( T \subseteq F^k \) of dimension \( m \). Taking \( T = S' \),
 \[
-\lambda_m(\B) \ \ge\ \min_{\0\ne\c\in S'}R_{\B}(\c) = \min_{\0\ne\x\in S}R_{\A}(\x) \ \ge\ c .
+\lambda_m(\B) \ \ge\ \min_{\cvec{0}\ne\cvec{c}\in S'}R_{\B}(\cvec{c}) = \min_{\cvec{0}\ne\cvec{x}\in S}R_{\A}(\cvec{x}) \ \ge\ c .
 \]
 
 (ii) By the min–max line of @thm-courant-fischer for \( \B \), with \( T = S' \) of dimension \( k - m + 1 \),
 \[
-\lambda_m(\B) \ \le\ \max_{\0\ne\c\in S'}R_{\B}(\c) = \max_{\0\ne\x\in S}R_{\A}(\x) \ \le\ c .
+\lambda_m(\B) \ \le\ \max_{\cvec{0}\ne\cvec{c}\in S'}R_{\B}(\cvec{c}) = \max_{\cvec{0}\ne\cvec{x}\in S}R_{\A}(\cvec{x}) \ \le\ c .
 \]
 
-Finally, the diagonal entries of \( \B \) are \( \inner{\A\y_j}{\y_j} \) by @def-compression, and the trace of the Hermitian \( \B \) is the sum of its eigenvalues by @cor-trace-sum-eigenvalues-again.
+Finally, the diagonal entries of \( \B \) are \( \inner{\A\cvec{y}_j}{\cvec{y}_j} \) by @def-compression, and the trace of the Hermitian \( \B \) is the sum of its eigenvalues by @cor-trace-sum-eigenvalues-again.
 :::
 
-**Step 1. The eigenflag guarantees the sum: part (b).** Let \( (\x_1, \dots, \x_k) \) be adapted to \( \cW^{\A} \), so \( \x_j \in W_j = \Span(\u_1, \dots, \u_{i_j}) \). Fix \( j \) and put \( S = \Span(\x_1, \dots, \x_j) \). The list is orthonormal, hence independent, so \( \dim S = j \). Each \( \x_m \) with \( m \le j \) lies in \( W_m \subseteq W_j \), so \( S \subseteq W_j \), where \( R_{\A} \ge \lambda_{i_j} \). By Claim 1 (i) with \( m = j \), \( \lambda_j(\B) \ge \lambda_{i_j} \), where \( \B \) is the compression to the span of the list. Summing over \( j \) and using the last line of Claim 1,
+**Step 1. The eigenflag guarantees the sum: part (b).** Let \( (\cvec{x}_1, \dots, \cvec{x}_k) \) be adapted to \( \cW^{\A} \), so \( \cvec{x}_j \in W_j = \Span(\cvec{u}_1, \dots, \cvec{u}_{i_j}) \). Fix \( j \) and put \( S = \Span(\cvec{x}_1, \dots, \cvec{x}_j) \). The list is orthonormal, hence independent, so \( \dim S = j \). Each \( \cvec{x}_m \) with \( m \le j \) lies in \( W_m \subseteq W_j \), so \( S \subseteq W_j \), where \( R_{\A} \ge \lambda_{i_j} \). By Claim 1 (i) with \( m = j \), \( \lambda_j(\B) \ge \lambda_{i_j} \), where \( \B \) is the compression to the span of the list. Summing over \( j \) and using the last line of Claim 1,
 \[
-\sum_{j=1}^{k}\inner{\A\x_j}{\x_j} = \sum_{j=1}^{k}\lambda_j(\B) \ \ge\ \sum_{j=1}^{k}\lambda_{i_j} .
+\sum_{j=1}^{k}\inner{\A\cvec{x}_j}{\cvec{x}_j} = \sum_{j=1}^{k}\lambda_j(\B) \ \ge\ \sum_{j=1}^{k}\lambda_{i_j} .
 \]
-For \( \x_j = \u_{i_j} \) each term is \( \inner{\A\u_{i_j}}{\u_{i_j}} = \lambda_{i_j} \), so equality holds. This proves (b).
+For \( \cvec{x}_j = \cvec{u}_{i_j} \) each term is \( \inner{\A\cvec{u}_{i_j}}{\cvec{u}_{i_j}} = \lambda_{i_j} \), so equality holds. This proves (b).
 
-**Step 2. Leading indices, and a selection.** Let \( \cW = (W_1, \dots, W_k) \) be an arbitrary flag of type \( (i_1, \dots, i_k) \). For \( \x \in F^n \) write \( c_p(\x) = \inner{\x}{\u_p} \), so that \( \x = \sum_p c_p(\x)\u_p \) by @thm-orthonormal-coordinates (a). Then \( \x \in L_p \) exactly when \( c_1(\x) = \dots = c_{p-1}(\x) = 0 \). The **leading index** \( \ell(\x) \) of a non-zero \( \x \) is the smallest \( p \) with \( c_p(\x) \ne 0 \), so that
+**Step 2. Leading indices, and a selection.** Let \( \cW = (W_1, \dots, W_k) \) be an arbitrary flag of type \( (i_1, \dots, i_k) \). For \( \cvec{x} \in F^n \) write \( c_p(\cvec{x}) = \inner{\cvec{x}}{\cvec{u}_p} \), so that \( \cvec{x} = \sum_p c_p(\cvec{x})\cvec{u}_p \) by @thm-orthonormal-coordinates (a). Then \( \cvec{x} \in L_p \) exactly when \( c_1(\cvec{x}) = \dots = c_{p-1}(\cvec{x}) = 0 \). The **leading index** \( \ell(\cvec{x}) \) of a non-zero \( \cvec{x} \) is the smallest \( p \) with \( c_p(\cvec{x}) \ne 0 \), so that
 \[
-\x \in L_p \eqv \ell(\x) \ge p \qquad (\x \ne \0) .
+\cvec{x} \in L_p \eqv \ell(\cvec{x}) \ge p \qquad (\cvec{x} \ne \cvec{0}) .
 \]
-For a subspace \( V \subseteq F^n \), let \( J(V) \) be the set of \( p \in \{1, \dots, n\} \) with \( V \cap L_{p+1} \ne V \cap L_p \). These are the indices at which the chain \( V = V \cap L_1 \supseteq V \cap L_2 \supseteq \dots \supseteq V \cap L_{n+1} = \{\0\} \) gets strictly smaller.
+For a subspace \( V \subseteq F^n \), let \( J(V) \) be the set of \( p \in \{1, \dots, n\} \) with \( V \cap L_{p+1} \ne V \cap L_p \). These are the indices at which the chain \( V = V \cap L_1 \supseteq V \cap L_2 \supseteq \dots \supseteq V \cap L_{n+1} = \{\cvec{0}\} \) gets strictly smaller.
 
 ::: {.claim}
 **Claim 2 (the jumps count the dimension).** For every subspace \( V \subseteq F^n \) and every \( 1 \le p \le n+1 \),
 \[
 \dim(V \cap L_p) = \bigl\lvert J(V) \cap \{p, p+1, \dots, n\} \bigr\rvert .
 \]
-In particular \( \lvert J(V)\rvert = \dim V \). Moreover, for each \( p \in J(V) \) there is \( \x \in V \) with \( \ell(\x) = p \).
+In particular \( \lvert J(V)\rvert = \dim V \). Moreover, for each \( p \in J(V) \) there is \( \cvec{x} \in V \) with \( \ell(\cvec{x}) = p \).
 :::
 
 ::: {.proof}
-Fix \( p \le n \). The map \( \varphi_p \colon V \cap L_p \to F \), \( \x \mapsto c_p(\x) \), is linear. A vector of \( V \cap L_p \) already has \( c_1 = \dots = c_{p-1} = 0 \), so it lies in \( L_{p+1} \) exactly when also \( c_p = 0 \); hence \( \ker\varphi_p = V \cap L_{p+1} \). By @thm-rank-nullity,
+Fix \( p \le n \). The map \( \varphi_p \colon V \cap L_p \to F \), \( \cvec{x} \mapsto c_p(\cvec{x}) \), is linear. A vector of \( V \cap L_p \) already has \( c_1 = \dots = c_{p-1} = 0 \), so it lies in \( L_{p+1} \) exactly when also \( c_p = 0 \); hence \( \ker\varphi_p = V \cap L_{p+1} \). By @thm-rank-nullity,
 \[
 \dim(V \cap L_p) - \dim(V \cap L_{p+1}) = \rank\varphi_p ,
 \]
-and \( \rank\varphi_p \le \dim F = 1 \). The rank is \( 1 \) exactly when \( \ker\varphi_p \ne V \cap L_p \), that is, when \( p \in J(V) \). Adding these equations for \( p, p+1, \dots, n \), the left side telescopes to \( \dim(V \cap L_p) - \dim(V \cap L_{n+1}) = \dim(V \cap L_p) \), and the right side counts the elements of \( J(V) \) that are \( \ge p \). This proves the formula, which for \( p = n+1 \) reads \( 0 = 0 \). At \( p = 1 \), \( L_1 = F^n \) gives \( \lvert J(V)\rvert = \dim V \). Finally, if \( p \in J(V) \), pick \( \x \in (V \cap L_p) \setminus L_{p+1} \); then \( c_1(\x) = \dots = c_{p-1}(\x) = 0 \ne c_p(\x) \), so \( \ell(\x) = p \).
+and \( \rank\varphi_p \le \dim F = 1 \). The rank is \( 1 \) exactly when \( \ker\varphi_p \ne V \cap L_p \), that is, when \( p \in J(V) \). Adding these equations for \( p, p+1, \dots, n \), the left side telescopes to \( \dim(V \cap L_p) - \dim(V \cap L_{n+1}) = \dim(V \cap L_p) \), and the right side counts the elements of \( J(V) \) that are \( \ge p \). This proves the formula, which for \( p = n+1 \) reads \( 0 = 0 \). At \( p = 1 \), \( L_1 = F^n \) gives \( \lvert J(V)\rvert = \dim V \). Finally, if \( p \in J(V) \), pick \( \cvec{x} \in (V \cap L_p) \setminus L_{p+1} \); then \( c_1(\cvec{x}) = \dots = c_{p-1}(\cvec{x}) = 0 \ne c_p(\cvec{x}) \), so \( \ell(\cvec{x}) = p \).
 :::
 
 ::: {.claim}
-**Claim 3 (distinct leading indices force independence).** Non-zero vectors \( \x_1, \dots, \x_r \) whose leading indices are pairwise distinct are linearly independent.
+**Claim 3 (distinct leading indices force independence).** Non-zero vectors \( \cvec{x}_1, \dots, \cvec{x}_r \) whose leading indices are pairwise distinct are linearly independent.
 :::
 
 ::: {.proof}
-Suppose \( \sum_m a_m\x_m = \0 \) with not all \( a_m \) zero. Among the \( m \) with \( a_m \ne 0 \), let \( m_0 \) be the one with the smallest leading index, \( q = \ell(\x_{m_0}) \). Apply \( c_q \). Every other \( \x_m \) with \( a_m \ne 0 \) has \( \ell(\x_m) > q \), so \( c_q(\x_m) = 0 \). Hence \( 0 = a_{m_0}c_q(\x_{m_0}) \), a product of two non-zero numbers, which is a contradiction.
+Suppose \( \sum_m a_m\cvec{x}_m = \cvec{0} \) with not all \( a_m \) zero. Among the \( m \) with \( a_m \ne 0 \), let \( m_0 \) be the one with the smallest leading index, \( q = \ell(\cvec{x}_{m_0}) \). Apply \( c_q \). Every other \( \cvec{x}_m \) with \( a_m \ne 0 \) has \( \ell(\cvec{x}_m) > q \), so \( c_q(\cvec{x}_m) = 0 \). Hence \( 0 = a_{m_0}c_q(\cvec{x}_{m_0}) \), a product of two non-zero numbers, which is a contradiction.
 :::
 
 ::: {.claim}
-**Claim 4 (a greedy selection).** There are non-zero vectors \( \x_1, \dots, \x_k \) with \( \x_m \in W_m \), with pairwise distinct leading indices \( q_m = \ell(\x_m) \), and such that for every \( j \),
+**Claim 4 (a greedy selection).** There are non-zero vectors \( \cvec{x}_1, \dots, \cvec{x}_k \) with \( \cvec{x}_m \in W_m \), with pairwise distinct leading indices \( q_m = \ell(\cvec{x}_m) \), and such that for every \( j \),
 \[
 \#\{\, m : q_m \ge i_j \,\} \ \ge\ k - j + 1 .
 \]
 :::
 
 ::: {.proof}
-Choose \( q_1, \dots, q_k \) in turn: \( q_m \) is the **largest** element of \( J(W_m) \) not among \( q_1, \dots, q_{m-1} \). This is possible, because \( J(W_m) \) has \( \dim W_m = i_m \ge m \) elements by Claim 2, so at most \( m - 1 \) of them are used. By the last part of Claim 2, pick \( \x_m \in W_m \) with \( \ell(\x_m) = q_m \). The \( q_m \) are distinct by construction.
+Choose \( q_1, \dots, q_k \) in turn: \( q_m \) is the **largest** element of \( J(W_m) \) not among \( q_1, \dots, q_{m-1} \). This is possible, because \( J(W_m) \) has \( \dim W_m = i_m \ge m \) elements by Claim 2, so at most \( m - 1 \) of them are used. By the last part of Claim 2, pick \( \cvec{x}_m \in W_m \) with \( \ell(\cvec{x}_m) = q_m \). The \( q_m \) are distinct by construction.
 
 Fix \( j \), and for \( m \ge j - 1 \) let \( N_m \) be the number of \( l \le m \) with \( q_l \ge i_j \). We show \( N_m \ge m - j + 1 \) by induction on \( m \). For \( m = j - 1 \) this says \( N_{j-1} \ge 0 \), which is true. Let \( m \ge j \) and assume \( N_{m-1} \ge m - j \).
 
@@ -194,53 +194,53 @@ Fix \( j \), and for \( m \ge j - 1 \) let \( N_m \) be the number of \( l \le m
 At \( m = k \) this gives \( N_k \ge k - j + 1 \), which is the claim.
 :::
 
-**Step 3. An adapted list with a small sum: part (a).** Take \( \x_1, \dots, \x_k \) from Claim 4. They are linearly independent by Claim 3, so @thm-gram-schmidt applies and produces an orthonormal list \( (\y_1, \dots, \y_k) \) with \( \Span(\y_1, \dots, \y_j) = \Span(\x_1, \dots, \x_j) \) for each \( j \). Since \( \x_m \in W_m \subseteq W_j \) for \( m \le j \), the vector \( \y_j \) lies in \( W_j \). So \( (\y_1, \dots, \y_k) \) is adapted to \( \cW \).
+**Step 3. An adapted list with a small sum: part (a).** Take \( \cvec{x}_1, \dots, \cvec{x}_k \) from Claim 4. They are linearly independent by Claim 3, so @thm-gram-schmidt applies and produces an orthonormal list \( (\cvec{y}_1, \dots, \cvec{y}_k) \) with \( \Span(\cvec{y}_1, \dots, \cvec{y}_j) = \Span(\cvec{x}_1, \dots, \cvec{x}_j) \) for each \( j \). Since \( \cvec{x}_m \in W_m \subseteq W_j \) for \( m \le j \), the vector \( \cvec{y}_j \) lies in \( W_j \). So \( (\cvec{y}_1, \dots, \cvec{y}_k) \) is adapted to \( \cW \).
 
-Let \( X = \Span(\y_1, \dots, \y_k) = \Span(\x_1, \dots, \x_k) \), and let \( \B \) be the compression of \( \A \) to it with respect to the \( \y_j \). Fix \( j \). By Claim 4 at least \( k - j + 1 \) of the \( \x_m \) have \( q_m \ge i_j \); each of them lies in \( L_{i_j} \), and any \( k - j + 1 \) of them are independent by Claim 3. Let \( S \) be the span of \( k - j + 1 \) of them, so \( S \subseteq X \cap L_{i_j} \) and \( \dim S = k - j + 1 \). On \( S \subseteq L_{i_j} \) we have \( R_{\A} \le \lambda_{i_j} \), so Claim 1 (ii) with \( m = j \) gives \( \lambda_j(\B) \le \lambda_{i_j} \). Summing over \( j \) and using the last line of Claim 1,
+Let \( X = \Span(\cvec{y}_1, \dots, \cvec{y}_k) = \Span(\cvec{x}_1, \dots, \cvec{x}_k) \), and let \( \B \) be the compression of \( \A \) to it with respect to the \( \cvec{y}_j \). Fix \( j \). By Claim 4 at least \( k - j + 1 \) of the \( \cvec{x}_m \) have \( q_m \ge i_j \); each of them lies in \( L_{i_j} \), and any \( k - j + 1 \) of them are independent by Claim 3. Let \( S \) be the span of \( k - j + 1 \) of them, so \( S \subseteq X \cap L_{i_j} \) and \( \dim S = k - j + 1 \). On \( S \subseteq L_{i_j} \) we have \( R_{\A} \le \lambda_{i_j} \), so Claim 1 (ii) with \( m = j \) gives \( \lambda_j(\B) \le \lambda_{i_j} \). Summing over \( j \) and using the last line of Claim 1,
 \[
-\sum_{j=1}^{k}\inner{\A\y_j}{\y_j} = \sum_{j=1}^{k}\lambda_j(\B) \ \le\ \sum_{j=1}^{k}\lambda_{i_j} .
+\sum_{j=1}^{k}\inner{\A\cvec{y}_j}{\cvec{y}_j} = \sum_{j=1}^{k}\lambda_j(\B) \ \le\ \sum_{j=1}^{k}\lambda_{i_j} .
 \]
 This proves (a).
 
-**Step 4. The minimum exists, and the max–min formula: part (c).** Fix a flag \( \cW \). Identify a list \( (\x_1, \dots, \x_k) \) with the column of \( F^{nk} \) obtained by stacking the \( \x_j \); its Euclidean norm is \( (\sum_j\norm{\x_j}^2)^{1/2} \). Let \( \cO \) be the set of lists adapted to \( \cW \). It is non-empty, by the paragraph after @def-flag-adapted-list. It is bounded, since every element has norm \( \sqrt{k} \). And it contains the limit of each of its convergent sequences. Indeed, the conditions \( \inner{\x_i}{\x_j} = \delta_{ij} \) are equations between sums of products of the entries and their conjugates, which pass to limits. Each condition \( \x_j \in W_j \) says \( \M_j\x_j = \0 \) for a matrix \( \M_j \) whose null space is \( W_j \), for instance the matrix whose rows are the conjugate transposes of a basis of \( W_j^{\perp} \) (the zero matrix if \( W_j = F^n \)), and this passes to limits too. So by fact (A3) of Chapter 16's introduction, every sequence in \( \cO \) has a subsequence converging to a point of \( \cO \). The function \( (\x_1, \dots, \x_k) \mapsto \sum_j\inner{\A\x_j}{\x_j} \) is built from the real and imaginary parts of the entries by sums and products, so it is continuous, and it is real-valued since \( \A \) is Hermitian. By fact (A4) it attains a minimum on \( \cO \).
+**Step 4. The minimum exists, and the max–min formula: part (c).** Fix a flag \( \cW \). Identify a list \( (\cvec{x}_1, \dots, \cvec{x}_k) \) with the column of \( F^{nk} \) obtained by stacking the \( \cvec{x}_j \); its Euclidean norm is \( (\sum_j\norm{\cvec{x}_j}^2)^{1/2} \). Let \( \cO \) be the set of lists adapted to \( \cW \). It is non-empty, by the paragraph after @def-flag-adapted-list. It is bounded, since every element has norm \( \sqrt{k} \). And it contains the limit of each of its convergent sequences. Indeed, the conditions \( \inner{\cvec{x}_i}{\cvec{x}_j} = \delta_{ij} \) are equations between sums of products of the entries and their conjugates, which pass to limits. Each condition \( \cvec{x}_j \in W_j \) says \( \M_j\cvec{x}_j = \cvec{0} \) for a matrix \( \M_j \) whose null space is \( W_j \), for instance the matrix whose rows are the conjugate transposes of a basis of \( W_j^{\perp} \) (the zero matrix if \( W_j = F^n \)), and this passes to limits too. So by fact (A3) of Chapter 16's introduction, every sequence in \( \cO \) has a subsequence converging to a point of \( \cO \). The function \( (\cvec{x}_1, \dots, \cvec{x}_k) \mapsto \sum_j\inner{\A\cvec{x}_j}{\cvec{x}_j} \) is built from the real and imaginary parts of the entries by sums and products, so it is continuous, and it is real-valued since \( \A \) is Hermitian. By fact (A4) it attains a minimum on \( \cO \).
 
-Call that minimum \( v(\cW) \). By (a), some adapted list has sum \( \le \sum_j\lambda_{i_j} \), so \( v(\cW) \le \sum_j\lambda_{i_j} \) for every \( \cW \). By (b), every list adapted to \( \cW^{\A} \) has sum \( \ge \sum_j\lambda_{i_j} \), with equality at \( (\u_{i_1}, \dots, \u_{i_k}) \), so \( v(\cW^{\A}) = \sum_j\lambda_{i_j} \). Hence the largest value of \( v(\cW) \) over all flags of the type exists, is attained at \( \cW^{\A} \), and equals \( \sum_j\lambda_{i_j} \). This proves (c), and the theorem.
+Call that minimum \( v(\cW) \). By (a), some adapted list has sum \( \le \sum_j\lambda_{i_j} \), so \( v(\cW) \le \sum_j\lambda_{i_j} \) for every \( \cW \). By (b), every list adapted to \( \cW^{\A} \) has sum \( \ge \sum_j\lambda_{i_j} \), with equality at \( (\cvec{u}_{i_1}, \dots, \cvec{u}_{i_k}) \), so \( v(\cW^{\A}) = \sum_j\lambda_{i_j} \). Hence the largest value of \( v(\cW) \) over all flags of the type exists, is attained at \( \cW^{\A} \), and equals \( \sum_j\lambda_{i_j} \). This proves (c), and the theorem.
 :::
 
 ::: {.remark}
 **Where the analysis went.** Parts (a) and (b) are pure algebra: a dimension count, Gram–Schmidt, and Courant–Fischer for a small matrix. The only analytic input is in Step 4, facts (A3) and (A4) of Chapter 16's introduction. This is the first time in the chapter that an item of that list is used rather than merely mentioned, and it is used only so that the word "min" in (c) refers to a value that is attained. Every later *result* in this section uses (a) and (b) alone, so no later result depends on analysis; only the exercises that quote (c), such as A1(b), lean on the attained minimum.
 :::
 
-Two index sets give back what we already have. For \( k = 1 \) a flag is a single subspace \( W \) of dimension \( i_1 \), an adapted list is a unit vector \( \x \in W \), and \( \inner{\A\x}{\x} = R_{\A}(\x) \). So (c) reads \( \lambda_{i_1}(\A) = \max_{\dim W = i_1}\min_{\0\ne\x\in W}R_{\A}(\x) \), the max–min line of @thm-courant-fischer. For the initial segment \( (1, \dots, k) \), an adapted list is an orthonormal basis of the \( k \)-dimensional \( W_k \), and conversely every orthonormal basis \( (\x_1, \dots, \x_k) \) of a \( k \)-dimensional subspace is adapted to the flag \( \Span(\x_1) \subseteq \Span(\x_1, \x_2) \subseteq \dots \). The sum \( \sum_j\inner{\A\x_j}{\x_j} \) is the trace of the compression to \( W_k \). That trace does not depend on the orthonormal basis, because §06 showed that a change of orthonormal basis changes the compression by a unitary similarity. So the inner minimum is constant, and (c) says that \( \sum_{j\le k}\lambda_j(\A) \) is the largest trace of a compression to a \( k \)-dimensional subspace, which is @thm-ky-fan. What is new is everything in between: index sets with gaps, such as \( (2, 4) \), and index sets that do not start at \( 1 \).
+Two index sets give back what we already have. For \( k = 1 \) a flag is a single subspace \( W \) of dimension \( i_1 \), an adapted list is a unit vector \( \cvec{x} \in W \), and \( \inner{\A\cvec{x}}{\cvec{x}} = R_{\A}(\cvec{x}) \). So (c) reads \( \lambda_{i_1}(\A) = \max_{\dim W = i_1}\min_{\cvec{0}\ne\cvec{x}\in W}R_{\A}(\cvec{x}) \), the max–min line of @thm-courant-fischer. For the initial segment \( (1, \dots, k) \), an adapted list is an orthonormal basis of the \( k \)-dimensional \( W_k \), and conversely every orthonormal basis \( (\cvec{x}_1, \dots, \cvec{x}_k) \) of a \( k \)-dimensional subspace is adapted to the flag \( \Span(\cvec{x}_1) \subseteq \Span(\cvec{x}_1, \cvec{x}_2) \subseteq \dots \). The sum \( \sum_j\inner{\A\cvec{x}_j}{\cvec{x}_j} \) is the trace of the compression to \( W_k \). That trace does not depend on the orthonormal basis, because §06 showed that a change of orthonormal basis changes the compression by a unitary similarity. So the inner minimum is constant, and (c) says that \( \sum_{j\le k}\lambda_j(\A) \) is the largest trace of a compression to a \( k \)-dimensional subspace, which is @thm-ky-fan. What is new is everything in between: index sets with gaps, such as \( (2, 4) \), and index sets that do not start at \( 1 \).
 
 ::: {#exm-wielandt-selection}
 [The selection at work, and why it is needed]
 
 Let \( \A = \diag(4, 2, 1, -1) \in M_4(\nR) \), take the index set \( (2, 4) \), and take the flag
 \[
-W_1 = \Span\bigl((1,1,0,0),\ \e_4\bigr) \ \subseteq\ W_2 = \nR^4 ,
+W_1 = \Span\bigl((1,1,0,0),\ \cvec{e}_4\bigr) \ \subseteq\ W_2 = \nR^4 ,
 \]
-of type \( (2, 4) \). Show that the naive attempt, choosing \( \x_j \in W_j \cap L_{i_j} \) for each \( j \) separately, cannot produce an adapted list. Then follow the proof of part (a) to produce one with sum at most \( \lambda_2(\A) + \lambda_4(\A) \).
+of type \( (2, 4) \). Show that the naive attempt, choosing \( \cvec{x}_j \in W_j \cap L_{i_j} \) for each \( j \) separately, cannot produce an adapted list. Then follow the proof of part (a) to produce one with sum at most \( \lambda_2(\A) + \lambda_4(\A) \).
 :::
 
 ::: {.solution}
-Here the eigenvectors are \( \u_p = \e_p \), so \( L_p = \Span(\e_p, \dots, \e_4) \) is the set of vectors whose first \( p - 1 \) entries vanish, and the target is \( \lambda_2 + \lambda_4 = 2 + (-1) = 1 \).
+Here the eigenvectors are \( \cvec{u}_p = \cvec{e}_p \), so \( L_p = \Span(\cvec{e}_p, \dots, \cvec{e}_4) \) is the set of vectors whose first \( p - 1 \) entries vanish, and the target is \( \lambda_2 + \lambda_4 = 2 + (-1) = 1 \).
 
-*The naive attempt.* A vector \( a(1,1,0,0) + b\e_4 \) of \( W_1 \) lies in \( L_2 \) exactly when its first entry \( a \) is \( 0 \), so \( W_1 \cap L_2 = \Span(\e_4) \). Also \( W_2 \cap L_4 = L_4 = \Span(\e_4) \). Both vectors would have to be multiples of \( \e_4 \), and two such vectors are never orthonormal. Each of the two intersections is non-zero, as @lem-subspace-intersection promises, but the two choices collide.
+*The naive attempt.* A vector \( a(1,1,0,0) + b\cvec{e}_4 \) of \( W_1 \) lies in \( L_2 \) exactly when its first entry \( a \) is \( 0 \), so \( W_1 \cap L_2 = \Span(\cvec{e}_4) \). Also \( W_2 \cap L_4 = L_4 = \Span(\cvec{e}_4) \). Both vectors would have to be multiples of \( \cvec{e}_4 \), and two such vectors are never orthonormal. Each of the two intersections is non-zero, as @lem-subspace-intersection promises, but the two choices collide.
 
-*The selection.* The vectors of \( W_1 \) have the form \( (a, a, 0, b) \). They lie in \( L_2 \), \( L_3 \) or \( L_4 \) exactly when \( a = 0 \), and in \( L_5 = \{\0\} \) only when also \( b = 0 \). So the dimensions of \( W_1 \cap L_p \) for \( p = 1, \dots, 5 \) are \( 2, 1, 1, 1, 0 \), and the chain drops at \( p = 1 \) and \( p = 4 \): \( J(W_1) = \{1, 4\} \). For \( W_2 = \nR^4 \) the dimensions are \( 4, 3, 2, 1, 0 \), so \( J(W_2) = \{1, 2, 3, 4\} \). The greedy rule takes \( q_1 = \max J(W_1) = 4 \), with \( \x_1 = \e_4 \in W_1 \). It then takes \( q_2 = \max\bigl(J(W_2) \setminus \{4\}\bigr) = 3 \), with \( \x_2 = \e_3 \).
+*The selection.* The vectors of \( W_1 \) have the form \( (a, a, 0, b) \). They lie in \( L_2 \), \( L_3 \) or \( L_4 \) exactly when \( a = 0 \), and in \( L_5 = \{\cvec{0}\} \) only when also \( b = 0 \). So the dimensions of \( W_1 \cap L_p \) for \( p = 1, \dots, 5 \) are \( 2, 1, 1, 1, 0 \), and the chain drops at \( p = 1 \) and \( p = 4 \): \( J(W_1) = \{1, 4\} \). For \( W_2 = \nR^4 \) the dimensions are \( 4, 3, 2, 1, 0 \), so \( J(W_2) = \{1, 2, 3, 4\} \). The greedy rule takes \( q_1 = \max J(W_1) = 4 \), with \( \cvec{x}_1 = \cvec{e}_4 \in W_1 \). It then takes \( q_2 = \max\bigl(J(W_2) \setminus \{4\}\bigr) = 3 \), with \( \cvec{x}_2 = \cvec{e}_3 \).
 
-*The counts of Claim 4.* For \( j = 1 \), \( i_1 = 2 \), and both \( q_1 = 4 \) and \( q_2 = 3 \) are \( \ge 2 \): the count is \( 2 \ge 2 \). For \( j = 2 \), \( i_2 = 4 \), and only \( q_1 = 4 \) is \( \ge 4 \): the count is \( 1 \ge 1 \). Notice that the requirement for \( j = 2 \) is met by \( \x_1 \), not by \( \x_2 \); insisting that \( \x_2 \) itself lie in \( L_4 \) is exactly the naive attempt that failed.
+*The counts of Claim 4.* For \( j = 1 \), \( i_1 = 2 \), and both \( q_1 = 4 \) and \( q_2 = 3 \) are \( \ge 2 \): the count is \( 2 \ge 2 \). For \( j = 2 \), \( i_2 = 4 \), and only \( q_1 = 4 \) is \( \ge 4 \): the count is \( 1 \ge 1 \). Notice that the requirement for \( j = 2 \) is met by \( \cvec{x}_1 \), not by \( \cvec{x}_2 \); insisting that \( \cvec{x}_2 \) itself lie in \( L_4 \) is exactly the naive attempt that failed.
 
-*The list and its sum.* \( (\e_4, \e_3) \) is already orthonormal, so Gram–Schmidt leaves it alone, and it is adapted: \( \e_4 \in W_1 \), \( \e_3 \in W_2 \). Its sum is \( \inner{\A\e_4}{\e_4} + \inner{\A\e_3}{\e_3} = -1 + 1 = 0 \le 1 \). The compression to \( X = \Span(\e_4, \e_3) \) is \( \diag(-1, 1) \), with eigenvalues \( 1 \le \lambda_2(\A) = 2 \) and \( -1 \le \lambda_4(\A) = -1 \), as Step 3 predicts one index at a time.
+*The list and its sum.* \( (\cvec{e}_4, \cvec{e}_3) \) is already orthonormal, so Gram–Schmidt leaves it alone, and it is adapted: \( \cvec{e}_4 \in W_1 \), \( \cvec{e}_3 \in W_2 \). Its sum is \( \inner{\A\cvec{e}_4}{\cvec{e}_4} + \inner{\A\cvec{e}_3}{\cvec{e}_3} = -1 + 1 = 0 \le 1 \). The compression to \( X = \Span(\cvec{e}_4, \cvec{e}_3) \) is \( \diag(-1, 1) \), with eigenvalues \( 1 \le \lambda_2(\A) = 2 \) and \( -1 \le \lambda_4(\A) = -1 \), as Step 3 predicts one index at a time.
 :::
 
 ::: {.check}
-Suppose "orthonormal" is weakened to "each \( \x_j \) is a unit vector" in the definition of an adapted list. Show that the formula (c) of @thm-wielandt-minimax remains true. Why is this weaker version useless for comparing two matrices?
+Suppose "orthonormal" is weakened to "each \( \cvec{x}_j \) is a unit vector" in the definition of an adapted list. Show that the formula (c) of @thm-wielandt-minimax remains true. Why is this weaker version useless for comparing two matrices?
 :::
 
 ::: {.solution}
-With the \( \x_j \) chosen independently, the inner minimum splits as \( \sum_j\min_{\0\ne\x\in W_j}R_{\A}(\x) \), one term per subspace. By @thm-courant-fischer each term is at most \( \lambda_{i_j}(\A) \), since \( \dim W_j = i_j \), and the eigenflag makes every term equal to \( \lambda_{i_j}(\A) \) at once. So the max–min is still \( \sum_j\lambda_{i_j}(\A) \); it is just Courant–Fischer added up. But the lists it produces are not orthonormal, so @thm-ky-fan cannot be applied to them. Comparing \( \A \) with \( \B \) through such lists gives only the summed Weyl bound \( k\,\lambda_1(\A - \B) \) of the first subsection. The whole content of Wielandt's theorem is that orthonormality costs nothing.
+With the \( \cvec{x}_j \) chosen independently, the inner minimum splits as \( \sum_j\min_{\cvec{0}\ne\cvec{x}\in W_j}R_{\A}(\cvec{x}) \), one term per subspace. By @thm-courant-fischer each term is at most \( \lambda_{i_j}(\A) \), since \( \dim W_j = i_j \), and the eigenflag makes every term equal to \( \lambda_{i_j}(\A) \) at once. So the max–min is still \( \sum_j\lambda_{i_j}(\A) \); it is just Courant–Fischer added up. But the lists it produces are not orthonormal, so @thm-ky-fan cannot be applied to them. Comparing \( \A \) with \( \B \) through such lists gives only the summed Weyl bound \( k\,\lambda_1(\A - \B) \) of the first subsection. The whole content of Wielandt's theorem is that orthonormality costs nothing.
 :::
 
 ## Lidskii's inequality
@@ -258,27 +258,27 @@ Let \( \A, \B \in M_n(F) \) be Hermitian, with \( F = \nR \) or \( \nC \). Then 
 :::
 
 ::: {.idea}
-Find one orthonormal list that is good for both matrices. Take the eigenflag of \( \A \). Part (b) of @thm-wielandt-minimax says that **every** list adapted to it is good for \( \A \). Part (a), applied to \( \B \) and this same flag, produces **one** adapted list that is good for \( \B \). Subtract the two sums. What remains is \( \sum_j\inner{(\A - \B)\x_j}{\x_j} \) over an orthonormal list, which @thm-ky-fan bounds by the top \( k \) eigenvalues of \( \A - \B \).
+Find one orthonormal list that is good for both matrices. Take the eigenflag of \( \A \). Part (b) of @thm-wielandt-minimax says that **every** list adapted to it is good for \( \A \). Part (a), applied to \( \B \) and this same flag, produces **one** adapted list that is good for \( \B \). Subtract the two sums. What remains is \( \sum_j\inner{(\A - \B)\cvec{x}_j}{\cvec{x}_j} \) over an orthonormal list, which @thm-ky-fan bounds by the top \( k \) eigenvalues of \( \A - \B \).
 :::
 
 ::: {.proof}
-Let \( (\u_1, \dots, \u_n) \) be an orthonormal basis of \( F^n \) with \( \A\u_p = \lambda_p(\A)\u_p \), which exists by @cor-spectral-complex-matrix or @cor-spectral-real-matrix, and let \( \cW^{\A} \) be the flag \( W_j = \Span(\u_1, \dots, \u_{i_j}) \), of type \( (i_1, \dots, i_k) \). By @thm-wielandt-minimax (a) applied to the Hermitian matrix \( \B \) and the flag \( \cW^{\A} \), there is a list \( (\x_1, \dots, \x_k) \) adapted to \( \cW^{\A} \) with
+Let \( (\cvec{u}_1, \dots, \cvec{u}_n) \) be an orthonormal basis of \( F^n \) with \( \A\cvec{u}_p = \lambda_p(\A)\cvec{u}_p \), which exists by @cor-spectral-complex-matrix or @cor-spectral-real-matrix, and let \( \cW^{\A} \) be the flag \( W_j = \Span(\cvec{u}_1, \dots, \cvec{u}_{i_j}) \), of type \( (i_1, \dots, i_k) \). By @thm-wielandt-minimax (a) applied to the Hermitian matrix \( \B \) and the flag \( \cW^{\A} \), there is a list \( (\cvec{x}_1, \dots, \cvec{x}_k) \) adapted to \( \cW^{\A} \) with
 \[
-\sum_{j=1}^{k}\inner{\B\x_j}{\x_j} \ \le\ \sum_{j=1}^{k}\lambda_{i_j}(\B) .
+\sum_{j=1}^{k}\inner{\B\cvec{x}_j}{\cvec{x}_j} \ \le\ \sum_{j=1}^{k}\lambda_{i_j}(\B) .
 \]
 By @thm-wielandt-minimax (b) applied to \( \A \), the same list satisfies
 \[
-\sum_{j=1}^{k}\inner{\A\x_j}{\x_j} \ \ge\ \sum_{j=1}^{k}\lambda_{i_j}(\A) .
+\sum_{j=1}^{k}\inner{\A\cvec{x}_j}{\cvec{x}_j} \ \ge\ \sum_{j=1}^{k}\lambda_{i_j}(\A) .
 \]
 Subtracting the first inequality from the second, and using that the inner product is linear in its first slot,
 \[
 \sum_{j=1}^{k}\lambda_{i_j}(\A) - \sum_{j=1}^{k}\lambda_{i_j}(\B)
-\ \le\ \sum_{j=1}^{k}\inner{(\A - \B)\x_j}{\x_j} .
+\ \le\ \sum_{j=1}^{k}\inner{(\A - \B)\cvec{x}_j}{\cvec{x}_j} .
 \]
-The matrix \( \A - \B \) is Hermitian and \( \x_1, \dots, \x_k \) are orthonormal, so @thm-ky-fan bounds the right-hand side by \( \sum_{j=1}^{k}\lambda_j(\A - \B) \). This proves the theorem.
+The matrix \( \A - \B \) is Hermitian and \( \cvec{x}_1, \dots, \cvec{x}_k \) are orthonormal, so @thm-ky-fan bounds the right-hand side by \( \sum_{j=1}^{k}\lambda_j(\A - \B) \). This proves the theorem.
 :::
 
-For the rank-one example of the first subsection, the right-hand side is \( \lambda_1 + \dots + \lambda_k \) of \( \u\u^{*} \), which is \( 1 \) for every \( k \): the theorem gives exactly the bound that the interlacing argument found there, and it gives it for every Hermitian \( \A - \B \), whatever its rank. One feature of the statement deserves a warning.
+For the rank-one example of the first subsection, the right-hand side is \( \lambda_1 + \dots + \lambda_k \) of \( \cvec{u}\cvec{u}^{*} \), which is \( 1 \) for every \( k \): the theorem gives exactly the bound that the interlacing argument found there, and it gives it for every Hermitian \( \A - \B \), whatever its rank. One feature of the statement deserves a warning.
 
 ::: {.warning}
 **The left side compares the two spectra at the same indices; the right side always uses the top \( k \) eigenvalues of \( \A - \B \), whatever the index set.** The tempting "index-by-index" version
@@ -301,11 +301,11 @@ Find the three spectra, check @thm-lidskii-inequality for every index set, and c
 :::
 
 ::: {.solution}
-*The spectra.* The vectors \( (1, 2, 2) \), \( (2, 1, -2) \), \( (2, -2, 1) \) are eigenvectors of \( \A \): for instance \( \A(1,2,2) = (4, 2 + 2 + 4, 4 + 4) = 4(1,2,2) \), and the other two give the eigenvalues \( 1 \) and \( -2 \) in the same way. So \( \vlambda(\A) = (4, 1, -2) \), writing \( \vlambda(\A) \) for the vector of eigenvalues in decreasing order. Sorting the diagonal of \( \B \) gives \( \vlambda(\B) = (2, 0, -1) \). Next,
+*The spectra.* The vectors \( (1, 2, 2) \), \( (2, 1, -2) \), \( (2, -2, 1) \) are eigenvectors of \( \A \): for instance \( \A(1,2,2) = (4, 2 + 2 + 4, 4 + 4) = 4(1,2,2) \), and the other two give the eigenvalues \( 1 \) and \( -2 \) in the same way. So \( \cvec{\lambda}(\A) = (4, 1, -2) \), writing \( \cvec{\lambda}(\A) \) for the vector of eigenvalues in decreasing order. Sorting the diagonal of \( \B \) gives \( \cvec{\lambda}(\B) = (2, 0, -1) \). Next,
 \[
 \A - \B = \begin{pmatrix} 0 & 2 & 0 \\ 2 & -1 & 2 \\ 0 & 2 & 3 \end{pmatrix}
 \]
-has eigenvectors \( (1, 2, 4) \), \( (-2, -1, 1) \), \( (2, -3, 1) \). For example \( (\A - \B)(1,2,4) = (4,\ 2 - 2 + 8,\ 4 + 12) = 4(1,2,4) \). So \( \vlambda(\A - \B) = (4, 1, -3) \), whose running totals from the top are \( 4, 5, 2 \).
+has eigenvectors \( (1, 2, 4) \), \( (-2, -1, 1) \), \( (2, -3, 1) \). For example \( (\A - \B)(1,2,4) = (4,\ 2 - 2 + 8,\ 4 + 12) = 4(1,2,4) \). So \( \cvec{\lambda}(\A - \B) = (4, 1, -3) \), whose running totals from the top are \( 4, 5, 2 \).
 
 *The inequalities.* The differences at equal indices are \( \lambda_i(\A) - \lambda_i(\B) = 2, 1, -1 \) for \( i = 1, 2, 3 \).
 
@@ -363,19 +363,19 @@ Read with \( \A = \X + \Y \) and \( \B = \X \), part (a) is @cor-weyl-monotone f
 Even with every signed pair allowed, the family does not contain all of Weyl's. Take \( n = 4 \) and the candidate spectra
 \[
 \begin{aligned}
-\vlambda(\X) &= (2, 0, 0, -1), \qquad \vlambda(\Y) = (2, 0, 0, 0), \\
-\vlambda(\X + \Y) &= (2, 1, 1, -1) .
+\cvec{\lambda}(\X) &= (2, 0, 0, -1), \qquad \cvec{\lambda}(\Y) = (2, 0, 0, 0), \\
+\cvec{\lambda}(\X + \Y) &= (2, 1, 1, -1) .
 \end{aligned}
 \]
 The totals agree, \( 1 + 2 = 3 \), and a direct check of every index set shows that all twelve signed pairs satisfy every inequality of @thm-lidskii-inequality. Yet Weyl's inequality with \( i = j = 2 \) demands \( \lambda_3(\X + \Y) \le \lambda_2(\X) + \lambda_2(\Y) = 0 \), and here \( \lambda_3(\X + \Y) = 1 \). Since @thm-weyl-inequalities is a theorem, no Hermitian \( \X \), \( \Y \) have these spectra: the lists are ruled out by Weyl and not by Lidskii.
 :::
 
 ::: {.remark}
-**The majorization form.** Section 8 introduces the language that turns this family of inequalities into a single statement. We record the translation here, together with exactly what has been proved. For a real vector \( \x \in \nR^n \), the sum of its \( k \) largest entries is the largest value of \( \sum_{i \in S}x_i \) over the sets \( S \) of \( k \) positions: sorting the entries shows that the \( k \) largest do best. Apply this to \( \x = \vlambda(\A) - \vlambda(\B) \), whose \( i \)-th entry is \( \lambda_i(\A) - \lambda_i(\B) \) and which need not be decreasing. Then @thm-lidskii-inequality, over all index sets of size \( k \), says that the \( k \) largest entries of \( \vlambda(\A) - \vlambda(\B) \) add up to at most \( \sum_{j\le k}\lambda_j(\A - \B) \), for every \( k \). The two vectors also have the same total, \( \tr\A - \tr\B = \tr(\A - \B) \). In the notation of Section 8 this is
+**The majorization form.** Section 8 introduces the language that turns this family of inequalities into a single statement. We record the translation here, together with exactly what has been proved. For a real vector \( \cvec{x} \in \nR^n \), the sum of its \( k \) largest entries is the largest value of \( \sum_{i \in S}x_i \) over the sets \( S \) of \( k \) positions: sorting the entries shows that the \( k \) largest do best. Apply this to \( \cvec{x} = \cvec{\lambda}(\A) - \cvec{\lambda}(\B) \), whose \( i \)-th entry is \( \lambda_i(\A) - \lambda_i(\B) \) and which need not be decreasing. Then @thm-lidskii-inequality, over all index sets of size \( k \), says that the \( k \) largest entries of \( \cvec{\lambda}(\A) - \cvec{\lambda}(\B) \) add up to at most \( \sum_{j\le k}\lambda_j(\A - \B) \), for every \( k \). The two vectors also have the same total, \( \tr\A - \tr\B = \tr(\A - \B) \). In the notation of Section 8 this is
 \[
-\vlambda(\A) - \vlambda(\B) \ \prec\ \vlambda(\A - \B) .
+\cvec{\lambda}(\A) - \cvec{\lambda}(\B) \ \prec\ \cvec{\lambda}(\A - \B) .
 \]
-**Proved here:** every inequality in this majorization, namely @thm-lidskii-inequality for every index set, and the equality of totals, which is the trace. **Not proved here, and left to Chapter 21:** the general consequences of a majorization \( \x \prec \y \), namely \( \sum_i\phi(x_i) \le \sum_i\phi(y_i) \) for every convex \( \phi \colon \nR \to \nR \), together with the matching statement for the unitarily invariant norms of that chapter. Applied to the display above, they bound \( \sum_i\phi\bigl(\lambda_i(\A) - \lambda_i(\B)\bigr) \) by \( \sum_i\phi\bigl(\lambda_i(\A - \B)\bigr) \) for every convex \( \phi \). One case, \( \phi(t) = \lvert t\rvert \), follows from this section directly, and exercise C2 proves it. Nothing in this chapter uses the general case.
+**Proved here:** every inequality in this majorization, namely @thm-lidskii-inequality for every index set, and the equality of totals, which is the trace. **Not proved here, and left to Chapter 21:** the general consequences of a majorization \( \cvec{x} \prec \cvec{y} \), namely \( \sum_i\phi(x_i) \le \sum_i\phi(y_i) \) for every convex \( \phi \colon \nR \to \nR \), together with the matching statement for the unitarily invariant norms of that chapter. Applied to the display above, they bound \( \sum_i\phi\bigl(\lambda_i(\A) - \lambda_i(\B)\bigr) \) by \( \sum_i\phi\bigl(\lambda_i(\A - \B)\bigr) \) for every convex \( \phi \). One case, \( \phi(t) = \lvert t\rvert \), follows from this section directly, and exercise C2 proves it. Nothing in this chapter uses the general case.
 :::
 
 ## What the flags bought
@@ -392,18 +392,18 @@ Courant–Fischer turned each eigenvalue into an optimization that two matrices 
 ::: {.enumerate options="label=(\alph*)"}
 1. Define a flag of type \( (i_1, \dots, i_k) \) in \( F^n \) and a list adapted to it.
 2. State the max–min formula of @thm-wielandt-minimax, and name the index sets for which it reduces to @thm-courant-fischer and to @thm-ky-fan.
-3. Determine whether the following is true, and justify your answer: if \( (\x_1, \dots, \x_k) \) is adapted to a flag \( (W_1, \dots, W_k) \), then \( \Span(\x_1, \dots, \x_j) = W_j \) for every \( j \).
+3. Determine whether the following is true, and justify your answer: if \( (\cvec{x}_1, \dots, \cvec{x}_k) \) is adapted to a flag \( (W_1, \dots, W_k) \), then \( \Span(\cvec{x}_1, \dots, \cvec{x}_j) = W_j \) for every \( j \).
 4. Determine whether the following is true for all Hermitian \( \A, \B \in M_n(F) \), and justify your answer: \( \lambda_2(\A) - \lambda_2(\B) \le \lambda_2(\A - \B) \).
 5. In the proof of @thm-lidskii-inequality, which part of @thm-wielandt-minimax is applied to \( \A \), which to \( \B \), and with which flag?
 :::
 ::::
 
 ::: {.solution}
-(a) For an index set \( 1 \le i_1 < \dots < i_k \le n \), a flag of that type is a list \( (W_1, \dots, W_k) \) of subspaces of \( F^n \) with \( W_1 \subseteq \dots \subseteq W_k \) and \( \dim W_j = i_j \). A list \( (\x_1, \dots, \x_k) \) is adapted to it if it is orthonormal and \( \x_j \in W_j \) for every \( j \).
+(a) For an index set \( 1 \le i_1 < \dots < i_k \le n \), a flag of that type is a list \( (W_1, \dots, W_k) \) of subspaces of \( F^n \) with \( W_1 \subseteq \dots \subseteq W_k \) and \( \dim W_j = i_j \). A list \( (\cvec{x}_1, \dots, \cvec{x}_k) \) is adapted to it if it is orthonormal and \( \cvec{x}_j \in W_j \) for every \( j \).
 
-(b) \( \sum_j\lambda_{i_j}(\A) \) is the maximum over flags \( \cW \) of type \( (i_1, \dots, i_k) \) of the minimum of \( \sum_j\inner{\A\x_j}{\x_j} \) over lists adapted to \( \cW \). For \( k = 1 \), with index set \( (i) \), it is the max–min line of Courant–Fischer for \( \lambda_i \). For the initial segment \( (1, \dots, k) \) it is Ky Fan's theorem for \( \sum_{j\le k}\lambda_j \).
+(b) \( \sum_j\lambda_{i_j}(\A) \) is the maximum over flags \( \cW \) of type \( (i_1, \dots, i_k) \) of the minimum of \( \sum_j\inner{\A\cvec{x}_j}{\cvec{x}_j} \) over lists adapted to \( \cW \). For \( k = 1 \), with index set \( (i) \), it is the max–min line of Courant–Fischer for \( \lambda_i \). For the initial segment \( (1, \dots, k) \) it is Ky Fan's theorem for \( \sum_{j\le k}\lambda_j \).
 
-(c) False in general. The span of \( j \) orthonormal vectors has dimension \( j \), while \( \dim W_j = i_j \), which exceeds \( j \) unless \( i_j = j \). For instance, with \( k = 1 \) and the flag \( W_1 = \nR^2 \) of type \( (2) \), the adapted list \( (\e_1) \) spans a line. What is true is \( \Span(\x_1, \dots, \x_j) \subseteq W_j \).
+(c) False in general. The span of \( j \) orthonormal vectors has dimension \( j \), while \( \dim W_j = i_j \), which exceeds \( j \) unless \( i_j = j \). For instance, with \( k = 1 \) and the flag \( W_1 = \nR^2 \) of type \( (2) \), the adapted list \( (\cvec{e}_1) \) spans a line. What is true is \( \Span(\cvec{x}_1, \dots, \cvec{x}_j) \subseteq W_j \).
 
 (d) False. With \( \A = \diag(1,1) \) and \( \B = \diag(1,0) \), the left side is \( 1 - 0 = 1 \) and \( \lambda_2(\A - \B) = \lambda_2(\diag(0,1)) = 0 \). The correct bound, from @thm-lidskii-inequality with \( k = 1 \), is \( \lambda_1(\A - \B) \).
 
@@ -418,24 +418,24 @@ Courant–Fischer turned each eigenvalue into an optimization that two matrices 
 Let \( \A = \diag(4, 1, -1) \in M_3(\nR) \), take the index set \( (1, 3) \), and let \( \cW \) be the flag \( W_1 = \Span\bigl((1,1,1)\bigr) \subseteq W_2 = \nR^3 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Compute \( \lambda_1(\A) + \lambda_3(\A) \), and show directly that every list adapted to the eigenflag \( \Span(\e_1) \subseteq \nR^3 \) has sum at least this number.
-2. Follow the proof of @thm-wielandt-minimax (a) for \( \cW \): find \( J(W_1) \) and \( J(W_2) \), select \( \x_1, \x_2 \), apply Gram–Schmidt, and compute \( \sum_j\inner{\A\y_j}{\y_j} \).
-3. Compute the compression \( \B \) of \( \A \) to \( \Span(\y_1, \y_2) \) and its eigenvalues, and check \( \lambda_j(\B) \le \lambda_{i_j}(\A) \) for \( j = 1, 2 \).
-4. Find the minimum of \( \sum_j\inner{\A\x_j}{\x_j} \) over all lists adapted to \( \cW \). Is it the value found in (b)?
+1. Compute \( \lambda_1(\A) + \lambda_3(\A) \), and show directly that every list adapted to the eigenflag \( \Span(\cvec{e}_1) \subseteq \nR^3 \) has sum at least this number.
+2. Follow the proof of @thm-wielandt-minimax (a) for \( \cW \): find \( J(W_1) \) and \( J(W_2) \), select \( \cvec{x}_1, \cvec{x}_2 \), apply Gram–Schmidt, and compute \( \sum_j\inner{\A\cvec{y}_j}{\cvec{y}_j} \).
+3. Compute the compression \( \B \) of \( \A \) to \( \Span(\cvec{y}_1, \cvec{y}_2) \) and its eigenvalues, and check \( \lambda_j(\B) \le \lambda_{i_j}(\A) \) for \( j = 1, 2 \).
+4. Find the minimum of \( \sum_j\inner{\A\cvec{x}_j}{\cvec{x}_j} \) over all lists adapted to \( \cW \). Is it the value found in (b)?
 :::
 ::::
 
 ::: {.solution}
-(a) The eigenvalues are \( 4, 1, -1 \) with eigenvectors \( \e_1, \e_2, \e_3 \), so \( \lambda_1 + \lambda_3 = 3 \), and \( \Span(\e_1) \subseteq \nR^3 \) is the eigenflag of type \( (1, 3) \). An adapted list has \( \x_1 = \pm\e_1 \), the unit vectors of the line, so \( \inner{\A\x_1}{\x_1} = 4 \). Its \( \x_2 \) is a unit vector orthogonal to \( \e_1 \), so \( \x_2 = (0, b, c) \) with \( b^2 + c^2 = 1 \), and \( \inner{\A\x_2}{\x_2} = b^2 - c^2 \ge -1 \). The sum is at least \( 4 - 1 = 3 \), with equality at \( \x_2 = \pm\e_3 \), as part (b) of the theorem says.
+(a) The eigenvalues are \( 4, 1, -1 \) with eigenvectors \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \), so \( \lambda_1 + \lambda_3 = 3 \), and \( \Span(\cvec{e}_1) \subseteq \nR^3 \) is the eigenflag of type \( (1, 3) \). An adapted list has \( \cvec{x}_1 = \pm\cvec{e}_1 \), the unit vectors of the line, so \( \inner{\A\cvec{x}_1}{\cvec{x}_1} = 4 \). Its \( \cvec{x}_2 \) is a unit vector orthogonal to \( \cvec{e}_1 \), so \( \cvec{x}_2 = (0, b, c) \) with \( b^2 + c^2 = 1 \), and \( \inner{\A\cvec{x}_2}{\cvec{x}_2} = b^2 - c^2 \ge -1 \). The sum is at least \( 4 - 1 = 3 \), with equality at \( \cvec{x}_2 = \pm\cvec{e}_3 \), as part (b) of the theorem says.
 
-(b) Here \( L_p = \Span(\e_p, \dots, \e_3) \). The line \( W_1 \) is spanned by \( \w = (1,1,1) \), whose first entry is non-zero, so \( W_1 \cap L_2 = \{\0\} \) and \( J(W_1) = \{1\} \). For \( W_2 = \nR^3 \), \( J(W_2) = \{1, 2, 3\} \). The greedy rule gives \( q_1 = 1 \) with \( \x_1 = \w \), and \( q_2 = \max\{2, 3\} = 3 \) with \( \x_2 = \e_3 \). The counts of Claim 4 hold: for \( j = 1 \), both \( q \)'s are \( \ge i_1 = 1 \); for \( j = 2 \), \( q_2 = 3 \ge i_2 = 3 \). Gram–Schmidt gives \( \y_1 = \tfrac{1}{\sqrt3}(1,1,1) \) and
+(b) Here \( L_p = \Span(\cvec{e}_p, \dots, \cvec{e}_3) \). The line \( W_1 \) is spanned by \( \cvec{w} = (1,1,1) \), whose first entry is non-zero, so \( W_1 \cap L_2 = \{\cvec{0}\} \) and \( J(W_1) = \{1\} \). For \( W_2 = \nR^3 \), \( J(W_2) = \{1, 2, 3\} \). The greedy rule gives \( q_1 = 1 \) with \( \cvec{x}_1 = \cvec{w} \), and \( q_2 = \max\{2, 3\} = 3 \) with \( \cvec{x}_2 = \cvec{e}_3 \). The counts of Claim 4 hold: for \( j = 1 \), both \( q \)'s are \( \ge i_1 = 1 \); for \( j = 2 \), \( q_2 = 3 \ge i_2 = 3 \). Gram–Schmidt gives \( \cvec{y}_1 = \tfrac{1}{\sqrt3}(1,1,1) \) and
 \[
-\e_3 - \inner{\e_3}{\y_1}\y_1 = \tfrac13(-1, -1, 2), \qquad
-\y_2 = \tfrac{1}{\sqrt6}(-1, -1, 2) .
+\cvec{e}_3 - \inner{\cvec{e}_3}{\cvec{y}_1}\cvec{y}_1 = \tfrac13(-1, -1, 2), \qquad
+\cvec{y}_2 = \tfrac{1}{\sqrt6}(-1, -1, 2) .
 \]
-Then \( \inner{\A\y_1}{\y_1} = \tfrac13(4 + 1 - 1) = \tfrac43 \) and \( \inner{\A\y_2}{\y_2} = \tfrac16(4 + 1 - 4) = \tfrac16 \), so the sum is \( \tfrac32 \le 3 \), as the theorem requires.
+Then \( \inner{\A\cvec{y}_1}{\cvec{y}_1} = \tfrac13(4 + 1 - 1) = \tfrac43 \) and \( \inner{\A\cvec{y}_2}{\cvec{y}_2} = \tfrac16(4 + 1 - 4) = \tfrac16 \), so the sum is \( \tfrac32 \le 3 \), as the theorem requires.
 
-(c) The off-diagonal entry is \( \inner{\A\y_2}{\y_1} = \tfrac{1}{\sqrt{18}}(-4 - 1 - 2) = -\tfrac{7}{3\sqrt2} \), so
+(c) The off-diagonal entry is \( \inner{\A\cvec{y}_2}{\cvec{y}_1} = \tfrac{1}{\sqrt{18}}(-4 - 1 - 2) = -\tfrac{7}{3\sqrt2} \), so
 \[
 \B = \begin{pmatrix} 4/3 & -7/(3\sqrt2) \\ -7/(3\sqrt2) & 1/6 \end{pmatrix},
 \qquad
@@ -443,7 +443,7 @@ Then \( \inner{\A\y_1}{\y_1} = \tfrac13(4 + 1 - 1) = \tfrac43 \) and \( \inner{\
 \]
 The characteristic polynomial is \( t^2 - \tfrac32 t - \tfrac52 \), that is \( \tfrac12(2t - 5)(t + 1) \), so \( \lambda_1(\B) = \tfrac52 \le 4 = \lambda_1(\A) \) and \( \lambda_2(\B) = -1 \le -1 = \lambda_3(\A) \). The second is an equality, as it must be: @thm-poincare-separation with \( n = 3 \), \( k = 2 \) gives the reverse bound \( \lambda_2(\B) \ge \lambda_3(\A) \).
 
-(d) An adapted list has \( \x_1 = \pm\y_1 \), contributing \( \tfrac43 \), and \( \x_2 \) is any unit vector of \( \w^{\perp} \). By @lem-rayleigh-range-on-subspace the smallest value of \( \inner{\A\x_2}{\x_2} \) there is the smallest eigenvalue of the compression of \( \A \) to \( \w^{\perp} \). With the orthonormal basis \( \tfrac1{\sqrt2}(1,-1,0) \), \( \tfrac1{\sqrt6}(1,1,-2) \) of \( \w^{\perp} \), that compression is
+(d) An adapted list has \( \cvec{x}_1 = \pm\cvec{y}_1 \), contributing \( \tfrac43 \), and \( \cvec{x}_2 \) is any unit vector of \( \cvec{w}^{\perp} \). By @lem-rayleigh-range-on-subspace the smallest value of \( \inner{\A\cvec{x}_2}{\cvec{x}_2} \) there is the smallest eigenvalue of the compression of \( \A \) to \( \cvec{w}^{\perp} \). With the orthonormal basis \( \tfrac1{\sqrt2}(1,-1,0) \), \( \tfrac1{\sqrt6}(1,1,-2) \) of \( \cvec{w}^{\perp} \), that compression is
 \[
 \begin{pmatrix} 5/2 & \sqrt3/2 \\ \sqrt3/2 & 1/6 \end{pmatrix},
 \]
@@ -466,18 +466,18 @@ Let
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Check that \( \A \) and \( \B \) are Hermitian, and compute \( \vlambda(\A) \), \( \vlambda(\B) \) and \( \vlambda(\A - \B) \).
+1. Check that \( \A \) and \( \B \) are Hermitian, and compute \( \cvec{\lambda}(\A) \), \( \cvec{\lambda}(\B) \) and \( \cvec{\lambda}(\A - \B) \).
 2. Verify @thm-lidskii-inequality for all three index sets, and say which inequality is an equality and why it had to be.
 3. Verify both bounds of @cor-lidskii-special-cases (a), and explain why here every \( \lambda_i(\A) - \lambda_i(\B) \) had to be non-negative.
 :::
 ::::
 
 ::: {.solution}
-(a) The diagonal of \( \A \) is real and \( a_{21} = 1 - i = \conj{a_{12}} \), so \( \A^{*} = \A \); \( \B \) is real diagonal. For \( \A \), \( \tr\A = 3 \) and \( \det\A = 2 - (1+i)(1-i) = 2 - 2 = 0 \), so \( \vlambda(\A) = (3, 0) \). Next, \( \vlambda(\B) = (1, -1) \). Finally
+(a) The diagonal of \( \A \) is real and \( a_{21} = 1 - i = \conj{a_{12}} \), so \( \A^{*} = \A \); \( \B \) is real diagonal. For \( \A \), \( \tr\A = 3 \) and \( \det\A = 2 - (1+i)(1-i) = 2 - 2 = 0 \), so \( \cvec{\lambda}(\A) = (3, 0) \). Next, \( \cvec{\lambda}(\B) = (1, -1) \). Finally
 \[
 \A - \B = \begin{pmatrix} 1 & 1 + i \\ 1 - i & 2 \end{pmatrix}
 \]
-has trace \( 3 \) and determinant \( 2 - 2 = 0 \), so \( \vlambda(\A - \B) = (3, 0) \).
+has trace \( 3 \) and determinant \( 2 - 2 = 0 \), so \( \cvec{\lambda}(\A - \B) = (3, 0) \).
 
 (b) The differences at equal indices are \( 3 - 1 = 2 \) and \( 0 - (-1) = 1 \). For \( (1) \): \( 2 \le 3 \). For \( (2) \): \( 1 \le 3 \). For \( (1, 2) \): \( 3 \le 3 + 0 = 3 \), an equality. It had to be one, since for the full index set both sides equal \( \tr\A - \tr\B = \tr(\A - \B) \).
 
@@ -503,7 +503,7 @@ Apply @thm-lidskii-inequality with the roles of \( \A \) and \( \B \) exchanged:
 \]
 Since \( \B - \A = -(\A - \B) \), @lem-eigenvalues-of-negation gives \( \lambda_j(\B - \A) = -\lambda_{n+1-j}(\A - \B) \). As \( j \) runs over \( 1, \dots, k \), the index \( n + 1 - j \) runs over \( n, \dots, n - k + 1 \), so the right-hand side is \( -\sum_{j=n-k+1}^{n}\lambda_j(\A - \B) \). Multiplying the inequality by \( -1 \) gives the claim.
 
-In @exm-lidskii-3x3, \( \vlambda(\A - \B) = (4, 1, -3) \), whose bottom partial sums are \( -3 \), \( -2 \), \( 2 \) for \( k = 1, 2, 3 \). The left sides are \( 2, 1, -1 \) for \( k = 1 \), then \( 3, 1, 0 \) for \( k = 2 \), then \( 2 \) for \( k = 3 \). Each is at least the corresponding bottom sum.
+In @exm-lidskii-3x3, \( \cvec{\lambda}(\A - \B) = (4, 1, -3) \), whose bottom partial sums are \( -3 \), \( -2 \), \( 2 \) for \( k = 1, 2, 3 \). The left sides are \( 2, 1, -1 \) for \( k = 1 \), then \( 3, 1, 0 \) for \( k = 2 \), then \( 2 \) for \( k = 3 \). Each is at least the corresponding bottom sum.
 :::
 
 ### C. Going deeper

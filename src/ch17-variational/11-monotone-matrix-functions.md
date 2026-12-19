@@ -6,7 +6,7 @@ Chapter 13 §05 ended on two facts that sit awkwardly together. If \( \A \succeq
 
 ## Functions of a Hermitian matrix
 
-Chapter 12 §08 already applies a function to a matrix, and nothing needs rebuilding. Let \( \A \in M_n(F) \) be Hermitian. The operator \( \x \mapsto \A\x \) on \( F^n \) has an orthonormal basis of eigenvectors (@cor-spectral-complex-matrix, @cor-spectral-real-matrix), so it has a spectral resolution
+Chapter 12 §08 already applies a function to a matrix, and nothing needs rebuilding. Let \( \A \in M_n(F) \) be Hermitian. The operator \( \cvec{x} \mapsto \A\cvec{x} \) on \( F^n \) has an orthonormal basis of eigenvectors (@cor-spectral-complex-matrix, @cor-spectral-real-matrix), so it has a spectral resolution
 \[
 \A = \mu_1\P_1 + \dots + \mu_k\P_k
 \]
@@ -53,11 +53,11 @@ Here \( f(\A) \) is the matrix of @def-function-of-normal-operator.
 
 In words: the first condition takes any two Hermitian matrices of the same size with spectra inside the domain of \( f \). If the first dominates the second, applying \( f \) must preserve that. The second condition is the matrix version of "the chord lies above the graph". Both are infinitely many conditions, one for each size \( n \). A function that passes the test for \( 2 \times 2 \) matrices has not yet passed it for \( 3 \times 3 \) ones. The clause "for every \( n \)" is why the notion is hard, and also why it is interesting.
 
-**Everything in the definition makes sense.** Since \( \spec(\A) \subseteq I \), the matrix \( f(\A) \) is defined, and it is Hermitian because \( f \) is real-valued (@thm-functional-calculus-properties (c)). So \( f(\A) \succeq f(\B) \) is a statement about two Hermitian matrices, as @def-loewner-order requires. In (b) one more thing needs checking: the spectrum of \( \C = \theta\A + (1-\theta)\B \) must lie in \( I \), or \( f(\C) \) would not be defined. The matrix \( \C \) is Hermitian. Let \( \x \) be a unit eigenvector of \( \C \) for the eigenvalue \( \mu \). Then
+**Everything in the definition makes sense.** Since \( \spec(\A) \subseteq I \), the matrix \( f(\A) \) is defined, and it is Hermitian because \( f \) is real-valued (@thm-functional-calculus-properties (c)). So \( f(\A) \succeq f(\B) \) is a statement about two Hermitian matrices, as @def-loewner-order requires. In (b) one more thing needs checking: the spectrum of \( \C = \theta\A + (1-\theta)\B \) must lie in \( I \), or \( f(\C) \) would not be defined. The matrix \( \C \) is Hermitian. Let \( \cvec{x} \) be a unit eigenvector of \( \C \) for the eigenvalue \( \mu \). Then
 \[
-\mu = \inner{\C\x}{\x} = \theta\inner{\A\x}{\x} + (1 - \theta)\inner{\B\x}{\x} .
+\mu = \inner{\C\cvec{x}}{\cvec{x}} = \theta\inner{\A\cvec{x}}{\cvec{x}} + (1 - \theta)\inner{\B\cvec{x}}{\cvec{x}} .
 \]
-By @lem-extreme-eigenvalues-quadratic-form, \( \inner{\A\x}{\x} \) lies in \( [\lambda_n(\A), \lambda_1(\A)] \). That interval is contained in \( I \), because its endpoints are eigenvalues of \( \A \) and \( I \) is an interval. Likewise \( \inner{\B\x}{\x} \in I \). So \( \mu \) is a convex combination of two points of the interval \( I \), and it therefore lies in \( I \).
+By @lem-extreme-eigenvalues-quadratic-form, \( \inner{\A\cvec{x}}{\cvec{x}} \) lies in \( [\lambda_n(\A), \lambda_1(\A)] \). That interval is contained in \( I \), because its endpoints are eigenvalues of \( \A \) and \( I \) is an interval. Likewise \( \inner{\B\cvec{x}}{\cvec{x}} \in I \). So \( \mu \) is a convex combination of two points of the interval \( I \), and it therefore lies in \( I \).
 
 The smallest size already says something, and the proof is three lines.
 
@@ -96,9 +96,9 @@ Let \( \alpha, \beta \in \nR \) with \( \beta \ge 0 \). Then \( f(t) = \alpha + 
 :::
 
 ::: {.proof}
-By @thm-functional-calculus-properties (a), \( f(\A) = \alpha\I + \beta\A \) for every Hermitian \( \A \). Let \( \A \succeq \B \) be Hermitian of the same size. Then \( f(\A) - f(\B) = \beta(\A - \B) \), and for every \( \x \),
+By @thm-functional-calculus-properties (a), \( f(\A) = \alpha\I + \beta\A \) for every Hermitian \( \A \). Let \( \A \succeq \B \) be Hermitian of the same size. Then \( f(\A) - f(\B) = \beta(\A - \B) \), and for every \( \cvec{x} \),
 \[
-\inner{\beta(\A - \B)\x}{\x} = \beta\inner{(\A - \B)\x}{\x} \ \ge\ 0 ,
+\inner{\beta(\A - \B)\cvec{x}}{\cvec{x}} = \beta\inner{(\A - \B)\cvec{x}}{\cvec{x}} \ \ge\ 0 ,
 \]
 a product of two non-negative numbers. Hence \( f(\A) \succeq f(\B) \). For the second statement, with \( \C = \theta\A + (1-\theta)\B \),
 \[
@@ -150,13 +150,13 @@ Let \( f \) and \( g \) be operator monotone on \( I \).
 ::::
 
 ::: {.proof}
-(a) Let \( \A \succeq \B \) be Hermitian of the same size with spectra in \( I \). By @thm-functional-calculus-properties (b), \( (f + g)(\A) - (f + g)(\B) = \bigl(f(\A) - f(\B)\bigr) + \bigl(g(\A) - g(\B)\bigr) \). Both brackets are \( \succeq 0 \) by hypothesis, and for every \( \x \) the quadratic form of the sum is the sum of the two non-negative quadratic forms. So the sum is \( \succeq 0 \) by @def-positive-semidefinite. Likewise, using (b) and (a) of the same theorem, \( (\alpha + cf)(\A) - (\alpha + cf)(\B) = c\bigl(f(\A) - f(\B)\bigr) \), whose quadratic form is \( c \ge 0 \) times a non-negative one.
+(a) Let \( \A \succeq \B \) be Hermitian of the same size with spectra in \( I \). By @thm-functional-calculus-properties (b), \( (f + g)(\A) - (f + g)(\B) = \bigl(f(\A) - f(\B)\bigr) + \bigl(g(\A) - g(\B)\bigr) \). Both brackets are \( \succeq 0 \) by hypothesis, and for every \( \cvec{x} \) the quadratic form of the sum is the sum of the two non-negative quadratic forms. So the sum is \( \succeq 0 \) by @def-positive-semidefinite. Likewise, using (b) and (a) of the same theorem, \( (\alpha + cf)(\A) - (\alpha + cf)(\B) = c\bigl(f(\A) - f(\B)\bigr) \), whose quadratic form is \( c \ge 0 \) times a non-negative one.
 
 (b) Let \( g(t) = f(t + s) \) on \( I - s \), and let \( \A \) be Hermitian with spectrum in \( I - s \), with spectral resolution \( \A = \sum_j\mu_j\P_j \). By @thm-spectral-resolution (c) and (d),
 \[
 \A + s\I = \sum_j (\mu_j + s)\P_j ,
 \]
-and the numbers \( \mu_j + s \) are distinct. The \( \P_j \) are non-zero self-adjoint idempotents with \( \P_i\P_j = \0 \) for \( i \ne j \) and \( \sum_j\P_j = \I \) (@thm-spectral-resolution (b), (c)). So by @thm-spectral-resolution-unique this is the spectral resolution of \( \A + s\I \), whose spectrum \( \{\mu_j + s\} \) lies in \( I \). By @def-function-of-normal-operator, applied to each side,
+and the numbers \( \mu_j + s \) are distinct. The \( \P_j \) are non-zero self-adjoint idempotents with \( \P_i\P_j = \O \) for \( i \ne j \) and \( \sum_j\P_j = \I \) (@thm-spectral-resolution (b), (c)). So by @thm-spectral-resolution-unique this is the spectral resolution of \( \A + s\I \), whose spectrum \( \{\mu_j + s\} \) lies in \( I \). By @def-function-of-normal-operator, applied to each side,
 \[
 f(\A + s\I) = \sum_j f(\mu_j + s)\P_j = g(\A) .
 \]
@@ -198,11 +198,11 @@ Let \( \A \in M_n(F) \) be Hermitian with \( \spec(\A) \subseteq I \), and let \
 :::
 
 ::: {.proof}
-The matrix \( f(\A) \) is Hermitian by @thm-functional-calculus-properties (c). By @cor-spectral-complex-matrix (over \( \nC \)) or @cor-spectral-real-matrix (over \( \nR \)), there is an orthonormal basis \( (\q_1, \dots, \q_n) \) of \( F^n \) with \( \A\q_i = \lambda_i(\A)\q_i \). Let \( \A = \sum_j\mu_j\P_j \) be the spectral resolution, and fix \( i \). Exactly one of the distinct eigenvalues equals \( \lambda_i(\A) \); call it \( \mu_{j_0} \). Then \( \q_i \) lies in the eigenspace of \( \mu_{j_0} \), which is the image of \( \P_{j_0} \), so \( \P_{j_0}\q_i = \q_i \). For \( j \ne j_0 \), the eigenspace of \( \mu_{j_0} \) is orthogonal to that of \( \mu_j \) (@thm-spectral-resolution (a)), so \( \P_j\q_i = \0 \). By @def-function-of-normal-operator,
+The matrix \( f(\A) \) is Hermitian by @thm-functional-calculus-properties (c). By @cor-spectral-complex-matrix (over \( \nC \)) or @cor-spectral-real-matrix (over \( \nR \)), there is an orthonormal basis \( (\cvec{q}_1, \dots, \cvec{q}_n) \) of \( F^n \) with \( \A\cvec{q}_i = \lambda_i(\A)\cvec{q}_i \). Let \( \A = \sum_j\mu_j\P_j \) be the spectral resolution, and fix \( i \). Exactly one of the distinct eigenvalues equals \( \lambda_i(\A) \); call it \( \mu_{j_0} \). Then \( \cvec{q}_i \) lies in the eigenspace of \( \mu_{j_0} \), which is the image of \( \P_{j_0} \), so \( \P_{j_0}\cvec{q}_i = \cvec{q}_i \). For \( j \ne j_0 \), the eigenspace of \( \mu_{j_0} \) is orthogonal to that of \( \mu_j \) (@thm-spectral-resolution (a)), so \( \P_j\cvec{q}_i = \cvec{0} \). By @def-function-of-normal-operator,
 \[
-f(\A)\q_i = \sum_j f(\mu_j)\P_j\q_i = f(\mu_{j_0})\q_i = f\bigl(\lambda_i(\A)\bigr)\q_i .
+f(\A)\cvec{q}_i = \sum_j f(\mu_j)\P_j\cvec{q}_i = f(\mu_{j_0})\cvec{q}_i = f\bigl(\lambda_i(\A)\bigr)\cvec{q}_i .
 \]
-Thus \( (\q_1, \dots, \q_n) \) is an orthonormal basis of eigenvectors of \( f(\A) \), and \( f(\lambda_1(\A)), \dots, f(\lambda_n(\A)) \) is its list of eigenvalues with multiplicity. Since \( \lambda_1(\A) \ge \dots \ge \lambda_n(\A) \) and \( f \) is increasing, this list is already in decreasing order. A decreasing list of all the eigenvalues with multiplicity is the list \( \lambda_1(f(\A)) \ge \dots \ge \lambda_n(f(\A)) \), so the two agree term by term.
+Thus \( (\cvec{q}_1, \dots, \cvec{q}_n) \) is an orthonormal basis of eigenvectors of \( f(\A) \), and \( f(\lambda_1(\A)), \dots, f(\lambda_n(\A)) \) is its list of eigenvalues with multiplicity. Since \( \lambda_1(\A) \ge \dots \ge \lambda_n(\A) \) and \( f \) is increasing, this list is already in decreasing order. A decreasing list of all the eigenvalues with multiplicity is the list \( \lambda_1(f(\A)) \ge \dots \ge \lambda_n(f(\A)) \), so the two agree term by term.
 :::
 
 The lemma needs \( f \) increasing only for the order of the list. For a general \( f \), the numbers \( f(\lambda_i(\A)) \) are still the eigenvalues of \( f(\A) \), but they may have to be re-sorted. Two lines now give the eigenvalue-level statement.
@@ -348,7 +348,7 @@ The chapter also paid a series of promises made in earlier chapters, some of the
 | The promise | Made in | Paid by |
 |---|---|---|
 | The maximization route to eigenvalues "returns in Chapter 17, where the Rayleigh quotient and the Courant–Fischer theorem describe every eigenvalue of a self-adjoint operator by optimization" | Chapter 12 §02 | §01 (The Rayleigh quotient) and §02 (The min–max theorem), @thm-courant-fischer |
-| "Chapter 17 characterizes the eigenvalues of a Hermitian matrix as maxima and minima of \( \inner{\A\x}{\x} \) — at which point the test becomes the theory" | Chapter 13 §12 | §01 and §02, @thm-courant-fischer |
+| "Chapter 17 characterizes the eigenvalues of a Hermitian matrix as maxima and minima of \( \inner{\A\cvec{x}}{\cvec{x}} \) — at which point the test becomes the theory" | Chapter 13 §12 | §01 and §02, @thm-courant-fischer |
 | \( \A \succeq \B \) gives \( \lambda_i(\A) \ge \lambda_i(\B) \) for **every** \( i \), not only \( i = 1 \) and \( i = n \) as in @thm-loewner-basic (b) | Chapter 13 §05 | §02, @cor-loewner-eigenvalue-monotone |
 | "The eigenvalues of a Hermitian matrix move by at most \( \norm{\E}_2 \) under a Hermitian perturbation" | Chapter 16 §07 | §03 (How far eigenvalues move), Weyl's perturbation bound |
 | @lem-orthonormal-capture-bound is "the extreme case of a family of statements about sums of the largest eigenvalues" | Chapter 13 §10 | §06 (Subspaces and Sums of Eigenvalues), Ky Fan's theorem, of which it is a special case |
@@ -430,7 +430,7 @@ Let
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( \A \succeq \B \succ 0 \).
 2. Compute \( \A^{-1} \) and \( \B^{-1} \), and verify directly that \( \B^{-1} \succeq \A^{-1} \), as @prp-inverse-operator-monotone predicts.
-3. Show that \( \A^2 \not\succeq \B^2 \) by exhibiting a vector \( \x \) with \( \x\tp(\A^2 - \B^2)\x < 0 \).
+3. Show that \( \A^2 \not\succeq \B^2 \) by exhibiting a vector \( \cvec{x} \) with \( \cvec{x}\tp(\A^2 - \B^2)\cvec{x} < 0 \).
 4. Compute the eigenvalues of \( \A^2 \) and \( \B^2 \), and verify that \( \lambda_i(\A^2) \ge \lambda_i(\B^2) \) for \( i = 1, 2 \). Hence explain which result of this section (c) and (d) illustrate together.
 :::
 ::::
@@ -444,11 +444,11 @@ Let
 \B^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}, \qquad
 \B^{-1} - \A^{-1} = \frac12\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} .
 \]
-For every \( \x \in \nR^2 \), \( \x\tp(\B^{-1} - \A^{-1})\x = \tfrac12(x_1 - x_2)^2 \ge 0 \), so \( \B^{-1} \succeq \A^{-1} \).
+For every \( \cvec{x} \in \nR^2 \), \( \cvec{x}\tp(\B^{-1} - \A^{-1})\cvec{x} = \tfrac12(x_1 - x_2)^2 \ge 0 \), so \( \B^{-1} \succeq \A^{-1} \).
 
-(c) \( \A^2 = \begin{psmallmatrix} 10 & 4 \\ 4 & 2 \end{psmallmatrix} \) and \( \B^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2 \end{psmallmatrix} \), so \( \A^2 - \B^2 = \begin{psmallmatrix} 5 & 1 \\ 1 & 0 \end{psmallmatrix} \), with determinant \( -1 < 0 \). With \( \x = (1, -3) \),
+(c) \( \A^2 = \begin{psmallmatrix} 10 & 4 \\ 4 & 2 \end{psmallmatrix} \) and \( \B^2 = \begin{psmallmatrix} 5 & 3 \\ 3 & 2 \end{psmallmatrix} \), so \( \A^2 - \B^2 = \begin{psmallmatrix} 5 & 1 \\ 1 & 0 \end{psmallmatrix} \), with determinant \( -1 < 0 \). With \( \cvec{x} = (1, -3) \),
 \[
-\x\tp(\A^2 - \B^2)\x = 5 + 2\cdot(1)(-3) + 0 = -1 < 0 .
+\cvec{x}\tp(\A^2 - \B^2)\cvec{x} = 5 + 2\cdot(1)(-3) + 0 = -1 < 0 .
 \]
 
 (d) \( \A^2 \) has trace \( 12 \) and determinant \( (\det\A)^2 = 4 \), so its eigenvalues are \( 6 \pm \sqrt{32} = 6 \pm 4\sqrt2 \), approximately \( 11.657 \) and \( 0.343 \). \( \B^2 \) has trace \( 7 \) and determinant \( 1 \), so its eigenvalues are \( (7 \pm 3\sqrt5)/2 \), approximately \( 6.854 \) and \( 0.146 \). For \( i = 1 \), \( 12 + 8\sqrt2 \ge 7 + 3\sqrt5 \) because \( 8\sqrt2 > 3\sqrt5 \). For \( i = 2 \), \( 12 - 8\sqrt2 \ge 7 - 3\sqrt5 \) is \( 5 + 3\sqrt5 \ge 8\sqrt2 \). Both sides are positive, and squaring gives \( 70 + 30\sqrt5 \ge 128 \), that is \( \sqrt5 \ge \tfrac{29}{15} \), which holds because \( 5 \ge \tfrac{841}{225} \). Hence (c) and (d) together illustrate @prp-eigenvalue-monotone-increasing and the warning after it: the increasing function \( t \mapsto t^2 \) orders the eigenvalues but not the matrices.
@@ -514,15 +514,15 @@ that is, \( t \mapsto 1/t \) is operator convex on \( (0, \infty) \).
 ::: {.solution}
 (a) \( \G \) is Hermitian, and so is \( \G^{-1} \), since \( (\G^{-1})^{*} = (\G^{*})^{-1} = \G^{-1} \). The off-diagonal blocks are \( \I_n \) and \( \I_n^{*} = \I_n \), so the block matrix \( \M_{\G} \) is Hermitian. Its corner \( \G \) is \( \succ 0 \), and its Schur complement is
 \[
-\M_{\G}/\G = \G^{-1} - \I_n^{*}\G^{-1}\I_n = \0 \succeq 0 .
+\M_{\G}/\G = \G^{-1} - \I_n^{*}\G^{-1}\I_n = \O \succeq 0 .
 \]
 By @thm-block-psd-schur (b), \( \M_{\G} \succeq 0 \).
 
-(b) Put \( \C = \theta\A + (1 - \theta)\B \). For \( \x \ne \0 \), \( \inner{\C\x}{\x} = \theta\inner{\A\x}{\x} + (1 - \theta)\inner{\B\x}{\x} \). Both inner products are \( > 0 \), and \( \theta \) and \( 1 - \theta \) are \( \ge 0 \) and not both zero, so the sum is \( > 0 \). Thus \( \C \succ 0 \). By (a), \( \M_{\A} \succeq 0 \) and \( \M_{\B} \succeq 0 \), so for every \( \y \in F^{2n} \) the quadratic form of
+(b) Put \( \C = \theta\A + (1 - \theta)\B \). For \( \cvec{x} \ne \cvec{0} \), \( \inner{\C\cvec{x}}{\cvec{x}} = \theta\inner{\A\cvec{x}}{\cvec{x}} + (1 - \theta)\inner{\B\cvec{x}}{\cvec{x}} \). Both inner products are \( > 0 \), and \( \theta \) and \( 1 - \theta \) are \( \ge 0 \) and not both zero, so the sum is \( > 0 \). Thus \( \C \succ 0 \). By (a), \( \M_{\A} \succeq 0 \) and \( \M_{\B} \succeq 0 \), so for every \( \cvec{y} \in F^{2n} \) the quadratic form of
 \[
 \theta\M_{\A} + (1 - \theta)\M_{\B} = \begin{pmatrix} \C & \I_n \\ \I_n & \theta\A^{-1} + (1 - \theta)\B^{-1} \end{pmatrix}
 \]
-is \( \theta\inner{\M_{\A}\y}{\y} + (1 - \theta)\inner{\M_{\B}\y}{\y} \ge 0 \), and this block matrix is \( \succeq 0 \). Its corner \( \C \) is \( \succ 0 \), so @thm-block-psd-schur (b) gives
+is \( \theta\inner{\M_{\A}\cvec{y}}{\cvec{y}} + (1 - \theta)\inner{\M_{\B}\cvec{y}}{\cvec{y}} \ge 0 \), and this block matrix is \( \succeq 0 \). Its corner \( \C \) is \( \succ 0 \), so @thm-block-psd-schur (b) gives
 \[
 \theta\A^{-1} + (1 - \theta)\B^{-1} - \C^{-1} \ \succeq\ 0 ,
 \]
@@ -547,9 +547,9 @@ which is the claim. Since \( t \mapsto 1/t \) sends a positive definite matrix t
 \B^3 = \begin{pmatrix} 13 & 8 \\ 8 & 5 \end{pmatrix}, \qquad
 \A^3 - \B^3 = \begin{pmatrix} 21 & 6 \\ 6 & 1 \end{pmatrix} .
 \]
-The determinant is \( 21 - 36 = -15 < 0 \), so the difference is indefinite. Explicitly, with \( \x = (1, -5) \),
+The determinant is \( 21 - 36 = -15 < 0 \), so the difference is indefinite. Explicitly, with \( \cvec{x} = (1, -5) \),
 \[
-\x\tp(\A^3 - \B^3)\x = 21 + 2\cdot 6\cdot(-5) + 25 = -14 < 0 .
+\cvec{x}\tp(\A^3 - \B^3)\cvec{x} = 21 + 2\cdot 6\cdot(-5) + 25 = -14 < 0 .
 \]
 By @thm-functional-calculus-properties (a), \( t \mapsto t^3 \) sends \( \A \) to \( \A^3 \), so it is not operator monotone on \( [0, \infty) \).
 

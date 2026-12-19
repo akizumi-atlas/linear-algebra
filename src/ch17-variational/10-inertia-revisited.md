@@ -22,7 +22,7 @@ Clause by clause. Every eigenvalue is counted, so \( n_+ + n_- + n_0 = n \) alwa
 
 For \( F = \nR \) this is not a new object. @thm-inertia-from-eigenvalues says precisely that the numbers of positive, negative and zero *eigenvalues* of a real symmetric \( \A \) are the numbers of positive, negative and zero *diagonal entries* after any congruence to diagonal form — that is, the inertia of @def-signature. So \( \operatorname{In}(\A) \) is the old triple, freshly abbreviated.
 
-A few values, and the dictionary with definiteness. \( \operatorname{In}(\0_n) = (0, 0, n) \), and \( \operatorname{In}(\diag(1,-1)) = (1,1,0) \). By @thm-psd-characterizations, \( \A \succeq 0 \) exactly when every eigenvalue is \( \ge 0 \), that is when \( n_-(\A) = 0 \); by @thm-pd-characterizations, \( \A \succ 0 \) exactly when \( \operatorname{In}(\A) = (n, 0, 0) \). Definiteness is the extreme case of inertia, and everything below degenerates to a known statement about definiteness when the triple is extreme.
+A few values, and the dictionary with definiteness. \( \operatorname{In}(\O_n) = (0, 0, n) \), and \( \operatorname{In}(\diag(1,-1)) = (1,1,0) \). By @thm-psd-characterizations, \( \A \succeq 0 \) exactly when every eigenvalue is \( \ge 0 \), that is when \( n_-(\A) = 0 \); by @thm-pd-characterizations, \( \A \succ 0 \) exactly when \( \operatorname{In}(\A) = (n, 0, 0) \). Definiteness is the extreme case of inertia, and everything below degenerates to a known statement about definiteness when the triple is extreme.
 
 ## Sylvester's law, proved again
 
@@ -31,7 +31,7 @@ The description of \( n_+ \) that this chapter can supply is not a count of diag
 ::: {#thm-inertia-second-proof}
 [Sylvester's Law of Inertia, Second Proof]
 
-Let \( \A \in M_n(F) \) be Hermitian. Call a subspace \( W \le F^n \) **\( \A \)-positive** if \( \inner{\A\x}{\x} > 0 \) for every \( \x \in W \) with \( \x \ne \0 \). Then:
+Let \( \A \in M_n(F) \) be Hermitian. Call a subspace \( W \le F^n \) **\( \A \)-positive** if \( \inner{\A\cvec{x}}{\cvec{x}} > 0 \) for every \( \cvec{x} \in W \) with \( \cvec{x} \ne \cvec{0} \). Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( n_+(\A) = \max\{\dim W : W \text{ is } \A\text{-positive}\} \), and the maximum is attained at the span of an orthonormal family of eigenvectors for the positive eigenvalues of \( \A \);
@@ -45,29 +45,29 @@ Over \( \nR \), part (b) is Sylvester's Law of Inertia, @thm-sylvester-inertia.
 :::
 
 ::: {.idea}
-For (a), read @thm-courant-fischer through a sign. Its max–min form says \( \lambda_k(\A) \) is the largest value that \( R_{\A} \) can be *guaranteed* to exceed on a \( k \)-dimensional subspace; and "\( W \) is \( \A \)-positive" says exactly that \( R_{\A} \) is guaranteed to be positive on \( W \). So \( \A \)-positive subspaces of dimension \( k \) exist precisely when \( \lambda_k(\A) > 0 \), which is precisely when \( k \le n_+ \). For (b), the right-hand side of (a) is defined from the quadratic form alone, and a congruence is a change of variables inside that form: \( \x \mapsto \P\x \) matches up the two families of positive subspaces, dimension for dimension.
+For (a), read @thm-courant-fischer through a sign. Its max–min form says \( \lambda_k(\A) \) is the largest value that \( R_{\A} \) can be *guaranteed* to exceed on a \( k \)-dimensional subspace; and "\( W \) is \( \A \)-positive" says exactly that \( R_{\A} \) is guaranteed to be positive on \( W \). So \( \A \)-positive subspaces of dimension \( k \) exist precisely when \( \lambda_k(\A) > 0 \), which is precisely when \( k \le n_+ \). For (b), the right-hand side of (a) is defined from the quadratic form alone, and a congruence is a change of variables inside that form: \( \cvec{x} \mapsto \P\cvec{x} \) matches up the two families of positive subspaces, dimension for dimension.
 :::
 
 ::: {.proof}
-Throughout, note that \( \inner{\A\x}{\x} = \x^{*}\A\x \) is real for Hermitian \( \A \) (@prp-self-adjoint-immediate (a), or directly: \( \conj{\x^{*}\A\x} = \x^{*}\A^{*}\x = \x^{*}\A\x \)), and that for \( \x \ne \0 \) the sign of \( \inner{\A\x}{\x} \) is the sign of the Rayleigh quotient \( R_{\A}(\x) = \inner{\A\x}{\x}/\inner{\x}{\x} \) of @def-rayleigh-quotient, since \( \inner{\x}{\x} = \norm{\x}^2 > 0 \). So \( W \) is \( \A \)-positive if and only if \( R_{\A}(\x) > 0 \) for every \( \x \in W \setminus \{\0\} \).
+Throughout, note that \( \inner{\A\cvec{x}}{\cvec{x}} = \cvec{x}^{*}\A\cvec{x} \) is real for Hermitian \( \A \) (@prp-self-adjoint-immediate (a), or directly: \( \conj{\cvec{x}^{*}\A\cvec{x}} = \cvec{x}^{*}\A^{*}\cvec{x} = \cvec{x}^{*}\A\cvec{x} \)), and that for \( \cvec{x} \ne \cvec{0} \) the sign of \( \inner{\A\cvec{x}}{\cvec{x}} \) is the sign of the Rayleigh quotient \( R_{\A}(\cvec{x}) = \inner{\A\cvec{x}}{\cvec{x}}/\inner{\cvec{x}}{\cvec{x}} \) of @def-rayleigh-quotient, since \( \inner{\cvec{x}}{\cvec{x}} = \norm{\cvec{x}}^2 > 0 \). So \( W \) is \( \A \)-positive if and only if \( R_{\A}(\cvec{x}) > 0 \) for every \( \cvec{x} \in W \setminus \{\cvec{0}\} \).
 
-*(a), the lower bound.* Put \( k = n_+(\A) \). If \( k = 0 \) the zero subspace is \( \A \)-positive and there is nothing to prove, so assume \( k \ge 1 \). By the spectral theorem (@cor-spectral-complex-matrix, or @cor-spectral-real-matrix when \( F = \nR \)) there is an orthonormal basis \( \q_1, \dots, \q_n \) of \( F^n \) with \( \A\q_i = \lambda_i(\A)\q_i \), the eigenvalues in decreasing order. Put \( W_0 = \Span(\q_1, \dots, \q_k) \), of dimension \( k \). For \( \0 \ne \x = \sum_{i \le k}c_i\q_i \), expanding by orthonormality,
+*(a), the lower bound.* Put \( k = n_+(\A) \). If \( k = 0 \) the zero subspace is \( \A \)-positive and there is nothing to prove, so assume \( k \ge 1 \). By the spectral theorem (@cor-spectral-complex-matrix, or @cor-spectral-real-matrix when \( F = \nR \)) there is an orthonormal basis \( \cvec{q}_1, \dots, \cvec{q}_n \) of \( F^n \) with \( \A\cvec{q}_i = \lambda_i(\A)\cvec{q}_i \), the eigenvalues in decreasing order. Put \( W_0 = \Span(\cvec{q}_1, \dots, \cvec{q}_k) \), of dimension \( k \). For \( \cvec{0} \ne \cvec{x} = \sum_{i \le k}c_i\cvec{q}_i \), expanding by orthonormality,
 \[
-\inner{\A\x}{\x} = \sum_{i=1}^{k}\lambda_i(\A)\lvert c_i\rvert^2 \ \ge\ \lambda_k(\A)\sum_{i=1}^{k}\lvert c_i\rvert^2 = \lambda_k(\A)\norm{\x}^2 > 0 ,
+\inner{\A\cvec{x}}{\cvec{x}} = \sum_{i=1}^{k}\lambda_i(\A)\lvert c_i\rvert^2 \ \ge\ \lambda_k(\A)\sum_{i=1}^{k}\lvert c_i\rvert^2 = \lambda_k(\A)\norm{\cvec{x}}^2 > 0 ,
 \]
 because \( \lambda_i(\A) \ge \lambda_k(\A) \) for \( i \le k \) and \( \lambda_k(\A) > 0 \), the latter since \( k = n_+(\A) \) counts the positive eigenvalues of a decreasing list. So \( W_0 \) is \( \A \)-positive of dimension \( n_+(\A) \).
 
-*(a), the upper bound.* Let \( W \) be \( \A \)-positive with \( d = \dim W \ge 1 \). The unit sphere \( S_W = \{\x \in W : \norm{\x} = 1\} \) is a closed bounded subset of \( F^n \), hence compact by fact (A3) of Chapter 16's introduction, and it is non-empty because \( d \ge 1 \). The function \( \x \mapsto R_{\A}(\x) \) is continuous on it, so by the extreme value theorem — fact (A4) of Chapter 16's introduction — it attains a minimum \( m = R_{\A}(\x_0) \) there, and \( m > 0 \) because \( \x_0 \in W \) is non-zero. By homogeneity of \( R_{\A} \), the same \( m \) is the minimum over all non-zero \( \x \in W \). Now \( W \) is one competitor in the max–min form of @thm-courant-fischer, so
+*(a), the upper bound.* Let \( W \) be \( \A \)-positive with \( d = \dim W \ge 1 \). The unit sphere \( S_W = \{\cvec{x} \in W : \norm{\cvec{x}} = 1\} \) is a closed bounded subset of \( F^n \), hence compact by fact (A3) of Chapter 16's introduction, and it is non-empty because \( d \ge 1 \). The function \( \cvec{x} \mapsto R_{\A}(\cvec{x}) \) is continuous on it, so by the extreme value theorem — fact (A4) of Chapter 16's introduction — it attains a minimum \( m = R_{\A}(\cvec{x}_0) \) there, and \( m > 0 \) because \( \cvec{x}_0 \in W \) is non-zero. By homogeneity of \( R_{\A} \), the same \( m \) is the minimum over all non-zero \( \cvec{x} \in W \). Now \( W \) is one competitor in the max–min form of @thm-courant-fischer, so
 \[
-\lambda_d(\A) = \max_{\dim W' = d}\ \min_{\0 \ne \x \in W'} R_{\A}(\x) \ \ge\ m \ >\ 0 .
+\lambda_d(\A) = \max_{\dim W' = d}\ \min_{\cvec{0} \ne \cvec{x} \in W'} R_{\A}(\cvec{x}) \ \ge\ m \ >\ 0 .
 \]
 A decreasing list with \( \lambda_d > 0 \) has at least \( d \) positive entries, so \( d \le n_+(\A) \). Together with the lower bound this proves (a).
 
-*(b).* Put \( \B = \P^{*}\A\P \). Then \( \B^{*} = \P^{*}\A^{*}\P = \B \), so \( \B \) is Hermitian. For every \( \x \in F^n \),
+*(b).* Put \( \B = \P^{*}\A\P \). Then \( \B^{*} = \P^{*}\A^{*}\P = \B \), so \( \B \) is Hermitian. For every \( \cvec{x} \in F^n \),
 \[
-\inner{\B\x}{\x} = \x^{*}\P^{*}\A\P\x = (\P\x)^{*}\A(\P\x) = \inner{\A(\P\x)}{\P\x} .
+\inner{\B\cvec{x}}{\cvec{x}} = \cvec{x}^{*}\P^{*}\A\P\cvec{x} = (\P\cvec{x})^{*}\A(\P\cvec{x}) = \inner{\A(\P\cvec{x})}{\P\cvec{x}} .
 \]
-Since \( \P \) is invertible, \( \x \mapsto \P\x \) is an isomorphism of \( F^n \); its restriction to a subspace \( W \) is an isomorphism \( W \to \P W \), which carries a basis to a basis (@thm-isomorphism-preserves-bases), so \( \dim\P W = \dim W \). And \( W \mapsto \P W \) is a bijection on subspaces, with inverse \( W' \mapsto \P^{-1}W' \). Moreover \( W \) is \( \B \)-positive if and only if \( \P W \) is \( \A \)-positive: the non-zero vectors of \( \P W \) are exactly the vectors \( \P\x \) with \( \0 \ne \x \in W \), and the display says the two quadratic forms agree at matched vectors. Hence the two sets of dimensions appearing in (a) coincide, and (a) gives \( n_+(\B) = n_+(\A) \).
+Since \( \P \) is invertible, \( \cvec{x} \mapsto \P\cvec{x} \) is an isomorphism of \( F^n \); its restriction to a subspace \( W \) is an isomorphism \( W \to \P W \), which carries a basis to a basis (@thm-isomorphism-preserves-bases), so \( \dim\P W = \dim W \). And \( W \mapsto \P W \) is a bijection on subspaces, with inverse \( W' \mapsto \P^{-1}W' \). Moreover \( W \) is \( \B \)-positive if and only if \( \P W \) is \( \A \)-positive: the non-zero vectors of \( \P W \) are exactly the vectors \( \P\cvec{x} \) with \( \cvec{0} \ne \cvec{x} \in W \), and the display says the two quadratic forms agree at matched vectors. Hence the two sets of dimensions appearing in (a) coincide, and (a) gives \( n_+(\B) = n_+(\A) \).
 
 Applying this to \( -\A \), whose eigenvalues are the negatives of those of \( \A \) and whose congruence by \( \P \) is \( -\B \), gives \( n_-(\B) = n_+(-\B) = n_+(-\A) = n_-(\A) \). Finally \( n_0 = n - n_+ - n_- \) for both. This proves the theorem.
 :::
@@ -86,8 +86,8 @@ The companions of part (a) are worth stating, because one of them is a trap.
 Let \( \A \in M_n(F) \) be Hermitian.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( n_-(\A) = \max\{\dim W : \inner{\A\x}{\x} < 0 \text{ for every } \0 \ne \x \in W\} \);
-2. \( n_+(\A) + n_0(\A) = \max\{\dim W : \inner{\A\x}{\x} \ge 0 \text{ for every } \x \in W\} \), and symmetrically \( n_-(\A) + n_0(\A) \) is the largest dimension of a subspace on which \( \inner{\A\x}{\x} \le 0 \);
+1. \( n_-(\A) = \max\{\dim W : \inner{\A\cvec{x}}{\cvec{x}} < 0 \text{ for every } \cvec{0} \ne \cvec{x} \in W\} \);
+2. \( n_+(\A) + n_0(\A) = \max\{\dim W : \inner{\A\cvec{x}}{\cvec{x}} \ge 0 \text{ for every } \cvec{x} \in W\} \), and symmetrically \( n_-(\A) + n_0(\A) \) is the largest dimension of a subspace on which \( \inner{\A\cvec{x}}{\cvec{x}} \le 0 \);
 3. \( n_0(\A) = \dim\nul(\A) = n - n_+(\A) - n_-(\A) \).
 :::
 :::
@@ -98,9 +98,9 @@ Each claim has a witness and a competitor, as in Courant–Fischer. The witness 
 :::
 
 ::: {.proof}
-(a) Apply @thm-inertia-second-proof (a) to \( -\A \): its eigenvalues are the negatives of those of \( \A \), so \( n_+(-\A) = n_-(\A) \), and a subspace is \( (-\A) \)-positive exactly when \( \inner{\A\x}{\x} < 0 \) on its non-zero vectors.
+(a) Apply @thm-inertia-second-proof (a) to \( -\A \): its eigenvalues are the negatives of those of \( \A \), so \( n_+(-\A) = n_-(\A) \), and a subspace is \( (-\A) \)-positive exactly when \( \inner{\A\cvec{x}}{\cvec{x}} < 0 \) on its non-zero vectors.
 
-(b) Fix, as in the previous proof, an orthonormal eigenbasis \( \q_1, \dots, \q_n \) of \( \A \) with \( \A\q_i = \lambda_i(\A)\q_i \) (@cor-spectral-complex-matrix). Let \( t = n_+(\A) + n_0(\A) \), so that \( \lambda_i(\A) \ge 0 \) exactly for \( i \le t \). On \( W_1 = \Span(\q_1, \dots, \q_t) \) the same expansion gives \( \inner{\A\x}{\x} = \sum_{i \le t}\lambda_i(\A)\lvert c_i\rvert^2 \ge 0 \), so the maximum is at least \( t \). Conversely let \( W \) satisfy \( \inner{\A\x}{\x} \ge 0 \) throughout and suppose \( \dim W > t \). Put \( W_2 = \Span(\q_{t+1}, \dots, \q_n) \), of dimension \( n - t = n_-(\A) \), on whose non-zero vectors \( \inner{\A\x}{\x} = \sum_{i > t}\lambda_i(\A)\lvert c_i\rvert^2 < 0 \), every \( \lambda_i(\A) \) with \( i > t \) being negative. Since \( \dim W + \dim W_2 > t + (n - t) = n \), @lem-subspace-intersection produces \( \0 \ne \x \in W \cap W_2 \), for which \( \inner{\A\x}{\x} \) is both \( \ge 0 \) and \( < 0 \). This is impossible, so \( \dim W \le t \). The statement with \( \le \) follows by applying this one to \( -\A \).
+(b) Fix, as in the previous proof, an orthonormal eigenbasis \( \cvec{q}_1, \dots, \cvec{q}_n \) of \( \A \) with \( \A\cvec{q}_i = \lambda_i(\A)\cvec{q}_i \) (@cor-spectral-complex-matrix). Let \( t = n_+(\A) + n_0(\A) \), so that \( \lambda_i(\A) \ge 0 \) exactly for \( i \le t \). On \( W_1 = \Span(\cvec{q}_1, \dots, \cvec{q}_t) \) the same expansion gives \( \inner{\A\cvec{x}}{\cvec{x}} = \sum_{i \le t}\lambda_i(\A)\lvert c_i\rvert^2 \ge 0 \), so the maximum is at least \( t \). Conversely let \( W \) satisfy \( \inner{\A\cvec{x}}{\cvec{x}} \ge 0 \) throughout and suppose \( \dim W > t \). Put \( W_2 = \Span(\cvec{q}_{t+1}, \dots, \cvec{q}_n) \), of dimension \( n - t = n_-(\A) \), on whose non-zero vectors \( \inner{\A\cvec{x}}{\cvec{x}} = \sum_{i > t}\lambda_i(\A)\lvert c_i\rvert^2 < 0 \), every \( \lambda_i(\A) \) with \( i > t \) being negative. Since \( \dim W + \dim W_2 > t + (n - t) = n \), @lem-subspace-intersection produces \( \cvec{0} \ne \cvec{x} \in W \cap W_2 \), for which \( \inner{\A\cvec{x}}{\cvec{x}} \) is both \( \ge 0 \) and \( < 0 \). This is impossible, so \( \dim W \le t \). The statement with \( \le \) follows by applying this one to \( -\A \).
 
 (c) The first equality was recorded after @def-inertia-triple, and the second is \( n_+ + n_- + n_0 = n \).
 :::
@@ -108,13 +108,13 @@ Each claim has a witness and a competitor, as in Courant–Fischer. The witness 
 ::: {.warning}
 **\( n_0 \) is not the largest dimension of a subspace on which the form vanishes.** Parts (a) and (b) describe \( n_- \), \( n_+ \) and their sums with \( n_0 \) as maxima over subspaces; \( n_0 \) itself has no such description, and guessing one is the standard error here. Take \( \A = \diag(1, -1) \), so \( \operatorname{In}(\A) = (1, 1, 0) \) and \( n_0(\A) = 0 \). On the line \( W = \Span\bigl((1,1)\bigr) \),
 \[
-\inner{\A\x}{\x} = x_1^2 - x_2^2 = 0 \qquad \text{for every } \x \in W ,
+\inner{\A\cvec{x}}{\cvec{x}} = x_1^2 - x_2^2 = 0 \qquad \text{for every } \cvec{x} \in W ,
 \]
 so a subspace of dimension \( 1 \) carries the identically zero form while \( n_0(\A) = 0 \). What \( n_0 \) *is* is \( \dim\nul(\A) \), by (c) — a kernel, not a maximum. The largest dimension of a subspace on which the form vanishes identically is a different invariant. For a real symmetric **invertible** \( \A \) it is the Witt index of Chapter 14 §07, which that section defines only for non-degenerate forms and bounds by \( n/2 \). For a singular \( \A \) the bound fails — for \( \A = 0 \) the whole space qualifies — and in general the answer is \( n_0 + \min(n_+, n_-) \), which @exr-inertia-revisited-c1 computes.
 :::
 
 ::: {.check}
-A Hermitian \( \A \in M_5(F) \) has \( \operatorname{In}(\A) = (2, 2, 1) \). What is the largest dimension of a subspace on which \( \inner{\A\x}{\x} > 0 \) for all non-zero \( \x \), and the largest on which \( \inner{\A\x}{\x} \ge 0 \) for all \( \x \)?
+A Hermitian \( \A \in M_5(F) \) has \( \operatorname{In}(\A) = (2, 2, 1) \). What is the largest dimension of a subspace on which \( \inner{\A\cvec{x}}{\cvec{x}} > 0 \) for all non-zero \( \cvec{x} \), and the largest on which \( \inner{\A\cvec{x}}{\cvec{x}} \ge 0 \) for all \( \cvec{x} \)?
 :::
 
 ::: {.solution}
@@ -167,11 +167,11 @@ This proves the theorem.
 ::: {#exm-inertia-rank-one}
 [A rank-one perturbation, three ways]
 
-Let \( \A = \diag(3, -1, -2) \) and \( \v = (1, 1, 0) \), and let \( \E_t = t\,\v\v\tp \), which has rank \( 1 \) for \( t \ne 0 \). Find \( \operatorname{In}(\A + \E_t) \) for \( t = 2 \), \( t = \tfrac32 \) and \( t = -5 \), and check @thm-inertia-rank-perturbation.
+Let \( \A = \diag(3, -1, -2) \) and \( \cvec{v} = (1, 1, 0) \), and let \( \E_t = t\,\cvec{v}\cvec{v}\tp \), which has rank \( 1 \) for \( t \ne 0 \). Find \( \operatorname{In}(\A + \E_t) \) for \( t = 2 \), \( t = \tfrac32 \) and \( t = -5 \), and check @thm-inertia-rank-perturbation.
 :::
 
 ::: {.solution}
-\( \operatorname{In}(\A) = (1, 2, 0) \), read off the diagonal. Since \( \v \) has third entry \( 0 \),
+\( \operatorname{In}(\A) = (1, 2, 0) \), read off the diagonal. Since \( \cvec{v} \) has third entry \( 0 \),
 \[
 \A + \E_t = \begin{pmatrix} 3 + t & t & 0 \\ t & t - 1 & 0 \\ 0 & 0 & -2\end{pmatrix}
 = \begin{pmatrix} 3+t & t \\ t & t-1\end{pmatrix} \oplus (-2) ,
@@ -220,15 +220,15 @@ Since \( \M^{*} = \M \), comparing blocks gives \( \A^{*} = \A \) and \( \D^{*} 
 \[
 \M = \L\,\bigl(\A \oplus (\M/\A)\bigr)\,\U,
 \qquad
-\L = \begin{pmatrix} \I_k & \0 \\ \B^{*}\A^{-1} & \I_{n-k}\end{pmatrix},
+\L = \begin{pmatrix} \I_k & \O \\ \B^{*}\A^{-1} & \I_{n-k}\end{pmatrix},
 \quad
-\U = \begin{pmatrix} \I_k & \A^{-1}\B \\ \0 & \I_{n-k}\end{pmatrix} .
+\U = \begin{pmatrix} \I_k & \A^{-1}\B \\ \O & \I_{n-k}\end{pmatrix} .
 \]
-Now \( \U^{*} \) has blocks \( \I_k, \0 \) on top and \( (\A^{-1}\B)^{*} = \B^{*}\A^{-1} \), \( \I_{n-k} \) below, using that \( \A^{-1} \) is Hermitian; that is, \( \U^{*} = \L \). So
+Now \( \U^{*} \) has blocks \( \I_k, \O \) on top and \( (\A^{-1}\B)^{*} = \B^{*}\A^{-1} \), \( \I_{n-k} \) below, using that \( \A^{-1} \) is Hermitian; that is, \( \U^{*} = \L \). So
 \[
 \M = \U^{*}\bigl(\A \oplus (\M/\A)\bigr)\U .
 \]
-The matrix \( \U \) is invertible, with inverse \( \P \coloneqq \begin{psmallmatrix} \I_k & -\A^{-1}\B \\ \0 & \I_{n-k}\end{psmallmatrix} \), as multiplying out confirms. Multiplying the display by \( \P^{*} \) on the left and \( \P \) on the right, and using \( \P^{*}\U^{*} = (\U\P)^{*} = \I_n \),
+The matrix \( \U \) is invertible, with inverse \( \P \coloneqq \begin{psmallmatrix} \I_k & -\A^{-1}\B \\ \O & \I_{n-k}\end{psmallmatrix} \), as multiplying out confirms. Multiplying the display by \( \P^{*} \) on the left and \( \P \) on the right, and using \( \P^{*}\U^{*} = (\U\P)^{*} = \I_n \),
 \[
 \P^{*}\M\P = \A \oplus (\M/\A) .
 \]{#eq-haynsworth-congruence}
@@ -327,7 +327,7 @@ Comparing entries, \( n_+(\M) = k + n_+(\M/\A) \) and \( n_-(\M) = n_-(\M/\A) \)
 Now \( \M \succ 0 \) means \( n_+(\M) = n \) (@thm-pd-characterizations), that is \( n_+(\M/\A) = n - k \), that is \( \M/\A \succ 0 \). And \( \M \succeq 0 \) means \( n_-(\M) = 0 \) (@thm-psd-characterizations), that is \( n_-(\M/\A) = 0 \), that is \( \M/\A \succeq 0 \). This proves the corollary.
 :::
 
-This is @thm-block-psd-schur (b). Chapter 13 §06 proved it with the very same congruence, and then read positivity directly off the split quadratic form \( \y_1^{*}\A\y_1 + \y_2^{*}(\M/\A)\y_2 \), with no eigenvalue in sight. The two proofs share their first step and differ in the second: Chapter 13's is shorter and needs nothing beyond @prp-congruence-positivity, while the one above reads the verdict off a count, and so shows the definite case as the extreme instance of an equality that holds for every Hermitian \( \M \) with \( \A \) invertible, definite or not.
+This is @thm-block-psd-schur (b). Chapter 13 §06 proved it with the very same congruence, and then read positivity directly off the split quadratic form \( \cvec{y}_1^{*}\A\cvec{y}_1 + \cvec{y}_2^{*}(\M/\A)\cvec{y}_2 \), with no eigenvalue in sight. The two proofs share their first step and differ in the second: Chapter 13's is shorter and needs nothing beyond @prp-congruence-positivity, while the one above reads the verdict off a count, and so shows the definite case as the extreme instance of an equality that holds for every Hermitian \( \M \) with \( \A \) invertible, definite or not.
 
 ## Exercises
 
@@ -339,7 +339,7 @@ This is @thm-block-psd-schur (b). Chapter 13 §06 proved it with the very same c
 ::: {.enumerate options="label=(\alph*)"}
 1. Define \( \operatorname{In}(\A) \) for a Hermitian \( \A \), and say what \( n_+ + n_- \) equals.
 2. State the subspace description of \( n_+(\A) \) and name the subspace that attains it.
-3. Determine whether the following is correct, and justify: "\( n_0(\A) \) is the largest dimension of a subspace on which \( \inner{\A\x}{\x} \) vanishes identically."
+3. Determine whether the following is correct, and justify: "\( n_0(\A) \) is the largest dimension of a subspace on which \( \inner{\A\cvec{x}}{\cvec{x}} \) vanishes identically."
 4. State @thm-haynsworth, with all hypotheses.
 5. A congruence preserves the inertia of a Hermitian matrix. Does it preserve the eigenvalues, the trace, or the rank? Justify each answer.
 :::
@@ -348,9 +348,9 @@ This is @thm-block-psd-schur (b). Chapter 13 §06 proved it with the very same c
 ::: {.solution}
 (a) \( \operatorname{In}(\A) = (n_+, n_-, n_0) \), the numbers of positive, negative and zero eigenvalues of \( \A \) counted with multiplicity (@def-inertia-triple). Their sum is \( n \), and \( n_+ + n_- = \rank\A \), since \( n_0 = \dim\nul(\A) \) by @cor-inertia-subspace-characterization (c).
 
-(b) \( n_+(\A) \) is the largest dimension of a subspace \( W \) with \( \inner{\A\x}{\x} > 0 \) for every non-zero \( \x \in W \) (@thm-inertia-second-proof (a)), attained at the span of orthonormal eigenvectors for the positive eigenvalues, that is at \( \Span(\q_1, \dots, \q_{n_+}) \) in an eigenbasis ordered decreasingly.
+(b) \( n_+(\A) \) is the largest dimension of a subspace \( W \) with \( \inner{\A\cvec{x}}{\cvec{x}} > 0 \) for every non-zero \( \cvec{x} \in W \) (@thm-inertia-second-proof (a)), attained at the span of orthonormal eigenvectors for the positive eigenvalues, that is at \( \Span(\cvec{q}_1, \dots, \cvec{q}_{n_+}) \) in an eigenbasis ordered decreasingly.
 
-(c) Incorrect. For \( \A = \diag(1,-1) \) we have \( n_0(\A) = 0 \), yet \( \inner{\A\x}{\x} = x_1^2 - x_2^2 \) vanishes identically on the line spanned by \( (1,1) \). The correct description is \( n_0(\A) = \dim\nul(\A) \).
+(c) Incorrect. For \( \A = \diag(1,-1) \) we have \( n_0(\A) = 0 \), yet \( \inner{\A\cvec{x}}{\cvec{x}} = x_1^2 - x_2^2 \) vanishes identically on the line spanned by \( (1,1) \). The correct description is \( n_0(\A) = \dim\nul(\A) \).
 
 (d) If \( \M = \begin{psmallmatrix}\A & \B\\ \B^{*} & \D\end{psmallmatrix} \in M_n(F) \) is Hermitian with \( \A \in M_k(F) \) invertible and \( 1 \le k \le n-1 \), then \( \operatorname{In}(\M) = \operatorname{In}(\A) + \operatorname{In}(\M/\A) \), where \( \M/\A = \D - \B^{*}\A^{-1}\B \).
 
@@ -417,11 +417,11 @@ Let \( \A \in M_6(\nR) \) be symmetric with \( \operatorname{In}(\A) = (4, 1, 1)
 :::: {#exr-inertia-revisited-b3}
 [B3: A bordered matrix]
 
-Let \( \D \in M_n(\nR) \) be symmetric and invertible, let \( \b \in \nR^n \) and \( c \in \nR \), and put \( \M = \begin{psmallmatrix} \D & \b \\ \b\tp & c\end{psmallmatrix} \).
+Let \( \D \in M_n(\nR) \) be symmetric and invertible, let \( \cvec{b} \in \nR^n \) and \( c \in \nR \), and put \( \M = \begin{psmallmatrix} \D & \cvec{b} \\ \cvec{b}\tp & c\end{psmallmatrix} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Express \( \operatorname{In}(\M) \) in terms of \( \operatorname{In}(\D) \) and the scalar \( s = c - \b\tp\D^{-1}\b \).
-2. Take \( \D = \diag(1,-1) \) and \( \b = (1,1) \). Compute \( \operatorname{In}(\M) \) for \( c = 0 \), \( c = 1 \) and \( c = -1 \).
+1. Express \( \operatorname{In}(\M) \) in terms of \( \operatorname{In}(\D) \) and the scalar \( s = c - \cvec{b}\tp\D^{-1}\cvec{b} \).
+2. Take \( \D = \diag(1,-1) \) and \( \cvec{b} = (1,1) \). Compute \( \operatorname{In}(\M) \) for \( c = 0 \), \( c = 1 \) and \( c = -1 \).
 3. For which \( c \) is \( \M \) singular?
 :::
 ::::
@@ -432,7 +432,7 @@ Let \( \D \in M_n(\nR) \) be symmetric and invertible, let \( \b \in \nR^n \) an
 \operatorname{In}(\M) = \operatorname{In}(\D) + \begin{cases} (1,0,0) & s > 0, \\ (0,1,0) & s < 0, \\ (0,0,1) & s = 0. \end{cases}
 \]
 
-(b) Here \( \D^{-1} = \diag(1,-1) = \D \), so \( \b\tp\D^{-1}\b = 1 - 1 = 0 \) and \( s = c \). Also \( \operatorname{In}(\D) = (1,1,0) \). Hence \( \operatorname{In}(\M) \) is \( (1,1,1) \) for \( c = 0 \), \( (2,1,0) \) for \( c = 1 \), and \( (1,2,0) \) for \( c = -1 \). The case \( c = 0 \) recovers @exr-sylvesters-law-of-inertia-c3 (c), which found the same triple by exhibiting the congruence directly.
+(b) Here \( \D^{-1} = \diag(1,-1) = \D \), so \( \cvec{b}\tp\D^{-1}\cvec{b} = 1 - 1 = 0 \) and \( s = c \). Also \( \operatorname{In}(\D) = (1,1,0) \). Hence \( \operatorname{In}(\M) \) is \( (1,1,1) \) for \( c = 0 \), \( (2,1,0) \) for \( c = 1 \), and \( (1,2,0) \) for \( c = -1 \). The case \( c = 0 \) recovers @exr-sylvesters-law-of-inertia-c3 (c), which found the same triple by exhibiting the congruence directly.
 
 (c) \( \M \) is singular exactly when \( n_0(\M) \ge 1 \), which by (a) happens exactly when \( s = 0 \), since \( \D \) is invertible and so contributes \( n_0(\D) = 0 \). Here that is \( c = 0 \).
 :::
@@ -442,7 +442,7 @@ Let \( \D \in M_n(\nR) \) be symmetric and invertible, let \( \b \in \nR^n \) an
 :::: {#exr-inertia-revisited-c1}
 [C1: How large can a subspace be on which the form vanishes?]
 
-Let \( \A \in M_n(F) \) be Hermitian with \( \operatorname{In}(\A) = (n_+, n_-, n_0) \). Call a subspace \( W \le F^n \) **totally isotropic** for \( \A \) if \( \inner{\A\x}{\x} = 0 \) for every \( \x \in W \); for real symmetric \( \A \) this is the notion of Chapter 14 §07, in the form that section derives from polarization.
+Let \( \A \in M_n(F) \) be Hermitian with \( \operatorname{In}(\A) = (n_+, n_-, n_0) \). Call a subspace \( W \le F^n \) **totally isotropic** for \( \A \) if \( \inner{\A\cvec{x}}{\cvec{x}} = 0 \) for every \( \cvec{x} \in W \); for real symmetric \( \A \) this is the notion of Chapter 14 §07, in the form that section derives from polarization.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that every totally isotropic \( W \) satisfies \( \dim W \le n_0 + \min(n_+, n_-) \).
@@ -454,23 +454,23 @@ Let \( \A \in M_n(F) \) be Hermitian with \( \operatorname{In}(\A) = (n_+, n_-, 
 ::::
 
 ::: {.solution}
-(a) A totally isotropic \( W \) satisfies \( \inner{\A\x}{\x} \ge 0 \) throughout and also \( \inner{\A\x}{\x} \le 0 \) throughout. By @cor-inertia-subspace-characterization (b), the first gives \( \dim W \le n_+ + n_0 \) and the second \( \dim W \le n_- + n_0 \). Hence \( \dim W \le n_0 + \min(n_+, n_-) \).
+(a) A totally isotropic \( W \) satisfies \( \inner{\A\cvec{x}}{\cvec{x}} \ge 0 \) throughout and also \( \inner{\A\cvec{x}}{\cvec{x}} \le 0 \) throughout. By @cor-inertia-subspace-characterization (b), the first gives \( \dim W \le n_+ + n_0 \) and the second \( \dim W \le n_- + n_0 \). Hence \( \dim W \le n_0 + \min(n_+, n_-) \).
 
-(b) Fix an orthonormal eigenbasis \( \q_1, \dots, \q_n \) with \( \A\q_i = \lambda_i\q_i \) and \( \lambda_1 \ge \dots \ge \lambda_n \) (@cor-spectral-complex-matrix, or @cor-spectral-real-matrix when \( F = \nR \)), so that \( \lambda_i > 0 \) for \( i \le n_+ \), \( \lambda_i = 0 \) for \( n_+ < i \le n_+ + n_0 \), and \( \lambda_i < 0 \) for \( i > n_+ + n_0 \). Put \( t = \min(n_+, n_-) \) and, for \( 1 \le j \le t \), let \( j' = n + 1 - j \). Then \( j \le n_+ \) and \( j' \ge n + 1 - n_- > n_+ + n_0 \), so \( \lambda_j > 0 > \lambda_{j'} \) and the indices \( 1, \dots, t,\ 1', \dots, t' \) are \( 2t \) distinct indices, none of them in the zero block. Put
+(b) Fix an orthonormal eigenbasis \( \cvec{q}_1, \dots, \cvec{q}_n \) with \( \A\cvec{q}_i = \lambda_i\cvec{q}_i \) and \( \lambda_1 \ge \dots \ge \lambda_n \) (@cor-spectral-complex-matrix, or @cor-spectral-real-matrix when \( F = \nR \)), so that \( \lambda_i > 0 \) for \( i \le n_+ \), \( \lambda_i = 0 \) for \( n_+ < i \le n_+ + n_0 \), and \( \lambda_i < 0 \) for \( i > n_+ + n_0 \). Put \( t = \min(n_+, n_-) \) and, for \( 1 \le j \le t \), let \( j' = n + 1 - j \). Then \( j \le n_+ \) and \( j' \ge n + 1 - n_- > n_+ + n_0 \), so \( \lambda_j > 0 > \lambda_{j'} \) and the indices \( 1, \dots, t,\ 1', \dots, t' \) are \( 2t \) distinct indices, none of them in the zero block. Put
 \[
-\x_j = \frac{\q_j}{\sqrt{\lambda_j}} + \frac{\q_{j'}}{\sqrt{-\lambda_{j'}}} \qquad (1 \le j \le t),
+\cvec{x}_j = \frac{\cvec{q}_j}{\sqrt{\lambda_j}} + \frac{\cvec{q}_{j'}}{\sqrt{-\lambda_{j'}}} \qquad (1 \le j \le t),
 \]
-and let \( W \) be spanned by \( \x_1, \dots, \x_t \) together with the \( n_0 \) vectors \( \q_i \) with \( \lambda_i = 0 \). These \( t + n_0 \) vectors are independent, since they are non-zero combinations of pairwise disjoint sets of vectors from a basis.
+and let \( W \) be spanned by \( \cvec{x}_1, \dots, \cvec{x}_t \) together with the \( n_0 \) vectors \( \cvec{q}_i \) with \( \lambda_i = 0 \). These \( t + n_0 \) vectors are independent, since they are non-zero combinations of pairwise disjoint sets of vectors from a basis.
 
-For \( \x \in W \) write \( \x = \sum_j c_j\x_j + \z \) with \( \A\z = \0 \). Then \( \A\x = \sum_j c_j\A\x_j \) with \( \A\x_j = \sqrt{\lambda_j}\,\q_j - \sqrt{-\lambda_{j'}}\,\q_{j'} \), and
+For \( \cvec{x} \in W \) write \( \cvec{x} = \sum_j c_j\cvec{x}_j + \cvec{z} \) with \( \A\cvec{z} = \cvec{0} \). Then \( \A\cvec{x} = \sum_j c_j\A\cvec{x}_j \) with \( \A\cvec{x}_j = \sqrt{\lambda_j}\,\cvec{q}_j - \sqrt{-\lambda_{j'}}\,\cvec{q}_{j'} \), and
 \[
-\inner{\A\x}{\x} = \x^{*}\A\x = \sum_{j,k}\conj{c_k}\,c_j\,\x_k^{*}\A\x_j + \sum_j c_j\,\z^{*}\A\x_j .
+\inner{\A\cvec{x}}{\cvec{x}} = \cvec{x}^{*}\A\cvec{x} = \sum_{j,k}\conj{c_k}\,c_j\,\cvec{x}_k^{*}\A\cvec{x}_j + \sum_j c_j\,\cvec{z}^{*}\A\cvec{x}_j .
 \]
-Each \( \z^{*}\A\x_j = 0 \), because \( \z \) lies in the span of eigenvectors orthogonal to \( \q_j \) and \( \q_{j'} \). For \( k \ne j \), \( \x_k^{*}\A\x_j = 0 \), because \( \x_k \) and \( \A\x_j \) are combinations of disjoint sets of orthonormal vectors. And
+Each \( \cvec{z}^{*}\A\cvec{x}_j = 0 \), because \( \cvec{z} \) lies in the span of eigenvectors orthogonal to \( \cvec{q}_j \) and \( \cvec{q}_{j'} \). For \( k \ne j \), \( \cvec{x}_k^{*}\A\cvec{x}_j = 0 \), because \( \cvec{x}_k \) and \( \A\cvec{x}_j \) are combinations of disjoint sets of orthonormal vectors. And
 \[
-\x_j^{*}\A\x_j = \frac{\sqrt{\lambda_j}}{\sqrt{\lambda_j}} - \frac{\sqrt{-\lambda_{j'}}}{\sqrt{-\lambda_{j'}}} = 1 - 1 = 0 .
+\cvec{x}_j^{*}\A\cvec{x}_j = \frac{\sqrt{\lambda_j}}{\sqrt{\lambda_j}} - \frac{\sqrt{-\lambda_{j'}}}{\sqrt{-\lambda_{j'}}} = 1 - 1 = 0 .
 \]
-Hence \( \inner{\A\x}{\x} = 0 \) for every \( \x \in W \), and \( W \) is totally isotropic of dimension \( n_0 + \min(n_+, n_-) \).
+Hence \( \inner{\A\cvec{x}}{\cvec{x}} = 0 \) for every \( \cvec{x} \in W \), and \( W \) is totally isotropic of dimension \( n_0 + \min(n_+, n_-) \).
 
 (c) By (a) and (b) the largest totally isotropic dimension is \( n_0 + \min(n_+, n_-) \), which equals \( n_0 \) exactly when \( \min(n_+, n_-) = 0 \), that is when \( n_- = 0 \) or \( n_+ = 0 \), that is when \( \A \succeq 0 \) or \( -\A \succeq 0 \) (@thm-psd-characterizations).
 :::
@@ -478,11 +478,11 @@ Hence \( \inner{\A\x}{\x} = 0 \) for every \( \x \in W \), and \( W \) is totall
 :::: {#exr-inertia-revisited-c2}
 [C2: The inertia of a Hermitian dilation]
 
-Let \( \A \in M_{m\times n}(F) \) have rank \( r \), and let \( \cH(\A) = \begin{psmallmatrix} \0 & \A \\ \A^{*} & \0\end{psmallmatrix} \in M_{m+n}(F) \) be the Hermitian dilation of @prp-hermitian-dilation.
+Let \( \A \in M_{m\times n}(F) \) have rank \( r \), and let \( \cH(\A) = \begin{psmallmatrix} \O & \A \\ \A^{*} & \O\end{psmallmatrix} \in M_{m+n}(F) \) be the Hermitian dilation of @prp-hermitian-dilation.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \operatorname{In}(\cH(\A)) = (r,\ r,\ m + n - 2r) \).
-2. Deduce a formula for \( \rank\A \) in terms of the inertia of \( \cH(\A) \), and check that it gives \( \rank\0 = 0 \).
+2. Deduce a formula for \( \rank\A \) in terms of the inertia of \( \cH(\A) \), and check that it gives \( \rank\O = 0 \).
 3. Verify (a) for \( \A = \begin{psmallmatrix} 1 & 0 & 2 \\ 0 & 1 & 1\end{psmallmatrix} \).
 :::
 ::::
@@ -490,9 +490,9 @@ Let \( \A \in M_{m\times n}(F) \) have rank \( r \), and let \( \cH(\A) = \begin
 ::: {.solution}
 (a) By @prp-hermitian-dilation the eigenvalue list of \( \cH(\A) \) with multiplicity consists of \( \pm\sigma_i(\A) \) for \( 1 \le i \le p = \min(m,n) \), together with \( m + n - 2p \) zeros. Exactly \( r \) of the \( \sigma_i(\A) \) are non-zero (@thm-compact-svd), so the positive entries are the \( r \) numbers \( \sigma_1, \dots, \sigma_r \) and the negative entries are their negatives, giving \( n_+ = n_- = r \). The rest are zero: \( (m+n) - 2r \) of them. Hence \( \operatorname{In}(\cH(\A)) = (r, r, m+n-2r) \).
 
-(b) \( \rank\A = n_+(\cH(\A)) = \tfrac12\bigl(\rank\cH(\A)\bigr) \), using \( n_+ + n_- = \rank \). For \( \A = \0 \) the dilation is the zero matrix of size \( m+n \), whose inertia is \( (0, 0, m+n) \), so the formula returns \( 0 \).
+(b) \( \rank\A = n_+(\cH(\A)) = \tfrac12\bigl(\rank\cH(\A)\bigr) \), using \( n_+ + n_- = \rank \). For \( \A = \O \) the dilation is the zero matrix of size \( m+n \), whose inertia is \( (0, 0, m+n) \), so the formula returns \( 0 \).
 
-(c) Here \( m = 2 \), \( n = 3 \) and \( \rank\A = 2 \), since the first two columns are \( \e_1, \e_2 \). Also
+(c) Here \( m = 2 \), \( n = 3 \) and \( \rank\A = 2 \), since the first two columns are \( \cvec{e}_1, \cvec{e}_2 \). Also
 \[
 \A\A\tp = \begin{pmatrix} 5 & 2 \\ 2 & 2\end{pmatrix},
 \]
@@ -514,7 +514,7 @@ Let \( \M \in M_n(F) \) be Hermitian and suppose that every leading principal su
 ::::
 
 ::: {.solution}
-(a) Write \( \M_k = \begin{psmallmatrix} \M_{k-1} & \b \\ \b^{*} & c\end{psmallmatrix} \). Since \( \M_{k-1} \) is invertible, \( \M_k/\M_{k-1} \) is defined and is a \( 1\times1 \) matrix, and @thm-schur-determinant (a) gives \( d_k = \det\M_k = \det\M_{k-1}\cdot(\M_k/\M_{k-1}) = d_{k-1}(\M_k/\M_{k-1}) \). As \( d_{k-1} \ne 0 \), dividing gives \( \M_k/\M_{k-1} = d_k/d_{k-1} \).
+(a) Write \( \M_k = \begin{psmallmatrix} \M_{k-1} & \cvec{b} \\ \cvec{b}^{*} & c\end{psmallmatrix} \). Since \( \M_{k-1} \) is invertible, \( \M_k/\M_{k-1} \) is defined and is a \( 1\times1 \) matrix, and @thm-schur-determinant (a) gives \( d_k = \det\M_k = \det\M_{k-1}\cdot(\M_k/\M_{k-1}) = d_{k-1}(\M_k/\M_{k-1}) \). As \( d_{k-1} \ne 0 \), dividing gives \( \M_k/\M_{k-1} = d_k/d_{k-1} \).
 
 (b) Induct on \( k \). For \( k = 1 \), \( \M_1 = (d_1) \) is a non-zero real scalar (real because \( \M \) is Hermitian), and \( \operatorname{In}(\M_1) \) is \( (1,0,0) \) or \( (0,1,0) \) according to the sign of \( d_1/d_0 = d_1 \). For the step, \( \M_{k-1} \) is invertible, so @thm-haynsworth applies to \( \M_k \) with \( \A = \M_{k-1} \):
 \[
