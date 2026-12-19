@@ -33,10 +33,10 @@ In words: we run over **every** matrix \( \X \) of the right shape whose Frobeni
 **Examples.**
 
 1. **\( m = n = 1 \).** Then \( \X = (x) \) with \( \lvert x\rvert = 1 \), and \( \lvert ax - xb\rvert = \lvert a - b\rvert \). So \( \operatorname{sep}_F(a, b) = \lvert a - b\rvert \), the one-dimensional picture above.
-2. **Equal matrices.** For square \( \A \), \( \operatorname{sep}_F(\A, \A) = 0 \): the matrix \( \X = \I_m/\sqrt{m} \) has \( \norm{\X}_F = 1 \) and \( \A\X - \X\A = \0 \). This degenerate case matters because it is the extreme of a shared eigenvalue, and the first property below says that any shared eigenvalue forces the separation to \( 0 \).
+2. **Equal matrices.** For square \( \A \), \( \operatorname{sep}_F(\A, \A) = 0 \): the matrix \( \X = \I_m/\sqrt{m} \) has \( \norm{\X}_F = 1 \) and \( \A\X - \X\A = \O \). This degenerate case matters because it is the extreme of a shared eigenvalue, and the first property below says that any shared eigenvalue forces the separation to \( 0 \).
 3. **Diagonal matrices.** If \( \A = \diag(\lambda_1, \dots, \lambda_m) \) and \( \B = \diag(\mu_1, \dots, \mu_n) \), then \( (\A\X - \X\B)_{ij} = (\lambda_i - \mu_j)x_{ij} \), so \( \cS \) multiplies each entry by its own factor. The smallest stretch is the smallest factor in modulus, and \( \operatorname{sep}_F(\A, \B) = \min_{i,j}\lvert\lambda_i - \mu_j\rvert \). The proof of @thm-sep-normal below writes this out.
 
-**Non-example by minimal change.** Drop the normalization and take \( \min\{\norm{\A\X - \X\B}_F : \X \ne \0\} \) instead. The set of values is still non-empty and bounded below, but its infimum is \( 0 \) for every pair, and when the spectra are disjoint it is never attained: replacing \( \X \) by \( t\X \) multiplies the value by \( t \), and \( t \) can be as small as we like, while the value \( 0 \) is taken at some \( \X \ne \0 \) exactly when the two spectra meet (@thm-sylvester-equation), as they do in the second example above, where \( \A = \B \) and \( \X = \I_m \). It is exactly the clause \( \norm{\X}_F = 1 \) that fails, and it is what turns a meaningless infimum into a measurement of the operator.
+**Non-example by minimal change.** Drop the normalization and take \( \min\{\norm{\A\X - \X\B}_F : \X \ne \O\} \) instead. The set of values is still non-empty and bounded below, but its infimum is \( 0 \) for every pair, and when the spectra are disjoint it is never attained: replacing \( \X \) by \( t\X \) multiplies the value by \( t \), and \( t \) can be as small as we like, while the value \( 0 \) is taken at some \( \X \ne \O \) exactly when the two spectra meet (@thm-sylvester-equation), as they do in the second example above, where \( \A = \B \) and \( \X = \I_m \). It is exactly the clause \( \norm{\X}_F = 1 \) that fails, and it is what turns a meaningless infimum into a measurement of the operator.
 
 **Why the Frobenius norm.** Vectorization lists the entries of \( \X \) in one column, so \( \norm{\vecop\X}_2 = \norm{\X}_F \): \( \vecop \) is an isometry from \( (M_{m \times n}(\nC), \norm{\cdot}_F) \) to \( (\nC^{mn}, \norm{\cdot}_2) \). That turns \( \operatorname{sep}_F \) into a question about the ordinary matrix \( \K \), which the singular value decomposition answers. With \( \norm{\cdot}_2 \) on both sides the minimum is also a sensible quantity, but it has no such formula, and we will not need it: the spectral-norm results below go through a different argument.
 
@@ -59,7 +59,7 @@ Let \( \A \in M_m(\nC) \), \( \B \in M_n(\nC) \), and \( \K = \I_n \otimes \A - 
    \[
    \norm{\X}_F \le \frac{\norm{\C}_F}{\operatorname{sep}_F(\A, \B)} ,
    \]
-   and equality holds for some \( \C \ne \0 \).
+   and equality holds for some \( \C \ne \O \).
 5. For unitary \( \U \in \Unit(m) \) and \( \V \in \Unit(n) \), \( \operatorname{sep}_F(\U^{*}\A\U, \V^{*}\B\V) = \operatorname{sep}_F(\A, \B) \).
 6. If \( n = 1 \) and \( \B = (\mu) \), then \( \operatorname{sep}_F(\A, \B) = \sigma_m(\A - \mu\I_m) \), the smallest singular value of \( \A - \mu\I_m \).
 :::
@@ -70,21 +70,21 @@ Part (a) is the isometry \( \vecop \) plus the fact that the smallest stretch of
 :::
 
 ::: {.proof}
-(a) Let \( \X \in M_{m \times n}(\nC) \) and \( \x = \vecop\X \). The entries of \( \x \) are those of \( \X \), so \( \norm{\x}_2 = \norm{\X}_F \), and likewise \( \norm{\A\X - \X\B}_F = \norm{\K\x}_2 \) by @eq-sylvester-kronecker. Since \( \vecop \) is a bijection from \( M_{m \times n}(\nC) \) onto \( \nC^{mn} \) (@def-vec-operator), the set whose minimum defines \( \operatorname{sep}_F(\A, \B) \) equals \( \{\norm{\K\x}_2 : \norm{\x}_2 = 1\} \). By @lem-stretch-in-singular-coordinates (b) with \( k \) equal to the size \( mn \) of \( \K \), the head subspace is all of \( \nC^{mn} \), and the minimum of \( \norm{\K\x}/\norm{\x} \) over \( \x \ne \0 \) exists and equals \( \sigma_{mn}(\K) \). Restricting to unit vectors changes nothing, since the quotient is unchanged when \( \x \) is scaled.
+(a) Let \( \X \in M_{m \times n}(\nC) \) and \( \cvec{x} = \vecop\X \). The entries of \( \cvec{x} \) are those of \( \X \), so \( \norm{\cvec{x}}_2 = \norm{\X}_F \), and likewise \( \norm{\A\X - \X\B}_F = \norm{\K\cvec{x}}_2 \) by @eq-sylvester-kronecker. Since \( \vecop \) is a bijection from \( M_{m \times n}(\nC) \) onto \( \nC^{mn} \) (@def-vec-operator), the set whose minimum defines \( \operatorname{sep}_F(\A, \B) \) equals \( \{\norm{\K\cvec{x}}_2 : \norm{\cvec{x}}_2 = 1\} \). By @lem-stretch-in-singular-coordinates (b) with \( k \) equal to the size \( mn \) of \( \K \), the head subspace is all of \( \nC^{mn} \), and the minimum of \( \norm{\K\cvec{x}}/\norm{\cvec{x}} \) over \( \cvec{x} \ne \cvec{0} \) exists and equals \( \sigma_{mn}(\K) \). Restricting to unit vectors changes nothing, since the quotient is unchanged when \( \cvec{x} \) is scaled.
 
 (b) By @thm-svd, the number of non-zero singular values of \( \K \) is \( \rank\K \). Since \( \sigma_{mn}(\K) \) is the smallest, it is non-zero exactly when all \( mn \) of them are, that is, when \( \rank\K = mn \), which says that \( \K \) is invertible (@thm-invertible-tfae-det (d)). By @eq-sylvester-kronecker, \( \K \) is invertible exactly when \( \cS \) is, and by @thm-sylvester-equation ((a) \( \eqv \) (b)) that happens exactly when \( \spec(\A) \cap \spec(\B) = \emptyset \). Combining with (a) proves (b).
 
-(c) Fix \( i, j \). Choose an eigenvector \( \x \) of \( \A \) for \( \lambda_i \), and, by @prp-left-eigenvectors-transpose (b), a left eigenvector \( \y \) of \( \B \) for \( \mu_j \), so that \( \y\tp\B = \mu_j\y\tp \) (@def-left-eigenvector). Scale both to length \( 1 \), and put \( \X = \x\y\tp \). Its \( (p, q) \) entry is \( x_py_q \), so
+(c) Fix \( i, j \). Choose an eigenvector \( \cvec{x} \) of \( \A \) for \( \lambda_i \), and, by @prp-left-eigenvectors-transpose (b), a left eigenvector \( \cvec{y} \) of \( \B \) for \( \mu_j \), so that \( \cvec{y}\tp\B = \mu_j\cvec{y}\tp \) (@def-left-eigenvector). Scale both to length \( 1 \), and put \( \X = \cvec{x}\cvec{y}\tp \). Its \( (p, q) \) entry is \( x_py_q \), so
 \[
-\norm{\X}_F^2 = \sum_{p,q}\lvert x_p\rvert^2\lvert y_q\rvert^2 = \norm{\x}^2\norm{\y}^2 = 1 .
+\norm{\X}_F^2 = \sum_{p,q}\lvert x_p\rvert^2\lvert y_q\rvert^2 = \norm{\cvec{x}}^2\norm{\cvec{y}}^2 = 1 .
 \]
-By associativity, \( \A\X - \X\B = (\A\x)\y\tp - \x(\y\tp\B) = (\lambda_i - \mu_j)\X \). Hence \( \operatorname{sep}_F(\A, \B) \le \norm{(\lambda_i - \mu_j)\X}_F = \lvert\lambda_i - \mu_j\rvert \). This holds for every pair \( (i, j) \), so it holds for the minimum.
+By associativity, \( \A\X - \X\B = (\A\cvec{x})\cvec{y}\tp - \cvec{x}(\cvec{y}\tp\B) = (\lambda_i - \mu_j)\X \). Hence \( \operatorname{sep}_F(\A, \B) \le \norm{(\lambda_i - \mu_j)\X}_F = \lvert\lambda_i - \mu_j\rvert \). This holds for every pair \( (i, j) \), so it holds for the minimum.
 
-(d) By @thm-sylvester-equation the solution \( \X \) exists and is unique. If \( \X = \0 \) there is nothing to prove. Otherwise \( \X/\norm{\X}_F \) has Frobenius norm \( 1 \), so by @def-sep
+(d) By @thm-sylvester-equation the solution \( \X \) exists and is unique. If \( \X = \O \) there is nothing to prove. Otherwise \( \X/\norm{\X}_F \) has Frobenius norm \( 1 \), so by @def-sep
 \[
 \operatorname{sep}_F(\A, \B) \le \frac{\norm{\A\X - \X\B}_F}{\norm{\X}_F} = \frac{\norm{\C}_F}{\norm{\X}_F} ,
 \]
-and \( \operatorname{sep}_F(\A, \B) > 0 \) by (b), so we may rearrange. For equality, take \( \X_0 \) with \( \norm{\X_0}_F = 1 \) attaining the minimum, which exists by (a), and put \( \C = \A\X_0 - \X_0\B \). Then \( \C \ne \0 \), because \( \norm{\C}_F = \operatorname{sep}_F(\A, \B) > 0 \), and the unique solution is \( \X_0 \), for which the two sides are both \( 1 \).
+and \( \operatorname{sep}_F(\A, \B) > 0 \) by (b), so we may rearrange. For equality, take \( \X_0 \) with \( \norm{\X_0}_F = 1 \) attaining the minimum, which exists by (a), and put \( \C = \A\X_0 - \X_0\B \). Then \( \C \ne \O \), because \( \norm{\C}_F = \operatorname{sep}_F(\A, \B) > 0 \), and the unique solution is \( \X_0 \), for which the two sides are both \( 1 \).
 
 (e) Put \( \A' = \U^{*}\A\U \) and \( \B' = \V^{*}\B\V \). For every \( \X \),
 \[
@@ -102,7 +102,7 @@ Part (f) of @prp-sep-properties was read off the Kronecker matrix. Prove it inst
 :::
 
 ::: {.solution}
-Here \( n = 1 \), so \( \X = \x \) is a column in \( \nC^m \) with \( \norm{\x}_F = \norm{\x} \), and \( \A\x - \x\mu = (\A - \mu\I_m)\x \). So \( \operatorname{sep}_F(\A, \B) = \min_{\norm{\x} = 1}\norm{(\A - \mu\I_m)\x} \), which is \( \sigma_m(\A - \mu\I_m) \) by @lem-stretch-in-singular-coordinates (b) with \( k = m \).
+Here \( n = 1 \), so \( \X = \cvec{x} \) is a column in \( \nC^m \) with \( \norm{\cvec{x}}_F = \norm{\cvec{x}} \), and \( \A\cvec{x} - \cvec{x}\mu = (\A - \mu\I_m)\cvec{x} \). So \( \operatorname{sep}_F(\A, \B) = \min_{\norm{\cvec{x}} = 1}\norm{(\A - \mu\I_m)\cvec{x}} \), which is \( \sigma_m(\A - \mu\I_m) \) by @lem-stretch-in-singular-coordinates (b) with \( k = m \).
 :::
 
 ## Normal pairs: the separation is the gap
@@ -163,7 +163,7 @@ Since \( \K \) is real, \( \K^{*} = \K\tp \), so the singular values of \( \K \)
 \[
 \begin{aligned}
 \K\tp\K &= \begin{pmatrix} \A & \I_2 \\ -\I_2 & \A \end{pmatrix}\begin{pmatrix} \A & -\I_2 \\ \I_2 & \A \end{pmatrix} \\
-&= \begin{pmatrix} \A^2 + \I_2 & \0 \\ \0 & \A^2 + \I_2 \end{pmatrix} .
+&= \begin{pmatrix} \A^2 + \I_2 & \O \\ \O & \A^2 + \I_2 \end{pmatrix} .
 \end{aligned}
 \]
 The eigenvalues of \( \A^2 + \I_2 \) are \( 1^2 + 1 = 2 \) and \( 3^2 + 1 = 10 \) (@thm-spectral-mapping), so the singular values of \( \K \) are \( \sqrt{10}, \sqrt{10}, \sqrt2, \sqrt2 \). The smallest is \( \sqrt2 \), in agreement with @prp-sep-properties (a).
@@ -180,7 +180,7 @@ For a real number \( t \ge 0 \), let
 \[
 \A = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}, \qquad \B = (0) .
 \]
-Compute \( \operatorname{sep}_F(\A, \B) \) and compare it with the distance between the spectra. Then, for \( t = 99/10 \), solve \( \A\X - \X\B = \C \) with \( \C = \e_2 \) and compare the size of the solution with the guess \( \norm{\C}_F/\min\lvert\lambda_i - \mu_j\rvert \).
+Compute \( \operatorname{sep}_F(\A, \B) \) and compare it with the distance between the spectra. Then, for \( t = 99/10 \), solve \( \A\X - \X\B = \C \) with \( \C = \cvec{e}_2 \) and compare the size of the solution with the guess \( \norm{\C}_F/\min\lvert\lambda_i - \mu_j\rvert \).
 :::
 
 ::: {.solution}
@@ -202,7 +202,7 @@ For \( t = 99/10 \) we have \( t^2 + 4 = 10201/100 \), whose square root is \( 1
 \[
 \operatorname{sep}_F(\A, \B) = \frac{1}{2}\Bigl(\frac{101}{10} - \frac{99}{10}\Bigr) = \frac{1}{10} .
 \]
-The equation is \( \A\x = \e_2 \) for the column \( \x = \X \), so \( \x = \A^{-1}\e_2 = (-t, 1) \), since \( \A^{-1} = \begin{psmallmatrix} 1 & -t \\ 0 & 1 \end{psmallmatrix} \). Its length is \( \sqrt{t^2 + 1} = \sqrt{9901}/10 \approx 9.95 \). The guess from the eigenvalues was \( \norm{\C}_F/1 = 1 \), wrong by a factor of almost \( 10 \). The true bound \( \norm{\C}_F/\operatorname{sep}_F(\A, \B) = 10 \) from @prp-sep-properties (d) is almost attained, and it is attained when \( \C \) is a unit left singular vector of \( \A \) for \( \sigma_2 \).
+The equation is \( \A\cvec{x} = \cvec{e}_2 \) for the column \( \cvec{x} = \X \), so \( \cvec{x} = \A^{-1}\cvec{e}_2 = (-t, 1) \), since \( \A^{-1} = \begin{psmallmatrix} 1 & -t \\ 0 & 1 \end{psmallmatrix} \). Its length is \( \sqrt{t^2 + 1} = \sqrt{9901}/10 \approx 9.95 \). The guess from the eigenvalues was \( \norm{\C}_F/1 = 1 \), wrong by a factor of almost \( 10 \). The true bound \( \norm{\C}_F/\operatorname{sep}_F(\A, \B) = 10 \) from @prp-sep-properties (d) is almost attained, and it is attained when \( \C \) is a unit left singular vector of \( \A \) for \( \sigma_2 \).
 :::
 
 The example has a second reading. The eigenvalue \( 1 \) of \( \A \) is far from \( 0 \), yet a perturbation of \( \A \) of size \( \operatorname{sep}_F(\A, \B) = 1/10 \) in the spectral norm makes \( 0 \) an eigenvalue, because that is how far \( \A \) is from the singular matrices (@cor-distance-to-singular). Exercise C1 below shows that, for every pair, no perturbation of spectral norm less than \( \operatorname{sep}_F(\A, \B) \) can create a common eigenvalue, and that when \( \B \) is \( 1 \times 1 \) one of exactly that size can. For a non-normal pair, the distance between the spectra measures the wrong thing, and the separation measures the right one.
@@ -225,30 +225,30 @@ Then for every \( \C \in M_{m \times n}(\nC) \) the equation \( \A\X - \X\B = \C
 :::
 
 ::: {.idea}
-The **singular-pair trick.** A single pair of vectors sees the whole spectral norm of \( \X \): by the singular value decomposition there are unit vectors \( \u, \v \) with \( \X\v = s\u \) and \( \X^{*}\u = s\v \), where \( s = \norm{\X}_2 \). Sandwich the equation between them. The left side becomes \( \u^{*}\A\X\v - \u^{*}\X\B\v = s(\u^{*}\A\u - \v^{*}\B\v) \), a real number at least \( s(\alpha - \beta) \) because of the two one-sided hypotheses. The right side becomes \( \u^{*}\C\v \), which is at most \( \norm{\C}_2 \) in modulus. The one-sided hypotheses are used exactly once, to make both quadratic forms pull in the same direction.
+The **singular-pair trick.** A single pair of vectors sees the whole spectral norm of \( \X \): by the singular value decomposition there are unit vectors \( \cvec{u}, \cvec{v} \) with \( \X\cvec{v} = s\cvec{u} \) and \( \X^{*}\cvec{u} = s\cvec{v} \), where \( s = \norm{\X}_2 \). Sandwich the equation between them. The left side becomes \( \cvec{u}^{*}\A\X\cvec{v} - \cvec{u}^{*}\X\B\cvec{v} = s(\cvec{u}^{*}\A\cvec{u} - \cvec{v}^{*}\B\cvec{v}) \), a real number at least \( s(\alpha - \beta) \) because of the two one-sided hypotheses. The right side becomes \( \cvec{u}^{*}\C\cvec{v} \), which is at most \( \norm{\C}_2 \) in modulus. The one-sided hypotheses are used exactly once, to make both quadratic forms pull in the same direction.
 :::
 
 ::: {.proof}
-**Existence and uniqueness.** Let \( \lambda \in \spec(\A) \) with unit eigenvector \( \x \). Then \( \lambda = \inner{\A\x}{\x} \ge \alpha \), because \( \inner{(\A - \alpha\I_m)\x}{\x} \ge 0 \) by @def-positive-semidefinite and @def-loewner-order. Likewise every \( \mu \in \spec(\B) \) satisfies \( \mu \le \beta < \alpha \). So \( \spec(\A) \cap \spec(\B) = \emptyset \), and @thm-sylvester-equation gives exactly one solution \( \X \).
+**Existence and uniqueness.** Let \( \lambda \in \spec(\A) \) with unit eigenvector \( \cvec{x} \). Then \( \lambda = \inner{\A\cvec{x}}{\cvec{x}} \ge \alpha \), because \( \inner{(\A - \alpha\I_m)\cvec{x}}{\cvec{x}} \ge 0 \) by @def-positive-semidefinite and @def-loewner-order. Likewise every \( \mu \in \spec(\B) \) satisfies \( \mu \le \beta < \alpha \). So \( \spec(\A) \cap \spec(\B) = \emptyset \), and @thm-sylvester-equation gives exactly one solution \( \X \).
 
-**The spectral norm.** Put \( s = \norm{\X}_2 \), which equals \( \sigma_1(\X) \) by @thm-operator-norm-formulas (c). If \( s = 0 \) there is nothing to prove. Otherwise \( \X \) has rank at least \( 1 \), and @thm-svd with @eq-singular-vector-pairing (for \( i = 1 \)) gives unit vectors \( \u \in \nC^m \) and \( \v \in \nC^n \) with
+**The spectral norm.** Put \( s = \norm{\X}_2 \), which equals \( \sigma_1(\X) \) by @thm-operator-norm-formulas (c). If \( s = 0 \) there is nothing to prove. Otherwise \( \X \) has rank at least \( 1 \), and @thm-svd with @eq-singular-vector-pairing (for \( i = 1 \)) gives unit vectors \( \cvec{u} \in \nC^m \) and \( \cvec{v} \in \nC^n \) with
 \[
-\X\v = s\u, \qquad \X^{*}\u = s\v .
+\X\cvec{v} = s\cvec{u}, \qquad \X^{*}\cvec{u} = s\cvec{v} .
 \]{#eq-singular-pair}
-Taking adjoints in the second, \( \u^{*}\X = s\v^{*} \). Multiply \( \A\X - \X\B = \C \) by \( \u^{*} \) on the left and \( \v \) on the right:
+Taking adjoints in the second, \( \cvec{u}^{*}\X = s\cvec{v}^{*} \). Multiply \( \A\X - \X\B = \C \) by \( \cvec{u}^{*} \) on the left and \( \cvec{v} \) on the right:
 \[
 \begin{aligned}
-\u^{*}\C\v &= \u^{*}\A(\X\v) - (\u^{*}\X)\B\v \\
-&= s\,\u^{*}\A\u - s\,\v^{*}\B\v .
+\cvec{u}^{*}\C\cvec{v} &= \cvec{u}^{*}\A(\X\cvec{v}) - (\cvec{u}^{*}\X)\B\cvec{v} \\
+&= s\,\cvec{u}^{*}\A\cvec{u} - s\,\cvec{v}^{*}\B\cvec{v} .
 \end{aligned}
 \]
-Since \( \A - \alpha\I_m \succeq 0 \) and \( \u \) is a unit vector, \( \u^{*}\A\u - \alpha = \inner{(\A - \alpha\I_m)\u}{\u} \ge 0 \). Since \( \beta\I_n - \B \succeq 0 \), likewise \( \v^{*}\B\v \le \beta \). Hence \( \u^{*}\C\v \) is real and
+Since \( \A - \alpha\I_m \succeq 0 \) and \( \cvec{u} \) is a unit vector, \( \cvec{u}^{*}\A\cvec{u} - \alpha = \inner{(\A - \alpha\I_m)\cvec{u}}{\cvec{u}} \ge 0 \). Since \( \beta\I_n - \B \succeq 0 \), likewise \( \cvec{v}^{*}\B\cvec{v} \le \beta \). Hence \( \cvec{u}^{*}\C\cvec{v} \) is real and
 \[
-\u^{*}\C\v \ge s(\alpha - \beta) .
+\cvec{u}^{*}\C\cvec{v} \ge s(\alpha - \beta) .
 \]
 On the other hand, by the Cauchy–Schwarz inequality (@thm-cauchy-schwarz) and @thm-operator-norm-properties (a),
 \[
-\lvert\u^{*}\C\v\rvert \le \norm{\u}\,\norm{\C\v} \le \norm{\C}_2 .
+\lvert\cvec{u}^{*}\C\cvec{v}\rvert \le \norm{\cvec{u}}\,\norm{\C\cvec{v}} \le \norm{\C}_2 .
 \]
 Combining, \( s(\alpha - \beta) \le \norm{\C}_2 \), and dividing by \( \alpha - \beta > 0 \) gives the first bound.
 
@@ -291,13 +291,13 @@ Let \( \S = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \), \( \T = (1) \) and 
 ::: {.solution}
 The eigenvalues of \( \S \) are \( 1 \) and \( 3 \) (as for \( \A \) in @exm-sep-normal-pair), so \( \S \succeq 1\cdot\I_2 \) by @lem-extreme-eigenvalues-quadratic-form, and \( \T \succeq 1 \). The corollary applies with \( \alpha = \beta = 1 \) and predicts \( \norm{\X}_2 \le \norm{\C}_2/2 \).
 
-Here \( \X = \x \) is a column and the equation is \( (\S + \I_2)\x = \C \), with
+Here \( \X = \cvec{x} \) is a column and the equation is \( (\S + \I_2)\cvec{x} = \C \), with
 \[
 \S + \I_2 = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}, \qquad (\S + \I_2)^{-1} = \frac{1}{8}\begin{pmatrix} 3 & -1 \\ -1 & 3 \end{pmatrix} .
 \]
-So \( \x = \tfrac18(12 + 4, -4 - 12) = (2, -2) \). For a column, the spectral and Frobenius norms are both the Euclidean length, so \( \norm{\X}_2 = 2\sqrt2 \), while \( \norm{\C}_2/2 = 4\sqrt2/2 = 2\sqrt2 \). The bound is an equality.
+So \( \cvec{x} = \tfrac18(12 + 4, -4 - 12) = (2, -2) \). For a column, the spectral and Frobenius norms are both the Euclidean length, so \( \norm{\X}_2 = 2\sqrt2 \), while \( \norm{\C}_2/2 = 4\sqrt2/2 = 2\sqrt2 \). The bound is an equality.
 
-The reason is visible: \( \C \) is an eigenvector of \( \S \) for its smallest eigenvalue \( 1 \), so \( (\S + \I_2)\C = 2\C \), and the solution is \( \x = \C/2 \), of norm exactly \( \norm{\C}_2/(\alpha + \beta) \). The data sits where both one-sided hypotheses are tight.
+The reason is visible: \( \C \) is an eigenvector of \( \S \) for its smallest eigenvalue \( 1 \), so \( (\S + \I_2)\C = 2\C \), and the solution is \( \cvec{x} = \C/2 \), of norm exactly \( \norm{\C}_2/(\alpha + \beta) \). The data sits where both one-sided hypotheses are tight.
 :::
 
 ## Exercises
@@ -323,9 +323,9 @@ The reason is visible: \( \C \) is an eigenvector of \( \S \) for its smallest e
 
 (c) True. For every \( \X \), \( (\A + c\I_m)\X - \X(\B + c\I_n) = \A\X + c\X - \X\B - c\X = \A\X - \X\B \), so the two minima are taken over the same set of values.
 
-(d) If \( \spec(\A) \cap \spec(\B) = \emptyset \), the unique solution satisfies \( \norm{\X}_F \le \norm{\C}_F/\operatorname{sep}_F(\A, \B) \), and equality holds for some \( \C \ne \0 \) (@prp-sep-properties (d)).
+(d) If \( \spec(\A) \cap \spec(\B) = \emptyset \), the unique solution satisfies \( \norm{\X}_F \le \norm{\C}_F/\operatorname{sep}_F(\A, \B) \), and equality holds for some \( \C \ne \O \) (@prp-sep-properties (d)).
 
-(e) By \( \u^{*} \) on the left and \( \v \) on the right, where \( \u, \v \) are unit vectors with \( \X\v = s\u \) and \( \X^{*}\u = s\v \), \( s = \norm{\X}_2 \). The hypotheses give \( \u^{*}\A\u \ge \alpha \) and \( \v^{*}\B\v \le \beta \), which make \( \u^{*}\C\v = s(\u^{*}\A\u - \v^{*}\B\v) \) at least \( s(\alpha - \beta) \).
+(e) By \( \cvec{u}^{*} \) on the left and \( \cvec{v} \) on the right, where \( \cvec{u}, \cvec{v} \) are unit vectors with \( \X\cvec{v} = s\cvec{u} \) and \( \X^{*}\cvec{u} = s\cvec{v} \), \( s = \norm{\X}_2 \). The hypotheses give \( \cvec{u}^{*}\A\cvec{u} \ge \alpha \) and \( \cvec{v}^{*}\B\cvec{v} \le \beta \), which make \( \cvec{u}^{*}\C\cvec{v} = s(\cvec{u}^{*}\A\cvec{u} - \cvec{v}^{*}\B\cvec{v}) \) at least \( s(\alpha - \beta) \).
 :::
 
 ### B. Practice
@@ -346,14 +346,14 @@ Let
 ::::
 
 ::: {.solution}
-(a) \( p_{\S}(x) = (x - 3)^2 - 1 = (x - 2)(x - 4) \), so \( \lambda_2(\S) = 2 \), and \( \lambda_2(\T) = 1 \). By @lem-extreme-eigenvalues-quadratic-form, \( \inner{\S\x}{\x} \ge 2 \) for unit \( \x \), with equality at an eigenvector, so \( \alpha = 2 \) is the largest constant with \( \S \succeq \alpha\I_2 \); likewise \( \beta = 1 \). The corollary gives \( \norm{\X}_2 \le \norm{\C}_2/3 \).
+(a) \( p_{\S}(x) = (x - 3)^2 - 1 = (x - 2)(x - 4) \), so \( \lambda_2(\S) = 2 \), and \( \lambda_2(\T) = 1 \). By @lem-extreme-eigenvalues-quadratic-form, \( \inner{\S\cvec{x}}{\cvec{x}} \ge 2 \) for unit \( \cvec{x} \), with equality at an eigenvector, so \( \alpha = 2 \) is the largest constant with \( \S \succeq \alpha\I_2 \); likewise \( \beta = 1 \). The corollary gives \( \norm{\X}_2 \le \norm{\C}_2/3 \).
 
-(b) Since \( \T \) is diagonal, column \( j \) of \( \X\T \) is \( t_{jj} \) times column \( j \) of \( \X \). So column \( j \) of the equation is \( (\S + t_{jj}\I_2)\x_j = \c_j \). For \( j = 1 \): \( \begin{psmallmatrix} 4 & 1 \\ 1 & 4 \end{psmallmatrix}\x_1 = (3, -3) \), and \( \x_1 = (1, -1) \) works, since \( 4 - 1 = 3 \) and \( 1 - 4 = -3 \). For \( j = 2 \): \( \begin{psmallmatrix} 5 & 1 \\ 1 & 5 \end{psmallmatrix}\x_2 = (4, -4) \), and \( \x_2 = (1, -1) \) works. The solution is unique by @cor-positive-sylvester, so
+(b) Since \( \T \) is diagonal, column \( j \) of \( \X\T \) is \( t_{jj} \) times column \( j \) of \( \X \). So column \( j \) of the equation is \( (\S + t_{jj}\I_2)\cvec{x}_j = \cvec{c}_j \). For \( j = 1 \): \( \begin{psmallmatrix} 4 & 1 \\ 1 & 4 \end{psmallmatrix}\cvec{x}_1 = (3, -3) \), and \( \cvec{x}_1 = (1, -1) \) works, since \( 4 - 1 = 3 \) and \( 1 - 4 = -3 \). For \( j = 2 \): \( \begin{psmallmatrix} 5 & 1 \\ 1 & 5 \end{psmallmatrix}\cvec{x}_2 = (4, -4) \), and \( \cvec{x}_2 = (1, -1) \) works. The solution is unique by @cor-positive-sylvester, so
 \[
 \X = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix} .
 \]
 
-(c) Both matrices have rank one: \( \X = \a\b\tp \) with \( \a = (1, -1) \), \( \b = (1, 1) \), and \( \C = \a\c\tp \) with \( \c = (3, 4) \). For a rank-one matrix \( \a\b\tp \), the spectral norm equals the Frobenius norm (@prp-spectral-vs-frobenius), which is \( \norm{\a}\,\norm{\b} \) by the computation in @prp-sep-properties (c). So \( \norm{\X}_2 = \sqrt2\cdot\sqrt2 = 2 \) and \( \norm{\C}_2 = \sqrt2\cdot 5 = 5\sqrt2 \). The bound reads \( 2 \le 5\sqrt2/3 \approx 2.357 \), which holds. It is not attained. Each column of \( \C \) lies along the eigenvector \( (1, -1) \) of \( \S \) for \( \alpha = 2 \), but the second column is paired with \( t_{22} = 2 \) rather than \( \beta = 1 \), so the second column of \( \X \) is \( \c_2/4 \), not \( \c_2/3 \).
+(c) Both matrices have rank one: \( \X = \cvec{a}\cvec{b}\tp \) with \( \cvec{a} = (1, -1) \), \( \cvec{b} = (1, 1) \), and \( \C = \cvec{a}\cvec{c}\tp \) with \( \cvec{c} = (3, 4) \). For a rank-one matrix \( \cvec{a}\cvec{b}\tp \), the spectral norm equals the Frobenius norm (@prp-spectral-vs-frobenius), which is \( \norm{\cvec{a}}\,\norm{\cvec{b}} \) by the computation in @prp-sep-properties (c). So \( \norm{\X}_2 = \sqrt2\cdot\sqrt2 = 2 \) and \( \norm{\C}_2 = \sqrt2\cdot 5 = 5\sqrt2 \). The bound reads \( 2 \le 5\sqrt2/3 \approx 2.357 \), which holds. It is not attained. Each column of \( \C \) lies along the eigenvector \( (1, -1) \) of \( \S \) for \( \alpha = 2 \), but the second column is paired with \( t_{22} = 2 \) rather than \( \beta = 1 \), so the second column of \( \X \) is \( \cvec{c}_2/4 \), not \( \cvec{c}_2/3 \).
 :::
 
 :::: {#exr-sylvester-bounds-b2}
@@ -414,9 +414,9 @@ Let \( \A \in M_m(\nC) \), \( \B \in M_n(\nC) \), \( \E \in M_m(\nC) \) and \( \
 ::::
 
 ::: {.solution}
-(a) Let \( \x_1, \dots, \x_n \) be the columns of \( \X \). The columns of \( \E\X \) are \( \E\x_q \), so by @thm-operator-norm-properties (a)
+(a) Let \( \cvec{x}_1, \dots, \cvec{x}_n \) be the columns of \( \X \). The columns of \( \E\X \) are \( \E\cvec{x}_q \), so by @thm-operator-norm-properties (a)
 \[
-\norm{\E\X}_F^2 = \sum_{q}\norm{\E\x_q}^2 \le \norm{\E}_2^2\sum_q\norm{\x_q}^2 = \norm{\E}_2^2\norm{\X}_F^2 .
+\norm{\E\X}_F^2 = \sum_{q}\norm{\E\cvec{x}_q}^2 \le \norm{\E}_2^2\sum_q\norm{\cvec{x}_q}^2 = \norm{\E}_2^2\norm{\X}_F^2 .
 \]
 For the second, \( \norm{\X\F}_F = \norm{(\X\F)^{*}}_F = \norm{\F^{*}\X^{*}}_F \), since conjugate transposition does not change the moduli of the entries. By the first part this is at most \( \norm{\F^{*}}_2\norm{\X^{*}}_F = \norm{\F^{*}}_2\norm{\X}_F \). Finally \( \norm{\F^{*}}_2 = \norm{\F}_2 \): if \( \F = \U\vSigma\V^{*} \) is a singular value decomposition, then \( \F^{*} = \V\vSigma\tp\U^{*} \) is one for \( \F^{*} \), with the same diagonal, so \( \sigma_1(\F^{*}) = \sigma_1(\F) \) by @thm-singular-values-unique and @thm-operator-norm-formulas (c).
 
@@ -429,9 +429,9 @@ For the second, \( \norm{\X\F}_F = \norm{(\X\F)^{*}}_F = \norm{\F^{*}\X^{*}}_F \
 \]
 Taking the minimum over \( \X \) gives \( \operatorname{sep}_F(\A + \E, \B + \F) \ge \operatorname{sep}_F(\A, \B) - \norm{\E}_2 - \norm{\F}_2 \). Applying this to the pair \( (\A + \E, \B + \F) \) with the perturbations \( -\E, -\F \) gives the reverse inequality, and together they are the claim.
 
-(c) By @prp-sep-properties (f), \( s \coloneqq \operatorname{sep}_F(\A, \B) = \sigma_m(\A - \mu\I_m) \). Let \( \A - \mu\I_m = \U\vSigma\V^{*} \) be a singular value decomposition (@thm-svd), with last columns \( \u_m \) of \( \U \) and \( \v_m \) of \( \V \). Then \( (\A - \mu\I_m)\v_m = s\u_m \), comparing column \( m \) of \( (\A - \mu\I_m)\V = \U\vSigma \). Put \( \E = -s\,\u_m\v_m^{*} \). Then \( (\A + \E - \mu\I_m)\v_m = s\u_m - s\u_m(\v_m^{*}\v_m) = \0 \) with \( \v_m \ne \0 \), so \( \mu \) is an eigenvalue of \( \A + \E \). Also \( \norm{\E\x} = s\lvert\v_m^{*}\x\rvert \le s\norm{\x} \) by Cauchy–Schwarz, with equality at \( \x = \v_m \), so \( \norm{\E}_2 = s \).
+(c) By @prp-sep-properties (f), \( s \coloneqq \operatorname{sep}_F(\A, \B) = \sigma_m(\A - \mu\I_m) \). Let \( \A - \mu\I_m = \U\vSigma\V^{*} \) be a singular value decomposition (@thm-svd), with last columns \( \cvec{u}_m \) of \( \U \) and \( \cvec{v}_m \) of \( \V \). Then \( (\A - \mu\I_m)\cvec{v}_m = s\cvec{u}_m \), comparing column \( m \) of \( (\A - \mu\I_m)\V = \U\vSigma \). Put \( \E = -s\,\cvec{u}_m\cvec{v}_m^{*} \). Then \( (\A + \E - \mu\I_m)\cvec{v}_m = s\cvec{u}_m - s\cvec{u}_m(\cvec{v}_m^{*}\cvec{v}_m) = \cvec{0} \) with \( \cvec{v}_m \ne \cvec{0} \), so \( \mu \) is an eigenvalue of \( \A + \E \). Also \( \norm{\E\cvec{x}} = s\lvert\cvec{v}_m^{*}\cvec{x}\rvert \le s\norm{\cvec{x}} \) by Cauchy–Schwarz, with equality at \( \cvec{x} = \cvec{v}_m \), so \( \norm{\E}_2 = s \).
 
-(d) With \( \mu = 0 \) and \( \operatorname{sep}_F(\A, (0)) = 1/10 \), part (c) gives a perturbation of spectral norm \( 1/10 \) after which \( 0 \) is an eigenvalue of \( \A + \E \), so \( \A + \E \) and \( \B \) share an eigenvalue. The eigenvalues \( 1 \) and \( 0 \) are at distance \( 1 \), but a perturbation ten times smaller than that distance destroys the solvability of the equation. By (b) with \( \F = \0 \), no perturbation of spectral norm less than \( 1/10 \) can do it, since it leaves the separation positive. So the separation, not the eigenvalue gap, is the distance to a shared eigenvalue here.
+(d) With \( \mu = 0 \) and \( \operatorname{sep}_F(\A, (0)) = 1/10 \), part (c) gives a perturbation of spectral norm \( 1/10 \) after which \( 0 \) is an eigenvalue of \( \A + \E \), so \( \A + \E \) and \( \B \) share an eigenvalue. The eigenvalues \( 1 \) and \( 0 \) are at distance \( 1 \), but a perturbation ten times smaller than that distance destroys the solvability of the equation. By (b) with \( \F = \O \), no perturbation of spectral norm less than \( 1/10 \) can do it, since it leaves the separation positive. So the separation, not the eigenvalue gap, is the distance to a shared eigenvalue here.
 :::
 
 :::: {#exr-sylvester-bounds-c2}
@@ -457,9 +457,9 @@ Let \( \A = \diag(0, 2) \), \( \B = \diag(1, 3) \) and \( \C = \begin{pmatrix} 1
 \X = \begin{pmatrix} 1/(0 - 1) & 1/(0 - 3) \\ 1/(2 - 1) & -1/(2 - 3) \end{pmatrix} = \begin{pmatrix} -1 & -1/3 \\ 1 & 1 \end{pmatrix} .
 \]
 
-(c) \( \C\tp\C = 2\I_2 \), so both singular values of \( \C \) are \( \sqrt2 \) and \( \norm{\C}_2 = \sqrt2 \) (@thm-operator-norm-formulas (c)). For \( \x = (1, 1)/\sqrt2 \), a unit vector, \( \X\x = (-4/3, 2)/\sqrt2 \), so
+(c) \( \C\tp\C = 2\I_2 \), so both singular values of \( \C \) are \( \sqrt2 \) and \( \norm{\C}_2 = \sqrt2 \) (@thm-operator-norm-formulas (c)). For \( \cvec{x} = (1, 1)/\sqrt2 \), a unit vector, \( \X\cvec{x} = (-4/3, 2)/\sqrt2 \), so
 \[
-\norm{\X\x}^2 = \frac{1}{2}\Bigl(\frac{16}{9} + 4\Bigr) = \frac{26}{9} > 2 .
+\norm{\X\cvec{x}}^2 = \frac{1}{2}\Bigl(\frac{16}{9} + 4\Bigr) = \frac{26}{9} > 2 .
 \]
 Hence \( \norm{\X}_2 \ge \sqrt{26}/3 > \sqrt2 = \norm{\C}_2 \).
 

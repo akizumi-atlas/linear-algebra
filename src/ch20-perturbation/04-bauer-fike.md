@@ -31,7 +31,7 @@ The lemma holds for every matrix and needs no eigenvectors. To turn it into a bo
 
 ## The theorem
 
-We need one fact about diagonal matrices. Let \( \D = \diag(d_1, \dots, d_n) \) and \( p \in \{1, 2, \infty\} \). For every \( \x \), each coordinate of \( \D\x \) is \( d_ix_i \), with \( \lvert d_ix_i\rvert \le (\max_j\lvert d_j\rvert)\lvert x_i\rvert \), so \( \norm{\D\x}_p \le (\max_j\lvert d_j\rvert)\norm{\x}_p \). Equality holds at \( \x = \e_k \), where \( k \) is an index with \( \lvert d_k\rvert = \max_j\lvert d_j\rvert \). Hence
+We need one fact about diagonal matrices. Let \( \D = \diag(d_1, \dots, d_n) \) and \( p \in \{1, 2, \infty\} \). For every \( \cvec{x} \), each coordinate of \( \D\cvec{x} \) is \( d_ix_i \), with \( \lvert d_ix_i\rvert \le (\max_j\lvert d_j\rvert)\lvert x_i\rvert \), so \( \norm{\D\cvec{x}}_p \le (\max_j\lvert d_j\rvert)\norm{\cvec{x}}_p \). Equality holds at \( \cvec{x} = \cvec{e}_k \), where \( k \) is an index with \( \lvert d_k\rvert = \max_j\lvert d_j\rvert \). Hence
 \[
 \norm{\diag(d_1, \dots, d_n)}_p = \max_j\lvert d_j\rvert \qquad (p = 1, 2, \infty) .
 \]{#eq-diagonal-norm}
@@ -68,7 +68,7 @@ Let \( \A = \diag(1, 2) \). Which matrices \( \X \) satisfy \( \X^{-1}\A\X \) di
 :::
 
 ::: {.solution}
-The eigenvalues \( 1, 2 \) are distinct and each eigenspace is a line: \( E_1(\A) = \Span(\e_1) \) and \( E_2(\A) = \Span(\e_2) \). The columns of \( \X \) must be eigenvectors (@thm-diagonalization), so \( \X = \diag(a, b) \) or \( \X = \begin{psmallmatrix} 0 & a \\ b & 0 \end{psmallmatrix} \) with \( a, b \ne 0 \). In both cases the singular values of \( \X \) are \( \lvert a\rvert \) and \( \lvert b\rvert \), so \( \kappa_2(\X) = \max(\lvert a\rvert, \lvert b\rvert)/\min(\lvert a\rvert, \lvert b\rvert) \) (@prp-condition-number-properties (d)). The theorem gives \( \min_i\lvert \lambda_i - \mu\rvert \le \kappa_2(\X)\norm{\E}_2 \). This is \( \norm{\E}_2 \) when \( \lvert a\rvert = \lvert b\rvert \), and arbitrarily weak as \( \lvert a\rvert/\lvert b\rvert \) grows. The theorem is true for every choice, and one uses the best.
+The eigenvalues \( 1, 2 \) are distinct and each eigenspace is a line: \( E_1(\A) = \Span(\cvec{e}_1) \) and \( E_2(\A) = \Span(\cvec{e}_2) \). The columns of \( \X \) must be eigenvectors (@thm-diagonalization), so \( \X = \diag(a, b) \) or \( \X = \begin{psmallmatrix} 0 & a \\ b & 0 \end{psmallmatrix} \) with \( a, b \ne 0 \). In both cases the singular values of \( \X \) are \( \lvert a\rvert \) and \( \lvert b\rvert \), so \( \kappa_2(\X) = \max(\lvert a\rvert, \lvert b\rvert)/\min(\lvert a\rvert, \lvert b\rvert) \) (@prp-condition-number-properties (d)). The theorem gives \( \min_i\lvert \lambda_i - \mu\rvert \le \kappa_2(\X)\norm{\E}_2 \). This is \( \norm{\E}_2 \) when \( \lvert a\rvert = \lvert b\rvert \), and arbitrarily weak as \( \lvert a\rvert/\lvert b\rvert \) grows. The theorem is true for every choice, and one uses the best.
 :::
 
 ## Normal matrices
@@ -89,7 +89,7 @@ For a normal matrix the eigenvectors can be chosen orthonormal, and then the fac
 :::
 
 ::: {.idea}
-Part (a) is the theorem with a unitary \( \X \). For (b), write \( \X = \W\vSigma\V^{*} \) by the singular value decomposition. Then \( \A \) is \( \W\vSigma\M\vSigma^{-1}\W^{*} \) with \( \M \) normal. If all the singular values of \( \X \) are nearly equal, \( \vSigma\M\vSigma^{-1} \) is nearly \( \M \), so \( \A \) is nearly the normal matrix \( \W\M\W^{*} \), and its commutator \( \A^{*}\A - \A\A^{*} \) is nearly \( \0 \). A commutator that is arbitrarily small is zero.
+Part (a) is the theorem with a unitary \( \X \). For (b), write \( \X = \W\vSigma\V^{*} \) by the singular value decomposition. Then \( \A \) is \( \W\vSigma\M\vSigma^{-1}\W^{*} \) with \( \M \) normal. If all the singular values of \( \X \) are nearly equal, \( \vSigma\M\vSigma^{-1} \) is nearly \( \M \), so \( \A \) is nearly the normal matrix \( \W\M\W^{*} \), and its commutator \( \A^{*}\A - \A\A^{*} \) is nearly \( \O \). A commutator that is arbitrarily small is zero.
 :::
 
 ::: {.proof}
@@ -136,47 +136,47 @@ Now suppose the infimum is \( 1 \). Every diagonalizing \( \X \) produces the sa
 
 Part (b) says more than the bare equivalence. By @eq-commutator-bound, a diagonalizable matrix whose eigenvector matrix is **nearly** unitary is **nearly** normal. It also shows that \( \kappa_2(\X) = 1 \) forces \( \A \) to be normal. In fact \( \kappa_2(\X) = 1 \) says that \( \sigma_1 = \sigma_n \), so \( \vSigma = \sigma_1\I \) and \( \X = \sigma_1\W\V^{*} \), a non-zero multiple of a unitary matrix.
 
-Part (a) is sharp, and the example that shows it is the one Chapter 17 §03 used to warn that Weyl's inequality needs Hermitian matrices. Take \( \A = \0 \), which is normal with the single eigenvalue \( 0 \), and \( \E = \begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix} \), with \( \norm{\E}_2 = 1 \) because \( \E \) is unitary. The eigenvalues of \( \A + \E \) are \( \pm i \), since \( p_{\E}(x) = x^2 + 1 \). Weyl's comparison of the \( i \)-th eigenvalues cannot even be stated, because \( \pm i \) are not real. The Bauer–Fike bound can: each of \( \pm i \) is within \( \norm{\E}_2 = 1 \) of \( 0 \), and the distance is exactly \( 1 \). So the constant \( 1 \) in (a) cannot be lowered.
+Part (a) is sharp, and the example that shows it is the one Chapter 17 §03 used to warn that Weyl's inequality needs Hermitian matrices. Take \( \A = \O \), which is normal with the single eigenvalue \( 0 \), and \( \E = \begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix} \), with \( \norm{\E}_2 = 1 \) because \( \E \) is unitary. The eigenvalues of \( \A + \E \) are \( \pm i \), since \( p_{\E}(x) = x^2 + 1 \). Weyl's comparison of the \( i \)-th eigenvalues cannot even be stated, because \( \pm i \) are not real. The Bauer–Fike bound can: each of \( \pm i \) is within \( \norm{\E}_2 = 1 \) of \( 0 \), and the distance is exactly \( 1 \). So the constant \( 1 \) in (a) cannot be lowered.
 
 ## Residuals
 
-In practice one rarely knows \( \E \). What one has is an approximate eigenpair \( (\mu, \widehat{\x}) \), computed somehow, and the **residual** \( \r = \A\widehat{\x} - \mu\widehat{\x} \), which can be evaluated. The residual turns into a perturbation: a small residual means that \( (\mu, \widehat{\x}) \) is an exact eigenpair of a nearby matrix.
+In practice one rarely knows \( \E \). What one has is an approximate eigenpair \( (\mu, \widehat{\cvec{x}}) \), computed somehow, and the **residual** \( \cvec{r} = \A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}} \), which can be evaluated. The residual turns into a perturbation: a small residual means that \( (\mu, \widehat{\cvec{x}}) \) is an exact eigenpair of a nearby matrix.
 
 ::: {#thm-residual-bound}
 [Residual Bound]
 
-Let \( \A = \X\vLambda\X^{-1} \in M_n(\nC) \) be diagonalizable, with \( \vLambda = \diag(\lambda_1, \dots, \lambda_n) \). Let \( \mu \in \nC \) and \( \widehat{\x} \in \nC^n \) with \( \widehat{\x} \ne \0 \), and let \( \eta \ge 0 \) satisfy
+Let \( \A = \X\vLambda\X^{-1} \in M_n(\nC) \) be diagonalizable, with \( \vLambda = \diag(\lambda_1, \dots, \lambda_n) \). Let \( \mu \in \nC \) and \( \widehat{\cvec{x}} \in \nC^n \) with \( \widehat{\cvec{x}} \ne \cvec{0} \), and let \( \eta \ge 0 \) satisfy
 \[
-\norm{\A\widehat{\x} - \mu\widehat{\x}}_2 \le \eta\,\norm{\widehat{\x}}_2 .
+\norm{\A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}}}_2 \le \eta\,\norm{\widehat{\cvec{x}}}_2 .
 \]
 Then some eigenvalue \( \lambda_i \) of \( \A \) satisfies \( \lvert \lambda_i - \mu\rvert \le \kappa_2(\X)\,\eta \). If \( \A \) is normal, some eigenvalue satisfies \( \lvert \lambda_i - \mu\rvert \le \eta \).
 :::
 
 ::: {.proof}
-Put \( \r = \A\widehat{\x} - \mu\widehat{\x} \) and \( \E = -\r\widehat{\x}^{*}/\norm{\widehat{\x}}_2^2 \). Then
+Put \( \cvec{r} = \A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}} \) and \( \E = -\cvec{r}\widehat{\cvec{x}}^{*}/\norm{\widehat{\cvec{x}}}_2^2 \). Then
 \[
-(\A + \E)\widehat{\x}
-= \A\widehat{\x} - \r\,\frac{\widehat{\x}^{*}\widehat{\x}}{\norm{\widehat{\x}}_2^2}
-= \A\widehat{\x} - \r = \mu\widehat{\x} ,
+(\A + \E)\widehat{\cvec{x}}
+= \A\widehat{\cvec{x}} - \cvec{r}\,\frac{\widehat{\cvec{x}}^{*}\widehat{\cvec{x}}}{\norm{\widehat{\cvec{x}}}_2^2}
+= \A\widehat{\cvec{x}} - \cvec{r} = \mu\widehat{\cvec{x}} ,
 \]
-so \( \mu \) is an eigenvalue of \( \A + \E \) with eigenvector \( \widehat{\x} \). For every \( \z \), the Cauchy–Schwarz inequality (@thm-cauchy-schwarz) gives \( \lvert \widehat{\x}^{*}\z\rvert \le \norm{\widehat{\x}}_2\norm{\z}_2 \), hence
+so \( \mu \) is an eigenvalue of \( \A + \E \) with eigenvector \( \widehat{\cvec{x}} \). For every \( \cvec{z} \), the Cauchy–Schwarz inequality (@thm-cauchy-schwarz) gives \( \lvert \widehat{\cvec{x}}^{*}\cvec{z}\rvert \le \norm{\widehat{\cvec{x}}}_2\norm{\cvec{z}}_2 \), hence
 \[
-\norm{\E\z}_2 = \frac{\lvert \widehat{\x}^{*}\z\rvert\,\norm{\r}_2}{\norm{\widehat{\x}}_2^2}
-\le \frac{\norm{\r}_2}{\norm{\widehat{\x}}_2}\,\norm{\z}_2 ,
+\norm{\E\cvec{z}}_2 = \frac{\lvert \widehat{\cvec{x}}^{*}\cvec{z}\rvert\,\norm{\cvec{r}}_2}{\norm{\widehat{\cvec{x}}}_2^2}
+\le \frac{\norm{\cvec{r}}_2}{\norm{\widehat{\cvec{x}}}_2}\,\norm{\cvec{z}}_2 ,
 \]
-so \( \norm{\E}_2 \le \norm{\r}_2/\norm{\widehat{\x}}_2 \le \eta \). (The first inequality is an equality, since \( \E\widehat{\x} = -\r \).) By @thm-bauer-fike with \( p = 2 \), some \( \lambda_i \) satisfies \( \lvert \lambda_i - \mu\rvert \le \kappa_2(\X)\norm{\E}_2 \le \kappa_2(\X)\eta \). If \( \A \) is normal, use @cor-bauer-fike-normal (a) instead.
+so \( \norm{\E}_2 \le \norm{\cvec{r}}_2/\norm{\widehat{\cvec{x}}}_2 \le \eta \). (The first inequality is an equality, since \( \E\widehat{\cvec{x}} = -\cvec{r} \).) By @thm-bauer-fike with \( p = 2 \), some \( \lambda_i \) satisfies \( \lvert \lambda_i - \mu\rvert \le \kappa_2(\X)\norm{\E}_2 \le \kappa_2(\X)\eta \). If \( \A \) is normal, use @cor-bauer-fike-normal (a) instead.
 :::
 
-The theorem reverses the usual question. Instead of asking how far the eigenvalues of a given perturbed matrix have moved, it asks: of which nearby matrix is my computed answer exactly right? The answer is \( \A + \E \) with \( \norm{\E}_2 = \norm{\r}_2/\norm{\widehat{\x}}_2 \). An error analysis of this kind, which measures an answer by a change in the data that makes it exact, is a **backward error analysis**. Chapter 24 builds on it. For a normal matrix, the scaled residual norm \( \norm{\r}_2/\norm{\widehat{\x}}_2 \) is itself a certified error bar for \( \mu \).
+The theorem reverses the usual question. Instead of asking how far the eigenvalues of a given perturbed matrix have moved, it asks: of which nearby matrix is my computed answer exactly right? The answer is \( \A + \E \) with \( \norm{\E}_2 = \norm{\cvec{r}}_2/\norm{\widehat{\cvec{x}}}_2 \). An error analysis of this kind, which measures an answer by a change in the data that makes it exact, is a **backward error analysis**. Chapter 24 builds on it. For a normal matrix, the scaled residual norm \( \norm{\cvec{r}}_2/\norm{\widehat{\cvec{x}}}_2 \) is itself a certified error bar for \( \mu \).
 
 ::: {#exm-residual-certificate}
 [An error bar from one product]
 
-Let \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} \), \( \widehat{\x} = (1, 2) \) and \( \mu = \tfrac72 \). Compute the residual, and say what interval @thm-residual-bound certifies around \( \mu \). Then compare it with the truth.
+Let \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} \), \( \widehat{\cvec{x}} = (1, 2) \) and \( \mu = \tfrac72 \). Compute the residual, and say what interval @thm-residual-bound certifies around \( \mu \). Then compare it with the truth.
 :::
 
 ::: {.solution}
-\( \A\widehat{\x} = (4, 7) \) and \( \mu\widehat{\x} = (\tfrac72, 7) \), so \( \r = (\tfrac12, 0) \), with \( \norm{\r}_2 = \tfrac12 \) and \( \norm{\widehat{\x}}_2 = \sqrt5 \). Take \( \eta = \norm{\r}_2/\norm{\widehat{\x}}_2 = \sqrt5/10 \approx 0.2236 \). The matrix \( \A \) is real symmetric, hence normal, so @thm-residual-bound gives an eigenvalue of \( \A \) within \( \eta \) of \( \tfrac72 \), and that eigenvalue is real (@thm-self-adjoint-real-eigenvalues). So \( \A \) has an eigenvalue in \( [\tfrac72 - \eta, \tfrac72 + \eta] \approx [3.276, 3.724] \), and no eigenvalue was computed to say so: one matrix–vector product did it.
+\( \A\widehat{\cvec{x}} = (4, 7) \) and \( \mu\widehat{\cvec{x}} = (\tfrac72, 7) \), so \( \cvec{r} = (\tfrac12, 0) \), with \( \norm{\cvec{r}}_2 = \tfrac12 \) and \( \norm{\widehat{\cvec{x}}}_2 = \sqrt5 \). Take \( \eta = \norm{\cvec{r}}_2/\norm{\widehat{\cvec{x}}}_2 = \sqrt5/10 \approx 0.2236 \). The matrix \( \A \) is real symmetric, hence normal, so @thm-residual-bound gives an eigenvalue of \( \A \) within \( \eta \) of \( \tfrac72 \), and that eigenvalue is real (@thm-self-adjoint-real-eigenvalues). So \( \A \) has an eigenvalue in \( [\tfrac72 - \eta, \tfrac72 + \eta] \approx [3.276, 3.724] \), and no eigenvalue was computed to say so: one matrix–vector product did it.
 
 *The truth.* \( p_{\A}(x) = (x - 2)(x - 3) - 1 = x^2 - 5x + 5 \), with roots \( (5 \pm \sqrt5)/2 \). The larger is \( \approx 3.618 \), which does lie in the interval, at distance \( \approx 0.118 \) from \( \tfrac72 \) — about half of \( \eta \), so the certificate costs a factor of \( 2 \) in sharpness.
 :::
@@ -188,11 +188,11 @@ Chapter 12 §11 perturbed a corner of \( \begin{psmallmatrix} 1 & M \\ 0 & 1 \en
 ::: {#exm-bauer-fike-two-by-two}
 [A large corner, separated eigenvalues]
 
-Let \( M > 0 \), \( \A = \begin{pmatrix} 1 & M \\ 0 & 2 \end{pmatrix} \), and \( \E = \varepsilon\,\e_2\e_1\tp \) with \( 0 < \varepsilon \le 1 \). Diagonalize \( \A \) in two ways, compute \( \kappa_2 \) of each eigenvector matrix, and compare the Bauer–Fike bound with the exact movement of the eigenvalues.
+Let \( M > 0 \), \( \A = \begin{pmatrix} 1 & M \\ 0 & 2 \end{pmatrix} \), and \( \E = \varepsilon\,\cvec{e}_2\cvec{e}_1\tp \) with \( 0 < \varepsilon \le 1 \). Diagonalize \( \A \) in two ways, compute \( \kappa_2 \) of each eigenvector matrix, and compare the Bauer–Fike bound with the exact movement of the eigenvalues.
 :::
 
 ::: {.solution}
-*Eigenvectors.* \( \A \) is upper triangular with distinct diagonal entries \( 1, 2 \), which are its eigenvalues. For \( 1 \), \( \A - \I = \begin{psmallmatrix} 0 & M \\ 0 & 1 \end{psmallmatrix} \) has kernel \( \Span(\e_1) \). For \( 2 \), \( \A - 2\I = \begin{psmallmatrix} -1 & M \\ 0 & 0 \end{psmallmatrix} \) has kernel spanned by \( (M, 1) \). Two natural choices are
+*Eigenvectors.* \( \A \) is upper triangular with distinct diagonal entries \( 1, 2 \), which are its eigenvalues. For \( 1 \), \( \A - \I = \begin{psmallmatrix} 0 & M \\ 0 & 1 \end{psmallmatrix} \) has kernel \( \Span(\cvec{e}_1) \). For \( 2 \), \( \A - 2\I = \begin{psmallmatrix} -1 & M \\ 0 & 0 \end{psmallmatrix} \) has kernel spanned by \( (M, 1) \). Two natural choices are
 \[
 \X_1 = \begin{pmatrix} 1 & M \\ 0 & 1 \end{pmatrix},
 \qquad
@@ -252,13 +252,13 @@ Put \( \delta = \min_i\lvert \lambda_i - \mu\rvert \). If \( \delta = 0 \) there
 1 \le \norm{(\J - \mu\I)^{-1}}_2\,\kappa_2(\X)\,\norm{\E}_2 .
 \]
 
-*One block.* Let \( \J_k(\lambda) \) be a block of \( \J \), so \( k \le m \) and \( \lvert \lambda - \mu\rvert \ge \delta \), and write \( \J_k(\lambda) - \mu\I = a\I + \N \) with \( a = \lambda - \mu \ne 0 \) and \( \N = \J_k(0) \). The matrix \( \N \) sends \( \e_1 \) to \( \0 \) and \( \e_j \) to \( \e_{j-1} \) for \( j \ge 2 \), so \( \N^k \) sends every \( \e_j \) to \( \0 \) and \( \N^k = \0 \). Then
+*One block.* Let \( \J_k(\lambda) \) be a block of \( \J \), so \( k \le m \) and \( \lvert \lambda - \mu\rvert \ge \delta \), and write \( \J_k(\lambda) - \mu\I = a\I + \N \) with \( a = \lambda - \mu \ne 0 \) and \( \N = \J_k(0) \). The matrix \( \N \) sends \( \cvec{e}_1 \) to \( \cvec{0} \) and \( \cvec{e}_j \) to \( \cvec{e}_{j-1} \) for \( j \ge 2 \), so \( \N^k \) sends every \( \cvec{e}_j \) to \( \cvec{0} \) and \( \N^k = \O \). Then
 \[
 (a\I + \N)\sum_{j=0}^{k-1}\frac{(-1)^j\N^j}{a^{j+1}}
 = \sum_{j=0}^{k-1}\frac{(-1)^j\N^j}{a^{j}} - \sum_{j=1}^{k}\frac{(-1)^{j}\N^{j}}{a^{j}}
 = \I - \frac{(-1)^k\N^k}{a^k} = \I ,
 \]
-so the sum is the inverse of \( a\I + \N \). The same description of \( \N \) gives \( \norm{\N\x}_2^2 = \sum_{j \ge 2}\lvert x_j\rvert^2 \le \norm{\x}_2^2 \), so \( \norm{\N}_2 \le 1 \). Hence \( \norm{\N^j}_2 \le 1 \) for every \( j \ge 0 \) by submultiplicativity, and the triangle inequality (@thm-operator-norm-properties (b)) gives
+so the sum is the inverse of \( a\I + \N \). The same description of \( \N \) gives \( \norm{\N\cvec{x}}_2^2 = \sum_{j \ge 2}\lvert x_j\rvert^2 \le \norm{\cvec{x}}_2^2 \), so \( \norm{\N}_2 \le 1 \). Hence \( \norm{\N^j}_2 \le 1 \) for every \( j \ge 0 \) by submultiplicativity, and the triangle inequality (@thm-operator-norm-properties (b)) gives
 \[
 \norm{(\J_k(\lambda) - \mu\I)^{-1}}_2
 \le \sum_{j=1}^{k}\lvert a\rvert^{-j}
@@ -266,7 +266,7 @@ so the sum is the inverse of \( a\I + \N \). The same description of \( \N \) gi
 \]
 using \( \lvert a\rvert \ge \delta \) and \( k \le m \).
 
-*All blocks.* \( (\J - \mu\I)^{-1} \) is block diagonal, with the inverses of the blocks \( \J_k(\lambda) - \mu\I \) on its diagonal. Split \( \x \) into the matching pieces \( \x_1, \dots, \x_r \) and let \( \C_1, \dots, \C_r \) be the diagonal blocks. Then \( \norm{(\J - \mu\I)^{-1}\x}_2^2 = \sum_l\norm{\C_l\x_l}_2^2 \le (\max_l\norm{\C_l}_2)^2\norm{\x}_2^2 \). So \( \norm{(\J - \mu\I)^{-1}}_2 \le \sum_{j=1}^{m}\delta^{-j} \), and
+*All blocks.* \( (\J - \mu\I)^{-1} \) is block diagonal, with the inverses of the blocks \( \J_k(\lambda) - \mu\I \) on its diagonal. Split \( \cvec{x} \) into the matching pieces \( \cvec{x}_1, \dots, \cvec{x}_r \) and let \( \C_1, \dots, \C_r \) be the diagonal blocks. Then \( \norm{(\J - \mu\I)^{-1}\cvec{x}}_2^2 = \sum_l\norm{\C_l\cvec{x}_l}_2^2 \le (\max_l\norm{\C_l}_2)^2\norm{\cvec{x}}_2^2 \). So \( \norm{(\J - \mu\I)^{-1}}_2 \le \sum_{j=1}^{m}\delta^{-j} \), and
 \[
 1 \le \frac{\theta}{m}\sum_{j=1}^{m}\delta^{-j} .
 \]
@@ -299,9 +299,9 @@ Only the size of the largest block enters, and a diagonalizable part of \( \A \)
 
 (b) False. The columns of \( \X \) can be rescaled, and \( \kappa_2 \) changes. The Quick check gave \( \X = \diag(a, b) \) for \( \A = \diag(1, 2) \), with \( \kappa_2(\X) = \max(\lvert a\rvert, \lvert b\rvert)/\min(\lvert a\rvert, \lvert b\rvert) \), any number \( \ge 1 \).
 
-(c) False. By @exm-jordan-root-perturbation with \( n = 2 \), \( \A = \J_2(0) \) and \( \E = \varepsilon\e_2\e_1\tp \) with \( 0 < \varepsilon < 1 \) give eigenvalues \( \pm\sqrt\varepsilon \) of \( \A + \E \), at distance \( \sqrt\varepsilon > \varepsilon = \norm{\E}_2 \) from \( 0 \). The hypothesis that fails is diagonalizability.
+(c) False. By @exm-jordan-root-perturbation with \( n = 2 \), \( \A = \J_2(0) \) and \( \E = \varepsilon\cvec{e}_2\cvec{e}_1\tp \) with \( 0 < \varepsilon < 1 \) give eigenvalues \( \pm\sqrt\varepsilon \) of \( \A + \E \), at distance \( \sqrt\varepsilon > \varepsilon = \norm{\E}_2 \) from \( 0 \). The hypothesis that fails is diagonalizability.
 
-(d) Every eigenvalue of \( \A + \E \) is within \( \norm{\E}_2 \) of an eigenvalue of \( \A \). The example \( \A = \0 \), \( \E = \begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix} \) has perturbed eigenvalues \( \pm i \) at distance exactly \( 1 = \norm{\E}_2 \).
+(d) Every eigenvalue of \( \A + \E \) is within \( \norm{\E}_2 \) of an eigenvalue of \( \A \). The example \( \A = \O \), \( \E = \begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix} \) has perturbed eigenvalues \( \pm i \) at distance exactly \( 1 = \norm{\E}_2 \).
 
 (e) The exponent \( 1/m \), where \( m \) is the size of the largest Jordan block of \( \A \).
 :::
@@ -316,12 +316,12 @@ Let \( \A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} \).
 ::: {.enumerate options="label=(\alph*)"}
 1. Find an eigenvector matrix \( \X \) with columns of length \( 1 \), and compute \( \kappa_2(\X) \).
 2. Hence find \( r \) such that every eigenvalue of \( \A + \E \) lies within \( r \) of \( 1 \) or of \( 3 \) whenever \( \norm{\E}_2 \le 0.01 \).
-3. Compute the eigenvalues of \( \A + 0.01\,\e_2\e_1\tp \) exactly, and compare their movement with \( r \).
+3. Compute the eigenvalues of \( \A + 0.01\,\cvec{e}_2\cvec{e}_1\tp \) exactly, and compare their movement with \( r \).
 :::
 ::::
 
 ::: {.solution}
-(a) The eigenvalues are \( 1 \) and \( 3 \), with eigenvectors \( \e_1 \) and \( (1, 1) \), since \( (\A - 3\I)(1, 1) = (-2 + 2, 0) = \0 \). So \( \X = \begin{psmallmatrix} 1 & 1/\sqrt2 \\ 0 & 1/\sqrt2 \end{psmallmatrix} \). Then \( \X^{*}\X = \begin{psmallmatrix} 1 & q \\ q & 1 \end{psmallmatrix} \) with \( q = 1/\sqrt2 \), with eigenvalues \( 1 \pm q \), so
+(a) The eigenvalues are \( 1 \) and \( 3 \), with eigenvectors \( \cvec{e}_1 \) and \( (1, 1) \), since \( (\A - 3\I)(1, 1) = (-2 + 2, 0) = \cvec{0} \). So \( \X = \begin{psmallmatrix} 1 & 1/\sqrt2 \\ 0 & 1/\sqrt2 \end{psmallmatrix} \). Then \( \X^{*}\X = \begin{psmallmatrix} 1 & q \\ q & 1 \end{psmallmatrix} \) with \( q = 1/\sqrt2 \), with eigenvalues \( 1 \pm q \), so
 \[
 \kappa_2(\X)^2 = \frac{1 + q}{1 - q} = \frac{\sqrt2 + 1}{\sqrt2 - 1} = (\sqrt2 + 1)^2 ,
 \]
@@ -335,16 +335,16 @@ and \( \kappa_2(\X) = 1 + \sqrt2 \approx 2.414 \).
 :::: {#exr-bauer-fike-b2}
 [B2: A residual certificate]
 
-Let \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \), \( \widehat{\x} = (10, 9) \) and \( \mu = 3 \).
+Let \( \A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \), \( \widehat{\cvec{x}} = (10, 9) \) and \( \mu = 3 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Compute the residual \( \r = \A\widehat{\x} - \mu\widehat{\x} \) and \( \eta = \norm{\r}_2/\norm{\widehat{\x}}_2 \).
+1. Compute the residual \( \cvec{r} = \A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}} \) and \( \eta = \norm{\cvec{r}}_2/\norm{\widehat{\cvec{x}}}_2 \).
 2. Hence show that \( \A \) has an eigenvalue in the interval \( [3 - \eta, 3 + \eta] \), without computing the eigenvalues of \( \A \).
 :::
 ::::
 
 ::: {.solution}
-(a) \( \A\widehat{\x} = (29, 28) \) and \( 3\widehat{\x} = (30, 27) \), so \( \r = (-1, 1) \), \( \norm{\r}_2 = \sqrt2 \), \( \norm{\widehat{\x}}_2 = \sqrt{181} \), and \( \eta = \sqrt{2/181} \approx 0.105 \).
+(a) \( \A\widehat{\cvec{x}} = (29, 28) \) and \( 3\widehat{\cvec{x}} = (30, 27) \), so \( \cvec{r} = (-1, 1) \), \( \norm{\cvec{r}}_2 = \sqrt2 \), \( \norm{\widehat{\cvec{x}}}_2 = \sqrt{181} \), and \( \eta = \sqrt{2/181} \approx 0.105 \).
 
 (b) \( \A \) is real symmetric, hence normal. By @thm-residual-bound, some eigenvalue \( \lambda \) satisfies \( \lvert \lambda - 3\rvert \le \eta \). The eigenvalues of a real symmetric matrix are real (@thm-self-adjoint-real-eigenvalues), so \( \lambda \in [3 - \eta, 3 + \eta] \). (In fact \( \lambda = 3 \), with eigenvector \( (1, 1) \).)
 :::
@@ -357,7 +357,7 @@ Let \( \A = \J_2(3) \).
 ::: {.enumerate options="label=(\alph*)"}
 1. Explain why @thm-bauer-fike does not apply to \( \A \).
 2. Use @thm-bauer-fike-defective to find \( r \) such that every eigenvalue of \( \A + \E \) lies within \( r \) of \( 3 \) whenever \( \norm{\E}_2 \le 10^{-4} \).
-3. Compute the eigenvalues of \( \A + 10^{-4}\e_2\e_1\tp \), and compare.
+3. Compute the eigenvalues of \( \A + 10^{-4}\cvec{e}_2\cvec{e}_1\tp \), and compare.
 :::
 ::::
 
@@ -393,21 +393,21 @@ Let \( \A = \X\vLambda\X^{-1} \) have \( n \) distinct eigenvalues \( \lambda_1,
 :::: {#exr-bauer-fike-c2}
 [C2: The best shift for a residual]
 
-Let \( \A \in M_n(\nC) \) and \( \widehat{\x} \in \nC^n \) with \( \widehat{\x} \ne \0 \), and put \( \rho = \widehat{\x}^{*}\A\widehat{\x}/\widehat{\x}^{*}\widehat{\x} \).
+Let \( \A \in M_n(\nC) \) and \( \widehat{\cvec{x}} \in \nC^n \) with \( \widehat{\cvec{x}} \ne \cvec{0} \), and put \( \rho = \widehat{\cvec{x}}^{*}\A\widehat{\cvec{x}}/\widehat{\cvec{x}}^{*}\widehat{\cvec{x}} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \norm{\A\widehat{\x} - \mu\widehat{\x}}_2 \ge \norm{\A\widehat{\x} - \rho\widehat{\x}}_2 \) for every \( \mu \in \nC \), with equality only for \( \mu = \rho \).
-2. Deduce that if \( \A \) is normal, then \( \A \) has an eigenvalue \( \lambda \) with \( \lvert \lambda - \rho\rvert \le \norm{\A\widehat{\x} - \mu\widehat{\x}}_2/\norm{\widehat{\x}}_2 \) for **every** \( \mu \in \nC \).
+1. Prove that \( \norm{\A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}}}_2 \ge \norm{\A\widehat{\cvec{x}} - \rho\widehat{\cvec{x}}}_2 \) for every \( \mu \in \nC \), with equality only for \( \mu = \rho \).
+2. Deduce that if \( \A \) is normal, then \( \A \) has an eigenvalue \( \lambda \) with \( \lvert \lambda - \rho\rvert \le \norm{\A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}}}_2/\norm{\widehat{\cvec{x}}}_2 \) for **every** \( \mu \in \nC \).
 :::
 ::::
 
 ::: {.solution}
-(a) Put \( \w = \A\widehat{\x} - \rho\widehat{\x} \). Then \( \inner{\w}{\widehat{\x}} = \widehat{\x}^{*}\w = \widehat{\x}^{*}\A\widehat{\x} - \rho\,\widehat{\x}^{*}\widehat{\x} = 0 \) by the choice of \( \rho \). For any \( \mu \), \( \A\widehat{\x} - \mu\widehat{\x} = \w + (\rho - \mu)\widehat{\x} \) is a sum of two orthogonal vectors, so by the Pythagorean theorem (@thm-pythagoras)
+(a) Put \( \cvec{w} = \A\widehat{\cvec{x}} - \rho\widehat{\cvec{x}} \). Then \( \inner{\cvec{w}}{\widehat{\cvec{x}}} = \widehat{\cvec{x}}^{*}\cvec{w} = \widehat{\cvec{x}}^{*}\A\widehat{\cvec{x}} - \rho\,\widehat{\cvec{x}}^{*}\widehat{\cvec{x}} = 0 \) by the choice of \( \rho \). For any \( \mu \), \( \A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}} = \cvec{w} + (\rho - \mu)\widehat{\cvec{x}} \) is a sum of two orthogonal vectors, so by the Pythagorean theorem (@thm-pythagoras)
 \[
-\norm{\A\widehat{\x} - \mu\widehat{\x}}_2^2
-= \norm{\w}_2^2 + \lvert \rho - \mu\rvert^2\norm{\widehat{\x}}_2^2 .
+\norm{\A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}}}_2^2
+= \norm{\cvec{w}}_2^2 + \lvert \rho - \mu\rvert^2\norm{\widehat{\cvec{x}}}_2^2 .
 \]
-This is at least \( \norm{\w}_2^2 \), with equality exactly when \( \lvert \rho - \mu\rvert\,\norm{\widehat{\x}}_2 = 0 \), that is, when \( \mu = \rho \), since \( \widehat{\x} \ne \0 \).
+This is at least \( \norm{\cvec{w}}_2^2 \), with equality exactly when \( \lvert \rho - \mu\rvert\,\norm{\widehat{\cvec{x}}}_2 = 0 \), that is, when \( \mu = \rho \), since \( \widehat{\cvec{x}} \ne \cvec{0} \).
 
-(b) Apply @thm-residual-bound for normal \( \A \) with the shift \( \rho \) and \( \eta = \norm{\A\widehat{\x} - \rho\widehat{\x}}_2/\norm{\widehat{\x}}_2 \). It gives an eigenvalue \( \lambda \) with \( \lvert \lambda - \rho\rvert \le \eta \), and \( \eta \le \norm{\A\widehat{\x} - \mu\widehat{\x}}_2/\norm{\widehat{\x}}_2 \) for every \( \mu \) by (a).
+(b) Apply @thm-residual-bound for normal \( \A \) with the shift \( \rho \) and \( \eta = \norm{\A\widehat{\cvec{x}} - \rho\widehat{\cvec{x}}}_2/\norm{\widehat{\cvec{x}}}_2 \). It gives an eigenvalue \( \lambda \) with \( \lvert \lambda - \rho\rvert \le \eta \), and \( \eta \le \norm{\A\widehat{\cvec{x}} - \mu\widehat{\cvec{x}}}_2/\norm{\widehat{\cvec{x}}}_2 \) for every \( \mu \) by (a).
 :::

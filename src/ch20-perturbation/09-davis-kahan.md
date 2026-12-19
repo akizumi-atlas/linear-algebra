@@ -27,7 +27,7 @@ Adding, \( \widetilde{\A} = \begin{psmallmatrix} 1 & \eta \\ \eta & 1 \end{psmal
 \qquad
 \widetilde{\A}\begin{pmatrix} 1 \\ -1 \end{pmatrix} = (1 - \eta)\begin{pmatrix} 1 \\ -1 \end{pmatrix},
 \]
-the eigenvalues of \( \widetilde{\A} \) are \( 1 + \eta \) and \( 1 - \eta \): **exactly** those of \( \A \). The eigenvectors are another story. For the eigenvalue \( 1 + \eta \), the matrix \( \A \) has the unit eigenvector \( \e_1 \) and \( \widetilde{\A} \) has \( \tfrac{1}{\sqrt2}(1, 1) \); the two lines they span meet at the angle \( \pi/4 \), because \( \lvert\inner{\e_1}{\tfrac{1}{\sqrt2}(1,1)}\rvert = \tfrac{1}{\sqrt2} = \cos\tfrac{\pi}{4} \). The same happens for \( 1 - \eta \), with \( \e_2 \) and \( \tfrac{1}{\sqrt2}(1, -1) \).
+the eigenvalues of \( \widetilde{\A} \) are \( 1 + \eta \) and \( 1 - \eta \): **exactly** those of \( \A \). The eigenvectors are another story. For the eigenvalue \( 1 + \eta \), the matrix \( \A \) has the unit eigenvector \( \cvec{e}_1 \) and \( \widetilde{\A} \) has \( \tfrac{1}{\sqrt2}(1, 1) \); the two lines they span meet at the angle \( \pi/4 \), because \( \lvert\inner{\cvec{e}_1}{\tfrac{1}{\sqrt2}(1,1)}\rvert = \tfrac{1}{\sqrt2} = \cos\tfrac{\pi}{4} \). The same happens for \( 1 - \eta \), with \( \cvec{e}_2 \) and \( \tfrac{1}{\sqrt2}(1, -1) \).
 
 The matrix \( \E/\eta \) is Hermitian and squares to \( 2\I_2 \), so its eigenvalues are \( \pm\sqrt2 \) (it has trace \( 0 \)), and by @lem-hermitian-spectral-norm
 \[
@@ -59,19 +59,19 @@ Let \( \norm{\cdot} \) stand for either \( \norm{\cdot}_2 \) or \( \norm{\cdot}_
 :::
 
 ::: {.proof}
-(a) For \( \norm{\cdot}_F \) this holds because \( \M^{*} \) has the same entries as \( \M \) up to position and conjugation. For \( \norm{\cdot}_2 \), let \( \x \in \nC^n \). By @thm-cauchy-schwarz and @thm-operator-norm-properties (a), applied twice,
+(a) For \( \norm{\cdot}_F \) this holds because \( \M^{*} \) has the same entries as \( \M \) up to position and conjugation. For \( \norm{\cdot}_2 \), let \( \cvec{x} \in \nC^n \). By @thm-cauchy-schwarz and @thm-operator-norm-properties (a), applied twice,
 \[
-\norm{\M\x}^2 = \inner{\M^{*}\M\x}{\x} \le \norm{\M^{*}\M\x}\,\norm{\x} \le \norm{\M^{*}}_2\norm{\M}_2\norm{\x}^2 .
+\norm{\M\cvec{x}}^2 = \inner{\M^{*}\M\cvec{x}}{\cvec{x}} \le \norm{\M^{*}\M\cvec{x}}\,\norm{\cvec{x}} \le \norm{\M^{*}}_2\norm{\M}_2\norm{\cvec{x}}^2 .
 \]
-Taking the maximum over unit \( \x \) gives \( \norm{\M}_2^2 \le \norm{\M^{*}}_2\norm{\M}_2 \), hence \( \norm{\M}_2 \le \norm{\M^{*}}_2 \) when \( \M \ne \0 \) (and trivially when \( \M = \0 \)). Applying this to \( \M^{*} \), whose conjugate transpose is \( \M \), gives the reverse inequality.
+Taking the maximum over unit \( \cvec{x} \) gives \( \norm{\M}_2^2 \le \norm{\M^{*}}_2\norm{\M}_2 \), hence \( \norm{\M}_2 \le \norm{\M^{*}}_2 \) when \( \M \ne \O \) (and trivially when \( \M = \O \)). Applying this to \( \M^{*} \), whose conjugate transpose is \( \M \), gives the reverse inequality.
 
-(b) For \( \norm{\cdot}_2 \) this is @thm-operator-norm-properties (d) used twice. For \( \norm{\cdot}_F \), let \( \m_1, \dots, \m_n \) be the columns of \( \M \). The columns of \( \X\M \) are the \( \X\m_j \), and the squared Frobenius norm is the sum of the squared lengths of the columns, so
+(b) For \( \norm{\cdot}_2 \) this is @thm-operator-norm-properties (d) used twice. For \( \norm{\cdot}_F \), let \( \cvec{m}_1, \dots, \cvec{m}_n \) be the columns of \( \M \). The columns of \( \X\M \) are the \( \X\cvec{m}_j \), and the squared Frobenius norm is the sum of the squared lengths of the columns, so
 \[
-\norm{\X\M}_F^2 = \sum_j \norm{\X\m_j}^2 \le \norm{\X}_2^2\sum_j\norm{\m_j}^2 = \norm{\X}_2^2\norm{\M}_F^2 .
+\norm{\X\M}_F^2 = \sum_j \norm{\X\cvec{m}_j}^2 \le \norm{\X}_2^2\sum_j\norm{\cvec{m}_j}^2 = \norm{\X}_2^2\norm{\M}_F^2 .
 \]
 For a factor on the right, (a) and the left-hand case give \( \norm{\M\Y}_F = \norm{\Y^{*}\M^{*}}_F \le \norm{\Y^{*}}_2\norm{\M^{*}}_F = \norm{\Y}_2\norm{\M}_F \). Combining the two cases gives (b).
 
-(c) For every \( \v \in \nC^k \), \( \norm{\X\v}^2 = \v^{*}\X^{*}\X\v = \norm{\v}^2 \). Hence \( \norm{\X}_2 = 1 \), and multiplying by \( \X \) changes the length of no column, so \( \norm{\X\M}_F = \norm{\M}_F \) and \( \norm{\X\M\v} = \norm{\M\v} \) for every \( \v \), which gives \( \norm{\X\M}_2 = \norm{\M}_2 \). Next, \( \norm{\X^{*}}_2 = \norm{\X}_2 = 1 \) by (a), so \( \norm{\X^{*}\N} \le \norm{\N} \) by (b). Finally, for unitary \( \U \) and \( \V \) both \( \U \) and \( \V^{*} \) have orthonormal columns, so \( \norm{\U\M\V} = \norm{\M\V} = \norm{\V^{*}\M^{*}} = \norm{\M^{*}} = \norm{\M} \), using (a) twice.
+(c) For every \( \cvec{v} \in \nC^k \), \( \norm{\X\cvec{v}}^2 = \cvec{v}^{*}\X^{*}\X\cvec{v} = \norm{\cvec{v}}^2 \). Hence \( \norm{\X}_2 = 1 \), and multiplying by \( \X \) changes the length of no column, so \( \norm{\X\M}_F = \norm{\M}_F \) and \( \norm{\X\M\cvec{v}} = \norm{\M\cvec{v}} \) for every \( \cvec{v} \), which gives \( \norm{\X\M}_2 = \norm{\M}_2 \). Next, \( \norm{\X^{*}}_2 = \norm{\X}_2 = 1 \) by (a), so \( \norm{\X^{*}\N} \le \norm{\N} \) by (b). Finally, for unitary \( \U \) and \( \V \) both \( \U \) and \( \V^{*} \) have orthonormal columns, so \( \norm{\U\M\V} = \norm{\M\V} = \norm{\V^{*}\M^{*}} = \norm{\M^{*}} = \norm{\M} \), using (a) twice.
 :::
 
 Part (c) is the one used most. Its inequality \( \norm{\X^{*}\N} \le \norm{\N} \) says that reading \( \N \) in only some of the coordinates of an orthonormal basis can only lose mass, never gain it.
@@ -82,7 +82,7 @@ Fix the data. A Hermitian matrix is normal, so by @cor-spectral-complex-matrix t
 \[
 \Q = \begin{pmatrix} \Q_1 & \Q_2 \end{pmatrix},
 \qquad
-\Q^{*}\A\Q = \begin{pmatrix} \vLambda_1 & \0 \\ \0 & \vLambda_2 \end{pmatrix},
+\Q^{*}\A\Q = \begin{pmatrix} \vLambda_1 & \O \\ \O & \vLambda_2 \end{pmatrix},
 \]
 with \( \Q_1 \in M_{n \times k}(\nC) \) and \( \vLambda_1 \in M_k(\nR) \), \( \vLambda_2 \in M_{n-k}(\nR) \) diagonal. Do the same for \( \widetilde{\A} \), producing \( \widetilde{\Q} = \begin{pmatrix} \widetilde{\Q}_1 & \widetilde{\Q}_2 \end{pmatrix} \), \( \widetilde{\vLambda}_1 \) and \( \widetilde{\vLambda}_2 \). Reading \( \A\Q = \Q(\vLambda_1 \oplus \vLambda_2) \) column by column,
 \[
@@ -143,11 +143,11 @@ By @thm-sines-of-principal-angles (b), applied with \( U \) and \( W \), these a
 :::
 
 ::: {.check}
-Take \( \A = \widetilde{\A} = \I_2 \), so \( \E = \0 \), with \( k = 1 \), \( \Q_1 = \e_1 \) and \( \widetilde{\Q}_1 = \tfrac{1}{\sqrt2}(1, 1) \); both are legitimate choices of unit eigenvector. The subspaces \( U \) and \( W \) are \( 45^\circ \) apart, although the matrices are equal. What does @eq-davis-kahan-identity say here, and why is there no contradiction?
+Take \( \A = \widetilde{\A} = \I_2 \), so \( \E = \O \), with \( k = 1 \), \( \Q_1 = \cvec{e}_1 \) and \( \widetilde{\Q}_1 = \tfrac{1}{\sqrt2}(1, 1) \); both are legitimate choices of unit eigenvector. The subspaces \( U \) and \( W \) are \( 45^\circ \) apart, although the matrices are equal. What does @eq-davis-kahan-identity say here, and why is there no contradiction?
 :::
 
 ::: {.solution}
-Here \( \vLambda_1 = (1) \) and \( \widetilde{\vLambda}_2 = (1) \), so the equation reads \( 1\cdot\X - \X\cdot 1 = \0 \), which **every** \( 1 \times 1 \) matrix satisfies. The equation holds, as it must, but it does not determine \( \X \), and \( \X = \widetilde{\Q}_2^{*}\Q_1 = \tfrac{1}{\sqrt2}(1, -1)\cdot\e_1 = \tfrac{1}{\sqrt2} = \sin\tfrac{\pi}{4} \) is one of its many solutions. The trouble is that the spectra of \( \widetilde{\vLambda}_2 \) and \( \vLambda_1 \) overlap. The theorems below assume that they are separated, and then the equation has exactly one solution (@thm-sylvester-equation), which is small when the right-hand side is.
+Here \( \vLambda_1 = (1) \) and \( \widetilde{\vLambda}_2 = (1) \), so the equation reads \( 1\cdot\X - \X\cdot 1 = \O \), which **every** \( 1 \times 1 \) matrix satisfies. The equation holds, as it must, but it does not determine \( \X \), and \( \X = \widetilde{\Q}_2^{*}\Q_1 = \tfrac{1}{\sqrt2}(1, -1)\cdot\cvec{e}_1 = \tfrac{1}{\sqrt2} = \sin\tfrac{\pi}{4} \) is one of its many solutions. The trouble is that the spectra of \( \widetilde{\vLambda}_2 \) and \( \vLambda_1 \) overlap. The theorems below assume that they are separated, and then the equation has exactly one solution (@thm-sylvester-equation), which is small when the right-hand side is.
 :::
 
 ## The \( \sin\Theta \) theorem in the Frobenius norm
@@ -186,7 +186,7 @@ In particular the two spectra are disjoint, so \( \X \) is the **unique** soluti
 The columns of \( \widetilde{\Q}_2 \) are orthonormal, so @lem-spectral-frobenius-toolkit (c) gives \( \norm{\Y}_F = \norm{\widetilde{\Q}_2^{*}(\E\Q_1)}_F \le \norm{\E\Q_1}_F \). By @lem-spectral-frobenius-toolkit (b), \( \norm{\E\Q_1}_F \le \norm{\E}_2\norm{\Q_1}_F \), and \( \norm{\Q_1}_F = \sqrt{k} \) because \( \Q_1 \) has \( k \) unit columns. Finally \( \norm{\X}_F = \norm{\sin\Theta}_F \) by @lem-davis-kahan-identity. Chaining the three inequalities proves the theorem.
 :::
 
-The right-hand side is a Lipschitz bound with constant \( 1/\delta \), and it is sharp. In @exm-davis-kahan-small-gap, take \( k = 1 \), \( \Q_1 = \e_1 \) with \( \vLambda_1 = (1 + \eta) \), and \( \widetilde{\Q}_2 = \tfrac{1}{\sqrt2}(1, -1) \) with \( \widetilde{\vLambda}_2 = (1 - \eta) \). Then \( \delta = 2\eta \) and \( \E\e_1 = \eta(-1, 1) \) has length \( \sqrt2\,\eta \), so the theorem gives
+The right-hand side is a Lipschitz bound with constant \( 1/\delta \), and it is sharp. In @exm-davis-kahan-small-gap, take \( k = 1 \), \( \Q_1 = \cvec{e}_1 \) with \( \vLambda_1 = (1 + \eta) \), and \( \widetilde{\Q}_2 = \tfrac{1}{\sqrt2}(1, -1) \) with \( \widetilde{\vLambda}_2 = (1 - \eta) \). Then \( \delta = 2\eta \) and \( \E\cvec{e}_1 = \eta(-1, 1) \) has length \( \sqrt2\,\eta \), so the theorem gives
 \[
 \sin\theta_1 \le \frac{\sqrt2\,\eta}{2\eta} = \frac{1}{\sqrt2} ,
 \]
@@ -234,20 +234,20 @@ Davis and Kahan proved more. If the eigenvalues in \( \vLambda_1 \) lie in an in
 
 ## Single eigenvectors
 
-The most common question is about one eigenvector. A simple eigenvalue has a one-dimensional eigenspace, so its unit eigenvector is determined up to a unimodular factor, and the right measure of how far it moves is the angle between the two **lines**. For unit vectors \( \x \) and \( \widetilde{\x} \) we write \( \theta(\x, \widetilde{\x}) \in [0, \pi/2] \) for that angle, so that \( \cos\theta(\x, \widetilde{\x}) = \lvert\inner{\widetilde{\x}}{\x}\rvert \). This is the single principal angle between \( \Span(\x) \) and \( \Span(\widetilde{\x}) \), since the \( 1 \times 1 \) matrix \( \x^{*}\widetilde{\x} \) has the singular value \( \lvert\x^{*}\widetilde{\x}\rvert \).
+The most common question is about one eigenvector. A simple eigenvalue has a one-dimensional eigenspace, so its unit eigenvector is determined up to a unimodular factor, and the right measure of how far it moves is the angle between the two **lines**. For unit vectors \( \cvec{x} \) and \( \widetilde{\cvec{x}} \) we write \( \theta(\cvec{x}, \widetilde{\cvec{x}}) \in [0, \pi/2] \) for that angle, so that \( \cos\theta(\cvec{x}, \widetilde{\cvec{x}}) = \lvert\inner{\widetilde{\cvec{x}}}{\cvec{x}}\rvert \). This is the single principal angle between \( \Span(\cvec{x}) \) and \( \Span(\widetilde{\cvec{x}}) \), since the \( 1 \times 1 \) matrix \( \cvec{x}^{*}\widetilde{\cvec{x}} \) has the singular value \( \lvert\cvec{x}^{*}\widetilde{\cvec{x}}\rvert \).
 
 The theorem needs a separation between the perturbed eigenvalues of \( \widetilde{\A} \) and the unperturbed one of \( \A \). In practice only \( \A \) is known, and Weyl's inequality converts a gap in the spectrum of \( \A \) into the separation the theorem wants.
 
 ::: {#cor-eigenvector-perturbation}
 [Perturbation of a Single Eigenvector]
 
-Let \( \A, \widetilde{\A} = \A + \E \in M_n(\nC) \) be Hermitian, let \( \lambda_i(\A) \) be a **simple** eigenvalue of \( \A \) with unit eigenvector \( \x \), and put
+Let \( \A, \widetilde{\A} = \A + \E \in M_n(\nC) \) be Hermitian, let \( \lambda_i(\A) \) be a **simple** eigenvalue of \( \A \) with unit eigenvector \( \cvec{x} \), and put
 \[
 \gamma \coloneqq \min_{j \ne i}\ \lvert\lambda_i(\A) - \lambda_j(\A)\rvert > 0 .
 \]
-If \( \norm{\E}_2 < \gamma/2 \), then \( \lambda_i(\widetilde{\A}) \) is a simple eigenvalue of \( \widetilde{\A} \), and every unit eigenvector \( \widetilde{\x} \) of \( \widetilde{\A} \) for it satisfies
+If \( \norm{\E}_2 < \gamma/2 \), then \( \lambda_i(\widetilde{\A}) \) is a simple eigenvalue of \( \widetilde{\A} \), and every unit eigenvector \( \widetilde{\cvec{x}} \) of \( \widetilde{\A} \) for it satisfies
 \[
-\sin\theta(\x, \widetilde{\x}) \ \le\ \frac{\norm{\E}_2}{\gamma - \norm{\E}_2} \ \le\ \frac{2\norm{\E}_2}{\gamma} .
+\sin\theta(\cvec{x}, \widetilde{\cvec{x}}) \ \le\ \frac{\norm{\E}_2}{\gamma - \norm{\E}_2} \ \le\ \frac{2\norm{\E}_2}{\gamma} .
 \]
 :::
 
@@ -266,11 +266,11 @@ Put \( \varepsilon = \norm{\E}_2 \). By @cor-weyl-perturbation, \( \lvert\lambda
 \]
 and similarly \( \lvert\lambda_j(\widetilde{\A}) - \lambda_i(\widetilde{\A})\rvert \ge \gamma - 2\varepsilon > 0 \). So \( \lambda_i(\widetilde{\A}) \) differs from every other \( \lambda_j(\widetilde{\A}) \), and it is a simple eigenvalue of \( \widetilde{\A} \).
 
-By @cor-spectral-complex-matrix there is a unitary matrix whose columns are eigenvectors of \( \widetilde{\A} \), with the eigenvalue \( \lambda_i(\widetilde{\A}) \) first. That eigenspace is one-dimensional, so the first column is \( c\widetilde{\x} \) with \( \lvert c\rvert = 1 \), and replacing it by \( \widetilde{\x} \) keeps the columns orthonormal eigenvectors. Call the result \( \widetilde{\Q} = \begin{pmatrix} \widetilde{\x} & \widetilde{\Q}_2 \end{pmatrix} \). Then \( \widetilde{\vLambda}_2 \) is diagonal with entries \( \lambda_j(\widetilde{\A}) \), \( j \ne i \). In the same way build \( \Q = \begin{pmatrix} \x & \Q_2 \end{pmatrix} \) for \( \A \), with \( \vLambda_1 = (\lambda_i(\A)) \). By the display, the hypothesis of @thm-davis-kahan-frobenius holds with \( k = 1 \) and \( \delta = \gamma - \varepsilon > 0 \), so
+By @cor-spectral-complex-matrix there is a unitary matrix whose columns are eigenvectors of \( \widetilde{\A} \), with the eigenvalue \( \lambda_i(\widetilde{\A}) \) first. That eigenspace is one-dimensional, so the first column is \( c\widetilde{\cvec{x}} \) with \( \lvert c\rvert = 1 \), and replacing it by \( \widetilde{\cvec{x}} \) keeps the columns orthonormal eigenvectors. Call the result \( \widetilde{\Q} = \begin{pmatrix} \widetilde{\cvec{x}} & \widetilde{\Q}_2 \end{pmatrix} \). Then \( \widetilde{\vLambda}_2 \) is diagonal with entries \( \lambda_j(\widetilde{\A}) \), \( j \ne i \). In the same way build \( \Q = \begin{pmatrix} \cvec{x} & \Q_2 \end{pmatrix} \) for \( \A \), with \( \vLambda_1 = (\lambda_i(\A)) \). By the display, the hypothesis of @thm-davis-kahan-frobenius holds with \( k = 1 \) and \( \delta = \gamma - \varepsilon > 0 \), so
 \[
-\sin\theta(\x, \widetilde{\x}) = \norm{\sin\Theta}_F \le \frac{\norm{\E\x}}{\gamma - \varepsilon} \le \frac{\varepsilon}{\gamma - \varepsilon} ,
+\sin\theta(\cvec{x}, \widetilde{\cvec{x}}) = \norm{\sin\Theta}_F \le \frac{\norm{\E\cvec{x}}}{\gamma - \varepsilon} \le \frac{\varepsilon}{\gamma - \varepsilon} ,
 \]
-using \( \norm{\E\x} \le \norm{\E}_2\norm{\x} = \varepsilon \). Finally \( \varepsilon < \gamma/2 \) gives \( \gamma - \varepsilon > \gamma/2 \), so \( \varepsilon/(\gamma - \varepsilon) \le 2\varepsilon/\gamma \). This proves the corollary.
+using \( \norm{\E\cvec{x}} \le \norm{\E}_2\norm{\cvec{x}} = \varepsilon \). Finally \( \varepsilon < \gamma/2 \) gives \( \gamma - \varepsilon > \gamma/2 \), so \( \varepsilon/(\gamma - \varepsilon) \le 2\varepsilon/\gamma \). This proves the corollary.
 :::
 
 To first order in \( \norm{\E}_2 \) the bound reads \( \sin\theta \lesssim \norm{\E}_2/\gamma \): *an eigenvector is as well conditioned as its eigenvalue is isolated.* The constant cannot be improved, and @exr-davis-kahan-c2 shows it. The factor \( 2 \) in the cruder form is the price of the hypothesis \( \norm{\E}_2 < \gamma/2 \), nothing more. In @exm-davis-kahan-small-gap, \( \gamma = 2\eta \) and \( \norm{\E}_2 = \sqrt2\,\eta > \gamma/2 \), so the corollary does not apply there.
@@ -282,14 +282,14 @@ Let \( \A = \diag(2, 0) \) and \( \E = \tfrac34\begin{psmallmatrix} 0 & 1 \\ 1 &
 :::
 
 ::: {.solution}
-*Exact.* \( \widetilde{\A} = \begin{psmallmatrix} 2 & 3/4 \\ 3/4 & 0 \end{psmallmatrix} \) has trace \( 2 \) and determinant \( -\tfrac{9}{16} \), so its eigenvalues are \( 1 \pm \sqrt{1 + 9/16} = 1 \pm \tfrac54 \), that is \( \tfrac94 \) and \( -\tfrac14 \). For \( \tfrac94 \), the first row of \( \widetilde{\A} - \tfrac94\I \) is \( (-\tfrac14, \tfrac34) \), which is orthogonal to \( (3, 1) \), and the second row \( (\tfrac34, -\tfrac94) \) is a multiple of the first; so \( \widetilde{\x} = \tfrac{1}{\sqrt{10}}(3, 1) \). With \( \x = \e_1 \),
+*Exact.* \( \widetilde{\A} = \begin{psmallmatrix} 2 & 3/4 \\ 3/4 & 0 \end{psmallmatrix} \) has trace \( 2 \) and determinant \( -\tfrac{9}{16} \), so its eigenvalues are \( 1 \pm \sqrt{1 + 9/16} = 1 \pm \tfrac54 \), that is \( \tfrac94 \) and \( -\tfrac14 \). For \( \tfrac94 \), the first row of \( \widetilde{\A} - \tfrac94\I \) is \( (-\tfrac14, \tfrac34) \), which is orthogonal to \( (3, 1) \), and the second row \( (\tfrac34, -\tfrac94) \) is a multiple of the first; so \( \widetilde{\cvec{x}} = \tfrac{1}{\sqrt{10}}(3, 1) \). With \( \cvec{x} = \cvec{e}_1 \),
 \[
 \cos\theta = \tfrac{3}{\sqrt{10}},
 \qquad
 \sin\theta = \tfrac{1}{\sqrt{10}} \approx 0.316 .
 \]
 
-*The theorem.* Take \( \vLambda_1 = (2) \) and \( \widetilde{\vLambda}_2 = (-\tfrac14) \), so \( \delta = \tfrac94 \). Since \( \E\e_1 = (0, \tfrac34) \), the bound is \( \tfrac34 / \tfrac94 = \tfrac13 \approx 0.333 \), within six percent of the truth.
+*The theorem.* Take \( \vLambda_1 = (2) \) and \( \widetilde{\vLambda}_2 = (-\tfrac14) \), so \( \delta = \tfrac94 \). Since \( \E\cvec{e}_1 = (0, \tfrac34) \), the bound is \( \tfrac34 / \tfrac94 = \tfrac13 \approx 0.333 \), within six percent of the truth.
 
 *The corollary.* The gap is \( \gamma = 2 \), and \( \E \) is \( \tfrac34 \) times a Hermitian matrix with eigenvalues \( \pm1 \), so \( \norm{\E}_2 = \tfrac34 < 1 = \gamma/2 \). The bound is \( \tfrac{3/4}{2 - 3/4} = \tfrac35 = 0.6 \), and its cruder form is \( 2 \cdot \tfrac34/2 = \tfrac34 \).
 
@@ -313,9 +313,9 @@ Compare what happens to the eigenvectors for \( 1 \pm \eta \) with what happens 
 :::
 
 ::: {.solution}
-The upper-left \( 2 \times 2 \) block is @exm-davis-kahan-small-gap. So the eigenvalues of \( \widetilde{\A} = \A + \E \) are again \( 1 + \eta, 1 - \eta, -2 \), and the eigenvectors for \( 1 \pm \eta \) turn through \( \pi/4 \), to \( \tfrac{1}{\sqrt2}(1, \pm1, 0) \). But they turn **inside** the plane \( U = \Span(\e_1, \e_2) \), which is invariant under both matrices. So the plane has not moved at all: both principal angles between \( U \) and the new plane \( W = U \) are \( 0 \).
+The upper-left \( 2 \times 2 \) block is @exm-davis-kahan-small-gap. So the eigenvalues of \( \widetilde{\A} = \A + \E \) are again \( 1 + \eta, 1 - \eta, -2 \), and the eigenvectors for \( 1 \pm \eta \) turn through \( \pi/4 \), to \( \tfrac{1}{\sqrt2}(1, \pm1, 0) \). But they turn **inside** the plane \( U = \Span(\cvec{e}_1, \cvec{e}_2) \), which is invariant under both matrices. So the plane has not moved at all: both principal angles between \( U \) and the new plane \( W = U \) are \( 0 \).
 
-@thm-davis-kahan-frobenius with \( k = 2 \) sees this. Take \( \Q_1 = \begin{pmatrix} \e_1 & \e_2 \end{pmatrix} \), \( \vLambda_1 = \diag(1 + \eta, 1 - \eta) \) and \( \widetilde{\vLambda}_2 = (-2) \). The separation is \( \delta = (1 - \eta) - (-2) = 3 - \eta \), and \( \norm{\E\Q_1}_F = \norm{\E}_F = 2\eta \), so
+@thm-davis-kahan-frobenius with \( k = 2 \) sees this. Take \( \Q_1 = \begin{pmatrix} \cvec{e}_1 & \cvec{e}_2 \end{pmatrix} \), \( \vLambda_1 = \diag(1 + \eta, 1 - \eta) \) and \( \widetilde{\vLambda}_2 = (-2) \). The separation is \( \delta = (1 - \eta) - (-2) = 3 - \eta \), and \( \norm{\E\Q_1}_F = \norm{\E}_F = 2\eta \), so
 \[
 \norm{\sin\Theta}_F \le \frac{2\eta}{3 - \eta} .
 \]
@@ -351,7 +351,7 @@ This is the practical lesson of the section. When a matrix has a cluster of clos
 
 (b) The diagonal of \( \widetilde{\vLambda}_2 \), the eigenvalues of the **perturbed** matrix belonging to the complement, against the diagonal of \( \vLambda_1 \), the eigenvalues of the **unperturbed** matrix belonging to the subspace. These are the two coefficient matrices of the Sylvester equation, and the proof divides by their separation, which @thm-sep-normal computes as the smallest of those differences. A gap inside the spectrum of \( \A \) alone is useful only after @cor-weyl-perturbation converts it, as in @cor-eigenvector-perturbation.
 
-(c) False. In @exm-davis-kahan-small-gap, \( \norm{\E}_2 = \sqrt2\,\eta \) can be as small as we like compared with \( \norm{\A}_2 = 1 + \eta \), yet each unit eigenvector of \( \A + \E \) makes the angle \( \pi/4 \) with every unit eigenvector of \( \A \), which are the multiples of \( \e_1 \) and \( \e_2 \). What controls eigenvectors is the perturbation relative to the gap, not relative to the matrix.
+(c) False. In @exm-davis-kahan-small-gap, \( \norm{\E}_2 = \sqrt2\,\eta \) can be as small as we like compared with \( \norm{\A}_2 = 1 + \eta \), yet each unit eigenvector of \( \A + \E \) makes the angle \( \pi/4 \) with every unit eigenvector of \( \A \), which are the multiples of \( \cvec{e}_1 \) and \( \cvec{e}_2 \). What controls eigenvectors is the perturbation relative to the gap, not relative to the matrix.
 
 (d) \( \norm{\sin\Theta}_2 = \sin\theta_k \) is one of the numbers whose squares sum to \( \norm{\sin\Theta}_F^2 \). The Frobenius theorem gives \( \sin\theta_k \le \norm{\E\Q_1}_F/\delta \), and \( \norm{\E\Q_1}_F \) can be as large as \( \sqrt{k}\,\norm{\E\Q_1}_2 \). When the two spectra lie on opposite sides of a gap of width \( \delta \), @thm-davis-kahan-one-sided replaces it by \( \norm{\E\Q_1}_2 \), which is never worse and can be \( \sqrt{k} \) times smaller.
 
@@ -369,11 +369,11 @@ Let
 \qquad
 \E = \frac12\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix},
 \]
-and let \( \widetilde{\x} \) be a unit eigenvector of \( \widetilde{\A} = \A + \E \) for its largest eigenvalue.
+and let \( \widetilde{\cvec{x}} \) be a unit eigenvector of \( \widetilde{\A} = \A + \E \) for its largest eigenvalue.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Compute \( \norm{\E}_2 \) and the gap \( \gamma \) of \( \lambda_1(\A) = 5 \).
-2. Use @cor-eigenvector-perturbation to bound \( \sin\theta(\e_1, \widetilde{\x}) \).
+2. Use @cor-eigenvector-perturbation to bound \( \sin\theta(\cvec{e}_1, \widetilde{\cvec{x}}) \).
 3. Use @thm-davis-kahan-frobenius, with the separation estimated by @cor-weyl-perturbation, to obtain a better bound. Hence show that the angle is less than \( 13^\circ \).
 4. Check that \( 2 \) is an eigenvalue of \( \widetilde{\A} \) and find the other two. Recompute the bound of (c) with the exact separation.
 :::
@@ -387,13 +387,13 @@ and let \( \widetilde{\x} \) be a unit eigenvector of \( \widetilde{\A} = \A + \
 \sin\theta \le \frac{\sqrt2/2}{3 - \sqrt2/2} \approx 0.308 .
 \]
 
-(c) By @cor-weyl-perturbation, \( \lambda_2(\widetilde{\A}) \le 2 + \tfrac{\sqrt2}{2} \) and \( \lambda_3(\widetilde{\A}) \le -1 + \tfrac{\sqrt2}{2} \), so both lie at distance at least \( \delta = 3 - \tfrac{\sqrt2}{2} \approx 2.293 \) from \( 5 \). Apply @thm-davis-kahan-frobenius with \( k = 1 \), \( \Q_1 = \e_1 \), \( \vLambda_1 = (5) \) and \( \widetilde{\vLambda}_2 = \diag(\lambda_2(\widetilde{\A}), \lambda_3(\widetilde{\A})) \). Since \( \E\e_1 = (0, \tfrac12, 0) \),
+(c) By @cor-weyl-perturbation, \( \lambda_2(\widetilde{\A}) \le 2 + \tfrac{\sqrt2}{2} \) and \( \lambda_3(\widetilde{\A}) \le -1 + \tfrac{\sqrt2}{2} \), so both lie at distance at least \( \delta = 3 - \tfrac{\sqrt2}{2} \approx 2.293 \) from \( 5 \). Apply @thm-davis-kahan-frobenius with \( k = 1 \), \( \Q_1 = \cvec{e}_1 \), \( \vLambda_1 = (5) \) and \( \widetilde{\vLambda}_2 = \diag(\lambda_2(\widetilde{\A}), \lambda_3(\widetilde{\A})) \). Since \( \E\cvec{e}_1 = (0, \tfrac12, 0) \),
 \[
-\sin\theta \le \frac{\norm{\E\e_1}}{\delta} = \frac{1/2}{3 - \sqrt2/2} \approx 0.218 .
+\sin\theta \le \frac{\norm{\E\cvec{e}_1}}{\delta} = \frac{1/2}{3 - \sqrt2/2} \approx 0.218 .
 \]
-The gain over (b) comes from \( \norm{\E\e_1} = \tfrac12 \) replacing \( \norm{\E}_2 \approx 0.707 \). Since \( \sin 13^\circ \approx 0.225 > 0.218 \) and \( \sin \) increases on \( [0, \pi/2] \), the angle is less than \( 13^\circ \).
+The gain over (b) comes from \( \norm{\E\cvec{e}_1} = \tfrac12 \) replacing \( \norm{\E}_2 \approx 0.707 \). Since \( \sin 13^\circ \approx 0.225 > 0.218 \) and \( \sin \) increases on \( [0, \pi/2] \), the angle is less than \( 13^\circ \).
 
-(d) \( \widetilde{\A} - 2\I = \begin{psmallmatrix} 3 & 1/2 & 0 \\ 1/2 & 0 & 1/2 \\ 0 & 1/2 & -3 \end{psmallmatrix} \) sends \( (1, -6, -1) \) to \( (3 - 3,\ \tfrac12 - \tfrac12,\ -3 + 3) = \0 \), so \( 2 \) is an eigenvalue. The other two have sum \( \tr\widetilde{\A} - 2 = 4 \) and product \( \det\widetilde{\A}/2 \), where expanding along the first row gives \( \det\widetilde{\A} = 5(-2 - \tfrac14) - \tfrac12(-\tfrac12) = -11 \). So they are the roots of \( t^2 - 4t - \tfrac{11}{2} \), namely \( 2 \pm \sqrt{19/2} \approx 5.082, -1.082 \). The exact separation of \( \{2, 2 - \sqrt{19/2}\} \) from \( 5 \) is \( 3 \), and the bound becomes \( \tfrac{1/2}{3} = \tfrac16 \approx 0.167 \). (A direct computation of \( \widetilde{\x} \) gives \( \sin\theta \approx 0.163 \).)
+(d) \( \widetilde{\A} - 2\I = \begin{psmallmatrix} 3 & 1/2 & 0 \\ 1/2 & 0 & 1/2 \\ 0 & 1/2 & -3 \end{psmallmatrix} \) sends \( (1, -6, -1) \) to \( (3 - 3,\ \tfrac12 - \tfrac12,\ -3 + 3) = \cvec{0} \), so \( 2 \) is an eigenvalue. The other two have sum \( \tr\widetilde{\A} - 2 = 4 \) and product \( \det\widetilde{\A}/2 \), where expanding along the first row gives \( \det\widetilde{\A} = 5(-2 - \tfrac14) - \tfrac12(-\tfrac12) = -11 \). So they are the roots of \( t^2 - 4t - \tfrac{11}{2} \), namely \( 2 \pm \sqrt{19/2} \approx 5.082, -1.082 \). The exact separation of \( \{2, 2 - \sqrt{19/2}\} \) from \( 5 \) is \( 3 \), and the bound becomes \( \tfrac{1/2}{3} = \tfrac16 \approx 0.167 \). (A direct computation of \( \widetilde{\cvec{x}} \) gives \( \sin\theta \approx 0.163 \).)
 :::
 
 :::: {#exr-davis-kahan-b2}
@@ -447,7 +447,7 @@ Let \( \widetilde{\A} \in M_n(\nC) \) be Hermitian with \( \widetilde{\Q} = \beg
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that if every eigenvalue of the Hermitian matrix \( \M \) differs from every diagonal entry of \( \widetilde{\vLambda}_2 \) by at least \( \delta > 0 \), then the principal angles between \( \col(\Z) \) and \( \col(\widetilde{\Q}_1) \) satisfy \( \norm{\sin\Theta}_F \le \norm{\R}_F/\delta \).
-2. Deduce: let \( \lambda_i(\widetilde{\A}) \) be a **simple** eigenvalue of \( \widetilde{\A} \), let \( \z \) be a unit vector, \( \mu = \z^{*}\widetilde{\A}\z \) and \( \r = \widetilde{\A}\z - \mu\z \). If every eigenvalue of \( \widetilde{\A} \) other than \( \lambda_i(\widetilde{\A}) \) lies at distance at least \( \delta \) from \( \mu \), then a unit eigenvector \( \widetilde{\x} \) for \( \lambda_i(\widetilde{\A}) \) satisfies \( \sin\theta(\z, \widetilde{\x}) \le \norm{\r}/\delta \).
+2. Deduce: let \( \lambda_i(\widetilde{\A}) \) be a **simple** eigenvalue of \( \widetilde{\A} \), let \( \cvec{z} \) be a unit vector, \( \mu = \cvec{z}^{*}\widetilde{\A}\cvec{z} \) and \( \cvec{r} = \widetilde{\A}\cvec{z} - \mu\cvec{z} \). If every eigenvalue of \( \widetilde{\A} \) other than \( \lambda_i(\widetilde{\A}) \) lies at distance at least \( \delta \) from \( \mu \), then a unit eigenvector \( \widetilde{\cvec{x}} \) for \( \lambda_i(\widetilde{\A}) \) satisfies \( \sin\theta(\cvec{z}, \widetilde{\cvec{x}}) \le \norm{\cvec{r}}/\delta \).
 :::
 
 *Hint: diagonalize \( \M \) and compute \( \widetilde{\Q}_2^{*}\R \) in two ways.*
@@ -460,7 +460,7 @@ Let \( \widetilde{\A} \in M_n(\nC) \) be Hermitian with \( \widetilde{\Q} = \beg
 \]
 Both coefficient matrices are real diagonal, hence normal, and their diagonal entries differ by at least \( \delta \), so, as in the proof of @thm-davis-kahan-frobenius, @thm-sep-normal and @prp-sep-properties (d) give \( \norm{\X'}_F \le \norm{\widetilde{\Q}_2^{*}\R\V}_F/\delta \). By @lem-spectral-frobenius-toolkit (c), \( \norm{\widetilde{\Q}_2^{*}\R\V}_F \le \norm{\R\V}_F = \norm{\R}_F \). Finally, by @thm-sines-of-principal-angles applied as in @lem-davis-kahan-identity, with \( \col(\Z') = \col(\Z) \) in place of \( \col(\Q_1) \), \( \norm{\X'}_F = \norm{\sin\Theta}_F \). This proves (a).
 
-(b) Take \( k = 1 \) and \( \Z = \z \). Then \( \M = (\mu) \), \( \R = \r \), and the only eigenvalue of \( \M \) is \( \mu \). Since \( \lambda_i(\widetilde{\A}) \) is simple, its eigenspace is the line \( \Span(\widetilde{\x}) \), so we may choose \( \widetilde{\Q} \) with first column \( \widetilde{\x} \) and \( \widetilde{\vLambda}_2 \) holding the other eigenvalues of \( \widetilde{\A} \), as in the proof of @cor-eigenvector-perturbation. Part (a) gives \( \sin\theta(\z, \widetilde{\x}) \le \norm{\r}/\delta \). This is the eigenvector companion of a residual bound: everything on the right is computable from \( \z \) and \( \widetilde{\A} \) and a gap estimate, with no unperturbed matrix in sight.
+(b) Take \( k = 1 \) and \( \Z = \cvec{z} \). Then \( \M = (\mu) \), \( \R = \cvec{r} \), and the only eigenvalue of \( \M \) is \( \mu \). Since \( \lambda_i(\widetilde{\A}) \) is simple, its eigenspace is the line \( \Span(\widetilde{\cvec{x}}) \), so we may choose \( \widetilde{\Q} \) with first column \( \widetilde{\cvec{x}} \) and \( \widetilde{\vLambda}_2 \) holding the other eigenvalues of \( \widetilde{\A} \), as in the proof of @cor-eigenvector-perturbation. Part (a) gives \( \sin\theta(\cvec{z}, \widetilde{\cvec{x}}) \le \norm{\cvec{r}}/\delta \). This is the eigenvector companion of a residual bound: everything on the right is computable from \( \cvec{z} \) and \( \widetilde{\A} \) and a gap estimate, with no unperturbed matrix in sight.
 :::
 
 :::: {#exr-davis-kahan-c2}
@@ -469,14 +469,14 @@ Both coefficient matrices are real diagonal, hence normal, and their diagonal en
 Let \( g > 0 \) and \( e > 0 \), and let \( \A = \diag(g, 0) \), \( \E = e\begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that a unit eigenvector \( \widetilde{\x} \) of \( \A + \E \) for its larger eigenvalue makes an angle \( \theta \in [0, \pi/4) \) with \( \e_1 \) satisfying \( \tan 2\theta = 2e/g \).
+1. Show that a unit eigenvector \( \widetilde{\cvec{x}} \) of \( \A + \E \) for its larger eigenvalue makes an angle \( \theta \in [0, \pi/4) \) with \( \cvec{e}_1 \) satisfying \( \tan 2\theta = 2e/g \).
 2. Deduce that \( \sin\theta \cdot g/e \to 1 \) as \( e \to 0^{+} \).
-3. Hence show that for no constant \( c < 1 \) is it true that \( \sin\theta(\x, \widetilde{\x}) \le c\,\norm{\E}_2/\gamma \) for all sufficiently small Hermitian \( \E \), in the setting of @cor-eigenvector-perturbation.
+3. Hence show that for no constant \( c < 1 \) is it true that \( \sin\theta(\cvec{x}, \widetilde{\cvec{x}}) \le c\,\norm{\E}_2/\gamma \) for all sufficiently small Hermitian \( \E \), in the setting of @cor-eigenvector-perturbation.
 :::
 ::::
 
 ::: {.solution}
-(a) The larger eigenvalue of \( \widetilde{\A} = \begin{psmallmatrix} g & e \\ e & 0 \end{psmallmatrix} \) is \( \lambda_+ = h + s \), where \( h = g/2 \) and \( s = \sqrt{h^2 + e^2} \). The first row of \( \widetilde{\A} - \lambda_+\I \) is \( (g - \lambda_+, e) = (h - s, e) \), so \( (e, s - h) \) spans the eigenline, and \( s - h > 0 \). The angle with \( \e_1 \) therefore satisfies \( \tan\theta = t \coloneqq (s - h)/e > 0 \). Using \( s^2 = h^2 + e^2 \),
+(a) The larger eigenvalue of \( \widetilde{\A} = \begin{psmallmatrix} g & e \\ e & 0 \end{psmallmatrix} \) is \( \lambda_+ = h + s \), where \( h = g/2 \) and \( s = \sqrt{h^2 + e^2} \). The first row of \( \widetilde{\A} - \lambda_+\I \) is \( (g - \lambda_+, e) = (h - s, e) \), so \( (e, s - h) \) spans the eigenline, and \( s - h > 0 \). The angle with \( \cvec{e}_1 \) therefore satisfies \( \tan\theta = t \coloneqq (s - h)/e > 0 \). Using \( s^2 = h^2 + e^2 \),
 \[
 1 - t^2 = \frac{e^2 - (s - h)^2}{e^2} = \frac{2h(s - h)}{e^2} > 0 ,
 \]
@@ -503,5 +503,5 @@ multiplying above and below by \( \sqrt{g^2 + 4e^2} + g \). So
 \]
 which tends to \( 2g^2/(g \cdot 2g) = 1 \) as \( e \to 0^{+} \), by continuity of the square root.
 
-(c) Here \( \x = \e_1 \), \( \gamma = g \), and \( \norm{\E}_2 = e \), since \( \E/e \) is Hermitian with eigenvalues \( \pm1 \). If \( \sin\theta \le c\,e/g \) held for all small \( e > 0 \) with some \( c < 1 \), then \( \sin\theta \cdot g/e \le c \) for those \( e \), contradicting (b). So to first order in \( \norm{\E}_2 \), the bound \( \norm{\E}_2/(\gamma - \norm{\E}_2) \) of @cor-eigenvector-perturbation cannot be improved by any constant factor.
+(c) Here \( \cvec{x} = \cvec{e}_1 \), \( \gamma = g \), and \( \norm{\E}_2 = e \), since \( \E/e \) is Hermitian with eigenvalues \( \pm1 \). If \( \sin\theta \le c\,e/g \) held for all small \( e > 0 \) with some \( c < 1 \), then \( \sin\theta \cdot g/e \le c \) for those \( e \), contradicting (b). So to first order in \( \norm{\E}_2 \), the bound \( \norm{\E}_2/(\gamma - \norm{\E}_2) \) of @cor-eigenvector-perturbation cannot be improved by any constant factor.
 :::

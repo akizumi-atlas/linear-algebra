@@ -62,15 +62,15 @@ is monic of the **same degree** \( n \) and \( \lvert b_j - c_j\rvert < \delta \
 ::: {.idea}
 The hard direction, from coefficients to roots, has no formula. The easy direction does: expanding \( (x - \nu_1)\cdots(x - \nu_n) \) writes each coefficient as a polynomial in the roots. So argue by contradiction and let compactness supply the missing formula.
 
-① A bad sequence \( q_k \to p \) has root vectors that stay bounded, by Cauchy's bound. ② By compactness, a subsequence of root vectors converges to some \( \vnu \in \nC^n \). ③ Coefficients are polynomials in roots, so \( (x - \nu_1)\cdots(x - \nu_n) \) has the limiting coefficients, which are those of \( p \). ④ Unique factorization says \( \vnu \) is a rearrangement of \( (\mu_1, \dots, \mu_n) \). ⑤ That rearrangement is a good numbering for the late \( q_k \), which were supposed to have none.
+① A bad sequence \( q_k \to p \) has root vectors that stay bounded, by Cauchy's bound. ② By compactness, a subsequence of root vectors converges to some \( \cvec{\nu} \in \nC^n \). ③ Coefficients are polynomials in roots, so \( (x - \nu_1)\cdots(x - \nu_n) \) has the limiting coefficients, which are those of \( p \). ④ Unique factorization says \( \cvec{\nu} \) is a rearrangement of \( (\mu_1, \dots, \mu_n) \). ⑤ That rearrangement is a good numbering for the late \( q_k \), which were supposed to have none.
 :::
 
 ::: {.proof}
-Suppose the conclusion fails for some \( \varepsilon > 0 \). Then no \( \delta \) works; in particular \( \delta = 1/k \) fails for every integer \( k \ge 1 \). So there is a monic \( q_k(x) = x^n + \sum_{j<n}b_j^{(k)}x^j \) with \( \lvert b_j^{(k)} - c_j\rvert < 1/k \) for every \( j \), whose roots admit **no** numbering within \( \varepsilon \) of \( \mu_1, \dots, \mu_n \). By @cor-complex-polynomial-splits (a), \( q_k = (x - \nu_1^{(k)})\cdots(x - \nu_n^{(k)}) \) for some \( \vnu^{(k)} = (\nu_1^{(k)}, \dots, \nu_n^{(k)}) \in \nC^n \), which lists the roots of \( q_k \) with multiplicity.
+Suppose the conclusion fails for some \( \varepsilon > 0 \). Then no \( \delta \) works; in particular \( \delta = 1/k \) fails for every integer \( k \ge 1 \). So there is a monic \( q_k(x) = x^n + \sum_{j<n}b_j^{(k)}x^j \) with \( \lvert b_j^{(k)} - c_j\rvert < 1/k \) for every \( j \), whose roots admit **no** numbering within \( \varepsilon \) of \( \mu_1, \dots, \mu_n \). By @cor-complex-polynomial-splits (a), \( q_k = (x - \nu_1^{(k)})\cdots(x - \nu_n^{(k)}) \) for some \( \cvec{\nu}^{(k)} = (\nu_1^{(k)}, \dots, \nu_n^{(k)}) \in \nC^n \), which lists the roots of \( q_k \) with multiplicity.
 
-*The root vectors are bounded.* Put \( M = \max_j\lvert c_j\rvert \). Then \( \lvert b_j^{(k)}\rvert < M + 1 \), so by @lem-cauchy-root-bound every \( \lvert \nu_i^{(k)}\rvert \le M + 2 \), and \( \norm{\vnu^{(k)}}_2 \le \sqrt n\,(M + 2) \). By compactness, fact (A3), the sequence \( (\vnu^{(k)}) \) has a subsequence \( (\vnu^{(k_l)})_{l \ge 1} \) converging in \( \nC^n \) to some \( \vnu = (\nu_1, \dots, \nu_n) \). Since \( \lvert \nu_i^{(k_l)} - \nu_i\rvert \le \norm{\vnu^{(k_l)} - \vnu}_2 \), each coordinate converges: \( \nu_i^{(k_l)} \to \nu_i \).
+*The root vectors are bounded.* Put \( M = \max_j\lvert c_j\rvert \). Then \( \lvert b_j^{(k)}\rvert < M + 1 \), so by @lem-cauchy-root-bound every \( \lvert \nu_i^{(k)}\rvert \le M + 2 \), and \( \norm{\cvec{\nu}^{(k)}}_2 \le \sqrt n\,(M + 2) \). By compactness, fact (A3), the sequence \( (\cvec{\nu}^{(k)}) \) has a subsequence \( (\cvec{\nu}^{(k_l)})_{l \ge 1} \) converging in \( \nC^n \) to some \( \cvec{\nu} = (\nu_1, \dots, \nu_n) \). Since \( \lvert \nu_i^{(k_l)} - \nu_i\rvert \le \norm{\cvec{\nu}^{(k_l)} - \cvec{\nu}}_2 \), each coordinate converges: \( \nu_i^{(k_l)} \to \nu_i \).
 
-*The limit is a root vector of \( p \).* Expanding the product \( (x - z_1)\cdots(x - z_n) \) gives \( x^n + \sum_{j<n}s_j(z_1, \dots, z_n)x^j \), where each \( s_j \) is a fixed polynomial with integer coefficients in \( z_1, \dots, z_n \) (it is \( \pm \) the sum of all products of \( n - j \) of the \( z_i \) with distinct indices). Hence \( b_j^{(k)} = s_j(\vnu^{(k)}) \). Along the subsequence, the algebra of limits gives \( s_j(\vnu^{(k_l)}) \to s_j(\vnu) \), while \( b_j^{(k_l)} \to c_j \) by the choice of \( q_k \). Limits are unique, so \( s_j(\vnu) = c_j \) for every \( j \), that is,
+*The limit is a root vector of \( p \).* Expanding the product \( (x - z_1)\cdots(x - z_n) \) gives \( x^n + \sum_{j<n}s_j(z_1, \dots, z_n)x^j \), where each \( s_j \) is a fixed polynomial with integer coefficients in \( z_1, \dots, z_n \) (it is \( \pm \) the sum of all products of \( n - j \) of the \( z_i \) with distinct indices). Hence \( b_j^{(k)} = s_j(\cvec{\nu}^{(k)}) \). Along the subsequence, the algebra of limits gives \( s_j(\cvec{\nu}^{(k_l)}) \to s_j(\cvec{\nu}) \), while \( b_j^{(k_l)} \to c_j \) by the choice of \( q_k \). Limits are unique, so \( s_j(\cvec{\nu}) = c_j \) for every \( j \), that is,
 \[
 (x - \nu_1)(x - \nu_2)\cdots(x - \nu_n) = p(x) = (x - \mu_1)(x - \mu_2)\cdots(x - \mu_n) .
 \]
@@ -103,11 +103,11 @@ Let \( \A, \B \in M_n(\nC) \), and let \( \lambda_1, \dots, \lambda_n \) be the 
 :::
 
 ::: {.idea}
-The quantity \( \prod_i\lvert \lambda_i - \mu\rvert \) is \( \lvert \det(\A - \mu\I)\rvert \), and it is at least the \( n \)-th power of the smallest factor. Bound the determinant above by Hadamard's inequality, after rotating to an orthonormal basis whose first vector is an eigenvector \( \x \) of \( \B \). The first column is then \( (\A - \mu\I)\x = (\A - \B)\x \), which is small. The other \( n - 1 \) columns are merely bounded. So one small factor meets \( n - 1 \) bounded ones, and taking \( n \)-th roots produces the exponent \( 1/n \).
+The quantity \( \prod_i\lvert \lambda_i - \mu\rvert \) is \( \lvert \det(\A - \mu\I)\rvert \), and it is at least the \( n \)-th power of the smallest factor. Bound the determinant above by Hadamard's inequality, after rotating to an orthonormal basis whose first vector is an eigenvector \( \cvec{x} \) of \( \B \). The first column is then \( (\A - \mu\I)\cvec{x} = (\A - \B)\cvec{x} \), which is small. The other \( n - 1 \) columns are merely bounded. So one small factor meets \( n - 1 \) bounded ones, and taking \( n \)-th roots produces the exponent \( 1/n \).
 :::
 
 ::: {.proof}
-Let \( \x \) be an eigenvector of \( \B \) for \( \mu \) with \( \norm{\x}_2 = 1 \). By @cor-extend-orthonormal-basis, extend \( (\x) \) to an orthonormal basis \( (\u_1, \dots, \u_n) \) of \( \nC^n \) with \( \u_1 = \x \), and let \( \U \) be the unitary matrix with these columns. Then \( \U^{*}\U = \I \), so \( \lvert\det\U\rvert^2 = \det\U^{*}\det\U = 1 \) by @thm-det-multiplicative and @thm-det-transpose.
+Let \( \cvec{x} \) be an eigenvector of \( \B \) for \( \mu \) with \( \norm{\cvec{x}}_2 = 1 \). By @cor-extend-orthonormal-basis, extend \( (\cvec{x}) \) to an orthonormal basis \( (\cvec{u}_1, \dots, \cvec{u}_n) \) of \( \nC^n \) with \( \cvec{u}_1 = \cvec{x} \), and let \( \U \) be the unitary matrix with these columns. Then \( \U^{*}\U = \I \), so \( \lvert\det\U\rvert^2 = \det\U^{*}\det\U = 1 \) by @thm-det-multiplicative and @thm-det-transpose.
 
 By @cor-det-product-eigenvalues-again applied to \( \A - \mu\I \), whose eigenvalues are the \( \lambda_i - \mu \), listed with the same multiplicities (@thm-spectral-mapping, with \( q(x) = x - \mu \)), and by @thm-det-multiplicative,
 \[
@@ -115,9 +115,9 @@ By @cor-det-product-eigenvalues-again applied to \( \A - \mu\I \), whose eigenva
 = \lvert\det(\A - \mu\I)\rvert
 = \lvert\det\bigl((\A - \mu\I)\U\bigr)\rvert .
 \]
-The \( j \)-th column of \( (\A - \mu\I)\U \) is \( (\A - \mu\I)\u_j \). Hadamard's inequality @thm-hadamard-inequality (b) bounds the determinant by the product of the column lengths.
+The \( j \)-th column of \( (\A - \mu\I)\U \) is \( (\A - \mu\I)\cvec{u}_j \). Hadamard's inequality @thm-hadamard-inequality (b) bounds the determinant by the product of the column lengths.
 
-For \( j = 1 \), \( (\A - \mu\I)\x = \A\x - \B\x = (\A - \B)\x \), so \( \norm{(\A - \mu\I)\u_1}_2 \le \norm{\A - \B}_2 \) by @thm-operator-norm-properties (a). For \( j \ge 2 \), the triangle inequality (@cor-triangle-inequality) gives \( \norm{(\A - \mu\I)\u_j}_2 \le \norm{\A}_2 + \lvert\mu\rvert \), and \( \lvert\mu\rvert \le \rho(\B) \le \norm{\B}_2 \) by @thm-spectral-radius-le-norm. Writing \( \delta = \min_i\lvert \lambda_i - \mu\rvert \), each factor on the left is at least \( \delta \), so
+For \( j = 1 \), \( (\A - \mu\I)\cvec{x} = \A\cvec{x} - \B\cvec{x} = (\A - \B)\cvec{x} \), so \( \norm{(\A - \mu\I)\cvec{u}_1}_2 \le \norm{\A - \B}_2 \) by @thm-operator-norm-properties (a). For \( j \ge 2 \), the triangle inequality (@cor-triangle-inequality) gives \( \norm{(\A - \mu\I)\cvec{u}_j}_2 \le \norm{\A}_2 + \lvert\mu\rvert \), and \( \lvert\mu\rvert \le \rho(\B) \le \norm{\B}_2 \) by @thm-spectral-radius-le-norm. Writing \( \delta = \min_i\lvert \lambda_i - \mu\rvert \), each factor on the left is at least \( \delta \), so
 \[
 \delta^{n} \le \prod_{i=1}^{n}\lvert \lambda_i - \mu\rvert
 \le \norm{\A - \B}_2\,\bigl(\norm{\A}_2 + \norm{\B}_2\bigr)^{n-1} .
@@ -130,17 +130,17 @@ The bound needs no hypothesis on \( \A \): no diagonalizability, no normality. I
 ::: {#exm-jordan-root-perturbation}
 [The Jordan block meets Elsner's bound]
 
-Let \( n \ge 2 \) and \( 0 < \varepsilon \le 1 \), and put \( \A = \J_n(0) \) and \( \B = \J_n(0) + \varepsilon\,\e_n\e_1\tp \). Compare the movement of the eigenvalues with Elsner's bound, and show that no bound of the form \( C(\norm{\A}_2 + \norm{\B}_2)^{1-\alpha}\norm{\A - \B}_2^{\alpha} \) with \( \alpha > 1/n \) can hold for all \( \A, \B \in M_n(\nC) \).
+Let \( n \ge 2 \) and \( 0 < \varepsilon \le 1 \), and put \( \A = \J_n(0) \) and \( \B = \J_n(0) + \varepsilon\,\cvec{e}_n\cvec{e}_1\tp \). Compare the movement of the eigenvalues with Elsner's bound, and show that no bound of the form \( C(\norm{\A}_2 + \norm{\B}_2)^{1-\alpha}\norm{\A - \B}_2^{\alpha} \) with \( \alpha > 1/n \) can hold for all \( \A, \B \in M_n(\nC) \).
 :::
 
 ::: {.solution}
 *The eigenvalues.* The matrix \( \B \) is the one of @exm-jordan-block-perturbation with \( k = n \), where \( p_{\B}(x) = x^n - \varepsilon \) was computed. So the eigenvalues of \( \B \) are the \( n \) complex \( n \)-th roots of \( \varepsilon \), each of modulus \( \varepsilon^{1/n} \), while \( \A \) has the single eigenvalue \( 0 \). Every eigenvalue has moved exactly \( \varepsilon^{1/n} \).
 
-*The norms.* \( \A - \B = -\varepsilon\,\e_n\e_1\tp \) has the single non-zero entry \( -\varepsilon \), so \( \norm{\A - \B}_2 = \varepsilon \) (@thm-operator-norm-formulas (c)). Next, \( \B\e_1 = \varepsilon\e_n \) and \( \B\e_j = \e_{j-1} \) for \( j \ge 2 \), so for \( \x = (x_1, \dots, x_n) \)
+*The norms.* \( \A - \B = -\varepsilon\,\cvec{e}_n\cvec{e}_1\tp \) has the single non-zero entry \( -\varepsilon \), so \( \norm{\A - \B}_2 = \varepsilon \) (@thm-operator-norm-formulas (c)). Next, \( \B\cvec{e}_1 = \varepsilon\cvec{e}_n \) and \( \B\cvec{e}_j = \cvec{e}_{j-1} \) for \( j \ge 2 \), so for \( \cvec{x} = (x_1, \dots, x_n) \)
 \[
-\norm{\B\x}_2^2 = \varepsilon^2\lvert x_1\rvert^2 + \sum_{j=2}^{n}\lvert x_j\rvert^2 \le \norm{\x}_2^2 ,
+\norm{\B\cvec{x}}_2^2 = \varepsilon^2\lvert x_1\rvert^2 + \sum_{j=2}^{n}\lvert x_j\rvert^2 \le \norm{\cvec{x}}_2^2 ,
 \]
-with equality at \( \x = \e_2 \). Hence \( \norm{\B}_2 = 1 \), and the same computation with \( \varepsilon = 0 \) gives \( \norm{\A}_2 = 1 \).
+with equality at \( \cvec{x} = \cvec{e}_2 \). Hence \( \norm{\B}_2 = 1 \), and the same computation with \( \varepsilon = 0 \) gives \( \norm{\A}_2 = 1 \).
 
 *The comparison.* Elsner's bound is \( 2^{1 - 1/n}\varepsilon^{1/n} \), and the actual movement is \( \varepsilon^{1/n} \). The bound is attained up to a factor \( 2^{1 - 1/n} < 2 \).
 
@@ -315,9 +315,9 @@ The factor \( 2n - 1 \) is not the best possible, and bounds with a factor indep
 ::: {.solution}
 (a) See @thm-roots-continuous. The polynomial \( q \) must be **monic** and of the **same degree** \( n \) as \( p \).
 
-(b) Compactness, fact (A3), supplies a convergent subsequence of the bounded root vectors \( \vnu^{(k)} \). The lemma uses the intermediate value theorem, fact (A5), to show that a locally constant integer-valued function on \( [0, 1] \) is constant.
+(b) Compactness, fact (A3), supplies a convergent subsequence of the bounded root vectors \( \cvec{\nu}^{(k)} \). The lemma uses the intermediate value theorem, fact (A5), to show that a locally constant integer-valued function on \( [0, 1] \) is constant.
 
-(c) False. Take \( \A = \J_2(0) \) and \( \B = \J_2(0) + 10^{-8}\e_2\e_1\tp \), so \( \norm{\B - \A}_2 = 10^{-8} \). By @exm-jordan-root-perturbation with \( n = 2 \), the eigenvalues of \( \B \) are \( \pm 10^{-4} \), at distance \( 10^{-4} \) from the only eigenvalue \( 0 \) of \( \A \).
+(c) False. Take \( \A = \J_2(0) \) and \( \B = \J_2(0) + 10^{-8}\cvec{e}_2\cvec{e}_1\tp \), so \( \norm{\B - \A}_2 = 10^{-8} \). By @exm-jordan-root-perturbation with \( n = 2 \), the eigenvalues of \( \B \) are \( \pm 10^{-4} \), at distance \( 10^{-4} \) from the only eigenvalue \( 0 \) of \( \A \).
 
 (d) False. In the warning after @cor-isolated-gershgorin-disc, \( D_1 \cup D_2 \) is disjoint from \( D_3 = \{10\} \), yet \( D_1 = \{\lvert z\rvert \le 1\} \) contains neither eigenvalue \( \pm 2 \). The counting theorem counts in the union.
 
