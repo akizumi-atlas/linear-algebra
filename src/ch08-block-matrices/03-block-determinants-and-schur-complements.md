@@ -4,16 +4,16 @@ Section 1 inverted block triangular matrices, and Section 2 cleared blocks witho
 
 ## Eliminating a block
 
-Suppose we must solve a linear system whose unknowns come in two groups, \( \x \in F^k \) and \( \y \in F^l \):
+Suppose we must solve a linear system whose unknowns come in two groups, \( \cvec{x} \in F^k \) and \( \cvec{y} \in F^l \):
 \[
-\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix}\begin{pmatrix} \x \\ \y \end{pmatrix} = \begin{pmatrix} \f \\ \g \end{pmatrix}, \qquad\text{that is,}\qquad
-\begin{aligned} \A\x + \B\y &= \f, \\ \C\x + \D\y &= \g, \end{aligned}
+\begin{pmatrix} \A & \B \\ \C & \D \end{pmatrix}\begin{pmatrix} \cvec{x} \\ \cvec{y} \end{pmatrix} = \begin{pmatrix} \cvec{f} \\ \cvec{g} \end{pmatrix}, \qquad\text{that is,}\qquad
+\begin{aligned} \A\cvec{x} + \B\cvec{y} &= \cvec{f}, \\ \C\cvec{x} + \D\cvec{y} &= \cvec{g}, \end{aligned}
 \]
-with \( \A \in M_k(F) \) invertible. Do what we would do for two equations in two numbers: solve the first equation for \( \x \), and substitute. The first equation gives \( \x = \A^{-1}(\f - \B\y) \). Substituting into the second,
+with \( \A \in M_k(F) \) invertible. Do what we would do for two equations in two numbers: solve the first equation for \( \cvec{x} \), and substitute. The first equation gives \( \cvec{x} = \A^{-1}(\cvec{f} - \B\cvec{y}) \). Substituting into the second,
 \[
-\C \A^{-1}\f - \C \A^{-1}\B\y + \D\y = \g, \qquad\text{so}\qquad (\D - \C \A^{-1}\B)\,\y = \g - \C \A^{-1}\f .
+\C \A^{-1}\cvec{f} - \C \A^{-1}\B\cvec{y} + \D\cvec{y} = \cvec{g}, \qquad\text{so}\qquad (\D - \C \A^{-1}\B)\,\cvec{y} = \cvec{g} - \C \A^{-1}\cvec{f} .
 \]
-The unknown \( \x \) has disappeared, and \( \y \) solves a smaller system whose matrix is \( \D - \C \A^{-1}\B \). Once \( \y \) is known, \( \x = \A^{-1}(\f - \B\y) \). So the big system is solvable for every right-hand side exactly when the small matrix \( \D - \C \A^{-1}\B \) allows it, and this matrix will keep appearing.
+The unknown \( \cvec{x} \) has disappeared, and \( \cvec{y} \) solves a smaller system whose matrix is \( \D - \C \A^{-1}\B \). Once \( \cvec{y} \) is known, \( \cvec{x} = \A^{-1}(\cvec{f} - \B\cvec{y}) \). So the big system is solvable for every right-hand side exactly when the small matrix \( \D - \C \A^{-1}\B \) allows it, and this matrix will keep appearing.
 
 For \( k = l = 1 \) we have met it before: \( d - cb/a = (ad - bc)/a \) is the determinant divided by the pivot \( a \), which is what Gaussian elimination leaves in the corner after clearing the entry \( c \).
 
@@ -245,7 +245,7 @@ When \( \M \) is real symmetric, \( \M/\A \) is again symmetric, and Chapter 13 
 
 ## The Sherman–Morrison–Woodbury formula
 
-Chapter 7 proved the Matrix Determinant Lemma, \( \det(\I_n + \u\v\tp) = 1 + \v\tp\u \) (@thm-matrix-determinant-lemma), by bordering \( \I_n + \u\v\tp \) into a larger block matrix. There is a matching statement about inverses: if we already know \( \A^{-1} \) and change \( \A \) by a low-rank term \( \U \C \V \), the new inverse should cost only a small inversion. The trick is to find one block matrix that has \( \A \) in one corner and \( \A + \U \C \V \) as a Schur complement, and then to compute its inverse twice.
+Chapter 7 proved the Matrix Determinant Lemma, \( \det(\I_n + \cvec{u}\cvec{v}\tp) = 1 + \cvec{v}\tp\cvec{u} \) (@thm-matrix-determinant-lemma), by bordering \( \I_n + \cvec{u}\cvec{v}\tp \) into a larger block matrix. There is a matching statement about inverses: if we already know \( \A^{-1} \) and change \( \A \) by a low-rank term \( \U \C \V \), the new inverse should cost only a small inversion. The trick is to find one block matrix that has \( \A \) in one corner and \( \A + \U \C \V \) as a Schur complement, and then to compute its inverse twice.
 
 ::: {#thm-woodbury}
 [Sherman–Morrison–Woodbury Formula]
@@ -295,27 +295,27 @@ The formula is useful when \( k \) is much smaller than \( n \) and \( \A^{-1} \
 ::: {#cor-sherman-morrison}
 [Sherman–Morrison Formula]
 
-Let \( \A \in M_n(F) \) be invertible and \( \u, \v \in F^n \). Then \( \A + \u\v\tp \) is invertible if and only if \( 1 + \v\tp \A^{-1}\u \ne 0 \), and in that case
+Let \( \A \in M_n(F) \) be invertible and \( \cvec{u}, \cvec{v} \in F^n \). Then \( \A + \cvec{u}\cvec{v}\tp \) is invertible if and only if \( 1 + \cvec{v}\tp \A^{-1}\cvec{u} \ne 0 \), and in that case
 \[
-(\A + \u\v\tp)^{-1} = \A^{-1} - \frac{\A^{-1}\u\,\v\tp \A^{-1}}{1 + \v\tp \A^{-1}\u} .
+(\A + \cvec{u}\cvec{v}\tp)^{-1} = \A^{-1} - \frac{\A^{-1}\cvec{u}\,\cvec{v}\tp \A^{-1}}{1 + \cvec{v}\tp \A^{-1}\cvec{u}} .
 \]
-Moreover \( \det(\A + \u\v\tp) = \det \A\,(1 + \v\tp \A^{-1}\u) \).
+Moreover \( \det(\A + \cvec{u}\cvec{v}\tp) = \det \A\,(1 + \cvec{v}\tp \A^{-1}\cvec{u}) \).
 :::
 
 ::: {.proof}
-Apply @thm-woodbury with \( k = 1 \), \( \C = (1) \), \( \U = \u \) and \( \V = \v\tp \). Then \( \W = (1 + \v\tp \A^{-1}\u) \) is a \( 1 \times 1 \) matrix, invertible exactly when its entry is non-zero, with inverse the reciprocal. Multiplying by a \( 1 \times 1 \) matrix is multiplying by its entry, which gives the displayed formula; and \( \det \W \) is the entry itself.
+Apply @thm-woodbury with \( k = 1 \), \( \C = (1) \), \( \U = \cvec{u} \) and \( \V = \cvec{v}\tp \). Then \( \W = (1 + \cvec{v}\tp \A^{-1}\cvec{u}) \) is a \( 1 \times 1 \) matrix, invertible exactly when its entry is non-zero, with inverse the reciprocal. Multiplying by a \( 1 \times 1 \) matrix is multiplying by its entry, which gives the displayed formula; and \( \det \W \) is the entry itself.
 :::
 
-For example, over \( \nQ \) let \( \A = \diag(1, -1) \), so \( \A^{-1} = \A \), and \( \u = (1, 1) \). For \( \v = (2, 1) \), \( \A^{-1}\u = (1, -1) \), \( \v\tp \A^{-1} = \begin{pmatrix} 2 & -1 \end{pmatrix} \) and \( 1 + \v\tp \A^{-1}\u = 1 + (2 - 1) = 2 \ne 0 \). So \( \A + \u\v\tp = \begin{pmatrix} 3 & 1 \\ 2 & 0 \end{pmatrix} \) has determinant \( \det \A \cdot 2 = -2 \), and
+For example, over \( \nQ \) let \( \A = \diag(1, -1) \), so \( \A^{-1} = \A \), and \( \cvec{u} = (1, 1) \). For \( \cvec{v} = (2, 1) \), \( \A^{-1}\cvec{u} = (1, -1) \), \( \cvec{v}\tp \A^{-1} = \begin{pmatrix} 2 & -1 \end{pmatrix} \) and \( 1 + \cvec{v}\tp \A^{-1}\cvec{u} = 1 + (2 - 1) = 2 \ne 0 \). So \( \A + \cvec{u}\cvec{v}\tp = \begin{pmatrix} 3 & 1 \\ 2 & 0 \end{pmatrix} \) has determinant \( \det \A \cdot 2 = -2 \), and
 \[
 \begin{aligned}
-(\A + \u\v\tp)^{-1}
+(\A + \cvec{u}\cvec{v}\tp)^{-1}
   &= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} - \frac12\begin{pmatrix} 1 \\ -1 \end{pmatrix}\begin{pmatrix} 2 & -1 \end{pmatrix} \\
   &= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} - \begin{pmatrix} 1 & -\frac12 \\ -1 & \frac12 \end{pmatrix}
    = \begin{pmatrix} 0 & \frac12 \\ 1 & -\frac32 \end{pmatrix},
 \end{aligned}
 \]
-which agrees with @thm-two-by-two-inverse. For \( \v = (1, 2) \) instead, \( 1 + \v\tp \A^{-1}\u = 1 + (1 - 2) = 0 \), and indeed \( \A + \u\v\tp = \begin{pmatrix} 2 & 2 \\ 1 & 1 \end{pmatrix} \) is not invertible.
+which agrees with @thm-two-by-two-inverse. For \( \cvec{v} = (1, 2) \) instead, \( 1 + \cvec{v}\tp \A^{-1}\cvec{u} = 1 + (1 - 2) = 0 \), and indeed \( \A + \cvec{u}\cvec{v}\tp = \begin{pmatrix} 2 & 2 \\ 1 & 1 \end{pmatrix} \) is not invertible.
 
 With \( \A = \I_n \), the determinant statement is the Matrix Determinant Lemma of Chapter 7, now obtained as a special case of a formula about general low-rank updates, and it matches @exr-special-determinants-c3.
 
@@ -440,20 +440,20 @@ By @thm-schur-determinant, \( \det \M = \det \A\det(\M/\A) = 1 \cdot 0 = 0 \). B
 :::: {#exr-block-determinants-and-schur-complements-b2}
 [B2: A rank-one update]
 
-Let \( \A = \diag(1, 2, 4) \in M_3(\nQ) \), \( \u = (1, 1, 1) \) and \( \v = (1, -1, 2) \). Use @cor-sherman-morrison to find \( \det(\A + \u\v\tp) \) and \( (\A + \u\v\tp)^{-1} \), and check one entry.
+Let \( \A = \diag(1, 2, 4) \in M_3(\nQ) \), \( \cvec{u} = (1, 1, 1) \) and \( \cvec{v} = (1, -1, 2) \). Use @cor-sherman-morrison to find \( \det(\A + \cvec{u}\cvec{v}\tp) \) and \( (\A + \cvec{u}\cvec{v}\tp)^{-1} \), and check one entry.
 ::::
 
 ::: {.solution}
-\( \A^{-1} = \diag(1, \frac12, \frac14) \), so \( \A^{-1}\u = (1, \frac12, \frac14) \) and \( \v\tp \A^{-1} = \begin{pmatrix} 1 & -\frac12 & \frac12 \end{pmatrix} \). Then \( \v\tp \A^{-1}\u = 1 - \frac12 + \frac12 = 1 \), so \( 1 + \v\tp \A^{-1}\u = 2 \ne 0 \). By @cor-sherman-morrison, \( \A + \u\v\tp \) is invertible, \( \det(\A + \u\v\tp) = 8 \cdot 2 = 16 \), and
+\( \A^{-1} = \diag(1, \frac12, \frac14) \), so \( \A^{-1}\cvec{u} = (1, \frac12, \frac14) \) and \( \cvec{v}\tp \A^{-1} = \begin{pmatrix} 1 & -\frac12 & \frac12 \end{pmatrix} \). Then \( \cvec{v}\tp \A^{-1}\cvec{u} = 1 - \frac12 + \frac12 = 1 \), so \( 1 + \cvec{v}\tp \A^{-1}\cvec{u} = 2 \ne 0 \). By @cor-sherman-morrison, \( \A + \cvec{u}\cvec{v}\tp \) is invertible, \( \det(\A + \cvec{u}\cvec{v}\tp) = 8 \cdot 2 = 16 \), and
 \[
 \begin{aligned}
-(\A + \u\v\tp)^{-1}
+(\A + \cvec{u}\cvec{v}\tp)^{-1}
   &= \diag\big(1, \tfrac12, \tfrac14\big) - \frac12\begin{pmatrix} 1 \\ \frac12 \\ \frac14 \end{pmatrix}\begin{pmatrix} 1 & -\frac12 & \frac12 \end{pmatrix} \\
   &= \begin{pmatrix} 1 & 0 & 0 \\ 0 & \frac12 & 0 \\ 0 & 0 & \frac14 \end{pmatrix} - \begin{pmatrix} \frac12 & -\frac14 & \frac14 \\ \frac14 & -\frac18 & \frac18 \\ \frac18 & -\frac1{16} & \frac1{16} \end{pmatrix} \\
   &= \begin{pmatrix} \frac12 & \frac14 & -\frac14 \\ -\frac14 & \frac58 & -\frac18 \\ -\frac18 & \frac1{16} & \frac3{16} \end{pmatrix}.
 \end{aligned}
 \]
-Check: \( \A + \u\v\tp = \begin{pmatrix} 2 & -1 & 2 \\ 1 & 1 & 2 \\ 1 & -1 & 6 \end{pmatrix} \), and its row \( 1 \) times column \( 1 \) of the answer is \( 1 + \frac14 - \frac14 = 1 \), times column \( 2 \) is \( \frac12 - \frac58 + \frac18 = 0 \).
+Check: \( \A + \cvec{u}\cvec{v}\tp = \begin{pmatrix} 2 & -1 & 2 \\ 1 & 1 & 2 \\ 1 & -1 & 6 \end{pmatrix} \), and its row \( 1 \) times column \( 1 \) of the answer is \( 1 + \frac14 - \frac14 = 1 \), times column \( 2 \) is \( \frac12 - \frac58 + \frac18 = 0 \).
 :::
 
 :::: {#exr-block-determinants-and-schur-complements-b3}
@@ -519,7 +519,7 @@ By @thm-schur-determinant (a) and (b), \( \det \M = \det \I_m\det(\I_n + \B \A) 
 \end{aligned}
 \]
 
-(c) Let \( \u, \v \in F^n \), and apply (a) with the sizes \( m, n \) there replaced by \( n, 1 \): \( \A = \u \in M_{n \times 1}(F) \) and \( \B = \v\tp \in M_{1 \times n}(F) \). Then \( \det(\I_n + \u\v\tp) = \det(\I_1 + \v\tp\u) = 1 + \v\tp\u \), because the determinant of a \( 1 \times 1 \) matrix is its entry.
+(c) Let \( \cvec{u}, \cvec{v} \in F^n \), and apply (a) with the sizes \( m, n \) there replaced by \( n, 1 \): \( \A = \cvec{u} \in M_{n \times 1}(F) \) and \( \B = \cvec{v}\tp \in M_{1 \times n}(F) \). Then \( \det(\I_n + \cvec{u}\cvec{v}\tp) = \det(\I_1 + \cvec{v}\tp\cvec{u}) = 1 + \cvec{v}\tp\cvec{u} \), because the determinant of a \( 1 \times 1 \) matrix is its entry.
 :::
 
 :::: {#exr-block-determinants-and-schur-complements-c2}
@@ -528,19 +528,19 @@ By @thm-schur-determinant (a) and (b), \( \det \M = \det \I_m\det(\I_n + \B \A) 
 Let \( \A \in M_n(F) \), and for \( 1 \le k \le n \) let \( \A_k \) be its leading principal submatrix (the top-left \( k \times k \) corner), as in @exr-lu-factorization-c1.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Suppose \( \A_{k-1} \) is invertible, where \( 2 \le k \le n \), and write \( \A_k = \begin{pmatrix} \A_{k-1} & \b \\ \c\tp & d \end{pmatrix} \). Show that \( s_k \coloneqq \A_k/\A_{k-1} \) is the scalar \( d - \c\tp \A_{k-1}^{-1}\b \), and that \( \det \A_k = \det \A_{k-1}\cdot s_k \).
+1. Suppose \( \A_{k-1} \) is invertible, where \( 2 \le k \le n \), and write \( \A_k = \begin{pmatrix} \A_{k-1} & \cvec{b} \\ \cvec{c}\tp & d \end{pmatrix} \). Show that \( s_k \coloneqq \A_k/\A_{k-1} \) is the scalar \( d - \cvec{c}\tp \A_{k-1}^{-1}\cvec{b} \), and that \( \det \A_k = \det \A_{k-1}\cdot s_k \).
 2. Suppose \( \A_1, \dots, \A_n \) are all invertible, and put \( s_1 = a_{11} \). Prove that \( \det \A_k = s_1s_2\cdots s_k \) for every \( k \), and that every \( s_k \) is non-zero.
-3. Keep the hypothesis of (b). In the proof of @exr-lu-factorization-c1 (c), the last pivot is \( z = d - \x\tp\y \) with \( \y = \L'^{-1}\b \) and \( \x\tp = \c\tp \U'^{-1} \). Show that \( z = \A_n/\A_{n-1} \). Deduce that the diagonal entries of \( \U \) in the LU factorization are \( u_{kk} = \det \A_k / \det \A_{k-1} \), with \( \det \A_0 \coloneqq 1 \).
+3. Keep the hypothesis of (b). In the proof of @exr-lu-factorization-c1 (c), the last pivot is \( z = d - \cvec{x}\tp\cvec{y} \) with \( \cvec{y} = \L'^{-1}\cvec{b} \) and \( \cvec{x}\tp = \cvec{c}\tp \U'^{-1} \). Show that \( z = \A_n/\A_{n-1} \). Deduce that the diagonal entries of \( \U \) in the LU factorization are \( u_{kk} = \det \A_k / \det \A_{k-1} \), with \( \det \A_0 \coloneqq 1 \).
 4. Check (c) for \( \A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix} \) over \( \nQ \).
 :::
 ::::
 
 ::: {.solution}
-(a) With the partition \( k - 1, 1 \), @def-schur-complement gives the \( 1 \times 1 \) matrix \( \A_k/\A_{k-1} = d - \c\tp \A_{k-1}^{-1}\b \), which we identify with its entry. By @thm-schur-determinant (a), \( \det \A_k = \det \A_{k-1}\det(s_k) = \det \A_{k-1}\cdot s_k \).
+(a) With the partition \( k - 1, 1 \), @def-schur-complement gives the \( 1 \times 1 \) matrix \( \A_k/\A_{k-1} = d - \cvec{c}\tp \A_{k-1}^{-1}\cvec{b} \), which we identify with its entry. By @thm-schur-determinant (a), \( \det \A_k = \det \A_{k-1}\det(s_k) = \det \A_{k-1}\cdot s_k \).
 
 (b) By induction on \( k \). For \( k = 1 \), \( \det \A_1 = a_{11} = s_1 \). If \( \det \A_{k-1} = s_1\cdots s_{k-1} \), then by (a), which applies since \( \A_{k-1} \) is invertible, \( \det \A_k = s_1\cdots s_{k-1}s_k \). Since \( \A_k \) is invertible, \( \det \A_k \ne 0 \) (@thm-det-nonzero-iff-invertible), so no factor \( s_k \) is zero (@thm-field-basic-properties (d)).
 
-(c) \( \A_{n-1} = \L'\U' \) with both factors invertible, so \( \A_{n-1}^{-1} = \U'^{-1}\L'^{-1} \) (@thm-inverse-matrix-properties (3)) and \( \x\tp\y = \c\tp \U'^{-1}\L'^{-1}\b = \c\tp \A_{n-1}^{-1}\b \). Hence \( z = d - \c\tp \A_{n-1}^{-1}\b = \A_n/\A_{n-1} = s_n \) by (a). The same construction applied to \( \A_k \) (whose LU factors are the top-left corners \( \L_k, \U_k \) of \( \L, \U \), by @exr-lu-factorization-c1 (a) and @thm-lu-unique) shows \( u_{kk} = s_k \) for every \( k \). By (a) and (b), \( s_k = \det \A_k/\det \A_{k-1} \), with \( s_1 = \det \A_1/1 \).
+(c) \( \A_{n-1} = \L'\U' \) with both factors invertible, so \( \A_{n-1}^{-1} = \U'^{-1}\L'^{-1} \) (@thm-inverse-matrix-properties (3)) and \( \cvec{x}\tp\cvec{y} = \cvec{c}\tp \U'^{-1}\L'^{-1}\cvec{b} = \cvec{c}\tp \A_{n-1}^{-1}\cvec{b} \). Hence \( z = d - \cvec{c}\tp \A_{n-1}^{-1}\cvec{b} = \A_n/\A_{n-1} = s_n \) by (a). The same construction applied to \( \A_k \) (whose LU factors are the top-left corners \( \L_k, \U_k \) of \( \L, \U \), by @exr-lu-factorization-c1 (a) and @thm-lu-unique) shows \( u_{kk} = s_k \) for every \( k \). By (a) and (b), \( s_k = \det \A_k/\det \A_{k-1} \), with \( s_1 = \det \A_1/1 \).
 
 (d) \( \det \A_1 = 2 \), \( \det \A_2 = 6 - 4 = 2 \), and expanding, \( \det \A_3 = 2(27 - 21) - 1(36 - 24) + 1(28 - 24) = 12 - 12 + 4 = 4 \). The predicted pivots are \( 2 \), \( 2/2 = 1 \), \( 4/2 = 2 \). Elimination gives \( \L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{pmatrix} \) and \( \U = \begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix} \): subtract \( 2 \) and \( 4 \) times row \( 1 \) to get rows \( (0, 1, 1) \) and \( (0, 3, 5) \), then \( 3 \) times the new row \( 2 \) to get \( (0, 0, 2) \). The diagonal of \( \U \) is \( 2, 1, 2 \), as predicted.
 :::
