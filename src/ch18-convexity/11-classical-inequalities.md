@@ -38,7 +38,7 @@ Applying the increasing function \( \log \) to both sides gives \( t\log x + (1-
 \[
 t^rt^u = t^{r+u}, \qquad (t^r)^u = t^{ru}, \qquad (ab)^r = a^rb^r, \qquad (a/b)^r = a^r/b^r .
 \]
-The first three extend to \( t, a, b \ge 0 \), and the last to \( a \ge 0 \), when the exponents \( r \) and \( u \) are positive: then a zero base makes both sides \( 0 \). They do not extend further, since \( 0^r \) is not defined for \( r \le 0 \). Finally, for \( r > 0 \) the function \( t \mapsto t^r \) is strictly increasing on \( [0, \infty) \): on \( (0, \infty) \) it is \( \exp \) applied to the strictly increasing \( r\log t \), and \( 0^r = 0 < t^r \) for \( t > 0 \). This is the meaning of \( \lvert x_i\rvert^{p} \) and of the exponent \( 1/p \) in the \( p \)-norm \( \norm{\x}_p = (\sum_i\lvert x_i\rvert^p)^{1/p} \) of Chapter 16 §01.
+The first three extend to \( t, a, b \ge 0 \), and the last to \( a \ge 0 \), when the exponents \( r \) and \( u \) are positive: then a zero base makes both sides \( 0 \). They do not extend further, since \( 0^r \) is not defined for \( r \le 0 \). Finally, for \( r > 0 \) the function \( t \mapsto t^r \) is strictly increasing on \( [0, \infty) \): on \( (0, \infty) \) it is \( \exp \) applied to the strictly increasing \( r\log t \), and \( 0^r = 0 < t^r \) for \( t > 0 \). This is the meaning of \( \lvert x_i\rvert^{p} \) and of the exponent \( 1/p \) in the \( p \)-norm \( \norm{\cvec{x}}_p = (\sum_i\lvert x_i\rvert^p)^{1/p} \) of Chapter 16 §01.
 
 ## Arithmetic and geometric means
 
@@ -93,32 +93,32 @@ Two exponents \( p, q \in (1, \infty) \) with \( \frac1p + \frac1q = 1 \) are ca
 ::: {#thm-holder}
 [Hölder's Inequality]
 
-Let \( p, q \in (1, \infty) \) be conjugate exponents. For all \( \x, \y \in \nR^n \),
+Let \( p, q \in (1, \infty) \) be conjugate exponents. For all \( \cvec{x}, \cvec{y} \in \nR^n \),
 \[
-\lvert\inner{\x}{\y}\rvert \ \le\ \sum_{i=1}^{n}\lvert x_iy_i\rvert \ \le\ \norm{\x}_p\norm{\y}_q .
+\lvert\inner{\cvec{x}}{\cvec{y}}\rvert \ \le\ \sum_{i=1}^{n}\lvert x_iy_i\rvert \ \le\ \norm{\cvec{x}}_p\norm{\cvec{y}}_q .
 \]
 :::
 
 ::: {.idea}
-Both sides of the second inequality scale the same way when \( \x \) or \( \y \) is multiplied by a positive number. So normalize to \( \norm{\x}_p = \norm{\y}_q = 1 \). Then apply Young's inequality coordinate by coordinate and add: the right-hand sides add up to \( \tfrac1p + \tfrac1q = 1 \).
+Both sides of the second inequality scale the same way when \( \cvec{x} \) or \( \cvec{y} \) is multiplied by a positive number. So normalize to \( \norm{\cvec{x}}_p = \norm{\cvec{y}}_q = 1 \). Then apply Young's inequality coordinate by coordinate and add: the right-hand sides add up to \( \tfrac1p + \tfrac1q = 1 \).
 :::
 
 ::: {.proof}
-The first inequality is the triangle inequality for numbers (@thm-complex-triangle-inequality) applied to \( \sum_ix_iy_i \). For the second, if \( \x = \0 \) or \( \y = \0 \) both sides are \( 0 \). Otherwise \( \norm{\x}_p > 0 \) and \( \norm{\y}_q > 0 \); put \( a_i = \lvert x_i\rvert/\norm{\x}_p \) and \( b_i = \lvert y_i\rvert/\norm{\y}_q \). Then \( \sum_ia_i^p = \sum_i\lvert x_i\rvert^p/\norm{\x}_p^p = 1 \), because \( \norm{\x}_p^p = \sum_i\lvert x_i\rvert^p \) by the rules for powers, and likewise \( \sum_ib_i^q = 1 \). By @lem-young for each \( i \), and adding,
+The first inequality is the triangle inequality for numbers (@thm-complex-triangle-inequality) applied to \( \sum_ix_iy_i \). For the second, if \( \cvec{x} = \cvec{0} \) or \( \cvec{y} = \cvec{0} \) both sides are \( 0 \). Otherwise \( \norm{\cvec{x}}_p > 0 \) and \( \norm{\cvec{y}}_q > 0 \); put \( a_i = \lvert x_i\rvert/\norm{\cvec{x}}_p \) and \( b_i = \lvert y_i\rvert/\norm{\cvec{y}}_q \). Then \( \sum_ia_i^p = \sum_i\lvert x_i\rvert^p/\norm{\cvec{x}}_p^p = 1 \), because \( \norm{\cvec{x}}_p^p = \sum_i\lvert x_i\rvert^p \) by the rules for powers, and likewise \( \sum_ib_i^q = 1 \). By @lem-young for each \( i \), and adding,
 \[
 \sum_{i=1}^n a_ib_i \ \le\ \frac1p\sum_{i=1}^n a_i^p + \frac1q\sum_{i=1}^n b_i^q = \frac1p + \frac1q = 1 .
 \]
-Multiplying by \( \norm{\x}_p\norm{\y}_q \) gives \( \sum_i\lvert x_iy_i\rvert \le \norm{\x}_p\norm{\y}_q \), as claimed.
+Multiplying by \( \norm{\cvec{x}}_p\norm{\cvec{y}}_q \) gives \( \sum_i\lvert x_iy_i\rvert \le \norm{\cvec{x}}_p\norm{\cvec{y}}_q \), as claimed.
 :::
 
-For \( p = q = 2 \) this is @thm-cauchy-schwarz for the standard inner product on \( \nR^n \), reached without the inner product's geometry. The limiting pair \( p = 1 \), \( q = \infty \) holds too, and more simply: \( \sum_i\lvert x_iy_i\rvert \le \sum_i\lvert x_i\rvert\norm{\y}_\infty \).
+For \( p = q = 2 \) this is @thm-cauchy-schwarz for the standard inner product on \( \nR^n \), reached without the inner product's geometry. The limiting pair \( p = 1 \), \( q = \infty \) holds too, and more simply: \( \sum_i\lvert x_iy_i\rvert \le \sum_i\lvert x_i\rvert\norm{\cvec{y}}_\infty \).
 
 Chapter 16 §01 recorded the \( p \)-norm for every \( p \ge 1 \), but verified only \( p = 1, 2, \infty \), because the triangle inequality for general \( p \) had not been proved. Hölder's inequality proves it.
 
 ::: {#cor-minkowski-inequality}
 [Minkowski's Inequality]
 
-Let \( 1 < p < \infty \). For all \( \x, \y \in \nR^n \), \( \norm{\x + \y}_p \le \norm{\x}_p + \norm{\y}_p \). Consequently \( \norm{\cdot}_p \) is a norm on \( \nR^n \).
+Let \( 1 < p < \infty \). For all \( \cvec{x}, \cvec{y} \in \nR^n \), \( \norm{\cvec{x} + \cvec{y}}_p \le \norm{\cvec{x}}_p + \norm{\cvec{y}}_p \). Consequently \( \norm{\cdot}_p \) is a norm on \( \nR^n \).
 :::
 
 ::: {.idea}
@@ -126,66 +126,66 @@ Split \( \lvert z_i\rvert^p = \lvert z_i\rvert\cdot\lvert z_i\rvert^{p-1} \) and
 :::
 
 ::: {.proof}
-Let \( q = p/(p-1) \) be the conjugate exponent, and put \( \z = \x + \y \). If \( \z = \0 \) there is nothing to prove. Otherwise, by the triangle inequality for numbers in each coordinate (@thm-complex-triangle-inequality),
+Let \( q = p/(p-1) \) be the conjugate exponent, and put \( \cvec{z} = \cvec{x} + \cvec{y} \). If \( \cvec{z} = \cvec{0} \) there is nothing to prove. Otherwise, by the triangle inequality for numbers in each coordinate (@thm-complex-triangle-inequality),
 \[
 \begin{aligned}
 \sum_i\lvert z_i\rvert^p &= \sum_i\lvert z_i\rvert\,\lvert z_i\rvert^{p-1} \\
 &\le \sum_i\lvert x_i\rvert\,\lvert z_i\rvert^{p-1} + \sum_i\lvert y_i\rvert\,\lvert z_i\rvert^{p-1} .
 \end{aligned}
 \]
-Apply @thm-holder to each sum, with the vector \( \w = (\lvert z_1\rvert^{p-1}, \dots, \lvert z_n\rvert^{p-1}) \) as the second factor. Since \( (p-1)q = p \),
+Apply @thm-holder to each sum, with the vector \( \cvec{w} = (\lvert z_1\rvert^{p-1}, \dots, \lvert z_n\rvert^{p-1}) \) as the second factor. Since \( (p-1)q = p \),
 \[
-\norm{\w}_q = \Bigl(\sum_i\lvert z_i\rvert^{p}\Bigr)^{1/q} = \norm{\z}_p^{p/q} .
+\norm{\cvec{w}}_q = \Bigl(\sum_i\lvert z_i\rvert^{p}\Bigr)^{1/q} = \norm{\cvec{z}}_p^{p/q} .
 \]
-So \( \norm{\z}_p^{p} \le (\norm{\x}_p + \norm{\y}_p)\norm{\z}_p^{p/q} \). Divide by \( \norm{\z}_p^{p/q} > 0 \), and use \( p - p/q = p(1 - 1/q) = 1 \), to get \( \norm{\z}_p \le \norm{\x}_p + \norm{\y}_p \). This is (N3) of @def-norm. (N1) holds because \( \norm{\x}_p = 0 \) forces every \( \lvert x_i\rvert^p = 0 \), and (N2) because \( \bigl(\sum_i\lvert c\rvert^p\lvert x_i\rvert^p\bigr)^{1/p} = \lvert c\rvert\norm{\x}_p \) by the rules for powers.
+So \( \norm{\cvec{z}}_p^{p} \le (\norm{\cvec{x}}_p + \norm{\cvec{y}}_p)\norm{\cvec{z}}_p^{p/q} \). Divide by \( \norm{\cvec{z}}_p^{p/q} > 0 \), and use \( p - p/q = p(1 - 1/q) = 1 \), to get \( \norm{\cvec{z}}_p \le \norm{\cvec{x}}_p + \norm{\cvec{y}}_p \). This is (N3) of @def-norm. (N1) holds because \( \norm{\cvec{x}}_p = 0 \) forces every \( \lvert x_i\rvert^p = 0 \), and (N2) because \( \bigl(\sum_i\lvert c\rvert^p\lvert x_i\rvert^p\bigr)^{1/p} = \lvert c\rvert\norm{\cvec{x}}_p \) by the rules for powers.
 :::
 
-The proof uses the coordinates only through their moduli: the triangle inequality \( \lvert x_i + y_i\rvert \le \lvert x_i\rvert + \lvert y_i\rvert \), which @thm-complex-triangle-inequality proves for complex numbers as well, and Hölder's inequality for the real vectors \( (\lvert x_i\rvert)_i \), \( (\lvert y_i\rvert)_i \) and \( \w \), whose \( p \)-norms are those of \( \x \) and \( \y \). So it works verbatim on \( \nC^n \), and \( \norm{\cdot}_p \) is a norm on \( F^n \) for \( F = \nR \) and for \( F = \nC \), as Chapter 16 §01 recorded.
+The proof uses the coordinates only through their moduli: the triangle inequality \( \lvert x_i + y_i\rvert \le \lvert x_i\rvert + \lvert y_i\rvert \), which @thm-complex-triangle-inequality proves for complex numbers as well, and Hölder's inequality for the real vectors \( (\lvert x_i\rvert)_i \), \( (\lvert y_i\rvert)_i \) and \( \cvec{w} \), whose \( p \)-norms are those of \( \cvec{x} \) and \( \cvec{y} \). So it works verbatim on \( \nC^n \), and \( \norm{\cdot}_p \) is a norm on \( F^n \) for \( F = \nR \) and for \( F = \nC \), as Chapter 16 §01 recorded.
 
-Now the dual norm. Recall from @def-dual-norm that the dual norm of \( \norm{\cdot} \) at \( \y \) is the largest value of \( \inner{\x}{\y} \) over the unit ball \( \norm{\x} \le 1 \). §04 computed it for \( p = 1, 2, \infty \): the \( 1 \)-norm and the \( \infty \)-norm are dual to each other, and the \( 2 \)-norm is dual to itself. Hölder's inequality supplies an upper bound for every other \( p \), and a matching vector shows it is attained.
+Now the dual norm. Recall from @def-dual-norm that the dual norm of \( \norm{\cdot} \) at \( \cvec{y} \) is the largest value of \( \inner{\cvec{x}}{\cvec{y}} \) over the unit ball \( \norm{\cvec{x}} \le 1 \). §04 computed it for \( p = 1, 2, \infty \): the \( 1 \)-norm and the \( \infty \)-norm are dual to each other, and the \( 2 \)-norm is dual to itself. Hölder's inequality supplies an upper bound for every other \( p \), and a matching vector shows it is attained.
 
 ::: {#thm-dual-p-norm}
 [The Dual of the p-Norm]
 
 Let \( p, q \in (1, \infty) \) be conjugate exponents. On \( \nR^n \) with the standard inner product, the dual norm of \( \norm{\cdot}_p \) is \( \norm{\cdot}_q \):
 \[
-\max\{\inner{\x}{\y} : \norm{\x}_p \le 1\} = \norm{\y}_q \qquad (\y \in \nR^n) .
+\max\{\inner{\cvec{x}}{\cvec{y}} : \norm{\cvec{x}}_p \le 1\} = \norm{\cvec{y}}_q \qquad (\cvec{y} \in \nR^n) .
 \]
-For \( \y \ne \0 \) the maximum is attained at \( \x \) with \( x_i = \sigma_i\lvert y_i\rvert^{q-1}/\norm{\y}_q^{q-1} \), where \( \sigma_i = 1 \) if \( y_i \ge 0 \) and \( \sigma_i = -1 \) otherwise.
+For \( \cvec{y} \ne \cvec{0} \) the maximum is attained at \( \cvec{x} \) with \( x_i = \sigma_i\lvert y_i\rvert^{q-1}/\norm{\cvec{y}}_q^{q-1} \), where \( \sigma_i = 1 \) if \( y_i \ge 0 \) and \( \sigma_i = -1 \) otherwise.
 :::
 
 ::: {.idea}
-Hölder's inequality bounds \( \inner{\x}{\y} \) by \( \norm{\y}_q \) on the whole unit ball. To show the bound is attained, give \( x_i \) the sign of \( y_i \) and make \( \lvert x_i\rvert^p \) proportional to \( \lvert y_i\rvert^q \), which is when Young's inequality (@lem-young) is an equality in each coordinate. That is the stated witness, and a direct computation checks it.
+Hölder's inequality bounds \( \inner{\cvec{x}}{\cvec{y}} \) by \( \norm{\cvec{y}}_q \) on the whole unit ball. To show the bound is attained, give \( x_i \) the sign of \( y_i \) and make \( \lvert x_i\rvert^p \) proportional to \( \lvert y_i\rvert^q \), which is when Young's inequality (@lem-young) is an equality in each coordinate. That is the stated witness, and a direct computation checks it.
 :::
 
 ::: {.proof}
-If \( \norm{\x}_p \le 1 \), then \( \inner{\x}{\y} \le \norm{\x}_p\norm{\y}_q \le \norm{\y}_q \) by @thm-holder. For \( \y = \0 \) the bound \( 0 \) is attained at \( \x = \0 \). For \( \y \ne \0 \), take \( \x \) as in the statement. Since \( (q-1)p = q \),
+If \( \norm{\cvec{x}}_p \le 1 \), then \( \inner{\cvec{x}}{\cvec{y}} \le \norm{\cvec{x}}_p\norm{\cvec{y}}_q \le \norm{\cvec{y}}_q \) by @thm-holder. For \( \cvec{y} = \cvec{0} \) the bound \( 0 \) is attained at \( \cvec{x} = \cvec{0} \). For \( \cvec{y} \ne \cvec{0} \), take \( \cvec{x} \) as in the statement. Since \( (q-1)p = q \),
 \[
-\sum_i\lvert x_i\rvert^p = \frac{\sum_i\lvert y_i\rvert^{q}}{\norm{\y}_q^{q}} = 1 ,
+\sum_i\lvert x_i\rvert^p = \frac{\sum_i\lvert y_i\rvert^{q}}{\norm{\cvec{y}}_q^{q}} = 1 ,
 \]
-so \( \norm{\x}_p = 1 \); and since \( \sigma_iy_i = \lvert y_i\rvert \),
+so \( \norm{\cvec{x}}_p = 1 \); and since \( \sigma_iy_i = \lvert y_i\rvert \),
 \[
-\inner{\x}{\y} = \frac{\sum_i\lvert y_i\rvert^{q}}{\norm{\y}_q^{q-1}} = \frac{\norm{\y}_q^{q}}{\norm{\y}_q^{q-1}} = \norm{\y}_q .
+\inner{\cvec{x}}{\cvec{y}} = \frac{\sum_i\lvert y_i\rvert^{q}}{\norm{\cvec{y}}_q^{q-1}} = \frac{\norm{\cvec{y}}_q^{q}}{\norm{\cvec{y}}_q^{q-1}} = \norm{\cvec{y}}_q .
 \]
-So the bound is attained, and the largest value is \( \norm{\y}_q \).
+So the bound is attained, and the largest value is \( \norm{\cvec{y}}_q \).
 :::
 
 ::: {#exm-dual-three-halves-norm}
 [A dual norm by hand]
 
-Let \( \y = (3, -4, 5) \in \nR^3 \), and let \( p = \tfrac32 \) and \( q = 3 \). Compute the dual norm of \( \y \) with respect to \( \norm{\cdot}_{3/2} \), find a vector \( \x \) with \( \norm{\x}_{3/2} = 1 \) at which it is attained, and compare with the value at the unit vector \( \e_3 \).
+Let \( \cvec{y} = (3, -4, 5) \in \nR^3 \), and let \( p = \tfrac32 \) and \( q = 3 \). Compute the dual norm of \( \cvec{y} \) with respect to \( \norm{\cdot}_{3/2} \), find a vector \( \cvec{x} \) with \( \norm{\cvec{x}}_{3/2} = 1 \) at which it is attained, and compare with the value at the unit vector \( \cvec{e}_3 \).
 :::
 
 ::: {.solution}
-The exponents are conjugate, since \( \tfrac1p + \tfrac1q = \tfrac23 + \tfrac13 = 1 \). Next, \( \lvert 3\rvert^3 + \lvert -4\rvert^3 + \lvert 5\rvert^3 = 27 + 64 + 125 = 216 = 6^3 \), so \( \norm{\y}_3 = 216^{1/3} = 6 \), using \( (6^3)^{1/3} = 6 \). By @thm-dual-p-norm the dual norm is \( 6 \).
+The exponents are conjugate, since \( \tfrac1p + \tfrac1q = \tfrac23 + \tfrac13 = 1 \). Next, \( \lvert 3\rvert^3 + \lvert -4\rvert^3 + \lvert 5\rvert^3 = 27 + 64 + 125 = 216 = 6^3 \), so \( \norm{\cvec{y}}_3 = 216^{1/3} = 6 \), using \( (6^3)^{1/3} = 6 \). By @thm-dual-p-norm the dual norm is \( 6 \).
 
 For the maximizer, \( q - 1 = 2 \), so \( x_i = \sigma_i\lvert y_i\rvert^{2}/6^{2} \) with \( \sigma_i \) the sign of \( y_i \):
 \[
-\x = \bigl(\tfrac{9}{36}, -\tfrac{16}{36}, \tfrac{25}{36}\bigr) = \bigl(\tfrac14, -\tfrac49, \tfrac{25}{36}\bigr) .
+\cvec{x} = \bigl(\tfrac{9}{36}, -\tfrac{16}{36}, \tfrac{25}{36}\bigr) = \bigl(\tfrac14, -\tfrac49, \tfrac{25}{36}\bigr) .
 \]
-Check: \( \lvert x_i\rvert^{3/2} = (\lvert y_i\rvert^2/36)^{3/2} = \lvert y_i\rvert^3/216 \), giving \( \tfrac18 + \tfrac{8}{27} + \tfrac{125}{216} = \tfrac{27 + 64 + 125}{216} = 1 \). So \( \norm{\x}_{3/2} = 1 \). And \( \inner{\x}{\y} = \tfrac34 + \tfrac{16}{9} + \tfrac{125}{36} = \tfrac{27 + 64 + 125}{36} = 6 \).
+Check: \( \lvert x_i\rvert^{3/2} = (\lvert y_i\rvert^2/36)^{3/2} = \lvert y_i\rvert^3/216 \), giving \( \tfrac18 + \tfrac{8}{27} + \tfrac{125}{216} = \tfrac{27 + 64 + 125}{216} = 1 \). So \( \norm{\cvec{x}}_{3/2} = 1 \). And \( \inner{\cvec{x}}{\cvec{y}} = \tfrac34 + \tfrac{16}{9} + \tfrac{125}{36} = \tfrac{27 + 64 + 125}{36} = 6 \).
 
-The unit vector \( \e_3 \) has \( \norm{\e_3}_{3/2} = 1 \) and gives \( \inner{\e_3}{\y} = 5 < 6 \). Putting all the weight on the largest coordinate of \( \y \) is not optimal; the maximizer spreads it in proportion to \( \lvert y_i\rvert^2 \).
+The unit vector \( \cvec{e}_3 \) has \( \norm{\cvec{e}_3}_{3/2} = 1 \) and gives \( \inner{\cvec{e}_3}{\cvec{y}} = 5 < 6 \). Putting all the weight on the largest coordinate of \( \cvec{y} \) is not optimal; the maximizer spreads it in proportion to \( \lvert y_i\rvert^2 \).
 :::
 
 Exchanging the roles of \( p \) and \( q \) shows that the dual of \( \norm{\cdot}_q \) is \( \norm{\cdot}_p \), just as @thm-dual-dual-norm requires. Together with §04, the dual norm of \( \norm{\cdot}_p \) is now known for every \( p \in [1, \infty] \): it is \( \norm{\cdot}_q \) with \( \frac1p + \frac1q = 1 \), reading \( \frac1\infty \) as \( 0 \). This completes §04's computation. Chapter 16 measured vectors and matrices but never a linear functional; §04's dual norm filled that gap, and now it is computed for every \( p \)-norm.
@@ -203,7 +203,7 @@ The chapter began with a word the book had been using without studying it. Conve
 - **A supremum of linear functions is convex.** Support functions, dual norms, \( \lambda_1 \) and the Ky Fan sums are convex for this one reason (§04, Gauges, Support Functions and Dual Norms, and §10, Convex Functions, @prp-sup-of-affine-convex). Its companion: a linear function on a compact convex set peaks at an extreme point (§08, Extreme Points). *Transfer:* to prove a function convex, write it as a maximum of affine functions.
 - **Compactness turns a supremum into a maximum.** Once a hull, a ball or a set of weights is known to be compact, facts (A3) and (A4) of Chapter 16's introduction produce a nearest point, a maximizer or an extreme point that can be named and used. *Transfer:* before optimizing, check that the set is compact; afterwards, feed the maximizer back into the argument.
 
-§§10–11 added two moves of their own. **Second differences**: on a segment, convexity is read off from \( f(\z + s\v) + f(\z - s\v) - 2f(\z) \) (§10, @thm-convex-second-derivative). **Normalize, then use a two-point inequality**: Hölder's inequality is Young's inequality after scaling both vectors to norm \( 1 \) (§11, @thm-holder). *Transfer:* if multiplying any one variable by \( c > 0 \) multiplies both sides by the same power of \( c \), check the cases with a zero variable directly, and then assume every variable has norm \( 1 \).
+§§10–11 added two moves of their own. **Second differences**: on a segment, convexity is read off from \( f(\cvec{z} + s\cvec{v}) + f(\cvec{z} - s\cvec{v}) - 2f(\cvec{z}) \) (§10, @thm-convex-second-derivative). **Normalize, then use a two-point inequality**: Hölder's inequality is Young's inequality after scaling both vectors to norm \( 1 \) (§11, @thm-holder). *Transfer:* if multiplying any one variable by \( c > 0 \) multiplies both sides by the same power of \( c \), check the cases with a zero variable directly, and then assume every variable has norm \( 1 \).
 
 The chapter also paid promises made in earlier chapters.
 
@@ -227,7 +227,7 @@ Some things the chapter did not do. It stated Birkhoff's theorem, that the extre
 1. State Young's inequality, with its hypotheses and its equality case.
 2. Decide whether the following is correct, and justify your answer: the exponent conjugate to \( p = 4 \) is \( q = \tfrac43 \).
 3. Decide whether the following is correct, and justify your answer: \( (t^r)^u = t^{ru} \) for every real \( t \ge 0 \) and all real \( r, u \).
-4. Decide whether the following is correct, and justify your answer: if \( p, q \) are conjugate and \( \inner{\x}{\y} = \norm{\x}_p\norm{\y}_q \) for \( \x, \y \in \nR^n \), then one of \( \x, \y \) is a scalar multiple of the other.
+4. Decide whether the following is correct, and justify your answer: if \( p, q \) are conjugate and \( \inner{\cvec{x}}{\cvec{y}} = \norm{\cvec{x}}_p\norm{\cvec{y}}_q \) for \( \cvec{x}, \cvec{y} \in \nR^n \), then one of \( \cvec{x}, \cvec{y} \) is a scalar multiple of the other.
 5. Name the convex function to which the proof of @thm-weighted-am-gm applies Jensen's inequality, and say why the equality case needs it to be **strictly** convex.
 :::
 ::::
@@ -239,7 +239,7 @@ Some things the chapter did not do. It stated Birkhoff's theorem, that the extre
 
 (c) Incorrect. Take \( t = 0 \), \( r = 1 \) and \( u = -1 \). Then \( t^r = 0 \), and \( 0^{-1} \) is not defined, since \( 0^r \) is defined only for \( r > 0 \); neither side has a value. The rule holds for \( t > 0 \) and all real \( r, u \), and for \( t = 0 \) when \( r, u > 0 \).
 
-(d) Incorrect. Take \( p = 3 \), \( q = \tfrac32 \), \( \x = (1, 2) \) and \( \y = (1, 4) \). Then \( \inner{\x}{\y} = 1 + 8 = 9 \), \( \norm{\x}_3 = (1 + 8)^{1/3} = 9^{1/3} \) and \( \norm{\y}_{3/2} = (1 + 4^{3/2})^{2/3} = 9^{2/3} \), since \( 4^{3/2} = 8 \); so \( \norm{\x}_3\norm{\y}_{3/2} = 9^{1/3 + 2/3} = 9 \). But neither vector is a multiple of the other, since \( 1 \cdot 4 - 2 \cdot 1 \ne 0 \). Equality asks for \( \lvert x_i\rvert^p \) to be proportional to \( \lvert y_i\rvert^q \), not \( \x \) to \( \y \) (exercise C2).
+(d) Incorrect. Take \( p = 3 \), \( q = \tfrac32 \), \( \cvec{x} = (1, 2) \) and \( \cvec{y} = (1, 4) \). Then \( \inner{\cvec{x}}{\cvec{y}} = 1 + 8 = 9 \), \( \norm{\cvec{x}}_3 = (1 + 8)^{1/3} = 9^{1/3} \) and \( \norm{\cvec{y}}_{3/2} = (1 + 4^{3/2})^{2/3} = 9^{2/3} \), since \( 4^{3/2} = 8 \); so \( \norm{\cvec{x}}_3\norm{\cvec{y}}_{3/2} = 9^{1/3 + 2/3} = 9 \). But neither vector is a multiple of the other, since \( 1 \cdot 4 - 2 \cdot 1 \ne 0 \). Equality asks for \( \lvert x_i\rvert^p \) to be proportional to \( \lvert y_i\rvert^q \), not \( \cvec{x} \) to \( \cvec{y} \) (exercise C2).
 
 (e) It is \( -\log \) on \( (0, \infty) \), which is strictly convex by @lem-exp-log (c). @thm-jensen proves its equality clause only for strictly convex functions, and the hypothesis is needed: an affine function makes Jensen's inequality an equality for every choice of points.
 :::
@@ -249,25 +249,25 @@ Some things the chapter did not do. It stated Birkhoff's theorem, that the extre
 :::: {#exr-classical-inequalities-b1}
 [B1: A dual norm by hand]
 
-Let \( \y = (1, -6, 8) \in \nR^3 \), and let \( p = \tfrac32 \) and \( q = 3 \).
+Let \( \cvec{y} = (1, -6, 8) \in \nR^3 \), and let \( p = \tfrac32 \) and \( q = 3 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Check that \( p \) and \( q \) are conjugate, and compute \( \norm{\y}_3 \).
-2. Find \( \x \in \nR^3 \) with \( \norm{\x}_{3/2} = 1 \) and \( \inner{\x}{\y} = \norm{\y}_3 \).
-3. Hence determine the dual norm of \( \y \) with respect to \( \norm{\cdot}_{3/2} \), and compare it with the value \( \inner{\e_3}{\y} \) at the unit vector \( \e_3 \).
+1. Check that \( p \) and \( q \) are conjugate, and compute \( \norm{\cvec{y}}_3 \).
+2. Find \( \cvec{x} \in \nR^3 \) with \( \norm{\cvec{x}}_{3/2} = 1 \) and \( \inner{\cvec{x}}{\cvec{y}} = \norm{\cvec{y}}_3 \).
+3. Hence determine the dual norm of \( \cvec{y} \) with respect to \( \norm{\cdot}_{3/2} \), and compare it with the value \( \inner{\cvec{e}_3}{\cvec{y}} \) at the unit vector \( \cvec{e}_3 \).
 :::
 ::::
 
 ::: {.solution}
-(a) \( \tfrac1p + \tfrac1q = \tfrac23 + \tfrac13 = 1 \). Next, \( \lvert 1\rvert^3 + \lvert -6\rvert^3 + \lvert 8\rvert^3 = 1 + 216 + 512 = 729 = 9^3 \), so \( \norm{\y}_3 = 729^{1/3} = 9 \), using \( (9^3)^{1/3} = 9 \).
+(a) \( \tfrac1p + \tfrac1q = \tfrac23 + \tfrac13 = 1 \). Next, \( \lvert 1\rvert^3 + \lvert -6\rvert^3 + \lvert 8\rvert^3 = 1 + 216 + 512 = 729 = 9^3 \), so \( \norm{\cvec{y}}_3 = 729^{1/3} = 9 \), using \( (9^3)^{1/3} = 9 \).
 
 (b) Follow @thm-dual-p-norm: \( x_i = \sigma_i\lvert y_i\rvert^{2}/9^{2} \) with \( \sigma_i \) the sign of \( y_i \), since \( q - 1 = 2 \). So
 \[
-\x = \bigl(\tfrac{1}{81}, -\tfrac{36}{81}, \tfrac{64}{81}\bigr) = \bigl(\tfrac{1}{81}, -\tfrac49, \tfrac{64}{81}\bigr) .
+\cvec{x} = \bigl(\tfrac{1}{81}, -\tfrac{36}{81}, \tfrac{64}{81}\bigr) = \bigl(\tfrac{1}{81}, -\tfrac49, \tfrac{64}{81}\bigr) .
 \]
-Check: \( \lvert x_i\rvert^{3/2} = (\lvert y_i\rvert^2/81)^{3/2} = \lvert y_i\rvert^3/729 \), giving \( \tfrac{1}{729} + \tfrac{216}{729} + \tfrac{512}{729} = 1 \). So \( \norm{\x}_{3/2} = 1 \). And \( \inner{\x}{\y} = \tfrac{1}{81} + \tfrac{216}{81} + \tfrac{512}{81} = \tfrac{729}{81} = 9 \).
+Check: \( \lvert x_i\rvert^{3/2} = (\lvert y_i\rvert^2/81)^{3/2} = \lvert y_i\rvert^3/729 \), giving \( \tfrac{1}{729} + \tfrac{216}{729} + \tfrac{512}{729} = 1 \). So \( \norm{\cvec{x}}_{3/2} = 1 \). And \( \inner{\cvec{x}}{\cvec{y}} = \tfrac{1}{81} + \tfrac{216}{81} + \tfrac{512}{81} = \tfrac{729}{81} = 9 \).
 
-(c) By @thm-dual-p-norm the dual norm is \( \norm{\y}_3 = 9 \), attained at the \( \x \) of (b). The unit vector \( \e_3 \) has \( \norm{\e_3}_{3/2} = 1 \) and gives \( \inner{\e_3}{\y} = 8 < 9 \): even when one coordinate of \( \y \) dominates, putting all the weight on it is not optimal.
+(c) By @thm-dual-p-norm the dual norm is \( \norm{\cvec{y}}_3 = 9 \), attained at the \( \cvec{x} \) of (b). The unit vector \( \cvec{e}_3 \) has \( \norm{\cvec{e}_3}_{3/2} = 1 \) and gives \( \inner{\cvec{e}_3}{\cvec{y}} = 8 < 9 \): even when one coordinate of \( \cvec{y} \) dominates, putting all the weight on it is not optimal.
 :::
 
 :::: {#exr-classical-inequalities-b2}
@@ -308,22 +308,22 @@ with equality only when all \( x_i \) are equal. Both sides are positive, and ta
 :::: {#exr-classical-inequalities-c2}
 [C2: When Hölder is an equality]
 
-Let \( p, q \in (1, \infty) \) be conjugate exponents, and let \( \x, \y \in \nR^n \) be non-zero.
+Let \( p, q \in (1, \infty) \) be conjugate exponents, and let \( \cvec{x}, \cvec{y} \in \nR^n \) be non-zero.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \sum_i\lvert x_iy_i\rvert = \norm{\x}_p\norm{\y}_q \) if and only if \( \lvert x_i\rvert^p/\norm{\x}_p^p = \lvert y_i\rvert^q/\norm{\y}_q^q \) for every \( i \).
-2. Deduce that the maximizer in @thm-dual-p-norm is unique: if \( \y \ne \0 \), \( \norm{\x}_p \le 1 \) and \( \inner{\x}{\y} = \norm{\y}_q \), then \( \x \) is the vector given there.
+1. Prove that \( \sum_i\lvert x_iy_i\rvert = \norm{\cvec{x}}_p\norm{\cvec{y}}_q \) if and only if \( \lvert x_i\rvert^p/\norm{\cvec{x}}_p^p = \lvert y_i\rvert^q/\norm{\cvec{y}}_q^q \) for every \( i \).
+2. Deduce that the maximizer in @thm-dual-p-norm is unique: if \( \cvec{y} \ne \cvec{0} \), \( \norm{\cvec{x}}_p \le 1 \) and \( \inner{\cvec{x}}{\cvec{y}} = \norm{\cvec{y}}_q \), then \( \cvec{x} \) is the vector given there.
 :::
 
 *Hint: in (a), look at where the proof of @thm-holder adds up the inequalities of @lem-young.*
 ::::
 
 ::: {.solution}
-(a) Put \( a_i = \lvert x_i\rvert/\norm{\x}_p \) and \( b_i = \lvert y_i\rvert/\norm{\y}_q \), as in the proof of @thm-holder, so that \( \sum_ia_i^p = \sum_ib_i^q = 1 \). Dividing by \( \norm{\x}_p\norm{\y}_q > 0 \), the equality \( \sum_i\lvert x_iy_i\rvert = \norm{\x}_p\norm{\y}_q \) says \( \sum_ia_ib_i = 1 = \sum_i(a_i^p/p + b_i^q/q) \). By @lem-young, \( a_ib_i \le a_i^p/p + b_i^q/q \) for each \( i \). A sum of non-negative differences \( (a_i^p/p + b_i^q/q) - a_ib_i \) is \( 0 \) exactly when each difference is \( 0 \), so equality holds exactly when \( a_ib_i = a_i^p/p + b_i^q/q \) for every \( i \), that is, by the equality case of @lem-young, when \( a_i^p = b_i^q \) for every \( i \). By the rule \( (a/b)^p = a^p/b^p \) for real powers, \( a_i^p = \lvert x_i\rvert^p/\norm{\x}_p^p \) and \( b_i^q = \lvert y_i\rvert^q/\norm{\y}_q^q \).
+(a) Put \( a_i = \lvert x_i\rvert/\norm{\cvec{x}}_p \) and \( b_i = \lvert y_i\rvert/\norm{\cvec{y}}_q \), as in the proof of @thm-holder, so that \( \sum_ia_i^p = \sum_ib_i^q = 1 \). Dividing by \( \norm{\cvec{x}}_p\norm{\cvec{y}}_q > 0 \), the equality \( \sum_i\lvert x_iy_i\rvert = \norm{\cvec{x}}_p\norm{\cvec{y}}_q \) says \( \sum_ia_ib_i = 1 = \sum_i(a_i^p/p + b_i^q/q) \). By @lem-young, \( a_ib_i \le a_i^p/p + b_i^q/q \) for each \( i \). A sum of non-negative differences \( (a_i^p/p + b_i^q/q) - a_ib_i \) is \( 0 \) exactly when each difference is \( 0 \), so equality holds exactly when \( a_ib_i = a_i^p/p + b_i^q/q \) for every \( i \), that is, by the equality case of @lem-young, when \( a_i^p = b_i^q \) for every \( i \). By the rule \( (a/b)^p = a^p/b^p \) for real powers, \( a_i^p = \lvert x_i\rvert^p/\norm{\cvec{x}}_p^p \) and \( b_i^q = \lvert y_i\rvert^q/\norm{\cvec{y}}_q^q \).
 
-(b) Let \( \y \ne \0 \), \( \norm{\x}_p \le 1 \) and \( \inner{\x}{\y} = \norm{\y}_q \). By @thm-holder,
+(b) Let \( \cvec{y} \ne \cvec{0} \), \( \norm{\cvec{x}}_p \le 1 \) and \( \inner{\cvec{x}}{\cvec{y}} = \norm{\cvec{y}}_q \). By @thm-holder,
 \[
-\norm{\y}_q = \inner{\x}{\y} \le \sum_i\lvert x_iy_i\rvert \le \norm{\x}_p\norm{\y}_q \le \norm{\y}_q ,
+\norm{\cvec{y}}_q = \inner{\cvec{x}}{\cvec{y}} \le \sum_i\lvert x_iy_i\rvert \le \norm{\cvec{x}}_p\norm{\cvec{y}}_q \le \norm{\cvec{y}}_q ,
 \]
-so every inequality is an equality. First, \( \norm{\x}_p = 1 \), since \( \norm{\y}_q > 0 \); in particular \( \x \ne \0 \). Second, \( \sum_ix_iy_i = \sum_i\lvert x_iy_i\rvert \), and since \( x_iy_i \le \lvert x_iy_i\rvert \) for each \( i \), every \( x_iy_i \ge 0 \). Third, by (a), \( \lvert x_i\rvert^p = \lvert y_i\rvert^q/\norm{\y}_q^q \) for every \( i \). Raising to the power \( 1/p \) and using \( q/p = q - 1 \), which follows from \( \frac1p + \frac1q = 1 \), gives \( \lvert x_i\rvert = \lvert y_i\rvert^{q-1}/\norm{\y}_q^{q-1} \). If \( y_i = 0 \), then \( x_i = 0 \), as in the formula. If \( y_i \ne 0 \), then \( x_i \ne 0 \) and \( x_iy_i \ge 0 \), so \( x_i \) has the sign \( \sigma_i \) of \( y_i \). Hence \( x_i = \sigma_i\lvert y_i\rvert^{q-1}/\norm{\y}_q^{q-1} \) for every \( i \), which is the vector of @thm-dual-p-norm.
+so every inequality is an equality. First, \( \norm{\cvec{x}}_p = 1 \), since \( \norm{\cvec{y}}_q > 0 \); in particular \( \cvec{x} \ne \cvec{0} \). Second, \( \sum_ix_iy_i = \sum_i\lvert x_iy_i\rvert \), and since \( x_iy_i \le \lvert x_iy_i\rvert \) for each \( i \), every \( x_iy_i \ge 0 \). Third, by (a), \( \lvert x_i\rvert^p = \lvert y_i\rvert^q/\norm{\cvec{y}}_q^q \) for every \( i \). Raising to the power \( 1/p \) and using \( q/p = q - 1 \), which follows from \( \frac1p + \frac1q = 1 \), gives \( \lvert x_i\rvert = \lvert y_i\rvert^{q-1}/\norm{\cvec{y}}_q^{q-1} \). If \( y_i = 0 \), then \( x_i = 0 \), as in the formula. If \( y_i \ne 0 \), then \( x_i \ne 0 \) and \( x_iy_i \ge 0 \), so \( x_i \) has the sign \( \sigma_i \) of \( y_i \). Hence \( x_i = \sigma_i\lvert y_i\rvert^{q-1}/\norm{\cvec{y}}_q^{q-1} \) for every \( i \), which is the vector of @thm-dual-p-norm.
 :::
