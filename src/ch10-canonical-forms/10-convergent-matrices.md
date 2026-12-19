@@ -91,13 +91,13 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \). Then \( \A^{m} \to 0 \) if and only if
 \]
 by (B1), the factor \( r^{-j} \) being a constant. So \( \J^{m} \to 0 \), and \( \A^{m} \to \P\,0\,\P^{-1} = 0 \) by @lem-powers-transfer-along-similarity (a).
 
-\( (\imp) \) Suppose \( \A^{m} \to 0 \) and let \( \lambda \in \spec(\A) \) with eigenvector \( \v \ne \0 \). Then \( \A^{m}\v = \lambda^{m}\v \) for every \( m \) (induction on \( m \)). Pick a coordinate \( r \) with \( v_r \ne 0 \). The \( r \)-th entry of \( \A^{m}\v \) is a linear combination of entries of \( \A^{m} \) with coefficients \( v_1, \dots, v_n \), so it tends to \( 0 \) by (B3); that entry is \( \lambda^{m}v_r \), so \( \lambda^{m} \to 0 \) and hence \( \lvert\lambda\rvert^{m} = \lvert\lambda^{m}\rvert \to 0 \) by (B3). If \( \lvert\lambda\rvert \ge 1 \), then \( \lvert\lambda\rvert^{m} \ge 1 \) for every \( m \) and the limit cannot be \( 0 \). Hence \( \lvert\lambda\rvert < 1 \). This proves the theorem.
+\( (\imp) \) Suppose \( \A^{m} \to 0 \) and let \( \lambda \in \spec(\A) \) with eigenvector \( \cvec{v} \ne \cvec{0} \). Then \( \A^{m}\cvec{v} = \lambda^{m}\cvec{v} \) for every \( m \) (induction on \( m \)). Pick a coordinate \( r \) with \( v_r \ne 0 \). The \( r \)-th entry of \( \A^{m}\cvec{v} \) is a linear combination of entries of \( \A^{m} \) with coefficients \( v_1, \dots, v_n \), so it tends to \( 0 \) by (B3); that entry is \( \lambda^{m}v_r \), so \( \lambda^{m} \to 0 \) and hence \( \lvert\lambda\rvert^{m} = \lvert\lambda^{m}\rvert \to 0 \) by (B3). If \( \lvert\lambda\rvert \ge 1 \), then \( \lvert\lambda\rvert^{m} \ge 1 \) for every \( m \) and the limit cannot be \( 0 \). Hence \( \lvert\lambda\rvert < 1 \). This proves the theorem.
 :::
 
 Note the asymmetry: the hard direction needs the Jordan form, the easy one needs only an eigenvector. That pattern repeats in the next two theorems.
 
 ::: {.warning}
-**The condition is on the eigenvalues, not on the entries.** Every entry of \( \A = \begin{pmatrix} 0.9 & 0.9 \\ 0.9 & 0.9\end{pmatrix} \) has modulus less than \( 1 \), yet \( \A\1 = 1.8\,\1 \), so \( 1.8 \) is an eigenvalue and \( \A^{m}\1 = 1.8^{m}\1 \) grows without bound. Conversely, a matrix with huge entries can have all eigenvalues \( 0 \): the matrix \( \begin{pmatrix} 0 & 10^{6} \\ 0 & 0\end{pmatrix} \) squares to \( 0 \). Nothing can be concluded from the size of the entries alone.
+**The condition is on the eigenvalues, not on the entries.** Every entry of \( \A = \begin{pmatrix} 0.9 & 0.9 \\ 0.9 & 0.9\end{pmatrix} \) has modulus less than \( 1 \), yet \( \A\cvec{1} = 1.8\,\cvec{1} \), so \( 1.8 \) is an eigenvalue and \( \A^{m}\cvec{1} = 1.8^{m}\cvec{1} \) grows without bound. Conversely, a matrix with huge entries can have all eigenvalues \( 0 \): the matrix \( \begin{pmatrix} 0 & 10^{6} \\ 0 & 0\end{pmatrix} \) squares to \( 0 \). Nothing can be concluded from the size of the entries alone.
 :::
 
 ## Powers that stay bounded
@@ -153,7 +153,7 @@ For the shape of the answer, take the Jordan form and let \( m \to \infty \) in 
 :::
 
 ::: {.proof}
-Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) (@thm-jordan-canonical-form), and let \( \cB = (\b_1, \dots, \b_n) \) be the corresponding Jordan basis, the columns of \( \P \). For each \( i \) let \( C_i \subseteq \nC^{n} \) be the span of the \( k_i \) basis vectors belonging to block \( i \), so that \( \nC^{n} = C_1 \oplus \dots \oplus C_d \).
+Write \( \A = \P \J \P^{-1} \) with \( \J = \J_{k_1}(\lambda_1) \oplus \dots \oplus \J_{k_d}(\lambda_d) \) (@thm-jordan-canonical-form), and let \( \cB = (\cvec{b}_1, \dots, \cvec{b}_n) \) be the corresponding Jordan basis, the columns of \( \P \). For each \( i \) let \( C_i \subseteq \nC^{n} \) be the span of the \( k_i \) basis vectors belonging to block \( i \), so that \( \nC^{n} = C_1 \oplus \dots \oplus C_d \).
 
 \( (\impby) \) Suppose every eigenvalue satisfies (i) or (ii). Fix a block. If \( \lvert\lambda_i\rvert < 1 \), then \( \J_{k_i}(\lambda_i)^{m} \to 0 \) by @thm-matrix-powers-converge-to-zero applied to the block \( \J_{k_i}(\lambda_i) \), whose only eigenvalue is \( \lambda_i \). If \( \lambda_i = 1 \), then \( k_i = 1 \) by (ii) and \( \J_1(1)^{m} = (1) \) for every \( m \). By @thm-block-diagonal-arithmetic (b), \( \J^{m} \) is the direct sum of these, so
 \[
@@ -170,7 +170,7 @@ because \( \E \) fixes each basis vector of the first family and kills each of t
 \[
 \bigoplus_{\lambda_i = \mu}C_i = G_\mu(\A) .
 \]
-Indeed each \( C_i \) with \( \lambda_i = \mu \) is killed by \( (\A - \mu \I)^{k_i} \), hence lies in \( G_\mu(\A) \) (@cor-generalized-eigenspace-is-kernel (a)); the sum on the left is direct and has dimension \( \sum_{\lambda_i = \mu}k_i = a_{\A}(\mu) \) by @cor-jordan-invariants (a); and \( \dim G_\mu(\A) = a_{\A}(\mu) \) by @thm-generalized-eigenspace-decomposition (c). An inclusion of subspaces with equal dimensions is an equality (@thm-dim-impl-eq, applied inside \( G_\mu(\A) \)). Hence \( W = \bigoplus_{\lambda \ne 1}G_\lambda(\A) \), and \( U = G_1(\A) \) if \( 1 \in \spec(\A) \), with \( U = \{\0\} \) otherwise. Finally, when \( 1 \in \spec(\A) \), condition (ii) says all \( 1 \)-blocks have size \( 1 \), so \( g_{\A}(1) = a_{\A}(1) \) by @cor-jordan-invariants (a), (b); since \( E_1(\A) \subseteq G_1(\A) \) with \( \dim E_1(\A) = g_{\A}(1) = a_{\A}(1) = \dim G_1(\A) \), we get \( G_1(\A) = E_1(\A) \). So \( \lim_m \A^{m} = \vPi \) as stated.
+Indeed each \( C_i \) with \( \lambda_i = \mu \) is killed by \( (\A - \mu \I)^{k_i} \), hence lies in \( G_\mu(\A) \) (@cor-generalized-eigenspace-is-kernel (a)); the sum on the left is direct and has dimension \( \sum_{\lambda_i = \mu}k_i = a_{\A}(\mu) \) by @cor-jordan-invariants (a); and \( \dim G_\mu(\A) = a_{\A}(\mu) \) by @thm-generalized-eigenspace-decomposition (c). An inclusion of subspaces with equal dimensions is an equality (@thm-dim-impl-eq, applied inside \( G_\mu(\A) \)). Hence \( W = \bigoplus_{\lambda \ne 1}G_\lambda(\A) \), and \( U = G_1(\A) \) if \( 1 \in \spec(\A) \), with \( U = \{\cvec{0}\} \) otherwise. Finally, when \( 1 \in \spec(\A) \), condition (ii) says all \( 1 \)-blocks have size \( 1 \), so \( g_{\A}(1) = a_{\A}(1) \) by @cor-jordan-invariants (a), (b); since \( E_1(\A) \subseteq G_1(\A) \) with \( \dim E_1(\A) = g_{\A}(1) = a_{\A}(1) = \dim G_1(\A) \), we get \( G_1(\A) = E_1(\A) \). So \( \lim_m \A^{m} = \vPi \) as stated.
 
 \( (\imp) \) Suppose \( (\A^{m}) \) converges. By @lem-powers-transfer-along-similarity (a) so does \( (\J^{m}) \), hence so does each block sequence. Fix a block \( \J_k(\lambda) \).
 
@@ -210,7 +210,7 @@ which grows linearly.
 \[
 \lim_m \A_3^{m} = \diag(1, 0, 0),
 \]
-the projection onto \( E_1(\A_3) = \Span(\e_1) \) along \( G_{1/3}(\A_3) = \Span(\e_2, \e_3) \). Explicitly, by @lem-polynomial-of-jordan-block,
+the projection onto \( E_1(\A_3) = \Span(\cvec{e}_1) \) along \( G_{1/3}(\A_3) = \Span(\cvec{e}_2, \cvec{e}_3) \). Explicitly, by @lem-polynomial-of-jordan-block,
 \[
 \A_3^{m} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 3^{-m} & m\,3^{-(m-1)} \\ 0 & 0 & 3^{-m}\end{pmatrix},
 \]
@@ -253,11 +253,11 @@ p_{\A} = \bigl(x - \tfrac34\bigr)\bigl(x - \tfrac12\bigr) - \tfrac18 = x^{2} - \
 \]
 so \( \spec(\A) = \{1, \tfrac14\} \) and the only eigenvalue of modulus \( 1 \) is \( 1 \). By @cor-markov-powers-converge (b), \( \A^{m} \) converges.
 
-For the limit, \( E_1(\A) = \ker(\A - \I) \), and \( \A - \I = \begin{pmatrix} -1/4 & 1/2 \\ 1/4 & -1/2\end{pmatrix} \) gives \( \Span((2,1)) \); the steady state is \( \v = (\tfrac23, \tfrac13) \), the multiple of \( (2,1) \) whose entries sum to \( 1 \). Also \( E_{1/4}(\A) = \ker(\A - \tfrac14 \I) \), and \( \A - \tfrac14\I = \begin{pmatrix} 1/2 & 1/2 \\ 1/4 & 1/4\end{pmatrix} \) gives \( \Span((1,-1)) \). Since the two eigenvalues are distinct, \( G_{1/4}(\A) = E_{1/4}(\A) \) and the limit \( \vPi \) is the projection onto \( \Span((2,1)) \) along \( \Span((1,-1)) \). Computing it in the basis \( \cC = \bigl((2,1), (1,-1)\bigr) \): with \( \Q = \begin{pmatrix} 2 & 1 \\ 1 & -1\end{pmatrix} \), \( \det \Q = -3 \) and \( \Q^{-1} = \tfrac{1}{3}\begin{pmatrix} 1 & 1 \\ 1 & -2\end{pmatrix} \), so
+For the limit, \( E_1(\A) = \ker(\A - \I) \), and \( \A - \I = \begin{pmatrix} -1/4 & 1/2 \\ 1/4 & -1/2\end{pmatrix} \) gives \( \Span((2,1)) \); the steady state is \( \cvec{v} = (\tfrac23, \tfrac13) \), the multiple of \( (2,1) \) whose entries sum to \( 1 \). Also \( E_{1/4}(\A) = \ker(\A - \tfrac14 \I) \), and \( \A - \tfrac14\I = \begin{pmatrix} 1/2 & 1/2 \\ 1/4 & 1/4\end{pmatrix} \) gives \( \Span((1,-1)) \). Since the two eigenvalues are distinct, \( G_{1/4}(\A) = E_{1/4}(\A) \) and the limit \( \vPi \) is the projection onto \( \Span((2,1)) \) along \( \Span((1,-1)) \). Computing it in the basis \( \cC = \bigl((2,1), (1,-1)\bigr) \): with \( \Q = \begin{pmatrix} 2 & 1 \\ 1 & -1\end{pmatrix} \), \( \det \Q = -3 \) and \( \Q^{-1} = \tfrac{1}{3}\begin{pmatrix} 1 & 1 \\ 1 & -2\end{pmatrix} \), so
 \[
 \vPi = \Q\diag(1, 0)\Q^{-1} = \begin{pmatrix} 2 & 0 \\ 1 & 0 \end{pmatrix}\cdot\tfrac13\begin{pmatrix} 1 & 1 \\ 1 & -2\end{pmatrix} = \tfrac13\begin{pmatrix} 2 & 2 \\ 1 & 1\end{pmatrix} = \begin{pmatrix} 2/3 & 2/3 \\ 1/3 & 1/3\end{pmatrix}.
 \]
-*Check.* \( \vPi = \v\1\tp \), as @thm-markov-limit-diagonalizable predicts; \( \vPi^{2} = \vPi \) since \( \1\tp\v = 1 \); the columns of \( \vPi \) are the steady state, so every initial probability vector \( \x_0 \) gives \( \x_m = \A^{m}\x_0 \to \vPi\x_0 = \v(\1\tp\x_0) = \v \). And \( \A^{2} = \begin{pmatrix} 11/16 & 5/8 \\ 5/16 & 3/8\end{pmatrix} \) is already close to \( \vPi \), the error decaying like \( 4^{-m} \).
+*Check.* \( \vPi = \cvec{v}\cvec{1}\tp \), as @thm-markov-limit-diagonalizable predicts; \( \vPi^{2} = \vPi \) since \( \cvec{1}\tp\cvec{v} = 1 \); the columns of \( \vPi \) are the steady state, so every initial probability vector \( \cvec{x}_0 \) gives \( \cvec{x}_m = \A^{m}\cvec{x}_0 \to \vPi\cvec{x}_0 = \cvec{v}(\cvec{1}\tp\cvec{x}_0) = \cvec{v} \). And \( \A^{2} = \begin{pmatrix} 11/16 & 5/8 \\ 5/16 & 3/8\end{pmatrix} \) is already close to \( \vPi \), the error decaying like \( 4^{-m} \).
 :::
 
 ## The geometric series of a matrix
@@ -278,7 +278,7 @@ Telescoping gives \( (\I - \A)(\I + \A + \dots + \A^{K}) = \I - \A^{K+1} \), an 
 :::
 
 ::: {.proof}
-\( (\impby) \) Suppose \( \lvert\lambda\rvert < 1 \) for every \( \lambda \in \spec(\A) \). In particular \( 1 \notin \spec(\A) \), so \( 0 \notin \spec(\I - \A) \) — a vector with \( (\I-\A)\v = \0 \) is a vector with \( \A\v = \v \) — and \( \I - \A \) is invertible (@thm-invertible-tfae-eigen). Put \( \S_K = \sum_{k=0}^{K}\A^{k} \). Multiplying out and canceling,
+\( (\impby) \) Suppose \( \lvert\lambda\rvert < 1 \) for every \( \lambda \in \spec(\A) \). In particular \( 1 \notin \spec(\A) \), so \( 0 \notin \spec(\I - \A) \) — a vector with \( (\I-\A)\cvec{v} = \cvec{0} \) is a vector with \( \A\cvec{v} = \cvec{v} \) — and \( \I - \A \) is invertible (@thm-invertible-tfae-eigen). Put \( \S_K = \sum_{k=0}^{K}\A^{k} \). Multiplying out and canceling,
 \[
 (\I - \A)\S_K = \sum_{k=0}^{K}\A^{k} - \sum_{k=1}^{K+1}\A^{k} = \I - \A^{K+1},
 \]
@@ -341,7 +341,7 @@ called the **spectral radius** of \( \A \). Two of the criteria need nothing els
 
 (c) \( \A^{m} \to 0 \) iff every eigenvalue has \( \lvert\lambda\rvert < 1 \) (@thm-matrix-powers-converge-to-zero); \( (\A^{m}) \) is bounded iff every eigenvalue has \( \lvert\lambda\rvert \le 1 \) and those with \( \lvert\lambda\rvert = 1 \) have only \( 1 \times 1 \) blocks (@thm-matrix-powers-bounded); \( (\A^{m}) \) converges iff every eigenvalue has \( \lvert\lambda\rvert < 1 \) or equals \( 1 \) with only \( 1 \times 1 \) blocks (@thm-matrix-powers-converge).
 
-(d) False. \( \A = \begin{pmatrix} 0.9 & 0.9 \\ 0.9 & 0.9\end{pmatrix} \) has the eigenvalue \( 1.8 \), and \( \A^{m}\1 = 1.8^{m}\1 \) is unbounded; see the warning after @thm-matrix-powers-converge-to-zero.
+(d) False. \( \A = \begin{pmatrix} 0.9 & 0.9 \\ 0.9 & 0.9\end{pmatrix} \) has the eigenvalue \( 1.8 \), and \( \A^{m}\cvec{1} = 1.8^{m}\cvec{1} \) is unbounded; see the warning after @thm-matrix-powers-converge-to-zero.
 
 (e) False. \( \A = \begin{pmatrix} 0 & 1 \\ 1 & 0\end{pmatrix} \) satisfies \( \A^{2} = \I \), so \( \A^{m} \) alternates between \( \I \) and \( \A \) and is bounded but not convergent. Its eigenvalues are \( \pm 1 \), and the eigenvalue \( -1 \) is what @thm-matrix-powers-converge excludes.
 
@@ -389,11 +389,11 @@ For each matrix over \( \nC \), decide whether \( \A^{m} \to 0 \), whether \( (\
 \]
 *Directly.* \( \A^{2} = \A \), so \( \A^{m} = \A \) for every \( m \ge 1 \) and the limit is \( \A \). ( \( \A \) is itself a projection, and the theorem returns it unchanged.)
 
-(b) \( \B \) is upper triangular, so \( \spec(\B) = \{1, \tfrac13\} \) (@thm-det-triangular). Both criteria hold: \( \lvert\tfrac13\rvert < 1 \), and \( a_{\B}(1) = 1 \) so the \( 1 \)-block has size \( 1 \). Solving \( (\B - \I)\x = \0 \) with \( \B - \I = \begin{pmatrix} 0 & 1/3 \\ 0 & -2/3\end{pmatrix} \) gives \( E_1(\B) = \Span(\e_1) \); solving \( (\B - \tfrac13\I)\x = \0 \) with \( \B - \tfrac13\I = \begin{pmatrix} 2/3 & 1/3 \\ 0 & 0\end{pmatrix} \) gives \( E_{1/3}(\B) = \Span((1, -2)) \). With \( \Q = \begin{pmatrix} 1 & 1 \\ 0 & -2\end{pmatrix} \) we have \( \det \Q = -2 \) and \( \Q^{-1} = \tfrac{1}{-2}\begin{pmatrix} -2 & -1 \\ 0 & 1\end{pmatrix} = \begin{pmatrix} 1 & 1/2 \\ 0 & -1/2\end{pmatrix} \). Multiplying in two steps, \( \Q\diag(1,0) = \begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix} \) and then
+(b) \( \B \) is upper triangular, so \( \spec(\B) = \{1, \tfrac13\} \) (@thm-det-triangular). Both criteria hold: \( \lvert\tfrac13\rvert < 1 \), and \( a_{\B}(1) = 1 \) so the \( 1 \)-block has size \( 1 \). Solving \( (\B - \I)\cvec{x} = \cvec{0} \) with \( \B - \I = \begin{pmatrix} 0 & 1/3 \\ 0 & -2/3\end{pmatrix} \) gives \( E_1(\B) = \Span(\cvec{e}_1) \); solving \( (\B - \tfrac13\I)\cvec{x} = \cvec{0} \) with \( \B - \tfrac13\I = \begin{pmatrix} 2/3 & 1/3 \\ 0 & 0\end{pmatrix} \) gives \( E_{1/3}(\B) = \Span((1, -2)) \). With \( \Q = \begin{pmatrix} 1 & 1 \\ 0 & -2\end{pmatrix} \) we have \( \det \Q = -2 \) and \( \Q^{-1} = \tfrac{1}{-2}\begin{pmatrix} -2 & -1 \\ 0 & 1\end{pmatrix} = \begin{pmatrix} 1 & 1/2 \\ 0 & -1/2\end{pmatrix} \). Multiplying in two steps, \( \Q\diag(1,0) = \begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix} \) and then
 \[
 \lim_m \B^{m} = \begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix}\Q^{-1} = \begin{pmatrix} 1 & 1/2 \\ 0 & 0 \end{pmatrix}.
 \]
-This is the projection onto \( \Span(\e_1) \) along \( \Span((1,-2)) \): it fixes \( \e_1 \) and sends \( (1,-2) \) to \( (1 - 1, 0) = \0 \). *Check.* \( \B^{m} = \begin{pmatrix} 1 & c_m \\ 0 & 3^{-m}\end{pmatrix} \) with \( c_1 = \tfrac13 \) and \( c_{m+1} = \tfrac13(1 + c_m) \), read off \( \B^{m+1} = \B^{m}\B \); the first values are \( \tfrac13, \tfrac49, \tfrac{13}{27} \), climbing towards the fixed point \( c = \tfrac13(1+c) \), that is \( c = \tfrac12 \).
+This is the projection onto \( \Span(\cvec{e}_1) \) along \( \Span((1,-2)) \): it fixes \( \cvec{e}_1 \) and sends \( (1,-2) \) to \( (1 - 1, 0) = \cvec{0} \). *Check.* \( \B^{m} = \begin{pmatrix} 1 & c_m \\ 0 & 3^{-m}\end{pmatrix} \) with \( c_1 = \tfrac13 \) and \( c_{m+1} = \tfrac13(1 + c_m) \), read off \( \B^{m+1} = \B^{m}\B \); the first values are \( \tfrac13, \tfrac49, \tfrac{13}{27} \), climbing towards the fixed point \( c = \tfrac13(1+c) \), that is \( c = \tfrac12 \).
 :::
 
 :::: {#exr-convergent-matrices-b3}
@@ -452,26 +452,26 @@ Summing the whole series the same way, \( (\I-\A)^{-1} = \bigl(\sum_{k \ge 0}3^{
 Let \( \A \in M_n(\nR) \) be stochastic with \( a_{\A}(1) = 1 \) and \( \lvert\lambda\rvert < 1 \) for every eigenvalue \( \lambda \ne 1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \1\tp\w = 0 \) for every \( \w \in G_\lambda(\A) \) with \( \lambda \ne 1 \). *Hint: \( \1\tp(\A - \lambda \I) = (1-\lambda)\1\tp \).*
-2. Prove that \( (\A^{m}) \) converges to a **stochastic** matrix \( \vPi \), and deduce that \( \A \) has a steady state \( \v \) with \( E_1(\A) = \Span(\v) \).
-3. Deduce that \( \vPi = \v\1\tp \) and that \( \A^{m}\x_0 \to \v \) for every probability vector \( \x_0 \), **without** assuming that \( \A \) is diagonalizable.
+1. Prove that \( \cvec{1}\tp\cvec{w} = 0 \) for every \( \cvec{w} \in G_\lambda(\A) \) with \( \lambda \ne 1 \). *Hint: \( \cvec{1}\tp(\A - \lambda \I) = (1-\lambda)\cvec{1}\tp \).*
+2. Prove that \( (\A^{m}) \) converges to a **stochastic** matrix \( \vPi \), and deduce that \( \A \) has a steady state \( \cvec{v} \) with \( E_1(\A) = \Span(\cvec{v}) \).
+3. Deduce that \( \vPi = \cvec{v}\cvec{1}\tp \) and that \( \A^{m}\cvec{x}_0 \to \cvec{v} \) for every probability vector \( \cvec{x}_0 \), **without** assuming that \( \A \) is diagonalizable.
 :::
 ::::
 
 ::: {.solution}
-(a) Since \( \A \) is stochastic, \( \1\tp \A = \1\tp \) (@prp-stochastic-properties (c)), so \( \1\tp(\A - \lambda \I) = \1\tp - \lambda\1\tp = (1-\lambda)\1\tp \). Iterating \( n \) times, \( \1\tp(\A - \lambda \I)^{n} = (1-\lambda)^{n}\1\tp \). Let \( \w \in G_\lambda(\A) \), so \( (\A - \lambda \I)^{n}\w = \0 \) (@cor-generalized-eigenspace-is-kernel (a)). Then
+(a) Since \( \A \) is stochastic, \( \cvec{1}\tp \A = \cvec{1}\tp \) (@prp-stochastic-properties (c)), so \( \cvec{1}\tp(\A - \lambda \I) = \cvec{1}\tp - \lambda\cvec{1}\tp = (1-\lambda)\cvec{1}\tp \). Iterating \( n \) times, \( \cvec{1}\tp(\A - \lambda \I)^{n} = (1-\lambda)^{n}\cvec{1}\tp \). Let \( \cvec{w} \in G_\lambda(\A) \), so \( (\A - \lambda \I)^{n}\cvec{w} = \cvec{0} \) (@cor-generalized-eigenspace-is-kernel (a)). Then
 \[
-0 = \1\tp(\A - \lambda \I)^{n}\w = (1 - \lambda)^{n}\,\1\tp\w ,
+0 = \cvec{1}\tp(\A - \lambda \I)^{n}\cvec{w} = (1 - \lambda)^{n}\,\cvec{1}\tp\cvec{w} ,
 \]
-and \( \lambda \ne 1 \) gives \( (1-\lambda)^{n} \ne 0 \), so \( \1\tp\w = 0 \).
+and \( \lambda \ne 1 \) gives \( (1-\lambda)^{n} \ne 0 \), so \( \cvec{1}\tp\cvec{w} = 0 \).
 
 (b) By hypothesis \( 1 \) is the only eigenvalue of modulus \( 1 \), so \( (\A^{m}) \) converges by @cor-markov-powers-converge (b); call the limit \( \vPi \). Every \( \A^{m} \) is stochastic (@prp-stochastic-properties (b)), so all its entries are \( \ge 0 \) and each of its columns sums to \( 1 \). Both properties pass to the limit: a limit of real numbers \( \ge 0 \) is \( \ge 0 \), and a column sum is a finite sum of entries, so it converges to the sum of the limits (Chapter 9 §11). Hence \( \vPi \) is stochastic, and in particular \( \vPi \ne 0 \).
 
-By @thm-matrix-powers-converge, \( \vPi \) is the projection onto \( E_1(\A) \) along \( \bigoplus_{\lambda \ne 1}G_\lambda(\A) \), so \( \im T_{\vPi} = E_1(\A) \). Since \( a_{\A}(1) = 1 \) and \( 1 \le g_{\A}(1) \le a_{\A}(1) \) (@thm-geometric-le-algebraic), \( E_1(\A) \) is a line. Each column of \( \vPi \) lies in \( \im T_{\vPi} = E_1(\A) \) (@def-matrix-multiplication: column \( j \) is \( \vPi\e_j \)) and is a probability vector, hence is fixed by \( \A \) and is a steady state. Any two probability vectors on the same line are equal: if \( \w = c\v \) with both entry sums equal to \( 1 \), then \( 1 = c \). So all the columns of \( \vPi \) are one and the same steady state \( \v \), and \( E_1(\A) = \Span(\v) \).
+By @thm-matrix-powers-converge, \( \vPi \) is the projection onto \( E_1(\A) \) along \( \bigoplus_{\lambda \ne 1}G_\lambda(\A) \), so \( \im T_{\vPi} = E_1(\A) \). Since \( a_{\A}(1) = 1 \) and \( 1 \le g_{\A}(1) \le a_{\A}(1) \) (@thm-geometric-le-algebraic), \( E_1(\A) \) is a line. Each column of \( \vPi \) lies in \( \im T_{\vPi} = E_1(\A) \) (@def-matrix-multiplication: column \( j \) is \( \vPi\cvec{e}_j \)) and is a probability vector, hence is fixed by \( \A \) and is a steady state. Any two probability vectors on the same line are equal: if \( \cvec{w} = c\cvec{v} \) with both entry sums equal to \( 1 \), then \( 1 = c \). So all the columns of \( \vPi \) are one and the same steady state \( \cvec{v} \), and \( E_1(\A) = \Span(\cvec{v}) \).
 
-(c) All columns of \( \vPi \) equal \( \v \), which is exactly the statement \( \vPi = \v\1\tp \). (Independently of (b), part (a) confirms it: \( \v\1\tp \) fixes \( \v \) because \( \1\tp\v = 1 \), and kills every \( \w \in G_\lambda(\A) \) with \( \lambda \ne 1 \) because \( \1\tp\w = 0 \); by @thm-generalized-eigenspace-decomposition (a) those two conditions determine the projection onto \( E_1(\A) = G_1(\A) \) along the rest, using \( \dim G_1(\A) = a_{\A}(1) = 1 = \dim E_1(\A) \) and @thm-dim-impl-eq.) For a probability vector \( \x_0 \), each entry of \( \A^{m}\x_0 \) is a fixed linear combination of entries of \( \A^{m} \), so by (B3)
+(c) All columns of \( \vPi \) equal \( \cvec{v} \), which is exactly the statement \( \vPi = \cvec{v}\cvec{1}\tp \). (Independently of (b), part (a) confirms it: \( \cvec{v}\cvec{1}\tp \) fixes \( \cvec{v} \) because \( \cvec{1}\tp\cvec{v} = 1 \), and kills every \( \cvec{w} \in G_\lambda(\A) \) with \( \lambda \ne 1 \) because \( \cvec{1}\tp\cvec{w} = 0 \); by @thm-generalized-eigenspace-decomposition (a) those two conditions determine the projection onto \( E_1(\A) = G_1(\A) \) along the rest, using \( \dim G_1(\A) = a_{\A}(1) = 1 = \dim E_1(\A) \) and @thm-dim-impl-eq.) For a probability vector \( \cvec{x}_0 \), each entry of \( \A^{m}\cvec{x}_0 \) is a fixed linear combination of entries of \( \A^{m} \), so by (B3)
 \[
-\A^{m}\x_0 \longrightarrow \vPi\x_0 = \v\,(\1\tp\x_0) = \v\,(x_{01} + \dots + x_{0n}) = \v .
+\A^{m}\cvec{x}_0 \longrightarrow \vPi\cvec{x}_0 = \cvec{v}\,(\cvec{1}\tp\cvec{x}_0) = \cvec{v}\,(x_{01} + \dots + x_{0n}) = \cvec{v} .
 \]
 No diagonalizability was used: the blocks for the eigenvalues \( \lambda \ne 1 \) may have any sizes, since @thm-matrix-powers-converge-to-zero does not care. This removes the diagonalizability hypothesis from @thm-markov-limit-diagonalizable.
 :::

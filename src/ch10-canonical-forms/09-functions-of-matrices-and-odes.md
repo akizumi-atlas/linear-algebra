@@ -19,7 +19,7 @@ with all entries below the diagonal equal to \( 0 \). In particular the value \(
 :::
 
 ::: {.proof}
-Write \( \J = \J_k(\lambda) = \lambda \I_k + \M \) with \( \M = \J_k(0) \) (@def-jordan-block). Reading off the columns of \( \M \), we have \( \M\e_1 = \0 \) and \( \M\e_r = \e_{r-1} \) for \( r \ge 2 \), so by induction \( \M^{j}\e_r = \e_{r-j} \) when \( r > j \) and \( \M^{j}\e_r = \0 \) when \( r \le j \). Hence, for \( 0 \le j \le k-1 \), the matrix \( \M^{j} \) has \( 1 \) in each position \( (r, r+j) \) and \( 0 \) elsewhere, and \( \M^{k} = 0 \). Let \( d = \deg p \). By @thm-polynomial-taylor (b), applied with \( c = \lambda \) and \( n = d \),
+Write \( \J = \J_k(\lambda) = \lambda \I_k + \M \) with \( \M = \J_k(0) \) (@def-jordan-block). Reading off the columns of \( \M \), we have \( \M\cvec{e}_1 = \cvec{0} \) and \( \M\cvec{e}_r = \cvec{e}_{r-1} \) for \( r \ge 2 \), so by induction \( \M^{j}\cvec{e}_r = \cvec{e}_{r-j} \) when \( r > j \) and \( \M^{j}\cvec{e}_r = \cvec{0} \) when \( r \le j \). Hence, for \( 0 \le j \le k-1 \), the matrix \( \M^{j} \) has \( 1 \) in each position \( (r, r+j) \) and \( 0 \) elsewhere, and \( \M^{k} = 0 \). Let \( d = \deg p \). By @thm-polynomial-taylor (b), applied with \( c = \lambda \) and \( n = d \),
 \[
 p(x) = \sum_{j=0}^{d} \frac{p^{(j)}(\lambda)}{j!}\,(x - \lambda)^{j} .
 \]
@@ -136,7 +136,7 @@ Using @def-matrix-function-jordan with \( f(x) = \sqrt{x} \), the branch with \(
 :::
 
 ::: {.solution}
-(a) \( p_{\A} = (x-5)^2 - 16 = x^2 - 10x + 9 = (x-1)(x-9) \), so the eigenvalues are \( 1 \) and \( 9 \), distinct, and \( \A \) is diagonalizable. Solving \( (\A - \I)\x = \0 \) gives \( \Span((1,-1)) \) and \( (\A - 9\I)\x = \0 \) gives \( \Span((1,1)) \). With \( \P = \begin{pmatrix} 1 & 1 \\ -1 & 1\end{pmatrix} \), \( \det \P = 2 \) and \( \P^{-1} = \tfrac12\begin{pmatrix} 1 & -1 \\ 1 & 1\end{pmatrix} \), we have \( \P^{-1}\A \P = \diag(1,9) \) and
+(a) \( p_{\A} = (x-5)^2 - 16 = x^2 - 10x + 9 = (x-1)(x-9) \), so the eigenvalues are \( 1 \) and \( 9 \), distinct, and \( \A \) is diagonalizable. Solving \( (\A - \I)\cvec{x} = \cvec{0} \) gives \( \Span((1,-1)) \) and \( (\A - 9\I)\cvec{x} = \cvec{0} \) gives \( \Span((1,1)) \). With \( \P = \begin{pmatrix} 1 & 1 \\ -1 & 1\end{pmatrix} \), \( \det \P = 2 \) and \( \P^{-1} = \tfrac12\begin{pmatrix} 1 & -1 \\ 1 & 1\end{pmatrix} \), we have \( \P^{-1}\A \P = \diag(1,9) \) and
 \[
 f(\A) = \P\diag(1, 3)\P^{-1} = \tfrac12\begin{pmatrix} 1 & 3 \\ -1 & 3\end{pmatrix}\begin{pmatrix} 1 & -1 \\ 1 & 1\end{pmatrix} = \tfrac12\begin{pmatrix} 4 & 2 \\ 2 & 4\end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 2\end{pmatrix}.
 \]
@@ -343,32 +343,32 @@ A system of \( n \) linear differential equations with constant coefficients,
 \[
 x_1' = a_{11}x_1 + \dots + a_{1n}x_n, \quad \dots, \quad x_n' = a_{n1}x_1 + \dots + a_{nn}x_n ,
 \]
-is the single equation \( \x' = \A\x \) for a vector-valued function \( \x \colon \nR \to \nC^{n} \), differentiated entrywise. In one dimension the answer is \( x(t) = e^{ta}x_0 \); the matrix exponential makes the general answer look exactly the same.
+is the single equation \( \cvec{x}' = \A\cvec{x} \) for a vector-valued function \( \cvec{x} \colon \nR \to \nC^{n} \), differentiated entrywise. In one dimension the answer is \( x(t) = e^{ta}x_0 \); the matrix exponential makes the general answer look exactly the same.
 
 ::: {#thm-linear-ode-solution}
 [Solution of a Linear System]
 
-Let \( \A \in M_n(\nC) \) and \( \x_0 \in \nC^{n} \). Then the function
+Let \( \A \in M_n(\nC) \) and \( \cvec{x}_0 \in \nC^{n} \). Then the function
 \[
-\x(t) = e^{t\A}\x_0 \qquad (t \in \nR)
+\cvec{x}(t) = e^{t\A}\cvec{x}_0 \qquad (t \in \nR)
 \]
-is differentiable and satisfies \( \x'(t) = \A\x(t) \) for all \( t \) and \( \x(0) = \x_0 \); and it is the **only** differentiable function \( \nR \to \nC^{n} \) with these two properties.
+is differentiable and satisfies \( \cvec{x}'(t) = \A\cvec{x}(t) \) for all \( t \) and \( \cvec{x}(0) = \cvec{x}_0 \); and it is the **only** differentiable function \( \nR \to \nC^{n} \) with these two properties.
 :::
 
 ::: {.idea}
-Existence is @thm-exponential-properties (b) applied to a fixed vector. For uniqueness, take any solution \( \y \) and multiply it by \( e^{-t\A} \), the one factor that can undo the growth: the product has derivative \( 0 \), hence is constant. This is the same move as in the proofs of parts (c) and (d) above.
+Existence is @thm-exponential-properties (b) applied to a fixed vector. For uniqueness, take any solution \( \cvec{y} \) and multiply it by \( e^{-t\A} \), the one factor that can undo the growth: the product has derivative \( 0 \), hence is constant. This is the same move as in the proofs of parts (c) and (d) above.
 :::
 
 ::: {.proof}
-*Existence.* Each entry of \( \x(t) = e^{t\A}\x_0 \) is a linear combination of entries of \( e^{t\A} \) with constant coefficients, so \( \x \) is differentiable with \( \x'(t) = \bigl(\frac{d}{dt}e^{t\A}\bigr)\x_0 \) by the linearity of differentiation (A3). By @thm-exponential-properties (b), \( \x'(t) = \A e^{t\A}\x_0 = \A\x(t) \). And \( \x(0) = e^{0}\x_0 = \x_0 \) by @thm-exponential-properties (a).
+*Existence.* Each entry of \( \cvec{x}(t) = e^{t\A}\cvec{x}_0 \) is a linear combination of entries of \( e^{t\A} \) with constant coefficients, so \( \cvec{x} \) is differentiable with \( \cvec{x}'(t) = \bigl(\frac{d}{dt}e^{t\A}\bigr)\cvec{x}_0 \) by the linearity of differentiation (A3). By @thm-exponential-properties (b), \( \cvec{x}'(t) = \A e^{t\A}\cvec{x}_0 = \A\cvec{x}(t) \). And \( \cvec{x}(0) = e^{0}\cvec{x}_0 = \cvec{x}_0 \) by @thm-exponential-properties (a).
 
-*Uniqueness.* Let \( \y \colon \nR \to \nC^{n} \) be differentiable with \( \y' = \A\y \) and \( \y(0) = \x_0 \). Put \( \z(t) = e^{-t\A}\y(t) \). By the product rule (A3) and @thm-exponential-properties (b) applied to \( -\A \),
+*Uniqueness.* Let \( \cvec{y} \colon \nR \to \nC^{n} \) be differentiable with \( \cvec{y}' = \A\cvec{y} \) and \( \cvec{y}(0) = \cvec{x}_0 \). Put \( \cvec{z}(t) = e^{-t\A}\cvec{y}(t) \). By the product rule (A3) and @thm-exponential-properties (b) applied to \( -\A \),
 \[
-\z'(t) = \bigl(-\A e^{-t\A}\bigr)\y(t) + e^{-t\A}\y'(t) = -\A e^{-t\A}\y(t) + e^{-t\A}\A\y(t) = \0 ,
+\cvec{z}'(t) = \bigl(-\A e^{-t\A}\bigr)\cvec{y}(t) + e^{-t\A}\cvec{y}'(t) = -\A e^{-t\A}\cvec{y}(t) + e^{-t\A}\A\cvec{y}(t) = \cvec{0} ,
 \]
-where the last step uses \( e^{-t\A}\A = \A e^{-t\A} \) from @thm-exponential-properties (b). By (A4) each entry of \( \z \) is constant, so \( \z(t) = \z(0) = \x_0 \) for all \( t \). Multiplying by \( e^{t\A} \) and using @thm-exponential-properties (c),
+where the last step uses \( e^{-t\A}\A = \A e^{-t\A} \) from @thm-exponential-properties (b). By (A4) each entry of \( \cvec{z} \) is constant, so \( \cvec{z}(t) = \cvec{z}(0) = \cvec{x}_0 \) for all \( t \). Multiplying by \( e^{t\A} \) and using @thm-exponential-properties (c),
 \[
-\y(t) = e^{t\A}\z(t) = e^{t\A}\x_0 = \x(t) .
+\cvec{y}(t) = e^{t\A}\cvec{z}(t) = e^{t\A}\cvec{x}_0 = \cvec{x}(t) .
 \]
 This proves the theorem.
 :::
@@ -378,7 +378,7 @@ The formula is only as useful as our ability to compute \( e^{t\A} \), and the J
 ::: {#exm-ode-oscillation-and-resonance}
 [Two Two-Dimensional Systems]
 
-Solve \( \x' = \A\x \) with \( \x(0) = (1, 0) \) for
+Solve \( \cvec{x}' = \A\cvec{x} \) with \( \cvec{x}(0) = (1, 0) \) for
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( \A = \begin{pmatrix} 1 & -2 \\ 2 & 1\end{pmatrix} \) (complex eigenvalues);
@@ -387,7 +387,7 @@ Solve \( \x' = \A\x \) with \( \x(0) = (1, 0) \) for
 :::
 
 ::: {.solution}
-(a) \( p_{\A} = (x-1)^2 + 4 \), with roots \( \lambda = 1 \pm 2i \), distinct, so \( \A \) is diagonalizable over \( \nC \) and every block has size \( 1 \). Solving \( (\A - (1+2i)\I)\x = \0 \): the first row reads \( -2ix_1 - 2x_2 = 0 \), so \( x_2 = -ix_1 \) and \( (1, -i) \) is an eigenvector; \( (1, i) \) is one for \( 1 - 2i \). With \( \P = \begin{pmatrix} 1 & 1 \\ -i & i\end{pmatrix} \) we get \( \det \P = 2i \) and \( \P^{-1} = \tfrac{1}{2i}\begin{pmatrix} i & -1 \\ i & 1\end{pmatrix} = \tfrac12\begin{pmatrix} 1 & i \\ 1 & -i \end{pmatrix} \), so \( \P^{-1}\A \P = \diag(1+2i, 1-2i) \). By @cor-exponential-of-jordan-block,
+(a) \( p_{\A} = (x-1)^2 + 4 \), with roots \( \lambda = 1 \pm 2i \), distinct, so \( \A \) is diagonalizable over \( \nC \) and every block has size \( 1 \). Solving \( (\A - (1+2i)\I)\cvec{x} = \cvec{0} \): the first row reads \( -2ix_1 - 2x_2 = 0 \), so \( x_2 = -ix_1 \) and \( (1, -i) \) is an eigenvector; \( (1, i) \) is one for \( 1 - 2i \). With \( \P = \begin{pmatrix} 1 & 1 \\ -i & i\end{pmatrix} \) we get \( \det \P = 2i \) and \( \P^{-1} = \tfrac{1}{2i}\begin{pmatrix} i & -1 \\ i & 1\end{pmatrix} = \tfrac12\begin{pmatrix} 1 & i \\ 1 & -i \end{pmatrix} \), so \( \P^{-1}\A \P = \diag(1+2i, 1-2i) \). By @cor-exponential-of-jordan-block,
 \[
 \begin{aligned}
 e^{t\A}
@@ -397,17 +397,17 @@ e^{t\A}
 \]
 By (A1), \( e^{(1 \pm 2i)t} = e^{t}(\cos 2t \pm i\sin 2t) \), so \( e^{(1+2i)t} + e^{(1-2i)t} = 2e^{t}\cos 2t \) and \( e^{(1+2i)t} - e^{(1-2i)t} = 2ie^{t}\sin 2t \). Substituting, and using \( i \cdot 2i = -2 \),
 \[
-e^{t\A} = e^{t}\begin{pmatrix} \cos 2t & -\sin 2t \\ \sin 2t & \cos 2t \end{pmatrix}, \qquad \x(t) = e^{t\A}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = e^{t}\begin{pmatrix} \cos 2t \\ \sin 2t\end{pmatrix}.
+e^{t\A} = e^{t}\begin{pmatrix} \cos 2t & -\sin 2t \\ \sin 2t & \cos 2t \end{pmatrix}, \qquad \cvec{x}(t) = e^{t\A}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = e^{t}\begin{pmatrix} \cos 2t \\ \sin 2t\end{pmatrix}.
 \]
-The solution spirals outwards: rotation at angular speed \( 2 \), growth at rate \( 1 \). The entries are real, as they must be for a real \( \A \) and a real \( \x_0 \).
+The solution spirals outwards: rotation at angular speed \( 2 \), growth at rate \( 1 \). The entries are real, as they must be for a real \( \A \) and a real \( \cvec{x}_0 \).
 
-*Check.* \( \x'(t) = e^{t}(\cos 2t - 2\sin 2t,\ \sin 2t + 2\cos 2t) \), and \( \A\x(t) = e^{t}(\cos 2t - 2\sin 2t,\ 2\cos 2t + \sin 2t) \). They agree, and \( \x(0) = (1,0) \).
+*Check.* \( \cvec{x}'(t) = e^{t}(\cos 2t - 2\sin 2t,\ \sin 2t + 2\cos 2t) \), and \( \A\cvec{x}(t) = e^{t}(\cos 2t - 2\sin 2t,\ 2\cos 2t + \sin 2t) \). They agree, and \( \cvec{x}(0) = (1,0) \).
 
 (b) \( \A = \J_2(2) \) is its own Jordan form. Writing \( \A = 2\I + \M \) with \( \M = \begin{pmatrix} 0&1\\0&0\end{pmatrix} \), the two summands commute and \( \M^2 = 0 \), so @cor-exponential-of-jordan-block with \( k = 2 \) gives
 \[
 e^{t\A} = e^{2t}\bigl(\I + t\M\bigr) = e^{2t}\begin{pmatrix} 1 & t \\ 0 & 1\end{pmatrix}.
 \]
-So \( \x(t) = e^{2t}(1, 0) \). A different initial vector shows the new phenomenon: \( \x(0) = (0,1) \) gives \( \x(t) = e^{2t}(t, 1) \), whose first entry is \( te^{2t} \). **A repeated eigenvalue with a block of size \( k \) produces solutions containing \( t^{j}e^{\lambda t} \) for \( j < k \).** This is the same \( t^{j}\lambda^{m} \) pattern that Chapter 9 met for recurrences with repeated roots, now in continuous time.
+So \( \cvec{x}(t) = e^{2t}(1, 0) \). A different initial vector shows the new phenomenon: \( \cvec{x}(0) = (0,1) \) gives \( \cvec{x}(t) = e^{2t}(t, 1) \), whose first entry is \( te^{2t} \). **A repeated eigenvalue with a block of size \( k \) produces solutions containing \( t^{j}e^{\lambda t} \) for \( j < k \).** This is the same \( t^{j}\lambda^{m} \) pattern that Chapter 9 met for recurrences with repeated roots, now in continuous time.
 :::
 
 A scalar equation of higher order is a system in disguise, and the translation is the companion matrix of Section 5.
@@ -419,9 +419,9 @@ Solve \( y'' - 4y' + 4y = 0 \) with \( y(0) = 1 \) and \( y'(0) = 3 \).
 :::
 
 ::: {.solution}
-*Make it a system.* Put \( \u = (y, y') \). Then \( \u' = (y', y'') = (y', 4y' - 4y) \), so \( \u' = \M\u \) with
+*Make it a system.* Put \( \cvec{u} = (y, y') \). Then \( \cvec{u}' = (y', y'') = (y', 4y' - 4y) \), so \( \cvec{u}' = \M\cvec{u} \) with
 \[
-\M = \begin{pmatrix} 0 & 1 \\ -4 & 4\end{pmatrix}, \qquad \u(0) = (1, 3).
+\M = \begin{pmatrix} 0 & 1 \\ -4 & 4\end{pmatrix}, \qquad \cvec{u}(0) = (1, 3).
 \]
 Note that \( p_{\M} = x(x - 4) + 4 = x^2 - 4x + 4 \) is the polynomial of the equation, and that \( \M = \C(p_{\M})\tp \) for the companion matrix \( \C(p_{\M}) = \begin{pmatrix} 0 & -4 \\ 1 & 4\end{pmatrix} \) of @def-companion-matrix; by @cor-a-similar-to-transpose the two are similar, so which of them one uses is immaterial.
 
@@ -433,11 +433,11 @@ e^{t\M} = e^{2t}(\I + t\N) = e^{2t}\begin{pmatrix} 1 - 2t & t \\ -4t & 1 + 2t\en
 
 *Read off the answer.*
 \[
-\u(t) = e^{t\M}\begin{pmatrix} 1 \\ 3\end{pmatrix} = e^{2t}\begin{pmatrix} (1 - 2t) + 3t \\ -4t + 3(1 + 2t)\end{pmatrix} = e^{2t}\begin{pmatrix} 1 + t \\ 3 + 2t \end{pmatrix},
+\cvec{u}(t) = e^{t\M}\begin{pmatrix} 1 \\ 3\end{pmatrix} = e^{2t}\begin{pmatrix} (1 - 2t) + 3t \\ -4t + 3(1 + 2t)\end{pmatrix} = e^{2t}\begin{pmatrix} 1 + t \\ 3 + 2t \end{pmatrix},
 \]
 so \( y(t) = (1+t)e^{2t} \).
 
-*Check.* \( y' = e^{2t} + 2(1+t)e^{2t} = (3 + 2t)e^{2t} \), which is the second entry of \( \u \), as it should be, and \( y'(0) = 3 \). Then \( y'' = 2e^{2t} + 2(3+2t)e^{2t} = (8 + 4t)e^{2t} \), and
+*Check.* \( y' = e^{2t} + 2(1+t)e^{2t} = (3 + 2t)e^{2t} \), which is the second entry of \( \cvec{u} \), as it should be, and \( y'(0) = 3 \). Then \( y'' = 2e^{2t} + 2(3+2t)e^{2t} = (8 + 4t)e^{2t} \), and
 \[
 y'' - 4y' + 4y = \bigl[(8 + 4t) - 4(3 + 2t) + 4(1 + t)\bigr]e^{2t} = 0 .
 \]
@@ -492,7 +492,7 @@ Compute \( e^{t\A} \) for each of the following.
 ::::
 
 ::: {.solution}
-(a) \( p_{\A} = (x-1)^2 - 9 \), with roots \( 4 \) and \( -2 \). Eigenvectors: \( (\A - 4\I)\x = \0 \) gives \( \Span((1,1)) \); \( (\A + 2\I)\x = \0 \) gives \( \Span((1,-1)) \). With \( \P = \begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix} \) we have \( \det \P = -2 \), \( \P^{-1} = \tfrac12\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix} \) and \( \P^{-1}\A \P = \diag(4, -2) \), so by @cor-exponential-of-jordan-block
+(a) \( p_{\A} = (x-1)^2 - 9 \), with roots \( 4 \) and \( -2 \). Eigenvectors: \( (\A - 4\I)\cvec{x} = \cvec{0} \) gives \( \Span((1,1)) \); \( (\A + 2\I)\cvec{x} = \cvec{0} \) gives \( \Span((1,-1)) \). With \( \P = \begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix} \) we have \( \det \P = -2 \), \( \P^{-1} = \tfrac12\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix} \) and \( \P^{-1}\A \P = \diag(4, -2) \), so by @cor-exponential-of-jordan-block
 \[
 e^{t\A} = \P\diag(e^{4t}, e^{-2t})\P^{-1} = \tfrac12\begin{pmatrix} e^{4t} + e^{-2t} & e^{4t} - e^{-2t} \\ e^{4t} - e^{-2t} & e^{4t} + e^{-2t}\end{pmatrix}.
 \]
@@ -517,27 +517,27 @@ Solve each initial value problem, and verify your answer by differentiating.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( x' = x + 3y \), \( y' = 3x + y \), with \( x(0) = 2 \), \( y(0) = 0 \).
-2. \( \x' = \begin{pmatrix} 0 & -3 \\ 3 & 0\end{pmatrix}\x \) with \( \x(0) = (0, 1) \).
+2. \( \cvec{x}' = \begin{pmatrix} 0 & -3 \\ 3 & 0\end{pmatrix}\cvec{x} \) with \( \cvec{x}(0) = (0, 1) \).
 3. \( y''' = 0 \) with \( y(0) = 1 \), \( y'(0) = 0 \), \( y''(0) = 2 \), by turning it into a system.
 :::
 ::::
 
 ::: {.solution}
-(a) This is \( \x' = \A\x \) for the matrix of @exr-functions-of-matrices-and-odes-b1 (a). By @thm-linear-ode-solution,
+(a) This is \( \cvec{x}' = \A\cvec{x} \) for the matrix of @exr-functions-of-matrices-and-odes-b1 (a). By @thm-linear-ode-solution,
 \[
-\x(t) = e^{t\A}\begin{pmatrix} 2 \\ 0\end{pmatrix} = \begin{pmatrix} e^{4t} + e^{-2t} \\ e^{4t} - e^{-2t}\end{pmatrix},
+\cvec{x}(t) = e^{t\A}\begin{pmatrix} 2 \\ 0\end{pmatrix} = \begin{pmatrix} e^{4t} + e^{-2t} \\ e^{4t} - e^{-2t}\end{pmatrix},
 \]
 that is, \( x = e^{4t} + e^{-2t} \) and \( y = e^{4t} - e^{-2t} \). *Check.* \( x' = 4e^{4t} - 2e^{-2t} \) and \( x + 3y = e^{4t} + e^{-2t} + 3e^{4t} - 3e^{-2t} = 4e^{4t} - 2e^{-2t} \); similarly for \( y' \). And \( x(0) = 2 \), \( y(0) = 0 \).
 
 (b) Write \( \A = 3\R \) with \( \R = \begin{pmatrix} 0&-1\\1&0\end{pmatrix} \), whose eigenvalues are \( \pm i \) (@exm-complex-eigenvalues-real-matrix), so those of \( \A \) are \( \pm 3i \), distinct. Repeating the computation of @exm-ode-oscillation-and-resonance (a) with \( 1 \pm 2i \) replaced by \( \pm 3i \) — eigenvectors \( (1, -i) \) for \( 3i \) and \( (1, i) \) for \( -3i \) — gives
 \[
-e^{t\A} = \begin{pmatrix} \cos 3t & -\sin 3t \\ \sin 3t & \cos 3t\end{pmatrix}, \qquad \x(t) = \begin{pmatrix} -\sin 3t \\ \cos 3t\end{pmatrix}.
+e^{t\A} = \begin{pmatrix} \cos 3t & -\sin 3t \\ \sin 3t & \cos 3t\end{pmatrix}, \qquad \cvec{x}(t) = \begin{pmatrix} -\sin 3t \\ \cos 3t\end{pmatrix}.
 \]
-*Check.* \( \x'(t) = (-3\cos 3t, -3\sin 3t) \) and \( \A\x(t) = (-3\cos 3t, -3\sin 3t) \); and \( \x(0) = (0,1) \). The solution runs around the unit circle: no growth, since the eigenvalues are purely imaginary.
+*Check.* \( \cvec{x}'(t) = (-3\cos 3t, -3\sin 3t) \) and \( \A\cvec{x}(t) = (-3\cos 3t, -3\sin 3t) \); and \( \cvec{x}(0) = (0,1) \). The solution runs around the unit circle: no growth, since the eigenvalues are purely imaginary.
 
-(c) Put \( \u = (y, y', y'') \). Then \( \u' = (y', y'', 0) = \M\u \) with \( \M = \J_3(0) \), and \( \u(0) = (1, 0, 2) \). By @cor-exponential-of-jordan-block with \( \lambda = 0 \) and \( k = 3 \),
+(c) Put \( \cvec{u} = (y, y', y'') \). Then \( \cvec{u}' = (y', y'', 0) = \M\cvec{u} \) with \( \M = \J_3(0) \), and \( \cvec{u}(0) = (1, 0, 2) \). By @cor-exponential-of-jordan-block with \( \lambda = 0 \) and \( k = 3 \),
 \[
-e^{t\M} = \begin{pmatrix} 1 & t & t^2/2 \\ 0 & 1 & t \\ 0 & 0 & 1\end{pmatrix}, \qquad \u(t) = e^{t\M}\begin{pmatrix} 1 \\ 0 \\ 2\end{pmatrix} = \begin{pmatrix} 1 + t^2 \\ 2t \\ 2\end{pmatrix}.
+e^{t\M} = \begin{pmatrix} 1 & t & t^2/2 \\ 0 & 1 & t \\ 0 & 0 & 1\end{pmatrix}, \qquad \cvec{u}(t) = e^{t\M}\begin{pmatrix} 1 \\ 0 \\ 2\end{pmatrix} = \begin{pmatrix} 1 + t^2 \\ 2t \\ 2\end{pmatrix}.
 \]
 So \( y(t) = 1 + t^2 \). *Check.* \( y' = 2t \), \( y'' = 2 \), \( y''' = 0 \), and the three initial values are \( 1, 0, 2 \). The eigenvalue \( 0 \) with one block of size \( 3 \) gives polynomial solutions \( t^{j}e^{0t} = t^{j} \) for \( j < 3 \).
 :::
@@ -611,7 +611,7 @@ where the two scalar sums were identified by adding and subtracting the series f
 Let \( \A \in M_n(\nC) \). Prove that the following are equivalent:
 
 ::: {.enumerate options="label=(\roman*)"}
-1. every solution of \( \x' = \A\x \) satisfies \( \x(t) \to \0 \) entrywise as \( t \to \infty \);
+1. every solution of \( \cvec{x}' = \A\cvec{x} \) satisfies \( \cvec{x}(t) \to \cvec{0} \) entrywise as \( t \to \infty \);
 2. every eigenvalue \( \lambda \) of \( \A \) has \( \operatorname{Re}\lambda < 0 \).
 :::
 
@@ -619,13 +619,13 @@ Let \( \A \in M_n(\nC) \). Prove that the following are equivalent:
 ::::
 
 ::: {.solution}
-(ii) \( \imp \) (i). By @thm-linear-ode-solution every solution is \( \x(t) = e^{t\A}\x_0 \), so it suffices to show \( e^{t\A} \to 0 \) entrywise. Write \( \A = \P \J \P^{-1} \) with \( \J = \bigoplus_i \J_{k_i}(\lambda_i) \) (@thm-jordan-canonical-form). Each entry of \( e^{t\A} = \P e^{t\J}\P^{-1} \) is a fixed linear combination of entries of \( e^{t\J} \), so by (A3) it is enough that \( e^{t\J} \to 0 \). By @cor-exponential-of-jordan-block, the non-zero entries of \( e^{t\J_k(\lambda)} \) are
+(ii) \( \imp \) (i). By @thm-linear-ode-solution every solution is \( \cvec{x}(t) = e^{t\A}\cvec{x}_0 \), so it suffices to show \( e^{t\A} \to 0 \) entrywise. Write \( \A = \P \J \P^{-1} \) with \( \J = \bigoplus_i \J_{k_i}(\lambda_i) \) (@thm-jordan-canonical-form). Each entry of \( e^{t\A} = \P e^{t\J}\P^{-1} \) is a fixed linear combination of entries of \( e^{t\J} \), so by (A3) it is enough that \( e^{t\J} \to 0 \). By @cor-exponential-of-jordan-block, the non-zero entries of \( e^{t\J_k(\lambda)} \) are
 \[
 \frac{t^{j}e^{\lambda t}}{j!} \qquad (0 \le j \le k-1).
 \]
 Writing \( \lambda = c + i\omega \) with \( c = \operatorname{Re}\lambda < 0 \), we get \( |t^{j}e^{\lambda t}| = t^{j}e^{ct}|e^{i\omega t}| = t^{j}e^{ct} \) for \( t \ge 0 \), since \( |e^{i\omega t}| = |\cos\omega t + i\sin\omega t| = 1 \) by (A1). By (A5) this tends to \( 0 \), and a complex sequence tends to \( 0 \) exactly when its moduli do. Hence \( e^{t\J} \to 0 \).
 
-(i) \( \imp \) (ii). Suppose some eigenvalue \( \lambda \) has \( \operatorname{Re}\lambda = c \ge 0 \), and let \( \v \ne \0 \) be an eigenvector. Then \( \x(t) = e^{\lambda t}\v \) is a solution: it is differentiable with \( \x'(t) = \lambda e^{\lambda t}\v = e^{\lambda t}\A\v = \A\x(t) \), and \( \x(0) = \v \). Pick a coordinate with \( v_r \ne 0 \); then
+(i) \( \imp \) (ii). Suppose some eigenvalue \( \lambda \) has \( \operatorname{Re}\lambda = c \ge 0 \), and let \( \cvec{v} \ne \cvec{0} \) be an eigenvector. Then \( \cvec{x}(t) = e^{\lambda t}\cvec{v} \) is a solution: it is differentiable with \( \cvec{x}'(t) = \lambda e^{\lambda t}\cvec{v} = e^{\lambda t}\A\cvec{v} = \A\cvec{x}(t) \), and \( \cvec{x}(0) = \cvec{v} \). Pick a coordinate with \( v_r \ne 0 \); then
 \[
 \bigl|x_r(t)\bigr| = \bigl|e^{\lambda t}\bigr|\,|v_r| = e^{ct}|v_r| \ge |v_r| > 0
 \]

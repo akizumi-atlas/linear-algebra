@@ -31,7 +31,7 @@ In words: factor \( m_T \) into irreducibles over \( F \) (@thm-unique-factoriza
 
 **Non-example by minimal change.** Over \( \nR \), replace \( m = x^2 + 1 \) by \( m = (x^2+1)^2 \): the companion matrix \( \C\bigl((x^2+1)^2\bigr) \in M_4(\nR) \) has \( m = (x^2+1)^2 \) (@thm-companion-char-min), so the irreducible \( x^2 + 1 \) is repeated and the matrix is **not** semisimple. The clause that fails is "distinct": there is one irreducible factor, but it occurs twice.
 
-**Why this definition.** The word *simple* names the case in which \( V \) has no \( T \)-invariant subspace except \( \{\0\} \) and \( V \). That happens exactly when \( m_T \) is irreducible **and** \( \dim V = \deg m_T \), for then every non-zero \( \v \) has \( T \)-annihilator \( m_T \) and so \( Z(\v; T) = V \) (@thm-cyclic-subspace-basis). *Semisimple* then means "a direct sum of simple pieces", which is what @thm-primary-decomposition followed by a cyclic decomposition (@thm-cyclic-decomposition) delivers. The definition is the right one because it is exactly diagonalizability after the field has been enlarged enough to split \( m_T \) — provided the field is not pathological. Making that precise needs one small fact: the minimal polynomial does not change when the field grows.
+**Why this definition.** The word *simple* names the case in which \( V \) has no \( T \)-invariant subspace except \( \{\elem{0}\} \) and \( V \). That happens exactly when \( m_T \) is irreducible **and** \( \dim V = \deg m_T \), for then every non-zero \( \elem{v} \) has \( T \)-annihilator \( m_T \) and so \( Z(\elem{v}; T) = V \) (@thm-cyclic-subspace-basis). *Semisimple* then means "a direct sum of simple pieces", which is what @thm-primary-decomposition followed by a cyclic decomposition (@thm-cyclic-decomposition) delivers. The definition is the right one because it is exactly diagonalizability after the field has been enlarged enough to split \( m_T \) — provided the field is not pathological. Making that precise needs one small fact: the minimal polynomial does not change when the field grows.
 
 ::: {#lem-minimal-polynomial-field-extension}
 [The Minimal Polynomial Does Not Notice a Larger Field]
@@ -48,11 +48,11 @@ Write \( m^K \) and \( m^L \) for the two minimal polynomials, and \( d = \deg m
 
 Since \( m^K \in K[x] \subseteq L[x] \) annihilates \( \A \), @thm-minimal-polynomial-divides gives \( m^L \mid m^K \), so \( e \le d \).
 
-For the reverse inequality, list the entries of \( \I, \A, \dots, \A^{e} \) as the columns of a matrix \( \B \in M_{n^2 \times (e+1)}(K) \), one column per power. A linear combination \( \sum_{i=0}^{e} c_i\A^i \) is the zero matrix exactly when \( \B\c = \0 \) for \( \c = (c_0, \dots, c_e) \). By @prp-minimal-polynomial-first-dependence applied over \( L \), the list \( (\I, \A, \dots, \A^{e}) \) is dependent over \( L \), so \( \B\c = \0 \) has a non-trivial solution in \( L^{e+1} \), and hence \( \rank_L \B < e + 1 \) (@thm-rank-nullity-matrix). Now reduce \( \B \) to reduced row echelon form by row operations performed inside \( K \) (@thm-rref-exists); the resulting matrix \( \R \) has entries in \( K \), and the definition of reduced row echelon form (@def-reduced-row-echelon-form) makes no reference to the field, so \( \R \) is also **the** reduced row echelon form of \( \B \) over \( L \), by the uniqueness in @thm-rref-unique. The rank is the number of pivots of \( \R \) (@cor-rank-from-any-echelon-form), a number read off \( \R \) alone. Hence
+For the reverse inequality, list the entries of \( \I, \A, \dots, \A^{e} \) as the columns of a matrix \( \B \in M_{n^2 \times (e+1)}(K) \), one column per power. A linear combination \( \sum_{i=0}^{e} c_i\A^i \) is the zero matrix exactly when \( \B\cvec{c} = \cvec{0} \) for \( \cvec{c} = (c_0, \dots, c_e) \). By @prp-minimal-polynomial-first-dependence applied over \( L \), the list \( (\I, \A, \dots, \A^{e}) \) is dependent over \( L \), so \( \B\cvec{c} = \cvec{0} \) has a non-trivial solution in \( L^{e+1} \), and hence \( \rank_L \B < e + 1 \) (@thm-rank-nullity-matrix). Now reduce \( \B \) to reduced row echelon form by row operations performed inside \( K \) (@thm-rref-exists); the resulting matrix \( \R \) has entries in \( K \), and the definition of reduced row echelon form (@def-reduced-row-echelon-form) makes no reference to the field, so \( \R \) is also **the** reduced row echelon form of \( \B \) over \( L \), by the uniqueness in @thm-rref-unique. The rank is the number of pivots of \( \R \) (@cor-rank-from-any-echelon-form), a number read off \( \R \) alone. Hence
 \[
 \rank_K \B = \rank_L \B < e + 1 ,
 \]
-so \( \B\c = \0 \) has a non-trivial solution in \( K^{e+1} \) as well. That solution gives a non-zero \( f \in K[x] \) of degree at most \( e \) with \( f(\A) = 0 \), whence \( d = \deg m^K \le e \) by @thm-minimal-polynomial-divides and @prp-divisibility-properties.
+so \( \B\cvec{c} = \cvec{0} \) has a non-trivial solution in \( K^{e+1} \) as well. That solution gives a non-zero \( f \in K[x] \) of degree at most \( e \) with \( f(\A) = 0 \), whence \( d = \deg m^K \le e \) by @thm-minimal-polynomial-divides and @prp-divisibility-properties.
 
 So \( d = e \), and \( m^L \mid m^K \) with both monic of the same degree forces \( m^L = m^K \).
 :::
@@ -137,9 +137,9 @@ N &\coloneqq T - S = h(T) \text{ with } h = x - g .
 \end{aligned}
 \]
 
-*\( S \) is diagonalizable.* Fix \( i \) and \( \v \in G_i \). Then \( \pi_i\v = \v \) and \( \pi_j\v = \0 \) for \( j \ne i \) (@thm-projection-direct-sum), so \( S\v = \lambda_i\v \). Choose a basis of each \( G_i \) and let \( \cB \) be the concatenation, a basis of \( V \) because \( V = \bigoplus_iG_i \). Every vector of \( \cB \) is an eigenvector of \( S \), so \( \mtx{S}{\cB}{\cB} \) is diagonal and \( S \) is diagonalizable (@thm-diagonalization).
+*\( S \) is diagonalizable.* Fix \( i \) and \( \elem{v} \in G_i \). Then \( \pi_i\elem{v} = \elem{v} \) and \( \pi_j\elem{v} = \elem{0} \) for \( j \ne i \) (@thm-projection-direct-sum), so \( S\elem{v} = \lambda_i\elem{v} \). Choose a basis of each \( G_i \) and let \( \cB \) be the concatenation, a basis of \( V \) because \( V = \bigoplus_iG_i \). Every vector of \( \cB \) is an eigenvector of \( S \), so \( \mtx{S}{\cB}{\cB} \) is diagonal and \( S \) is diagonalizable (@thm-diagonalization).
 
-*\( N \) is nilpotent.* Fix \( i \) and \( \v \in G_i \). Then \( N\v = T\v - \lambda_i\v = (T - \lambda_i\,\id_V)\v \), which lies in \( G_i \) because \( G_i \) is \( T \)-invariant, so by induction \( N^j\v = (T - \lambda_i\,\id_V)^j\v \) for every \( j \ge 0 \). With \( s = \max_i s_i \) we get \( N^{s}\v = (T - \lambda_i\,\id_V)^{s}\v = \0 \), since \( (T - \lambda_i\,\id_V)^{s_i}\v = \0 \) and \( s \ge s_i \). As every \( \v \in V \) is a sum of such vectors, \( N^{s} = 0 \) and \( N \) is nilpotent (@def-nilpotent).
+*\( N \) is nilpotent.* Fix \( i \) and \( \elem{v} \in G_i \). Then \( N\elem{v} = T\elem{v} - \lambda_i\elem{v} = (T - \lambda_i\,\id_V)\elem{v} \), which lies in \( G_i \) because \( G_i \) is \( T \)-invariant, so by induction \( N^j\elem{v} = (T - \lambda_i\,\id_V)^j\elem{v} \) for every \( j \ge 0 \). With \( s = \max_i s_i \) we get \( N^{s}\elem{v} = (T - \lambda_i\,\id_V)^{s}\elem{v} = \elem{0} \), since \( (T - \lambda_i\,\id_V)^{s_i}\elem{v} = \elem{0} \) and \( s \ge s_i \). As every \( \elem{v} \in V \) is a sum of such vectors, \( N^{s} = 0 \) and \( N \) is nilpotent (@def-nilpotent).
 
 *They commute.* Both \( S = g(T) \) and \( N = h(T) \) are polynomials in \( T \), and any two polynomials in \( T \) commute (@thm-evaluation-homomorphism (c)). This proves (a).
 
@@ -203,7 +203,7 @@ Hence
 \end{aligned}
 \]
 
-*The checks.* First \( \S + \N = \A \) by construction. Next \( \N^2 = 0 \): reading the rows of \( \N \) as multiples of \( (1, -1, 1) \) shows that \( \N = \u\w\tp \) with \( \u = (1, -1, -2) \) and \( \w = (1, -1, 1) \), and \( \w\tp\u = 1 + 1 - 2 = 0 \), so \( \N^2 = \u(\w\tp\u)\w\tp = 0 \). Next \( \S \) is diagonalizable: \( (\S - 2\I)(\S - 3\I) = \B^2(\B^2 - \I) = \B^4 - \B^2 = 0 \), because \( \B^3 = \B^2 \) gives \( \B^4 = \B^2 \); so \( m_{\S} \) divides a product of distinct linear factors and \( \S \) is diagonalizable (@thm-diagonalizable-iff-minimal-distinct-linear). Finally \( \S \N = \N \S \), since both are polynomials in \( \A \): explicitly \( \S = 2\I + (\A-2\I)^2 \) and \( \N = (\A - 2\I) - (\A-2\I)^2 \), that is,
+*The checks.* First \( \S + \N = \A \) by construction. Next \( \N^2 = 0 \): reading the rows of \( \N \) as multiples of \( (1, -1, 1) \) shows that \( \N = \cvec{u}\cvec{w}\tp \) with \( \cvec{u} = (1, -1, -2) \) and \( \cvec{w} = (1, -1, 1) \), and \( \cvec{w}\tp\cvec{u} = 1 + 1 - 2 = 0 \), so \( \N^2 = \cvec{u}(\cvec{w}\tp\cvec{u})\cvec{w}\tp = 0 \). Next \( \S \) is diagonalizable: \( (\S - 2\I)(\S - 3\I) = \B^2(\B^2 - \I) = \B^4 - \B^2 = 0 \), because \( \B^3 = \B^2 \) gives \( \B^4 = \B^2 \); so \( m_{\S} \) divides a product of distinct linear factors and \( \S \) is diagonalizable (@thm-diagonalizable-iff-minimal-distinct-linear). Finally \( \S \N = \N \S \), since both are polynomials in \( \A \): explicitly \( \S = 2\I + (\A-2\I)^2 \) and \( \N = (\A - 2\I) - (\A-2\I)^2 \), that is,
 \[
 \begin{aligned}
 \S &= g(\A) \text{ with } g = x^2 - 4x + 6, \\
@@ -327,7 +327,7 @@ Call \( U \in \Lin{V} \) **unipotent** if \( U - \id_V \) is nilpotent. Let \( T
 ::::
 
 ::: {.solution}
-(a) By the proof of @thm-jordan-chevalley, \( S\v = \lambda_i\v \) for every \( \v \in G_{\lambda_i}(T) \), so \( \spec(S) = \spec(T) \) — a basis of eigenvectors of \( S \) with these eigenvalues was exhibited there. Since \( T \) is invertible, \( 0 \notin \spec(T) \) (@thm-invertible-tfae-eigen), so \( 0 \notin \spec(S) \) and \( S \) is invertible.
+(a) By the proof of @thm-jordan-chevalley, \( S\elem{v} = \lambda_i\elem{v} \) for every \( \elem{v} \in G_{\lambda_i}(T) \), so \( \spec(S) = \spec(T) \) — a basis of eigenvectors of \( S \) with these eigenvalues was exhibited there. Since \( T \) is invertible, \( 0 \notin \spec(T) \) (@thm-invertible-tfae-eigen), so \( 0 \notin \spec(S) \) and \( S \) is invertible.
 
 (b) From \( SN = NS \), multiply on both sides by \( S^{-1} \): \( S^{-1}(SN)S^{-1} = S^{-1}(NS)S^{-1} \) gives \( NS^{-1} = S^{-1}N \). Hence \( (S^{-1}N)^{j} = S^{-j}N^{j} \) for every \( j \ge 1 \), by induction using \( NS^{-1} = S^{-1}N \). With \( N^{s} = 0 \) we get \( (S^{-1}N)^{s} = 0 \).
 
