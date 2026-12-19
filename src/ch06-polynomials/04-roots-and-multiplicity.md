@@ -327,7 +327,7 @@ f = \sum_{k=0}^{n} \frac{f^{(k)}(c)}{k!}\,(x - c)^k .
 :::
 
 ::: {.idea}
-① The powers of \( x - c \) have degrees \( 0, 1, \dots, n \), so no combination of them can cancel down to zero; there are \( n + 1 \) of them, so counting finishes (a). ② The computation above says exactly \( \varphi_j\bigl((x - c)^k\bigr) = \delta_{jk} \), once we may divide by \( k! \). ③ A list of functionals with the \( \delta \) property is the dual basis, and the dual basis expansion \( \v = \sum \varphi_k(\v)\v_k \) of @thm-dual-basis is Taylor's formula.
+① The powers of \( x - c \) have degrees \( 0, 1, \dots, n \), so no combination of them can cancel down to zero; there are \( n + 1 \) of them, so counting finishes (a). ② The computation above says exactly \( \varphi_j\bigl((x - c)^k\bigr) = \delta_{jk} \), once we may divide by \( k! \). ③ A list of functionals with the \( \delta \) property is the dual basis, and the dual basis expansion \( \elem{v} = \sum \varphi_k(\elem{v})\elem{v}_k \) of @thm-dual-basis is Taylor's formula.
 :::
 
 ::: {.proof}

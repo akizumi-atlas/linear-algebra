@@ -79,7 +79,7 @@ In Chapter 2 we saw operators satisfying polynomial equations: a projection sati
 Let \( T \in \Lin{V} \). A polynomial \( p \in F[x] \) **annihilates** \( T \) if \( p(T) = 0 \), the zero operator on \( V \).
 :::
 
-For example, \( x^2 - x \) annihilates every projection, \( x^2 + 1 \) annihilates the rotation \( R \), and the zero polynomial annihilates every operator. On the zero space \( V = \{\0\} \), even the constant \( 1 \) annihilates \( T \), because \( 1(T) = \id_V \) is the zero map there. On \( V \ne \{\0\} \), a non-zero constant \( c \) never annihilates, since \( c\,\id_V \ne 0 \). (The word "annihilate" is also used for the annihilator \( U^0 \) of Chapter 5; the two uses share the idea "sends to zero" and nothing more.)
+For example, \( x^2 - x \) annihilates every projection, \( x^2 + 1 \) annihilates the rotation \( R \), and the zero polynomial annihilates every operator. On the zero space \( V = \{\elem{0}\} \), even the constant \( 1 \) annihilates \( T \), because \( 1(T) = \id_V \) is the zero map there. On \( V \ne \{\elem{0}\} \), a non-zero constant \( c \) never annihilates, since \( c\,\id_V \ne 0 \). (The word "annihilate" is also used for the annihilator \( U^0 \) of Chapter 5; the two uses share the idea "sends to zero" and nothing more.)
 
 In finite dimension a counting argument settles existence. The space \( \Lin{V} \) is finite-dimensional, so the powers of \( T \) cannot all be independent.
 
@@ -153,7 +153,7 @@ This monic generator is one of the most important invariants of an operator. **C
 **Examples.**
 
 - **Projections.** Let \( P \) be a projection with \( P \ne 0 \) and \( P \ne \id_V \). Then \( x^2 - x = x(x - 1) \in I_P \), so the monic generator divides \( x(x - 1) \). By unique factorization (@thm-unique-factorization-polynomials), its monic divisors are \( 1 \), \( x \), \( x - 1 \) and \( x(x - 1) \). The first three do not annihilate \( P \): \( 1(P) = \id_V \ne 0 \), \( x(P) = P \ne 0 \) and \( (x - 1)(P) = P - \id_V \ne 0 \). So the generator is \( x^2 - x \).
-- **Degenerate cases.** For the identity on \( V \ne \{\0\} \), the generator is \( x - 1 \); for the zero operator on \( V \ne \{\0\} \), it is \( x \); on \( V = \{\0\} \), it is \( 1 \).
+- **Degenerate cases.** For the identity on \( V \ne \{\elem{0}\} \), the generator is \( x - 1 \); for the zero operator on \( V \ne \{\elem{0}\} \), it is \( x \); on \( V = \{\elem{0}\} \), it is \( 1 \).
 - **The matrix \( \B \).** In @exm-annihilating-polynomial-3x3, no non-zero polynomial of degree at most \( 1 \) annihilates \( \B \), and \( x^2 - 3x + 2 \) does, so the generator is \( x^2 - 3x + 2 \).
 - **Infinite dimension.** For multiplication by \( x \) on \( F[x] \), we saw that \( I_S = \{0\} \).
 
@@ -173,18 +173,18 @@ The subspaces we can build from \( T \) and a polynomial \( p \) are \( \ker p(T
 [\( T \) Preserves Kernels and Images of Polynomials in \( T \)]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( R, S \in \Lin{V} \) with \( SR = RS \). Then \( S\v \in \ker R \) for every \( \v \in \ker R \), and \( S\w \in \im R \) for every \( \w \in \im R \).
+1. Let \( R, S \in \Lin{V} \) with \( SR = RS \). Then \( S\elem{v} \in \ker R \) for every \( \elem{v} \in \ker R \), and \( S\elem{w} \in \im R \) for every \( \elem{w} \in \im R \).
 2. In particular, for \( T \in \Lin{V} \) and \( p, q \in F[x] \), the operator \( q(T) \) maps \( \ker p(T) \) into \( \ker p(T) \) and \( \im p(T) \) into \( \im p(T) \). Taking \( q = x \): \( T \) maps \( \ker p(T) \) and \( \im p(T) \) into themselves.
 :::
 :::
 
 ::: {.proof}
-(a) Let \( \v \in \ker R \). Then \( R(S\v) = S(R\v) = S\0 = \0 \), so \( S\v \in \ker R \). Let \( \w = R\u \in \im R \). Then \( S\w = S(R\u) = R(S\u) \in \im R \).
+(a) Let \( \elem{v} \in \ker R \). Then \( R(S\elem{v}) = S(R\elem{v}) = S\elem{0} = \elem{0} \), so \( S\elem{v} \in \ker R \). Let \( \elem{w} = R\elem{u} \in \im R \). Then \( S\elem{w} = S(R\elem{u}) = R(S\elem{u}) \in \im R \).
 
 (b) By @thm-evaluation-homomorphism (c), \( q(T) \) commutes with \( p(T) \), so (a) applies with \( R = p(T) \) and \( S = q(T) \). For \( q = x \), \( q(T) = T \).
 :::
 
-In Chapter 9, a subspace that an operator maps into itself will be called an invariant subspace, and the notion will be developed properly there. For now the theorem is what matters: whenever \( U = \ker p(T) \), the rule \( \u \mapsto T\u \) is an operator on \( U \), and so is \( \u \mapsto q(T)\u \).
+In Chapter 9, a subspace that an operator maps into itself will be called an invariant subspace, and the notion will be developed properly there. For now the theorem is what matters: whenever \( U = \ker p(T) \), the rule \( \elem{u} \mapsto T\elem{u} \) is an operator on \( U \), and so is \( \elem{u} \mapsto q(T)\elem{u} \).
 
 The inclusion can fail for subspaces not built from \( T \). For the rotation \( R \) of the check above, \( R \) moves the \( x \)-axis to the \( y \)-axis, so the \( x \)-axis is not of the form \( \ker p(R) \) or \( \im p(R) \) for any \( p \).
 
@@ -203,9 +203,9 @@ Then:
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( W = \ker p(T) \oplus \ker q(T) \);
-2. \( E_1 + E_2 = \id_V \), and for every \( \w \in W \), the splitting of \( \w \) in (a) is
+2. \( E_1 + E_2 = \id_V \), and for every \( \elem{w} \in W \), the splitting of \( \elem{w} \) in (a) is
    \[
-   \w = E_1\w + E_2\w, \qquad E_1\w \in \ker p(T), \quad E_2\w \in \ker q(T);
+   \elem{w} = E_1\elem{w} + E_2\elem{w}, \qquad E_1\elem{w} \in \ker p(T), \quad E_2\elem{w} \in \ker q(T);
    \]
    so \( E_1 \) maps \( W \) into \( W \) and acts on \( W \) as the projection onto \( \ker p(T) \) along \( \ker q(T) \), and \( E_2 \) acts on \( W \) as the projection onto \( \ker q(T) \) along \( \ker p(T) \);
 3. in particular, if \( (pq)(T) = 0 \), then
@@ -217,7 +217,7 @@ Then:
 :::
 
 ::: {.idea}
-Substitute \( T \) into Bézout's identity: \( \id_V = a(T)p(T) + b(T)q(T) \). Applied to a vector \( \w \), this writes \( \w = E_1\w + E_2\w \), and it does so for **every** vector of \( V \). Now look at the pieces. ① \( p(T) \) kills \( E_1\w = b(T)q(T)\w \), because \( p(T)b(T)q(T) = b(T)\,(pq)(T) \) and \( (pq)(T)\w = \0 \) for \( \w \in W \): the factor \( q \) in \( E_1 \) combines with \( p \) to the whole product. Symmetrically \( q(T) \) kills \( E_2\w \). ② If \( \w \) is killed by both \( p(T) \) and \( q(T) \), then both pieces are \( \0 \), so \( \w = \0 \). ③ Direct sum by the intersection criterion; the projections are read off from uniqueness. Coprimality enters only through the identity \( ap + bq = 1 \), and without it step ② has nothing to stand on.
+Substitute \( T \) into Bézout's identity: \( \id_V = a(T)p(T) + b(T)q(T) \). Applied to a vector \( \elem{w} \), this writes \( \elem{w} = E_1\elem{w} + E_2\elem{w} \), and it does so for **every** vector of \( V \). Now look at the pieces. ① \( p(T) \) kills \( E_1\elem{w} = b(T)q(T)\elem{w} \), because \( p(T)b(T)q(T) = b(T)\,(pq)(T) \) and \( (pq)(T)\elem{w} = \elem{0} \) for \( \elem{w} \in W \): the factor \( q \) in \( E_1 \) combines with \( p \) to the whole product. Symmetrically \( q(T) \) kills \( E_2\elem{w} \). ② If \( \elem{w} \) is killed by both \( p(T) \) and \( q(T) \), then both pieces are \( \elem{0} \), so \( \elem{w} = \elem{0} \). ③ Direct sum by the intersection criterion; the projections are read off from uniqueness. Coprimality enters only through the identity \( ap + bq = 1 \), and without it step ② has nothing to stand on.
 :::
 
 ::: {.proof}
@@ -227,17 +227,17 @@ Since \( ap + bq = 1 \), @thm-evaluation-homomorphism gives
 \]
 Throughout, polynomials in \( T \) commute with each other (@thm-evaluation-homomorphism (c)).
 
-*The kernels lie in \( W \).* If \( p(T)\v = \0 \), then \( (pq)(T)\v = q(T)\,p(T)\v = \0 \); so \( \ker p(T) \subseteq W \), and likewise \( \ker q(T) \subseteq W \).
+*The kernels lie in \( W \).* If \( p(T)\elem{v} = \elem{0} \), then \( (pq)(T)\elem{v} = q(T)\,p(T)\elem{v} = \elem{0} \); so \( \ker p(T) \subseteq W \), and likewise \( \ker q(T) \subseteq W \).
 
-*The pieces.* Let \( \w \in W \). Then \( \w = \id_V\w = E_1\w + E_2\w \). Moreover
+*The pieces.* Let \( \elem{w} \in W \). Then \( \elem{w} = \id_V\elem{w} = E_1\elem{w} + E_2\elem{w} \). Moreover
 \[
-p(T)(E_1\w) = p(T)\,b(T)\,q(T)\w = b(T)\,(pq)(T)\w = b(T)\0 = \0,
+p(T)(E_1\elem{w}) = p(T)\,b(T)\,q(T)\elem{w} = b(T)\,(pq)(T)\elem{w} = b(T)\elem{0} = \elem{0},
 \]
-so \( E_1\w \in \ker p(T) \), and similarly \( q(T)(E_2\w) = a(T)\,(pq)(T)\w = \0 \), so \( E_2\w \in \ker q(T) \). Hence \( W = \ker p(T) + \ker q(T) \).
+so \( E_1\elem{w} \in \ker p(T) \), and similarly \( q(T)(E_2\elem{w}) = a(T)\,(pq)(T)\elem{w} = \elem{0} \), so \( E_2\elem{w} \in \ker q(T) \). Hence \( W = \ker p(T) + \ker q(T) \).
 
-*The intersection.* Let \( \v \in \ker p(T) \cap \ker q(T) \). Then \( E_1\v = b(T)\,q(T)\v = \0 \) and \( E_2\v = a(T)\,p(T)\v = \0 \), so \( \v = E_1\v + E_2\v = \0 \). By @thm-direct-sum-criteria, the sum is direct, which proves (a).
+*The intersection.* Let \( \elem{v} \in \ker p(T) \cap \ker q(T) \). Then \( E_1\elem{v} = b(T)\,q(T)\elem{v} = \elem{0} \) and \( E_2\elem{v} = a(T)\,p(T)\elem{v} = \elem{0} \), so \( \elem{v} = E_1\elem{v} + E_2\elem{v} = \elem{0} \). By @thm-direct-sum-criteria, the sum is direct, which proves (a).
 
-*The projections.* The splitting of \( \w \in W \) in (a) is unique (@def-direct-sum), and we have exhibited it as \( \w = E_1\w + E_2\w \); this proves the formula in (b). In particular \( E_1\w \in \ker p(T) \subseteq W \), so \( E_1 \) maps \( W \) into \( W \). As an operator on \( W \), \( E_1 \) is linear, fixes every \( \u \in \ker p(T) \) (whose splitting is \( \u = \u + \0 \)) and kills every vector of \( \ker q(T) \) (whose splitting is \( \0 + \v \)). By the uniqueness in @thm-projection-direct-sum (b), applied to \( W = \ker p(T) \oplus \ker q(T) \), it is the projection onto \( \ker p(T) \) along \( \ker q(T) \). Swapping the roles of \( p \) and \( q \) gives the statement for \( E_2 \).
+*The projections.* The splitting of \( \elem{w} \in W \) in (a) is unique (@def-direct-sum), and we have exhibited it as \( \elem{w} = E_1\elem{w} + E_2\elem{w} \); this proves the formula in (b). In particular \( E_1\elem{w} \in \ker p(T) \subseteq W \), so \( E_1 \) maps \( W \) into \( W \). As an operator on \( W \), \( E_1 \) is linear, fixes every \( \elem{u} \in \ker p(T) \) (whose splitting is \( \elem{u} = \elem{u} + \elem{0} \)) and kills every vector of \( \ker q(T) \) (whose splitting is \( \elem{0} + \elem{v} \)). By the uniqueness in @thm-projection-direct-sum (b), applied to \( W = \ker p(T) \oplus \ker q(T) \), it is the projection onto \( \ker p(T) \) along \( \ker q(T) \). Swapping the roles of \( p \) and \( q \) gives the statement for \( E_2 \).
 
 (c) If \( (pq)(T) = 0 \), then \( W = V \), and (a) and (b) become the statements in (c), with \( E_1 = (bq)(T) \) and \( E_2 = (ap)(T) \) by @thm-evaluation-homomorphism (b). This proves the theorem.
 :::
@@ -259,7 +259,7 @@ V = \ker P \oplus \ker(P - \id_V),
 \]
 with projection \( E_1 = b(P)q(P) = -(P - \id_V) = \id_V - P \) onto \( \ker P \) along \( \ker(P - \id_V) \), and \( E_2 = a(P)p(P) = P \) onto \( \ker(P - \id_V) \) along \( \ker P \).
 
-To compare, note that \( \ker(P - \id_V) = \im P \). \( (\subseteq) \) If \( P\v = \v \), then \( \v \in \im P \). \( (\supseteq) \) If \( \v = P\u \), then \( P\v = P^2\u = P\u = \v \). So the lemma gives \( V = \im P \oplus \ker P \), with \( P \) the projection onto \( \im P \) along \( \ker P \): this is @thm-projection-direct-sum (a). It also reproves @exr-projections-and-trace-b2, that \( \id_V - P \) is the complementary projection.
+To compare, note that \( \ker(P - \id_V) = \im P \). \( (\subseteq) \) If \( P\elem{v} = \elem{v} \), then \( \elem{v} \in \im P \). \( (\supseteq) \) If \( \elem{v} = P\elem{u} \), then \( P\elem{v} = P^2\elem{u} = P\elem{u} = \elem{v} \). So the lemma gives \( V = \im P \oplus \ker P \), with \( P \) the projection onto \( \im P \) along \( \ker P \): this is @thm-projection-direct-sum (a). It also reproves @exr-projections-and-trace-b2, that \( \id_V - P \) is the complementary projection.
 :::
 
 ::: {#exm-splitting-involution}
@@ -303,17 +303,17 @@ Let \( \A = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix} \
 \E_2 &= a(\A)p(\A) = \A^2 .
 \end{aligned}
 \]
-*The summands.* \( \ker \A^2 = \{ (x, y, z) : z = 0 \} = \Span(\e_1, \e_2) \), and \( \ker(\A - \I_3) \) is cut out by \( -x + y - z = 0 \), \( -y + z = 0 \), \( 0 = 0 \), so it is \( \Span((0, 1, 1)) \). By @thm-kernel-splitting (c),
+*The summands.* \( \ker \A^2 = \{ (x, y, z) : z = 0 \} = \Span(\cvec{e}_1, \cvec{e}_2) \), and \( \ker(\A - \I_3) \) is cut out by \( -x + y - z = 0 \), \( -y + z = 0 \), \( 0 = 0 \), so it is \( \Span((0, 1, 1)) \). By @thm-kernel-splitting (c),
 \[
-\nQ^3 = \Span(\e_1, \e_2) \oplus \Span((0, 1, 1)),
+\nQ^3 = \Span(\cvec{e}_1, \cvec{e}_2) \oplus \Span((0, 1, 1)),
 \]
-and for \( \v = (x, y, z) \), the splitting is \( \E_1\v + \E_2\v = (x, y - z, 0) + (0, z, z) \). One checks directly that \( (x, y - z, 0) \) has third entry \( 0 \) and \( (0, z, z) \) is a multiple of \( (0, 1, 1) \).
+and for \( \cvec{v} = (x, y, z) \), the splitting is \( \E_1\cvec{v} + \E_2\cvec{v} = (x, y - z, 0) + (0, z, z) \). One checks directly that \( (x, y - z, 0) \) has third entry \( 0 \) and \( (0, z, z) \) is a multiple of \( (0, 1, 1) \).
 
-Note that \( \ker \A = \Span(\e_1) \) is strictly smaller than \( \ker \A^2 \). The factor \( p = x^2 \) could not be replaced by \( x \): the polynomial \( x(x - 1) \) does not annihilate \( \A \), since \( \A^2 - \A \ne 0 \).
+Note that \( \ker \A = \Span(\cvec{e}_1) \) is strictly smaller than \( \ker \A^2 \). The factor \( p = x^2 \) could not be replaced by \( x \): the polynomial \( x(x - 1) \) does not annihilate \( \A \), since \( \A^2 - \A \ne 0 \).
 :::
 
 ::: {.warning}
-**Without coprimality the kernels need not fill \( \ker(pq)(T) \), or even form a direct sum.** Let \( T = T_{\N} \) with \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( F^2 \), and \( p = q = x \). Then \( (pq)(T) = \N^2 = 0 \), so \( \ker(pq)(T) = F^2 \). But \( \ker p(T) = \ker q(T) = \ker \N = \Span(\e_1) \). The two kernels are equal, so their sum is not direct, and \( \Span(\e_1) + \Span(\e_1) = \Span(\e_1) \ne F^2 \). Here \( \gcd(x, x) = x \), and no identity \( ax + bx = 1 \) exists, since its left side vanishes at \( 0 \).
+**Without coprimality the kernels need not fill \( \ker(pq)(T) \), or even form a direct sum.** Let \( T = T_{\N} \) with \( \N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) on \( F^2 \), and \( p = q = x \). Then \( (pq)(T) = \N^2 = 0 \), so \( \ker(pq)(T) = F^2 \). But \( \ker p(T) = \ker q(T) = \ker \N = \Span(\cvec{e}_1) \). The two kernels are equal, so their sum is not direct, and \( \Span(\cvec{e}_1) + \Span(\cvec{e}_1) = \Span(\cvec{e}_1) \ne F^2 \). Here \( \gcd(x, x) = x \), and no identity \( ax + bx = 1 \) exists, since its left side vanishes at \( 0 \).
 :::
 
 ::: {.check}
@@ -352,7 +352,7 @@ In Chapter 9 the lemma is used with an annihilating polynomial factored into pow
 
 (d) True. If \( q = hp \), then \( q(T) = h(T)\,p(T) = 0 \). This is the ideal property (@thm-annihilator-ideal).
 
-(e) If \( p, q \) are coprime and \( (pq)(T) = 0 \), then \( V = \ker p(T) \oplus \ker q(T) \), and the projections are polynomials in \( T \) (@thm-kernel-splitting). Coprimality gives \( ap + bq = 1 \), hence \( \id_V = a(T)p(T) + b(T)q(T) \), which both produces the splitting of each vector and shows the intersection is \( \{\0\} \).
+(e) If \( p, q \) are coprime and \( (pq)(T) = 0 \), then \( V = \ker p(T) \oplus \ker q(T) \), and the projections are polynomials in \( T \) (@thm-kernel-splitting). Coprimality gives \( ap + bq = 1 \), hence \( \id_V = a(T)p(T) + b(T)q(T) \), which both produces the splitting of each vector and shows the intersection is \( \{\elem{0}\} \).
 
 (f) False. The rotation \( R(x, y) = (-y, x) \) maps the \( x \)-axis to the \( y \)-axis. The statement is true for \( U = \ker p(T) \) and \( U = \im p(T) \) (@thm-kernel-image-of-polynomial-invariant).
 :::
@@ -422,9 +422,9 @@ Let \( F \) have characteristic not \( 2 \), and let \( T \in \Lin{V} \) with \(
 ::: {.solution}
 (a) \( x \cdot x + (-1)(x^2 - 1) = 1 \): take \( a = x \), \( b = -1 \). Then \( p \) and \( q \) are coprime, and \( (pq)(T) = T^3 - T = 0 \). By @thm-kernel-splitting (c), \( V = \ker T \oplus \ker(T^2 - \id_V) \), and the projection onto \( \ker T \) is \( b(T)q(T) = -(T^2 - \id_V) = \id_V - T^2 \).
 
-(b) Let \( W = \ker(T^2 - \id_V) \). Apply @thm-kernel-splitting (a) with \( p_1 = x - 1 \), \( q_1 = x + 1 \), which are coprime as in @exm-splitting-involution: \( W = \ker(p_1q_1)(T) = \ker(T - \id_V) \oplus \ker(T + \id_V) \). Write \( K_0 = \ker T \), \( K_{+} = \ker(T - \id_V) \), \( K_{-} = \ker(T + \id_V) \). Then \( V = K_0 + K_{+} + K_{-} \) by (a). If \( \u_0 + \u_{+} + \u_{-} = \0 \) with \( \u_0 \in K_0 \), \( \u_{\pm} \in K_{\pm} \), then \( \u_{+} + \u_{-} \in W \), so directness in (a) gives \( \u_0 = \0 \) and \( \u_{+} + \u_{-} = \0 \), and directness of \( W = K_{+} \oplus K_{-} \) gives \( \u_{+} = \u_{-} = \0 \). By @thm-direct-sum-k-criteria ((b) \( \imp \) (a)), the sum is direct.
+(b) Let \( W = \ker(T^2 - \id_V) \). Apply @thm-kernel-splitting (a) with \( p_1 = x - 1 \), \( q_1 = x + 1 \), which are coprime as in @exm-splitting-involution: \( W = \ker(p_1q_1)(T) = \ker(T - \id_V) \oplus \ker(T + \id_V) \). Write \( K_0 = \ker T \), \( K_{+} = \ker(T - \id_V) \), \( K_{-} = \ker(T + \id_V) \). Then \( V = K_0 + K_{+} + K_{-} \) by (a). If \( \elem{u}_0 + \elem{u}_{+} + \elem{u}_{-} = \elem{0} \) with \( \elem{u}_0 \in K_0 \), \( \elem{u}_{\pm} \in K_{\pm} \), then \( \elem{u}_{+} + \elem{u}_{-} \in W \), so directness in (a) gives \( \elem{u}_0 = \elem{0} \) and \( \elem{u}_{+} + \elem{u}_{-} = \elem{0} \), and directness of \( W = K_{+} \oplus K_{-} \) gives \( \elem{u}_{+} = \elem{u}_{-} = \elem{0} \). By @thm-direct-sum-k-criteria ((b) \( \imp \) (a)), the sum is direct.
 
-(c) The sum is \( \id_V - T^2 + \tfrac12T^2 + \tfrac12T + \tfrac12T^2 - \tfrac12T = \id_V \). Using \( T^3 = T \): \( T(\id_V - T^2) = T - T^3 = 0 \); \( (T - \id_V)\tfrac12(T^2 + T) = \tfrac12(T^3 - T) = 0 \); \( (T + \id_V)\tfrac12(T^2 - T) = \tfrac12(T^3 - T) = 0 \). So the three operators map \( V \) into \( K_0 \), \( K_{+} \), \( K_{-} \) respectively. For \( \v \in V \), \( \v \) is the sum of its three images, and by the uniqueness of the splitting in (b) these are the components of \( \v \). Hence each operator is the projection onto its summand along the sum of the other two.
+(c) The sum is \( \id_V - T^2 + \tfrac12T^2 + \tfrac12T + \tfrac12T^2 - \tfrac12T = \id_V \). Using \( T^3 = T \): \( T(\id_V - T^2) = T - T^3 = 0 \); \( (T - \id_V)\tfrac12(T^2 + T) = \tfrac12(T^3 - T) = 0 \); \( (T + \id_V)\tfrac12(T^2 - T) = \tfrac12(T^3 - T) = 0 \). So the three operators map \( V \) into \( K_0 \), \( K_{+} \), \( K_{-} \) respectively. For \( \elem{v} \in V \), \( \elem{v} \) is the sum of its three images, and by the uniqueness of the splitting in (b) these are the components of \( \elem{v} \). Hence each operator is the projection onto its summand along the sum of the other two.
 :::
 
 ### C. Going deeper
@@ -446,9 +446,9 @@ Let \( V \) be a vector space over \( F \) and \( T \in \Lin{V} \).
 ::: {.solution}
 (a) Write \( p = c + xg_0 \), where \( c = p(0) \ne 0 \) and \( g_0 \in F[x] \). Then \( 0 = p(T) = c\,\id_V + T\,g_0(T) \), so \( T\,g_0(T) = -c\,\id_V \). Put \( g = -c^{-1}g_0 \). Then \( T\,g(T) = \id_V \), and \( g(T)\,T = T\,g(T) = \id_V \) by @thm-evaluation-homomorphism (c). Hence \( T \) is invertible with \( T^{-1} = g(T) \).
 
-(b) If \( V = \{\0\} \), then \( T^{-1} = \id_V = 1(T) \). Otherwise, by @thm-annihilating-polynomial-exists there is a non-zero \( p \) with \( p(T) = 0 \). Let \( k \) be the least index with a non-zero coefficient in \( p \); then \( p = x^kp_1 \) with \( p_1(0) \ne 0 \). Now \( 0 = p(T) = T^k\,p_1(T) \). Since \( T \) is invertible, so is \( T^k \), with inverse \( (T^{-1})^k \), and composing on the left with it gives \( p_1(T) = 0 \). By (a), \( T^{-1} \) is a polynomial in \( T \).
+(b) If \( V = \{\elem{0}\} \), then \( T^{-1} = \id_V = 1(T) \). Otherwise, by @thm-annihilating-polynomial-exists there is a non-zero \( p \) with \( p(T) = 0 \). Let \( k \) be the least index with a non-zero coefficient in \( p \); then \( p = x^kp_1 \) with \( p_1(0) \ne 0 \). Now \( 0 = p(T) = T^k\,p_1(T) \). Since \( T \) is invertible, so is \( T^k \), with inverse \( (T^{-1})^k \), and composing on the left with it gives \( p_1(T) = 0 \). By (a), \( T^{-1} \) is a polynomial in \( T \).
 
-(c) \( (\imp) \) If \( m(0) \ne 0 \), apply (a) to \( m \). \( (\impby) \) Suppose \( T \) is invertible and \( m(0) = 0 \). Then \( m = x\,m_1 \) with \( m_1 \) monic of degree \( \deg m - 1 \), and \( 0 = m(T) = T\,m_1(T) \). Composing with \( T^{-1} \) gives \( m_1(T) = 0 \), so \( m \mid m_1 \) by @thm-annihilator-ideal (b). Since \( V \ne \{\0\} \), \( m \) is not constant, so \( m_1 \ne 0 \) and \( \deg m \le \deg m_1 = \deg m - 1 \) by @thm-degree-of-product, a contradiction. Hence \( m(0) \ne 0 \).
+(c) \( (\imp) \) If \( m(0) \ne 0 \), apply (a) to \( m \). \( (\impby) \) Suppose \( T \) is invertible and \( m(0) = 0 \). Then \( m = x\,m_1 \) with \( m_1 \) monic of degree \( \deg m - 1 \), and \( 0 = m(T) = T\,m_1(T) \). Composing with \( T^{-1} \) gives \( m_1(T) = 0 \), so \( m \mid m_1 \) by @thm-annihilator-ideal (b). Since \( V \ne \{\elem{0}\} \), \( m \) is not constant, so \( m_1 \ne 0 \) and \( \deg m \le \deg m_1 = \deg m - 1 \) by @thm-degree-of-product, a contradiction. Hence \( m(0) \ne 0 \).
 :::
 
 :::: {#exr-polynomials-of-operators-c2}
@@ -458,7 +458,7 @@ Let \( T \in \Lin{V} \), and let \( p_1, \dots, p_k \in F[x] \) be non-zero and 
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Use @thm-crt-polynomials to find \( e_1, \dots, e_k \in F[x] \) with \( e_i \equiv 1 \pmod{p_i} \) and \( e_i \equiv 0 \pmod{p_j} \) for \( j \ne i \). Show that \( p \mid e_1 + \dots + e_k - 1 \) and that \( p \mid p_ie_i \) for each \( i \).
-2. Prove that for every \( \w \in W \), \( \w = e_1(T)\w + \dots + e_k(T)\w \) with \( e_i(T)\w \in \ker p_i(T) \).
+2. Prove that for every \( \elem{w} \in W \), \( \elem{w} = e_1(T)\elem{w} + \dots + e_k(T)\elem{w} \) with \( e_i(T)\elem{w} \in \ker p_i(T) \).
 3. Prove that \( W = \ker p_1(T) \oplus \dots \oplus \ker p_k(T) \), and that \( e_i(T) \) is the identity on \( \ker p_i(T) \) and zero on \( \ker p_j(T) \) for \( j \ne i \).
 4. Deduce: if \( p(T) = 0 \), then \( V = \ker p_1(T) \oplus \dots \oplus \ker p_k(T) \), and the projection onto the \( i \)-th summand along the others is the polynomial \( e_i(T) \).
 :::
@@ -469,17 +469,17 @@ Let \( T \in \Lin{V} \), and let \( p_1, \dots, p_k \in F[x] \) be non-zero and 
 ::: {.solution}
 (a) By @thm-crt-polynomials (a), applied to the pairwise coprime moduli \( p_1, \dots, p_k \) with \( r_i = 1 \) and \( r_j = 0 \) for \( j \ne i \), such an \( e_i \) exists. The sum \( s = e_1 + \dots + e_k \) satisfies \( s \equiv 1 \pmod{p_j} \) for each \( j \), since exactly one summand is \( \equiv 1 \) and the others are \( \equiv 0 \). The constant \( 1 \) satisfies the same congruences, so \( s \equiv 1 \pmod{p} \) by @thm-crt-polynomials (b). For the second claim, \( p_j \mid e_i \) for every \( j \ne i \), and these \( p_j \) are pairwise coprime, so \( \prod_{j \ne i} p_j \mid e_i \) by @lem-coprime-product (b). Multiplying by \( p_i \), \( p \mid p_ie_i \).
 
-(b) Write \( e_1 + \dots + e_k = 1 + hp \) and \( p_ie_i = h_ip \). By @thm-evaluation-homomorphism, for \( \w \in W \),
+(b) Write \( e_1 + \dots + e_k = 1 + hp \) and \( p_ie_i = h_ip \). By @thm-evaluation-homomorphism, for \( \elem{w} \in W \),
 \[
 \begin{aligned}
-e_1(T)\w + \dots + e_k(T)\w &= \w + h(T)\,p(T)\w = \w, \\
-p_i(T)\bigl(e_i(T)\w\bigr) &= h_i(T)\,p(T)\w = \0 .
+e_1(T)\elem{w} + \dots + e_k(T)\elem{w} &= \elem{w} + h(T)\,p(T)\elem{w} = \elem{w}, \\
+p_i(T)\bigl(e_i(T)\elem{w}\bigr) &= h_i(T)\,p(T)\elem{w} = \elem{0} .
 \end{aligned}
 \]
 
-(c) Each \( \ker p_i(T) \subseteq W \), since \( p(T) = \bigl(\prod_{j \ne i} p_j\bigr)(T)\,p_i(T) \). With (b), \( W = \ker p_1(T) + \dots + \ker p_k(T) \). Let \( \u_j \in \ker p_j(T) \). For \( j \ne i \), \( p_j \mid e_i \), say \( e_i = g\,p_j \), so \( e_i(T)\u_j = g(T)\,p_j(T)\u_j = \0 \). And \( e_i = 1 + g'p_i \), so \( e_i(T)\u_i = \u_i + g'(T)\,p_i(T)\u_i = \u_i \). This proves the second statement. Now suppose \( \u_1 + \dots + \u_k = \0 \) with \( \u_j \in \ker p_j(T) \). Applying \( e_i(T) \) gives \( \u_i = \0 \), for each \( i \). By @thm-direct-sum-k-criteria ((b) \( \imp \) (a)), the sum is direct.
+(c) Each \( \ker p_i(T) \subseteq W \), since \( p(T) = \bigl(\prod_{j \ne i} p_j\bigr)(T)\,p_i(T) \). With (b), \( W = \ker p_1(T) + \dots + \ker p_k(T) \). Let \( \elem{u}_j \in \ker p_j(T) \). For \( j \ne i \), \( p_j \mid e_i \), say \( e_i = g\,p_j \), so \( e_i(T)\elem{u}_j = g(T)\,p_j(T)\elem{u}_j = \elem{0} \). And \( e_i = 1 + g'p_i \), so \( e_i(T)\elem{u}_i = \elem{u}_i + g'(T)\,p_i(T)\elem{u}_i = \elem{u}_i \). This proves the second statement. Now suppose \( \elem{u}_1 + \dots + \elem{u}_k = \elem{0} \) with \( \elem{u}_j \in \ker p_j(T) \). Applying \( e_i(T) \) gives \( \elem{u}_i = \elem{0} \), for each \( i \). By @thm-direct-sum-k-criteria ((b) \( \imp \) (a)), the sum is direct.
 
-(d) If \( p(T) = 0 \), then \( W = V \). By (c), \( V \) is the direct sum, and \( e_i(T) \in \Lin{V} \) is the identity on the \( i \)-th summand and zero on the others. For \( \v = \u_1 + \dots + \u_k \), \( e_i(T)\v = \u_i \), which is the projection onto \( \ker p_i(T) \) along the sum of the other summands. For \( k = 2 \) this is @thm-kernel-splitting (c).
+(d) If \( p(T) = 0 \), then \( W = V \). By (c), \( V \) is the direct sum, and \( e_i(T) \in \Lin{V} \) is the identity on the \( i \)-th summand and zero on the others. For \( \elem{v} = \elem{u}_1 + \dots + \elem{u}_k \), \( e_i(T)\elem{v} = \elem{u}_i \), which is the projection onto \( \ker p_i(T) \) along the sum of the other summands. For \( k = 2 \) this is @thm-kernel-splitting (c).
 :::
 
 :::: {#exr-polynomials-of-operators-c3}
@@ -489,18 +489,18 @@ Let \( \A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \), so that \( \A^2 + 
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Over \( \nC \), apply @thm-kernel-splitting to \( T_{\A} \) on \( \nC^2 \) with \( p = x - i \) and \( q = x + i \). Find both kernels and write the projection onto \( \ker(\A - i\I_2) \) as a polynomial in \( \A \).
-2. Over \( \nR \), show that the only subspaces of \( \nR^2 \) that \( T_{\A} \) maps into themselves are \( \{\0\} \) and \( \nR^2 \). Explain why this matches the fact that \( x^2 + 1 \) admits no factorization into coprime non-constant factors in \( \nR[x] \).
+2. Over \( \nR \), show that the only subspaces of \( \nR^2 \) that \( T_{\A} \) maps into themselves are \( \{\cvec{0}\} \) and \( \nR^2 \). Explain why this matches the fact that \( x^2 + 1 \) admits no factorization into coprime non-constant factors in \( \nR[x] \).
 :::
 ::::
 
 ::: {.solution}
-(a) \( (x + i) - (x - i) = 2i \), so \( \tfrac{i}{2}(x - i) - \tfrac{i}{2}(x + i) = \tfrac{i}{2}(-2i) = 1 \): take \( a = \tfrac{i}{2} \) and \( b = -\tfrac{i}{2} \). So \( p, q \) are coprime, and \( (pq)(\A) = \A^2 + \I_2 = 0 \). By @thm-kernel-splitting (c), \( \nC^2 = \ker(\A - i\I_2) \oplus \ker(\A + i\I_2) \). Solving, \( (\A - i\I_2)(z, w) = (-iz - w,\ z - iw) = \0 \) gives \( w = -iz \), so \( \ker(\A - i\I_2) = \Span((1, -i)) \); similarly \( \ker(\A + i\I_2) = \Span((1, i)) \). The projection onto \( \ker(\A - i\I_2) \) is
+(a) \( (x + i) - (x - i) = 2i \), so \( \tfrac{i}{2}(x - i) - \tfrac{i}{2}(x + i) = \tfrac{i}{2}(-2i) = 1 \): take \( a = \tfrac{i}{2} \) and \( b = -\tfrac{i}{2} \). So \( p, q \) are coprime, and \( (pq)(\A) = \A^2 + \I_2 = 0 \). By @thm-kernel-splitting (c), \( \nC^2 = \ker(\A - i\I_2) \oplus \ker(\A + i\I_2) \). Solving, \( (\A - i\I_2)(z, w) = (-iz - w,\ z - iw) = \cvec{0} \) gives \( w = -iz \), so \( \ker(\A - i\I_2) = \Span((1, -i)) \); similarly \( \ker(\A + i\I_2) = \Span((1, i)) \). The projection onto \( \ker(\A - i\I_2) \) is
 \[
 b(\A)q(\A) = -\tfrac{i}{2}(\A + i\I_2) = \tfrac12(\I_2 - i\A) = \begin{pmatrix} \frac12 & \frac{i}{2} \\ -\frac{i}{2} & \frac12 \end{pmatrix}.
 \]
-Check: it sends \( (1, -i) \) to \( (\tfrac12 + \tfrac12,\ -\tfrac{i}{2} - \tfrac{i}{2}) = (1, -i) \) and \( (1, i) \) to \( (\tfrac12 - \tfrac12,\ -\tfrac{i}{2} + \tfrac{i}{2}) = \0 \).
+Check: it sends \( (1, -i) \) to \( (\tfrac12 + \tfrac12,\ -\tfrac{i}{2} - \tfrac{i}{2}) = (1, -i) \) and \( (1, i) \) to \( (\tfrac12 - \tfrac12,\ -\tfrac{i}{2} + \tfrac{i}{2}) = \cvec{0} \).
 
-(b) A subspace of \( \nR^2 \) other than \( \{\0\} \) and \( \nR^2 \) has dimension \( 1 \) (@thm-subspace-dimension), so it is \( \Span(\v) \) with \( \v = (s, t) \ne \0 \). If \( \A\v \in \Span(\v) \), then \( (-t, s) = c(s, t) \) for some \( c \in \nR \), so \( -t = cs \) and \( s = ct \), giving \( s = -c^2s \) and \( t = -c^2t \). Since \( 1 + c^2 > 0 \), \( s = t = 0 \), a contradiction. So only \( \{\0\} \) and \( \nR^2 \) are mapped into themselves.
+(b) A subspace of \( \nR^2 \) other than \( \{\cvec{0}\} \) and \( \nR^2 \) has dimension \( 1 \) (@thm-subspace-dimension), so it is \( \Span(\cvec{v}) \) with \( \cvec{v} = (s, t) \ne \cvec{0} \). If \( \A\cvec{v} \in \Span(\cvec{v}) \), then \( (-t, s) = c(s, t) \) for some \( c \in \nR \), so \( -t = cs \) and \( s = ct \), giving \( s = -c^2s \) and \( t = -c^2t \). Since \( 1 + c^2 > 0 \), \( s = t = 0 \), a contradiction. So only \( \{\cvec{0}\} \) and \( \nR^2 \) are mapped into themselves.
 
-Over \( \nR \), \( x^2 + 1 \) has no root, so its only monic divisors are \( 1 \) and \( x^2 + 1 \), and the only factorizations \( x^2 + 1 = pq \) into monic factors have \( p = 1 \) or \( q = 1 \). The lemma then gives only \( \ker p(T) \oplus \ker q(T) = \{\0\} \oplus \nR^2 \), and by (b) there is no finer splitting into subspaces preserved by \( T_{\A} \) at all. Enlarging the field to \( \nC \) creates the coprime factors \( x \mp i \), and with them the splitting of (a).
+Over \( \nR \), \( x^2 + 1 \) has no root, so its only monic divisors are \( 1 \) and \( x^2 + 1 \), and the only factorizations \( x^2 + 1 = pq \) into monic factors have \( p = 1 \) or \( q = 1 \). The lemma then gives only \( \ker p(T) \oplus \ker q(T) = \{\cvec{0}\} \oplus \nR^2 \), and by (b) there is no finer splitting into subspaces preserved by \( T_{\A} \) at all. Enlarging the field to \( \nC \) creates the coprime factors \( x \mp i \), and with them the splitting of (a).
 :::
