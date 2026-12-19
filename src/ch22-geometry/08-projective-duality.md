@@ -2,7 +2,7 @@
 
 Two facts about the projective plane sit side by side. Two distinct points lie on exactly one line; two distinct lines meet in exactly one point. Read either sentence aloud with "point" and "line" exchanged and you get the other. This is not a coincidence and it is not a philosophy: Chapter 5 already built the machine that produces it. A hyperplane of \( \nP(V) \) is the set of points killed by a linear functional, the functional is determined by the hyperplane up to a scalar, and so the hyperplanes of \( \nP(V) \) are themselves the points of a projective space, namely \( \nP(V^{*}) \). This section turns that observation into an inclusion-reversing dictionary between the projective subspaces of \( \nP(V) \) and those of \( \nP(V^{*}) \), gets the dimension bookkeeping right at both ends, and says exactly how much of the "duality principle" we are entitled to claim.
 
-Throughout, \( F \) is an arbitrary field and \( V \) is a finite-dimensional vector space over \( F \) with \( \dim V = n + 1 \ge 1 \), so that \( \nP(V) \) has dimension \( n \) (@def-projective-space). No hypothesis on the characteristic is needed anywhere in this section, and no analysis is used. We keep the two extreme projective subspaces in play: \( \nP(\{\0\}) = \emptyset \), of dimension \( -1 \), and \( \nP(V) \) itself, of dimension \( n \). The correspondence below exchanges them, and it is precisely at those two ends that a duality argument is easiest to get wrong.
+Throughout, \( F \) is an arbitrary field and \( V \) is a finite-dimensional vector space over \( F \) with \( \dim V = n + 1 \ge 1 \), so that \( \nP(V) \) has dimension \( n \) (@def-projective-space). No hypothesis on the characteristic is needed anywhere in this section, and no analysis is used. We keep the two extreme projective subspaces in play: \( \nP(\{\elem{0}\}) = \emptyset \), of dimension \( -1 \), and \( \nP(V) \) itself, of dimension \( n \). The correspondence below exchanges them, and it is precisely at those two ends that a duality argument is easiest to get wrong.
 
 ## Projective subspaces remember their subspaces
 
@@ -63,18 +63,18 @@ Three checks. Well defined: proportional functionals have the same kernel. Surje
 :::
 
 ::: {.proof}
-*Well defined.* If \( \varphi \ne 0 \) then \( \ker\varphi \) is a hyperplane of \( V \) by @thm-hyperplane-kernel-functional, so \( \nP(\ker\varphi) \) is a projective subspace of dimension \( \dim\ker\varphi - 1 = n - 1 \), a hyperplane of \( \nP(V) \). If \( [\psi] = [\varphi] \), then \( \psi = \lambda\varphi \) with \( \lambda \ne 0 \), and \( \psi(\v) = 0 \) if and only if \( \varphi(\v) = 0 \), so \( \ker\psi = \ker\varphi \).
+*Well defined.* If \( \varphi \ne 0 \) then \( \ker\varphi \) is a hyperplane of \( V \) by @thm-hyperplane-kernel-functional, so \( \nP(\ker\varphi) \) is a projective subspace of dimension \( \dim\ker\varphi - 1 = n - 1 \), a hyperplane of \( \nP(V) \). If \( [\psi] = [\varphi] \), then \( \psi = \lambda\varphi \) with \( \lambda \ne 0 \), and \( \psi(\elem{v}) = 0 \) if and only if \( \varphi(\elem{v}) = 0 \), so \( \ker\psi = \ker\varphi \).
 
 *Surjective.* Let \( \nP(H) \) be a hyperplane of \( \nP(V) \), so \( \dim H = n \). By @thm-dimension-annihilator, \( \dim H^{0} = (n+1) - n = 1 \), so there is a non-zero \( \varphi \in H^{0} \). Then \( H \subseteq \ker\varphi \) by @def-annihilator, and both have dimension \( n \) — the second by @thm-hyperplane-kernel-functional and @thm-dimension-quotient — so \( H = \ker\varphi \) by @thm-dim-impl-eq.
 
 *Injective.* Suppose \( \ker\varphi = \ker\psi = H \) with \( \varphi, \psi \ne 0 \). Then \( \varphi, \psi \in H^{0} \), which has dimension \( 1 \) as above. Two non-zero vectors of a one-dimensional space are proportional, so \( \psi = \lambda\varphi \) with \( \lambda \ne 0 \), that is, \( [\psi] = [\varphi] \).
 :::
 
-In coordinates this is completely concrete. Take \( V = F^{n+1} \) with coordinates \( x_0, \dots, x_n \). By @thm-functionals-on-fn every functional is \( \varphi_{\a}(\x) = a_0x_0 + \dots + a_nx_n \) for a unique \( \a \in F^{n+1} \), and this identification is a linear isomorphism \( F^{n+1} \to (F^{n+1})^{*} \). So a point of the dual plane is a class \( [a_0 : \dots : a_n] \), and the hyperplane it names is
+In coordinates this is completely concrete. Take \( V = F^{n+1} \) with coordinates \( x_0, \dots, x_n \). By @thm-functionals-on-fn every functional is \( \varphi_{\cvec{a}}(\cvec{x}) = a_0x_0 + \dots + a_nx_n \) for a unique \( \cvec{a} \in F^{n+1} \), and this identification is a linear isomorphism \( F^{n+1} \to (F^{n+1})^{*} \). So a point of the dual plane is a class \( [a_0 : \dots : a_n] \), and the hyperplane it names is
 \[
-\{\,[\x] \in \nP^n(F) \ :\ a_0x_0 + \dots + a_nx_n = 0\,\} .
+\{\,[\cvec{x}] \in \nP^n(F) \ :\ a_0x_0 + \dots + a_nx_n = 0\,\} .
 \]
-The equation is homogeneous, so it does not matter which representative \( \x \) we substitute; and scaling \( \a \) does not change the solution set. Both scalings are exactly the ones the projective spaces divide out.
+The equation is homogeneous, so it does not matter which representative \( \cvec{x} \) we substitute; and scaling \( \cvec{a} \) does not change the solution set. Both scalings are exactly the ones the projective spaces divide out.
 
 ::: {#exm-line-and-its-dual-point}
 [A line and its point]
@@ -83,9 +83,9 @@ In \( \nP^2(\nQ) \), find the point of the dual plane naming the line through \(
 :::
 
 ::: {.solution}
-*The line.* Its subspace is \( U = \Span\bigl((1,1,0), (0,1,1)\bigr) \), of dimension \( 2 \). By @thm-dimension-annihilator, \( \dim U^{0} = 3 - 2 = 1 \), so one non-zero functional does it. We need \( a_0 + a_1 = 0 \) and \( a_1 + a_2 = 0 \), whose solutions are the multiples of \( \a = (1, -1, 1) \). Check: \( 1 - 1 + 0 = 0 \) and \( 0 - 1 + 1 = 0 \). So the line is \( x_0 - x_1 + x_2 = 0 \), named by the dual point \( [1 : -1 : 1] \).
+*The line.* Its subspace is \( U = \Span\bigl((1,1,0), (0,1,1)\bigr) \), of dimension \( 2 \). By @thm-dimension-annihilator, \( \dim U^{0} = 3 - 2 = 1 \), so one non-zero functional does it. We need \( a_0 + a_1 = 0 \) and \( a_1 + a_2 = 0 \), whose solutions are the multiples of \( \cvec{a} = (1, -1, 1) \). Check: \( 1 - 1 + 0 = 0 \) and \( 0 - 1 + 1 = 0 \). So the line is \( x_0 - x_1 + x_2 = 0 \), named by the dual point \( [1 : -1 : 1] \).
 
-*The meet.* Dually, we need \( \x \) with \( x_0 - x_1 + x_2 = 0 \) and \( x_0 + x_2 = 0 \). Subtracting, \( x_1 = 0 \); then \( x_0 = -x_2 \). The solution space is spanned by \( (-1, 0, 1) \), so the two lines meet in the single point \( [-1:0:1] \). Check: \( -1 - 0 + 1 = 0 \) and \( -1 + 1 = 0 \).
+*The meet.* Dually, we need \( \cvec{x} \) with \( x_0 - x_1 + x_2 = 0 \) and \( x_0 + x_2 = 0 \). Subtracting, \( x_1 = 0 \); then \( x_0 = -x_2 \). The solution space is spanned by \( (-1, 0, 1) \), so the two lines meet in the single point \( [-1:0:1] \). Check: \( -1 - 0 + 1 = 0 \) and \( -1 + 1 = 0 \).
 
 The two computations are the same computation, run in \( V \) and in \( V^{*} \). That is the whole of duality in one example.
 :::
@@ -96,7 +96,7 @@ The two computations are the same computation, run in \( V \) and in \( V^{*} \)
 
 ## The duality correspondence
 
-We now extend \( [\varphi] \mapsto \nP(\ker\varphi) \) from hyperplanes to all projective subspaces. The right tool is the annihilator, and we keep Chapter 5's notation: for a subspace \( U \subseteq V \), \( U^{0} = \{\varphi \in V^{*} : \varphi(\u) = 0 \text{ for all } \u \in U\} \) (@def-annihilator).
+We now extend \( [\varphi] \mapsto \nP(\ker\varphi) \) from hyperplanes to all projective subspaces. The right tool is the annihilator, and we keep Chapter 5's notation: for a subspace \( U \subseteq V \), \( U^{0} = \{\varphi \in V^{*} : \varphi(\elem{u}) = 0 \text{ for all } \elem{u} \in U\} \) (@def-annihilator).
 
 For a projective subspace \( S = \nP(U) \) of \( \nP(V) \), define
 \[
@@ -108,7 +108,7 @@ Before the theorem, the dimension bookkeeping, because it is the step where such
 \[
 (\dim S + 1) + (\dim S^{0} + 1) = n + 1, \qquad\text{that is}\qquad \dim S^{0} = n - 1 - \dim S .
 \]
-Test it at both ends. If \( S = \emptyset \), so \( U = \{\0\} \) and \( \dim S = -1 \), the formula gives \( \dim S^{0} = n \), and indeed \( \{\0\}^{0} = V^{*} \), so \( S^{0} = \nP(V^{*}) \). If \( S = \nP(V) \), with \( \dim S = n \), the formula gives \( -1 \), and indeed \( V^{0} = \{0\} \), so \( S^{0} = \emptyset \). A point (\( \dim S = 0 \)) goes to a hyperplane (\( \dim S^{0} = n-1 \)), and a hyperplane goes to a point, agreeing with @prp-points-of-dual-are-hyperplanes. The formula is symmetric in the sense that \( d \mapsto n - 1 - d \) is its own inverse on \( \{-1, 0, \dots, n\} \).
+Test it at both ends. If \( S = \emptyset \), so \( U = \{\elem{0}\} \) and \( \dim S = -1 \), the formula gives \( \dim S^{0} = n \), and indeed \( \{\elem{0}\}^{0} = V^{*} \), so \( S^{0} = \nP(V^{*}) \). If \( S = \nP(V) \), with \( \dim S = n \), the formula gives \( -1 \), and indeed \( V^{0} = \{0\} \), so \( S^{0} = \emptyset \). A point (\( \dim S = 0 \)) goes to a hyperplane (\( \dim S^{0} = n-1 \)), and a hyperplane goes to a point, agreeing with @prp-points-of-dual-are-hyperplanes. The formula is symmetric in the sense that \( d \mapsto n - 1 - d \) is its own inverse on \( \{-1, 0, \dots, n\} \).
 
 ::: {#thm-duality-correspondence}
 [The Duality Correspondence]
@@ -147,7 +147,7 @@ For the second identity, \( S \cap T = \nP(U \cap U') \) by @lem-projective-subs
 
 *Surjective.* Let \( R = \nP(W) \) be a projective subspace of \( \nP(V^{*} ) \), where \( W \) is a subspace of \( V^{*} \). Put
 \[
-U \coloneqq \ev_V^{-1}\bigl(W^{0}\bigr) = \{\v \in V : \varphi(\v) = 0 \text{ for every } \varphi \in W\},
+U \coloneqq \ev_V^{-1}\bigl(W^{0}\bigr) = \{\elem{v} \in V : \varphi(\elem{v}) = 0 \text{ for every } \varphi \in W\},
 \]
 a subspace of \( V \): it is the intersection of the kernels \( \ker\varphi \) over \( \varphi \in W \), each a subspace by @thm-prop-kernel, and an intersection of subspaces is a subspace by @thm-intersection-subspaces. Since \( \ev_V \) is surjective (@thm-double-dual-isomorphism), \( \ev_V(U) = W^{0} \). By @cor-annihilator-of-annihilator, \( (U^{0})^{0} = U^{00} = \ev_V(U) = W^{0} \). Now \( U^{0} \) and \( W \) are subspaces of the finite-dimensional space \( V^{*} \) with the same annihilator, so \( U^{0} = W \) by @cor-subspaces-determined-by-annihilator applied in \( V^{*} \). Hence \( \nP(U)^{0} = \nP(W) = R \). This proves the theorem.
 :::
@@ -226,7 +226,7 @@ Let \( T \colon V \to W \) be an isomorphism of \( (n+1) \)-dimensional spaces, 
 ::: {.proof}
 Write \( S = \nP(U) \), so \( [T](S) = \nP(T(U)) \) by @prp-projectivity-preserves-subspaces. For \( \psi \in W^{*} \),
 \[
-\psi \in T(U)^{0} \eqv \psi(T\u) = 0 \text{ for all } \u \in U \eqv (T'\psi)(\u) = 0 \text{ for all } \u \in U,
+\psi \in T(U)^{0} \eqv \psi(T\elem{u}) = 0 \text{ for all } \elem{u} \in U \eqv (T'\psi)(\elem{u}) = 0 \text{ for all } \elem{u} \in U,
 \]
 the second step by @def-dual-map, and the right-hand condition says \( T'\psi \in U^{0} \). Hence \( T(U)^{0} = (T')^{-1}(U^{0}) \). Applying \( \nP(\cdot) \) and @prp-projectivity-preserves-subspaces to the isomorphism \( (T')^{-1} \) gives the claim.
 :::
@@ -281,7 +281,7 @@ Prove (a) by hand: two distinct points have independent representatives, so thei
 :::
 
 ::: {.proof}
-(a) Let \( P = [\v] \ne Q = [\w] \). The list \( (\v, \w) \) is independent: otherwise \( \w \) would be a scalar multiple of \( \v \), giving \( P = Q \). So \( \Span(\v, \w) \) has dimension \( 2 \), and by @lem-projective-subspaces-and-subspaces (c), \( P \vee Q = \nP(\Span(\v, \w)) \), a projective subspace of dimension \( 1 \), that is, a line containing both points. If \( L \) is any line containing \( P \) and \( Q \), then \( P \vee Q \subseteq L \) because the join is the smallest such subspace, and both have dimension \( 1 \), so \( L = P \vee Q \) by the consequence noted after @lem-projective-subspaces-and-subspaces.
+(a) Let \( P = [\elem{v}] \ne Q = [\elem{w}] \). The list \( (\elem{v}, \elem{w}) \) is independent: otherwise \( \elem{w} \) would be a scalar multiple of \( \elem{v} \), giving \( P = Q \). So \( \Span(\elem{v}, \elem{w}) \) has dimension \( 2 \), and by @lem-projective-subspaces-and-subspaces (c), \( P \vee Q = \nP(\Span(\elem{v}, \elem{w})) \), a projective subspace of dimension \( 1 \), that is, a line containing both points. If \( L \) is any line containing \( P \) and \( Q \), then \( P \vee Q \subseteq L \) because the join is the smallest such subspace, and both have dimension \( 1 \), so \( L = P \vee Q \) by the consequence noted after @lem-projective-subspaces-and-subspaces.
 
 (b) Here \( n = 2 \). Let \( L_1 \ne L_2 \) be lines of \( \nP(V) \). By @thm-duality-principle (b), \( \dim L_i^{0} = 2 - 1 - 1 = 0 \), so \( L_1^{0} \) and \( L_2^{0} \) are points of \( \nP(V^{*}) \), and they are distinct by the equality clause of @thm-duality-principle (a). The space \( \nP(V^{*}) \) is a projective plane, since \( \dim V^{*} = 3 \) by @cor-dimension-dual-space, so part (a), applied in \( \nP(V^{*}) \), says that \( L_1^{0} \vee L_2^{0} \) is a line, of dimension \( 1 \).
 
@@ -302,7 +302,7 @@ into
 which is the same equation after canceling \( 2(n-1) \). A self-dual theorem is one whose dual gives nothing new, and that is a useful thing to be able to detect.
 
 ::: {.warning}
-**The dual of "point" is not "line"; it is "hyperplane", and which dimension that is depends on \( n \).** In the projective plane, \( n = 2 \), and \( 2 - 1 - 0 = 1 \): points dualize to lines, which is why @cor-dual-of-two-points-one-line looks like a swap of the two words. In \( \nP^3 \), \( n = 3 \), so points dualize to **planes** (\( 3 - 1 - 0 = 2 \)) and lines dualize to lines (\( 3 - 1 - 1 = 1 \)). The correct dual of "two distinct points lie on a unique line" in \( \nP^3 \) is "two distinct planes meet in a unique line", and that is true. The careless dual, "two distinct lines meet in a point", is **false** in \( \nP^3 \): the lines \( \nP(\Span(\e_0, \e_1)) \) and \( \nP(\Span(\e_2, \e_3)) \) have \( \Span(\e_0,\e_1) \cap \Span(\e_2,\e_3) = \{\0\} \), so they do not meet at all. Always compute \( n - 1 - d \); never translate by the words alone.
+**The dual of "point" is not "line"; it is "hyperplane", and which dimension that is depends on \( n \).** In the projective plane, \( n = 2 \), and \( 2 - 1 - 0 = 1 \): points dualize to lines, which is why @cor-dual-of-two-points-one-line looks like a swap of the two words. In \( \nP^3 \), \( n = 3 \), so points dualize to **planes** (\( 3 - 1 - 0 = 2 \)) and lines dualize to lines (\( 3 - 1 - 1 = 1 \)). The correct dual of "two distinct points lie on a unique line" in \( \nP^3 \) is "two distinct planes meet in a unique line", and that is true. The careless dual, "two distinct lines meet in a point", is **false** in \( \nP^3 \): the lines \( \nP(\Span(\cvec{e}_0, \cvec{e}_1)) \) and \( \nP(\Span(\cvec{e}_2, \cvec{e}_3)) \) have \( \Span(\cvec{e}_0,\cvec{e}_1) \cap \Span(\cvec{e}_2,\cvec{e}_3) = \{\cvec{0}\} \), so they do not meet at all. Always compute \( n - 1 - d \); never translate by the words alone.
 :::
 
 Pole and polar — the correspondence a conic sets up between the points and the lines of a plane — is the one piece of duality that needs a quadratic form rather than only the annihilator. It is treated in Section 10 of this chapter, where conics are, and nothing in this section depends on it.
@@ -332,7 +332,7 @@ Pole and polar — the correspondence a conic sets up between the points and the
 
 (d) With \( n = 2 \), points dualize to lines and a line dualizes to a point. "Three distinct points lie on one line" becomes "three distinct lines pass through one point", that is, the three lines are concurrent.
 
-(e) \( \emptyset^{0} = \nP(\{\0\}^{0}) = \nP(V^{*}) \), of dimension \( n = n - 1 - (-1) \); and \( \nP(V)^{0} = \nP(V^{0}) = \nP(\{0\}) = \emptyset \), of dimension \( -1 = n - 1 - n \).
+(e) \( \emptyset^{0} = \nP(\{\elem{0}\}^{0}) = \nP(V^{*}) \), of dimension \( n = n - 1 - (-1) \); and \( \nP(V)^{0} = \nP(V^{0}) = \nP(\{0\}) = \emptyset \), of dimension \( -1 = n - 1 - n \).
 :::
 
 ### B. Practice
@@ -349,7 +349,7 @@ Work in \( \nP^2(\nQ) \).
 ::::
 
 ::: {.solution}
-(a) We need \( \a = (a_0, a_1, a_2) \) with \( a_0 + 2a_1 + a_2 = 0 \) and \( a_1 + 3a_2 = 0 \). From the second, \( a_1 = -3a_2 \); substituting, \( a_0 = -2a_1 - a_2 = 6a_2 - a_2 = 5a_2 \). Taking \( a_2 = 1 \) gives \( \a = (5, -3, 1) \), so the line is \( 5x_0 - 3x_1 + x_2 = 0 \) and the dual point is \( [5:-3:1] \). Check: \( 5 - 6 + 1 = 0 \) and \( 0 - 3 + 3 = 0 \). By @thm-dimension-annihilator the solution space is one-dimensional, so this is the only answer up to scaling.
+(a) We need \( \cvec{a} = (a_0, a_1, a_2) \) with \( a_0 + 2a_1 + a_2 = 0 \) and \( a_1 + 3a_2 = 0 \). From the second, \( a_1 = -3a_2 \); substituting, \( a_0 = -2a_1 - a_2 = 6a_2 - a_2 = 5a_2 \). Taking \( a_2 = 1 \) gives \( \cvec{a} = (5, -3, 1) \), so the line is \( 5x_0 - 3x_1 + x_2 = 0 \) and the dual point is \( [5:-3:1] \). Check: \( 5 - 6 + 1 = 0 \) and \( 0 - 3 + 3 = 0 \). By @thm-dimension-annihilator the solution space is one-dimensional, so this is the only answer up to scaling.
 
 (b) Solve \( x_0 + x_1 - x_2 = 0 \) and \( 2x_0 - x_1 = 0 \). The second gives \( x_1 = 2x_0 \), and then \( x_2 = x_0 + x_1 = 3x_0 \). Taking \( x_0 = 1 \), the meet is \( [1:2:3] \). Check: \( 1 + 2 - 3 = 0 \) and \( 2 - 2 = 0 \). The solution space is one-dimensional, consistent with @cor-dual-of-two-points-one-line (b).
 :::
@@ -394,7 +394,7 @@ With \( n = 3 \), the dimension rule is \( d \mapsto 2 - d \): points (\( 0 \)) 
 
 (a) Dual: *a plane and a line not contained in it meet in exactly one point.* Both are true. For the original: if \( P \not\subseteq L \) then \( P \cap L = \emptyset \), so by @thm-projective-dimension-formula \( \dim(P \vee L) = 0 + 1 - (-1) = 2 \), a plane, and it is unique because any plane containing both contains \( P \vee L \) and has the same dimension. Dualizing each clause by @thm-duality-principle gives the dual statement, which is therefore also true; directly, if the plane \( \Pi \) does not contain \( L \), then \( \Pi \vee L \) has dimension \( 3 \), so \( \dim(\Pi \cap L) = 2 + 1 - 3 = 0 \).
 
-(b) Dualize clause by clause, as the warning after @cor-dual-of-two-points-one-line insists. The hypothesis "the three planes contain no common line" reads: there is no \( L \) with \( \dim L = 1 \) and \( L \subseteq \Pi_1 \cap \Pi_2 \cap \Pi_3 \). Writing \( P_i = \Pi_i^{0} \), which are points by @thm-duality-principle (b), and using (a) and (d) of that theorem, the hypothesis becomes: there is no \( L' \) with \( \dim L' = 1 \) and \( P_1 \vee P_2 \vee P_3 \subseteq L' \), that is, the three points are **not** collinear. The conclusion "\( \Pi_1 \cap \Pi_2 \cap \Pi_3 \) has dimension at most \( 0 \)" becomes "\( P_1 \vee P_2 \vee P_3 \) has dimension at least \( 2 \)". So the dual statement is: *three points not on a common line span a projective subspace of dimension at least \( 2 \)*, that is, they span a plane. Both are true: three non-collinear points \( [\v_1], [\v_2], [\v_3] \) have independent representatives, since a dependence would put all three in a subspace of dimension at most \( 2 \) and hence on a common line, so their join has dimension \( 2 \) by @lem-projective-subspaces-and-subspaces (c). The original then follows by dualizing back.
+(b) Dualize clause by clause, as the warning after @cor-dual-of-two-points-one-line insists. The hypothesis "the three planes contain no common line" reads: there is no \( L \) with \( \dim L = 1 \) and \( L \subseteq \Pi_1 \cap \Pi_2 \cap \Pi_3 \). Writing \( P_i = \Pi_i^{0} \), which are points by @thm-duality-principle (b), and using (a) and (d) of that theorem, the hypothesis becomes: there is no \( L' \) with \( \dim L' = 1 \) and \( P_1 \vee P_2 \vee P_3 \subseteq L' \), that is, the three points are **not** collinear. The conclusion "\( \Pi_1 \cap \Pi_2 \cap \Pi_3 \) has dimension at most \( 0 \)" becomes "\( P_1 \vee P_2 \vee P_3 \) has dimension at least \( 2 \)". So the dual statement is: *three points not on a common line span a projective subspace of dimension at least \( 2 \)*, that is, they span a plane. Both are true: three non-collinear points \( [\elem{v}_1], [\elem{v}_2], [\elem{v}_3] \) have independent representatives, since a dependence would put all three in a subspace of dimension at most \( 2 \) and hence on a common line, so their join has dimension \( 2 \) by @lem-projective-subspaces-and-subspaces (c). The original then follows by dualizing back.
 :::
 
 ### C. Going deeper
@@ -411,7 +411,7 @@ Let \( q \) be a prime power and \( F = \nF_q \).
 ::::
 
 ::: {.solution}
-(a) Such a space is \( \nP(U) \) with \( \dim U = d + 1 \). The set \( U \setminus \{\0\} \) has \( q^{d+1} - 1 \) elements, and two non-zero vectors give the same point exactly when they differ by a scalar in \( \nF_q \setminus \{0\} \), a set of size \( q - 1 \). So each point has exactly \( q - 1 \) representatives, and the number of points is \( (q^{d+1}-1)/(q-1) \).
+(a) Such a space is \( \nP(U) \) with \( \dim U = d + 1 \). The set \( U \setminus \{\elem{0}\} \) has \( q^{d+1} - 1 \) elements, and two non-zero vectors give the same point exactly when they differ by a scalar in \( \nF_q \setminus \{0\} \), a set of size \( q - 1 \). So each point has exactly \( q - 1 \) representatives, and the number of points is \( (q^{d+1}-1)/(q-1) \).
 
 (b) By @prp-points-of-dual-are-hyperplanes the lines of \( \nP^2(\nF_q) \) are in bijection with the points of \( \nP((\nF_q^3)^{*}) \), which by @cor-dimension-dual-space is again a projective plane over \( \nF_q \). So by (a) with \( d = 2 \) both counts are \( N \coloneqq q^2 + q + 1 \).
 
@@ -424,7 +424,7 @@ For the last claim, fix a point \( P \). The lines of \( \nP^2(\nF_q) \) contain
 Let \( \beta \) be a non-degenerate symmetric bilinear form on \( V \), with \( \dim V = n+1 \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( R_{\beta} \colon V \to V^{*} \), \( \v \mapsto \beta(\cdot, \v) \), is an isomorphism, and deduce that it induces a projectivity \( [R_{\beta}] \colon \nP(V) \to \nP(V^{*}) \).
+1. Show that \( R_{\beta} \colon V \to V^{*} \), \( \elem{v} \mapsto \beta(\cdot, \elem{v}) \), is an isomorphism, and deduce that it induces a projectivity \( [R_{\beta}] \colon \nP(V) \to \nP(V^{*}) \).
 2. Hence define, for a projective subspace \( S \) of \( \nP(V) \), a projective subspace \( S^{\perp} \) of \( \nP(V) \) with \( \dim S^{\perp} = n - 1 - \dim S \), and show that the assignment \( S \mapsto S^{\perp} \) is an inclusion-reversing bijection of the set of projective subspaces of \( \nP(V) \) with itself.
 3. Give an example over \( \nR \) with \( n = 2 \) in which \( S \subseteq S^{\perp} \) for some point \( S \), and explain why this cannot happen if \( \beta \) is positive definite.
 :::
@@ -435,7 +435,7 @@ Let \( \beta \) be a non-degenerate symmetric bilinear form on \( V \), with \( 
 
 (b) Define \( S^{\perp} \coloneqq [R_{\beta}]^{-1}\bigl(S^{0}\bigr) \). This is a projective subspace of \( \nP(V) \) by @prp-projectivity-preserves-subspaces, of the same dimension as \( S^{0} \), namely \( n - 1 - \dim S \) by @thm-duality-correspondence (a). Since \( [R_{\beta}]^{-1} \) is a bijection preserving inclusion (@prp-projectivity-preserves-subspaces) and \( S \mapsto S^{0} \) is an inclusion-reversing bijection onto the projective subspaces of \( \nP(V^{*}) \) (@thm-duality-correspondence (b), (d)), the composite is an inclusion-reversing bijection of the projective subspaces of \( \nP(V) \) with themselves.
 
-(c) Take \( V = \nR^3 \) and \( \beta(\x, \y) = x_0y_0 + x_1y_1 - x_2y_2 \), which is non-degenerate since its matrix \( \diag(1,1,-1) \) is invertible. Let \( \v = (1, 0, 1) \), so \( \beta(\v, \v) = 1 + 0 - 1 = 0 \), and let \( S = \{[\v]\} \). Then \( R_{\beta}(\v) = \beta(\cdot, \v) \) kills \( \v \), so \( [\v] \in S^{\perp} \), that is, \( S \subseteq S^{\perp} \). If \( \beta \) were positive definite, then \( \beta(\v, \v) > 0 \) for every \( \v \ne \0 \), so no non-zero vector is annihilated by its own functional, and \( S \subseteq S^{\perp} \) is impossible for a point \( S \). The non-zero vectors with \( \beta(\v, \v) = 0 \) are the isotropic ones of @def-isotropic-vector, taken for the quadratic form \( q(\v) = \beta(\v, \v) \); they are exactly the points lying on their own duals.
+(c) Take \( V = \nR^3 \) and \( \beta(\cvec{x}, \cvec{y}) = x_0y_0 + x_1y_1 - x_2y_2 \), which is non-degenerate since its matrix \( \diag(1,1,-1) \) is invertible. Let \( \cvec{v} = (1, 0, 1) \), so \( \beta(\cvec{v}, \cvec{v}) = 1 + 0 - 1 = 0 \), and let \( S = \{[\cvec{v}]\} \). Then \( R_{\beta}(\cvec{v}) = \beta(\cdot, \cvec{v}) \) kills \( \cvec{v} \), so \( [\cvec{v}] \in S^{\perp} \), that is, \( S \subseteq S^{\perp} \). If \( \beta \) were positive definite, then \( \beta(\cvec{v}, \cvec{v}) > 0 \) for every \( \cvec{v} \ne \cvec{0} \), so no non-zero vector is annihilated by its own functional, and \( S \subseteq S^{\perp} \) is impossible for a point \( S \). The non-zero vectors with \( \beta(\cvec{v}, \cvec{v}) = 0 \) are the isotropic ones of @def-isotropic-vector, taken for the quadratic form \( q(\cvec{v}) = \beta(\cvec{v}, \cvec{v}) \); they are exactly the points lying on their own duals.
 :::
 
 :::: {#exr-projective-duality-c3}

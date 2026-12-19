@@ -6,7 +6,7 @@ Chapter 14 classified symmetric bilinear forms and never drew a picture. This se
 
 ## Quadrics in projective space
 
-A quadratic form \( q \) on \( V \) is not a function on \( \nP(V) \): its value at \( \lambda\x \) is \( \lambda^2 \) times its value at \( \x \), so a point has no well-defined \( q \)-value. But whether the value is **zero** does not move, and that is all a zero set needs.
+A quadratic form \( q \) on \( V \) is not a function on \( \nP(V) \): its value at \( \lambda\elem{x} \) is \( \lambda^2 \) times its value at \( \elem{x} \), so a point has no well-defined \( q \)-value. But whether the value is **zero** does not move, and that is all a zero set needs.
 
 *A projective quadric is where a quadratic form vanishes; scaling the vector cannot change whether it does.*
 
@@ -15,14 +15,14 @@ A quadratic form \( q \) on \( V \) is not a function on \( \nP(V) \): its value
 
 Let \( \operatorname{char} F \ne 2 \), let \( V \) be a finite-dimensional vector space over \( F \) and let \( q \) be a **non-zero** quadratic form on \( V \) (@def-quadratic-form), with associated symmetric bilinear form \( \beta \) (@thm-polarization-forms). The **projective quadric defined by \( q \)** is
 \[
-Z(q) \coloneqq \{\, [\x] \in \nP(V) : q(\x) = 0 \,\} .
+Z(q) \coloneqq \{\, [\elem{x}] \in \nP(V) : q(\elem{x}) = 0 \,\} .
 \]
 The **rank** of the quadric is \( \rank\beta \), and the quadric is **smooth** (or **non-degenerate**) when \( \beta \) is non-degenerate, that is, when the rank is \( \dim V \). A quadric in a projective **plane** is called a **conic**, the same word Section 5 used for the affine case (@def-quadric).
 :::
 
-The set is well defined: if \( \x' = \lambda\x \) with \( \lambda \ne 0 \), then \( q(\x') = \beta(\lambda\x, \lambda\x) = \lambda^2 q(\x) \), which is zero exactly when \( q(\x) \) is. The word **non-zero** in the definition rules out \( q = 0 \), whose zero set is all of \( \nP(V) \) and carries no information. And the rank is well defined because \( \beta \) is: over a field of characteristic \( \ne 2 \) a quadratic form has exactly one symmetric bilinear form behind it (@thm-polarization-forms).
+The set is well defined: if \( \elem{x}' = \lambda\elem{x} \) with \( \lambda \ne 0 \), then \( q(\elem{x}') = \beta(\lambda\elem{x}, \lambda\elem{x}) = \lambda^2 q(\elem{x}) \), which is zero exactly when \( q(\elem{x}) \) is. The word **non-zero** in the definition rules out \( q = 0 \), whose zero set is all of \( \nP(V) \) and carries no information. And the rank is well defined because \( \beta \) is: over a field of characteristic \( \ne 2 \) a quadratic form has exactly one symmetric bilinear form behind it (@thm-polarization-forms).
 
-Fix a basis of \( V \). Then \( q(\x) = \x\tp\A\x \) for a unique symmetric matrix \( \A \), the matrix of \( \beta \) (@def-form-matrix), and \( \rank\A \) is the rank of the quadric. Three examples in \( \nP^2 \), written in homogeneous coordinates \( [x_0:x_1:x_2] \).
+Fix a basis of \( V \). Then \( q(\elem{x}) = \cvec{x}\tp\A\cvec{x} \) for a unique symmetric matrix \( \A \), the matrix of \( \beta \) (@def-form-matrix), and \( \rank\A \) is the rank of the quadric. Three examples in \( \nP^2 \), written in homogeneous coordinates \( [x_0:x_1:x_2] \).
 
 - \( q = x_0^2 + x_1^2 - x_2^2 \), with \( \A = \diag(1,1,-1) \), rank \( 3 \), smooth. Over \( \nR \) its points are the projective version of the unit circle; \( [1:0:1] \) is one of them.
 - \( q = x_0x_1 \), with \( \A = \begin{psmallmatrix} 0 & 1/2 & 0 \\ 1/2 & 0 & 0 \\ 0&0&0\end{psmallmatrix} \), rank \( 2 \). Its zero set is the union of the two lines \( \{x_0 = 0\} \) and \( \{x_1 = 0\} \).
@@ -32,7 +32,7 @@ Fix a basis of \( V \). Then \( q(\x) = \x\tp\A\x \) for a unique symmetric matr
 **A quadric is named by its form, not by its set.** Over \( \nR \) the distinct forms \( x_0^2 + x_1^2 + x_2^2 \) and \( 2x_0^2 + 5x_1^2 + x_2^2 \) have the same zero set in \( \nP^2(\nR) \), namely the empty set, which records nothing at all about either of them. So "the quadric \( Z(q) \)" is always shorthand for "the quadric defined by \( q \)", and the theorem below classifies **forms** up to projective equivalence, not sets.
 :::
 
-A projective transformation \( [\x] \mapsto [T\x] \) (@def-projective-transformation) carries \( Z(q) \) to \( Z(q \circ T^{-1}) \), and \( Z(q) = Z(cq) \) for every \( c \ne 0 \). So the right relation on forms is: \( q \) and \( q' \) are **projectively equivalent** when \( q' = c\,(q \circ T) \) for some \( c \in F^{\times} \) and some \( T \in \GL(V) \). In matrices: \( \A' = c\,\P\tp\A\P \) with \( \P \) invertible, which is congruence (@def-congruent) followed by a scaling.
+A projective transformation \( [\elem{x}] \mapsto [T\elem{x}] \) (@def-projective-transformation) carries \( Z(q) \) to \( Z(q \circ T^{-1}) \), and \( Z(q) = Z(cq) \) for every \( c \ne 0 \). So the right relation on forms is: \( q \) and \( q' \) are **projectively equivalent** when \( q' = c\,(q \circ T) \) for some \( c \in F^{\times} \) and some \( T \in \GL(V) \). In matrices: \( \A' = c\,\P\tp\A\P \) with \( \P \) invertible, which is congruence (@def-congruent) followed by a scaling.
 
 ::: {#thm-projective-classification}
 [Classification of Projective Quadrics]
@@ -50,9 +50,9 @@ Both parts reduce the extra freedom — the scalar \( c \) — to something alre
 :::
 
 ::: {.proof}
-(a) \( (\impby) \) It is enough to show that a symmetric \( \A \) of rank \( r \ge 1 \) is congruent to \( \I_r \oplus \0 \), since a congruence is the case \( c = 1 \) and congruence is an equivalence relation (@prp-congruence-equivalence). By @thm-symmetric-form-diagonalizable, \( \A \simeq \D = \diag(d_1, \dots, d_{n+1}) \), and congruence preserves rank (@thm-congruence-preserves-rank), so exactly \( r \) of the \( d_i \) are non-zero; permuting the basis, a congruence by a permutation matrix, we may assume these are \( d_1, \dots, d_r \). Since \( F \) is algebraically closed, choose \( s_i \) with \( s_i^2 = d_i \) for \( i \le r \) and put \( t_i = 1/s_i \) for \( i \le r \), \( t_i = 1 \) otherwise; by @prp-diagonal-entries-square-classes the congruence by \( \diag(t_1, \dots, t_{n+1}) \) replaces \( d_i \) by \( t_i^2d_i \), giving \( \I_r \oplus \0 \). (For \( F = \nC \) this is @cor-complex-symmetric-classification.)
+(a) \( (\impby) \) It is enough to show that a symmetric \( \A \) of rank \( r \ge 1 \) is congruent to \( \I_r \oplus \O \), since a congruence is the case \( c = 1 \) and congruence is an equivalence relation (@prp-congruence-equivalence). By @thm-symmetric-form-diagonalizable, \( \A \simeq \D = \diag(d_1, \dots, d_{n+1}) \), and congruence preserves rank (@thm-congruence-preserves-rank), so exactly \( r \) of the \( d_i \) are non-zero; permuting the basis, a congruence by a permutation matrix, we may assume these are \( d_1, \dots, d_r \). Since \( F \) is algebraically closed, choose \( s_i \) with \( s_i^2 = d_i \) for \( i \le r \) and put \( t_i = 1/s_i \) for \( i \le r \), \( t_i = 1 \) otherwise; by @prp-diagonal-entries-square-classes the congruence by \( \diag(t_1, \dots, t_{n+1}) \) replaces \( d_i \) by \( t_i^2d_i \), giving \( \I_r \oplus \O \). (For \( F = \nC \) this is @cor-complex-symmetric-classification.)
 
-\( (\imp) \) Suppose \( \A' = c\,\P\tp\A\P \) with \( c \ne 0 \). Choose \( s \in F \) with \( s^2 = c \); then \( \A' = (s\P)\tp\A(s\P) \) with \( s\P \) invertible, so \( \A' \simeq \A \) and @thm-congruence-preserves-rank gives \( \rank\A' = \rank\A \). The ranks of a non-zero form run over \( 1, \dots, n+1 \), and the normal form is the \( \I_r \oplus \0 \) produced above, whose quadratic form is \( x_0^2 + \dots + x_{r-1}^2 \).
+\( (\imp) \) Suppose \( \A' = c\,\P\tp\A\P \) with \( c \ne 0 \). Choose \( s \in F \) with \( s^2 = c \); then \( \A' = (s\P)\tp\A(s\P) \) with \( s\P \) invertible, so \( \A' \simeq \A \) and @thm-congruence-preserves-rank gives \( \rank\A' = \rank\A \). The ranks of a non-zero form run over \( 1, \dots, n+1 \), and the normal form is the \( \I_r \oplus \O \) produced above, whose quadratic form is \( x_0^2 + \dots + x_{r-1}^2 \).
 
 (b) \( (\impby) \) If the inertias agree, @cor-real-symmetric-classification (b) gives \( \A' \simeq \A \), which is the case \( c = 1 \). If they agree after interchanging \( n_+ \) and \( n_- \), then \( \A' \) has the same inertia as \( -\A \), so \( \A' \simeq -\A = (-1)\A \), which is the case \( c = -1 \) composed with a congruence.
 
@@ -82,7 +82,7 @@ Let \( \operatorname{char} F \ne 2 \) and let \( q \) be a non-zero quadratic fo
 ::: {.proof}
 The classes are those of @thm-projective-classification; only the zero sets need identifying, and each is read off a normal form.
 
-\( x_0^2 = 0 \) holds exactly when \( x_0 = 0 \), a field having no non-zero square root of \( 0 \); the set is the line \( \{x_0 = 0\} \). Next, \( x_0^2 + x_1^2 \) factors over an algebraically closed field as \( (x_0 + ix_1)(x_0 - ix_1) \) with \( i^2 = -1 \), and the two linear forms are not proportional since \( i \ne -i \) (as \( \operatorname{char} F \ne 2 \)), so the set is two distinct lines; over \( \nR \) instead \( x_0^2 + x_1^2 = 0 \) forces \( x_0 = x_1 = 0 \), leaving the single point \( [0:0:1] \). The form \( x_0^2 - x_1^2 = (x_0-x_1)(x_0+x_1) \) gives two distinct lines over every field of characteristic \( \ne 2 \). Over \( \nR \), \( x_0^2 + x_1^2 + x_2^2 = 0 \) forces \( \x = \0 \), which is not a point of \( \nP^2 \), so the set is empty. Finally \( x_0^2 + x_1^2 - x_2^2 \) has rank \( 3 \), so its quadric is smooth, and it contains \( [1:0:1] \). This proves the corollary.
+\( x_0^2 = 0 \) holds exactly when \( x_0 = 0 \), a field having no non-zero square root of \( 0 \); the set is the line \( \{x_0 = 0\} \). Next, \( x_0^2 + x_1^2 \) factors over an algebraically closed field as \( (x_0 + ix_1)(x_0 - ix_1) \) with \( i^2 = -1 \), and the two linear forms are not proportional since \( i \ne -i \) (as \( \operatorname{char} F \ne 2 \)), so the set is two distinct lines; over \( \nR \) instead \( x_0^2 + x_1^2 = 0 \) forces \( x_0 = x_1 = 0 \), leaving the single point \( [0:0:1] \). The form \( x_0^2 - x_1^2 = (x_0-x_1)(x_0+x_1) \) gives two distinct lines over every field of characteristic \( \ne 2 \). Over \( \nR \), \( x_0^2 + x_1^2 + x_2^2 = 0 \) forces \( \cvec{x} = \cvec{0} \), which is not a point of \( \nP^2 \), so the set is empty. Finally \( x_0^2 + x_1^2 - x_2^2 \) has rank \( 3 \), so its quadric is smooth, and it contains \( [1:0:1] \). This proves the corollary.
 :::
 
 ::: {.remark}
@@ -136,15 +136,15 @@ Let \( \operatorname{char} F \ne 2 \), let \( \dim V = 3 \) and let \( q \ne 0 \
 :::
 
 ::: {.proof}
-Let \( \beta \) be the symmetric form of \( q \) and choose a basis \( (\w_0, \w_1, \v_2) \) of \( V \) with \( W = \Span(\w_0, \w_1) \). Evaluating \( q \) at \( \w_0 \), at \( \w_1 \) and at \( \w_0 + \w_1 \), all of which lie in \( W \), gives
+Let \( \beta \) be the symmetric form of \( q \) and choose a basis \( (\elem{w}_0, \elem{w}_1, \elem{v}_2) \) of \( V \) with \( W = \Span(\elem{w}_0, \elem{w}_1) \). Evaluating \( q \) at \( \elem{w}_0 \), at \( \elem{w}_1 \) and at \( \elem{w}_0 + \elem{w}_1 \), all of which lie in \( W \), gives
 \[
-\beta(\w_0,\w_0) = 0, \quad \beta(\w_1,\w_1) = 0, \quad 2\beta(\w_0,\w_1) = 0 ,
+\beta(\elem{w}_0,\elem{w}_0) = 0, \quad \beta(\elem{w}_1,\elem{w}_1) = 0, \quad 2\beta(\elem{w}_0,\elem{w}_1) = 0 ,
 \]
-the third because \( q(\w_0+\w_1) = \beta(\w_0,\w_0) + 2\beta(\w_0,\w_1) + \beta(\w_1,\w_1) \). Since \( 2 \) is invertible, \( \beta(\w_0,\w_1) = 0 \) too. Put \( c_0 = \beta(\w_0,\v_2) \), \( c_1 = \beta(\w_1,\v_2) \) and \( c = \beta(\v_2,\v_2) \). In the coordinates \( \x = (x_0,x_1,x_2) \) of this basis,
+the third because \( q(\elem{w}_0+\elem{w}_1) = \beta(\elem{w}_0,\elem{w}_0) + 2\beta(\elem{w}_0,\elem{w}_1) + \beta(\elem{w}_1,\elem{w}_1) \). Since \( 2 \) is invertible, \( \beta(\elem{w}_0,\elem{w}_1) = 0 \) too. Put \( c_0 = \beta(\elem{w}_0,\elem{v}_2) \), \( c_1 = \beta(\elem{w}_1,\elem{v}_2) \) and \( c = \beta(\elem{v}_2,\elem{v}_2) \). In the coordinates \( \cvec{x} = (x_0,x_1,x_2) \) of this basis,
 \[
-q(\x) = 2c_0x_0x_2 + 2c_1x_1x_2 + cx_2^2 = x_2\bigl(2c_0x_0 + 2c_1x_1 + cx_2\bigr) ,
+q(\cvec{x}) = 2c_0x_0x_2 + 2c_1x_1x_2 + cx_2^2 = x_2\bigl(2c_0x_0 + 2c_1x_1 + cx_2\bigr) ,
 \]
-a product \( \varphi\chi \) with \( \varphi(\x) = x_2 \), whose kernel is \( W \), and \( \chi \) the second factor, which is non-zero because \( q \ne 0 \). The Gram matrix of \( \beta \) in this basis (@def-form-matrix) has rows \( (0,0,c_0) \), \( (0,0,c_1) \) and \( (c_0,c_1,c) \); the first two lie in a \( 1 \)-dimensional subspace, so the three of them span at most a \( 2 \)-dimensional one and the rank is at most \( 2 \).
+a product \( \varphi\chi \) with \( \varphi(\cvec{x}) = x_2 \), whose kernel is \( W \), and \( \chi \) the second factor, which is non-zero because \( q \ne 0 \). The Gram matrix of \( \beta \) in this basis (@def-form-matrix) has rows \( (0,0,c_0) \), \( (0,0,c_1) \) and \( (c_0,c_1,c) \); the first two lie in a \( 1 \)-dimensional subspace, so the three of them span at most a \( 2 \)-dimensional one and the rank is at most \( 2 \).
 
 If \( q \) is smooth its rank is \( 3 \), so no such \( W \) exists, and a line \( \nP(W) \) contained in \( Z(q) \) would supply one. This proves the lemma.
 :::
@@ -160,17 +160,17 @@ The symmetric \( 3 \times 3 \) matrices form a \( 6 \)-dimensional space and eac
 :::
 
 ::: {.proof}
-Let \( S \subseteq M_3(F) \) be the subspace of symmetric matrices. A symmetric \( 3\times3 \) matrix is determined by its three diagonal entries and its three entries above the diagonal, each of which may be chosen freely, so \( \dim S = 6 \). By @thm-polarization-forms the map \( \A \mapsto q_{\A} \), \( q_{\A}(\x) = \x\tp\A\x \), is a bijection from \( S \) onto the quadratic forms on \( F^3 \), and it is linear.
+Let \( S \subseteq M_3(F) \) be the subspace of symmetric matrices. A symmetric \( 3\times3 \) matrix is determined by its three diagonal entries and its three entries above the diagonal, each of which may be chosen freely, so \( \dim S = 6 \). By @thm-polarization-forms the map \( \A \mapsto q_{\A} \), \( q_{\A}(\cvec{x}) = \cvec{x}\tp\A\cvec{x} \), is a bijection from \( S \) onto the quadratic forms on \( F^3 \), and it is linear.
 
-*Existence.* Write \( P_i = [\x_i] \). For each \( i \) the map \( \A \mapsto \x_i\tp\A\x_i \) is a linear functional on \( S \), because the expression is linear in the entries of \( \A \). The five functionals give a homogeneous linear system of \( 5 \) equations in the \( 6 \) coordinates of \( \A \), which by @cor-more-unknowns-than-equations (a) has a non-trivial solution \( \A \ne \0 \). The corresponding \( q_{\A} \) is a non-zero quadratic form vanishing at every \( \x_i \), hence at every \( P_i \). (Vanishing does not depend on the representative, by the homogeneity noted after @def-projective-quadric.)
+*Existence.* Write \( P_i = [\cvec{x}_i] \). For each \( i \) the map \( \A \mapsto \cvec{x}_i\tp\A\cvec{x}_i \) is a linear functional on \( S \), because the expression is linear in the entries of \( \A \). The five functionals give a homogeneous linear system of \( 5 \) equations in the \( 6 \) coordinates of \( \A \), which by @cor-more-unknowns-than-equations (a) has a non-trivial solution \( \A \ne \O \). The corresponding \( q_{\A} \) is a non-zero quadratic form vanishing at every \( \cvec{x}_i \), hence at every \( P_i \). (Vanishing does not depend on the representative, by the homogeneity noted after @def-projective-quadric.)
 
 *Uniqueness.* Let \( N \subseteq S \) be the solution space of that system, and suppose \( \dim N \ge 2 \). Pick independent \( \A_1, \A_2 \in N \), and write \( q_1, q_2 \) for the corresponding forms, which are independent as forms since \( \A \mapsto q_{\A} \) is a bijection that is linear.
 
-The line \( L = P_1P_2 \) contains at least three points: it is \( \nP(U) \) with \( \dim U = 2 \), so it contains \( [\u_1] \), \( [\u_2] \) and \( [\u_1 + \u_2] \) for a basis \( (\u_1, \u_2) \) of \( U \), and these are three distinct points. Choose \( R = [\y] \) on \( L \) with \( R \ne P_1 \) and \( R \ne P_2 \). The condition \( \lambda\,\y\tp\A_1\y + \mu\,\y\tp\A_2\y = 0 \) is one homogeneous linear equation in \( (\lambda, \mu) \), so by @cor-more-unknowns-than-equations (a) it has a solution with \( (\lambda,\mu) \ne (0,0) \). Put \( \A = \lambda\A_1 + \mu\A_2 \), which is non-zero because \( \A_1, \A_2 \) are independent, and let \( q = q_{\A} \), a non-zero quadratic form.
+The line \( L = P_1P_2 \) contains at least three points: it is \( \nP(U) \) with \( \dim U = 2 \), so it contains \( [\cvec{u}_1] \), \( [\cvec{u}_2] \) and \( [\cvec{u}_1 + \cvec{u}_2] \) for a basis \( (\cvec{u}_1, \cvec{u}_2) \) of \( U \), and these are three distinct points. Choose \( R = [\cvec{y}] \) on \( L \) with \( R \ne P_1 \) and \( R \ne P_2 \). The condition \( \lambda\,\cvec{y}\tp\A_1\cvec{y} + \mu\,\cvec{y}\tp\A_2\cvec{y} = 0 \) is one homogeneous linear equation in \( (\lambda, \mu) \), so by @cor-more-unknowns-than-equations (a) it has a solution with \( (\lambda,\mu) \ne (0,0) \). Put \( \A = \lambda\A_1 + \mu\A_2 \), which is non-zero because \( \A_1, \A_2 \) are independent, and let \( q = q_{\A} \), a non-zero quadratic form.
 
-Now \( q \) vanishes at the three distinct points \( P_1, P_2, R \) of \( L \). Restrict \( q \) to \( U \): in the basis \( (\u_1, \u_2) \) it reads \( g(s,t) = \alpha s^2 + \gamma st + \delta t^2 \). A non-zero \( g \) vanishes at at most two points of \( \nP(U) \). Indeed, if \( \alpha \ne 0 \) then \( g(s,0) = \alpha s^2 \ne 0 \) whenever \( s \ne 0 \), so every zero has \( t \ne 0 \) and is therefore \( [m:1] \) for a scalar \( m \) with \( \alpha m^2 + \gamma m + \delta = 0 \) — a polynomial in \( m \) of degree at most \( 2 \), non-zero because its leading coefficient is \( \alpha \), so with at most two roots (@lem-root-bound); if \( \alpha = 0 \) then \( g = t(\gamma s + \delta t) \), whose zeros are \( [1:0] \) together with the at most one point where \( \gamma s + \delta t = 0 \), and \( (\gamma,\delta) \ne (0,0) \) since \( g \ne 0 \). Three zeros therefore force \( g = 0 \), that is, \( q \) vanishes on all of \( U \).
+Now \( q \) vanishes at the three distinct points \( P_1, P_2, R \) of \( L \). Restrict \( q \) to \( U \): in the basis \( (\cvec{u}_1, \cvec{u}_2) \) it reads \( g(s,t) = \alpha s^2 + \gamma st + \delta t^2 \). A non-zero \( g \) vanishes at at most two points of \( \nP(U) \). Indeed, if \( \alpha \ne 0 \) then \( g(s,0) = \alpha s^2 \ne 0 \) whenever \( s \ne 0 \), so every zero has \( t \ne 0 \) and is therefore \( [m:1] \) for a scalar \( m \) with \( \alpha m^2 + \gamma m + \delta = 0 \) — a polynomial in \( m \) of degree at most \( 2 \), non-zero because its leading coefficient is \( \alpha \), so with at most two roots (@lem-root-bound); if \( \alpha = 0 \) then \( g = t(\gamma s + \delta t) \), whose zeros are \( [1:0] \) together with the at most one point where \( \gamma s + \delta t = 0 \), and \( (\gamma,\delta) \ne (0,0) \) since \( g \ne 0 \). Three zeros therefore force \( g = 0 \), that is, \( q \) vanishes on all of \( U \).
 
-By @lem-quadric-containing-a-line, \( q = \varphi\chi \) with \( \ker\varphi = U \). For \( i = 3, 4, 5 \) we have \( q(\x_i) = 0 \), and \( \varphi(\x_i) \ne 0 \), since \( \varphi(\x_i) = 0 \) would put \( P_i \) on \( L = P_1P_2 \), making \( P_1, P_2, P_i \) collinear. Hence \( \chi(\x_i) = 0 \) for \( i = 3,4,5 \), so \( P_3, P_4, P_5 \) all lie on the line \( \{\chi = 0\} \) — three collinear points among the five, contradicting general position.
+By @lem-quadric-containing-a-line, \( q = \varphi\chi \) with \( \ker\varphi = U \). For \( i = 3, 4, 5 \) we have \( q(\cvec{x}_i) = 0 \), and \( \varphi(\cvec{x}_i) \ne 0 \), since \( \varphi(\cvec{x}_i) = 0 \) would put \( P_i \) on \( L = P_1P_2 \), making \( P_1, P_2, P_i \) collinear. Hence \( \chi(\cvec{x}_i) = 0 \) for \( i = 3,4,5 \), so \( P_3, P_4, P_5 \) all lie on the line \( \{\chi = 0\} \) — three collinear points among the five, contradicting general position.
 
 So \( \dim N = 1 \): the form is unique up to a non-zero scalar, and \( Z(q) \) is the unique conic through the five points. This proves the theorem.
 :::
@@ -207,48 +207,48 @@ Here is the payoff a reader can take home. A smooth conic looks like a curve, an
 ::: {#thm-conic-parametrization}
 [Projection from a Point of a Conic]
 
-Let \( \operatorname{char} F \ne 2 \), let \( C = Z(q) \) be a **smooth** conic in \( \nP(V) \), \( \dim V = 3 \), and suppose \( C \) contains a point \( P_0 = [\p] \). Let \( \ell \) be any line of \( \nP(V) \) with \( P_0 \notin \ell \). Then the map
+Let \( \operatorname{char} F \ne 2 \), let \( C = Z(q) \) be a **smooth** conic in \( \nP(V) \), \( \dim V = 3 \), and suppose \( C \) contains a point \( P_0 = [\elem{p}] \). Let \( \ell \) be any line of \( \nP(V) \) with \( P_0 \notin \ell \). Then the map
 \[
 \psi \colon \ell \to C, \qquad
-\psi([\x]) = \bigl[\, -q(\x)\,\p + 2\beta(\p,\x)\,\x \,\bigr]
+\psi([\elem{x}]) = \bigl[\, -q(\elem{x})\,\elem{p} + 2\beta(\elem{p},\elem{x})\,\elem{x} \,\bigr]
 \]
 is a well-defined bijection. In particular \( C \) is in bijection with \( \nP^1 \).
 :::
 
 ::: {.idea}
-Each point \( X \) of \( \ell \) is joined to \( P_0 \), and the line \( P_0X \) meets \( C \) in \( P_0 \) and in exactly one further point — "further" understood so that a tangent line counts \( P_0 \) twice. Expanding \( q(\lambda\p + \mu\x) \) and using \( q(\p) = 0 \) makes \( \mu \) a factor, so the quadratic equation is linear once the known root is removed, and the displayed formula is that root written out. Every line through \( P_0 \) other than \( \ell \) itself meets \( \ell \) once, which is where the inverse comes from.
+Each point \( X \) of \( \ell \) is joined to \( P_0 \), and the line \( P_0X \) meets \( C \) in \( P_0 \) and in exactly one further point — "further" understood so that a tangent line counts \( P_0 \) twice. Expanding \( q(\lambda\elem{p} + \mu\elem{x}) \) and using \( q(\elem{p}) = 0 \) makes \( \mu \) a factor, so the quadratic equation is linear once the known root is removed, and the displayed formula is that root written out. Every line through \( P_0 \) other than \( \ell \) itself meets \( \ell \) once, which is where the inverse comes from.
 :::
 
 ::: {.proof}
-Write \( \ell = \nP(U) \) with \( \dim U = 2 \); since \( P_0 \notin \ell \), we have \( \p \notin U \), so \( \x \notin \Span(\p) \) for every \( \0 \ne \x \in U \).
+Write \( \ell = \nP(U) \) with \( \dim U = 2 \); since \( P_0 \notin \ell \), we have \( \elem{p} \notin U \), so \( \elem{x} \notin \Span(\elem{p}) \) for every \( \elem{0} \ne \elem{x} \in U \).
 
-*The formula is well defined.* Replacing \( \x \) by \( c\x \) with \( c \ne 0 \) multiplies \( -q(\x)\p + 2\beta(\p,\x)\x \) by \( c^2 \), so the point is unchanged. The vector is non-zero: if both \( q(\x) = 0 \) and \( \beta(\p,\x) = 0 \), then for all \( \lambda, \mu \),
+*The formula is well defined.* Replacing \( \elem{x} \) by \( c\elem{x} \) with \( c \ne 0 \) multiplies \( -q(\elem{x})\elem{p} + 2\beta(\elem{p},\elem{x})\elem{x} \) by \( c^2 \), so the point is unchanged. The vector is non-zero: if both \( q(\elem{x}) = 0 \) and \( \beta(\elem{p},\elem{x}) = 0 \), then for all \( \lambda, \mu \),
 \[
-q(\lambda\p + \mu\x) = \lambda^2q(\p) + 2\lambda\mu\,\beta(\p,\x) + \mu^2q(\x) = 0 ,
+q(\lambda\elem{p} + \mu\elem{x}) = \lambda^2q(\elem{p}) + 2\lambda\mu\,\beta(\elem{p},\elem{x}) + \mu^2q(\elem{x}) = 0 ,
 \]
-so \( q \) vanishes on the \( 2 \)-dimensional subspace \( \Span(\p,\x) \), contradicting @lem-quadric-containing-a-line since \( C \) is smooth. If instead \( \beta(\p,\x) \ne 0 \) the vector has a non-zero component along \( \x \) modulo \( \Span(\p) \); and if \( \beta(\p,\x) = 0 \) with \( q(\x) \ne 0 \), the vector is \( -q(\x)\p \ne \0 \).
+so \( q \) vanishes on the \( 2 \)-dimensional subspace \( \Span(\elem{p},\elem{x}) \), contradicting @lem-quadric-containing-a-line since \( C \) is smooth. If instead \( \beta(\elem{p},\elem{x}) \ne 0 \) the vector has a non-zero component along \( \elem{x} \) modulo \( \Span(\elem{p}) \); and if \( \beta(\elem{p},\elem{x}) = 0 \) with \( q(\elem{x}) \ne 0 \), the vector is \( -q(\elem{x})\elem{p} \ne \elem{0} \).
 
-*The value lies on \( C \).* Put \( \z = -q(\x)\p + 2\beta(\p,\x)\x \). Using \( q(\p) = 0 \) and bilinearity,
+*The value lies on \( C \).* Put \( \elem{z} = -q(\elem{x})\elem{p} + 2\beta(\elem{p},\elem{x})\elem{x} \). Using \( q(\elem{p}) = 0 \) and bilinearity,
 \[
 \begin{aligned}
-q(\z) &= q(\x)^2q(\p) - 2\cdot 2q(\x)\beta(\p,\x)\,\beta(\p,\x) + 4\beta(\p,\x)^2q(\x) \\
-&= 0 - 4q(\x)\beta(\p,\x)^2 + 4\beta(\p,\x)^2q(\x) = 0 .
+q(\elem{z}) &= q(\elem{x})^2q(\elem{p}) - 2\cdot 2q(\elem{x})\beta(\elem{p},\elem{x})\,\beta(\elem{p},\elem{x}) + 4\beta(\elem{p},\elem{x})^2q(\elem{x}) \\
+&= 0 - 4q(\elem{x})\beta(\elem{p},\elem{x})^2 + 4\beta(\elem{p},\elem{x})^2q(\elem{x}) = 0 .
 \end{aligned}
 \]
 
-*A fact used twice.* If \( [\y] \in C \) and \( [\y] \ne P_0 \), then \( \beta(\p,\y) \ne 0 \); otherwise \( q \) would vanish on \( \Span(\p,\y) \), a \( 2 \)-dimensional subspace since \( \p, \y \) represent distinct points, contradicting @lem-quadric-containing-a-line again.
+*A fact used twice.* If \( [\elem{y}] \in C \) and \( [\elem{y}] \ne P_0 \), then \( \beta(\elem{p},\elem{y}) \ne 0 \); otherwise \( q \) would vanish on \( \Span(\elem{p},\elem{y}) \), a \( 2 \)-dimensional subspace since \( \elem{p}, \elem{y} \) represent distinct points, contradicting @lem-quadric-containing-a-line again.
 
-*Surjectivity.* Let \( [\y] \in C \). Suppose first \( [\y] \ne P_0 \). The line \( P_0[\y] \) is distinct from \( \ell \), since \( P_0 \notin \ell \), so by @cor-two-lines-meet it meets \( \ell \) in a single point \( [\x] \), and \( \x = \lambda\p + \mu\y \) with \( \mu \ne 0 \) (else \( [\x] = P_0 \in \ell \)). Then \( q(\x) = 2\lambda\mu\,\beta(\p,\y) \) and \( \beta(\p,\x) = \mu\,\beta(\p,\y) \), so
+*Surjectivity.* Let \( [\elem{y}] \in C \). Suppose first \( [\elem{y}] \ne P_0 \). The line \( P_0[\elem{y}] \) is distinct from \( \ell \), since \( P_0 \notin \ell \), so by @cor-two-lines-meet it meets \( \ell \) in a single point \( [\elem{x}] \), and \( \elem{x} = \lambda\elem{p} + \mu\elem{y} \) with \( \mu \ne 0 \) (else \( [\elem{x}] = P_0 \in \ell \)). Then \( q(\elem{x}) = 2\lambda\mu\,\beta(\elem{p},\elem{y}) \) and \( \beta(\elem{p},\elem{x}) = \mu\,\beta(\elem{p},\elem{y}) \), so
 \[
 \begin{aligned}
--q(\x)\p + 2\beta(\p,\x)\x
-&= -2\lambda\mu\beta(\p,\y)\,\p + 2\mu\beta(\p,\y)(\lambda\p + \mu\y) \\
-&= 2\mu^2\beta(\p,\y)\,\y ,
+-q(\elem{x})\elem{p} + 2\beta(\elem{p},\elem{x})\elem{x}
+&= -2\lambda\mu\beta(\elem{p},\elem{y})\,\elem{p} + 2\mu\beta(\elem{p},\elem{y})(\lambda\elem{p} + \mu\elem{y}) \\
+&= 2\mu^2\beta(\elem{p},\elem{y})\,\elem{y} ,
 \end{aligned}
 \]
-which is a non-zero multiple of \( \y \) by the fact just proved. So \( \psi([\x]) = [\y] \). Now suppose \( [\y] = P_0 \). The set \( T = \{[\z] : \beta(\p,\z) = 0\} \) is a line, \( \beta \) being non-degenerate so that \( \beta(\p,\cdot) \) is a non-zero functional; it contains \( P_0 \), because \( \beta(\p,\p) = q(\p) = 0 \), hence \( T \ne \ell \), and \( T \) meets \( \ell \) in one point \( [\x] \). There \( \beta(\p,\x) = 0 \) and \( q(\x) \ne 0 \) by the non-vanishing argument above, so \( \psi([\x]) = [-q(\x)\p] = P_0 \).
+which is a non-zero multiple of \( \elem{y} \) by the fact just proved. So \( \psi([\elem{x}]) = [\elem{y}] \). Now suppose \( [\elem{y}] = P_0 \). The set \( T = \{[\elem{z}] : \beta(\elem{p},\elem{z}) = 0\} \) is a line, \( \beta \) being non-degenerate so that \( \beta(\elem{p},\cdot) \) is a non-zero functional; it contains \( P_0 \), because \( \beta(\elem{p},\elem{p}) = q(\elem{p}) = 0 \), hence \( T \ne \ell \), and \( T \) meets \( \ell \) in one point \( [\elem{x}] \). There \( \beta(\elem{p},\elem{x}) = 0 \) and \( q(\elem{x}) \ne 0 \) by the non-vanishing argument above, so \( \psi([\elem{x}]) = [-q(\elem{x})\elem{p}] = P_0 \).
 
-*Injectivity.* Suppose \( \psi([\x']) = \psi([\x'']) = [\y] \), with \( [\x'], [\x''] \in \ell \). For any \( \x \) the vector \( -q(\x)\p + 2\beta(\p,\x)\x \) lies in \( \Span(\p,\x) \), so \( [\y] \) lies on the line joining \( P_0 \) to \( [\x] \). If \( [\y] \ne P_0 \), then both \( [\x'] \) and \( [\x''] \) lie on the line joining \( P_0 \) to \( [\y] \), and both lie on \( \ell \); these two lines are distinct because \( P_0 \notin \ell \), so by @cor-two-lines-meet they meet in one point and \( [\x'] = [\x''] \). If \( [\y] = P_0 \), then \( 2\beta(\p,\x')\x' \in \Span(\p) \); since \( \x' \notin \Span(\p) \) and \( 2 \) is invertible, \( \beta(\p,\x') = 0 \), and likewise for \( \x'' \). So \( [\x'] \) and \( [\x''] \) both lie on \( T \cap \ell \), again a single point.
+*Injectivity.* Suppose \( \psi([\elem{x}']) = \psi([\elem{x}'']) = [\elem{y}] \), with \( [\elem{x}'], [\elem{x}''] \in \ell \). For any \( \elem{x} \) the vector \( -q(\elem{x})\elem{p} + 2\beta(\elem{p},\elem{x})\elem{x} \) lies in \( \Span(\elem{p},\elem{x}) \), so \( [\elem{y}] \) lies on the line joining \( P_0 \) to \( [\elem{x}] \). If \( [\elem{y}] \ne P_0 \), then both \( [\elem{x}'] \) and \( [\elem{x}''] \) lie on the line joining \( P_0 \) to \( [\elem{y}] \), and both lie on \( \ell \); these two lines are distinct because \( P_0 \notin \ell \), so by @cor-two-lines-meet they meet in one point and \( [\elem{x}'] = [\elem{x}''] \). If \( [\elem{y}] = P_0 \), then \( 2\beta(\elem{p},\elem{x}')\elem{x}' \in \Span(\elem{p}) \); since \( \elem{x}' \notin \Span(\elem{p}) \) and \( 2 \) is invertible, \( \beta(\elem{p},\elem{x}') = 0 \), and likewise for \( \elem{x}'' \). So \( [\elem{x}'] \) and \( [\elem{x}''] \) both lie on \( T \cap \ell \), again a single point.
 
 Finally \( \ell \) is a projective line, hence in bijection with \( \nP^1 \) by any choice of basis of \( U \). This proves the theorem.
 :::
@@ -260,9 +260,9 @@ Parametrize the rational points of the conic \( x_0^2 + x_1^2 = x_2^2 \) in \( \
 :::
 
 ::: {.solution}
-Here \( q(\x) = x_0^2 + x_1^2 - x_2^2 \), with \( \beta(\x,\y) = x_0y_0 + x_1y_1 - x_2y_2 \), and \( \A = \diag(1,1,-1) \) is invertible, so the conic is smooth. Also \( q(-1,0,1) = 1 - 1 = 0 \), so \( P_0 \in C \). Take \( \ell = \{x_0 = 0\} \), which misses \( P_0 \), and write its points as \( [0:u:v] \) with \( (u,v) \ne (0,0) \).
+Here \( q(\cvec{x}) = x_0^2 + x_1^2 - x_2^2 \), with \( \beta(\cvec{x},\cvec{y}) = x_0y_0 + x_1y_1 - x_2y_2 \), and \( \A = \diag(1,1,-1) \) is invertible, so the conic is smooth. Also \( q(-1,0,1) = 1 - 1 = 0 \), so \( P_0 \in C \). Take \( \ell = \{x_0 = 0\} \), which misses \( P_0 \), and write its points as \( [0:u:v] \) with \( (u,v) \ne (0,0) \).
 
-With \( \x = (0,u,v) \) we get \( q(\x) = u^2 - v^2 \) and \( \beta(\p,\x) = -v \), so
+With \( \cvec{x} = (0,u,v) \) we get \( q(\cvec{x}) = u^2 - v^2 \) and \( \beta(\cvec{p},\cvec{x}) = -v \), so
 \[
 \begin{aligned}
 \psi([0:u:v]) &= \bigl[-(u^2-v^2)(-1,0,1) + 2(-v)(0,u,v)\bigr] \\
@@ -292,19 +292,19 @@ A smooth conic carries an invertible symmetric matrix, and an invertible symmetr
 ::: {#def-pole-and-polar}
 [Polar Line, Tangent Line]
 
-Let \( C = Z(q) \) be a smooth conic in \( \nP(V) \), \( \dim V = 3 \), with symmetric bilinear form \( \beta \), and let \( P = [\x] \). The **polar** of \( P \) with respect to \( C \) is
+Let \( C = Z(q) \) be a smooth conic in \( \nP(V) \), \( \dim V = 3 \), with symmetric bilinear form \( \beta \), and let \( P = [\elem{x}] \). The **polar** of \( P \) with respect to \( C \) is
 \[
-P^{\beta} \coloneqq \{\, [\y] \in \nP(V) : \beta(\x,\y) = 0 \,\} ,
+P^{\beta} \coloneqq \{\, [\elem{y}] \in \nP(V) : \beta(\elem{x},\elem{y}) = 0 \,\} ,
 \]
 and \( P \) is the **pole** of that line. For \( P \in C \), the polar \( P^{\beta} \) is called the **tangent line** to \( C \) at \( P \).
 :::
 
-Because \( \beta \) is non-degenerate, \( \beta(\x,\cdot) \) is a non-zero functional (@prp-nondegenerate-iff-invertible (c)), so its kernel is \( 2 \)-dimensional and \( P^{\beta} \) really is a line; and replacing \( \x \) by \( c\x \) scales the functional, leaving the line alone. The next proposition says the word "tangent" is deserved.
+Because \( \beta \) is non-degenerate, \( \beta(\elem{x},\cdot) \) is a non-zero functional (@prp-nondegenerate-iff-invertible (c)), so its kernel is \( 2 \)-dimensional and \( P^{\beta} \) really is a line; and replacing \( \elem{x} \) by \( c\elem{x} \) scales the functional, leaving the line alone. The next proposition says the word "tangent" is deserved.
 
 ::: {#prp-polar-properties}
 [Reciprocity and Tangency]
 
-With the notation of @def-pole-and-polar, let \( P = [\x] \) and \( Q = [\y] \).
+With the notation of @def-pole-and-polar, let \( P = [\elem{x}] \) and \( Q = [\elem{y}] \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( Q \in P^{\beta} \) if and only if \( P \in Q^{\beta} \).
@@ -314,17 +314,17 @@ With the notation of @def-pole-and-polar, let \( P = [\x] \) and \( Q = [\y] \).
 :::
 
 ::: {.proof}
-(a) Both conditions say \( \beta(\x,\y) = 0 \), since \( \beta \) is symmetric.
+(a) Both conditions say \( \beta(\elem{x},\elem{y}) = 0 \), since \( \beta \) is symmetric.
 
-(b) \( P \in P^{\beta} \) says \( \beta(\x,\x) = 0 \), which is \( q(\x) = 0 \).
+(b) \( P \in P^{\beta} \) says \( \beta(\elem{x},\elem{x}) = 0 \), which is \( q(\elem{x}) = 0 \).
 
-(c) Write \( L = \nP(\Span(\x,\y)) \) with \( \y \notin \Span(\x) \). A point of \( L \) is \( [\lambda\x + \mu\y] \), and since \( q(\x) = 0 \),
+(c) Write \( L = \nP(\Span(\elem{x},\elem{y})) \) with \( \elem{y} \notin \Span(\elem{x}) \). A point of \( L \) is \( [\lambda\elem{x} + \mu\elem{y}] \), and since \( q(\elem{x}) = 0 \),
 \[
-q(\lambda\x + \mu\y) = \mu\bigl(2\lambda\,\beta(\x,\y) + \mu\,q(\y)\bigr) .
+q(\lambda\elem{x} + \mu\elem{y}) = \mu\bigl(2\lambda\,\beta(\elem{x},\elem{y}) + \mu\,q(\elem{y})\bigr) .
 \]
-*Case 1: \( L = P^{\beta} \),* that is, \( \beta(\x,\y) = 0 \). Then \( q(\lambda\x+\mu\y) = \mu^2 q(\y) \), and \( q(\y) \ne 0 \): otherwise \( q \) would vanish on \( \Span(\x,\y) \), contradicting @lem-quadric-containing-a-line. So the expression vanishes only when \( \mu = 0 \), giving the single point \( P \).
+*Case 1: \( L = P^{\beta} \),* that is, \( \beta(\elem{x},\elem{y}) = 0 \). Then \( q(\lambda\elem{x}+\mu\elem{y}) = \mu^2 q(\elem{y}) \), and \( q(\elem{y}) \ne 0 \): otherwise \( q \) would vanish on \( \Span(\elem{x},\elem{y}) \), contradicting @lem-quadric-containing-a-line. So the expression vanishes only when \( \mu = 0 \), giving the single point \( P \).
 
-*Case 2: \( L \ne P^{\beta} \),* so \( \beta(\x,\y) \ne 0 \). Then the factorization above vanishes when \( \mu = 0 \), giving \( P \), and when \( 2\lambda\beta(\x,\y) + \mu q(\y) = 0 \), which has the solution \( (\lambda, \mu) = (-q(\y),\, 2\beta(\x,\y)) \) with \( \mu \ne 0 \), giving a point of \( C \) different from \( P \). Every point of \( L \cap C \) is one of these two, since the two cases \( \mu = 0 \) and \( 2\lambda\beta(\x,\y) + \mu q(\y) = 0 \) exhaust the factorization and each determines \( [\lambda:\mu] \). This proves the proposition.
+*Case 2: \( L \ne P^{\beta} \),* so \( \beta(\elem{x},\elem{y}) \ne 0 \). Then the factorization above vanishes when \( \mu = 0 \), giving \( P \), and when \( 2\lambda\beta(\elem{x},\elem{y}) + \mu q(\elem{y}) = 0 \), which has the solution \( (\lambda, \mu) = (-q(\elem{y}),\, 2\beta(\elem{x},\elem{y})) \) with \( \mu \ne 0 \), giving a point of \( C \) different from \( P \). Every point of \( L \cap C \) is one of these two, since the two cases \( \mu = 0 \) and \( 2\lambda\beta(\elem{x},\elem{y}) + \mu q(\elem{y}) = 0 \) exhaust the factorization and each determines \( [\lambda:\mu] \). This proves the proposition.
 :::
 
 ::: {#cor-dual-conic}
@@ -334,54 +334,54 @@ Let \( C \) be a smooth conic in \( \nP(V) \) with matrix \( \A \) in some basis
 :::
 
 ::: {.proof}
-The tangent at \( [\x] \in C \) is the zero set of the functional \( \y \mapsto \beta(\x,\y) = \x\tp\A\y \), whose coordinate vector in the dual basis (@thm-dual-basis) is \( \A\x \). As \( [\x] \) runs over \( C \), the corresponding point of \( \nP(V^{*}) \) is \( [\A\x] \) with \( \x\tp\A\x = 0 \). Since \( \A \) is invertible, putting \( \z = \A\x \) gives \( \x = \A^{-1}\z \) and
+The tangent at \( [\elem{x}] \in C \) is the zero set of the functional \( \elem{y} \mapsto \beta(\elem{x},\elem{y}) = \cvec{x}\tp\A\cvec{y} \), whose coordinate vector in the dual basis (@thm-dual-basis) is \( \A\cvec{x} \). As \( [\cvec{x}] \) runs over \( C \), the corresponding point of \( \nP(V^{*}) \) is \( [\A\cvec{x}] \) with \( \cvec{x}\tp\A\cvec{x} = 0 \). Since \( \A \) is invertible, putting \( \cvec{z} = \A\cvec{x} \) gives \( \cvec{x} = \A^{-1}\cvec{z} \) and
 \[
-0 = \x\tp\A\x = \z\tp(\A^{-1})\tp\A\A^{-1}\z = \z\tp\A^{-1}\z ,
+0 = \cvec{x}\tp\A\cvec{x} = \cvec{z}\tp(\A^{-1})\tp\A\A^{-1}\cvec{z} = \cvec{z}\tp\A^{-1}\cvec{z} ,
 \]
-using \( (\A^{-1})\tp = (\A\tp)^{-1} = \A^{-1} \). Conversely every non-zero \( \z \) with \( \z\tp\A^{-1}\z = 0 \) arises this way, from \( \x = \A^{-1}\z \), which satisfies \( \x\tp\A\x = \z\tp\A^{-1}\z = 0 \). The matrix \( \A^{-1} \) is symmetric and invertible, so the set is a smooth conic. This proves the corollary.
+using \( (\A^{-1})\tp = (\A\tp)^{-1} = \A^{-1} \). Conversely every non-zero \( \cvec{z} \) with \( \cvec{z}\tp\A^{-1}\cvec{z} = 0 \) arises this way, from \( \cvec{x} = \A^{-1}\cvec{z} \), which satisfies \( \cvec{x}\tp\A\cvec{x} = \cvec{z}\tp\A^{-1}\cvec{z} = 0 \). The matrix \( \A^{-1} \) is symmetric and invertible, so the set is a smooth conic. This proves the corollary.
 :::
 
 ## Lines in space: Plücker coordinates
 
 The definition, the proposition, the theorem and the warning that follow work over **any** field; no characteristic hypothesis is needed, and none is used. Only the paragraph closing the subsection returns to quadrics, and it re-imposes \( \operatorname{char} F \ne 2 \) where it does.
 
-Chapter 15 built the exterior powers and hinted that the \( k \times k \) minors of an \( n \times k \) matrix turn a \( k \)-dimensional subspace into a single point. Here it is. A line of \( \nP^3 = \nP(F^4) \) is \( \nP(W) \) with \( \dim W = 2 \); a basis \( (\u,\w) \) of \( W \) has a wedge \( \u\wedge\w \in \Lambda^2F^4 \), which is non-zero by @thm-wedge-nonzero-iff-independent; and \( \dim\Lambda^2F^4 = \binom42 = 6 \) by @thm-exterior-power-basis. So a line in space becomes a point of \( \nP^5 \). The only questions are whether the point depends on the basis, whether different lines give different points, and which points of \( \nP^5 \) occur.
+Chapter 15 built the exterior powers and hinted that the \( k \times k \) minors of an \( n \times k \) matrix turn a \( k \)-dimensional subspace into a single point. Here it is. A line of \( \nP^3 = \nP(F^4) \) is \( \nP(W) \) with \( \dim W = 2 \); a basis \( (\cvec{u},\cvec{w}) \) of \( W \) has a wedge \( \cvec{u}\wedge\cvec{w} \in \Lambda^2F^4 \), which is non-zero by @thm-wedge-nonzero-iff-independent; and \( \dim\Lambda^2F^4 = \binom42 = 6 \) by @thm-exterior-power-basis. So a line in space becomes a point of \( \nP^5 \). The only questions are whether the point depends on the basis, whether different lines give different points, and which points of \( \nP^5 \) occur.
 
-**Index convention.** In this part we number the standard basis of \( F^4 \) as \( \e_0, \e_1, \e_2, \e_3 \), matching the homogeneous coordinates \( [x_0 : x_1 : x_2 : x_3] \) on \( \nP^3 \), and we write \( \e_{ij} = \e_i\wedge\e_j \) for \( i < j \) and \( \e_{0123} = \e_0\wedge\e_1\wedge\e_2\wedge\e_3 \).
+**Index convention.** In this part we number the standard basis of \( F^4 \) as \( \cvec{e}_0, \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \), matching the homogeneous coordinates \( [x_0 : x_1 : x_2 : x_3] \) on \( \nP^3 \), and we write \( \cvec{e}_{ij} = \cvec{e}_i\wedge\cvec{e}_j \) for \( i < j \) and \( \cvec{e}_{0123} = \cvec{e}_0\wedge\cvec{e}_1\wedge\cvec{e}_2\wedge\cvec{e}_3 \).
 
 ::: {#def-plucker-coordinates}
 [Plücker Coordinates of a Line]
 
-Let \( L = \nP(W) \) be a line of \( \nP^3 \) and let \( (\u, \w) \) be a basis of \( W \). The **Plücker coordinates** of \( L \) relative to that basis are the six scalars
+Let \( L = \nP(W) \) be a line of \( \nP^3 \) and let \( (\cvec{u}, \cvec{w}) \) be a basis of \( W \). The **Plücker coordinates** of \( L \) relative to that basis are the six scalars
 \[
 p_{ij} \coloneqq u_iw_j - u_jw_i , \qquad 0 \le i < j \le 3 ,
 \]
-that is, the \( 2 \times 2 \) minors of the \( 4\times 2 \) matrix with columns \( \u \) and \( \w \). By @thm-wedge-coordinates-are-minors they are the coordinates of the wedge:
+that is, the \( 2 \times 2 \) minors of the \( 4\times 2 \) matrix with columns \( \cvec{u} \) and \( \cvec{w} \). By @thm-wedge-coordinates-are-minors they are the coordinates of the wedge:
 \[
-\u\wedge\w = \sum_{i<j} p_{ij}\,\e_{ij} .
+\cvec{u}\wedge\cvec{w} = \sum_{i<j} p_{ij}\,\cvec{e}_{ij} .
 \]
-The point \( [\u\wedge\w] \in \nP(\Lambda^2F^4) = \nP^5 \) is the **Plücker point** of \( L \), written \( [L] \).
+The point \( [\cvec{u}\wedge\cvec{w}] \in \nP(\Lambda^2F^4) = \nP^5 \) is the **Plücker point** of \( L \), written \( [L] \).
 :::
 
 ::: {#prp-plucker-well-defined}
 [The Plücker Point Determines the Line]
 
-Let \( L = \nP(W) \) be a line of \( \nP^3 \) and let \( (\u,\w) \) be a basis of \( W \).
+Let \( L = \nP(W) \) be a line of \( \nP^3 \) and let \( (\cvec{u},\cvec{w}) \) be a basis of \( W \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. \( \u\wedge\w \ne \0 \), and \( [\u\wedge\w] \) does not depend on the choice of basis \( (\u,\w) \) of \( W \), so \( [L] \) is well defined.
-2. \( W = \{\, \v \in F^4 : \v\wedge\u\wedge\w = \0 \,\} \). Consequently \( L \mapsto [L] \) is injective on lines.
+1. \( \cvec{u}\wedge\cvec{w} \ne \cvec{0} \), and \( [\cvec{u}\wedge\cvec{w}] \) does not depend on the choice of basis \( (\cvec{u},\cvec{w}) \) of \( W \), so \( [L] \) is well defined.
+2. \( W = \{\, \cvec{v} \in F^4 : \cvec{v}\wedge\cvec{u}\wedge\cvec{w} = \cvec{0} \,\} \). Consequently \( L \mapsto [L] \) is injective on lines.
 :::
 :::
 
 ::: {.proof}
-(a) A basis is independent, so @thm-wedge-nonzero-iff-independent gives \( \u\wedge\w \ne \0 \). Any other basis is \( \u' = a\u + c\w \), \( \w' = b\u + d\w \) for a change-of-basis matrix with columns \( (a,c) \) and \( (b,d) \), which is invertible, so \( ad - bc \ne 0 \). Expanding,
+(a) A basis is independent, so @thm-wedge-nonzero-iff-independent gives \( \cvec{u}\wedge\cvec{w} \ne \cvec{0} \). Any other basis is \( \cvec{u}' = a\cvec{u} + c\cvec{w} \), \( \cvec{w}' = b\cvec{u} + d\cvec{w} \) for a change-of-basis matrix with columns \( (a,c) \) and \( (b,d) \), which is invertible, so \( ad - bc \ne 0 \). Expanding,
 \[
-\u'\wedge\w' = ad\,\u\wedge\w + cb\,\w\wedge\u = (ad-bc)\,\u\wedge\w ,
+\cvec{u}'\wedge\cvec{w}' = ad\,\cvec{u}\wedge\cvec{w} + cb\,\cvec{w}\wedge\cvec{u} = (ad-bc)\,\cvec{u}\wedge\cvec{w} ,
 \]
-the terms \( \u\wedge\u \) and \( \w\wedge\w \) vanishing. A non-zero scalar multiple represents the same point of \( \nP^5 \).
+the terms \( \cvec{u}\wedge\cvec{u} \) and \( \cvec{w}\wedge\cvec{w} \) vanishing. A non-zero scalar multiple represents the same point of \( \nP^5 \).
 
-(b) By @thm-wedge-nonzero-iff-independent, \( \v\wedge\u\wedge\w = \0 \) exactly when \( (\v,\u,\w) \) is dependent, and since \( (\u,\w) \) is independent this happens exactly when \( \v \in \Span(\u,\w) = W \). So \( W \), hence \( L \), is recovered from any representative of \( [L] \); and if \( [L] = [L'] \) their representatives differ by a scalar, which does not change the set in the display, so \( W = W' \) and \( L = L' \). This proves the proposition.
+(b) By @thm-wedge-nonzero-iff-independent, \( \cvec{v}\wedge\cvec{u}\wedge\cvec{w} = \cvec{0} \) exactly when \( (\cvec{v},\cvec{u},\cvec{w}) \) is dependent, and since \( (\cvec{u},\cvec{w}) \) is independent this happens exactly when \( \cvec{v} \in \Span(\cvec{u},\cvec{w}) = W \). So \( W \), hence \( L \), is recovered from any representative of \( [L] \); and if \( [L] = [L'] \) their representatives differ by a scalar, which does not change the set in the display, so \( W = W' \) and \( L = L' \). This proves the proposition.
 :::
 
 Which points of \( \nP^5 \) are Plücker points? Exactly one equation decides it.
@@ -389,7 +389,7 @@ Which points of \( \nP^5 \) are Plücker points? Exactly one equation decides it
 ::: {#thm-plucker-relation}
 [The Plücker Relation and the Klein Quadric]
 
-Let \( F \) be any field and let \( \0 \ne \omega = \sum_{i<j} p_{ij}\e_{ij} \in \Lambda^2F^4 \). Then \( \omega = \u\wedge\w \) for some \( \u,\w \in F^4 \) if and only if
+Let \( F \) be any field and let \( \cvec{0} \ne \omega = \sum_{i<j} p_{ij}\cvec{e}_{ij} \in \Lambda^2F^4 \). Then \( \omega = \cvec{u}\wedge\cvec{w} \) for some \( \cvec{u},\cvec{w} \in F^4 \) if and only if
 \[
 p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} = 0 .
 \]{#eq-plucker-relation}
@@ -401,7 +401,7 @@ the **Klein quadric**.
 :::
 
 ::: {.idea}
-\( (\imp) \) is an identity: substitute \( p_{ij} = u_iw_j - u_jw_i \) and watch twelve terms cancel in six pairs. \( (\impby) \) needs a way to produce the two vectors, and the right one is to look for them in a kernel. The map \( \v \mapsto \v\wedge\omega \) has a matrix, and pairing it against a second vector turns it into a bilinear form \( B(\v,\v')\,\e_{0123} = \v\wedge\v'\wedge\omega \) — which is alternating, because \( \v\wedge\v = \0 \). Two facts about alternating matrices then finish it: the determinant of a \( 4\times4 \) one is the square of its Pfaffian, which here is the left-hand side of @eq-plucker-relation, and the rank of an alternating matrix is even. A vanishing Pfaffian therefore drops the rank from \( 4 \) to \( 2 \), leaving a kernel of dimension \( 2 \), and the two vectors are there.
+\( (\imp) \) is an identity: substitute \( p_{ij} = u_iw_j - u_jw_i \) and watch twelve terms cancel in six pairs. \( (\impby) \) needs a way to produce the two vectors, and the right one is to look for them in a kernel. The map \( \cvec{v} \mapsto \cvec{v}\wedge\omega \) has a matrix, and pairing it against a second vector turns it into a bilinear form \( B(\cvec{v},\cvec{v}')\,\cvec{e}_{0123} = \cvec{v}\wedge\cvec{v}'\wedge\omega \) — which is alternating, because \( \cvec{v}\wedge\cvec{v} = \cvec{0} \). Two facts about alternating matrices then finish it: the determinant of a \( 4\times4 \) one is the square of its Pfaffian, which here is the left-hand side of @eq-plucker-relation, and the rank of an alternating matrix is even. A vanishing Pfaffian therefore drops the rank from \( 4 \) to \( 2 \), leaving a kernel of dimension \( 2 \), and the two vectors are there.
 :::
 
 ::: {.proof}
@@ -413,13 +413,13 @@ p_{02}p_{13} &= u_0u_1w_2w_3 - u_0u_3w_1w_2 - u_1u_2w_0w_3 + u_2u_3w_0w_1 , \\
 p_{03}p_{12} &= u_0u_1w_2w_3 - u_0u_2w_1w_3 - u_1u_3w_0w_2 + u_2u_3w_0w_1 .
 \end{aligned}
 \]
-Each of the six monomials appears in exactly two of the three lines, and forming \( p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} \) cancels both copies every time. Monomial by monomial: \( u_0u_2w_1w_3 \) carries \( +1 \) in the first line and \( -1 \) in the third, contributing \( (+1) - 0 + (-1) = 0 \); \( u_0u_3w_1w_2 \) carries \( -1 \) in the first and \( -1 \) in the second, contributing \( (-1) - (-1) + 0 = 0 \); \( u_1u_2w_0w_3 \) likewise \( (-1) - (-1) + 0 = 0 \); \( u_1u_3w_0w_2 \) gives \( (+1) - 0 + (-1) = 0 \); \( u_0u_1w_2w_3 \) gives \( 0 - 1 + 1 = 0 \); and \( u_2u_3w_0w_1 \) gives \( 0 - 1 + 1 = 0 \). The total is \( 0 \). This direction used nothing about \( F \) and did not need \( \u\wedge\w \ne \0 \).
+Each of the six monomials appears in exactly two of the three lines, and forming \( p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} \) cancels both copies every time. Monomial by monomial: \( u_0u_2w_1w_3 \) carries \( +1 \) in the first line and \( -1 \) in the third, contributing \( (+1) - 0 + (-1) = 0 \); \( u_0u_3w_1w_2 \) carries \( -1 \) in the first and \( -1 \) in the second, contributing \( (-1) - (-1) + 0 = 0 \); \( u_1u_2w_0w_3 \) likewise \( (-1) - (-1) + 0 = 0 \); \( u_1u_3w_0w_2 \) gives \( (+1) - 0 + (-1) = 0 \); \( u_0u_1w_2w_3 \) gives \( 0 - 1 + 1 = 0 \); and \( u_2u_3w_0w_1 \) gives \( 0 - 1 + 1 = 0 \). The total is \( 0 \). This direction used nothing about \( F \) and did not need \( \cvec{u}\wedge\cvec{w} \ne \cvec{0} \).
 
-\( (\impby) \) Suppose \( \omega \ne \0 \) satisfies @eq-plucker-relation. Since \( \dim\Lambda^4F^4 = 1 \) with basis \( \e_{0123} \) (@cor-top-exterior-power-is-a-line), there is a unique scalar \( B(\v,\v') \) with
+\( (\impby) \) Suppose \( \omega \ne \cvec{0} \) satisfies @eq-plucker-relation. Since \( \dim\Lambda^4F^4 = 1 \) with basis \( \cvec{e}_{0123} \) (@cor-top-exterior-power-is-a-line), there is a unique scalar \( B(\cvec{v},\cvec{v}') \) with
 \[
-\v\wedge\v'\wedge\omega = B(\v,\v')\,\e_{0123} ,
+\cvec{v}\wedge\cvec{v}'\wedge\omega = B(\cvec{v},\cvec{v}')\,\cvec{e}_{0123} ,
 \]
-where, expanding \( \omega \) in the basis, \( \v\wedge\v'\wedge\omega = \sum_{i<j} p_{ij}\,\v\wedge\v'\wedge\e_i\wedge\e_j \) is a combination of wedges of **four** vectors. So \( B \) is bilinear, the wedge being linear in each slot, and alternating: \( B(\v,\v)\e_{0123} = \v\wedge\v\wedge\omega = \0 \). Let \( \G \) be its matrix in the basis \( (\e_0,\e_1,\e_2,\e_3) \); by @prp-alternating-form-matrix (b), \( \G \) is an alternating matrix. Each entry is read off \( \e_a\wedge\e_b\wedge\e_i\wedge\e_j \), which is \( \pm\e_{0123} \) when \( \{a,b,i,j\} = \{0,1,2,3\} \) and \( \0 \) otherwise: for instance \( B(\e_0,\e_1) = p_{23} \) because only the term \( \e_0\wedge\e_1\wedge\e_2\wedge\e_3 = \e_{0123} \) survives, and \( B(\e_0,\e_2) = -p_{13} \) because \( \e_0\wedge\e_2\wedge\e_1\wedge\e_3 = -\e_{0123} \) by @lem-alternating-map-properties (a). In full,
+where, expanding \( \omega \) in the basis, \( \cvec{v}\wedge\cvec{v}'\wedge\omega = \sum_{i<j} p_{ij}\,\cvec{v}\wedge\cvec{v}'\wedge\cvec{e}_i\wedge\cvec{e}_j \) is a combination of wedges of **four** vectors. So \( B \) is bilinear, the wedge being linear in each slot, and alternating: \( B(\cvec{v},\cvec{v})\cvec{e}_{0123} = \cvec{v}\wedge\cvec{v}\wedge\omega = \cvec{0} \). Let \( \G \) be its matrix in the basis \( (\cvec{e}_0,\cvec{e}_1,\cvec{e}_2,\cvec{e}_3) \); by @prp-alternating-form-matrix (b), \( \G \) is an alternating matrix. Each entry is read off \( \cvec{e}_a\wedge\cvec{e}_b\wedge\cvec{e}_i\wedge\cvec{e}_j \), which is \( \pm\cvec{e}_{0123} \) when \( \{a,b,i,j\} = \{0,1,2,3\} \) and \( \cvec{0} \) otherwise: for instance \( B(\cvec{e}_0,\cvec{e}_1) = p_{23} \) because only the term \( \cvec{e}_0\wedge\cvec{e}_1\wedge\cvec{e}_2\wedge\cvec{e}_3 = \cvec{e}_{0123} \) survives, and \( B(\cvec{e}_0,\cvec{e}_2) = -p_{13} \) because \( \cvec{e}_0\wedge\cvec{e}_2\wedge\cvec{e}_1\wedge\cvec{e}_3 = -\cvec{e}_{0123} \) by @lem-alternating-map-properties (a). In full,
 \[
 \G = \begin{pmatrix}
 0 & p_{23} & -p_{13} & p_{12} \\
@@ -434,31 +434,31 @@ By @exm-pfaffian-small, a \( 4\times 4 \) alternating matrix with entries \( a, 
 \]
 by @eq-plucker-relation. So \( \rank\G \le 3 \), and \( \rank\G \) is **even** by @cor-alternating-even-rank (a), hence \( \rank\G \le 2 \).
 
-Next, \( \operatorname{rad}(B) = \{\v : \v\wedge\omega = \0\} \). Indeed if \( \v\wedge\omega = \0 \) then \( B(\v,\v') = 0 \) for every \( \v' \). Conversely suppose \( \eta = \v\wedge\omega \ne \0 \) and write \( \eta = \sum_S c_S\e_S \) over the four \( 3 \)-element subsets \( S \subseteq \{0,1,2,3\} \), with some \( c_S \ne 0 \); let \( k \) be the index not in \( S \). Then \( \e_k\wedge\eta = \pm c_S\,\e_{0123} \ne \0 \), every other term having a repeated factor. Exchanging the first two arguments of a wedge of four vectors changes its sign (@lem-alternating-map-properties (a)), so \( \v\wedge\e_k\wedge\omega = -\,\e_k\wedge\v\wedge\omega = -\,\e_k\wedge\eta \ne \0 \), and therefore \( B(\v,\e_k) \ne 0 \). (The two one-sided radicals agree because \( B \) is alternating, hence skew-symmetric by @thm-alternating-vs-skew (a).)
+Next, \( \operatorname{rad}(B) = \{\cvec{v} : \cvec{v}\wedge\omega = \cvec{0}\} \). Indeed if \( \cvec{v}\wedge\omega = \cvec{0} \) then \( B(\cvec{v},\cvec{v}') = 0 \) for every \( \cvec{v}' \). Conversely suppose \( \eta = \cvec{v}\wedge\omega \ne \cvec{0} \) and write \( \eta = \sum_S c_S\cvec{e}_S \) over the four \( 3 \)-element subsets \( S \subseteq \{0,1,2,3\} \), with some \( c_S \ne 0 \); let \( k \) be the index not in \( S \). Then \( \cvec{e}_k\wedge\eta = \pm c_S\,\cvec{e}_{0123} \ne \cvec{0} \), every other term having a repeated factor. Exchanging the first two arguments of a wedge of four vectors changes its sign (@lem-alternating-map-properties (a)), so \( \cvec{v}\wedge\cvec{e}_k\wedge\omega = -\,\cvec{e}_k\wedge\cvec{v}\wedge\omega = -\,\cvec{e}_k\wedge\eta \ne \cvec{0} \), and therefore \( B(\cvec{v},\cvec{e}_k) \ne 0 \). (The two one-sided radicals agree because \( B \) is alternating, hence skew-symmetric by @thm-alternating-vs-skew (a).)
 
-By @prp-nondegenerate-iff-invertible (b), \( \dim\operatorname{rad}(B) = 4 - \rank\G \ge 2 \). Choose independent \( \u, \w \) with \( \u\wedge\omega = \w\wedge\omega = \0 \) and extend to a basis \( (\u,\w,\x,\y) \) of \( F^4 \) (@thm-basis-extension). By @thm-exterior-power-basis the six wedges of pairs from this basis form a basis of \( \Lambda^2F^4 \), so
+By @prp-nondegenerate-iff-invertible (b), \( \dim\operatorname{rad}(B) = 4 - \rank\G \ge 2 \). Choose independent \( \cvec{u}, \cvec{w} \) with \( \cvec{u}\wedge\omega = \cvec{w}\wedge\omega = \cvec{0} \) and extend to a basis \( (\cvec{u},\cvec{w},\cvec{x},\cvec{y}) \) of \( F^4 \) (@thm-basis-extension). By @thm-exterior-power-basis the six wedges of pairs from this basis form a basis of \( \Lambda^2F^4 \), so
 \[
-\omega = c_1\,\u\wedge\w + c_2\,\u\wedge\x + c_3\,\u\wedge\y + c_4\,\w\wedge\x + c_5\,\w\wedge\y + c_6\,\x\wedge\y .
+\omega = c_1\,\cvec{u}\wedge\cvec{w} + c_2\,\cvec{u}\wedge\cvec{x} + c_3\,\cvec{u}\wedge\cvec{y} + c_4\,\cvec{w}\wedge\cvec{x} + c_5\,\cvec{w}\wedge\cvec{y} + c_6\,\cvec{x}\wedge\cvec{y} .
 \]
-Wedging with \( \u \) kills the three terms containing \( \u \) and leaves
+Wedging with \( \cvec{u} \) kills the three terms containing \( \cvec{u} \) and leaves
 \[
-\0 = \u\wedge\omega = c_4\,\u\wedge\w\wedge\x + c_5\,\u\wedge\w\wedge\y + c_6\,\u\wedge\x\wedge\y ,
+\cvec{0} = \cvec{u}\wedge\omega = c_4\,\cvec{u}\wedge\cvec{w}\wedge\cvec{x} + c_5\,\cvec{u}\wedge\cvec{w}\wedge\cvec{y} + c_6\,\cvec{u}\wedge\cvec{x}\wedge\cvec{y} ,
 \]
-three distinct members of the basis of \( \Lambda^3F^4 \) given by @thm-exterior-power-basis, hence independent; so \( c_4 = c_5 = c_6 = 0 \). Wedging what remains with \( \w \),
+three distinct members of the basis of \( \Lambda^3F^4 \) given by @thm-exterior-power-basis, hence independent; so \( c_4 = c_5 = c_6 = 0 \). Wedging what remains with \( \cvec{w} \),
 \[
-\0 = \w\wedge\omega = -c_2\,\u\wedge\w\wedge\x - c_3\,\u\wedge\w\wedge\y ,
+\cvec{0} = \cvec{w}\wedge\omega = -c_2\,\cvec{u}\wedge\cvec{w}\wedge\cvec{x} - c_3\,\cvec{u}\wedge\cvec{w}\wedge\cvec{y} ,
 \]
-so \( c_2 = c_3 = 0 \). Hence \( \omega = c_1\,\u\wedge\w \) with \( c_1 \ne 0 \), and \( \omega = (c_1\u)\wedge\w \) is a wedge.
+so \( c_2 = c_3 = 0 \). Hence \( \omega = c_1\,\cvec{u}\wedge\cvec{w} \) with \( c_1 \ne 0 \), and \( \omega = (c_1\cvec{u})\wedge\cvec{w} \) is a wedge.
 
-*The bijection.* If \( L \) is a line then \( [L] = [\u\wedge\w] \) satisfies @eq-plucker-relation by \( (\imp) \), and the relation is a homogeneous condition of degree \( 2 \), so it depends only on the point of \( \nP^5 \). Injectivity is @prp-plucker-well-defined (b). For surjectivity, let \( [\omega] \in \cK \). By \( (\impby) \), \( \omega = \u\wedge\w \), and \( \omega \ne \0 \) forces \( (\u,\w) \) independent by @thm-wedge-nonzero-iff-independent, so \( W = \Span(\u,\w) \) is \( 2 \)-dimensional and \( L = \nP(W) \) is a line with \( [L] = [\omega] \). This proves the theorem.
+*The bijection.* If \( L \) is a line then \( [L] = [\cvec{u}\wedge\cvec{w}] \) satisfies @eq-plucker-relation by \( (\imp) \), and the relation is a homogeneous condition of degree \( 2 \), so it depends only on the point of \( \nP^5 \). Injectivity is @prp-plucker-well-defined (b). For surjectivity, let \( [\omega] \in \cK \). By \( (\impby) \), \( \omega = \cvec{u}\wedge\cvec{w} \), and \( \omega \ne \cvec{0} \) forces \( (\cvec{u},\cvec{w}) \) independent by @thm-wedge-nonzero-iff-independent, so \( W = \Span(\cvec{u},\cvec{w}) \) is \( 2 \)-dimensional and \( L = \nP(W) \) is a line with \( [L] = [\omega] \). This proves the theorem.
 :::
 
 ::: {.remark}
-Chapter 15 reaches the same equation by a different route, in @exr-grassmann-and-clifford-c1: there \( \omega\wedge\omega = 2\bigl(p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12}\bigr)\e_{0123} \), so in characteristic \( \ne 2 \) a decomposable \( \omega \), for which \( \omega\wedge\omega = \0 \), forces the bracket to vanish. That route is credited here, not used. The proof above stands on results proved in the text, and it needs no assumption on the characteristic, which the \( \omega\wedge\omega \) route does; @exr-conics-and-plucker-c2 develops the \( \omega\wedge\omega \) identity for its own sake.
+Chapter 15 reaches the same equation by a different route, in @exr-grassmann-and-clifford-c1: there \( \omega\wedge\omega = 2\bigl(p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12}\bigr)\cvec{e}_{0123} \), so in characteristic \( \ne 2 \) a decomposable \( \omega \), for which \( \omega\wedge\omega = \cvec{0} \), forces the bracket to vanish. That route is credited here, not used. The proof above stands on results proved in the text, and it needs no assumption on the characteristic, which the \( \omega\wedge\omega \) route does; @exr-conics-and-plucker-c2 develops the \( \omega\wedge\omega \) identity for its own sake.
 :::
 
 ::: {.warning}
-**Not every point of \( \nP^5 \) is a line.** The element \( \omega = \e_{01} + \e_{23} \) has \( p_{01} = p_{23} = 1 \) and all other coordinates \( 0 \), so the left-hand side of @eq-plucker-relation equals \( 1 \), and \( 1 \ne 0 \) in every field. It is therefore not a wedge, and \( [\omega] \notin \cK \). Six numbers are two too many to describe a line freely; the relation removes one dimension and the projective scaling another.
+**Not every point of \( \nP^5 \) is a line.** The element \( \omega = \cvec{e}_{01} + \cvec{e}_{23} \) has \( p_{01} = p_{23} = 1 \) and all other coordinates \( 0 \), so the left-hand side of @eq-plucker-relation equals \( 1 \), and \( 1 \ne 0 \) in every field. It is therefore not a wedge, and \( [\omega] \notin \cK \). Six numbers are two too many to describe a line freely; the relation removes one dimension and the projective scaling another.
 :::
 
 When \( \operatorname{char} F \ne 2 \), the left-hand side of @eq-plucker-relation is a quadratic form on the \( 6 \)-dimensional space \( \Lambda^2F^4 \), so \( \cK \) is a projective quadric in \( \nP^5 \) in the exact sense of @def-projective-quadric. That is the sentence the section was built to reach: the set of all lines in three-dimensional space is itself a quadric, and everything proved about quadrics in the first half applies to it. Which quadric it is, @exr-conics-and-plucker-c2 works out: it computes the Gram matrix and finds the quadric smooth, with inertia \( (3,3,0) \) over \( \nR \). That computation is left to the exercise, and nothing here rests on it.
@@ -470,14 +470,14 @@ Find the Plücker coordinates of the line \( L \) of \( \nP^3(\nQ) \) through \(
 :::
 
 ::: {.solution}
-With \( \u = (1,0,1,0) \) and \( \w = (0,1,0,2) \), the six minors are
+With \( \cvec{u} = (1,0,1,0) \) and \( \cvec{w} = (0,1,0,2) \), the six minors are
 \[
 \begin{aligned}
 p_{01} &= 1, & p_{02} &= 0, & p_{03} &= 2, \\
 p_{12} &= -1, & p_{13} &= 0, & p_{23} &= 2,
 \end{aligned}
 \]
-so \( \u\wedge\w = \e_{01} + 2\e_{03} - \e_{12} + 2\e_{23} \). The relation holds:
+so \( \cvec{u}\wedge\cvec{w} = \cvec{e}_{01} + 2\cvec{e}_{03} - \cvec{e}_{12} + 2\cvec{e}_{23} \). The relation holds:
 \[
 p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} = 1\cdot 2 - 0\cdot 0 + 2\cdot(-1) = 0 .
 \]
@@ -501,9 +501,9 @@ The chapter began by removing the origin and ended by adding points at infinity,
 
 **Adding points removes cases.** The affine formula for the dimension of a join needed two cases; its projective counterpart needs none. Two lines in a projective plane always meet. A quadratic form in three variables has one classification list, not a longer one split by whether a center exists. The extra points cost nothing, since \( \nP(V) \) is built from the same vector space.
 
-**Choose the representative.** A point of \( \nP(V) \) is a line of vectors, and nearly every projective proof in this chapter began by picking one vector per point so that the hypothesis became an equation: \( \a' = \a + \o \) in Desargues, \( \u + t\o \) in Pappus, the normalized second intersection point in the conic parametrization. The choice is where the content is, and it is worth stating out loud each time which scalings are still free afterwards.
+**Choose the representative.** A point of \( \nP(V) \) is a line of vectors, and nearly every projective proof in this chapter began by picking one vector per point so that the hypothesis became an equation: \( \elem{a}' = \elem{a} + \elem{o} \) in Desargues, \( \elem{u} + t\elem{o} \) in Pappus, the normalized second intersection point in the conic parametrization. The choice is where the content is, and it is worth stating out loud each time which scalings are still free afterwards.
 
-**Homogeneous means algebraic.** A condition that survives scaling is a condition on \( \nP(V) \): \( q(\x) = 0 \), the Plücker relation, membership of a subspace. That is why each of the objects in this chapter turned out to be the solution set of homogeneous polynomial equations — and the last of them, the Klein quadric, made the lines of \( \nP^3 \) into points of a quadric in \( \nP^5 \), so that a question about lines becomes a question about a symmetric matrix. Chapter 14's classification of forms and Chapter 15's exterior powers were the two tools that made it possible, and neither was built with geometry in mind.
+**Homogeneous means algebraic.** A condition that survives scaling is a condition on \( \nP(V) \): \( q(\elem{x}) = 0 \), the Plücker relation, membership of a subspace. That is why each of the objects in this chapter turned out to be the solution set of homogeneous polynomial equations — and the last of them, the Klein quadric, made the lines of \( \nP^3 \) into points of a quadric in \( \nP^5 \), so that a question about lines becomes a question about a symmetric matrix. Chapter 14's classification of forms and Chapter 15's exterior powers were the two tools that made it possible, and neither was built with geometry in mind.
 
 What the chapter did **not** do is also worth recording. It developed no analysis of its own: no limits and no continuity arguments. The only topological words used inside a proof, in Section 3, are quoted from Chapters 16 and 18's theorems, and nothing is said about the topology of \( \nP^2(\nR) \), which is a subject of its own. Quadrics required \( \operatorname{char} F \ne 2 \) everywhere, as Chapter 14 warned they would; Desargues, Pappus and the Plücker correspondence did not. And the axiomatic side of projective geometry — planes not of the form \( \nP(V) \), coordinatization by division rings — was pointed at once, in Section 9, and proved nowhere.
 
@@ -524,7 +524,7 @@ What the chapter did **not** do is also worth recording. It developed no analysi
 :::
 
 ::: {.solution}
-(a) The zero set \( Z(q) = \{[\x] : q(\x) = 0\} \) of a non-zero quadratic form \( q \), over a field of characteristic \( \ne 2 \). It is well defined because \( q(\lambda\x) = \lambda^2q(\x) \), so for \( \lambda \ne 0 \) one value is zero exactly when the other is.
+(a) The zero set \( Z(q) = \{[\elem{x}] : q(\elem{x}) = 0\} \) of a non-zero quadratic form \( q \), over a field of characteristic \( \ne 2 \). It is well defined because \( q(\lambda\elem{x}) = \lambda^2q(\elem{x}) \), so for \( \lambda \ne 0 \) one value is zero exactly when the other is.
 
 (b) Rank alone over an algebraically closed field (@thm-projective-classification (a)); rank together with inertia up to interchanging \( n_+ \) and \( n_- \) over \( \nR \) (part (b) of the same theorem).
 
@@ -597,7 +597,7 @@ so the conic is smooth, and by the argument of @exm-five-points (product of eige
 :::
 
 ::: {.solution}
-(a) With \( \u = (1,1,0,0) \) and \( \w = (0,0,1,1) \),
+(a) With \( \cvec{u} = (1,1,0,0) \) and \( \cvec{w} = (0,0,1,1) \),
 \[
 \begin{aligned}
 p_{01} &= 0, & p_{02} &= 1, & p_{03} &= 1, \\
@@ -606,7 +606,7 @@ p_{12} &= 1, & p_{13} &= 1, & p_{23} &= 0 ,
 \]
 and \( 0\cdot 0 - 1\cdot 1 + 1\cdot 1 = 0 \).
 
-(b) No. The left-hand side of @eq-plucker-relation is \( 1\cdot 1 - 0 + 0 = 1 \ne 0 \), so by @thm-plucker-relation the element \( \e_{01} + \e_{23} \) is not a wedge and its point is not on the Klein quadric.
+(b) No. The left-hand side of @eq-plucker-relation is \( 1\cdot 1 - 0 + 0 = 1 \ne 0 \), so by @thm-plucker-relation the element \( \cvec{e}_{01} + \cvec{e}_{23} \) is not a wedge and its point is not on the Klein quadric.
 
 (c) First, \( 1\cdot(-1) - 1\cdot(-1) + 0\cdot 0 = 0 \), as stated. Build \( \G \) as in the proof of @thm-plucker-relation:
 \[
@@ -637,7 +637,7 @@ Work in \( \nP^2(\nQ) \) with \( C = Z(x_0^2 + x_1^2 - x_2^2) \).
 ::: {.solution}
 (a) The matrix is \( \diag(1,1,-1) \), invertible, so \( C \) is smooth; and \( 0 + 1 - 1 = 0 \), so \( P_0 \in C \). Also \( P_0 \notin \ell \), since its \( x_1 \)-coordinate is \( 1 \ne 0 \).
 
-(b) Here \( \p = (0,1,1) \) and \( \beta(\x,\y) = x_0y_0 + x_1y_1 - x_2y_2 \). A point of \( \ell \) is \( [u:0:v] \), with \( q(\x) = u^2 - v^2 \) and \( \beta(\p,\x) = -v \). So
+(b) Here \( \cvec{p} = (0,1,1) \) and \( \beta(\cvec{x},\cvec{y}) = x_0y_0 + x_1y_1 - x_2y_2 \). A point of \( \ell \) is \( [u:0:v] \), with \( q(\cvec{x}) = u^2 - v^2 \) and \( \beta(\cvec{p},\cvec{x}) = -v \). So
 \[
 \begin{aligned}
 \psi([u:0:v]) &= \bigl[-(u^2-v^2)(0,1,1) - 2v(u,0,v)\bigr] \\
@@ -656,20 +656,20 @@ Indeed \( (2uv)^2 + (u^2-v^2)^2 = (u^2+v^2)^2 \).
 Let \( \operatorname{char} F \ne 2 \), write \( Q(\omega) = p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} \) for \( \omega \in \Lambda^2F^4 \), and let \( \beta_Q \) be the symmetric bilinear form with \( \beta_Q(\omega,\omega) = Q(\omega) \), which exists and is unique by @thm-polarization-forms.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( \omega\wedge\omega = 2Q(\omega)\,\e_{0123} \) for every \( \omega \in \Lambda^2F^4 \), and deduce \( \omega\wedge\omega' = 2\beta_Q(\omega,\omega')\,\e_{0123} \).
+1. Prove that \( \omega\wedge\omega = 2Q(\omega)\,\cvec{e}_{0123} \) for every \( \omega \in \Lambda^2F^4 \), and deduce \( \omega\wedge\omega' = 2\beta_Q(\omega,\omega')\,\cvec{e}_{0123} \).
 2. Prove that two lines \( L, L' \) of \( \nP^3 \) meet if and only if \( \beta_Q([L],[L']) = 0 \), the value being computed from any representatives.
-3. Compute the matrix of \( \beta_Q \) in the basis ordered \( (\e_{01}, \e_{23}, \e_{02}, \e_{13}, \e_{03}, \e_{12}) \). Deduce that \( Q \) has rank \( 6 \), so that the Klein quadric is smooth, and that over \( \nR \) its inertia is \( (3,3,0) \).
+3. Compute the matrix of \( \beta_Q \) in the basis ordered \( (\cvec{e}_{01}, \cvec{e}_{23}, \cvec{e}_{02}, \cvec{e}_{13}, \cvec{e}_{03}, \cvec{e}_{12}) \). Deduce that \( Q \) has rank \( 6 \), so that the Klein quadric is smooth, and that over \( \nR \) its inertia is \( (3,3,0) \).
 :::
 
 *Hint: for (a), expand and note that only complementary pairs of index sets survive; the same computation appears in @exr-grassmann-and-clifford-c1 (a).*
 :::
 
 ::: {.solution}
-(a) Expanding \( \omega\wedge\omega = \sum_{S,T}p_Sp_T\,\e_S\wedge\e_T \) over \( 2 \)-element index sets, a term vanishes unless \( S \) and \( T \) are disjoint, so only the pairs \( \{01\},\{23\} \), \( \{02\},\{13\} \), \( \{03\},\{12\} \) and their reverses survive. A reversal does not change \( \e_S\wedge\e_T \) for \( \lvert S\rvert = \lvert T\rvert = 2 \): passing each of the two factors of \( \e_T \) across the two factors of \( \e_S \) costs four transpositions, and a permutation that is a product of four transpositions has sign \( +1 \) (@cor-parity-well-defined), so by @lem-alternating-map-properties (b) the value is unchanged. Sorting, \( \e_{01}\wedge\e_{23} = \e_{0123} \), \( \e_{02}\wedge\e_{13} = -\e_{0123} \) (one transposition) and \( \e_{03}\wedge\e_{12} = \e_{0123} \) (two). So \( \omega\wedge\omega = 2(p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12})\e_{0123} \).
+(a) Expanding \( \omega\wedge\omega = \sum_{S,T}p_Sp_T\,\cvec{e}_S\wedge\cvec{e}_T \) over \( 2 \)-element index sets, a term vanishes unless \( S \) and \( T \) are disjoint, so only the pairs \( \{01\},\{23\} \), \( \{02\},\{13\} \), \( \{03\},\{12\} \) and their reverses survive. A reversal does not change \( \cvec{e}_S\wedge\cvec{e}_T \) for \( \lvert S\rvert = \lvert T\rvert = 2 \): passing each of the two factors of \( \cvec{e}_T \) across the two factors of \( \cvec{e}_S \) costs four transpositions, and a permutation that is a product of four transpositions has sign \( +1 \) (@cor-parity-well-defined), so by @lem-alternating-map-properties (b) the value is unchanged. Sorting, \( \cvec{e}_{01}\wedge\cvec{e}_{23} = \cvec{e}_{0123} \), \( \cvec{e}_{02}\wedge\cvec{e}_{13} = -\cvec{e}_{0123} \) (one transposition) and \( \cvec{e}_{03}\wedge\cvec{e}_{12} = \cvec{e}_{0123} \) (two). So \( \omega\wedge\omega = 2(p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12})\cvec{e}_{0123} \).
 
-For the second identity expand \( (\omega+\omega')\wedge(\omega+\omega') \) in two ways. Wedging is symmetric on \( 2 \)-vectors, by bilinearity and the remark just made, so the cross terms combine: \( 2Q(\omega+\omega')\e_{0123} = 2Q(\omega)\e_{0123} + 2\,\omega\wedge\omega' + 2Q(\omega')\e_{0123} \). Since \( \beta_Q(\omega,\omega') = \tfrac12\bigl(Q(\omega+\omega') - Q(\omega) - Q(\omega')\bigr) \) by @thm-polarization-forms, this rearranges to \( \omega\wedge\omega' = 2\beta_Q(\omega,\omega')\e_{0123} \).
+For the second identity expand \( (\omega+\omega')\wedge(\omega+\omega') \) in two ways. Wedging is symmetric on \( 2 \)-vectors, by bilinearity and the remark just made, so the cross terms combine: \( 2Q(\omega+\omega')\cvec{e}_{0123} = 2Q(\omega)\cvec{e}_{0123} + 2\,\omega\wedge\omega' + 2Q(\omega')\cvec{e}_{0123} \). Since \( \beta_Q(\omega,\omega') = \tfrac12\bigl(Q(\omega+\omega') - Q(\omega) - Q(\omega')\bigr) \) by @thm-polarization-forms, this rearranges to \( \omega\wedge\omega' = 2\beta_Q(\omega,\omega')\cvec{e}_{0123} \).
 
-(b) Write \( L = \nP(W) \), \( L' = \nP(W') \) with bases \( (\u,\w) \) and \( (\u',\w') \). By (a), \( \beta_Q = 0 \) on the pair exactly when \( \u\wedge\w\wedge\u'\wedge\w' = \0 \), which by @thm-wedge-nonzero-iff-independent happens exactly when \( (\u,\w,\u',\w') \) is dependent, that is, when \( \dim(W+W') \le 3 \). By @thm-dimension-formula-subspace-dim this says \( \dim(W\cap W') \ge 2+2-3 = 1 \), which says \( L \cap L' \ne \emptyset \). Rescaling a representative rescales \( \beta_Q \) by a non-zero factor, so vanishing does not depend on the choice.
+(b) Write \( L = \nP(W) \), \( L' = \nP(W') \) with bases \( (\cvec{u},\cvec{w}) \) and \( (\cvec{u}',\cvec{w}') \). By (a), \( \beta_Q = 0 \) on the pair exactly when \( \cvec{u}\wedge\cvec{w}\wedge\cvec{u}'\wedge\cvec{w}' = \cvec{0} \), which by @thm-wedge-nonzero-iff-independent happens exactly when \( (\cvec{u},\cvec{w},\cvec{u}',\cvec{w}') \) is dependent, that is, when \( \dim(W+W') \le 3 \). By @thm-dimension-formula-subspace-dim this says \( \dim(W\cap W') \ge 2+2-3 = 1 \), which says \( L \cap L' \ne \emptyset \). Rescaling a representative rescales \( \beta_Q \) by a non-zero factor, so vanishing does not depend on the choice.
 
 (c) In that order the matrix is block diagonal with the three \( 2\times 2 \) blocks
 \[
