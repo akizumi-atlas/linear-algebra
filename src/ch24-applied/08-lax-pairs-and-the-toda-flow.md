@@ -336,7 +336,7 @@ Now \( \Q\tp\Q = \I \) differentiates to \( (\Q')\tp\Q + \Q\tp\Q' = 0 \), so \( 
 \[
 \L' = (\Q')\tp\L_0\Q + \Q\tp\L_0\Q' = -(\Q\tp\Q')\L + \L(\Q\tp\Q') = [\B(\L), \L] .
 \]
-That is a Lax equation, and \( \L_0 \) was only assumed symmetric. It is the *Toda* flow of @def-toda-flow when \( \L(t) \) is in addition symmetric **tridiagonal**, which the definition demands, and it is so whenever \( \L_0 \) is. Here is why. Since \( \R(t) \) is upper triangular and invertible, the span of the first \( j \) columns of \( \Q(t) \) is the span of the first \( j \) columns of \( e^{t\L_0} \), namely \( e^{t\L_0}\Span(\e_1, \dots, \e_j) \). A tridiagonal \( \L_0 \) carries \( \Span(\e_1, \dots, \e_j) \) into \( \Span(\e_1, \dots, \e_{j+1}) \), and it commutes with \( e^{t\L_0} \) (@thm-exponential-properties (b)), so it carries the span of the first \( j \) columns of \( \Q(t) \) into the span of the first \( j+1 \). The \( i \)-th column of \( \Q(t) \) is orthogonal to that span for \( i > j+1 \), so the \( (i,j) \) entry of \( \L(t) = \Q\tp\L_0\Q \) vanishes there: nothing below the subdiagonal, and symmetric, hence tridiagonal. For such an \( \L_0 \) the curve is the Toda flow, @prp-toda-equations puts it in the coordinates @eq-toda-coordinates, and, modulo that one differentiability, **the QR algorithm is the time-one map of the Toda flow**. The discrete half of the statement, @thm-toda-qr-connection, rests on nothing unproved; the continuous half is flagged here and nothing later depends on it.
+That is a Lax equation, and \( \L_0 \) was only assumed symmetric. It is the *Toda* flow of @def-toda-flow when \( \L(t) \) is in addition symmetric **tridiagonal**, which the definition demands, and it is so whenever \( \L_0 \) is. Here is why. Since \( \R(t) \) is upper triangular and invertible, the span of the first \( j \) columns of \( \Q(t) \) is the span of the first \( j \) columns of \( e^{t\L_0} \), namely \( e^{t\L_0}\Span(\cvec{e}_1, \dots, \cvec{e}_j) \). A tridiagonal \( \L_0 \) carries \( \Span(\cvec{e}_1, \dots, \cvec{e}_j) \) into \( \Span(\cvec{e}_1, \dots, \cvec{e}_{j+1}) \), and it commutes with \( e^{t\L_0} \) (@thm-exponential-properties (b)), so it carries the span of the first \( j \) columns of \( \Q(t) \) into the span of the first \( j+1 \). The \( i \)-th column of \( \Q(t) \) is orthogonal to that span for \( i > j+1 \), so the \( (i,j) \) entry of \( \L(t) = \Q\tp\L_0\Q \) vanishes there: nothing below the subdiagonal, and symmetric, hence tridiagonal. For such an \( \L_0 \) the curve is the Toda flow, @prp-toda-equations puts it in the coordinates @eq-toda-coordinates, and, modulo that one differentiability, **the QR algorithm is the time-one map of the Toda flow**. The discrete half of the statement, @thm-toda-qr-connection, rests on nothing unproved; the continuous half is flagged here and nothing later depends on it.
 :::
 
 ::: {.warning}
@@ -464,11 +464,11 @@ e^{t\L_0} = \Bigl(\sum_{m \ge 0}\frac{t^{2m}}{(2m)!}\Bigr)\I + \Bigl(\sum_{m\ge0
 \]
 and the two scalar series are the even and odd halves of \( e^{t} = \sum_j t^j/j! \), namely \( c(t) \) and \( s(t) \) by fact (A1) of Chapter 10 §09.
 
-(b) Write \( \rho = (c^2 + s^2)^{1/2} > 0 \). Gram--Schmidt on the columns, as in @thm-qr-factorization: the first column \( (c, s) \) normalizes to \( \q_1 = \rho^{-1}(c,s) \); the second column \( (s,c) \) has \( \inner{(s,c)}{\q_1} = 2cs/\rho \), and
+(b) Write \( \rho = (c^2 + s^2)^{1/2} > 0 \). Gram--Schmidt on the columns, as in @thm-qr-factorization: the first column \( (c, s) \) normalizes to \( \cvec{q}_1 = \rho^{-1}(c,s) \); the second column \( (s,c) \) has \( \inner{(s,c)}{\cvec{q}_1} = 2cs/\rho \), and
 \[
 (s,c) - \frac{2cs}{\rho^2}(c,s) = \frac{c^2 - s^2}{\rho^2}(-s, c) = \frac{1}{\rho^2}(-s,c),
 \]
-because \( c^2 - s^2 = 1 \). That vector has length \( 1/\rho \), so \( \q_2 = \rho^{-1}(-s, c) \). Hence \( \Q(t) = \rho^{-1}\begin{psmallmatrix} c & -s \\ s & c\end{psmallmatrix} \), whose determinant is \( 1 \), and \( \R(t) = \Q(t)\tp e^{t\L_0} \) has positive diagonal. Then
+because \( c^2 - s^2 = 1 \). That vector has length \( 1/\rho \), so \( \cvec{q}_2 = \rho^{-1}(-s, c) \). Hence \( \Q(t) = \rho^{-1}\begin{psmallmatrix} c & -s \\ s & c\end{psmallmatrix} \), whose determinant is \( 1 \), and \( \R(t) = \Q(t)\tp e^{t\L_0} \) has positive diagonal. Then
 \[
 \L(t) = \Q\tp\L_0\Q = \frac{1}{\rho^2}\begin{pmatrix} 2cs & 1 \\ 1 & -2cs\end{pmatrix}.
 \]

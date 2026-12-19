@@ -1,12 +1,12 @@
 # Elimination, Pivoting and Cost
 
-Chapter 3 solved \( \A\x = \b \) by elimination and packaged the work as \( \A = \L\U \) or \( \P\A = \L\U \). It said nothing about how much arithmetic that costs, and almost nothing about what rounding does to it — only a remark, about a two-by-two matrix with a tiny corner entry, ending: "Chapter 24 makes this precise." Chapter 8 left a second note: "Chapter 24 reads Gaussian elimination itself as a sequence of Schur complements of \( 1 \times 1 \) pivots." Chapter 13 left a third, that Cholesky "does about half the arithmetic of a general LU factorization" and needs no pivoting.
+Chapter 3 solved \( \A\cvec{x} = \cvec{b} \) by elimination and packaged the work as \( \A = \L\U \) or \( \P\A = \L\U \). It said nothing about how much arithmetic that costs, and almost nothing about what rounding does to it — only a remark, about a two-by-two matrix with a tiny corner entry, ending: "Chapter 24 makes this precise." Chapter 8 left a second note: "Chapter 24 reads Gaussian elimination itself as a sequence of Schur complements of \( 1 \times 1 \) pivots." Chapter 13 left a third, that Cholesky "does about half the arithmetic of a general LU factorization" and needs no pivoting.
 
 This section pays all three. Section 1 supplied the model and the word *backward stable*; here that word is applied to the oldest algorithm in the book. Throughout, matrices are **real**, since the representable numbers of @def-floating-point-model are real, and \( \lvert\M\rvert \) denotes the entrywise absolute value \( (\lvert m_{ij}\rvert) \), with \( \lvert\M\rvert \le \lvert\N\rvert \) read entrywise.
 
 ## Elimination is a sequence of Schur complements
 
-Chapter 8 built a machine for one block elimination: if \( \M = \begin{psmallmatrix}\A & \B\\ \C & \D\end{psmallmatrix} \) with \( \A \) invertible, then subtracting \( \C\A^{-1} \) times the first block row from the second leaves \( \begin{psmallmatrix}\A & \B\\ \0 & \M/\A\end{psmallmatrix} \), where \( \M/\A = \D - \C\A^{-1}\B \) is the Schur complement (@def-schur-complement, @thm-block-ldu). Gaussian elimination is that machine run with a \( 1 \times 1 \) block, \( n - 1 \) times. Saying so exactly is the cleanest description of the algorithm there is, and it is what makes block versions of it possible.
+Chapter 8 built a machine for one block elimination: if \( \M = \begin{psmallmatrix}\A & \B\\ \C & \D\end{psmallmatrix} \) with \( \A \) invertible, then subtracting \( \C\A^{-1} \) times the first block row from the second leaves \( \begin{psmallmatrix}\A & \B\\ \O & \M/\A\end{psmallmatrix} \), where \( \M/\A = \D - \C\A^{-1}\B \) is the Schur complement (@def-schur-complement, @thm-block-ldu). Gaussian elimination is that machine run with a \( 1 \times 1 \) block, \( n - 1 \) times. Saying so exactly is the cleanest description of the algorithm there is, and it is what makes block versions of it possible.
 
 ::: {#thm-elimination-is-schur-complements}
 [Elimination Produces Schur Complements]
@@ -15,7 +15,7 @@ Let \( \A \in M_n(F) \) and \( 1 \le k \le n - 1 \), and suppose the first \( k 
 \[
 \A = \begin{pmatrix} \A_k & \B \\ \C & \D\end{pmatrix},
 \qquad
-\A^{(k)} = \begin{pmatrix} \V & \B' \\ \0 & \S\end{pmatrix},
+\A^{(k)} = \begin{pmatrix} \V & \B' \\ \O & \S\end{pmatrix},
 \]
 with \( \A_k, \V \in M_k(F) \), the zero block being what the first \( k \) steps created. Then \( \A_k \) is invertible and
 \[
@@ -25,25 +25,25 @@ In particular, for \( k = 1 \) and \( a_{11} \ne 0 \), one step of elimination r
 :::
 
 ::: {.idea}
-The first \( k \) steps multiply \( \A \) on the left by a unit lower triangular matrix whose columns \( k+1, \dots, n \) are those of the identity — that is exactly what @lem-elimination-matrices (c) says, and it is the whole point. Such a matrix has block form \( \begin{psmallmatrix}\L_{11} & \0\\ \L_{21} & \I\end{psmallmatrix} \). Multiply that by the partitioned \( \A^{(k)} \), match the four blocks against \( \A \), and the \( \L_{11} \) cancels out of the bottom-right block, leaving the Schur complement.
+The first \( k \) steps multiply \( \A \) on the left by a unit lower triangular matrix whose columns \( k+1, \dots, n \) are those of the identity — that is exactly what @lem-elimination-matrices (c) says, and it is the whole point. Such a matrix has block form \( \begin{psmallmatrix}\L_{11} & \O\\ \L_{21} & \I\end{psmallmatrix} \). Multiply that by the partitioned \( \A^{(k)} \), match the four blocks against \( \A \), and the \( \L_{11} \) cancels out of the bottom-right block, leaving the Schur complement.
 :::
 
 ::: {.proof}
-Write \( \boldsymbol{\ell}_j \) for the \( j \)-th multiplier vector, whose first \( j \) entries are zero, and recall from Chapter 3 §06 that step \( j \) multiplies on the left by \( \G_j(-\boldsymbol{\ell}_j) \), with inverse \( \G_j(\boldsymbol{\ell}_j) \) by @lem-elimination-matrices (b). Hence \( \A = \L_k\A^{(k)} \) where, by @lem-elimination-matrices (c),
+Write \( \cvec{\ell}_j \) for the \( j \)-th multiplier vector, whose first \( j \) entries are zero, and recall from Chapter 3 §06 that step \( j \) multiplies on the left by \( \G_j(-\cvec{\ell}_j) \), with inverse \( \G_j(\cvec{\ell}_j) \) by @lem-elimination-matrices (b). Hence \( \A = \L_k\A^{(k)} \) where, by @lem-elimination-matrices (c),
 \[
-\L_k = \G_1(\boldsymbol{\ell}_1)\cdots\G_k(\boldsymbol{\ell}_k) = \I + \sum_{j=1}^{k}\boldsymbol{\ell}_j\e_j\tp .
+\L_k = \G_1(\cvec{\ell}_1)\cdots\G_k(\cvec{\ell}_k) = \I + \sum_{j=1}^{k}\cvec{\ell}_j\cvec{e}_j\tp .
 \]
 Only columns \( 1, \dots, k \) of \( \L_k \) differ from those of \( \I \), so partitioning \( \L_k \) as \( \A \) is partitioned gives
 \[
-\L_k = \begin{pmatrix} \L_{11} & \0 \\ \L_{21} & \I_{n-k}\end{pmatrix},
+\L_k = \begin{pmatrix} \L_{11} & \O \\ \L_{21} & \I_{n-k}\end{pmatrix},
 \]
 with \( \L_{11} \in M_k(F) \) unit lower triangular, hence invertible by @lem-unit-lower-triangular-closed (b).
 
 By @thm-block-multiplication,
 \[
 \begin{pmatrix} \A_k & \B \\ \C & \D\end{pmatrix}
-= \begin{pmatrix} \L_{11} & \0 \\ \L_{21} & \I\end{pmatrix}
-  \begin{pmatrix} \V & \B' \\ \0 & \S\end{pmatrix}
+= \begin{pmatrix} \L_{11} & \O \\ \L_{21} & \I\end{pmatrix}
+  \begin{pmatrix} \V & \B' \\ \O & \S\end{pmatrix}
 = \begin{pmatrix} \L_{11}\V & \L_{11}\B' \\ \L_{21}\V & \L_{21}\B' + \S\end{pmatrix} .
 \]
 Comparing blocks: \( \A_k = \L_{11}\V \), \( \B = \L_{11}\B' \), \( \C = \L_{21}\V \) and \( \D = \L_{21}\B' + \S \).
@@ -137,7 +137,7 @@ Counting each of the five operations as one flop, and counting only arithmetic o
    \frac{n(n-1)(4n+1)}{6} = \tfrac23 n^3 - \tfrac12 n^2 - \tfrac16 n
    \]
    flops, that is \( \tfrac23 n^3 + O(n^2) \).
-2. Forward substitution with a unit lower triangular \( \L \) costs \( n^2 - n \) flops and back substitution with an upper triangular \( \U \) costs \( n^2 \), so solving \( \A\x = \b \) from a factorization costs \( 2n^2 - n \) flops.
+2. Forward substitution with a unit lower triangular \( \L \) costs \( n^2 - n \) flops and back substitution with an upper triangular \( \U \) costs \( n^2 \), so solving \( \A\cvec{x} = \cvec{b} \) from a factorization costs \( 2n^2 - n \) flops.
 3. The Cholesky recursion of Chapter 13 §02 on a positive definite \( \A \in M_n(\nR) \) costs
    \[
    \frac{n(n+1)(2n+1)}{6} = \tfrac13 n^3 + \tfrac12 n^2 + \tfrac16 n
@@ -221,9 +221,9 @@ Here is the cleanest backward error analysis in the subject, and the model for e
 ::: {#thm-triangular-solve-backward-error}
 [Backward Error of a Triangular Solve]
 
-Let \( \T \in M_n(\nR) \) be lower triangular with representable entries and non-zero diagonal, let \( \b \in \nR^n \) be representable, and let \( nu < 1 \). Let \( \widehat\x \) be computed by forward substitution in the model: for each \( i \), the products \( t_{ij}\widehat x_j \) are subtracted from \( b_i \) one at a time in increasing order of \( j \), and the result is divided by \( t_{ii} \) — that is, exactly the computation of @lem-substitution-row with \( m = i-1 \). Then there is a lower triangular \( \Delta\T \) with
+Let \( \T \in M_n(\nR) \) be lower triangular with representable entries and non-zero diagonal, let \( \cvec{b} \in \nR^n \) be representable, and let \( nu < 1 \). Let \( \widehat{\cvec{x}} \) be computed by forward substitution in the model: for each \( i \), the products \( t_{ij}\widehat x_j \) are subtracted from \( b_i \) one at a time in increasing order of \( j \), and the result is divided by \( t_{ii} \) — that is, exactly the computation of @lem-substitution-row with \( m = i-1 \). Then there is a lower triangular \( \Delta\T \) with
 \[
-(\T + \Delta\T)\widehat\x = \b
+(\T + \Delta\T)\widehat{\cvec{x}} = \cvec{b}
 \qquad\text{and}\qquad
 \lvert\Delta t_{ij}\rvert \le \gamma_i\,\lvert t_{ij}\rvert \le \gamma_n\,\lvert t_{ij}\rvert
 \quad (j \le i) .
@@ -240,7 +240,7 @@ Fix \( i \). The quantities \( \widehat x_1, \dots, \widehat x_{i-1} \) are alre
 \[
 b_i = t_{ii}\widehat x_i(1+\theta_0) + \sum_{j<i} t_{ij}\widehat x_j(1+\theta_j) .
 \]
-Define \( \Delta t_{ii} = t_{ii}\theta_0 \), \( \Delta t_{ij} = t_{ij}\theta_j \) for \( j < i \), and \( \Delta t_{ij} = 0 \) for \( j > i \). Then \( \Delta\T \) is lower triangular, \( \lvert\Delta t_{ij}\rvert \le \gamma_i\lvert t_{ij}\rvert \le \gamma_n\lvert t_{ij}\rvert \) since \( \gamma_i \le \gamma_n \), and the display says precisely that row \( i \) of \( (\T + \Delta\T)\widehat\x \) equals \( b_i \). As \( i \) was arbitrary, \( (\T+\Delta\T)\widehat\x = \b \).
+Define \( \Delta t_{ii} = t_{ii}\theta_0 \), \( \Delta t_{ij} = t_{ij}\theta_j \) for \( j < i \), and \( \Delta t_{ij} = 0 \) for \( j > i \). Then \( \Delta\T \) is lower triangular, \( \lvert\Delta t_{ij}\rvert \le \gamma_i\lvert t_{ij}\rvert \le \gamma_n\lvert t_{ij}\rvert \) since \( \gamma_i \le \gamma_n \), and the display says precisely that row \( i \) of \( (\T + \Delta\T)\widehat{\cvec{x}} \) equals \( b_i \). As \( i \) was arbitrary, \( (\T+\Delta\T)\widehat{\cvec{x}} = \cvec{b} \).
 
 For back substitution, row \( i \) has \( n - i \) products instead of \( i - 1 \), so the lemma applies with \( m = n - i \) and the bound is \( \gamma_{n+1-i} \). This proves the theorem.
 :::
@@ -248,7 +248,7 @@ For back substitution, row \( i \) has \( n - i \) products instead of \( i - 1 
 This is as strong as a backward error statement gets. The perturbation is bounded **entrywise**, and entrywise *relative to the entries of \( \T \) itself*: a zero entry of \( \T \) is not perturbed at all, and a tiny entry is perturbed only in its own last digits. So a triangular solve is backward stable in the sense of @def-backward-stable — with the constant \( c = 1.02\,n \) in any model with \( nu \le 0.01 \), since \( \gamma_n \le 1.02\,nu \) there — whatever \( \kappa(\T) \) may be.
 
 ::: {.warning}
-**Backward stable is not accurate, and this theorem is where the point bites hardest.** @thm-triangular-solve-backward-error holds for every non-singular triangular \( \T \). It does not say \( \widehat\x \) is near \( \x \). By @thm-forward-from-backward the forward error can be about \( \kappa(\T)\gamma_n \), and triangular matrices can be spectacularly ill-conditioned. Take the \( n \times n \) matrix \( \T \) with \( 1 \) on the diagonal and \( -1 \) everywhere above it. Its row sums of moduli are \( n, n-1, \dots, 1 \), so \( \norm{\T}_{\infty} = n \). Its inverse has \( 1 \) on the diagonal and \( 2^{j-i-1} \) in position \( (i,j) \) for \( j > i \): back substitution on \( \T\x = \e_j \) gives \( x_j = 1 \) and \( x_i = \sum_{p > i} x_p \) for \( i < j \), and each partial sum of \( 1, 1, 2, 4, \dots \) is the next term. Hence \( \norm{\T^{-1}}_{\infty} = 1 + (1 + 2 + \dots + 2^{n-2}) = 2^{n-1} \) and \( \kappa_{\infty}(\T) = n2^{n-1} \), so for \( n = 60 \) a backward stable solve can still return nonsense. Stability is a promise about the *data*, and a promise about the data is worth only what the conditioning of the problem makes it worth.
+**Backward stable is not accurate, and this theorem is where the point bites hardest.** @thm-triangular-solve-backward-error holds for every non-singular triangular \( \T \). It does not say \( \widehat{\cvec{x}} \) is near \( \cvec{x} \). By @thm-forward-from-backward the forward error can be about \( \kappa(\T)\gamma_n \), and triangular matrices can be spectacularly ill-conditioned. Take the \( n \times n \) matrix \( \T \) with \( 1 \) on the diagonal and \( -1 \) everywhere above it. Its row sums of moduli are \( n, n-1, \dots, 1 \), so \( \norm{\T}_{\infty} = n \). Its inverse has \( 1 \) on the diagonal and \( 2^{j-i-1} \) in position \( (i,j) \) for \( j > i \): back substitution on \( \T\cvec{x} = \cvec{e}_j \) gives \( x_j = 1 \) and \( x_i = \sum_{p > i} x_p \) for \( i < j \), and each partial sum of \( 1, 1, 2, 4, \dots \) is the next term. Hence \( \norm{\T^{-1}}_{\infty} = 1 + (1 + 2 + \dots + 2^{n-2}) = 2^{n-1} \) and \( \kappa_{\infty}(\T) = n2^{n-1} \), so for \( n = 60 \) a backward stable solve can still return nonsense. Stability is a promise about the *data*, and a promise about the data is worth only what the conditioning of the problem makes it worth.
 :::
 
 ## The factorization itself
@@ -446,7 +446,7 @@ Work in the six-digit decimal model of @exm-six-digit-model, where \( u = 5\time
 \[
 \A = \begin{pmatrix}\varepsilon & 1\\ 1 & 1\end{pmatrix},
 \qquad
-\b = \begin{pmatrix}1\\2\end{pmatrix},
+\cvec{b} = \begin{pmatrix}1\\2\end{pmatrix},
 \qquad
 \varepsilon = 10^{-8} .
 \]
@@ -456,7 +456,7 @@ Factor and solve without an exchange, then with one. In each case compute \( \wi
 ::: {.solution}
 *The exact answer.* Subtracting the first equation's \( \varepsilon \)-multiple, \( (1-\varepsilon)x_1 = 1 \), so
 \[
-\x = \Bigl(\frac{1}{1-\varepsilon},\; \frac{1-2\varepsilon}{1-\varepsilon}\Bigr)
+\cvec{x} = \Bigl(\frac{1}{1-\varepsilon},\; \frac{1-2\varepsilon}{1-\varepsilon}\Bigr)
 = (1.00000001\ldots,\; 0.99999999\ldots) .
 \]
 Also \( \kappa_{\infty}(\A) = 4/(1-\varepsilon) < 5 \), exactly as in Chapter 16 §08: the problem is well conditioned.
@@ -482,7 +482,7 @@ The computed answer is \( (0, 1) \) — Chapter 16 §08's \( (0,1) \), reproduce
 \]
 So \( \norm{\Delta\A}_{\infty}/\norm{\A}_{\infty} = \tfrac12 \). The backward error is not \( O(u) \); it is \( O(1) \). This factorization is **not** backward stable, and it is not even close.
 
-*With the exchange.* Partial pivoting compares \( \lvert\varepsilon\rvert \) with \( 1 \) and swaps, so we factor \( \P\A = \begin{psmallmatrix}1&1\\ \varepsilon&1\end{psmallmatrix} \) with \( \P\b = (2,1) \). The multiplier is \( \fl(\varepsilon/1) = \varepsilon \), and \( \widehat u_{22} = \fl(1 - \fl(\varepsilon\cdot1)) = \fl(1 - 10^{-8}) = 1 \), since \( 1 - 10^{-8} \) lies between the representable neighbors \( 0.999999 \) and \( 1 \) and is far nearer the second. Forward substitution gives \( \widehat y_1 = 2 \) and \( \widehat y_2 = \fl(1 - \fl(2\varepsilon)) = \fl(1 - 2\times10^{-8}) = 1 \); back substitution gives \( \widehat x_2 = 1 \) and \( \widehat x_1 = \fl((2-1)/1) = 1 \). The computed answer is \( (1, 1) \), whose relative error against the exact \( \x \) is about \( 10^{-8} \), far *better* than \( u \). Multiplying the computed factors exactly,
+*With the exchange.* Partial pivoting compares \( \lvert\varepsilon\rvert \) with \( 1 \) and swaps, so we factor \( \P\A = \begin{psmallmatrix}1&1\\ \varepsilon&1\end{psmallmatrix} \) with \( \P\cvec{b} = (2,1) \). The multiplier is \( \fl(\varepsilon/1) = \varepsilon \), and \( \widehat u_{22} = \fl(1 - \fl(\varepsilon\cdot1)) = \fl(1 - 10^{-8}) = 1 \), since \( 1 - 10^{-8} \) lies between the representable neighbors \( 0.999999 \) and \( 1 \) and is far nearer the second. Forward substitution gives \( \widehat y_1 = 2 \) and \( \widehat y_2 = \fl(1 - \fl(2\varepsilon)) = \fl(1 - 2\times10^{-8}) = 1 \); back substitution gives \( \widehat x_2 = 1 \) and \( \widehat x_1 = \fl((2-1)/1) = 1 \). The computed answer is \( (1, 1) \), whose relative error against the exact \( \cvec{x} \) is about \( 10^{-8} \), far *better* than \( u \). Multiplying the computed factors exactly,
 \[
 \begin{aligned}
 \widehat\L\widehat\U
@@ -538,7 +538,7 @@ For (a): the rows of \( \L \) have known lengths, because \( (\L\L\tp)_{ii} = a_
 \le \Bigl(\sum_p \ell_{ip}^2\Bigr)^{1/2}\Bigl(\sum_p \ell_{kp}^2\Bigr)^{1/2}
 = \sqrt{a_{ii}a_{kk}} .
 \]
-Finally \( \sqrt{a_{ii}a_{kk}} \le \max_p a_{pp} \), and \( \max_p a_{pp} = \max_{p,q}\lvert a_{pq}\rvert \): the diagonal entries are positive (take \( \x = \e_p \) in @def-positive-semidefinite), and \( \lvert a_{pq}\rvert = \lvert(\L\L\tp)_{pq}\rvert \le (\lvert\L\rvert\lvert\L\tp\rvert)_{pq} \le \sqrt{a_{pp}a_{qq}} \le \max_p a_{pp} \), the middle step by the display just proved.
+Finally \( \sqrt{a_{ii}a_{kk}} \le \max_p a_{pp} \), and \( \max_p a_{pp} = \max_{p,q}\lvert a_{pq}\rvert \): the diagonal entries are positive (take \( \cvec{x} = \cvec{e}_p \) in @def-positive-semidefinite), and \( \lvert a_{pq}\rvert = \lvert(\L\L\tp)_{pq}\rvert \le (\lvert\L\rvert\lvert\L\tp\rvert)_{pq} \le \sqrt{a_{pp}a_{qq}} \le \max_p a_{pp} \), the middle step by the display just proved.
 
 (b) Fix \( i > j \). The computation \( \widehat\ell_{ij} = \fl\bigl((a_{ij} - \sum_{k<j}\widehat\ell_{ik}\widehat\ell_{jk})/\widehat\ell_{jj}\bigr) \) is @lem-substitution-row with \( m = j-1 \) and \( d = \widehat\ell_{jj} \), so, writing \( \theta_j \) for \( \theta_0 \),
 \[
@@ -654,7 +654,7 @@ Let \( \A = \begin{pmatrix} 10^{-4} & 1 \\ 1 & 1\end{pmatrix} \), and work in th
 \[
 \widehat\L\widehat\U = \begin{pmatrix}1&0\\10^4&1\end{pmatrix}\begin{pmatrix}10^{-4}&1\\0&-9999\end{pmatrix} = \begin{pmatrix}10^{-4}&1\\1&1\end{pmatrix} = \A ,
 \]
-so here \( \Delta\A = \0 \): with six digits, \( 1 - 10^4 \) is *not* rounded, and nothing is lost. The growth factor is \( g_2 = 9999/1 = 9999 \).
+so here \( \Delta\A = \O \): with six digits, \( 1 - 10^4 \) is *not* rounded, and nothing is lost. The growth factor is \( g_2 = 9999/1 = 9999 \).
 
 (b) After the exchange the multiplier is \( 10^{-4} \) and \( \widehat u_{22} = \fl(1 - 10^{-4}) = 0.999900 \), again exact, so \( \widehat\L\widehat\U = \P\A \) exactly and \( g_2 = 1 \).
 

@@ -270,14 +270,14 @@ entrywise.
 :::
 
 ::: {.proof}
-Fix \( i \) and \( j \), and let \( \x \) be row \( i \) of \( \A \) and \( \y \) column \( j \) of \( \B \), both with representable entries. By @def-matrix-multiplication, \( (\A\B)_{ij} = \x\tp\y \), and \( \widehat{c}_{ij} \) is exactly the quantity \( s_n \) of @thm-inner-product-backward-error. That theorem, applicable since \( nu < 1 \), gives a \( \Delta\x \) with \( \widehat{c}_{ij} = (\x + \Delta\x)\tp\y \) and \( \lvert\Delta x_k\rvert \le \gamma_n\lvert x_k\rvert \) for every \( k \). Hence
+Fix \( i \) and \( j \), and let \( \cvec{x} \) be row \( i \) of \( \A \) and \( \cvec{y} \) column \( j \) of \( \B \), both with representable entries. By @def-matrix-multiplication, \( (\A\B)_{ij} = \cvec{x}\tp\cvec{y} \), and \( \widehat{c}_{ij} \) is exactly the quantity \( s_n \) of @thm-inner-product-backward-error. That theorem, applicable since \( nu < 1 \), gives a \( \Delta\cvec{x} \) with \( \widehat{c}_{ij} = (\cvec{x} + \Delta\cvec{x})\tp\cvec{y} \) and \( \lvert\Delta x_k\rvert \le \gamma_n\lvert x_k\rvert \) for every \( k \). Hence
 \[
 \bigl\lvert \widehat{c}_{ij} - (\A\B)_{ij} \bigr\rvert
 = \Bigl\lvert \sum_k \Delta x_k\,y_k \Bigr\rvert
 \le \sum_k \lvert\Delta x_k\rvert\,\lvert y_k\rvert
 \le \gamma_n \sum_k \lvert a_{ik}\rvert\,\lvert b_{kj}\rvert ,
 \]
-where the first inequality is the triangle inequality and the second substitutes the bound on \( \Delta\x \) together with \( \lvert x_k\rvert = \lvert a_{ik}\rvert \). The right side is \( \gamma_n(\lvert\A\rvert\lvert\B\rvert)_{ij} \). Since \( i \) and \( j \) were arbitrary, this proves the bound.
+where the first inequality is the triangle inequality and the second substitutes the bound on \( \Delta\cvec{x} \) together with \( \lvert x_k\rvert = \lvert a_{ik}\rvert \). The right side is \( \gamma_n(\lvert\A\rvert\lvert\B\rvert)_{ij} \). Since \( i \) and \( j \) were arbitrary, this proves the bound.
 :::
 
 The bound is **entrywise**, and that is its strength: the error in the \( (i,j) \) entry is measured against the size of the data that produced *that* entry. If \( (\lvert\A\rvert\lvert\B\rvert)_{ij} \) is tiny, the error there is tiny too. In particular, if \( \A \) and \( \B \) have non-negative entries, then \( (\lvert\A\rvert\lvert\B\rvert)_{ij} = (\A\B)_{ij} \) and every entry is computed with small *relative* error.
@@ -456,7 +456,7 @@ The chapter paid the following promises, in the words in which they were made.
 | "Chapter 24 quantifies the loss" (the Householder sign choice) | Chapter 11 §08 | §03 |
 | "Chapter 24 explains why it is the stable one" (reflections against classical Gram–Schmidt) | Chapter 11 §02 | §03 |
 | "Chapter 24 builds an iteration on it" (the Rayleigh quotient) | Chapter 17 §01 and Chapter 20 §06 | §04 |
-| "the iteration \( \x \mapsto \A\x \) is the power method, and Chapter 24 studies how fast it converges" | Chapter 19 §04 | §04 |
+| "the iteration \( \cvec{x} \mapsto \A\cvec{x} \) is the power method, and Chapter 24 studies how fast it converges" | Chapter 19 §04 | §04 |
 | "Chapter 24 studies it for general matrices, where the rate is governed by the ratio of the two largest eigenvalue moduli" | Chapter 19 §08 | §04 |
 | "the power method, the algorithm that computes a Perron vector at the size of the web, belongs to Chapter 24" | Chapter 19 §09 | §04 |
 | "Chapter 24 develops that iteration and explains why every implementation starts with the reduction proved here" | Chapter 11 §08 | §05 |
