@@ -8,11 +8,11 @@ An infinite-dimensional space cannot have a finite basis, so a basis now has to 
 
 Let \( S \subseteq V \) be any subset, finite or infinite.
 
-- \( \Span(S) \) is the set of all linear combinations \( a_1\v_1 + \dots + a_k\v_k \) with \( k \in \nN \), \( a_i \in F \) and \( \v_i \in S \).
+- \( \Span(S) \) is the set of all linear combinations \( a_1\elem{v}_1 + \dots + a_k\elem{v}_k \) with \( k \in \nN \), \( a_i \in F \) and \( \elem{v}_i \in S \).
 - \( S \) is **linearly independent** if **every finite list of distinct vectors** of \( S \) is linearly independent in the sense of @def-linear-independence.
 - \( S \) is a **basis** of \( V \) if \( S \) is linearly independent and \( \Span(S) = V \).
 
-For a finite set \( S = \{\v_1, \dots, \v_k\} \) of distinct vectors, these agree with the notions for the list \( (\v_1, \dots, \v_k) \), since a sub-list of an independent list is independent. The empty set is independent: its only finite list of distinct vectors is the empty list. In the infinite case we lose the ordering of a basis, and we will not need it.
+For a finite set \( S = \{\elem{v}_1, \dots, \elem{v}_k\} \) of distinct vectors, these agree with the notions for the list \( (\elem{v}_1, \dots, \elem{v}_k) \), since a sub-list of an independent list is independent. The empty set is independent: its only finite list of distinct vectors is the empty list. In the infinite case we lose the ordering of a basis, and we will not need it.
 
 ::: {#exm-basis-of-polynomials}
 [A Basis of \( F[x] \)]
@@ -28,28 +28,28 @@ Show that \( \{ x^k : k \in \nN \} = \{1, x, x^2, \dots\} \) is a basis of \( F[
 Hence \( \{ x^k : k \in \nN \} \) is a basis of \( F[x] \).
 :::
 
-The sequence space behaves differently. Let \( F^{\nN} \) be the space of all sequences \( (a_0, a_1, a_2, \dots) \) with entries in \( F \), with entrywise addition and scaling. For \( i \in \nN \) let \( \e_i \) be the sequence with \( 1 \) in position \( i \) and \( 0 \) everywhere else.
+The sequence space behaves differently. Let \( F^{\nN} \) be the space of all sequences \( (a_0, a_1, a_2, \dots) \) with entries in \( F \), with entrywise addition and scaling. For \( i \in \nN \) let \( \elem{e}_i \) be the sequence with \( 1 \) in position \( i \) and \( 0 \) everywhere else.
 
 ::: {#exm-sequence-standard-vectors}
-[The Vectors \( \e_i \) Do Not Span \( F^{\nN} \)]
+[The Vectors \( \elem{e}_i \) Do Not Span \( F^{\nN} \)]
 
-Show that \( \{ \e_i : i \in \nN \} \) is linearly independent in \( F^{\nN} \), but is **not** a basis of \( F^{\nN} \).
+Show that \( \{ \elem{e}_i : i \in \nN \} \) is linearly independent in \( F^{\nN} \), but is **not** a basis of \( F^{\nN} \).
 :::
 
 ::: {.solution}
-*Independence.* Let \( i_1, \dots, i_m \) be distinct and suppose \( a_1\e_{i_1} + \dots + a_m\e_{i_m} = \0 \). Position \( i_j \) of the left side is \( a_j \), since only \( \e_{i_j} \) has a non-zero entry there. Position \( i_j \) of the zero sequence is \( 0 \), so \( a_j = 0 \) for every \( j \).
+*Independence.* Let \( i_1, \dots, i_m \) be distinct and suppose \( a_1\elem{e}_{i_1} + \dots + a_m\elem{e}_{i_m} = \elem{0} \). Position \( i_j \) of the left side is \( a_j \), since only \( \elem{e}_{i_j} \) has a non-zero entry there. Position \( i_j \) of the zero sequence is \( 0 \), so \( a_j = 0 \) for every \( j \).
 
-*Not spanning.* A linear combination \( a_1\e_{i_1} + \dots + a_m\e_{i_m} \) has non-zero entries only in the \( m \) positions \( i_1, \dots, i_m \). So every vector in \( \Span\{\e_i : i \in \nN\} \) has only finitely many non-zero entries. The sequence \( (1, 1, 1, \dots) \) has infinitely many, so it is not in the span.
+*Not spanning.* A linear combination \( a_1\elem{e}_{i_1} + \dots + a_m\elem{e}_{i_m} \) has non-zero entries only in the \( m \) positions \( i_1, \dots, i_m \). So every vector in \( \Span\{\elem{e}_i : i \in \nN\} \) has only finitely many non-zero entries. The sequence \( (1, 1, 1, \dots) \) has infinitely many, so it is not in the span.
 :::
 
-The same example shows that \( F^{\nN} \) is infinite-dimensional. For each \( n \), the list \( (\e_0, \dots, \e_n) \) is independent of length \( n + 1 \). If a list of length \( m \) spanned \( F^{\nN} \), then \( n + 1 \le m \) for every \( n \) by @thm-steinitz, which is impossible.
+The same example shows that \( F^{\nN} \) is infinite-dimensional. For each \( n \), the list \( (\elem{e}_0, \dots, \elem{e}_n) \) is independent of length \( n + 1 \). If a list of length \( m \) spanned \( F^{\nN} \), then \( n + 1 \le m \) for every \( n \) by @thm-steinitz, which is impossible.
 
 ::: {.warning}
-It is tempting to write \( (1, 1, 1, \dots) = \e_0 + \e_1 + \e_2 + \cdots \). In a vector space this sum **means nothing**: the axioms define sums of two vectors, hence of finitely many, and an infinite sum would need a notion of limit. So "the \( \e_i \) span" is false, even though every sequence is "made of" its entries. Infinite sums return only in spaces with a notion of distance, much later.
+It is tempting to write \( (1, 1, 1, \dots) = \elem{e}_0 + \elem{e}_1 + \elem{e}_2 + \cdots \). In a vector space this sum **means nothing**: the axioms define sums of two vectors, hence of finitely many, and an infinite sum would need a notion of limit. So "the \( \elem{e}_i \) span" is false, even though every sequence is "made of" its entries. Infinite sums return only in spaces with a notion of distance, much later.
 :::
 
 ::: {.check}
-Let \( V \) be the space of formal power series \( a_0 + a_1x + a_2x^2 + \cdots \) over \( F \), that is, \( F^{\nN} \) with \( x^k \) standing for \( \e_k \). Is \( \{1, x, x^2, \dots\} \) a basis of \( V \)?
+Let \( V \) be the space of formal power series \( a_0 + a_1x + a_2x^2 + \cdots \) over \( F \), that is, \( F^{\nN} \) with \( x^k \) standing for \( \elem{e}_k \). Is \( \{1, x, x^2, \dots\} \) a basis of \( V \)?
 :::
 
 ::: {.solution}
@@ -107,7 +107,7 @@ Let \( (P, \le) \) be a **non-empty** partially ordered set in which **every non
 We do not prove Zorn's Lemma, and no proof is possible from the other everyday rules of set theory. It is equivalent to the **axiom of choice**, the principle already used to build right inverses of surjections in @thm-right-inverse-iff-surjective: from any family of non-empty sets one may choose one element from each. Mathematicians accept it as an axiom, and we do too. In this section we point out each place where it is used.
 
 ::: {.warning}
-"Maximal" is not "largest". The partially ordered set \( Q \) in @exm-partial-orders has two maximal elements and no largest one. For bases this is the familiar fact that a space has many bases: in \( \nR^2 \), both \( \{\e_1, \e_2\} \) and \( \{(1, 1), (1, -1)\} \) are maximal independent sets, and neither contains the other.
+"Maximal" is not "largest". The partially ordered set \( Q \) in @exm-partial-orders has two maximal elements and no largest one. For bases this is the familiar fact that a space has many bases: in \( \nR^2 \), both \( \{\cvec{e}_1, \cvec{e}_2\} \) and \( \{(1, 1), (1, -1)\} \) are maximal independent sets, and neither contains the other.
 :::
 
 ## Every vector space has a basis
@@ -121,7 +121,7 @@ Let \( V \) be a vector space over \( F \), and let \( S \subseteq V \) be a lin
 :::
 
 ::: {.idea}
-① Let \( P \) be the family of independent sets containing \( S \), ordered by \( \subseteq \). ② A chain has the union as an upper bound, because an independence test uses only finitely many vectors, and finitely many members of a chain all fit inside one of them. ③ Zorn gives a maximal \( B \). ④ If some \( \v \) were outside \( \Span(B) \), then \( B \cup \{\v\} \) would be a bigger independent set, so \( B \) spans.
+① Let \( P \) be the family of independent sets containing \( S \), ordered by \( \subseteq \). ② A chain has the union as an upper bound, because an independence test uses only finitely many vectors, and finitely many members of a chain all fit inside one of them. ③ Zorn gives a maximal \( B \). ④ If some \( \elem{v} \) were outside \( \Span(B) \), then \( B \cup \{\elem{v}\} \) would be a bigger independent set, so \( B \) spans.
 :::
 
 :::: {.proof}
@@ -137,15 +137,15 @@ If \( T_1, \dots, T_k \in C \) with \( k \ge 1 \), then one of them contains all
 We use induction on \( k \). For \( k = 1 \) there is nothing to prove. Suppose the claim holds for \( k \), and let \( T_1, \dots, T_{k+1} \in C \). By the induction hypothesis some \( T_j \) contains \( T_1, \dots, T_k \). Since \( C \) is a chain, \( T_j \subseteq T_{k+1} \) or \( T_{k+1} \subseteq T_j \). In the first case \( T_{k+1} \) contains all of \( T_1, \dots, T_{k+1} \), and in the second case \( T_j \) does.
 :::
 
-Now let \( (\u_1, \dots, \u_k) \) be a list of distinct vectors of \( U \). If \( k = 0 \), the empty list is independent. Otherwise, each \( \u_i \) lies in some \( T_i \in C \), and by the Claim one of \( T_1, \dots, T_k \), say \( T_j \), contains all the \( \u_i \). Since \( T_j \) is independent, the list \( (\u_1, \dots, \u_k) \) is independent. Hence \( U \) is independent, so \( U \in P \), and \( U \) is an upper bound of \( C \).
+Now let \( (\elem{u}_1, \dots, \elem{u}_k) \) be a list of distinct vectors of \( U \). If \( k = 0 \), the empty list is independent. Otherwise, each \( \elem{u}_i \) lies in some \( T_i \in C \), and by the Claim one of \( T_1, \dots, T_k \), say \( T_j \), contains all the \( \elem{u}_i \). Since \( T_j \) is independent, the list \( (\elem{u}_1, \dots, \elem{u}_k) \) is independent. Hence \( U \) is independent, so \( U \in P \), and \( U \) is an upper bound of \( C \).
 
 **Step 2: a maximal element.** By Step 1 and @thm-zorn, \( P \) has a maximal element \( B \). Thus \( B \) is independent and \( S \subseteq B \).
 
-**Step 3: \( B \) spans \( V \).** Suppose not, and let \( \v \in V \) with \( \v \notin \Span(B) \). Then \( \v \notin B \), since \( B \subseteq \Span(B) \). We show \( B \cup \{\v\} \) is independent. Take a list of distinct vectors of \( B \cup \{\v\} \). If \( \v \) is not in the list, the list lies in \( B \) and is independent. Otherwise, after reordering (which does not affect independence, as addition is commutative), the list is \( (\v, \w_1, \dots, \w_m) \) with distinct \( \w_i \in B \). Let
+**Step 3: \( B \) spans \( V \).** Suppose not, and let \( \elem{v} \in V \) with \( \elem{v} \notin \Span(B) \). Then \( \elem{v} \notin B \), since \( B \subseteq \Span(B) \). We show \( B \cup \{\elem{v}\} \) is independent. Take a list of distinct vectors of \( B \cup \{\elem{v}\} \). If \( \elem{v} \) is not in the list, the list lies in \( B \) and is independent. Otherwise, after reordering (which does not affect independence, as addition is commutative), the list is \( (\elem{v}, \elem{w}_1, \dots, \elem{w}_m) \) with distinct \( \elem{w}_i \in B \). Let
 \[
-a\v + b_1\w_1 + \dots + b_m\w_m = \0.
+a\elem{v} + b_1\elem{w}_1 + \dots + b_m\elem{w}_m = \elem{0}.
 \]
-If \( a \ne 0 \), then \( \v = -a^{-1}(b_1\w_1 + \dots + b_m\w_m) \in \Span(B) \), a contradiction. So \( a = 0 \), and then \( b_1 = \dots = b_m = 0 \) because \( B \) is independent. Hence \( B \cup \{\v\} \in P \), it contains \( B \), and it is not equal to \( B \). This contradicts the maximality of \( B \). Therefore \( \Span(B) = V \), and \( B \) is a basis of \( V \) containing \( S \).
+If \( a \ne 0 \), then \( \elem{v} = -a^{-1}(b_1\elem{w}_1 + \dots + b_m\elem{w}_m) \in \Span(B) \), a contradiction. So \( a = 0 \), and then \( b_1 = \dots = b_m = 0 \) because \( B \) is independent. Hence \( B \cup \{\elem{v}\} \in P \), it contains \( B \), and it is not equal to \( B \). This contradicts the maximality of \( B \). Therefore \( \Span(B) = V \), and \( B \) is a basis of \( V \) containing \( S \).
 ::::
 
 Notice where finiteness went. Steps 1 and 3 each look at only finitely many vectors at a time, which is all that linear algebra ever does. The one infinite step, "keep enlarging until you cannot", is handed to Zorn's Lemma.
@@ -157,7 +157,7 @@ Every vector space \( V \) over a field \( F \) has a basis.
 :::
 
 ::: {.proof}
-The empty set is linearly independent. By @thm-basis-extension-general with \( S = \emptyset \), \( V \) has a basis. For \( V = \{\0\} \) that basis is \( \emptyset \), since \( \Span(\emptyset) = \{\0\} \).
+The empty set is linearly independent. By @thm-basis-extension-general with \( S = \emptyset \), \( V \) has a basis. For \( V = \{\elem{0}\} \) that basis is \( \emptyset \), since \( \Span(\emptyset) = \{\elem{0}\} \).
 :::
 
 So \( F^{\nN} \) has a basis, and so do \( \nR^{\nR} \) and the continuous functions on \( [0, 1] \). The theorem does not tell us what these bases are.
@@ -257,7 +257,7 @@ In an infinite-dimensional space, "\( \dim V = \infty \)" hides real differences
 ::: {.enumerate options="label=(\alph*)"}
 1. Define what it means for an arbitrary subset \( S \) of a vector space \( V \) to be a basis of \( V \).
 2. State Zorn's Lemma, including the meaning of "chain" and "upper bound".
-3. True or false: \( \{ \e_i : i \in \nN \} \) is a basis of \( F^{\nN} \). Justify your answer.
+3. True or false: \( \{ \elem{e}_i : i \in \nN \} \) is a basis of \( F^{\nN} \). Justify your answer.
 4. True or false: every linearly independent subset of an infinite-dimensional space is infinite. Justify your answer.
 5. True or false: in a partially ordered set, a maximal element \( m \) satisfies \( p \le m \) for every \( p \). Justify your answer.
 :::
@@ -268,7 +268,7 @@ In an infinite-dimensional space, "\( \dim V = \infty \)" hides real differences
 
 (b) See @thm-zorn and @def-partial-order: a non-empty partially ordered set in which every non-empty chain (a subset whose elements are pairwise comparable) has an upper bound (an element of \( P \) above every element of the chain) has a maximal element.
 
-(c) False. The set is independent, but \( (1, 1, 1, \dots) \) is not a finite linear combination of the \( \e_i \) (@exm-sequence-standard-vectors).
+(c) False. The set is independent, but \( (1, 1, 1, \dots) \) is not a finite linear combination of the \( \elem{e}_i \) (@exm-sequence-standard-vectors).
 
 (d) False. The empty set and \( \{x\} \subseteq F[x] \) are finite independent subsets of the infinite-dimensional space \( F[x] \).
 
@@ -284,14 +284,14 @@ Let \( F^{(\nN)} \subseteq F^{\nN} \) be the set of sequences with only finitely
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( F^{(\nN)} \) is a subspace of \( F^{\nN} \).
-2. Prove that \( \{ \e_i : i \in \nN \} \) is a basis of \( F^{(\nN)} \).
+2. Prove that \( \{ \elem{e}_i : i \in \nN \} \) is a basis of \( F^{(\nN)} \).
 :::
 ::::
 
 ::: {.solution}
-(a) We use @thm-subspace-test. (1) The zero sequence has no non-zero entries, so \( \0 \in F^{(\nN)} \). (2) Let \( \x, \y \in F^{(\nN)} \), with non-zero entries only in finite sets of positions \( A \) and \( A' \). If \( i \notin A \cup A' \), then \( x_i + y_i = 0 + 0 = 0 \). So \( \x + \y \) has non-zero entries only in the finite set \( A \cup A' \), and \( \x + \y \in F^{(\nN)} \). (3) Let \( c \in F \). If \( i \notin A \), then \( cx_i = c \cdot 0 = 0 \), so \( c\x \in F^{(\nN)} \). Hence \( F^{(\nN)} \) is a subspace.
+(a) We use @thm-subspace-test. (1) The zero sequence has no non-zero entries, so \( \elem{0} \in F^{(\nN)} \). (2) Let \( \elem{x}, \elem{y} \in F^{(\nN)} \), with non-zero entries only in finite sets of positions \( A \) and \( A' \). If \( i \notin A \cup A' \), then \( x_i + y_i = 0 + 0 = 0 \). So \( \elem{x} + \elem{y} \) has non-zero entries only in the finite set \( A \cup A' \), and \( \elem{x} + \elem{y} \in F^{(\nN)} \). (3) Let \( c \in F \). If \( i \notin A \), then \( cx_i = c \cdot 0 = 0 \), so \( c\elem{x} \in F^{(\nN)} \). Hence \( F^{(\nN)} \) is a subspace.
 
-(b) Each \( \e_i \) lies in \( F^{(\nN)} \), and the set is independent by @exm-sequence-standard-vectors. For spanning, let \( \x \in F^{(\nN)} \) have non-zero entries only in positions \( i_1, \dots, i_m \). Then \( \x \) and \( x_{i_1}\e_{i_1} + \dots + x_{i_m}\e_{i_m} \) agree in positions \( i_1, \dots, i_m \) and are both \( 0 \) elsewhere, so they are equal. Hence \( \{ \e_i : i \in \nN \} \) is a basis of \( F^{(\nN)} \).
+(b) Each \( \elem{e}_i \) lies in \( F^{(\nN)} \), and the set is independent by @exm-sequence-standard-vectors. For spanning, let \( \elem{x} \in F^{(\nN)} \) have non-zero entries only in positions \( i_1, \dots, i_m \). Then \( \elem{x} \) and \( x_{i_1}\elem{e}_{i_1} + \dots + x_{i_m}\elem{e}_{i_m} \) agree in positions \( i_1, \dots, i_m \) and are both \( 0 \) elsewhere, so they are equal. Hence \( \{ \elem{e}_i : i \in \nN \} \) is a basis of \( F^{(\nN)} \).
 :::
 
 :::: {#exr-infinite-dimensional-b2}
@@ -335,7 +335,7 @@ Let \( a_1t_1 + \dots + a_nt_n = 0 \). Evaluating at \( m_j \) gives \( a_jr_j =
 :::: {#exr-infinite-dimensional-c1}
 [C1: Complements in Any Dimension]
 
-Let \( U \) be a subspace of a vector space \( V \), of any dimension. Prove that there is a subspace \( W \) of \( V \) with \( V = U \oplus W \), that is, every \( \v \in V \) can be written **uniquely** as \( \u + \w \) with \( \u \in U \), \( \w \in W \).
+Let \( U \) be a subspace of a vector space \( V \), of any dimension. Prove that there is a subspace \( W \) of \( V \) with \( V = U \oplus W \), that is, every \( \elem{v} \in V \) can be written **uniquely** as \( \elem{u} + \elem{w} \) with \( \elem{u} \in U \), \( \elem{w} \in W \).
 
 *Hint: @thm-basis-extension-general.*
 ::::
@@ -343,11 +343,11 @@ Let \( U \) be a subspace of a vector space \( V \), of any dimension. Prove tha
 ::: {.solution}
 By @thm-every-space-has-basis, \( U \) has a basis \( B_U \). It is independent in \( V \), so by @thm-basis-extension-general there is a basis \( B \) of \( V \) with \( B_U \subseteq B \). Let \( W = \Span(B \setminus B_U) \), a subspace by @thm-span-subspace.
 
-*Existence.* Let \( \v \in V \). Since \( B \) spans, \( \v = \sum_i a_i\u_i + \sum_j b_j\w_j \), a finite sum with \( \u_i \in B_U \) and \( \w_j \in B \setminus B_U \). The first sum lies in \( U \) and the second in \( W \).
+*Existence.* Let \( \elem{v} \in V \). Since \( B \) spans, \( \elem{v} = \sum_i a_i\elem{u}_i + \sum_j b_j\elem{w}_j \), a finite sum with \( \elem{u}_i \in B_U \) and \( \elem{w}_j \in B \setminus B_U \). The first sum lies in \( U \) and the second in \( W \).
 
-*\( U \cap W = \{\0\} \).* Let \( \v \in U \cap W \). Since \( B_U \) spans \( U \) and \( B \setminus B_U \) spans \( W \), we have \( \v = \sum_i a_i\u_i = \sum_j b_j\w_j \) with distinct \( \u_i \in B_U \) and distinct \( \w_j \in B \setminus B_U \). Then \( \sum_i a_i\u_i - \sum_j b_j\w_j = \0 \) is a combination of a list of distinct vectors of \( B \), because \( B_U \) and \( B \setminus B_U \) are disjoint. Since \( B \) is independent, every \( a_i \) and \( b_j \) is \( 0 \), so \( \v = \0 \).
+*\( U \cap W = \{\elem{0}\} \).* Let \( \elem{v} \in U \cap W \). Since \( B_U \) spans \( U \) and \( B \setminus B_U \) spans \( W \), we have \( \elem{v} = \sum_i a_i\elem{u}_i = \sum_j b_j\elem{w}_j \) with distinct \( \elem{u}_i \in B_U \) and distinct \( \elem{w}_j \in B \setminus B_U \). Then \( \sum_i a_i\elem{u}_i - \sum_j b_j\elem{w}_j = \elem{0} \) is a combination of a list of distinct vectors of \( B \), because \( B_U \) and \( B \setminus B_U \) are disjoint. Since \( B \) is independent, every \( a_i \) and \( b_j \) is \( 0 \), so \( \elem{v} = \elem{0} \).
 
-*Uniqueness.* If \( \u + \w = \u' + \w' \) with \( \u, \u' \in U \) and \( \w, \w' \in W \), then \( \u - \u' = \w' - \w \) lies in \( U \cap W = \{\0\} \). Hence \( \u = \u' \) and \( \w = \w' \). This proves \( V = U \oplus W \).
+*Uniqueness.* If \( \elem{u} + \elem{w} = \elem{u}' + \elem{w}' \) with \( \elem{u}, \elem{u}' \in U \) and \( \elem{w}, \elem{w}' \in W \), then \( \elem{u} - \elem{u}' = \elem{w}' - \elem{w} \) lies in \( U \cap W = \{\elem{0}\} \). Hence \( \elem{u} = \elem{u}' \) and \( \elem{w} = \elem{w}' \). This proves \( V = U \oplus W \).
 :::
 
 :::: {#exr-infinite-dimensional-c2}
@@ -365,7 +365,7 @@ By @thm-every-space-has-basis, \( U \) has a basis \( B_U \). It is independent 
 ::: {.solution}
 (a) Let \( A = \bigcup_{n} A_n \). If \( A = \emptyset \) there is nothing to prove; otherwise fix \( a^* \in A \). For each \( n \) with \( A_n \ne \emptyset \), choose a surjection \( \sigma_n \colon \nN \to A_n \) (this is where choice is used). Define \( h \colon \nN \times \nN \to A \) by \( h(n, m) = \sigma_n(m) \) if \( A_n \ne \emptyset \), and \( h(n, m) = a^* \) otherwise. Every \( a \in A \) lies in some non-empty \( A_n \) and equals \( \sigma_n(m) \) for some \( m \), so \( h \) is surjective. By @lem-countable-sets (b) and (a), \( A \) is countable.
 
-(b) If the basis is empty, \( V = \{\0\} \) is countable. Otherwise list the basis as \( \sigma(0), \sigma(1), \dots \) for a surjection \( \sigma \colon \nN \to B \). Every \( \v \in V \) is a combination of finitely many basis vectors, all among \( \sigma(0), \dots, \sigma(n) \) for some \( n \). Hence \( V = \bigcup_n V_n \) with \( V_n = \Span(\sigma(0), \dots, \sigma(n)) \). The map \( \nQ^{n+1} \to V_n \), \( (q_0, \dots, q_n) \mapsto \sum_i q_i\sigma(i) \), is surjective, so each \( V_n \) is countable by @lem-countable-sets (d) and (a). By (a), \( V \) is countable.
+(b) If the basis is empty, \( V = \{\elem{0}\} \) is countable. Otherwise list the basis as \( \sigma(0), \sigma(1), \dots \) for a surjection \( \sigma \colon \nN \to B \). Every \( \elem{v} \in V \) is a combination of finitely many basis vectors, all among \( \sigma(0), \dots, \sigma(n) \) for some \( n \). Hence \( V = \bigcup_n V_n \) with \( V_n = \Span(\sigma(0), \dots, \sigma(n)) \). The map \( \nQ^{n+1} \to V_n \), \( (q_0, \dots, q_n) \mapsto \sum_i q_i\sigma(i) \), is surjective, so each \( V_n \) is countable by @lem-countable-sets (d) and (a). By (a), \( V \) is countable.
 
 (c) By @thm-every-space-has-basis, \( \nR \) has a basis over \( \nQ \). If some basis were countable, then \( \nR \) would be countable by (b), contradicting @lem-reals-uncountable. Hence every basis is uncountable.
 :::
