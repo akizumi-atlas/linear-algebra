@@ -4,7 +4,7 @@ Chapter 6 ended with a lemma about any polynomial that kills an operator: if it 
 
 ## Splitting the space along the minimal polynomial
 
-Here is the question. Diagonalization splits \( V \) into eigenspaces, and it can fail. What splitting survives for **every** operator? The minimal polynomial suggests one. By @thm-unique-factorization-polynomials, if \( V \ne \{\0\} \), then \( m_T \) (monic, of degree at least \( 1 \) by @thm-minimal-polynomial-divides) factors as
+Here is the question. Diagonalization splits \( V \) into eigenspaces, and it can fail. What splitting survives for **every** operator? The minimal polynomial suggests one. By @thm-unique-factorization-polynomials, if \( V \ne \{\elem{0}\} \), then \( m_T \) (monic, of degree at least \( 1 \) by @thm-minimal-polynomial-divides) factors as
 \[
 m_T = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k},
 \]
@@ -15,7 +15,7 @@ with \( p_1, \dots, p_k \) **distinct** monic irreducible polynomials and expone
 ::: {#thm-primary-decomposition}
 [Primary Decomposition Theorem]
 
-Let \( V \ne \{\0\} \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and let \( m_T = p_1^{e_1} \cdots p_k^{e_k} \), where \( p_1, \dots, p_k \) are distinct monic irreducible polynomials and \( e_i \ge 1 \). Put
+Let \( V \ne \{\elem{0}\} \) be a finite-dimensional vector space over \( F \), let \( T \in \Lin{V} \), and let \( m_T = p_1^{e_1} \cdots p_k^{e_k} \), where \( p_1, \dots, p_k \) are distinct monic irreducible polynomials and \( e_i \ge 1 \). Put
 \[
 V_i \coloneqq \ker p_i(T)^{e_i} \qquad (i = 1, \dots, k).
 \]
@@ -53,33 +53,33 @@ U = \ker q_1(R) \oplus W, \qquad W \coloneqq \ker q(R),
 \]
 with the projections onto the two summands along each other equal to \( (bq)(R) \) and \( (aq_1)(R) \).
 
-The subspace \( W \) is \( R \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)); write \( S = R|_W \). Because \( W \) is \( R \)-invariant, \( S^{j}\w = R^{j}\w \) for every \( j \ge 0 \) and \( \w \in W \), hence \( g(S)\w = g(R)\w \) for every \( g \in F[x] \). In particular \( q(S) = 0 \). By the induction hypothesis applied to \( W \), \( S \in \Lin{W} \) and \( q_2, \dots, q_r \),
+The subspace \( W \) is \( R \)-invariant (@thm-kernel-image-of-polynomial-invariant (b)); write \( S = R|_W \). Because \( W \) is \( R \)-invariant, \( S^{j}\elem{w} = R^{j}\elem{w} \) for every \( j \ge 0 \) and \( \elem{w} \in W \), hence \( g(S)\elem{w} = g(R)\elem{w} \) for every \( g \in F[x] \). In particular \( q(S) = 0 \). By the induction hypothesis applied to \( W \), \( S \in \Lin{W} \) and \( q_2, \dots, q_r \),
 \[
 W = \ker q_2(S) \oplus \dots \oplus \ker q_r(S),
 \]
 with the projection of \( W \) onto its \( i \)-th summand equal to \( h_i(S) \) for some \( h_i \in F[x] \). For \( i \ge 2 \) we have \( q_i \mid q \), so \( \ker q_i(R) \subseteq \ker q(R) = W \), and therefore
 \[
-\ker q_i(S) = \{\, \w \in W : q_i(R)\w = \0 \,\} = \ker q_i(R) \cap W = \ker q_i(R) .
+\ker q_i(S) = \{\, \elem{w} \in W : q_i(R)\elem{w} = \elem{0} \,\} = \ker q_i(R) \cap W = \ker q_i(R) .
 \]
 
-So \( U = \ker q_1(R) + \dots + \ker q_r(R) \), and the sum is direct: if \( \0 = \u_1 + \dots + \u_r \) with \( \u_i \in \ker q_i(R) \), then \( \u_2 + \dots + \u_r \in W \), so \( \u_1 = \0 \) and \( \u_2 + \dots + \u_r = \0 \) by the directness of \( U = \ker q_1(R) \oplus W \), and then every \( \u_i = \0 \) by the directness of \( W \) (@thm-direct-sum-k-criteria, (a) \( \imp \) (b) and back).
+So \( U = \ker q_1(R) + \dots + \ker q_r(R) \), and the sum is direct: if \( \elem{0} = \elem{u}_1 + \dots + \elem{u}_r \) with \( \elem{u}_i \in \ker q_i(R) \), then \( \elem{u}_2 + \dots + \elem{u}_r \in W \), so \( \elem{u}_1 = \elem{0} \) and \( \elem{u}_2 + \dots + \elem{u}_r = \elem{0} \) by the directness of \( U = \ker q_1(R) \oplus W \), and then every \( \elem{u}_i = \elem{0} \) by the directness of \( W \) (@thm-direct-sum-k-criteria, (a) \( \imp \) (b) and back).
 
-Finally the projections. For \( \v \in U \), the component in \( \ker q_1(R) \) is \( (bq)(R)\v \). For \( i \ge 2 \), the component of \( \v \) in \( \ker q_i(R) \) is the component in \( \ker q_i(S) \) of the \( W \)-part \( (aq_1)(R)\v \), namely \( h_i(S)(aq_1)(R)\v = \big(h_i\,aq_1\big)(R)\v \), the middle step because \( g(S) \) and \( g(R) \) agree on \( W \). Each projection is therefore a polynomial in \( R \).
+Finally the projections. For \( \elem{v} \in U \), the component in \( \ker q_1(R) \) is \( (bq)(R)\elem{v} \). For \( i \ge 2 \), the component of \( \elem{v} \) in \( \ker q_i(R) \) is the component in \( \ker q_i(S) \) of the \( W \)-part \( (aq_1)(R)\elem{v} \), namely \( h_i(S)(aq_1)(R)\elem{v} = \big(h_i\,aq_1\big)(R)\elem{v} \), the middle step because \( g(S) \) and \( g(R) \) agree on \( W \). Each projection is therefore a polynomial in \( R \).
 :::
 
 The polynomials \( p_1^{e_1}, \dots, p_k^{e_k} \) are pairwise coprime by the paragraph above, and their product \( m_T \) annihilates \( T \). The Claim, applied to \( V \), \( T \) and these polynomials, gives \( V = V_1 \oplus \dots \oplus V_k \) with each projection \( h_i(T) \) a polynomial in \( T \). This proves (a) and (d).
 
-(b) Each \( V_i \) is the kernel of a polynomial in \( T \), so it is \( T \)-invariant by @thm-kernel-image-of-polynomial-invariant (b). That \( V_i \ne \{\0\} \) will follow from (c): the minimal polynomial of an operator on the zero space is \( 1 \), and \( p_i^{e_i} \ne 1 \).
+(b) Each \( V_i \) is the kernel of a polynomial in \( T \), so it is \( T \)-invariant by @thm-kernel-image-of-polynomial-invariant (b). That \( V_i \ne \{\elem{0}\} \) will follow from (c): the minimal polynomial of an operator on the zero space is \( 1 \), and \( p_i^{e_i} \ne 1 \).
 
-(c) Each \( V_i \) is \( T \)-invariant by (b), so \( (T|_{V_i})^{j}\v = T^{j}\v \) for every \( j \ge 0 \) and \( \v \in V_i \), and hence
+(c) Each \( V_i \) is \( T \)-invariant by (b), so \( (T|_{V_i})^{j}\elem{v} = T^{j}\elem{v} \) for every \( j \ge 0 \) and \( \elem{v} \in V_i \), and hence
 \[
 g(T|_{V_i}) = g(T)|_{V_i} \qquad \text{for every } g \in F[x] . \tag{$\ast$}
 \]
-Let \( q_i = m_{T|_{V_i}} \). By \( (\ast) \), \( p_i^{e_i}(T|_{V_i}) = p_i^{e_i}(T)|_{V_i} = 0 \), so \( q_i \mid p_i^{e_i} \) (@thm-minimal-polynomial-divides), and \( q_i = p_i^{f_i} \) with \( 0 \le f_i \le e_i \) by @lem-monic-divisors. Put \( q = q_1 \cdots q_k \). For \( \v_i \in V_i \), polynomials in \( T \) commute (@thm-evaluation-homomorphism (c)), so
+Let \( q_i = m_{T|_{V_i}} \). By \( (\ast) \), \( p_i^{e_i}(T|_{V_i}) = p_i^{e_i}(T)|_{V_i} = 0 \), so \( q_i \mid p_i^{e_i} \) (@thm-minimal-polynomial-divides), and \( q_i = p_i^{f_i} \) with \( 0 \le f_i \le e_i \) by @lem-monic-divisors. Put \( q = q_1 \cdots q_k \). For \( \elem{v}_i \in V_i \), polynomials in \( T \) commute (@thm-evaluation-homomorphism (c)), so
 \[
-q(T)\v_i = \Big(\prod_{j \ne i} q_j\Big)(T)\; q_i(T)\v_i = \Big(\prod_{j \ne i} q_j\Big)(T)\; q_i(T|_{V_i})\v_i = \0 ,
+q(T)\elem{v}_i = \Big(\prod_{j \ne i} q_j\Big)(T)\; q_i(T)\elem{v}_i = \Big(\prod_{j \ne i} q_j\Big)(T)\; q_i(T|_{V_i})\elem{v}_i = \elem{0} ,
 \]
-using \( (\ast) \) again. By (a), every \( \v \in V \) is a sum of such \( \v_i \), so \( q(T) = 0 \), and \( m_T \mid q \) by @thm-minimal-polynomial-divides. Comparing degrees (@prp-divisibility-properties (c), @thm-degree-of-product),
+using \( (\ast) \) again. By (a), every \( \elem{v} \in V \) is a sum of such \( \elem{v}_i \), so \( q(T) = 0 \), and \( m_T \mid q \) by @thm-minimal-polynomial-divides. Comparing degrees (@prp-divisibility-properties (c), @thm-degree-of-product),
 \[
 \sum_{i=1}^{k} e_i \deg p_i = \deg m_T \le \deg q = \sum_{i=1}^{k} f_i \deg p_i .
 \]
@@ -111,7 +111,7 @@ Following @thm-kernel-splitting (c) with \( p = x - 2 \), \( q = x^2 + 1 \), \( 
 \[
 h_1(\C)\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \frac{x + 2y + 4z}{5}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix},
 \]
-which lies in \( V_1 \), is \( \0 \) on \( V_2 \), and fixes \( (1, 0, 1) \).
+which lies in \( V_1 \), is \( \cvec{0} \) on \( V_2 \), and fixes \( (1, 0, 1) \).
 
 *The adapted basis.* \( \C(1, 0, 1) = (2, 0, 2) \). On \( V_2 \), \( \C(-2, 1, 0) = (0, -2, 1) = -2(-2, 1, 0) + (-4, 0, 1) \) and \( \C(-4, 0, 1) = (2, -5, 2) = -5(-2, 1, 0) + 2(-4, 0, 1) \). So in the basis \( \cB = \big((1, 0, 1), (-2, 1, 0), (-4, 0, 1)\big) \),
 \[
@@ -121,11 +121,11 @@ The second block has trace \( 0 \) and determinant \( -4 + 5 = 1 \), so its char
 :::
 
 ::: {.warning}
-**The pieces are kernels of the powers \( p_i^{e_i} \), not of the \( p_i \).** Replacing \( \ker p_i(T)^{e_i} \) by \( \ker p_i(T) \) can lose most of the space. For \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \), \( m_{\J} = (x - 1)^2 \), and the primary decomposition has the single piece \( \ker(\J - \I)^2 = F^2 \); but \( \ker(\J - \I) = \Span(\e_1) \) is only a line. The sum of the kernels \( \ker p_i(T) \) is still direct, but it equals \( V \) only when every \( e_i = 1 \), which is the subject of the next subsection.
+**The pieces are kernels of the powers \( p_i^{e_i} \), not of the \( p_i \).** Replacing \( \ker p_i(T)^{e_i} \) by \( \ker p_i(T) \) can lose most of the space. For \( \J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \), \( m_{\J} = (x - 1)^2 \), and the primary decomposition has the single piece \( \ker(\J - \I)^2 = F^2 \); but \( \ker(\J - \I) = \Span(\cvec{e}_1) \) is only a line. The sum of the kernels \( \ker p_i(T) \) is still direct, but it equals \( V \) only when every \( e_i = 1 \), which is the subject of the next subsection.
 :::
 
 ::: {.check}
-Let \( T \in \Lin{V} \), \( V \ne \{\0\} \) finite-dimensional over \( \nQ \), satisfy \( T^3 = T^2 \) but \( T^2 \ne T \). Which polynomials can \( m_T \) be? What are the pieces of the primary decomposition?
+Let \( T \in \Lin{V} \), \( V \ne \{\elem{0}\} \) finite-dimensional over \( \nQ \), satisfy \( T^3 = T^2 \) but \( T^2 \ne T \). Which polynomials can \( m_T \) be? What are the pieces of the primary decomposition?
 :::
 
 ::: {.solution}
@@ -155,11 +155,11 @@ In that case \( \lambda_1, \dots, \lambda_k \) are the distinct eigenvalues of \
 :::
 
 ::: {.proof}
-(a) \( \imp \) (b). Let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \), let \( \cB \) be a basis of eigenvectors (@thm-diagonalization (b)), and put \( q = (x - \lambda_1)\cdots(x - \lambda_k) \). For \( \v \in \cB \) with eigenvalue \( \lambda_j \), induction on \( i \) gives \( T^{i}\v = \lambda_j^{i}\v \), hence \( q(T)\v = q(\lambda_j)\v = \0 \), as \( x - \lambda_j \) is a factor of \( q \). So \( q(T) \) and the zero operator agree on a basis, and \( q(T) = 0 \) by the uniqueness in @thm-linear-transform-basis. Hence \( m_T \mid q \), and by @lem-monic-divisors \( m_T \) is a product of some of the factors \( x - \lambda_i \). Each \( \lambda_i \) is a root of \( m_T \) by @thm-minimal-polynomial-roots, so no factor is missing, and \( m_T = q \).
+(a) \( \imp \) (b). Let \( \lambda_1, \dots, \lambda_k \) be the distinct eigenvalues of \( T \), let \( \cB \) be a basis of eigenvectors (@thm-diagonalization (b)), and put \( q = (x - \lambda_1)\cdots(x - \lambda_k) \). For \( \elem{v} \in \cB \) with eigenvalue \( \lambda_j \), induction on \( i \) gives \( T^{i}\elem{v} = \lambda_j^{i}\elem{v} \), hence \( q(T)\elem{v} = q(\lambda_j)\elem{v} = \elem{0} \), as \( x - \lambda_j \) is a factor of \( q \). So \( q(T) \) and the zero operator agree on a basis, and \( q(T) = 0 \) by the uniqueness in @thm-linear-transform-basis. Hence \( m_T \mid q \), and by @lem-monic-divisors \( m_T \) is a product of some of the factors \( x - \lambda_i \). Each \( \lambda_i \) is a root of \( m_T \) by @thm-minimal-polynomial-roots, so no factor is missing, and \( m_T = q \).
 
 (b) \( \imp \) (c). Take \( q = m_T \).
 
-(c) \( \imp \) (a). Let \( q = (x - \mu_1)\cdots(x - \mu_r) \) with distinct \( \mu_j \) annihilate \( T \). Each factor \( x - \mu_j \) is monic irreducible, being of degree \( 1 \) (@thm-degree-of-product: a factorization would leave one factor constant). By @thm-minimal-polynomial-divides and @lem-monic-divisors, \( m_T = (x - \lambda_1)\cdots(x - \lambda_k) \) for some distinct \( \lambda_i \) among the \( \mu_j \), and \( k \ge 1 \) since \( V \ne \{\0\} \). By @thm-minimal-polynomial-roots, \( \lambda_1, \dots, \lambda_k \) are exactly the eigenvalues of \( T \). Apply @thm-primary-decomposition with \( p_i = x - \lambda_i \) and \( e_i = 1 \):
+(c) \( \imp \) (a). Let \( q = (x - \mu_1)\cdots(x - \mu_r) \) with distinct \( \mu_j \) annihilate \( T \). Each factor \( x - \mu_j \) is monic irreducible, being of degree \( 1 \) (@thm-degree-of-product: a factorization would leave one factor constant). By @thm-minimal-polynomial-divides and @lem-monic-divisors, \( m_T = (x - \lambda_1)\cdots(x - \lambda_k) \) for some distinct \( \lambda_i \) among the \( \mu_j \), and \( k \ge 1 \) since \( V \ne \{\elem{0}\} \). By @thm-minimal-polynomial-roots, \( \lambda_1, \dots, \lambda_k \) are exactly the eigenvalues of \( T \). Apply @thm-primary-decomposition with \( p_i = x - \lambda_i \) and \( e_i = 1 \):
 \[
 V = \ker(T - \lambda_1\id_V) \oplus \dots \oplus \ker(T - \lambda_k\id_V) = E_{\lambda_1}(T) \oplus \dots \oplus E_{\lambda_k}(T).
 \]
@@ -201,9 +201,9 @@ Let \( V \) be finite-dimensional, \( T \in \Lin{V} \) diagonalizable, and \( U 
 :::
 
 ::: {.proof}
-If \( U = \{\0\} \), the empty basis gives the empty (diagonal) matrix, and both statements are trivial. Let \( U \ne \{\0\} \). By @thm-diagonalizable-iff-minimal-distinct-linear ((a) \( \imp \) (b)), \( m_T = (x - \lambda_1)\cdots(x - \lambda_k) \) with distinct \( \lambda_i \), the eigenvalues of \( T \). Since \( U \) is \( T \)-invariant, \( (T|_U)^{j}\u = T^{j}\u \) for every \( j \ge 0 \) and \( \u \in U \), so \( m_T(T|_U) = m_T(T)|_U = 0 \) and \( m_T \) is a product of distinct linear factors annihilating \( T|_U \). By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \imp \) (a)), \( T|_U \) is diagonalizable.
+If \( U = \{\elem{0}\} \), the empty basis gives the empty (diagonal) matrix, and both statements are trivial. Let \( U \ne \{\elem{0}\} \). By @thm-diagonalizable-iff-minimal-distinct-linear ((a) \( \imp \) (b)), \( m_T = (x - \lambda_1)\cdots(x - \lambda_k) \) with distinct \( \lambda_i \), the eigenvalues of \( T \). Since \( U \) is \( T \)-invariant, \( (T|_U)^{j}\elem{u} = T^{j}\elem{u} \) for every \( j \ge 0 \) and \( \elem{u} \in U \), so \( m_T(T|_U) = m_T(T)|_U = 0 \) and \( m_T \) is a product of distinct linear factors annihilating \( T|_U \). By @thm-diagonalizable-iff-minimal-distinct-linear ((c) \( \imp \) (a)), \( T|_U \) is diagonalizable.
 
-For the decomposition, @thm-diagonalization (c) applied to \( T|_U \) gives \( U = \bigoplus_\mu E_\mu(T|_U) \), over the eigenvalues \( \mu \) of \( T|_U \). An eigenvector of \( T|_U \) is an eigenvector of \( T \) lying in \( U \), so \( E_\mu(T|_U) = U \cap E_\mu(T) \), and every such \( \mu \) is in \( \spec(T) \). For \( \lambda \in \spec(T) \) that is not an eigenvalue of \( T|_U \), \( U \cap E_\lambda(T) = \{\0\} \), and adding zero summands does not change a direct sum.
+For the decomposition, @thm-diagonalization (c) applied to \( T|_U \) gives \( U = \bigoplus_\mu E_\mu(T|_U) \), over the eigenvalues \( \mu \) of \( T|_U \). An eigenvector of \( T|_U \) is an eigenvector of \( T \) lying in \( U \), so \( E_\mu(T|_U) = U \cap E_\mu(T) \), and every such \( \mu \) is in \( \spec(T) \). For \( \lambda \in \spec(T) \) that is not an eigenvalue of \( T|_U \), \( U \cap E_\lambda(T) = \{\elem{0}\} \), and adding zero summands does not change a direct sum.
 :::
 
 The second statement says that an invariant subspace of a diagonalizable operator is spanned by the eigenvectors it contains. It will be the key step in Section 9, where two commuting diagonalizable operators are diagonalized by a single basis.
@@ -235,7 +235,7 @@ The decomposition makes \( p_T \) the product of the characteristic polynomials 
 ::: {.proof}
 By @thm-primary-decomposition, \( V = V_1 \oplus \dots \oplus V_k \) with each \( V_i \) invariant, non-zero, and \( m_{T|_{V_i}} = (x - \lambda_i)^{s_i} \). By @thm-direct-sum-invariant-block-diagonal, \( p_T = p_{T|_{V_1}} \cdots p_{T|_{V_k}} \). So each \( p_{T|_{V_i}} \) is a monic divisor of \( p_T \), and by @lem-monic-divisors it is a product of powers of the \( x - \lambda_j \). Its roots are the eigenvalues of \( T|_{V_i} \) (@thm-eigenvalue-characterizations), which are the roots of \( m_{T|_{V_i}} = (x - \lambda_i)^{s_i} \) (@thm-minimal-polynomial-roots), that is, only \( \lambda_i \). So \( p_{T|_{V_i}} = (x - \lambda_i)^{d_i} \), with \( d_i = \deg p_{T|_{V_i}} = \dim V_i \) (@thm-charpoly-coefficients). Then \( p_T = \prod_i (x - \lambda_i)^{d_i} \), and since the \( \lambda_i \) are distinct, @lem-multiplicity-cofactor gives \( a_T(\lambda_i) = d_i \).
 
-If \( T\v = \lambda_i\v \), then \( (T - \lambda_i\id_V)^{s_i}\v = \0 \) since \( s_i \ge 1 \), so \( E_{\lambda_i}(T) \subseteq V_i \). If \( s_i = 1 \), the two spaces are equal by definition. Conversely, if \( E_{\lambda_i}(T) = V_i \), then \( x - \lambda_i \) annihilates \( T|_{V_i} \), so \( m_{T|_{V_i}} = (x - \lambda_i)^{s_i} \) divides \( x - \lambda_i \), and \( s_i = 1 \).
+If \( T\elem{v} = \lambda_i\elem{v} \), then \( (T - \lambda_i\id_V)^{s_i}\elem{v} = \elem{0} \) since \( s_i \ge 1 \), so \( E_{\lambda_i}(T) \subseteq V_i \). If \( s_i = 1 \), the two spaces are equal by definition. Conversely, if \( E_{\lambda_i}(T) = V_i \), then \( x - \lambda_i \) annihilates \( T|_{V_i} \), so \( m_{T|_{V_i}} = (x - \lambda_i)^{s_i} \) divides \( x - \lambda_i \), and \( s_i = 1 \).
 :::
 
 So, when \( p_T \) splits, the dimension of the \( i \)-th piece is the algebraic multiplicity \( a(\lambda_i) \), and inside it the eigenspace has dimension \( g(\lambda_i) \). The operator is diagonalizable exactly when all these pieces are eigenspaces, which ties together the three criteria of this chapter: \( g(\lambda_i) = a(\lambda_i) \) for all \( i \) (Section 4), every \( s_i = 1 \) (this section), and every piece \( \ker(T - \lambda_i\id_V)^{s_i} \) equal to \( \ker(T - \lambda_i\id_V) \).
@@ -262,7 +262,7 @@ So, when \( p_T \) splits, the dimension of the \( i \)-th piece is the algebrai
 ::::
 
 ::: {.solution}
-(a) If \( V \ne \{\0\} \) is finite-dimensional and \( m_T = p_1^{e_1} \cdots p_k^{e_k} \) with distinct monic irreducible \( p_i \), then \( V = \bigoplus_i \ker p_i(T)^{e_i} \); the summands are invariant and non-zero, \( T \) restricted to the \( i \)-th has minimal polynomial \( p_i^{e_i} \), and the projections are polynomials in \( T \) (@thm-primary-decomposition).
+(a) If \( V \ne \{\elem{0}\} \) is finite-dimensional and \( m_T = p_1^{e_1} \cdots p_k^{e_k} \) with distinct monic irreducible \( p_i \), then \( V = \bigoplus_i \ker p_i(T)^{e_i} \); the summands are invariant and non-zero, \( T \) restricted to the \( i \)-th has minimal polynomial \( p_i^{e_i} \), and the projections are polynomials in \( T \) (@thm-primary-decomposition).
 
 (b) \( T \) is diagonalizable if and only if \( m_T \) is a product of distinct monic linear factors over \( F \) (@thm-diagonalizable-iff-minimal-distinct-linear).
 
@@ -297,7 +297,7 @@ Determine whether each matrix is diagonalizable over the given field. Justify yo
 
 (c) \( x^3 - 4x = x(x - 2)(x + 2) \) annihilates \( \A \), and \( 0, 2, -2 \) are distinct in \( \nQ \). Diagonalizable, by condition (c) of @thm-diagonalizable-iff-minimal-distinct-linear.
 
-(d) \( m_{\A} \mid x^2 + 1 \). Over \( \nR \), \( x^2 + 1 \) has no root, so it is irreducible (@thm-irreducible-deg-2-3), and \( m_{\A} = x^2 + 1 \) (it is not \( 1 \) since \( \A \) acts on \( \nR^2 \ne \{\0\} \)). It does not split over \( \nR \), so \( \A \) is not diagonalizable over \( \nR \). Over \( \nC \), \( x^2 + 1 = (x - i)(x + i) \) with \( i \ne -i \), so condition (c) holds and \( \A \) is diagonalizable over \( \nC \).
+(d) \( m_{\A} \mid x^2 + 1 \). Over \( \nR \), \( x^2 + 1 \) has no root, so it is irreducible (@thm-irreducible-deg-2-3), and \( m_{\A} = x^2 + 1 \) (it is not \( 1 \) since \( \A \) acts on \( \nR^2 \ne \{\cvec{0}\} \)). It does not split over \( \nR \), so \( \A \) is not diagonalizable over \( \nR \). Over \( \nC \), \( x^2 + 1 = (x - i)(x + i) \) with \( i \ne -i \), so condition (c) holds and \( \A \) is diagonalizable over \( \nC \).
 :::
 
 :::: {#exr-primary-decomposition-b2}
@@ -378,29 +378,29 @@ Let \( p \) be a prime and \( \A \in M_n(\nF_p) \), \( n \ge 1 \), with \( \A^p 
 :::: {#exr-primary-decomposition-c2}
 [C2: Irreducible minimal polynomials]
 
-Let \( V \ne \{\0\} \) be finite-dimensional, \( T \in \Lin{V} \), and suppose \( m_T \) is **irreducible**, of degree \( d \). For \( \v \in V \), let \( W_\v = \{ q(T)\v : q \in F[x] \} \).
+Let \( V \ne \{\elem{0}\} \) be finite-dimensional, \( T \in \Lin{V} \), and suppose \( m_T \) is **irreducible**, of degree \( d \). For \( \elem{v} \in V \), let \( W_{\elem{v}} = \{ q(T)\elem{v} : q \in F[x] \} \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that \( W_\v \) is the smallest \( T \)-invariant subspace of \( V \) containing \( \v \).
-2. Let \( \v \ne \0 \). Prove that \( (\v, T\v, \dots, T^{d-1}\v) \) is a basis of \( W_\v \). In particular \( \dim W_\v = d \).
-3. Deduce that the only \( T \)-invariant subspaces of \( W_\v \) are \( \{\0\} \) and \( W_\v \).
-4. Prove that \( V \) is a direct sum of subspaces of the form \( W_\v \), and hence that \( d \) divides \( \dim V \).
+1. Show that \( W_{\elem{v}} \) is the smallest \( T \)-invariant subspace of \( V \) containing \( \elem{v} \).
+2. Let \( \elem{v} \ne \elem{0} \). Prove that \( (\elem{v}, T\elem{v}, \dots, T^{d-1}\elem{v}) \) is a basis of \( W_{\elem{v}} \). In particular \( \dim W_{\elem{v}} = d \).
+3. Deduce that the only \( T \)-invariant subspaces of \( W_{\elem{v}} \) are \( \{\elem{0}\} \) and \( W_{\elem{v}} \).
+4. Prove that \( V \) is a direct sum of subspaces of the form \( W_{\elem{v}} \), and hence that \( d \) divides \( \dim V \).
 5. Illustrate with the rotation \( \R \) of \( \nR^2 \) and with \( \R \oplus \R \) on \( \nR^4 \).
 :::
 
-*Hint: for (b), use the gcd of \( m_T \) with a polynomial of degree less than \( d \). For (d), take a direct sum \( W_{\v_1} \oplus \dots \oplus W_{\v_s} \) that is as large as possible.*
+*Hint: for (b), use the gcd of \( m_T \) with a polynomial of degree less than \( d \). For (d), take a direct sum \( W_{\elem{v}_1} \oplus \dots \oplus W_{\elem{v}_s} \) that is as large as possible.*
 ::::
 
 ::: {.solution}
-(a) \( W_\v \) is the image of the linear map \( F[x] \to V \), \( q \mapsto q(T)\v \) (linear by @thm-evaluation-homomorphism (a)), so it is a subspace (@thm-prop-image). It contains \( \v = 1(T)\v \), and \( T(q(T)\v) = (xq)(T)\v \in W_\v \), so it is invariant. If \( W \) is any invariant subspace containing \( \v \), then \( T^k\v \in W \) for all \( k \) by induction, so every \( q(T)\v \in W \), and \( W_\v \subseteq W \).
+(a) \( W_{\elem{v}} \) is the image of the linear map \( F[x] \to V \), \( q \mapsto q(T)\elem{v} \) (linear by @thm-evaluation-homomorphism (a)), so it is a subspace (@thm-prop-image). It contains \( \elem{v} = 1(T)\elem{v} \), and \( T(q(T)\elem{v}) = (xq)(T)\elem{v} \in W_{\elem{v}} \), so it is invariant. If \( W \) is any invariant subspace containing \( \elem{v} \), then \( T^k\elem{v} \in W \) for all \( k \) by induction, so every \( q(T)\elem{v} \in W \), and \( W_{\elem{v}} \subseteq W \).
 
-(b) *Independence.* Suppose \( q(T)\v = \0 \) for some non-zero \( q \) of degree less than \( d \). Let \( g = \gcd(q, m_T) \). It is a monic divisor of the irreducible \( m_T \), so \( g = 1 \) or \( g = m_T \) (@def-irreducible-polynomial). It is not \( m_T \), since \( m_T \nmid q \) for degree reasons (@prp-divisibility-properties (c)). So \( g = 1 \), and \( aq + bm_T = 1 \) for some \( a, b \) (@cor-bezout-polynomials). Then \( \v = a(T)q(T)\v + b(T)m_T(T)\v = \0 \), a contradiction. So no non-trivial combination of \( \v, \dots, T^{d-1}\v \) is \( \0 \).
+(b) *Independence.* Suppose \( q(T)\elem{v} = \elem{0} \) for some non-zero \( q \) of degree less than \( d \). Let \( g = \gcd(q, m_T) \). It is a monic divisor of the irreducible \( m_T \), so \( g = 1 \) or \( g = m_T \) (@def-irreducible-polynomial). It is not \( m_T \), since \( m_T \nmid q \) for degree reasons (@prp-divisibility-properties (c)). So \( g = 1 \), and \( aq + bm_T = 1 \) for some \( a, b \) (@cor-bezout-polynomials). Then \( \elem{v} = a(T)q(T)\elem{v} + b(T)m_T(T)\elem{v} = \elem{0} \), a contradiction. So no non-trivial combination of \( \elem{v}, \dots, T^{d-1}\elem{v} \) is \( \elem{0} \).
 
-*Spanning.* For \( q \in F[x] \), divide: \( q = s\,m_T + r \) with \( \deg r < d \) (@thm-polynomial-division). Then \( q(T)\v = r(T)\v \), a combination of \( \v, \dots, T^{d-1}\v \).
+*Spanning.* For \( q \in F[x] \), divide: \( q = s\,m_T + r \) with \( \deg r < d \) (@thm-polynomial-division). Then \( q(T)\elem{v} = r(T)\elem{v} \), a combination of \( \elem{v}, \dots, T^{d-1}\elem{v} \).
 
-(c) Let \( W \subseteq W_\v \) be invariant and non-zero, and take \( \w \in W \) with \( \w \ne \0 \). By (a), \( W_\w \subseteq W \). By (b), \( \dim W_\w = d = \dim W_\v \), so \( W_\w = W_\v \) (@thm-dim-impl-eq), and hence \( W = W_\v \).
+(c) Let \( W \subseteq W_{\elem{v}} \) be invariant and non-zero, and take \( \elem{w} \in W \) with \( \elem{w} \ne \elem{0} \). By (a), \( W_{\elem{w}} \subseteq W \). By (b), \( \dim W_{\elem{w}} = d = \dim W_{\elem{v}} \), so \( W_{\elem{w}} = W_{\elem{v}} \) (@thm-dim-impl-eq), and hence \( W = W_{\elem{v}} \).
 
-(d) Among all families \( \v_1, \dots, \v_s \) of non-zero vectors for which the sum \( S = W_{\v_1} + \dots + W_{\v_s} \) is direct, choose one with \( s \) as large as possible; this is possible since \( \dim S = sd \le \dim V \) by (b) and @thm-direct-sum-k-criteria. Suppose \( S \ne V \), and take \( \v \in V \setminus S \). The subspace \( W_\v \cap S \) is invariant (@prp-invariant-sum-intersection) and lies in \( W_\v \), but does not contain \( \v \); by (c) it is \( \{\0\} \). Then the sum \( S + W_\v \) is direct: if \( \u_1 + \dots + \u_s + \w = \0 \) with \( \u_j \in W_{\v_j} \) and \( \w \in W_\v \), then \( \w \in W_\v \cap S = \{\0\} \), and directness of \( S \) gives all \( \u_j = \0 \). This contradicts the maximality of \( s \). So \( V = W_{\v_1} \oplus \dots \oplus W_{\v_s} \), and \( \dim V = sd \).
+(d) Among all families \( \elem{v}_1, \dots, \elem{v}_s \) of non-zero vectors for which the sum \( S = W_{\elem{v}_1} + \dots + W_{\elem{v}_s} \) is direct, choose one with \( s \) as large as possible; this is possible since \( \dim S = sd \le \dim V \) by (b) and @thm-direct-sum-k-criteria. Suppose \( S \ne V \), and take \( \elem{v} \in V \setminus S \). The subspace \( W_{\elem{v}} \cap S \) is invariant (@prp-invariant-sum-intersection) and lies in \( W_{\elem{v}} \), but does not contain \( \elem{v} \); by (c) it is \( \{\elem{0}\} \). Then the sum \( S + W_{\elem{v}} \) is direct: if \( \elem{u}_1 + \dots + \elem{u}_s + \elem{w} = \elem{0} \) with \( \elem{u}_j \in W_{\elem{v}_j} \) and \( \elem{w} \in W_{\elem{v}} \), then \( \elem{w} \in W_{\elem{v}} \cap S = \{\elem{0}\} \), and directness of \( S \) gives all \( \elem{u}_j = \elem{0} \). This contradicts the maximality of \( s \). So \( V = W_{\elem{v}_1} \oplus \dots \oplus W_{\elem{v}_s} \), and \( \dim V = sd \).
 
-(e) For the rotation \( \R \), \( m_{\R} = x^2 + 1 \) is irreducible over \( \nR \), \( d = 2 \), and \( W_\v = \nR^2 \) for every \( \v \ne \0 \): no line is invariant (@exm-rotation-invariant-subspaces). For \( \R \oplus \R \), \( m = \operatorname{lcm}(x^2 + 1, x^2 + 1) = x^2 + 1 \) (@prp-minimal-polynomial-block-diagonal), and \( \nR^4 = W_{\e_1} \oplus W_{\e_3} \) with \( W_{\e_1} = \Span(\e_1, \e_2) \) and \( W_{\e_3} = \Span(\e_3, \e_4) \); indeed \( 2 \mid 4 \).
+(e) For the rotation \( \R \), \( m_{\R} = x^2 + 1 \) is irreducible over \( \nR \), \( d = 2 \), and \( W_{\cvec{v}} = \nR^2 \) for every \( \cvec{v} \ne \cvec{0} \): no line is invariant (@exm-rotation-invariant-subspaces). For \( \R \oplus \R \), \( m = \operatorname{lcm}(x^2 + 1, x^2 + 1) = x^2 + 1 \) (@prp-minimal-polynomial-block-diagonal), and \( \nR^4 = W_{\cvec{e}_1} \oplus W_{\cvec{e}_3} \) with \( W_{\cvec{e}_1} = \Span(\cvec{e}_1, \cvec{e}_2) \) and \( W_{\cvec{e}_3} = \Span(\cvec{e}_3, \cvec{e}_4) \); indeed \( 2 \mid 4 \).
 :::

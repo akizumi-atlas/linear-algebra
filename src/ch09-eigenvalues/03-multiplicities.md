@@ -8,7 +8,7 @@ Compare two matrices over any field \( F \):
 \[
 2\I_2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}, \qquad \J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}.
 \]
-Both are triangular with diagonal \( 2, 2 \), so both have characteristic polynomial \( (x - 2)^2 \) and spectrum \( \{2\} \). By the only measure we have so far, the eigenvalue data agree. Yet the eigenvectors are very different. For \( 2\I_2 \), every non-zero vector is an eigenvector and \( E_2 = F^2 \). For \( \J \), the matrix \( \J - 2\I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) kills exactly the multiples of \( \e_1 \), so \( E_2(\J) = \Span(\e_1) \) is a line. The root \( 2 \) "counts twice" in both characteristic polynomials, but it supplies two independent eigenvectors for \( 2\I_2 \) and only one for \( \J \). Both numbers deserve names.
+Both are triangular with diagonal \( 2, 2 \), so both have characteristic polynomial \( (x - 2)^2 \) and spectrum \( \{2\} \). By the only measure we have so far, the eigenvalue data agree. Yet the eigenvectors are very different. For \( 2\I_2 \), every non-zero vector is an eigenvector and \( E_2 = F^2 \). For \( \J \), the matrix \( \J - 2\I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \) kills exactly the multiples of \( \cvec{e}_1 \), so \( E_2(\J) = \Span(\cvec{e}_1) \) is a line. The root \( 2 \) "counts twice" in both characteristic polynomials, but it supplies two independent eigenvectors for \( 2\I_2 \) and only one for \( \J \). Both numbers deserve names.
 
 *The algebraic multiplicity counts an eigenvalue as a root; the geometric multiplicity counts the independent eigenvectors it supplies.*
 
@@ -34,9 +34,9 @@ For \( \A \in M_n(F) \), \( g_{\A}(\lambda) \coloneqq \dim E_\lambda(\A) = n - \
 
 When \( T \) or \( \A \) is clear from context we write simply \( a(\lambda) \) and \( g(\lambda) \).
 
-In words: \( a_T(\lambda) \) is the **largest** \( m \) such that \( (x - \lambda)^m \) divides \( p_T \). It is a statement about a polynomial and can be computed by factoring. \( g_T(\lambda) \) is the dimension of the subspace of solutions of \( T\v = \lambda\v \), including \( \0 \). It is the largest number of **linearly independent** eigenvectors for \( \lambda \), not the number of eigenvectors, which is infinite over an infinite field. For matrices the second formula comes from @thm-rank-nullity-matrix applied to \( \A - \lambda \I_n \), and it is the one we compute with: find the rank of \( \A - \lambda \I \) by elimination and subtract from \( n \).
+In words: \( a_T(\lambda) \) is the **largest** \( m \) such that \( (x - \lambda)^m \) divides \( p_T \). It is a statement about a polynomial and can be computed by factoring. \( g_T(\lambda) \) is the dimension of the subspace of solutions of \( T\elem{v} = \lambda\elem{v} \), including \( \elem{0} \). It is the largest number of **linearly independent** eigenvectors for \( \lambda \), not the number of eigenvectors, which is infinite over an infinite field. For matrices the second formula comes from @thm-rank-nullity-matrix applied to \( \A - \lambda \I_n \), and it is the one we compute with: find the rank of \( \A - \lambda \I \) by elimination and subtract from \( n \).
 
-**Well-definedness.** Both numbers are defined for every \( \lambda \in F \), eigenvalue or not. By @thm-eigenvalue-characterizations, \( \lambda \) is an eigenvalue if and only if \( p_T(\lambda) = 0 \), if and only if \( a_T(\lambda) \ge 1 \); and by @def-eigenvalue, if and only if \( E_\lambda(T) \ne \{\0\} \), that is, \( g_T(\lambda) \ge 1 \). So for a scalar that is not an eigenvalue both multiplicities are \( 0 \), and for an eigenvalue both are at least \( 1 \). Neither depends on a basis: \( p_T \) does not (@def-charpoly-operator), and \( E_\lambda(T) \) is defined without one. If \( \cB \) is a basis of \( V \), then \( a_T(\lambda) = a_{\mtx{T}{\cB}{\cB}}(\lambda) \) because \( p_T = p_{\mtx{T}{\cB}{\cB}} \), and \( g_T(\lambda) = g_{\mtx{T}{\cB}{\cB}}(\lambda) \) because the coordinate map is an isomorphism from \( \ker(T - \lambda\,\id_V) \) onto \( \nul(\mtx{T}{\cB}{\cB} - \lambda \I) \) (@thm-rank-map-equals-rank-matrix (a) and @cor-matrix-of-polynomial-of-operator).
+**Well-definedness.** Both numbers are defined for every \( \lambda \in F \), eigenvalue or not. By @thm-eigenvalue-characterizations, \( \lambda \) is an eigenvalue if and only if \( p_T(\lambda) = 0 \), if and only if \( a_T(\lambda) \ge 1 \); and by @def-eigenvalue, if and only if \( E_\lambda(T) \ne \{\elem{0}\} \), that is, \( g_T(\lambda) \ge 1 \). So for a scalar that is not an eigenvalue both multiplicities are \( 0 \), and for an eigenvalue both are at least \( 1 \). Neither depends on a basis: \( p_T \) does not (@def-charpoly-operator), and \( E_\lambda(T) \) is defined without one. If \( \cB \) is a basis of \( V \), then \( a_T(\lambda) = a_{\mtx{T}{\cB}{\cB}}(\lambda) \) because \( p_T = p_{\mtx{T}{\cB}{\cB}} \), and \( g_T(\lambda) = g_{\mtx{T}{\cB}{\cB}}(\lambda) \) because the coordinate map is an isomorphism from \( \ker(T - \lambda\,\id_V) \) onto \( \nul(\mtx{T}{\cB}{\cB} - \lambda \I) \) (@thm-rank-map-equals-rank-matrix (a) and @cor-matrix-of-polynomial-of-operator).
 
 **Examples.**
 
@@ -54,7 +54,7 @@ which differ in one entry. Both have \( p = (x - 2)^2(x - 1) \), so \( a(2) = 2 
 **Why these definitions.** The algebraic multiplicity is the natural count for a polynomial: with it, the roots of \( p_T \) add up to \( \deg p_T = \dim V \) whenever \( p_T \) splits (@thm-roots-with-multiplicity), and the trace and determinant come out right (@thm-trace-det-eigenvalues below). The geometric multiplicity is the natural count for eigenvectors: it is the number of basis vectors we can take from \( E_\lambda(T) \) when we try to build a basis of eigenvectors. The names record where each number lives, in algebra (a polynomial) or in geometry (a subspace).
 
 ::: {.warning}
-**The geometric multiplicity is not read off from \( p_T \).** Two operators with the same characteristic polynomial can have different geometric multiplicities: \( 2\I_2 \) and \( \J \) above, or \( \B \) and \( \B' \). To find \( g(\lambda) \) you must compute \( \rank(\A - \lambda \I) \). Also, \( g(\lambda) \) is **not** "how many eigenvectors" \( \lambda \) has: over \( \nR \), \( E_\lambda \ne \{\0\} \) always contains infinitely many eigenvectors.
+**The geometric multiplicity is not read off from \( p_T \).** Two operators with the same characteristic polynomial can have different geometric multiplicities: \( 2\I_2 \) and \( \J \) above, or \( \B \) and \( \B' \). To find \( g(\lambda) \) you must compute \( \rank(\A - \lambda \I) \). Also, \( g(\lambda) \) is **not** "how many eigenvectors" \( \lambda \) has: over \( \nR \), \( E_\lambda \ne \{\elem{0}\} \) always contains infinitely many eigenvectors.
 :::
 
 ::: {.check}
@@ -62,7 +62,7 @@ Find \( a(0) \) and \( g(0) \) for \( \N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 
 :::
 
 ::: {.solution}
-\( \N \) is triangular with zero diagonal, so \( p_{\N} = x^3 \) and \( a(0) = 3 \). The rank of \( \N - 0\I = \N \) is \( 1 \), so \( g(0) = 3 - 1 = 2 \), with \( E_0(\N) = \Span(\e_1, \e_3) \).
+\( \N \) is triangular with zero diagonal, so \( p_{\N} = x^3 \) and \( a(0) = 3 \). The rank of \( \N - 0\I = \N \) is \( 1 \), so \( g(0) = 3 - 1 = 2 \), with \( E_0(\N) = \Span(\cvec{e}_1, \cvec{e}_3) \).
 :::
 
 ## The geometric multiplicity never exceeds the algebraic
@@ -79,15 +79,15 @@ Let \( V \) be a finite-dimensional vector space over \( F \) with \( \dim V = n
 :::
 
 ::: {.idea}
-Start from the smallest subspace in sight, \( E_\lambda(T) \). Take a basis of it and extend it to a basis of \( V \). In that basis, the first \( g \) columns of the matrix are \( \lambda\e_1, \dots, \lambda\e_g \), so the matrix is block upper triangular with top-left block \( \lambda \I_g \). The block triangular determinant then factors \( (x - \lambda)^g \) out of \( p_T \), and a root with a factor \( (x - \lambda)^g \) has multiplicity at least \( g \). The inequality can be strict because the other block may contribute further factors \( x - \lambda \), as it does for \( \J \).
+Start from the smallest subspace in sight, \( E_\lambda(T) \). Take a basis of it and extend it to a basis of \( V \). In that basis, the first \( g \) columns of the matrix are \( \lambda\cvec{e}_1, \dots, \lambda\cvec{e}_g \), so the matrix is block upper triangular with top-left block \( \lambda \I_g \). The block triangular determinant then factors \( (x - \lambda)^g \) out of \( p_T \), and a root with a factor \( (x - \lambda)^g \) has multiplicity at least \( g \). The inequality can be strict because the other block may contribute further factors \( x - \lambda \), as it does for \( \J \).
 :::
 
 ::: {.proof}
-Since \( \lambda \) is an eigenvalue, \( E_\lambda(T) \ne \{\0\} \), so \( g = g_T(\lambda) \ge 1 \). Let \( (\v_1, \dots, \v_g) \) be a basis of \( E_\lambda(T) \). By @thm-basis-extension, it extends to a basis \( \cB = (\v_1, \dots, \v_g, \w_1, \dots, \w_{n-g}) \) of \( V \).
+Since \( \lambda \) is an eigenvalue, \( E_\lambda(T) \ne \{\elem{0}\} \), so \( g = g_T(\lambda) \ge 1 \). Let \( (\elem{v}_1, \dots, \elem{v}_g) \) be a basis of \( E_\lambda(T) \). By @thm-basis-extension, it extends to a basis \( \cB = (\elem{v}_1, \dots, \elem{v}_g, \elem{w}_1, \dots, \elem{w}_{n-g}) \) of \( V \).
 
-*Case \( g = n \).* Then \( T\v_i = \lambda\v_i \) for every basis vector, so \( \mtx{T}{\cB}{\cB} = \lambda \I_n \) by @def-matrix-of-linear-map, and \( p_T = (x - \lambda)^n \) by the triangular case of @def-characteristic-polynomial. Hence \( a_T(\lambda) = n = g \).
+*Case \( g = n \).* Then \( T\elem{v}_i = \lambda\elem{v}_i \) for every basis vector, so \( \mtx{T}{\cB}{\cB} = \lambda \I_n \) by @def-matrix-of-linear-map, and \( p_T = (x - \lambda)^n \) by the triangular case of @def-characteristic-polynomial. Hence \( a_T(\lambda) = n = g \).
 
-*Case \( g < n \).* For \( i \le g \), \( T\v_i = \lambda\v_i \), so column \( i \) of \( \mtx{T}{\cB}{\cB} \) is \( \lambda\e_i \). Hence
+*Case \( g < n \).* For \( i \le g \), \( T\elem{v}_i = \lambda\elem{v}_i \), so column \( i \) of \( \mtx{T}{\cB}{\cB} \) is \( \lambda\cvec{e}_i \). Hence
 \[
 \mtx{T}{\cB}{\cB} = \begin{pmatrix} \lambda \I_g & \B \\ 0 & \D \end{pmatrix}, \qquad x\I_n - \mtx{T}{\cB}{\cB} = \begin{pmatrix} (x - \lambda)\I_g & -\B \\ 0 & x\I_{n-g} - \D \end{pmatrix},
 \]
@@ -98,7 +98,7 @@ p_T = \det\big((x - \lambda)\I_g\big)\,\det(x\I_{n-g} - \D) = (x - \lambda)^g\,p
 where \( \det((x - \lambda)\I_g) = (x - \lambda)^g \) because the matrix is diagonal. So \( (x - \lambda)^g \mid p_T \). By @def-root-multiplicity, \( a_T(\lambda) \), the **largest** \( m \) with \( (x - \lambda)^m \mid p_T \), satisfies \( a_T(\lambda) \ge g \). This proves the theorem.
 :::
 
-The inequality is strict exactly when \( \lambda \) is also a root of \( p_{\D} \), the characteristic polynomial of the "rest" of the operator. For \( \J \), with \( \cB = (\e_1, \e_2) \), the block \( \D \) is \( (2) \), and \( p_{\D} = x - 2 \) contributes the second factor.
+The inequality is strict exactly when \( \lambda \) is also a root of \( p_{\D} \), the characteristic polynomial of the "rest" of the operator. For \( \J \), with \( \cB = (\cvec{e}_1, \cvec{e}_2) \), the block \( \D \) is \( (2) \), and \( p_{\D} = x - 2 \) contributes the second factor.
 
 A useful consequence: if \( a(\lambda) = 1 \), then \( g(\lambda) = 1 \). A **simple** root of \( p_T \) always has a one-dimensional eigenspace, and so the only eigenvalues whose eigenspaces need checking are the repeated ones.
 
@@ -274,7 +274,7 @@ Let \( \A \in M_n(\nC) \), \( n \ge 1 \), be nilpotent (\( \A^k = 0 \) for some 
 
 (b) By (a), \( g(0) = a(0) \) if and only if \( n - \rank \A = n \), that is, \( \rank \A = 0 \), that is, \( \A = 0 \) (a matrix of rank \( 0 \) has no non-zero column).
 
-(c) \( \N\e_1 = \0 \) and \( \N\e_j = \e_{j-1} \) for \( j \ge 2 \). So \( \N^j\e_i = \0 \) once \( j \ge i \), and \( \N^4\e_i = \0 \) for \( i \le 4 \); hence \( \N^4 = 0 \). The columns of \( \N \) are \( \0, \e_1, \e_2, \e_3 \), so \( \rank \N = 3 \) and \( g(0) = 1 \), while \( a(0) = 4 \). In general, a nilpotent \( \A \) has \( 0 \in \spec(\A) \) (@exr-eigenvalues-and-eigenvectors-c2 (a)), so \( g(0) \ge 1 \) and \( a(0) - g(0) \le n - 1 \); the \( n \times n \) analogue of \( \N \), with ones just above the diagonal, has rank \( n - 1 \) and attains \( a(0) - g(0) = n - 1 \).
+(c) \( \N\cvec{e}_1 = \cvec{0} \) and \( \N\cvec{e}_j = \cvec{e}_{j-1} \) for \( j \ge 2 \). So \( \N^j\cvec{e}_i = \cvec{0} \) once \( j \ge i \), and \( \N^4\cvec{e}_i = \cvec{0} \) for \( i \le 4 \); hence \( \N^4 = 0 \). The columns of \( \N \) are \( \cvec{0}, \cvec{e}_1, \cvec{e}_2, \cvec{e}_3 \), so \( \rank \N = 3 \) and \( g(0) = 1 \), while \( a(0) = 4 \). In general, a nilpotent \( \A \) has \( 0 \in \spec(\A) \) (@exr-eigenvalues-and-eigenvectors-c2 (a)), so \( g(0) \ge 1 \) and \( a(0) - g(0) \le n - 1 \); the \( n \times n \) analogue of \( \N \), with ones just above the diagonal, has rank \( n - 1 \) and attains \( a(0) - g(0) = n - 1 \).
 :::
 
 :::: {#exr-multiplicities-c2}
@@ -295,9 +295,9 @@ Let
 ::::
 
 ::: {.solution}
-(a) Both matrices are upper triangular with diagonal \( 1, 1, 1, 1 \), so both have \( p = (x - 1)^4 \), spectrum \( \{1\} \) and \( a(1) = 4 \). The matrix \( \M_1 - \I \) has columns \( \0, \e_1, \0, \e_3 \), of rank \( 2 \); \( \M_2 - \I \) has columns \( \0, \e_1, \e_2, \0 \), also of rank \( 2 \). So \( g(1) = 4 - 2 = 2 \) for both.
+(a) Both matrices are upper triangular with diagonal \( 1, 1, 1, 1 \), so both have \( p = (x - 1)^4 \), spectrum \( \{1\} \) and \( a(1) = 4 \). The matrix \( \M_1 - \I \) has columns \( \cvec{0}, \cvec{e}_1, \cvec{0}, \cvec{e}_3 \), of rank \( 2 \); \( \M_2 - \I \) has columns \( \cvec{0}, \cvec{e}_1, \cvec{e}_2, \cvec{0} \), also of rank \( 2 \). So \( g(1) = 4 - 2 = 2 \) for both.
 
-(b) Let \( \N_1 = \M_1 - \I \), so \( \N_1\e_2 = \e_1 \), \( \N_1\e_4 = \e_3 \) and \( \N_1\e_1 = \N_1\e_3 = \0 \). Then \( \N_1^2 \) kills every \( \e_j \), so \( \N_1^2 = 0 \) and \( \rank \N_1^2 = 0 \). Let \( \N_2 = \M_2 - \I \), so \( \N_2\e_2 = \e_1 \), \( \N_2\e_3 = \e_2 \), and \( \N_2\e_1 = \N_2\e_4 = \0 \). Then \( \N_2^2\e_3 = \e_1 \ne \0 \) and \( \N_2^2 \) kills \( \e_1, \e_2, \e_4 \), so \( \N_2^2 = \E_{13} \) has rank \( 1 \).
+(b) Let \( \N_1 = \M_1 - \I \), so \( \N_1\cvec{e}_2 = \cvec{e}_1 \), \( \N_1\cvec{e}_4 = \cvec{e}_3 \) and \( \N_1\cvec{e}_1 = \N_1\cvec{e}_3 = \cvec{0} \). Then \( \N_1^2 \) kills every \( \cvec{e}_j \), so \( \N_1^2 = 0 \) and \( \rank \N_1^2 = 0 \). Let \( \N_2 = \M_2 - \I \), so \( \N_2\cvec{e}_2 = \cvec{e}_1 \), \( \N_2\cvec{e}_3 = \cvec{e}_2 \), and \( \N_2\cvec{e}_1 = \N_2\cvec{e}_4 = \cvec{0} \). Then \( \N_2^2\cvec{e}_3 = \cvec{e}_1 \ne \cvec{0} \) and \( \N_2^2 \) kills \( \cvec{e}_1, \cvec{e}_2, \cvec{e}_4 \), so \( \N_2^2 = \E_{13} \) has rank \( 1 \).
 
 Suppose \( \M_2 = \P^{-1}\M_1\P \). With \( p(x) = (x - 1)^2 \), @prp-similarity-invariants (c) gives \( (\M_2 - \I)^2 = \P^{-1}(\M_1 - \I)^2\P \), and then (a) of the same proposition gives equal ranks, \( 1 = 0 \). This contradiction shows \( \M_1 \not\sim \M_2 \). So eigenvalues together with both multiplicities do not determine a matrix up to similarity; Chapter 10 finds invariants that do.
 
@@ -305,5 +305,5 @@ Suppose \( \M_2 = \P^{-1}\M_1\P \). With \( p(x) = (x - 1)^2 \), @prp-similarity
 \[
 \M = \begin{pmatrix} 2 & 1 & 0 & 0 \\ 0 & 2 & 1 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 5 \end{pmatrix}.
 \]
-It is triangular, so \( p_{\M} = (x - 2)^3(x - 5) \), \( a(2) = 3 \) and \( a(5) = 1 \), hence \( g(5) = 1 \) by @thm-geometric-le-algebraic. The matrix \( \M - 2\I \) has columns \( \0, \e_1, \e_2, 3\e_4 \), which has rank \( 3 \), so \( g(2) = 4 - 3 = 1 \).
+It is triangular, so \( p_{\M} = (x - 2)^3(x - 5) \), \( a(2) = 3 \) and \( a(5) = 1 \), hence \( g(5) = 1 \) by @thm-geometric-le-algebraic. The matrix \( \M - 2\I \) has columns \( \cvec{0}, \cvec{e}_1, \cvec{e}_2, 3\cvec{e}_4 \), which has rank \( 3 \), so \( g(2) = 4 - 3 = 1 \).
 :::

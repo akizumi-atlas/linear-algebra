@@ -106,7 +106,7 @@ The same holds for \( \A \in M_n(F) \) with \( m_{\A} \) and \( p_{\A} \). In pa
 :::
 
 ::: {.proof}
-(a) By @thm-cayley-hamilton, \( p_T(T) = 0 \), so \( m_T \mid p_T \) by @thm-minimal-polynomial-divides. Since \( p_T \) is monic of degree \( n \) (@thm-charpoly-coefficients), \( \deg m_T \le n \) by @prp-divisibility-properties (c), and \( \deg m_T \ge 1 \) by @thm-minimal-polynomial-divides, as \( V \ne \{\0\} \).
+(a) By @thm-cayley-hamilton, \( p_T(T) = 0 \), so \( m_T \mid p_T \) by @thm-minimal-polynomial-divides. Since \( p_T \) is monic of degree \( n \) (@thm-charpoly-coefficients), \( \deg m_T \le n \) by @prp-divisibility-properties (c), and \( \deg m_T \ge 1 \) by @thm-minimal-polynomial-divides, as \( V \ne \{\elem{0}\} \).
 
 (b) A polynomial \( x - \lambda \) of degree \( 1 \) is irreducible: if \( x - \lambda = gh \), then \( \deg g + \deg h = 1 \) (@thm-degree-of-product), so one factor is constant. The \( x - \lambda_i \) are distinct and monic. By (a) and @lem-monic-divisors, \( m_T = \prod_i (x - \lambda_i)^{s_i} \) with \( 0 \le s_i \le a_i \). Each \( \lambda_i \) is a root of \( p_T \), hence an eigenvalue (@thm-eigenvalue-characterizations), hence a root of \( m_T \) (@thm-minimal-polynomial-roots), so \( s_i \ge 1 \). Finally \( a_i = \operatorname{mult}_{\lambda_i}(p_T) = a_T(\lambda_i) \) by @lem-multiplicity-cofactor, since the other factors do not vanish at \( \lambda_i \). The matrix case is the operator \( T_{\A} \), and over \( \nC \) every \( p_{\A} \) splits (@cor-complex-polynomial-splits).
 :::
@@ -296,9 +296,9 @@ has characteristic polynomial \( (x - 2)^2(x - 3) \). Find \( m_{\M_1} \) and \(
 ::: {.solution}
 By @cor-minimal-divides-characteristic (b), each minimal polynomial is \( (x - 2)(x - 3) \) or \( (x - 2)^2(x - 3) \), and only the first needs testing.
 
-For \( \M_1 \): \( \M_1 - 2\I = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ -1 & 1 & 1 \end{pmatrix} \) and \( \M_1 - 3\I = \begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ -1 & 1 & 0 \end{pmatrix} \). The first row of the product \( (\M_1 - 2\I)(\M_1 - 3\I) \) is row \( 2 \) of \( \M_1 - 3\I \), namely \( (0, -1, 0) \ne \0 \). So \( m_{\M_1} = (x - 2)^2(x - 3) \).
+For \( \M_1 \): \( \M_1 - 2\I = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ -1 & 1 & 1 \end{pmatrix} \) and \( \M_1 - 3\I = \begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ -1 & 1 & 0 \end{pmatrix} \). The first row of the product \( (\M_1 - 2\I)(\M_1 - 3\I) \) is row \( 2 \) of \( \M_1 - 3\I \), namely \( (0, -1, 0) \ne \cvec{0} \). So \( m_{\M_1} = (x - 2)^2(x - 3) \).
 
-For \( \M_2 \): \( \M_2 - 2\I = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ -1 & 0 & 1 \end{pmatrix} \) and \( \M_2 - 3\I = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ -1 & 0 & 0 \end{pmatrix} \). The only non-zero row of the product is \( -(\text{row } 1) + (\text{row } 3) \) of \( \M_2 - 3\I \), which is \( (1, 0, 0) + (-1, 0, 0) = \0 \). So the product is \( 0 \), and \( m_{\M_2} = (x - 2)(x - 3) \).
+For \( \M_2 \): \( \M_2 - 2\I = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ -1 & 0 & 1 \end{pmatrix} \) and \( \M_2 - 3\I = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ -1 & 0 & 0 \end{pmatrix} \). The only non-zero row of the product is \( -(\text{row } 1) + (\text{row } 3) \) of \( \M_2 - 3\I \), which is \( (1, 0, 0) + (-1, 0, 0) = \cvec{0} \). So the product is \( 0 \), and \( m_{\M_2} = (x - 2)(x - 3) \).
 
 The minimal polynomials differ, so \( \M_1 \not\sim \M_2 \) by @thm-minimal-polynomial-similarity.
 :::
