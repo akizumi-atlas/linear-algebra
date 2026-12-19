@@ -2,11 +2,11 @@
 
 Section 06 built \( \nP(V) \) out of the lines through the origin of \( V \), and a construction is only as good as the maps that go with it. Here the maps are already in hand: an invertible linear operator sends lines through the origin to lines through the origin, so it permutes the points of \( \nP(V) \). This section shows that two operators give the same permutation exactly when they differ by a non-zero scalar, that such a map is pinned down by its values on \( n + 2 \) points in general position — and, over any field with more than two elements, **not** on \( n + 1 \) — and that the failure at \( n + 1 \) is precisely what makes the cross-ratio of four points on a line a genuine invariant.
 
-Throughout, \( F \) is an arbitrary field and \( V \), \( W \) are finite-dimensional vector spaces over \( F \). Nothing in this section needs a characteristic assumption, an ordering or an inner product. In \( F^{n+1} \) we index coordinates from \( 0 \), writing \( \x = (x_0, x_1, \dots, x_n) \) and \( \e_0, \dots, \e_n \) for the standard basis, so that homogeneous coordinates read \( [x_0 : x_1 : \dots : x_n] \) as in @def-homogeneous-coordinates. We write \( F^{\times} = F \setminus \{0\} \) for the multiplicative group of \( F \) (@exm-groups), and \( \GL(V) \) for the set of invertible linear operators \( V \to V \); composition makes \( \GL(V) \) a group (@def-group), with identity \( \id_V \), exactly as it makes \( \GL_n(F) \) one.
+Throughout, \( F \) is an arbitrary field and \( V \), \( W \) are finite-dimensional vector spaces over \( F \). Nothing in this section needs a characteristic assumption, an ordering or an inner product. In \( F^{n+1} \) we index coordinates from \( 0 \), writing \( \cvec{x} = (x_0, x_1, \dots, x_n) \) and \( \cvec{e}_0, \dots, \cvec{e}_n \) for the standard basis, so that homogeneous coordinates read \( [x_0 : x_1 : \dots : x_n] \) as in @def-homogeneous-coordinates. We write \( F^{\times} = F \setminus \{0\} \) for the multiplicative group of \( F \) (@exm-groups), and \( \GL(V) \) for the set of invertible linear operators \( V \to V \); composition makes \( \GL(V) \) a group (@def-group), with identity \( \id_V \), exactly as it makes \( \GL_n(F) \) one.
 
 ## Maps induced by linear isomorphisms
 
-We need maps \( \nP(V) \to \nP(W) \), and the only structure a projective space has is its supply of points, that is, of one-dimensional subspaces (@def-projective-space). So we want maps that carry one-dimensional subspaces to one-dimensional subspaces. A linear map \( T \) does this as soon as it kills nothing: \( T(\Span(\x)) = \Span(T\x) \), and the right-hand side is a line precisely when \( T\x \ne \0 \).
+We need maps \( \nP(V) \to \nP(W) \), and the only structure a projective space has is its supply of points, that is, of one-dimensional subspaces (@def-projective-space). So we want maps that carry one-dimensional subspaces to one-dimensional subspaces. A linear map \( T \) does this as soon as it kills nothing: \( T(\Span(\elem{x})) = \Span(T\elem{x}) \), and the right-hand side is a line precisely when \( T\elem{x} \ne \elem{0} \).
 
 *A projective transformation is an invertible linear map, read on lines instead of on vectors.*
 
@@ -15,12 +15,12 @@ We need maps \( \nP(V) \to \nP(W) \), and the only structure a projective space 
 
 Let \( T \colon V \to W \) be an **isomorphism** of vector spaces over \( F \). The **projective transformation**, or **projectivity**, induced by \( T \) is the map
 \[
-[T] \colon \nP(V) \to \nP(W), \qquad [T]\bigl([\x]\bigr) \coloneqq [T\x] .
+[T] \colon \nP(V) \to \nP(W), \qquad [T]\bigl([\elem{x}]\bigr) \coloneqq [T\elem{x}] .
 \]
 A map \( \nP(V) \to \nP(W) \) is a projectivity if it equals \( [T] \) for **some** isomorphism \( T \).
 :::
 
-Two things must be checked before the formula means anything, and both use invertibility. First, \( [T\x] \) has to be a point at all: a point of \( \nP(W) \) is \( [\w] \) for a **non-zero** \( \w \), and if \( \x \ne \0 \) then \( T\x \ne \0 \), because \( T \) is injective (@thm-injective-iff-trivial-kernel). Second, the recipe must not depend on the representative: if \( [\x] = [\y] \), then \( \y = \lambda\x \) for some \( \lambda \in F^{\times} \) (@def-homogeneous-coordinates), so \( T\y = \lambda\, T\x \) and \( [T\y] = [T\x] \).
+Two things must be checked before the formula means anything, and both use invertibility. First, \( [T\elem{x}] \) has to be a point at all: a point of \( \nP(W) \) is \( [\elem{w}] \) for a **non-zero** \( \elem{w} \), and if \( \elem{x} \ne \elem{0} \) then \( T\elem{x} \ne \elem{0} \), because \( T \) is injective (@thm-injective-iff-trivial-kernel). Second, the recipe must not depend on the representative: if \( [\elem{x}] = [\elem{y}] \), then \( \elem{y} = \lambda\elem{x} \) for some \( \lambda \in F^{\times} \) (@def-homogeneous-coordinates), so \( T\elem{y} = \lambda\, T\elem{x} \) and \( [T\elem{y}] = [T\elem{x}] \).
 
 ::: {#prp-projectivity-basic}
 [Projectivities Compose and Invert]
@@ -29,16 +29,16 @@ Let \( T \colon V \to W \) and \( S \colon W \to X \) be isomorphisms of finite-
 :::
 
 ::: {.proof}
-For \( \x \in V \) with \( \x \ne \0 \), \( \bigl([S] \circ [T]\bigr)([\x]) = [S(T\x)] = [(ST)\x] = [ST]([\x]) \), and \( ST \) is an isomorphism as a composition of isomorphisms (@thm-isomorphic-equivalence-relation). Taking \( S = T^{-1} \) gives \( [T^{-1}] \circ [T] = [\id_V] \), and \( [\id_V]([\x]) = [\x] \), so \( [\id_V] = \id_{\nP(V)} \); taking the composition in the other order gives \( [T] \circ [T^{-1}] = \id_{\nP(W)} \). Hence \( [T] \) is a bijection with inverse \( [T^{-1}] \).
+For \( \elem{x} \in V \) with \( \elem{x} \ne \elem{0} \), \( \bigl([S] \circ [T]\bigr)([\elem{x}]) = [S(T\elem{x})] = [(ST)\elem{x}] = [ST]([\elem{x}]) \), and \( ST \) is an isomorphism as a composition of isomorphisms (@thm-isomorphic-equivalence-relation). Taking \( S = T^{-1} \) gives \( [T^{-1}] \circ [T] = [\id_V] \), and \( [\id_V]([\elem{x}]) = [\elem{x}] \), so \( [\id_V] = \id_{\nP(V)} \); taking the composition in the other order gives \( [T] \circ [T^{-1}] = \id_{\nP(W)} \). Hence \( [T] \) is a bijection with inverse \( [T^{-1}] \).
 :::
 
-**Examples.** Take \( V = W = F^{n+1} \), so that a projectivity of \( \nP^n(F) \) is \( [\x] \mapsto [\A\x] \) for an invertible \( \A \in \GL_{n+1}(F) \).
+**Examples.** Take \( V = W = F^{n+1} \), so that a projectivity of \( \nP^n(F) \) is \( [\cvec{x}] \mapsto [\A\cvec{x}] \) for an invertible \( \A \in \GL_{n+1}(F) \).
 
-- \( \A = \I_{n+1} \) gives the identity, and so does \( \A = \lambda\I_{n+1} \) for any \( \lambda \ne 0 \), since \( [\lambda\x] = [\x] \). This degenerate case is the whole content of the next subsection.
+- \( \A = \I_{n+1} \) gives the identity, and so does \( \A = \lambda\I_{n+1} \) for any \( \lambda \ne 0 \), since \( [\lambda\cvec{x}] = [\cvec{x}] \). This degenerate case is the whole content of the next subsection.
 - On \( \nP^1(F) \), the matrix \( \A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \) sends \( [x_0 : x_1] \) to \( [x_1 : x_0] \). In the chart \( x_1 \ne 0 \), where \( [t : 1] \) is the scalar \( t \), this is \( t \mapsto 1/t \) for \( t \ne 0 \), and it exchanges \( [1 : 0] \) with \( [0 : 1] \). A projectivity repairs the one defect of \( t \mapsto 1/t \): on the projective line there is no missing value.
 - On \( \nP^2(F) \), a permutation matrix permutes the three coordinate points \( [1:0:0] \), \( [0:1:0] \), \( [0:0:1] \).
 
-**Non-example by minimal change.** Drop invertibility. On \( \nP^1(F) \) put \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \). For \( [1 : 0] \) the recipe gives \( [1 : 0] \), which is fine; but \( \A(0, 1) = (0, 0) \), and \( [\0] \) is not a point of \( \nP^1(F) \). The formula fails on exactly the points of \( \nP(\ker \A) \), and injectivity is the clause that rules them out. The recipe does still make sense on the remaining points \( [1 : t] \), but it is no longer injective there: \( \A(1, t) = (1, 0) \) for every \( t \), so all of them go to the single point \( [1:0] \).
+**Non-example by minimal change.** Drop invertibility. On \( \nP^1(F) \) put \( \A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \). For \( [1 : 0] \) the recipe gives \( [1 : 0] \), which is fine; but \( \A(0, 1) = (0, 0) \), and \( [\cvec{0}] \) is not a point of \( \nP^1(F) \). The formula fails on exactly the points of \( \nP(\ker \A) \), and injectivity is the clause that rules them out. The recipe does still make sense on the remaining points \( [1 : t] \), but it is no longer injective there: \( \A(1, t) = (1, 0) \) for every \( t \), so all of them go to the single point \( [1:0] \).
 
 Projectivities respect everything \( \nP(V) \) is made of.
 
@@ -53,7 +53,7 @@ a projective subspace of \( \nP(W) \) of the same dimension as \( \nP(U) \), and
 :::
 
 ::: {.proof}
-By @def-projective-subspace, \( \nP(U) = \{[\u] : \u \in U,\ \u \ne \0\} \) and \( \dim \nP(U) = \dim U - 1 \). A point of \( [T](\nP(U)) \) is \( [T\u] \) with \( \0 \ne \u \in U \), and these are exactly the points \( [\w] \) with \( \0 \ne \w \in T(U) \), since \( T \) is a bijection from \( U \) onto \( T(U) \). Hence \( [T](\nP(U)) = \nP(T(U)) \). The restriction \( T|_U \) is linear and injective with image \( T(U) \), hence an isomorphism onto \( T(U) \), so \( \dim T(U) = \dim U \) (@thm-isomorphic-iff-same-dimension) and the two projective subspaces have equal dimension; and \( [T|_U] \) agrees with \( [T] \) on \( \nP(U) \) by the same formula.
+By @def-projective-subspace, \( \nP(U) = \{[\elem{u}] : \elem{u} \in U,\ \elem{u} \ne \elem{0}\} \) and \( \dim \nP(U) = \dim U - 1 \). A point of \( [T](\nP(U)) \) is \( [T\elem{u}] \) with \( \elem{0} \ne \elem{u} \in U \), and these are exactly the points \( [\elem{w}] \) with \( \elem{0} \ne \elem{w} \in T(U) \), since \( T \) is a bijection from \( U \) onto \( T(U) \). Hence \( [T](\nP(U)) = \nP(T(U)) \). The restriction \( T|_U \) is linear and injective with image \( T(U) \), hence an isomorphism onto \( T(U) \), so \( \dim T(U) = \dim U \) (@thm-isomorphic-iff-same-dimension) and the two projective subspaces have equal dimension; and \( [T|_U] \) agrees with \( [T] \) on \( \nP(U) \) by the same formula.
 
 For the last sentence, \( T \) preserves inclusion of subspaces and satisfies \( T(U_1 \cap U_2) = T(U_1) \cap T(U_2) \) and \( T(U_1 + U_2) = T(U_1) + T(U_2) \), the first because \( T \) is injective and the second because \( T \) is linear and surjective onto its image. Passing to projective subspaces, inclusion transfers in both directions by @lem-projective-subspace-determines-subspace, intersections by @prp-join-and-meet (a) and joins by @prp-join-and-meet (b), in each case applied on both sides of \( T \).
 :::
@@ -77,29 +77,29 @@ Let \( \dim V = \dim W \ge 1 \) and let \( S, T \colon V \to W \) be isomorphism
 For \( V = F^{n+1} \) we write \( \operatorname{PGL}_{n+1}(F) \) for \( \operatorname{PGL}(F^{n+1}) \); part (a) then says that \( \A, \B \in \GL_{n+1}(F) \) induce the same projectivity of \( \nP^n(F) \) exactly when \( \B = \lambda\A \) for some \( \lambda \ne 0 \).
 
 ::: {.idea}
-One direction is the computation \( [\lambda T\x] = [T\x] \). For the other, put \( R = T^{-1}S \), so that the hypothesis says \( [R\x] = [\x] \) for every \( \x \ne \0 \): **every non-zero vector is an eigenvector of \( R \)**. That is far stronger than it looks. Test it on \( \x \), \( \y \) and \( \x + \y \): if \( \x \) and \( \y \) are independent, comparing coefficients forces their eigenvalues to agree, and if they are dependent, the eigenvalue is forced directly. So \( R \) is a scalar. Parts (b) and (c) are then bookkeeping with @prp-projectivity-basic.
+One direction is the computation \( [\lambda T\elem{x}] = [T\elem{x}] \). For the other, put \( R = T^{-1}S \), so that the hypothesis says \( [R\elem{x}] = [\elem{x}] \) for every \( \elem{x} \ne \elem{0} \): **every non-zero vector is an eigenvector of \( R \)**. That is far stronger than it looks. Test it on \( \elem{x} \), \( \elem{y} \) and \( \elem{x} + \elem{y} \): if \( \elem{x} \) and \( \elem{y} \) are independent, comparing coefficients forces their eigenvalues to agree, and if they are dependent, the eigenvalue is forced directly. So \( R \) is a scalar. Parts (b) and (c) are then bookkeeping with @prp-projectivity-basic.
 :::
 
 ::: {.proof}
-(a) \( (\impby) \) If \( S = \lambda T \) with \( \lambda \ne 0 \), then for every \( \x \ne \0 \) we have \( S\x = \lambda(T\x) \), so \( [S\x] = [T\x] \) by @def-homogeneous-coordinates. Hence \( [S] = [T] \).
+(a) \( (\impby) \) If \( S = \lambda T \) with \( \lambda \ne 0 \), then for every \( \elem{x} \ne \elem{0} \) we have \( S\elem{x} = \lambda(T\elem{x}) \), so \( [S\elem{x}] = [T\elem{x}] \) by @def-homogeneous-coordinates. Hence \( [S] = [T] \).
 
-\( (\imp) \) Suppose \( [S] = [T] \). Put \( R = T^{-1}S \in \GL(V) \). For every \( \x \ne \0 \), \( [S\x] = [T\x] \) gives \( S\x = \mu\, T\x \) for some \( \mu \in F^{\times} \), hence \( R\x = T^{-1}S\x = \mu\x \). So for each \( \x \ne \0 \) there is a scalar \( \lambda_{\x} \in F^{\times} \) with \( R\x = \lambda_{\x}\x \).
+\( (\imp) \) Suppose \( [S] = [T] \). Put \( R = T^{-1}S \in \GL(V) \). For every \( \elem{x} \ne \elem{0} \), \( [S\elem{x}] = [T\elem{x}] \) gives \( S\elem{x} = \mu\, T\elem{x} \) for some \( \mu \in F^{\times} \), hence \( R\elem{x} = T^{-1}S\elem{x} = \mu\elem{x} \). So for each \( \elem{x} \ne \elem{0} \) there is a scalar \( \lambda_{\elem{x}} \in F^{\times} \) with \( R\elem{x} = \lambda_{\elem{x}}\elem{x} \).
 
-We show \( \lambda_{\x} \) does not depend on \( \x \). Let \( \x, \y \ne \0 \).
+We show \( \lambda_{\elem{x}} \) does not depend on \( \elem{x} \). Let \( \elem{x}, \elem{y} \ne \elem{0} \).
 
-*Case 1: \( (\x, \y) \) is dependent.* Take a dependence \( s\x + t\y = \0 \) with \( s, t \) not both zero. If \( t = 0 \) then \( s \ne 0 \) and \( \x = \0 \), which is false; so \( t \ne 0 \) and \( \y = c\x \) with \( c = -s/t \), and \( c \ne 0 \) because \( \y \ne \0 \). Then
+*Case 1: \( (\elem{x}, \elem{y}) \) is dependent.* Take a dependence \( s\elem{x} + t\elem{y} = \elem{0} \) with \( s, t \) not both zero. If \( t = 0 \) then \( s \ne 0 \) and \( \elem{x} = \elem{0} \), which is false; so \( t \ne 0 \) and \( \elem{y} = c\elem{x} \) with \( c = -s/t \), and \( c \ne 0 \) because \( \elem{y} \ne \elem{0} \). Then
 \[
-\lambda_{\y}\y = R\y = cR\x = c\lambda_{\x}\x = \lambda_{\x}\y ,
+\lambda_{\elem{y}}\elem{y} = R\elem{y} = cR\elem{x} = c\lambda_{\elem{x}}\elem{x} = \lambda_{\elem{x}}\elem{y} ,
 \]
-and \( \y \ne \0 \) gives \( \lambda_{\y} = \lambda_{\x} \).
+and \( \elem{y} \ne \elem{0} \) gives \( \lambda_{\elem{y}} = \lambda_{\elem{x}} \).
 
-*Case 2: \( (\x, \y) \) is independent.* Then \( \x + \y \ne \0 \), and
+*Case 2: \( (\elem{x}, \elem{y}) \) is independent.* Then \( \elem{x} + \elem{y} \ne \elem{0} \), and
 \[
-\lambda_{\x+\y}\x + \lambda_{\x+\y}\y = R(\x + \y) = R\x + R\y = \lambda_{\x}\x + \lambda_{\y}\y .
+\lambda_{\elem{x}+\elem{y}}\elem{x} + \lambda_{\elem{x}+\elem{y}}\elem{y} = R(\elem{x} + \elem{y}) = R\elem{x} + R\elem{y} = \lambda_{\elem{x}}\elem{x} + \lambda_{\elem{y}}\elem{y} .
 \]
-Independence lets us compare coefficients, giving \( \lambda_{\x} = \lambda_{\x+\y} = \lambda_{\y} \).
+Independence lets us compare coefficients, giving \( \lambda_{\elem{x}} = \lambda_{\elem{x}+\elem{y}} = \lambda_{\elem{y}} \).
 
-So there is one scalar \( \lambda \in F^{\times} \) with \( R\x = \lambda\x \) for all \( \x \ne \0 \), and also for \( \x = \0 \). Hence \( R = \lambda\,\id_V \) and \( S = TR = \lambda T \).
+So there is one scalar \( \lambda \in F^{\times} \) with \( R\elem{x} = \lambda\elem{x} \) for all \( \elem{x} \ne \elem{0} \), and also for \( \elem{x} = \elem{0} \). Hence \( R = \lambda\,\id_V \) and \( S = TR = \lambda T \).
 
 (b) By @prp-projectivity-basic, \( \operatorname{PGL}(V) \) is closed under composition and under inverses and contains \( \id_{\nP(V)} = [\id_V] \); composition of maps is associative. So (G1)–(G3) of @def-group hold.
 
@@ -107,28 +107,28 @@ So there is one scalar \( \lambda \in F^{\times} \) with \( R\x = \lambda\x \) f
 :::
 
 ::: {.remark}
-Part (c) is the sentence "\( \operatorname{PGL}(V) \) is \( \GL(V) \) modulo scalars", made precise without quotient groups, which this book has not built. By (a), the fiber of \( \Pi \) over \( [T] \) is \( \{\lambda T : \lambda \in F^{\times}\} \), and the fibers of any map partition its domain. The picture is the one Chapter 2 drew for the cosets \( \v + U \) of @def-coset, with multiplication in place of addition and @lem-coset-equality replaced by part (a) above.
+Part (c) is the sentence "\( \operatorname{PGL}(V) \) is \( \GL(V) \) modulo scalars", made precise without quotient groups, which this book has not built. By (a), the fiber of \( \Pi \) over \( [T] \) is \( \{\lambda T : \lambda \in F^{\times}\} \), and the fibers of any map partition its domain. The picture is the one Chapter 2 drew for the cosets \( \elem{v} + U \) of @def-coset, with multiplication in place of addition and @lem-coset-equality replaced by part (a) above.
 :::
 
 ::: {.warning}
-**A projectivity has no determinant, no trace and no eigenvalues.** Only a matrix has those, and a projectivity of \( \nP^n(F) \) is a matrix only up to a scalar. On \( \nP^2(\nQ) \), the matrices \( \I_3 \) and \( 2\I_3 \) induce the same projectivity but have determinants \( 1 \) and \( 8 \), and traces \( 3 \) and \( 6 \). In general \( \det(\lambda\A) = \lambda^{n+1}\det\A \), so the most one can hope to define is \( \det \A \) modulo \( (n+1) \)-th powers. What **is** well defined is a fixed point: \( [\A\x] = [\x] \) says \( \x \) is an eigenvector of \( \A \), and being an eigenvector does not depend on scaling \( \A \).
+**A projectivity has no determinant, no trace and no eigenvalues.** Only a matrix has those, and a projectivity of \( \nP^n(F) \) is a matrix only up to a scalar. On \( \nP^2(\nQ) \), the matrices \( \I_3 \) and \( 2\I_3 \) induce the same projectivity but have determinants \( 1 \) and \( 8 \), and traces \( 3 \) and \( 6 \). In general \( \det(\lambda\A) = \lambda^{n+1}\det\A \), so the most one can hope to define is \( \det \A \) modulo \( (n+1) \)-th powers. What **is** well defined is a fixed point: \( [\A\cvec{x}] = [\cvec{x}] \) says \( \cvec{x} \) is an eigenvector of \( \A \), and being an eigenvector does not depend on scaling \( \A \).
 :::
 
 ## Frames, and how many points pin a projectivity down
 
-A linear map is determined by its values on a basis. A projectivity of \( \nP^n(F) \) is induced by an \( (n+1) \times (n+1) \) matrix, which has \( n + 1 \) columns, so the first guess is that \( n + 1 \) points should determine it. Over any field with more than two elements the guess is wrong — the two-element field is a genuine exception, and we return to it below — and the reason is visible in @thm-pgl: knowing \( [\A\e_i] \) fixes each column of \( \A \) only up to its own scalar, which leaves \( n + 1 \) unknown scalars, while changing \( \A \) to \( \lambda\A \) costs only one. One extra point supplies the missing information.
+A linear map is determined by its values on a basis. A projectivity of \( \nP^n(F) \) is induced by an \( (n+1) \times (n+1) \) matrix, which has \( n + 1 \) columns, so the first guess is that \( n + 1 \) points should determine it. Over any field with more than two elements the guess is wrong — the two-element field is a genuine exception, and we return to it below — and the reason is visible in @thm-pgl: knowing \( [\A\cvec{e}_i] \) fixes each column of \( \A \) only up to its own scalar, which leaves \( n + 1 \) unknown scalars, while changing \( \A \) to \( \lambda\A \) costs only one. One extra point supplies the missing information.
 
 First, the hypothesis under which the extra point helps.
 
 ::: {#def-general-position}
 [General Position]
 
-Let \( \dim V = n + 1 \). A list \( P_1, \dots, P_m \) of points of \( \nP(V) \) is **in general position** if for **every** subset \( I \subseteq \{1, \dots, m\} \) with \( \lvert I \rvert \le n + 1 \), and any choice of representatives \( \v_i \) with \( P_i = [\v_i] \), the list \( (\v_i)_{i \in I} \) is linearly independent.
+Let \( \dim V = n + 1 \). A list \( P_1, \dots, P_m \) of points of \( \nP(V) \) is **in general position** if for **every** subset \( I \subseteq \{1, \dots, m\} \) with \( \lvert I \rvert \le n + 1 \), and any choice of representatives \( \elem{v}_i \) with \( P_i = [\elem{v}_i] \), the list \( (\elem{v}_i)_{i \in I} \) is linearly independent.
 :::
 
-The clause "any choice of representatives" costs nothing: replacing \( \v_i \) by \( c_i\v_i \) with \( c_i \ne 0 \) does not change whether a list is independent, so the condition may be tested on one choice. For \( m = n + 2 \), which is the case we need, general position says exactly that **every \( n + 1 \) of the points have independent representatives**; no subset of size \( n + 2 \) can be independent in an \( (n+1) \)-dimensional space, which is why the bound \( \lvert I \rvert \le n + 1 \) is there.
+The clause "any choice of representatives" costs nothing: replacing \( \elem{v}_i \) by \( c_i\elem{v}_i \) with \( c_i \ne 0 \) does not change whether a list is independent, so the condition may be tested on one choice. For \( m = n + 2 \), which is the case we need, general position says exactly that **every \( n + 1 \) of the points have independent representatives**; no subset of size \( n + 2 \) can be independent in an \( (n+1) \)-dimensional space, which is why the bound \( \lvert I \rvert \le n + 1 \) is there.
 
-**Examples.** In \( \nP^2(F) \), the four points \( [1:0:0] \), \( [0:1:0] \), \( [0:0:1] \), \( [1:1:1] \) are in general position: the first three representatives form a basis, and any three of the four are independent, since each of the other three triples has determinant \( \pm 1 \). In \( \nP^1(F) \), general position for three points means simply that they are pairwise distinct. The same holds in every dimension: the \( n + 2 \) points \( [\e_0], \dots, [\e_n] \), \( [1 : \dots : 1] \) of \( \nP^n(F) \) are in general position. Indeed \( n+1 \) of the representatives \( \e_0, \dots, \e_n, (1, \dots, 1) \) are either the \( \e_i \) themselves, with determinant \( 1 \), or all of them but one, say \( \e_j \), together with \( (1, \dots, 1) \); in that matrix row \( j \) is zero except for the entry \( 1 \) in the last column, and expanding along row \( j \) leaves the determinant of a permutation matrix, so the value is \( \pm 1 \). In \( \nP^n(F) \), a single point is always in general position, since one non-zero vector is independent.
+**Examples.** In \( \nP^2(F) \), the four points \( [1:0:0] \), \( [0:1:0] \), \( [0:0:1] \), \( [1:1:1] \) are in general position: the first three representatives form a basis, and any three of the four are independent, since each of the other three triples has determinant \( \pm 1 \). In \( \nP^1(F) \), general position for three points means simply that they are pairwise distinct. The same holds in every dimension: the \( n + 2 \) points \( [\cvec{e}_0], \dots, [\cvec{e}_n] \), \( [1 : \dots : 1] \) of \( \nP^n(F) \) are in general position. Indeed \( n+1 \) of the representatives \( \cvec{e}_0, \dots, \cvec{e}_n, (1, \dots, 1) \) are either the \( \cvec{e}_i \) themselves, with determinant \( 1 \), or all of them but one, say \( \cvec{e}_j \), together with \( (1, \dots, 1) \); in that matrix row \( j \) is zero except for the entry \( 1 \) in the last column, and expanding along row \( j \) leaves the determinant of a permutation matrix, so the value is \( \pm 1 \). In \( \nP^n(F) \), a single point is always in general position, since one non-zero vector is independent.
 
 **Non-example by minimal change.** Replace \( [1:1:1] \) by \( [1:1:0] \). The list \( [1:0:0] \), \( [0:1:0] \), \( [0:0:1] \), \( [1:1:0] \) fails: the subset \( \{1, 2, 4\} \) has representatives \( (1,0,0) \), \( (0,1,0) \), \( (1,1,0) \), and the third is the sum of the first two. Geometrically, three of the four points are collinear. No projectivity carries the first list to this one: a projectivity preserves joins and their dimensions (@prp-projectivity-preserves-subspaces), and here \( [1:0:0] \vee [0:1:0] \vee [1:1:0] \) is a line, while \( [1:0:0] \vee [0:1:0] \vee [1:1:1] \) is the whole plane.
 
@@ -137,35 +137,35 @@ The key step is that general position lets us choose representatives once and fo
 ::: {#lem-projective-frame-normalization}
 [Normalizing a Frame]
 
-Let \( \dim V = n + 1 \ge 1 \) and let \( P_1, \dots, P_{n+2} \) be points of \( \nP(V) \) in general position. Then there are representatives \( \v_i \) with \( P_i = [\v_i] \) such that
+Let \( \dim V = n + 1 \ge 1 \) and let \( P_1, \dots, P_{n+2} \) be points of \( \nP(V) \) in general position. Then there are representatives \( \elem{v}_i \) with \( P_i = [\elem{v}_i] \) such that
 \[
-(\v_1, \dots, \v_{n+1}) \text{ is a basis of } V \qquad\text{and}\qquad \v_{n+2} = \v_1 + \dots + \v_{n+1} .
+(\elem{v}_1, \dots, \elem{v}_{n+1}) \text{ is a basis of } V \qquad\text{and}\qquad \elem{v}_{n+2} = \elem{v}_1 + \dots + \elem{v}_{n+1} .
 \]
-Moreover such a list is unique up to one common scalar: if \( (\v'_1, \dots, \v'_{n+2}) \) is another, then \( \v'_i = a\v_i \) for all \( i \), with a single \( a \in F^{\times} \).
+Moreover such a list is unique up to one common scalar: if \( (\elem{v}'_1, \dots, \elem{v}'_{n+2}) \) is another, then \( \elem{v}'_i = a\elem{v}_i \) for all \( i \), with a single \( a \in F^{\times} \).
 :::
 
 ::: {.idea}
-Start from arbitrary representatives \( \u_i \). The first \( n+1 \) form a basis, so \( \u_{n+2} \) has coordinates \( c_1, \dots, c_{n+1} \) in it. General position is exactly the statement that **no coordinate is zero**: a vanishing \( c_j \) would put \( \u_{n+2} \) in the span of the other \( n \) basis vectors, making \( n+1 \) of our points dependent. Non-zero coordinates can be absorbed into the basis vectors, and then the last vector is the sum of the others. For uniqueness, write the second list as \( a_i\v_i \) and read off from the relation \( \sum \v_i = \v_{n+2} \) that all \( a_i \) coincide.
+Start from arbitrary representatives \( \elem{u}_i \). The first \( n+1 \) form a basis, so \( \elem{u}_{n+2} \) has coordinates \( c_1, \dots, c_{n+1} \) in it. General position is exactly the statement that **no coordinate is zero**: a vanishing \( c_j \) would put \( \elem{u}_{n+2} \) in the span of the other \( n \) basis vectors, making \( n+1 \) of our points dependent. Non-zero coordinates can be absorbed into the basis vectors, and then the last vector is the sum of the others. For uniqueness, write the second list as \( a_i\elem{v}_i \) and read off from the relation \( \sum \elem{v}_i = \elem{v}_{n+2} \) that all \( a_i \) coincide.
 :::
 
 ::: {.proof}
-Choose any representatives \( \u_i \) with \( P_i = [\u_i] \). By @def-general-position the list \( (\u_1, \dots, \u_{n+1}) \) is independent, and it has \( n + 1 = \dim V \) entries, so it is a basis of \( V \) (@thm-right-size-basis). Write
+Choose any representatives \( \elem{u}_i \) with \( P_i = [\elem{u}_i] \). By @def-general-position the list \( (\elem{u}_1, \dots, \elem{u}_{n+1}) \) is independent, and it has \( n + 1 = \dim V \) entries, so it is a basis of \( V \) (@thm-right-size-basis). Write
 \[
-\u_{n+2} = c_1\u_1 + \dots + c_{n+1}\u_{n+1}, \qquad c_i \in F .
+\elem{u}_{n+2} = c_1\elem{u}_1 + \dots + c_{n+1}\elem{u}_{n+1}, \qquad c_i \in F .
 \]
 *Every \( c_j \) is non-zero.* Suppose \( c_j = 0 \) for some \( j \le n+1 \). Then
 \[
-1 \cdot \u_{n+2} - \sum_{i \ne j,\ i \le n+1} c_i\u_i = \0
+1 \cdot \elem{u}_{n+2} - \sum_{i \ne j,\ i \le n+1} c_i\elem{u}_i = \elem{0}
 \]
-is a linear relation whose coefficient on \( \u_{n+2} \) is \( 1 \ne 0 \), so the list consisting of \( \u_{n+2} \) together with the \( n \) vectors \( \u_i \) (\( i \ne j \), \( i \le n+1 \)) is dependent (@def-linear-independence). It has \( n + 1 \) entries and its index set has \( n + 1 \) elements, contradicting @def-general-position.
+is a linear relation whose coefficient on \( \elem{u}_{n+2} \) is \( 1 \ne 0 \), so the list consisting of \( \elem{u}_{n+2} \) together with the \( n \) vectors \( \elem{u}_i \) (\( i \ne j \), \( i \le n+1 \)) is dependent (@def-linear-independence). It has \( n + 1 \) entries and its index set has \( n + 1 \) elements, contradicting @def-general-position.
 
-Now set \( \v_i \coloneqq c_i\u_i \) for \( i \le n+1 \) and \( \v_{n+2} \coloneqq \u_{n+2} \). Each \( c_i \ne 0 \), so \( [\v_i] = [\u_i] = P_i \), and \( (\v_1, \dots, \v_{n+1}) \) is still a basis, being the old basis with each vector scaled by a non-zero scalar. By construction \( \v_{n+2} = \sum_{i=1}^{n+1} c_i\u_i = \sum_{i=1}^{n+1}\v_i \).
+Now set \( \elem{v}_i \coloneqq c_i\elem{u}_i \) for \( i \le n+1 \) and \( \elem{v}_{n+2} \coloneqq \elem{u}_{n+2} \). Each \( c_i \ne 0 \), so \( [\elem{v}_i] = [\elem{u}_i] = P_i \), and \( (\elem{v}_1, \dots, \elem{v}_{n+1}) \) is still a basis, being the old basis with each vector scaled by a non-zero scalar. By construction \( \elem{v}_{n+2} = \sum_{i=1}^{n+1} c_i\elem{u}_i = \sum_{i=1}^{n+1}\elem{v}_i \).
 
-*Uniqueness.* Let \( (\v'_1, \dots, \v'_{n+2}) \) be another such list. Since \( [\v'_i] = P_i = [\v_i] \), there are \( a_i \in F^{\times} \) with \( \v'_i = a_i\v_i \). Applying the defining relation to both lists,
+*Uniqueness.* Let \( (\elem{v}'_1, \dots, \elem{v}'_{n+2}) \) be another such list. Since \( [\elem{v}'_i] = P_i = [\elem{v}_i] \), there are \( a_i \in F^{\times} \) with \( \elem{v}'_i = a_i\elem{v}_i \). Applying the defining relation to both lists,
 \[
-a_{n+2}\sum_{i=1}^{n+1}\v_i = a_{n+2}\v_{n+2} = \v'_{n+2} = \sum_{i=1}^{n+1}\v'_i = \sum_{i=1}^{n+1} a_i\v_i .
+a_{n+2}\sum_{i=1}^{n+1}\elem{v}_i = a_{n+2}\elem{v}_{n+2} = \elem{v}'_{n+2} = \sum_{i=1}^{n+1}\elem{v}'_i = \sum_{i=1}^{n+1} a_i\elem{v}_i .
 \]
-The list \( (\v_1, \dots, \v_{n+1}) \) is independent, so comparing coefficients gives \( a_i = a_{n+2} \) for every \( i \le n+1 \). Hence all \( a_i \) equal one scalar \( a \).
+The list \( (\elem{v}_1, \dots, \elem{v}_{n+1}) \) is independent, so comparing coefficients gives \( a_i = a_{n+2} \) for every \( i \le n+1 \). Hence all \( a_i \) equal one scalar \( a \).
 :::
 
 The theorem is now three lines of linear algebra.
@@ -180,26 +180,26 @@ f(P_i) = Q_i \qquad \text{for } i = 1, \dots, n+2 .
 :::
 
 ::: {.idea}
-Normalize both lists by @lem-projective-frame-normalization. The first \( n+1 \) normalized vectors on each side are bases, so there is a unique linear map sending one basis to the other, and the normalization was arranged so that this map automatically takes the \( (n+2) \)-nd vector to the \( (n+2) \)-nd. For uniqueness, a second projectivity differs from the first by an operator that scales each of \( \v_1, \dots, \v_{n+1} \) and also their sum; the same coefficient comparison as in the lemma forces all the scalars to agree.
+Normalize both lists by @lem-projective-frame-normalization. The first \( n+1 \) normalized vectors on each side are bases, so there is a unique linear map sending one basis to the other, and the normalization was arranged so that this map automatically takes the \( (n+2) \)-nd vector to the \( (n+2) \)-nd. For uniqueness, a second projectivity differs from the first by an operator that scales each of \( \elem{v}_1, \dots, \elem{v}_{n+1} \) and also their sum; the same coefficient comparison as in the lemma forces all the scalars to agree.
 :::
 
 ::: {.proof}
-By @lem-projective-frame-normalization choose representatives \( \v_1, \dots, \v_{n+2} \) of the \( P_i \) with \( (\v_1, \dots, \v_{n+1}) \) a basis of \( V \) and \( \v_{n+2} = \v_1 + \dots + \v_{n+1} \), and likewise \( \w_1, \dots, \w_{n+2} \) for the \( Q_i \).
+By @lem-projective-frame-normalization choose representatives \( \elem{v}_1, \dots, \elem{v}_{n+2} \) of the \( P_i \) with \( (\elem{v}_1, \dots, \elem{v}_{n+1}) \) a basis of \( V \) and \( \elem{v}_{n+2} = \elem{v}_1 + \dots + \elem{v}_{n+1} \), and likewise \( \elem{w}_1, \dots, \elem{w}_{n+2} \) for the \( Q_i \).
 
-*Existence.* By @thm-linear-transform-basis there is a unique linear \( T \colon V \to W \) with \( T\v_i = \w_i \) for \( i \le n+1 \). Its image is \( \Span(\w_1, \dots, \w_{n+1}) = W \) by @thm-image-spanned-by-basis-images, so \( T \) is surjective, and since \( \dim V = \dim W \) is finite, \( T \) is an isomorphism by @cor-rank-nullity-consequences (e). By linearity,
+*Existence.* By @thm-linear-transform-basis there is a unique linear \( T \colon V \to W \) with \( T\elem{v}_i = \elem{w}_i \) for \( i \le n+1 \). Its image is \( \Span(\elem{w}_1, \dots, \elem{w}_{n+1}) = W \) by @thm-image-spanned-by-basis-images, so \( T \) is surjective, and since \( \dim V = \dim W \) is finite, \( T \) is an isomorphism by @cor-rank-nullity-consequences (e). By linearity,
 \[
-T\v_{n+2} = T\Bigl(\sum_{i=1}^{n+1}\v_i\Bigr) = \sum_{i=1}^{n+1}\w_i = \w_{n+2} .
+T\elem{v}_{n+2} = T\Bigl(\sum_{i=1}^{n+1}\elem{v}_i\Bigr) = \sum_{i=1}^{n+1}\elem{w}_i = \elem{w}_{n+2} .
 \]
-Hence \( [T](P_i) = [T\v_i] = [\w_i] = Q_i \) for all \( i \le n+2 \).
+Hence \( [T](P_i) = [T\elem{v}_i] = [\elem{w}_i] = Q_i \) for all \( i \le n+2 \).
 
-*Uniqueness.* Let \( [S] \) be a projectivity with \( [S](P_i) = Q_i \) for all \( i \), where \( S \colon V \to W \) is an isomorphism. Then \( [S\v_i] = [\w_i] \), so there are \( \mu_i \in F^{\times} \) with \( S\v_i = \mu_i\w_i \). Put \( R = T^{-1}S \in \GL(V) \); then \( R\v_i = \mu_i\v_i \) for every \( i \le n+2 \). Applying \( R \) to \( \v_{n+2} = \sum_{i \le n+1}\v_i \),
+*Uniqueness.* Let \( [S] \) be a projectivity with \( [S](P_i) = Q_i \) for all \( i \), where \( S \colon V \to W \) is an isomorphism. Then \( [S\elem{v}_i] = [\elem{w}_i] \), so there are \( \mu_i \in F^{\times} \) with \( S\elem{v}_i = \mu_i\elem{w}_i \). Put \( R = T^{-1}S \in \GL(V) \); then \( R\elem{v}_i = \mu_i\elem{v}_i \) for every \( i \le n+2 \). Applying \( R \) to \( \elem{v}_{n+2} = \sum_{i \le n+1}\elem{v}_i \),
 \[
-\mu_{n+2}\sum_{i=1}^{n+1}\v_i = R\v_{n+2} = \sum_{i=1}^{n+1} R\v_i = \sum_{i=1}^{n+1}\mu_i\v_i .
+\mu_{n+2}\sum_{i=1}^{n+1}\elem{v}_i = R\elem{v}_{n+2} = \sum_{i=1}^{n+1} R\elem{v}_i = \sum_{i=1}^{n+1}\mu_i\elem{v}_i .
 \]
-By independence of \( (\v_1, \dots, \v_{n+1}) \), \( \mu_i = \mu_{n+2} \eqqcolon \mu \) for all \( i \le n+1 \). So \( R \) agrees with \( \mu\,\id_V \) on a basis, hence \( R = \mu\,\id_V \) (@thm-linear-transform-basis), and \( S = TR = \mu T \). By @thm-pgl (a), \( [S] = [T] \). This proves the theorem.
+By independence of \( (\elem{v}_1, \dots, \elem{v}_{n+1}) \), \( \mu_i = \mu_{n+2} \eqqcolon \mu \) for all \( i \le n+1 \). So \( R \) agrees with \( \mu\,\id_V \) on a basis, hence \( R = \mu\,\id_V \) (@thm-linear-transform-basis), and \( S = TR = \mu T \). By @thm-pgl (a), \( [S] = [T] \). This proves the theorem.
 :::
 
-Existence and uniqueness are both used constantly: existence says we may always **choose coordinates** so that \( n+2 \) prescribed points in general position become \( [\e_0], \dots, [\e_n] \) and \( [1 : \dots : 1] \); uniqueness says that having done so, nothing is left to choose.
+Existence and uniqueness are both used constantly: existence says we may always **choose coordinates** so that \( n+2 \) prescribed points in general position become \( [\cvec{e}_0], \dots, [\cvec{e}_n] \) and \( [1 : \dots : 1] \); uniqueness says that having done so, nothing is left to choose.
 
 ::: {#exm-projectivity-from-four-points}
 [Moving the standard frame]
@@ -224,7 +224,7 @@ after checking that the second list is in general position.
 \]
 that is, \( \lambda_0 + \lambda_2 = 4 \), \( \lambda_0 + \lambda_1 = 3 \), \( \lambda_1 + \lambda_2 = 5 \). Adding all three gives \( \lambda_0 + \lambda_1 + \lambda_2 = 6 \), so \( \lambda_0 = 6 - 5 = 1 \), \( \lambda_1 = 6 - 4 = 2 \), \( \lambda_2 = 6 - 3 = 3 \). All are non-zero, as the lemma promised.
 
-*The matrix.* The standard frame is already normalized, with \( \e_0 + \e_1 + \e_2 = (1,1,1) \). So the map sends \( \e_i \) to \( \lambda_i\q_i \), that is,
+*The matrix.* The standard frame is already normalized, with \( \cvec{e}_0 + \cvec{e}_1 + \cvec{e}_2 = (1,1,1) \). So the map sends \( \cvec{e}_i \) to \( \lambda_i\cvec{q}_i \), that is,
 \[
 \A = \begin{pmatrix} 1 & 0 & 3 \\ 1 & 2 & 0 \\ 0 & 2 & 3 \end{pmatrix},
 \qquad \det \A = 12 \ne 0 .
@@ -237,13 +237,13 @@ Now the negative result promised above. It is not that the proof of @thm-fundame
 ::: {#prp-stabilizer-of-coordinate-points}
 [What Fixes the Coordinate Points]
 
-Let \( n \ge 1 \). A projectivity of \( \nP^n(F) \) fixes each of the \( n+1 \) points \( [\e_0], \dots, [\e_n] \) if and only if it is \( [\D] \) for an invertible **diagonal** matrix \( \D \). The group of such projectivities is trivial if and only if \( F = \nF_2 \).
+Let \( n \ge 1 \). A projectivity of \( \nP^n(F) \) fixes each of the \( n+1 \) points \( [\cvec{e}_0], \dots, [\cvec{e}_n] \) if and only if it is \( [\D] \) for an invertible **diagonal** matrix \( \D \). The group of such projectivities is trivial if and only if \( F = \nF_2 \).
 :::
 
 ::: {.proof}
-\( (\impby) \) If \( \D = \diag(d_0, \dots, d_n) \) with all \( d_i \ne 0 \), then \( \D\e_i = d_i\e_i \), so \( [\D][\e_i] = [\e_i] \).
+\( (\impby) \) If \( \D = \diag(d_0, \dots, d_n) \) with all \( d_i \ne 0 \), then \( \D\cvec{e}_i = d_i\cvec{e}_i \), so \( [\D][\cvec{e}_i] = [\cvec{e}_i] \).
 
-\( (\imp) \) Let \( [\A] \) fix each \( [\e_i] \). Then \( \A\e_i = d_i\e_i \) for some \( d_i \in F^{\times} \). But \( \A\e_i \) is the \( i \)-th column of \( \A \) (@thm-three-views-of-product), so every column of \( \A \) has a single non-zero entry, on the diagonal: \( \A = \diag(d_0, \dots, d_n) \).
+\( (\imp) \) Let \( [\A] \) fix each \( [\cvec{e}_i] \). Then \( \A\cvec{e}_i = d_i\cvec{e}_i \) for some \( d_i \in F^{\times} \). But \( \A\cvec{e}_i \) is the \( i \)-th column of \( \A \) (@thm-three-views-of-product), so every column of \( \A \) has a single non-zero entry, on the diagonal: \( \A = \diag(d_0, \dots, d_n) \).
 
 For the last sentence, by @thm-pgl (a) we have \( [\D] = [\I_{n+1}] \) if and only if \( \D = \lambda\I_{n+1} \), that is, if and only if \( d_0 = \dots = d_n \). So the group is trivial exactly when every tuple \( (d_0, \dots, d_n) \in (F^{\times})^{n+1} \) is constant, which, since \( n \ge 1 \), happens exactly when \( F^{\times} \) has one element, that is, when \( F = \nF_2 \).
 :::
@@ -261,9 +261,9 @@ Let \( n \ge 1 \) and \( F = \nF_2 \). Given two lists \( P_0, \dots, P_n \) and
 :::
 
 ::: {.proof}
-Over \( \nF_2 \) the only non-zero scalar is \( 1 \), so each point has exactly one representative: write \( P_i = [\v_i] \) and \( Q_i = [\w_i] \). By @def-general-position the lists \( (\v_0, \dots, \v_n) \) and \( (\w_0, \dots, \w_n) \) are independent, and each has \( n+1 = \dim \nF_2^{n+1} \) entries, hence each is a basis (@thm-right-size-basis). By @thm-linear-transform-basis there is a unique linear \( T \) with \( T\v_i = \w_i \) for all \( i \); its image is \( \Span(\w_0, \dots, \w_n) = \nF_2^{n+1} \) (@thm-image-spanned-by-basis-images), so it is surjective and hence an isomorphism (@cor-rank-nullity-consequences (e)). Thus \( [T] \) carries \( P_i \) to \( Q_i \).
+Over \( \nF_2 \) the only non-zero scalar is \( 1 \), so each point has exactly one representative: write \( P_i = [\cvec{v}_i] \) and \( Q_i = [\cvec{w}_i] \). By @def-general-position the lists \( (\cvec{v}_0, \dots, \cvec{v}_n) \) and \( (\cvec{w}_0, \dots, \cvec{w}_n) \) are independent, and each has \( n+1 = \dim \nF_2^{n+1} \) entries, hence each is a basis (@thm-right-size-basis). By @thm-linear-transform-basis there is a unique linear \( T \) with \( T\cvec{v}_i = \cvec{w}_i \) for all \( i \); its image is \( \Span(\cvec{w}_0, \dots, \cvec{w}_n) = \nF_2^{n+1} \) (@thm-image-spanned-by-basis-images), so it is surjective and hence an isomorphism (@cor-rank-nullity-consequences (e)). Thus \( [T] \) carries \( P_i \) to \( Q_i \).
 
-If \( [S] \) does too, then \( [S\v_i] = [\w_i] \), so \( S\v_i = \mu_i\w_i \) with \( \mu_i \in \nF_2 \setminus \{0\} = \{1\} \), that is, \( S\v_i = \w_i = T\v_i \) for every \( i \). Two linear maps agreeing on a basis are equal (@thm-linear-transform-basis), so \( S = T \) and \( [S] = [T] \).
+If \( [S] \) does too, then \( [S\cvec{v}_i] = [\cvec{w}_i] \), so \( S\cvec{v}_i = \mu_i\cvec{w}_i \) with \( \mu_i \in \nF_2 \setminus \{0\} = \{1\} \), that is, \( S\cvec{v}_i = \cvec{w}_i = T\cvec{v}_i \) for every \( i \). Two linear maps agreeing on a basis are equal (@thm-linear-transform-basis), so \( S = T \) and \( [S] = [T] \).
 :::
 
 So the theorem to remember is @thm-fundamental-theorem-of-projective-geometry, with the count \( n+2 \) that works over every field; \( \nF_2 \) is the one field where a smaller count also works, for the accidental reason that it has no scalars to spare.
@@ -300,11 +300,11 @@ A formula makes this computable.
 ::: {#prp-cross-ratio-formula}
 [Computing the Cross-Ratio]
 
-In the situation of @def-cross-ratio, write \( L = \nP(U) \) with \( \dim U = 2 \), choose representatives \( A = [\a] \), \( B = [\b] \), and expand
+In the situation of @def-cross-ratio, write \( L = \nP(U) \) with \( \dim U = 2 \), choose representatives \( A = [\elem{a}] \), \( B = [\elem{b}] \), and expand
 \[
-\c = c_1\a + c_2\b, \qquad \d = d_1\a + d_2\b
+\elem{c} = c_1\elem{a} + c_2\elem{b}, \qquad \elem{d} = d_1\elem{a} + d_2\elem{b}
 \]
-for representatives \( \c \) of \( C \) and \( \d \) of \( D \). Then \( c_1 \ne 0 \), \( c_2 \ne 0 \), and
+for representatives \( \elem{c} \) of \( C \) and \( \elem{d} \) of \( D \). Then \( c_1 \ne 0 \), \( c_2 \ne 0 \), and
 \[
 (A, B; C, D) = [\, d_1c_2 : d_2c_1 \,] .
 \]
@@ -315,23 +315,23 @@ If moreover \( L = \nP^1(F) \) and the four points lie in the chart \( \mu \ne 0
 :::
 
 ::: {.idea}
-Since \( A \ne B \), the pair \( (\a, \b) \) is a basis of \( U \), so the expansions exist. The projectivity of @def-cross-ratio is the one induced by the linear map sending \( c_1\a \mapsto \e_0 \) and \( c_2\b \mapsto \e_1 \), because that map sends \( \c \) to \( \e_0 + \e_1 \) — this is @lem-projective-frame-normalization for \( n = 1 \), done by hand. Then evaluate it at \( \d \). For the chart formula, take \( \a = (a, 1) \), \( \b = (b, 1) \) and solve two \( 2 \times 2 \) systems.
+Since \( A \ne B \), the pair \( (\elem{a}, \elem{b}) \) is a basis of \( U \), so the expansions exist. The projectivity of @def-cross-ratio is the one induced by the linear map sending \( c_1\elem{a} \mapsto \cvec{e}_0 \) and \( c_2\elem{b} \mapsto \cvec{e}_1 \), because that map sends \( \elem{c} \) to \( \cvec{e}_0 + \cvec{e}_1 \) — this is @lem-projective-frame-normalization for \( n = 1 \), done by hand. Then evaluate it at \( \elem{d} \). For the chart formula, take \( \cvec{a} = (a, 1) \), \( \cvec{b} = (b, 1) \) and solve two \( 2 \times 2 \) systems.
 :::
 
 ::: {.proof}
-The points \( A \ne B \) give independent representatives (@def-general-position), and \( \dim U = 2 \), so \( (\a, \b) \) is a basis of \( U \) (@thm-right-size-basis) and the expansions exist and are unique. If \( c_1 = 0 \) then \( \c = c_2\b \), so \( C = B \); if \( c_2 = 0 \) then \( C = A \). Both are excluded, so \( c_1c_2 \ne 0 \).
+The points \( A \ne B \) give independent representatives (@def-general-position), and \( \dim U = 2 \), so \( (\elem{a}, \elem{b}) \) is a basis of \( U \) (@thm-right-size-basis) and the expansions exist and are unique. If \( c_1 = 0 \) then \( \elem{c} = c_2\elem{b} \), so \( C = B \); if \( c_2 = 0 \) then \( C = A \). Both are excluded, so \( c_1c_2 \ne 0 \).
 
-Let \( T \colon U \to F^2 \) be the linear map with \( T(c_1\a) = \e_0 \) and \( T(c_2\b) = \e_1 \) (@thm-linear-transform-basis; \( (c_1\a, c_2\b) \) is a basis since \( c_1c_2 \ne 0 \)). Its image is \( \Span(\e_0, \e_1) = F^2 \) (@thm-image-spanned-by-basis-images), so it is surjective, hence an isomorphism by @cor-rank-nullity-consequences (e). Then
+Let \( T \colon U \to F^2 \) be the linear map with \( T(c_1\elem{a}) = \cvec{e}_0 \) and \( T(c_2\elem{b}) = \cvec{e}_1 \) (@thm-linear-transform-basis; \( (c_1\elem{a}, c_2\elem{b}) \) is a basis since \( c_1c_2 \ne 0 \)). Its image is \( \Span(\cvec{e}_0, \cvec{e}_1) = F^2 \) (@thm-image-spanned-by-basis-images), so it is surjective, hence an isomorphism by @cor-rank-nullity-consequences (e). Then
 \[
-[T](A) = [T\a] = [c_1^{-1}\e_0] = [1:0], \qquad [T](B) = [0:1],
+[T](A) = [T\elem{a}] = [c_1^{-1}\cvec{e}_0] = [1:0], \qquad [T](B) = [0:1],
 \]
-and \( [T](C) = [T(c_1\a + c_2\b)] = [\e_0 + \e_1] = [1:1] \). By the uniqueness in @thm-fundamental-theorem-of-projective-geometry, \( [T] \) is the map \( f \) of @def-cross-ratio. Finally
+and \( [T](C) = [T(c_1\elem{a} + c_2\elem{b})] = [\cvec{e}_0 + \cvec{e}_1] = [1:1] \). By the uniqueness in @thm-fundamental-theorem-of-projective-geometry, \( [T] \) is the map \( f \) of @def-cross-ratio. Finally
 \[
-f(D) = [T(d_1\a + d_2\b)] = \bigl[\, d_1c_1^{-1}\e_0 + d_2c_2^{-1}\e_1 \,\bigr] = \bigl[\, d_1c_1^{-1} : d_2c_2^{-1} \,\bigr],
+f(D) = [T(d_1\elem{a} + d_2\elem{b})] = \bigl[\, d_1c_1^{-1}\cvec{e}_0 + d_2c_2^{-1}\cvec{e}_1 \,\bigr] = \bigl[\, d_1c_1^{-1} : d_2c_2^{-1} \,\bigr],
 \]
 and multiplying both entries by \( c_1c_2 \ne 0 \) gives \( [\,d_1c_2 : d_2c_1\,] \).
 
-For the chart formula take \( \a = (a, 1) \), \( \b = (b, 1) \), \( \c = (c, 1) \), \( \d = (d, 1) \); these are representatives of the four points, and \( a \ne b \) because \( A \ne B \). Solving \( c_1a + c_2b = c \), \( c_1 + c_2 = 1 \) gives
+For the chart formula take \( \cvec{a} = (a, 1) \), \( \cvec{b} = (b, 1) \), \( \cvec{c} = (c, 1) \), \( \cvec{d} = (d, 1) \); these are representatives of the four points, and \( a \ne b \) because \( A \ne B \). Solving \( c_1a + c_2b = c \), \( c_1 + c_2 = 1 \) gives
 \[
 c_1 = \frac{c - b}{a - b}, \qquad c_2 = \frac{a - c}{a - b},
 \]
@@ -350,7 +350,7 @@ and clearing the common factor \( (a-b)^{-2} \) and the common sign gives \( (A,
 :::
 
 ::: {.solution}
-\( A \ne B \) makes \( (\a, \b) \) independent, hence a basis, which is what lets \( \c \) and \( \d \) be expanded at all. \( C \ne A \) and \( C \ne B \) are what force \( c_2 \ne 0 \) and \( c_1 \ne 0 \), which is what makes \( (c_1\a, c_2\b) \) a basis and lets us divide by \( c_1 \) and \( c_2 \). For \( D \) nothing is needed: \( \d \ne \0 \), so \( (d_1, d_2) \ne (0,0) \), and since \( c_1c_2 \ne 0 \) the pair \( (d_1c_2, d_2c_1) \) is again not \( (0,0) \). So it names a point of \( \nP^1(F) \), whichever point \( D \) is.
+\( A \ne B \) makes \( (\elem{a}, \elem{b}) \) independent, hence a basis, which is what lets \( \elem{c} \) and \( \elem{d} \) be expanded at all. \( C \ne A \) and \( C \ne B \) are what force \( c_2 \ne 0 \) and \( c_1 \ne 0 \), which is what makes \( (c_1\elem{a}, c_2\elem{b}) \) a basis and lets us divide by \( c_1 \) and \( c_2 \). For \( D \) nothing is needed: \( \elem{d} \ne \elem{0} \), so \( (d_1, d_2) \ne (0,0) \), and since \( c_1c_2 \ne 0 \) the pair \( (d_1c_2, d_2c_1) \) is again not \( (0,0) \). So it names a point of \( \nP^1(F) \), whichever point \( D \) is.
 :::
 
 ::: {#thm-cross-ratio-invariant}
@@ -407,7 +407,7 @@ The images are not equally spaced in any sense, and the gaps have changed from \
 \]
 after multiplying both entries by \( 360 \). This is @thm-cross-ratio-invariant (a) in one instance.
 
-As a second check, run @prp-cross-ratio-formula in its first form with \( \a = (0,1) \) and \( \b = (1,1) \): solving gives \( (c_1, c_2) = (-2, 3) \) and \( (d_1, d_2) = (-6, 7) \), so \( [\,d_1c_2 : d_2c_1\,] = [-18 : -14] = [9:7] \).
+As a second check, run @prp-cross-ratio-formula in its first form with \( \cvec{a} = (0,1) \) and \( \cvec{b} = (1,1) \): solving gives \( (c_1, c_2) = (-2, 3) \) and \( (d_1, d_2) = (-6, 7) \), so \( [\,d_1c_2 : d_2c_1\,] = [-18 : -14] = [9:7] \).
 :::
 
 ::: {.warning}
@@ -421,27 +421,27 @@ The classical source of projectivities is projection from a point, and it is wor
 ::: {#prp-perspectivity-is-projectivity}
 [Projection From a Point Is a Projectivity]
 
-Let \( \dim V = 3 \), let \( L = \nP(U) \) and \( L' = \nP(U') \) be lines in the projective plane \( \nP(V) \), and let \( O = [\o] \) be a point lying on neither. For \( P \in L \), let \( \pi(P) \) be the unique point in which the line \( O \vee P \) meets \( L' \). Then \( \pi \colon L \to L' \) is well defined, and it is the projectivity induced by the restriction to \( U \) of the projection of \( V \) onto \( U' \) along \( \Span(\o) \). In particular \( \pi \) preserves cross-ratio.
+Let \( \dim V = 3 \), let \( L = \nP(U) \) and \( L' = \nP(U') \) be lines in the projective plane \( \nP(V) \), and let \( O = [\elem{o}] \) be a point lying on neither. For \( P \in L \), let \( \pi(P) \) be the unique point in which the line \( O \vee P \) meets \( L' \). Then \( \pi \colon L \to L' \) is well defined, and it is the projectivity induced by the restriction to \( U \) of the projection of \( V \) onto \( U' \) along \( \Span(\elem{o}) \). In particular \( \pi \) preserves cross-ratio.
 :::
 
 ::: {.idea}
-Everything is forced by dimensions in a \( 3 \)-dimensional \( V \). Since \( \o \notin U' \) and \( \dim U' = 2 \), we have \( V = U' \oplus \Span(\o) \), so every vector splits uniquely as "a piece in \( U' \) plus a multiple of \( \o \)". Throwing away the multiple of \( \o \) is a linear map, and on \( U \) it is injective because \( \o \notin U \). That map is the projection, and the line \( O \vee P \) is exactly where the discarded multiple of \( \o \) lives.
+Everything is forced by dimensions in a \( 3 \)-dimensional \( V \). Since \( \elem{o} \notin U' \) and \( \dim U' = 2 \), we have \( V = U' \oplus \Span(\elem{o}) \), so every vector splits uniquely as "a piece in \( U' \) plus a multiple of \( \elem{o} \)". Throwing away the multiple of \( \elem{o} \) is a linear map, and on \( U \) it is injective because \( \elem{o} \notin U \). That map is the projection, and the line \( O \vee P \) is exactly where the discarded multiple of \( \elem{o} \) lives.
 :::
 
 ::: {.proof}
-Since \( \o \ne \0 \) and \( \o \notin U' \), the sum \( U' + \Span(\o) \) properly contains \( U' \), so its dimension exceeds \( 2 \) and it equals \( V \). Since \( \dim U' + \dim\Span(\o) = 2 + 1 = 3 = \dim(U' + \Span(\o)) \), the sum is direct by @thm-direct-sum-criteria, so \( V = U' \oplus \Span(\o) \). Let \( \rho \colon V \to V \) be the projection onto \( U' \) along \( \Span(\o) \) (@thm-projection-direct-sum (b)), so that
+Since \( \elem{o} \ne \elem{0} \) and \( \elem{o} \notin U' \), the sum \( U' + \Span(\elem{o}) \) properly contains \( U' \), so its dimension exceeds \( 2 \) and it equals \( V \). Since \( \dim U' + \dim\Span(\elem{o}) = 2 + 1 = 3 = \dim(U' + \Span(\elem{o})) \), the sum is direct by @thm-direct-sum-criteria, so \( V = U' \oplus \Span(\elem{o}) \). Let \( \rho \colon V \to V \) be the projection onto \( U' \) along \( \Span(\elem{o}) \) (@thm-projection-direct-sum (b)), so that
 \[
-\x = \rho(\x) + t(\x)\,\o, \qquad \rho(\x) \in U',\ t(\x) \in F,
+\elem{x} = \rho(\elem{x}) + t(\elem{x})\,\elem{o}, \qquad \rho(\elem{x}) \in U',\ t(\elem{x}) \in F,
 \]
 is the unique such splitting, and \( \rho \) is linear.
 
-*The restriction \( T \coloneqq \rho|_U \colon U \to U' \) is an isomorphism.* If \( \u \in U \) and \( \rho(\u) = \0 \), then \( \u = t(\u)\o \); since \( \o \notin U \), this forces \( t(\u) = 0 \) and \( \u = \0 \). So \( T \) is injective, and \( \dim U = \dim U' = 2 \) makes it an isomorphism (@cor-rank-nullity-consequences (e)).
+*The restriction \( T \coloneqq \rho|_U \colon U \to U' \) is an isomorphism.* If \( \elem{u} \in U \) and \( \rho(\elem{u}) = \elem{0} \), then \( \elem{u} = t(\elem{u})\elem{o} \); since \( \elem{o} \notin U \), this forces \( t(\elem{u}) = 0 \) and \( \elem{u} = \elem{0} \). So \( T \) is injective, and \( \dim U = \dim U' = 2 \) makes it an isomorphism (@cor-rank-nullity-consequences (e)).
 
-*\( [T] = \pi \).* Let \( P = [\u] \) with \( \0 \ne \u \in U \). Since \( \o \notin U \), the vector \( \o \) is not a multiple of \( \u \), so \( \Span(\u, \o) \) has dimension \( 2 \). The projective subspace \( \nP(\Span(\u, \o)) \) contains \( O \) and \( P \), and any projective subspace \( \nP(W) \) containing both has \( \u, \o \in W \), hence \( \Span(\u, \o) \subseteq W \); so \( O \vee P = \nP(\Span(\u, \o)) \), a line. Now \( T\u = \u - t(\u)\o \in \Span(\u, \o) \cap U' \), and \( T\u \ne \0 \), so \( [T\u] \) lies on both \( O \vee P \) and \( L' \). These two lines are distinct, because \( O \) lies on the first and not on the second, so
+*\( [T] = \pi \).* Let \( P = [\elem{u}] \) with \( \elem{0} \ne \elem{u} \in U \). Since \( \elem{o} \notin U \), the vector \( \elem{o} \) is not a multiple of \( \elem{u} \), so \( \Span(\elem{u}, \elem{o}) \) has dimension \( 2 \). The projective subspace \( \nP(\Span(\elem{u}, \elem{o})) \) contains \( O \) and \( P \), and any projective subspace \( \nP(W) \) containing both has \( \elem{u}, \elem{o} \in W \), hence \( \Span(\elem{u}, \elem{o}) \subseteq W \); so \( O \vee P = \nP(\Span(\elem{u}, \elem{o})) \), a line. Now \( T\elem{u} = \elem{u} - t(\elem{u})\elem{o} \in \Span(\elem{u}, \elem{o}) \cap U' \), and \( T\elem{u} \ne \elem{0} \), so \( [T\elem{u}] \) lies on both \( O \vee P \) and \( L' \). These two lines are distinct, because \( O \) lies on the first and not on the second, so
 \[
-\dim\bigl(\Span(\u,\o) \cap U'\bigr) = 2 + 2 - \dim\bigl(\Span(\u,\o) + U'\bigr) = 4 - 3 = 1
+\dim\bigl(\Span(\elem{u},\elem{o}) \cap U'\bigr) = 2 + 2 - \dim\bigl(\Span(\elem{u},\elem{o}) + U'\bigr) = 4 - 3 = 1
 \]
-by @thm-dimension-formula-subspace-dim, the sum being all of \( V \) since it properly contains \( U' \). Hence the intersection point is unique and equals \( [T\u] \). So \( \pi \) is well defined and \( \pi = [T] \), a projectivity. Cross-ratio invariance is @thm-cross-ratio-invariant (a).
+by @thm-dimension-formula-subspace-dim, the sum being all of \( V \) since it properly contains \( U' \). Hence the intersection point is unique and equals \( [T\elem{u}] \). So \( \pi \) is well defined and \( \pi = [T] \), a projectivity. Cross-ratio invariance is @thm-cross-ratio-invariant (a).
 :::
 
 \begin{center}
@@ -493,44 +493,44 @@ The chapter began with affine geometry, and we can now say exactly how it sits i
 \[
 [x_0 : x_1 : \dots : x_n] \longmapsto \Bigl(\frac{x_1}{x_0}, \dots, \frac{x_n}{x_0}\Bigr),
 \]
-and the hyperplane at infinity \( H_{\infty} = \{[\x] : x_0 = 0\} = \nP(\Span(\e_1, \dots, \e_n)) \).
+and the hyperplane at infinity \( H_{\infty} = \{[\cvec{x}] : x_0 = 0\} = \nP(\Span(\cvec{e}_1, \dots, \cvec{e}_n)) \).
 
 ::: {#thm-projectivities-fixing-infinity}
 [Affine Maps Are the Projectivities Fixing Infinity]
 
 Let \( n \ge 1 \) and let \( g \) be a projectivity of \( \nP^n(F) \). Then \( g(H_{\infty}) = H_{\infty} \) if and only if \( g = [\A] \) for a matrix of the block form
 \[
-\A = \begin{pmatrix} 1 & \0\tp \\ \b & \M \end{pmatrix}, \qquad \b \in F^n, \quad \M \in \GL_n(F) .
+\A = \begin{pmatrix} 1 & \cvec{0}\tp \\ \cvec{b} & \M \end{pmatrix}, \qquad \cvec{b} \in F^n, \quad \M \in \GL_n(F) .
 \]
 In that case \( g \) maps the chart \( \{x_0 \ne 0\} \) onto itself, and in the affine coordinates above it acts as
 \[
-\x \longmapsto \M\x + \b ,
+\cvec{x} \longmapsto \M\cvec{x} + \cvec{b} ,
 \]
-an invertible affine map with linear part \( \x \mapsto \M\x \) (@def-affine-map, @thm-affine-map-is-linear-plus-translation). Conversely every invertible affine map of \( F^n \) arises from exactly one such \( \A \).
+an invertible affine map with linear part \( \cvec{x} \mapsto \M\cvec{x} \) (@def-affine-map, @thm-affine-map-is-linear-plus-translation). Conversely every invertible affine map of \( F^n \) arises from exactly one such \( \A \).
 :::
 
 ::: {.idea}
-"\( g \) fixes \( H_{\infty} \) as a set" says that the matrix maps \( \Span(\e_1, \dots, \e_n) \) into itself, which is a statement about the top entry of \( n \) columns. Invertibility then forces the remaining corner entry to be non-zero, and since a projectivity only knows its matrix up to a scalar, we may divide by that entry. What is left is the block matrix that Section 01 already introduced for affine maps — the same matrix, with the extra coordinate moved from last place to first.
+"\( g \) fixes \( H_{\infty} \) as a set" says that the matrix maps \( \Span(\cvec{e}_1, \dots, \cvec{e}_n) \) into itself, which is a statement about the top entry of \( n \) columns. Invertibility then forces the remaining corner entry to be non-zero, and since a projectivity only knows its matrix up to a scalar, we may divide by that entry. What is left is the block matrix that Section 01 already introduced for affine maps — the same matrix, with the extra coordinate moved from last place to first.
 :::
 
 ::: {.proof}
-Write \( H = \Span(\e_1, \dots, \e_n) = \{\x \in F^{n+1} : x_0 = 0\} \), so \( H_{\infty} = \nP(H) \), and let \( g = [\A] \) with \( \A \in \GL_{n+1}(F) \).
+Write \( H = \Span(\cvec{e}_1, \dots, \cvec{e}_n) = \{\cvec{x} \in F^{n+1} : x_0 = 0\} \), so \( H_{\infty} = \nP(H) \), and let \( g = [\A] \) with \( \A \in \GL_{n+1}(F) \).
 
-\( (\imp) \) Suppose \( g(H_{\infty}) = H_{\infty} \). By @prp-projectivity-preserves-subspaces, \( \nP(\A H) = \nP(H) \), and hence \( \A H = H \): a non-zero \( \h \in \A H \) has \( [\h] \in \nP(H) \), so \( \h \in H \), and conversely. Thus \( \A\e_j \in H \) for \( j = 1, \dots, n \), which says the columns \( 1, \dots, n \) of \( \A \) have zero entry in row \( 0 \). Writing column \( 0 \) as \( (a, \b) \) with \( a \in F \) and \( \b \in F^n \), and the lower right \( n \times n \) block as \( \M \),
+\( (\imp) \) Suppose \( g(H_{\infty}) = H_{\infty} \). By @prp-projectivity-preserves-subspaces, \( \nP(\A H) = \nP(H) \), and hence \( \A H = H \): a non-zero \( \cvec{h} \in \A H \) has \( [\cvec{h}] \in \nP(H) \), so \( \cvec{h} \in H \), and conversely. Thus \( \A\cvec{e}_j \in H \) for \( j = 1, \dots, n \), which says the columns \( 1, \dots, n \) of \( \A \) have zero entry in row \( 0 \). Writing column \( 0 \) as \( (a, \cvec{b}) \) with \( a \in F \) and \( \cvec{b} \in F^n \), and the lower right \( n \times n \) block as \( \M \),
 \[
-\A = \begin{pmatrix} a & \0\tp \\ \b & \M \end{pmatrix} .
+\A = \begin{pmatrix} a & \cvec{0}\tp \\ \cvec{b} & \M \end{pmatrix} .
 \]
-Here \( \M \) is invertible: \( \A \) restricts to an injective map \( H \to H \), which is therefore surjective (@cor-rank-nullity-consequences (e)), and that restriction is \( \M \) in the basis \( (\e_1, \dots, \e_n) \) of \( H \). And \( a \ne 0 \): if \( a = 0 \) then column \( 0 \) of \( \A \) lies in \( H = \A H \), so \( \A\e_0 = \A\h \) for some \( \h \in H \), and injectivity would give \( \e_0 \in H \), which is false. Replacing \( \A \) by \( a^{-1}\A \), which by @thm-pgl (a) induces the same projectivity, puts \( \A \) in the stated form with \( 1 \) in the corner.
+Here \( \M \) is invertible: \( \A \) restricts to an injective map \( H \to H \), which is therefore surjective (@cor-rank-nullity-consequences (e)), and that restriction is \( \M \) in the basis \( (\cvec{e}_1, \dots, \cvec{e}_n) \) of \( H \). And \( a \ne 0 \): if \( a = 0 \) then column \( 0 \) of \( \A \) lies in \( H = \A H \), so \( \A\cvec{e}_0 = \A\cvec{h} \) for some \( \cvec{h} \in H \), and injectivity would give \( \cvec{e}_0 \in H \), which is false. Replacing \( \A \) by \( a^{-1}\A \), which by @thm-pgl (a) induces the same projectivity, puts \( \A \) in the stated form with \( 1 \) in the corner.
 
-\( (\impby) \) For \( \A \) of the stated form and \( \x \in H \), the first entry of \( \A\x \) is \( 1 \cdot 0 + \0\tp\x' = 0 \) where \( \x' \) collects the last \( n \) entries, so \( \A H \subseteq H \); and \( \A \) is invertible, since \( \A\x = \0 \) forces \( x_0 = 0 \) and then \( \M\x' = \0 \), so \( \x' = \0 \). By @cor-rank-nullity-consequences (e) again \( \A H = H \), and @prp-projectivity-preserves-subspaces gives \( g(H_{\infty}) = H_{\infty} \).
+\( (\impby) \) For \( \A \) of the stated form and \( \cvec{x} \in H \), the first entry of \( \A\cvec{x} \) is \( 1 \cdot 0 + \cvec{0}\tp\cvec{x}' = 0 \) where \( \cvec{x}' \) collects the last \( n \) entries, so \( \A H \subseteq H \); and \( \A \) is invertible, since \( \A\cvec{x} = \cvec{0} \) forces \( x_0 = 0 \) and then \( \M\cvec{x}' = \cvec{0} \), so \( \cvec{x}' = \cvec{0} \). By @cor-rank-nullity-consequences (e) again \( \A H = H \), and @prp-projectivity-preserves-subspaces gives \( g(H_{\infty}) = H_{\infty} \).
 
-*The action on the chart.* Since \( g \) is a bijection of \( \nP^n(F) \) mapping \( H_{\infty} \) onto \( H_{\infty} \), it maps the complement \( \{x_0 \ne 0\} \) onto itself. A point of the chart is \( [1 : \x] \) with \( \x \in F^n \), and
+*The action on the chart.* Since \( g \) is a bijection of \( \nP^n(F) \) mapping \( H_{\infty} \) onto \( H_{\infty} \), it maps the complement \( \{x_0 \ne 0\} \) onto itself. A point of the chart is \( [1 : \cvec{x}] \) with \( \cvec{x} \in F^n \), and
 \[
-\A\begin{pmatrix} 1 \\ \x \end{pmatrix} = \begin{pmatrix} 1 \\ \M\x + \b \end{pmatrix},
+\A\begin{pmatrix} 1 \\ \cvec{x} \end{pmatrix} = \begin{pmatrix} 1 \\ \M\cvec{x} + \cvec{b} \end{pmatrix},
 \]
-whose affine coordinates are \( \M\x + \b \). By @thm-affine-map-is-linear-plus-translation this is the affine map with linear part \( \x \mapsto \M\x \) and value \( \b \) at the origin, and it is invertible because \( \M \) is.
+whose affine coordinates are \( \M\cvec{x} + \cvec{b} \). By @thm-affine-map-is-linear-plus-translation this is the affine map with linear part \( \cvec{x} \mapsto \M\cvec{x} \) and value \( \cvec{b} \) at the origin, and it is invertible because \( \M \) is.
 
-*Converse.* Given an invertible affine map \( \x \mapsto \M\x + \b \) of \( F^n \), the matrix displayed above induces a projectivity fixing \( H_{\infty} \) and restricting to it. If two such matrices \( \A \), \( \A' \) induce the same projectivity, then \( \A' = \lambda\A \) by @thm-pgl (a), and comparing the corner entries gives \( \lambda = 1 \), so \( \A' = \A \). This proves the theorem.
+*Converse.* Given an invertible affine map \( \cvec{x} \mapsto \M\cvec{x} + \cvec{b} \) of \( F^n \), the matrix displayed above induces a projectivity fixing \( H_{\infty} \) and restricting to it. If two such matrices \( \A \), \( \A' \) induce the same projectivity, then \( \A' = \lambda\A \) by @thm-pgl (a), and comparing the corner entries gives \( \lambda = 1 \), so \( \A' = \A \). This proves the theorem.
 :::
 
 So the affine group of \( F^n \) is the subgroup of \( \operatorname{PGL}_{n+1}(F) \) stabilizing one hyperplane. Projective geometry is affine geometry with the hyperplane at infinity forgotten, and every affine notion that a projectivity can destroy — parallelism, ratios of lengths along a line, midpoints — is a notion that mentions \( H_{\infty} \). The cross-ratio never does, which is why it survives.
@@ -572,13 +572,13 @@ Find a matrix inducing the projectivity of \( \nP^1(\nQ) \) that sends \( [1:0] 
 ::::
 
 ::: {.solution}
-The source triple is already normalized in the sense of @lem-projective-frame-normalization: \( (\e_0, \e_1) \) is a basis and \( (1,1) = \e_0 + \e_1 \). Normalize the target: we need \( \lambda_1(1,1) + \lambda_2(1,2) = (2,3) \), that is, \( \lambda_1 + \lambda_2 = 2 \) and \( \lambda_1 + 2\lambda_2 = 3 \). Subtracting, \( \lambda_2 = 1 \), then \( \lambda_1 = 1 \). Both are non-zero, as @lem-projective-frame-normalization guarantees.
+The source triple is already normalized in the sense of @lem-projective-frame-normalization: \( (\cvec{e}_0, \cvec{e}_1) \) is a basis and \( (1,1) = \cvec{e}_0 + \cvec{e}_1 \). Normalize the target: we need \( \lambda_1(1,1) + \lambda_2(1,2) = (2,3) \), that is, \( \lambda_1 + \lambda_2 = 2 \) and \( \lambda_1 + 2\lambda_2 = 3 \). Subtracting, \( \lambda_2 = 1 \), then \( \lambda_1 = 1 \). Both are non-zero, as @lem-projective-frame-normalization guarantees.
 
-So the map sends \( \e_0 \mapsto (1,1) \) and \( \e_1 \mapsto (1,2) \), that is,
+So the map sends \( \cvec{e}_0 \mapsto (1,1) \) and \( \cvec{e}_1 \mapsto (1,2) \), that is,
 \[
 \A = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}, \qquad \det \A = 1 \ne 0 .
 \]
-Check: \( \A\e_0 = (1,1) \), so \( [1:0] \mapsto [1:1] \); \( \A\e_1 = (1,2) \), so \( [0:1] \mapsto [1:2] \); \( \A(1,1) = (2,3) \), so \( [1:1] \mapsto [2:3] \). By @thm-fundamental-theorem-of-projective-geometry no other projectivity does this, so every other correct answer is \( \lambda\A \).
+Check: \( \A\cvec{e}_0 = (1,1) \), so \( [1:0] \mapsto [1:1] \); \( \A\cvec{e}_1 = (1,2) \), so \( [0:1] \mapsto [1:2] \); \( \A(1,1) = (2,3) \), so \( [1:1] \mapsto [2:3] \). By @thm-fundamental-theorem-of-projective-geometry no other projectivity does this, so every other correct answer is \( \lambda\A \).
 :::
 
 :::: {#exr-projective-transformations-b2}
@@ -672,7 +672,7 @@ Let \( A, B, C \) be pairwise distinct points of a projective line and \( D \) a
 ::::
 
 ::: {.solution}
-(a) Use @prp-cross-ratio-formula with the representatives \( \a, \b \) and the expansions \( \c = c_1\a + c_2\b \), \( \d = d_1\a + d_2\b \). Computing \( (B, A; C, D) \) means expanding in the basis \( (\b, \a) \) instead, which exchanges the roles of the two coordinates: the coefficients of \( \c \) are now \( (c_2, c_1) \) and those of \( \d \) are \( (d_2, d_1) \). The formula gives \( [\,d_2c_1 : d_1c_2\,] \), the entries of \( [\,d_1c_2 : d_2c_1\,] \) exchanged.
+(a) Use @prp-cross-ratio-formula with the representatives \( \elem{a}, \elem{b} \) and the expansions \( \elem{c} = c_1\elem{a} + c_2\elem{b} \), \( \elem{d} = d_1\elem{a} + d_2\elem{b} \). Computing \( (B, A; C, D) \) means expanding in the basis \( (\elem{b}, \elem{a}) \) instead, which exchanges the roles of the two coordinates: the coefficients of \( \elem{c} \) are now \( (c_2, c_1) \) and those of \( \elem{d} \) are \( (d_2, d_1) \). The formula gives \( [\,d_2c_1 : d_1c_2\,] \), the entries of \( [\,d_1c_2 : d_2c_1\,] \) exchanged.
 
 (b) By @prp-cross-ratio-formula in the chart,
 \[
@@ -705,7 +705,7 @@ for all \( A, B, C, D \in L \) with \( A, B, C \) pairwise distinct. Prove that 
 ::::
 
 ::: {.solution}
-Write \( L = \nP(U) \) with \( \dim U = 2 \) and pick a basis \( (\u_1, \u_2) \) of \( U \); the three points \( [\u_1] \), \( [\u_2] \), \( [\u_1 + \u_2] \) are pairwise distinct, since no two of \( \u_1, \u_2, \u_1 + \u_2 \) are proportional. So we may choose pairwise distinct \( A, B, C \in L \). Since \( g \) is injective, \( g(A), g(B), g(C) \) are pairwise distinct. By @thm-fundamental-theorem-of-projective-geometry with \( n = 1 \) there is a unique projectivity \( h \colon L \to L' \) with \( h(A) = g(A) \), \( h(B) = g(B) \), \( h(C) = g(C) \).
+Write \( L = \nP(U) \) with \( \dim U = 2 \) and pick a basis \( (\elem{u}_1, \elem{u}_2) \) of \( U \); the three points \( [\elem{u}_1] \), \( [\elem{u}_2] \), \( [\elem{u}_1 + \elem{u}_2] \) are pairwise distinct, since no two of \( \elem{u}_1, \elem{u}_2, \elem{u}_1 + \elem{u}_2 \) are proportional. So we may choose pairwise distinct \( A, B, C \in L \). Since \( g \) is injective, \( g(A), g(B), g(C) \) are pairwise distinct. By @thm-fundamental-theorem-of-projective-geometry with \( n = 1 \) there is a unique projectivity \( h \colon L \to L' \) with \( h(A) = g(A) \), \( h(B) = g(B) \), \( h(C) = g(C) \).
 
 Let \( D \in L \). By the hypothesis on \( g \) and by @thm-cross-ratio-invariant (a) applied to \( h \),
 \[

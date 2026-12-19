@@ -6,7 +6,7 @@ Two theorems from the drawing board, both of them older than coordinates. Both s
 
 Draw a triangle on a sheet of glass and let a lamp cast its shadow on the floor. The two triangles that result have their corresponding vertices joined by three lines through the lamp. That is the first of the two relations below. The second is what the same picture looks like when you attend to the sides instead of the vertices: corresponding sides, extended, meet the ground in three points, and those three points lie on one line.
 
-Both relations need the words "the line through two points", and there is exactly one: distinct points \( A = [\a] \) and \( B = [\b] \) of \( \nP(V) \) have independent representatives and lie on the unique line \( \nP(\Span(\a,\b)) \), by @prp-two-points-determine-a-line. We write \( AB \) for it, and we use that description of it, as \( \nP(\Span(\a,\b)) \), in every proof below.
+Both relations need the words "the line through two points", and there is exactly one: distinct points \( A = [\elem{a}] \) and \( B = [\elem{b}] \) of \( \nP(V) \) have independent representatives and lie on the unique line \( \nP(\Span(\elem{a},\elem{b})) \), by @prp-two-points-determine-a-line. We write \( AB \) for it, and we use that description of it, as \( \nP(\Span(\elem{a},\elem{b})) \), in every proof below.
 
 ::: {#def-perspective-triangles}
 [Triangles, and the Two Perspectives]
@@ -67,7 +67,7 @@ In (b) each intersection is a single point: two **distinct** lines in a projecti
 The picture shows both relations at once: the three gray rays make the triangles perspective from \( O \), and the three marked points \( R = AB \cap A'B' \), \( P = BC \cap B'C' \), \( Q = CA \cap C'A' \) lie on the thick line. Desargues's theorem says that this coincidence is no coincidence.
 
 ::: {.warning}
-**Two corresponding sides may be the same line, and then part (b) is not even a statement.** Take a line \( \ell \), four distinct points \( A, B, A', B' \) on it and a point \( O \) on it, and any \( C \notin \ell \). Fix representatives \( \o \) of \( O \) and \( \c \) of \( C \) and put \( C' = [\o + \c] \), a point of the line \( OC \) other than \( O \) and \( C \); it does not lie on \( \ell \), since \( OC \ne \ell \) and the two meet only at \( O \) (@cor-two-lines-meet). The triples \( (A,B,C) \) and \( (A',B',C') \) are triangles, the six vertices are distinct, and the three lines \( AA' \), \( BB' \), \( CC' \) all pass through \( O \). But \( AB = \ell = A'B' \), so "the point \( AB \cap A'B' \)" does not exist. @exr-desargues-and-pappus-c3 writes this out in coordinates. The hypothesis that rules it out is the one in the theorem below: no vertex of either triangle lies on a side of the other.
+**Two corresponding sides may be the same line, and then part (b) is not even a statement.** Take a line \( \ell \), four distinct points \( A, B, A', B' \) on it and a point \( O \) on it, and any \( C \notin \ell \). Fix representatives \( \elem{o} \) of \( O \) and \( \elem{c} \) of \( C \) and put \( C' = [\elem{o} + \elem{c}] \), a point of the line \( OC \) other than \( O \) and \( C \); it does not lie on \( \ell \), since \( OC \ne \ell \) and the two meet only at \( O \) (@cor-two-lines-meet). The triples \( (A,B,C) \) and \( (A',B',C') \) are triangles, the six vertices are distinct, and the three lines \( AA' \), \( BB' \), \( CC' \) all pass through \( O \). But \( AB = \ell = A'B' \), so "the point \( AB \cap A'B' \)" does not exist. @exr-desargues-and-pappus-c3 writes this out in coordinates. The hypothesis that rules it out is the one in the theorem below: no vertex of either triangle lies on a side of the other.
 :::
 
 ## Choosing the representatives
@@ -77,9 +77,9 @@ A point of \( \nP(V) \) is a whole line of vectors, and every proof has to pick 
 ::: {#lem-collinear-representatives}
 [Scaling Three Collinear Points]
 
-Let \( W \subseteq V \) be a \( 2 \)-dimensional subspace and let \( O, A, A' \) be three **distinct** points of the line \( \nP(W) \). Let \( \o \) be any non-zero vector representing \( O \). Then there are vectors \( \a \) representing \( A \) and \( \a' \) representing \( A' \) with
+Let \( W \subseteq V \) be a \( 2 \)-dimensional subspace and let \( O, A, A' \) be three **distinct** points of the line \( \nP(W) \). Let \( \elem{o} \) be any non-zero vector representing \( O \). Then there are vectors \( \elem{a} \) representing \( A \) and \( \elem{a}' \) representing \( A' \) with
 \[
-\a' = \a + \o .
+\elem{a}' = \elem{a} + \elem{o} .
 \]
 :::
 
@@ -88,27 +88,27 @@ Two distinct points of a line give a basis of \( W \), so the third is a combina
 :::
 
 ::: {.proof}
-Pick any non-zero \( \a_0 \) representing \( A \). Since \( O \ne A \), the pair \( (\o, \a_0) \) is independent, and it lies in \( W \) with \( \dim W = 2 \), so it is a basis of \( W \). As \( A' \in \nP(W) \), a representative \( \a_0' \) of \( A' \) can be written
+Pick any non-zero \( \elem{a}_0 \) representing \( A \). Since \( O \ne A \), the pair \( (\elem{o}, \elem{a}_0) \) is independent, and it lies in \( W \) with \( \dim W = 2 \), so it is a basis of \( W \). As \( A' \in \nP(W) \), a representative \( \elem{a}_0' \) of \( A' \) can be written
 \[
-\a_0' = \mu\,\a_0 + \nu\,\o , \qquad \mu, \nu \in F .
+\elem{a}_0' = \mu\,\elem{a}_0 + \nu\,\elem{o} , \qquad \mu, \nu \in F .
 \]
-Here \( \nu \ne 0 \): otherwise \( \a_0' = \mu\a_0 \) with \( \mu \ne 0 \), giving \( A' = A \). And \( \mu \ne 0 \): otherwise \( \a_0' = \nu\o \) with \( \nu \ne 0 \), giving \( A' = O \). Both are excluded because the three points are distinct.
+Here \( \nu \ne 0 \): otherwise \( \elem{a}_0' = \mu\elem{a}_0 \) with \( \mu \ne 0 \), giving \( A' = A \). And \( \mu \ne 0 \): otherwise \( \elem{a}_0' = \nu\elem{o} \) with \( \nu \ne 0 \), giving \( A' = O \). Both are excluded because the three points are distinct.
 
-Put \( \a \coloneqq (\mu/\nu)\,\a_0 \) and \( \a' \coloneqq (1/\nu)\,\a_0' \), which is legitimate since \( \mu/\nu \) and \( 1/\nu \) are non-zero scalars, so \( \a \) still represents \( A \) and \( \a' \) still represents \( A' \). Then
+Put \( \elem{a} \coloneqq (\mu/\nu)\,\elem{a}_0 \) and \( \elem{a}' \coloneqq (1/\nu)\,\elem{a}_0' \), which is legitimate since \( \mu/\nu \) and \( 1/\nu \) are non-zero scalars, so \( \elem{a} \) still represents \( A \) and \( \elem{a}' \) still represents \( A' \). Then
 \[
-\a' = \tfrac{1}{\nu}\bigl(\mu\a_0 + \nu\o\bigr) = \tfrac{\mu}{\nu}\a_0 + \o = \a + \o .
+\elem{a}' = \tfrac{1}{\nu}\bigl(\mu\elem{a}_0 + \nu\elem{o}\bigr) = \tfrac{\mu}{\nu}\elem{a}_0 + \elem{o} = \elem{a} + \elem{o} .
 \]
 This proves the lemma.
 :::
 
-It is @lem-projective-frame-normalization for \( n = 1 \), with the one common scalar spent on fixing \( \o \) first. The lemma is used three times in a row, always with the **same** \( \o \). That is the point: \( \o \) is chosen once and never rescaled again, while each pair \( (\a, \a') \), \( (\b, \b') \), \( (\c, \c') \) is scaled to match it.
+It is @lem-projective-frame-normalization for \( n = 1 \), with the one common scalar spent on fixing \( \elem{o} \) first. The lemma is used three times in a row, always with the **same** \( \elem{o} \). That is the point: \( \elem{o} \) is chosen once and never rescaled again, while each pair \( (\elem{a}, \elem{a}') \), \( (\elem{b}, \elem{b}') \), \( (\elem{c}, \elem{c}') \) is scaled to match it.
 
 ::: {.check}
 In the lemma, which conclusions survive if we drop the hypothesis \( A' \ne O \)? And if we drop \( A' \ne A \)?
 :::
 
 ::: {.solution}
-Neither survives. If \( A' = O \) we may take \( \a_0' = \o \), so \( \mu = 0 \); and the conclusion fails, because every representative \( \a' \) of \( A' = O \) is a multiple of \( \o \), so \( \a = \a' - \o \) would lie in \( \Span(\o) \), forcing \( \a = \0 \) or \( A = [\a] = O \), and both are impossible. If \( A' = A \) we may take \( \a_0' = \a_0 \), so \( \nu = 0 \), and \( \a' = \a + \o \) would say that two representatives of the same point \( A \) differ by \( \o \); subtracting, \( \o \) would be a multiple of \( \a \), making \( O = A \), again excluded. Each of the two scalars \( \mu, \nu \) is guarded by exactly one of the two hypotheses.
+Neither survives. If \( A' = O \) we may take \( \elem{a}_0' = \elem{o} \), so \( \mu = 0 \); and the conclusion fails, because every representative \( \elem{a}' \) of \( A' = O \) is a multiple of \( \elem{o} \), so \( \elem{a} = \elem{a}' - \elem{o} \) would lie in \( \Span(\elem{o}) \), forcing \( \elem{a} = \elem{0} \) or \( A = [\elem{a}] = O \), and both are impossible. If \( A' = A \) we may take \( \elem{a}_0' = \elem{a}_0 \), so \( \nu = 0 \), and \( \elem{a}' = \elem{a} + \elem{o} \) would say that two representatives of the same point \( A \) differ by \( \elem{o} \); subtracting, \( \elem{o} \) would be a multiple of \( \elem{a} \), making \( O = A \), again excluded. Each of the two scalars \( \mu, \nu \) is guarded by exactly one of the two hypotheses.
 :::
 
 ## Desargues's theorem
@@ -129,19 +129,19 @@ Then the three points \( AB \cap A'B' \), \( BC \cap B'C' \), \( CA \cap C'A' \)
 :::
 
 ::: {.idea}
-Fix one representative \( \o \) of \( O \). By @lem-collinear-representatives the three collinearities can be written as \( \a' = \a + \o \), \( \b' = \b + \o \), \( \c' = \c + \o \) for suitable representatives. Subtract two of them and \( \o \) cancels: \( \a - \b = \a' - \b' \). One vector, lying in \( \Span(\a,\b) \) and in \( \Span(\a',\b') \) at once, so its point lies on both \( AB \) and \( A'B' \). The three such vectors add to \( \0 \), so they span at most a plane; the triangles being genuine keeps them from collapsing to a line, so they span exactly a plane, and a plane of \( V \) is a line of \( \nP(V) \).
+Fix one representative \( \elem{o} \) of \( O \). By @lem-collinear-representatives the three collinearities can be written as \( \elem{a}' = \elem{a} + \elem{o} \), \( \elem{b}' = \elem{b} + \elem{o} \), \( \elem{c}' = \elem{c} + \elem{o} \) for suitable representatives. Subtract two of them and \( \elem{o} \) cancels: \( \elem{a} - \elem{b} = \elem{a}' - \elem{b}' \). One vector, lying in \( \Span(\elem{a},\elem{b}) \) and in \( \Span(\elem{a}',\elem{b}') \) at once, so its point lies on both \( AB \) and \( A'B' \). The three such vectors add to \( \elem{0} \), so they span at most a plane; the triangles being genuine keeps them from collapsing to a line, so they span exactly a plane, and a plane of \( V \) is a line of \( \nP(V) \).
 :::
 
 ::: {.proof}
-Fix a non-zero \( \o \) representing \( O \). The points \( O, A, A' \) are distinct, by (i) and by \( A \ne A' \), and they are collinear, since \( O \in AA' \) and \( AA' = \nP(W) \) with \( \dim W = 2 \). So @lem-collinear-representatives gives representatives \( \a \) of \( A \) and \( \a' \) of \( A' \) with \( \a' = \a + \o \). The same lemma, with the **same** \( \o \), gives \( \b' = \b + \o \) and \( \c' = \c + \o \).
+Fix a non-zero \( \elem{o} \) representing \( O \). The points \( O, A, A' \) are distinct, by (i) and by \( A \ne A' \), and they are collinear, since \( O \in AA' \) and \( AA' = \nP(W) \) with \( \dim W = 2 \). So @lem-collinear-representatives gives representatives \( \elem{a} \) of \( A \) and \( \elem{a}' \) of \( A' \) with \( \elem{a}' = \elem{a} + \elem{o} \). The same lemma, with the **same** \( \elem{o} \), gives \( \elem{b}' = \elem{b} + \elem{o} \) and \( \elem{c}' = \elem{c} + \elem{o} \).
 
-Subtracting, \( \a - \b = \a' - \b' \). Now \( \a - \b \ne \0 \), since \( \a = \b \) would give \( A = B \), contradicting that \( (A,B,C) \) is a triangle. Since \( \a - \b \in \Span(\a,\b) \) and \( AB = \nP(\Span(\a,\b)) \), the point \( [\a-\b] \) lies on \( AB \); since \( \a-\b = \a'-\b' \in \Span(\a',\b') \), it lies on \( A'B' \) as well. By (ii) these two lines are distinct, so by @cor-two-lines-meet they meet in exactly one point, and therefore
+Subtracting, \( \elem{a} - \elem{b} = \elem{a}' - \elem{b}' \). Now \( \elem{a} - \elem{b} \ne \elem{0} \), since \( \elem{a} = \elem{b} \) would give \( A = B \), contradicting that \( (A,B,C) \) is a triangle. Since \( \elem{a} - \elem{b} \in \Span(\elem{a},\elem{b}) \) and \( AB = \nP(\Span(\elem{a},\elem{b})) \), the point \( [\elem{a}-\elem{b}] \) lies on \( AB \); since \( \elem{a}-\elem{b} = \elem{a}'-\elem{b}' \in \Span(\elem{a}',\elem{b}') \), it lies on \( A'B' \) as well. By (ii) these two lines are distinct, so by @cor-two-lines-meet they meet in exactly one point, and therefore
 \[
-AB \cap A'B' = [\a - \b] .
+AB \cap A'B' = [\elem{a} - \elem{b}] .
 \]
-The same argument, with the letters advanced cyclically, gives \( BC \cap B'C' = [\b - \c] \) and \( CA \cap C'A' = [\c - \a] \).
+The same argument, with the letters advanced cyclically, gives \( BC \cap B'C' = [\elem{b} - \elem{c}] \) and \( CA \cap C'A' = [\elem{c} - \elem{a}] \).
 
-Let \( U = \Span(\a - \b,\ \b - \c,\ \c - \a) \). The three vectors sum to \( \0 \), so \( U = \Span(\a-\b,\ \b-\c) \) and \( \dim U \le 2 \). Moreover \( \dim U = 2 \): if \( \a - \b = t(\b - \c) \) for some \( t \in F \), then \( \a = (1+t)\b - t\c \in \Span(\b,\c) \), so \( A \) would lie on \( BC \), contradicting that \( (A,B,C) \) is a triangle; and \( \b - \c \ne \0 \) for the same reason as before. So \( \nP(U) \) is a line, and it contains all three points. This proves the lemma.
+Let \( U = \Span(\elem{a} - \elem{b},\ \elem{b} - \elem{c},\ \elem{c} - \elem{a}) \). The three vectors sum to \( \elem{0} \), so \( U = \Span(\elem{a}-\elem{b},\ \elem{b}-\elem{c}) \) and \( \dim U \le 2 \). Moreover \( \dim U = 2 \): if \( \elem{a} - \elem{b} = t(\elem{b} - \elem{c}) \) for some \( t \in F \), then \( \elem{a} = (1+t)\elem{b} - t\elem{c} \in \Span(\elem{b},\elem{c}) \), so \( A \) would lie on \( BC \), contradicting that \( (A,B,C) \) is a triangle; and \( \elem{b} - \elem{c} \ne \elem{0} \) for the same reason as before. So \( \nP(U) \) is a line, and it contains all three points. This proves the lemma.
 :::
 
 Now the configuration of @def-perspective-triangles, with the one extra hypothesis that kept the warning above at bay.
@@ -199,7 +199,7 @@ QA \cap PB &= CA \cap CB = C
 are collinear, the last two evaluations being @cor-two-lines-meet applied to two distinct lines with an evident common point. Since \( C \ne C' \) by (i), the line through \( C \) and \( C' \) is \( CC' \), and collinearity puts \( X \) on it. So \( X \) lies on \( AA' \), on \( BB' \) and on \( CC' \): the triangles are perspective from the point \( X \). This proves the theorem.
 :::
 
-Two routes to Desargues's theorem are standard. One embeds the plane in \( \nP^3 \), moves one triangle off the plane, and uses that two distinct planes of \( \nP^3 \) meet in a line; @exr-desargues-and-pappus-c1 carries that route out. The proof above is the other, purely two-dimensional route, and the step that decides whether it works is the scaling of @lem-collinear-representatives — one representative \( \o \) fixed first, every other representative matched to it afterwards.
+Two routes to Desargues's theorem are standard. One embeds the plane in \( \nP^3 \), moves one triangle off the plane, and uses that two distinct planes of \( \nP^3 \) meet in a line; @exr-desargues-and-pappus-c1 carries that route out. The proof above is the other, purely two-dimensional route, and the step that decides whether it works is the scaling of @lem-collinear-representatives — one representative \( \elem{o} \) fixed first, every other representative matched to it afterwards.
 
 ::: {.remark}
 The two halves of the theorem are dual statements: interchange "point" with "line", "lies on" with "passes through", and "perspective from a point" becomes "perspective from a line". Read through the correspondence of @thm-duality-correspondence, the converse should therefore be the dual of the direct half rather than an independent fact; **we do not carry that dualization out here**, and nothing depends on it. The proof above does not use it; it derives the converse from the direct half by applying it to a second pair of triangles, so that nothing rests on how far the duality principle of @thm-duality-principle can be pushed as a general statement.
@@ -216,7 +216,7 @@ Verify the hypotheses, scale the representatives as in the proof, and find the a
 :::
 
 ::: {.solution}
-Each primed point does lie on the corresponding line: \( (3,1,1) = 2(1,0,0) + (1,1,1) \), \( (1,4,1) = 3(0,1,0) + (1,1,1) \), and \( (1,1,2) = (0,0,1) + (1,1,1) \). Both triples are triangles, since \( (\e_0,\e_1,\e_2) \) is a basis and
+Each primed point does lie on the corresponding line: \( (3,1,1) = 2(1,0,0) + (1,1,1) \), \( (1,4,1) = 3(0,1,0) + (1,1,1) \), and \( (1,1,2) = (0,0,1) + (1,1,1) \). Both triples are triangles, since \( (\cvec{e}_0,\cvec{e}_1,\cvec{e}_2) \) is a basis and
 \[
 \det\begin{pmatrix} 3 & 1 & 1 \\ 1 & 4 & 1 \\ 1 & 1 & 2\end{pmatrix} = 17 \ne 0 .
 \]
@@ -228,21 +228,21 @@ B'C' &= \{7x_0 - x_1 - 3x_2 = 0\}, \\
 C'A' &= \{-x_0 + 5x_1 - 2x_2 = 0\},
 \end{aligned}
 \]
-and no coefficient in any of them is zero, so none of \( \e_0, \e_1, \e_2 \) satisfies any of the three equations.
+and no coefficient in any of them is zero, so none of \( \cvec{e}_0, \cvec{e}_1, \cvec{e}_2 \) satisfies any of the three equations.
 
-Now scale. With \( \o = (1,1,1) \) the relation \( \a_0' = 2\a_0 + \o \) has \( \mu = 2 \), \( \nu = 1 \), so the lemma takes \( \a = 2(1,0,0) = (2,0,0) \) and \( \a' = (3,1,1) \); similarly \( \b = (0,3,0) \), \( \b' = (1,4,1) \) and \( \c = (0,0,1) \), \( \c' = (1,1,2) \). Each check is one subtraction:
+Now scale. With \( \cvec{o} = (1,1,1) \) the relation \( \cvec{a}_0' = 2\cvec{a}_0 + \cvec{o} \) has \( \mu = 2 \), \( \nu = 1 \), so the lemma takes \( \cvec{a} = 2(1,0,0) = (2,0,0) \) and \( \cvec{a}' = (3,1,1) \); similarly \( \cvec{b} = (0,3,0) \), \( \cvec{b}' = (1,4,1) \) and \( \cvec{c} = (0,0,1) \), \( \cvec{c}' = (1,1,2) \). Each check is one subtraction:
 \[
-\a' - \a = \b' - \b = \c' - \c = (1,1,1) = \o .
+\cvec{a}' - \cvec{a} = \cvec{b}' - \cvec{b} = \cvec{c}' - \cvec{c} = (1,1,1) = \cvec{o} .
 \]
 The three intersection points are therefore
 \[
 \begin{aligned}
-R &= [\a - \b] = [2:-3:0], \\
-P &= [\b - \c] = [0:3:-1], \\
-Q &= [\c - \a] = [-2:0:1],
+R &= [\cvec{a} - \cvec{b}] = [2:-3:0], \\
+P &= [\cvec{b} - \cvec{c}] = [0:3:-1], \\
+Q &= [\cvec{c} - \cvec{a}] = [-2:0:1],
 \end{aligned}
 \]
-and indeed \( (2,-3,0) + (0,3,-1) + (-2,0,1) = \0 \). A linear form vanishing on the first two is \( 3x_0 + 2x_1 + 6x_2 \), and it vanishes on the third as well, so the axis is the line \( \{3x_0 + 2x_1 + 6x_2 = 0\} \).
+and indeed \( (2,-3,0) + (0,3,-1) + (-2,0,1) = \cvec{0} \). A linear form vanishing on the first two is \( 3x_0 + 2x_1 + 6x_2 \), and it vanishes on the third as well, so the axis is the line \( \{3x_0 + 2x_1 + 6x_2 = 0\} \).
 :::
 
 ## Pappus's theorem
@@ -307,49 +307,49 @@ Coordinates, in the one basis the data offers: the common point \( O \) and one 
 :::
 
 ::: {.proof}
-Write \( \ell = \nP(U) \) and \( m = \nP(W) \) with \( \dim U = \dim W = 2 \). Since \( \ell \ne m \) we have \( U \ne W \) (@lem-projective-subspace-determines-subspace), and two distinct subspaces of the same dimension satisfy \( U \not\subseteq W \), so \( U + W \) strictly contains \( W \) and has dimension \( 3 = \dim V \). By the dimension formula @thm-dimension-formula-subspace-dim, \( \dim(U \cap W) = 2 + 2 - 3 = 1 \). Thus \( U \cap W = \Span(\o) \) for a non-zero \( \o \), and \( O = [\o] \) is the unique common point of \( \ell \) and \( m \).
+Write \( \ell = \nP(U) \) and \( m = \nP(W) \) with \( \dim U = \dim W = 2 \). Since \( \ell \ne m \) we have \( U \ne W \) (@lem-projective-subspace-determines-subspace), and two distinct subspaces of the same dimension satisfy \( U \not\subseteq W \), so \( U + W \) strictly contains \( W \) and has dimension \( 3 = \dim V \). By the dimension formula @thm-dimension-formula-subspace-dim, \( \dim(U \cap W) = 2 + 2 - 3 = 1 \). Thus \( U \cap W = \Span(\elem{o}) \) for a non-zero \( \elem{o} \), and \( O = [\elem{o}] \) is the unique common point of \( \ell \) and \( m \).
 
-Choose \( \u \in U \setminus \Span(\o) \) and \( \w \in W \setminus \Span(\o) \). Then \( (\o, \u) \) is a basis of \( U \) and \( (\o, \w) \) is a basis of \( W \), and \( (\u, \w, \o) \) is a basis of \( V \): it has three members and spans \( U + W = V \). Every point of \( \ell \) other than \( O \) is represented by a vector \( s\u + t\o \) with \( s \ne 0 \), hence, after dividing by \( s \), by exactly one vector of the form \( \u + t\o \); and likewise on \( m \). So there are scalars with
+Choose \( \elem{u} \in U \setminus \Span(\elem{o}) \) and \( \elem{w} \in W \setminus \Span(\elem{o}) \). Then \( (\elem{o}, \elem{u}) \) is a basis of \( U \) and \( (\elem{o}, \elem{w}) \) is a basis of \( W \), and \( (\elem{u}, \elem{w}, \elem{o}) \) is a basis of \( V \): it has three members and spans \( U + W = V \). Every point of \( \ell \) other than \( O \) is represented by a vector \( s\elem{u} + t\elem{o} \) with \( s \ne 0 \), hence, after dividing by \( s \), by exactly one vector of the form \( \elem{u} + t\elem{o} \); and likewise on \( m \). So there are scalars with
 \[
 \begin{aligned}
-A &= [\u + a\o], & B &= [\u + b\o], & C &= [\u + c\o], \\
-A' &= [\w + a'\o], & B' &= [\w + b'\o], & C' &= [\w + c'\o],
+A &= [\elem{u} + a\elem{o}], & B &= [\elem{u} + b\elem{o}], & C &= [\elem{u} + c\elem{o}], \\
+A' &= [\elem{w} + a'\elem{o}], & B' &= [\elem{w} + b'\elem{o}], & C' &= [\elem{w} + c'\elem{o}],
 \end{aligned}
 \]
 where \( a, b, c \) are distinct and \( a', b', c' \) are distinct, because the representatives above are uniquely determined by the points.
 
 *The three intersections exist.* The lines \( AB' \) and \( A'B \) are defined, since \( A \ne B' \) and \( A' \ne B \): a point of \( \ell \) other than \( O \) is not a point of \( m \), as \( \ell \cap m = \{O\} \). They are distinct: if \( AB' = A'B \), this line would contain \( A \) and \( B \), two distinct points of \( \ell \), hence be \( \ell \); then \( A' \in \ell \cap m = \{O\} \), contradicting \( A' \ne O \). So \( R = AB' \cap A'B \) is a single point (@cor-two-lines-meet), and the same argument gives \( Q \) and \( P \).
 
-*Computing \( R \).* A vector in \( \Span(\u + a\o,\ \w + b'\o) \) has the form
+*Computing \( R \).* A vector in \( \Span(\elem{u} + a\elem{o},\ \elem{w} + b'\elem{o}) \) has the form
 \[
-\lambda\u + \mu\w + (\lambda a + \mu b')\o ,
+\lambda\elem{u} + \mu\elem{w} + (\lambda a + \mu b')\elem{o} ,
 \]
-and a vector in \( \Span(\w + a'\o,\ \u + b\o) \) has the form \( \lambda'\u + \mu'\w + (\lambda' b + \mu' a')\o \). A non-zero vector lying in both must have \( \lambda = \lambda' \) and \( \mu = \mu' \), the triple \( (\u,\w,\o) \) being a basis, and then
+and a vector in \( \Span(\elem{w} + a'\elem{o},\ \elem{u} + b\elem{o}) \) has the form \( \lambda'\elem{u} + \mu'\elem{w} + (\lambda' b + \mu' a')\elem{o} \). A non-zero vector lying in both must have \( \lambda = \lambda' \) and \( \mu = \mu' \), the triple \( (\elem{u},\elem{w},\elem{o}) \) being a basis, and then
 \[
 \lambda a + \mu b' = \lambda b + \mu a'
 \quad\Longleftrightarrow\quad
 \lambda(a - b) = \mu(a' - b') .
 \]
-Taking \( \lambda = a' - b' \) and \( \mu = a - b \) solves it. The resulting vector is the same read in either span: in the first the coefficient of \( \o \) is \( (a'-b')a + (a-b)b' = aa' - bb' \), and in the second it is \( (a'-b')b + (a-b)a' = aa' - bb' \) as well. So
+Taking \( \lambda = a' - b' \) and \( \mu = a - b \) solves it. The resulting vector is the same read in either span: in the first the coefficient of \( \elem{o} \) is \( (a'-b')a + (a-b)b' = aa' - bb' \), and in the second it is \( (a'-b')b + (a-b)a' = aa' - bb' \) as well. So
 \[
-\r = (a'-b')\,\u + (a-b)\,\w + (aa' - bb')\,\o
+\elem{r} = (a'-b')\,\elem{u} + (a-b)\,\elem{w} + (aa' - bb')\,\elem{o}
 \]
-lies on both lines, and it is non-zero since \( a \ne b \). The two lines being distinct, @cor-two-lines-meet makes \( [\r] \) their unique common point: \( R = [\r] \). Advancing the letters, \( Q = [\q] \) and \( P = [\p] \) with
+lies on both lines, and it is non-zero since \( a \ne b \). The two lines being distinct, @cor-two-lines-meet makes \( [\elem{r}] \) their unique common point: \( R = [\elem{r}] \). Advancing the letters, \( Q = [\elem{q}] \) and \( P = [\elem{p}] \) with
 \[
 \begin{aligned}
-\q &= (a'-c')\,\u + (a-c)\,\w + (aa' - cc')\,\o , \\
-\p &= (b'-c')\,\u + (b-c)\,\w + (bb' - cc')\,\o .
+\elem{q} &= (a'-c')\,\elem{u} + (a-c)\,\elem{w} + (aa' - cc')\,\elem{o} , \\
+\elem{p} &= (b'-c')\,\elem{u} + (b-c)\,\elem{w} + (bb' - cc')\,\elem{o} .
 \end{aligned}
 \]
 
-*The finish.* Comparing the three displayed vectors coordinate by coordinate in the basis \( (\u, \w, \o) \),
+*The finish.* Comparing the three displayed vectors coordinate by coordinate in the basis \( (\elem{u}, \elem{w}, \elem{o}) \),
 \[
-\p + \r - \q = \0 .
+\elem{p} + \elem{r} - \elem{q} = \elem{0} .
 \]
-So \( \Span(\p, \q, \r) = \Span(\p, \r) \) has dimension at most \( 2 \), and it has dimension at least \( 1 \) since \( \r \ne \0 \). Any subspace of dimension \( 1 \) or \( 2 \) is contained in some \( 2 \)-dimensional subspace \( Z \) of \( V \), and then \( \nP(Z) \) is a line containing \( P \), \( Q \) and \( R \). This proves the theorem.
+So \( \Span(\elem{p}, \elem{q}, \elem{r}) = \Span(\elem{p}, \elem{r}) \) has dimension at most \( 2 \), and it has dimension at least \( 1 \) since \( \elem{r} \ne \elem{0} \). Any subspace of dimension \( 1 \) or \( 2 \) is contained in some \( 2 \)-dimensional subspace \( Z \) of \( V \), and then \( \nP(Z) \) is a line containing \( P \), \( Q \) and \( R \). This proves the theorem.
 :::
 
-The hypotheses did exactly three jobs, and it is worth saying which. That \( \ell \ne m \) gave the basis. That none of the six points is \( O \) let every one of them be written as \( \u + t\o \) or \( \w + t\o \) with the leading coefficient \( 1 \); a point equal to \( O \) has no such representative, and the parametrization would break down. That \( a, b, c \) are distinct and \( a', b', c' \) are distinct made the six cross-joins exist and the three vectors non-zero. Nothing else was needed — in particular the six points may interleave along their two lines in any order, and no further non-degeneracy hypothesis is required.
+The hypotheses did exactly three jobs, and it is worth saying which. That \( \ell \ne m \) gave the basis. That none of the six points is \( O \) let every one of them be written as \( \elem{u} + t\elem{o} \) or \( \elem{w} + t\elem{o} \) with the leading coefficient \( 1 \); a point equal to \( O \) has no such representative, and the parametrization would break down. That \( a, b, c \) are distinct and \( a', b', c' \) are distinct made the six cross-joins exist and the three vectors non-zero. Nothing else was needed — in particular the six points may interleave along their two lines in any order, and no further non-degeneracy hypothesis is required.
 
 ::: {.remark}
 Over \( \nF_2 \) the theorem is vacuous: a projective line over \( \nF_2 \) has \( 2 + 1 = 3 \) points (@prp-projective-point-count), so after removing \( O \) only two remain and three distinct points \( A, B, C \) cannot be chosen. Over \( \nF_3 \) the hypotheses can just be met, and @exr-desargues-and-pappus-c2 checks the conclusion there by hand.
@@ -369,15 +369,15 @@ Find \( R \), \( Q \), \( P \) and the line through them.
 :::
 
 ::: {.solution}
-Here \( \o = \e_2 \), \( \u = \e_0 \), \( \w = \e_1 \), and the parameters are \( a = 0 \), \( b = 1 \), \( c = 2 \), \( a' = 0 \), \( b' = 1 \), \( c' = 3 \). The formulas of the proof give
+Here \( \cvec{o} = \cvec{e}_2 \), \( \cvec{u} = \cvec{e}_0 \), \( \cvec{w} = \cvec{e}_1 \), and the parameters are \( a = 0 \), \( b = 1 \), \( c = 2 \), \( a' = 0 \), \( b' = 1 \), \( c' = 3 \). The formulas of the proof give
 \[
 \begin{aligned}
-\r &= (0-1)\e_0 + (0-1)\e_1 + (0-1)\e_2 = -(1,1,1), \\
-\q &= (0-3)\e_0 + (0-2)\e_1 + (0-6)\e_2 = -(3,2,6), \\
-\p &= (1-3)\e_0 + (1-2)\e_1 + (1-6)\e_2 = -(2,1,5),
+\cvec{r} &= (0-1)\cvec{e}_0 + (0-1)\cvec{e}_1 + (0-1)\cvec{e}_2 = -(1,1,1), \\
+\cvec{q} &= (0-3)\cvec{e}_0 + (0-2)\cvec{e}_1 + (0-6)\cvec{e}_2 = -(3,2,6), \\
+\cvec{p} &= (1-3)\cvec{e}_0 + (1-2)\cvec{e}_1 + (1-6)\cvec{e}_2 = -(2,1,5),
 \end{aligned}
 \]
-so \( R = [1:1:1] \), \( Q = [3:2:6] \), \( P = [2:1:5] \), and \( \p + \r - \q = \0 \) as it must be. A linear form vanishing at \( R \) and \( P \) is \( 4x_0 - 3x_1 - x_2 \), and \( 4\cdot 3 - 3\cdot 2 - 6 = 0 \), so all three lie on the line \( \{4x_0 - 3x_1 - x_2 = 0\} \).
+so \( R = [1:1:1] \), \( Q = [3:2:6] \), \( P = [2:1:5] \), and \( \cvec{p} + \cvec{r} - \cvec{q} = \cvec{0} \) as it must be. A linear form vanishing at \( R \) and \( P \) is \( 4x_0 - 3x_1 - x_2 \), and \( 4\cdot 3 - 3\cdot 2 - 6 = 0 \), so all three lie on the line \( \{4x_0 - 3x_1 - x_2 = 0\} \).
 
 As a check on the formulas, compute \( R \) directly: \( AB' \) is spanned by \( (1,0,0) \) and \( (0,1,1) \), so it is \( \{x_1 = x_2\} \); \( A'B \) is spanned by \( (0,1,0) \) and \( (1,0,1) \), so it is \( \{x_0 = x_2\} \). Their common point is \( [1:1:1] \).
 :::
@@ -415,7 +415,7 @@ An axiomatic **projective plane** is a set of points and lines satisfying incide
 
 (d) True, though it is stated in two pieces: \( A, B, C \) are required distinct and \( A', B', C' \) are required distinct, and no point of \( \ell \setminus \{O\} \) can equal a point of \( m \setminus \{O\} \), since \( \ell \cap m = \{O\} \). So all six are distinct.
 
-(e) In the first paragraph, to get \( \dim(U \cap W) = 1 \) and hence the basis \( (\u, \w, \o) \). If \( \ell = m \) then \( U = W \) and there is no such basis.
+(e) In the first paragraph, to get \( \dim(U \cap W) = 1 \) and hence the basis \( (\elem{u}, \elem{w}, \elem{o}) \). If \( \ell = m \) then \( U = W \) and there is no such basis.
 :::
 
 ### B. Practice
@@ -431,17 +431,17 @@ Check that each primed point lies on the corresponding line through \( O \), sca
 :::
 
 ::: {.solution}
-\( (0,1,1) = -(1,0,0) + (1,1,1) \), and similarly \( (1,0,1) = -(0,1,0) + (1,1,1) \) and \( (1,1,0) = -(0,0,1) + (1,1,1) \). In each case \( \mu = -1 \) and \( \nu = 1 \), so @lem-collinear-representatives takes \( \a = -\e_0 \), \( \a' = (0,1,1) \), and likewise \( \b = -\e_1 \), \( \b' = (1,0,1) \), \( \c = -\e_2 \), \( \c' = (1,1,0) \). Each difference \( \a' - \a \) is \( (1,1,1) \), as required.
+\( (0,1,1) = -(1,0,0) + (1,1,1) \), and similarly \( (1,0,1) = -(0,1,0) + (1,1,1) \) and \( (1,1,0) = -(0,0,1) + (1,1,1) \). In each case \( \mu = -1 \) and \( \nu = 1 \), so @lem-collinear-representatives takes \( \cvec{a} = -\cvec{e}_0 \), \( \cvec{a}' = (0,1,1) \), and likewise \( \cvec{b} = -\cvec{e}_1 \), \( \cvec{b}' = (1,0,1) \), \( \cvec{c} = -\cvec{e}_2 \), \( \cvec{c}' = (1,1,0) \). Each difference \( \cvec{a}' - \cvec{a} \) is \( (1,1,1) \), as required.
 
 Hence
 \[
 \begin{aligned}
-AB \cap A'B' &= [\a - \b] = [-1:1:0], \\
-BC \cap B'C' &= [\b - \c] = [0:-1:1], \\
-CA \cap C'A' &= [\c - \a] = [1:0:-1],
+AB \cap A'B' &= [\cvec{a} - \cvec{b}] = [-1:1:0], \\
+BC \cap B'C' &= [\cvec{b} - \cvec{c}] = [0:-1:1], \\
+CA \cap C'A' &= [\cvec{c} - \cvec{a}] = [1:0:-1],
 \end{aligned}
 \]
-and the three vectors sum to \( \0 \). A linear form vanishing at the first two is \( x_0 + x_1 + x_2 \), which also vanishes at the third, so the axis is \( \{x_0 + x_1 + x_2 = 0\} \). (Both triples are triangles, since \( \det(\a'\mid\b'\mid\c') = 2 \ne 0 \).)
+and the three vectors sum to \( \cvec{0} \). A linear form vanishing at the first two is \( x_0 + x_1 + x_2 \), which also vanishes at the third, so the axis is \( \{x_0 + x_1 + x_2 = 0\} \). (Both triples are triangles, since \( \det(\cvec{a}'\mid\cvec{b}'\mid\cvec{c}') = 2 \ne 0 \).)
 :::
 
 ::: {#exr-desargues-and-pappus-b2}
@@ -454,19 +454,19 @@ A &= [1:0:1], & B &= [1:0:2], & C &= [1:0:4], \\
 A' &= [0:1:1], & B' &= [0:1:3], & C' &= [0:1:4] .
 \end{aligned}
 \]
-Compute \( R \), \( Q \), \( P \) and the line through them, and verify \( \p + \r - \q = \0 \).
+Compute \( R \), \( Q \), \( P \) and the line through them, and verify \( \cvec{p} + \cvec{r} - \cvec{q} = \cvec{0} \).
 :::
 
 ::: {.solution}
-With \( \u = \e_0 \), \( \w = \e_1 \), \( \o = \e_2 \) the parameters are \( a = 1 \), \( b = 2 \), \( c = 4 \) and \( a' = 1 \), \( b' = 3 \), \( c' = 4 \). By the formulas in the proof of @thm-pappus,
+With \( \cvec{u} = \cvec{e}_0 \), \( \cvec{w} = \cvec{e}_1 \), \( \cvec{o} = \cvec{e}_2 \) the parameters are \( a = 1 \), \( b = 2 \), \( c = 4 \) and \( a' = 1 \), \( b' = 3 \), \( c' = 4 \). By the formulas in the proof of @thm-pappus,
 \[
 \begin{aligned}
-\r &= (1-3)\e_0 + (1-2)\e_1 + (1-6)\e_2 = (-2,-1,-5), \\
-\q &= (1-4)\e_0 + (1-4)\e_1 + (1-16)\e_2 = (-3,-3,-15), \\
-\p &= (3-4)\e_0 + (2-4)\e_1 + (6-16)\e_2 = (-1,-2,-10) .
+\cvec{r} &= (1-3)\cvec{e}_0 + (1-2)\cvec{e}_1 + (1-6)\cvec{e}_2 = (-2,-1,-5), \\
+\cvec{q} &= (1-4)\cvec{e}_0 + (1-4)\cvec{e}_1 + (1-16)\cvec{e}_2 = (-3,-3,-15), \\
+\cvec{p} &= (3-4)\cvec{e}_0 + (2-4)\cvec{e}_1 + (6-16)\cvec{e}_2 = (-1,-2,-10) .
 \end{aligned}
 \]
-Then \( \p + \r = (-3,-3,-15) = \q \), so \( \p + \r - \q = \0 \). The points are \( R = [2:1:5] \), \( Q = [1:1:5] \), \( P = [1:2:10] \). A linear form vanishing at \( R \) and \( Q \) is \( 5x_1 - x_2 \), and \( 5\cdot 2 - 10 = 0 \), so the three lie on \( \{5x_1 = x_2\} \).
+Then \( \cvec{p} + \cvec{r} = (-3,-3,-15) = \cvec{q} \), so \( \cvec{p} + \cvec{r} - \cvec{q} = \cvec{0} \). The points are \( R = [2:1:5] \), \( Q = [1:1:5] \), \( P = [1:2:10] \). A linear form vanishing at \( R \) and \( Q \) is \( 5x_1 - x_2 \), and \( 5\cdot 2 - 10 = 0 \), so the three lie on \( \{5x_1 = x_2\} \).
 :::
 
 ::: {#exr-desargues-and-pappus-b3}
@@ -480,9 +480,9 @@ Verify the hypotheses of @thm-desargues, then decide whether \( AA' \), \( BB' \
 :::
 
 ::: {.solution}
-Both triples are triangles: \( (\e_0,\e_1,\e_2) \) is a basis, and the determinant of the matrix with rows \( (1,2,2) \), \( (2,1,2) \), \( (2,2,1) \) equals \( 5 \ne 0 \). The six vertices are distinct. No vertex of \( ABC \) lies on a side of \( A'B'C' \), and conversely: the sides of \( ABC \) are the three coordinate lines and every primed point has all coordinates non-zero, while \( A'B' = \{2x_0 + 2x_1 - 3x_2 = 0\} \), \( B'C' = \{-3x_0 + 2x_1 + 2x_2 = 0\} \), \( C'A' = \{2x_0 - 3x_1 + 2x_2 = 0\} \), none of which is satisfied by \( \e_0 \), \( \e_1 \) or \( \e_2 \).
+Both triples are triangles: \( (\cvec{e}_0,\cvec{e}_1,\cvec{e}_2) \) is a basis, and the determinant of the matrix with rows \( (1,2,2) \), \( (2,1,2) \), \( (2,2,1) \) equals \( 5 \ne 0 \). The six vertices are distinct. No vertex of \( ABC \) lies on a side of \( A'B'C' \), and conversely: the sides of \( ABC \) are the three coordinate lines and every primed point has all coordinates non-zero, while \( A'B' = \{2x_0 + 2x_1 - 3x_2 = 0\} \), \( B'C' = \{-3x_0 + 2x_1 + 2x_2 = 0\} \), \( C'A' = \{2x_0 - 3x_1 + 2x_2 = 0\} \), none of which is satisfied by \( \cvec{e}_0 \), \( \cvec{e}_1 \) or \( \cvec{e}_2 \).
 
-Now \( AB = \{x_2 = 0\} \), and a point of \( A'B' \) with \( x_2 = 0 \) satisfies \( 2x_0 + 2x_1 = 0 \), so \( AB \cap A'B' = [1:-1:0] \). Cyclically, \( BC \cap B'C' = [0:1:-1] \) and \( CA \cap C'A' = [-1:0:1] \). The three vectors sum to \( \0 \), so they are dependent and the points are collinear, on \( \{x_0 + x_1 + x_2 = 0\} \). By the \( (\impby) \) half of @thm-desargues the three lines \( AA' \), \( BB' \), \( CC' \) are therefore concurrent.
+Now \( AB = \{x_2 = 0\} \), and a point of \( A'B' \) with \( x_2 = 0 \) satisfies \( 2x_0 + 2x_1 = 0 \), so \( AB \cap A'B' = [1:-1:0] \). Cyclically, \( BC \cap B'C' = [0:1:-1] \) and \( CA \cap C'A' = [-1:0:1] \). The three vectors sum to \( \cvec{0} \), so they are dependent and the points are collinear, on \( \{x_0 + x_1 + x_2 = 0\} \). By the \( (\impby) \) half of @thm-desargues the three lines \( AA' \), \( BB' \), \( CC' \) are therefore concurrent.
 :::
 
 ### C. Going deeper
@@ -502,7 +502,7 @@ Let \( \dim V = 4 \), so \( \nP(V) = \nP^3 \). Let \( (A,B,C) \) and \( (A',B',C
 :::
 
 ::: {.solution}
-(a) Since \( O \notin \Pi \cup \Pi' \) and all six vertices lie in \( \Pi \cup \Pi' \), the point \( O \) is none of them; and \( A \ne A' \), \( B \ne B' \) because the six are distinct. Let \( \o \) represent \( O \). The points \( O, A, A' \) are distinct and collinear, so @lem-collinear-representatives gives representatives with \( \a' = \a + \o \), and the same \( \o \) gives \( \b' = \b + \o \). All four of \( \a, \b, \a', \b' \) then lie in \( Z = \Span(\o, \a, \b) \), of dimension at most \( 3 \), so the four points lie in the projective subspace \( \nP(Z) \), of dimension at most \( 2 \) — a plane or less. Subtracting, \( \a - \b = \a' - \b' \), a vector that is non-zero because \( A \ne B \) and that lies in \( \Span(\a,\b) \cap \Span(\a',\b') \); so \( [\a-\b] \) lies on both \( AB \) and \( A'B' \), and the two lines meet.
+(a) Since \( O \notin \Pi \cup \Pi' \) and all six vertices lie in \( \Pi \cup \Pi' \), the point \( O \) is none of them; and \( A \ne A' \), \( B \ne B' \) because the six are distinct. Let \( \elem{o} \) represent \( O \). The points \( O, A, A' \) are distinct and collinear, so @lem-collinear-representatives gives representatives with \( \elem{a}' = \elem{a} + \elem{o} \), and the same \( \elem{o} \) gives \( \elem{b}' = \elem{b} + \elem{o} \). All four of \( \elem{a}, \elem{b}, \elem{a}', \elem{b}' \) then lie in \( Z = \Span(\elem{o}, \elem{a}, \elem{b}) \), of dimension at most \( 3 \), so the four points lie in the projective subspace \( \nP(Z) \), of dimension at most \( 2 \) — a plane or less. Subtracting, \( \elem{a} - \elem{b} = \elem{a}' - \elem{b}' \), a vector that is non-zero because \( A \ne B \) and that lies in \( \Span(\elem{a},\elem{b}) \cap \Span(\elem{a}',\elem{b}') \); so \( [\elem{a}-\elem{b}] \) lies on both \( AB \) and \( A'B' \), and the two lines meet.
 
 (b) \( \Pi = \nP(S) \) and \( \Pi' = \nP(S') \) with \( \dim S = \dim S' = 3 \) and \( S \ne S' \), inside a \( 4 \)-dimensional \( V \). Then \( S + S' = V \), so by @thm-dimension-formula-subspace-dim, \( \dim(S \cap S') = 3 + 3 - 4 = 2 \), and \( \nP(S \cap S') \) is a line.
 
@@ -514,23 +514,23 @@ Let \( \dim V = 4 \), so \( \nP(V) = \nP^3 \). Let \( (A,B,C) \) and \( (A',B',C
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that the hypotheses of @thm-pappus cannot be satisfied when \( F = \nF_2 \).
-2. Over \( F = \nF_3 \), take \( \ell \), \( m \), \( \o \), \( \u \), \( \w \) as in the proof of @thm-pappus and the parameters \( a = a' = 0 \), \( b = b' = 1 \), \( c = c' = 2 \). Compute \( \r, \q, \p \) and exhibit a line containing all three points.
+2. Over \( F = \nF_3 \), take \( \ell \), \( m \), \( \cvec{o} \), \( \cvec{u} \), \( \cvec{w} \) as in the proof of @thm-pappus and the parameters \( a = a' = 0 \), \( b = b' = 1 \), \( c = c' = 2 \). Compute \( \cvec{r}, \cvec{q}, \cvec{p} \) and exhibit a line containing all three points.
 3. Explain why the choice of parameters in (b) is the only one available over \( \nF_3 \), up to renaming the points.
 :::
 :::
 
 ::: {.solution}
-(a) A line of \( \nP^2(\nF_q) \) is \( \nP(U) \) with \( \dim U = 2 \), and \( U \setminus \{\0\} \) has \( q^2 - 1 \) vectors falling into \( (q^2-1)/(q-1) = q + 1 \) points (@prp-projective-point-count). For \( q = 2 \) a line has \( 3 \) points, so \( \ell \setminus \{O\} \) has only two, and three distinct points \( A, B, C \) of \( \ell \), none equal to \( O \), do not exist.
+(a) A line of \( \nP^2(\nF_q) \) is \( \nP(U) \) with \( \dim U = 2 \), and \( U \setminus \{\cvec{0}\} \) has \( q^2 - 1 \) vectors falling into \( (q^2-1)/(q-1) = q + 1 \) points (@prp-projective-point-count). For \( q = 2 \) a line has \( 3 \) points, so \( \ell \setminus \{O\} \) has only two, and three distinct points \( A, B, C \) of \( \ell \), none equal to \( O \), do not exist.
 
 (b) With \( a=a'=0 \), \( b=b'=1 \), \( c=c'=2 \) the formulas give
 \[
 \begin{aligned}
-\r &= (0-1)\u + (0-1)\w + (0-1)\o = (2,2,2), \\
-\q &= (0-2)\u + (0-2)\w + (0-4)\o = (1,1,2), \\
-\p &= (1-2)\u + (1-2)\w + (1-4)\o = (2,2,0),
+\cvec{r} &= (0-1)\cvec{u} + (0-1)\cvec{w} + (0-1)\cvec{o} = (2,2,2), \\
+\cvec{q} &= (0-2)\cvec{u} + (0-2)\cvec{w} + (0-4)\cvec{o} = (1,1,2), \\
+\cvec{p} &= (1-2)\cvec{u} + (1-2)\cvec{w} + (1-4)\cvec{o} = (2,2,0),
 \end{aligned}
 \]
-all read in \( \nF_3 \) and in the basis \( (\u,\w,\o) \). So \( R = [1:1:1] \), \( Q = [1:1:2] \), \( P = [1:1:0] \), and every one of them satisfies \( x_0 - x_1 = 0 \). That linear form defines a line, and the three points lie on it. As a check, \( \p + \r - \q = (2+2-1,\ 2+2-1,\ 0+2-2) = (0,0,0) \) in \( \nF_3 \).
+all read in \( \nF_3 \) and in the basis \( (\cvec{u},\cvec{w},\cvec{o}) \). So \( R = [1:1:1] \), \( Q = [1:1:2] \), \( P = [1:1:0] \), and every one of them satisfies \( x_0 - x_1 = 0 \). That linear form defines a line, and the three points lie on it. As a check, \( \cvec{p} + \cvec{r} - \cvec{q} = (2+2-1,\ 2+2-1,\ 0+2-2) = (0,0,0) \) in \( \nF_3 \).
 
 (c) A line of \( \nP^2(\nF_3) \) has \( 3 + 1 = 4 \) points, so \( \ell \setminus \{O\} \) has exactly three, namely the ones with parameters \( 0, 1, 2 \); the same on \( m \). The three points \( A, B, C \) must therefore be those three in some order, and likewise \( A', B', C' \). Renaming amounts to permuting the parameters, which permutes \( P \), \( Q \), \( R \) and changes nothing about their collinearity.
 :::
@@ -555,13 +555,13 @@ and let \( O = [1:3:0] \).
 :::
 
 ::: {.solution}
-(a) \( (\e_0,\e_1,\e_2) \) is a basis, so \( (A,B,C) \) is a triangle, and
+(a) \( (\cvec{e}_0,\cvec{e}_1,\cvec{e}_2) \) is a basis, so \( (A,B,C) \) is a triangle, and
 \[
 \det\begin{pmatrix} 1 & 1 & 0 \\ 1 & 2 & 0 \\ 1 & 3 & 1\end{pmatrix} = 1 \ne 0,
 \]
 so \( (A',B',C') \) is one too. The six coordinate vectors are pairwise non-proportional, so the vertices are distinct. Now \( A, A', O \) all have last coordinate \( 0 \), hence lie on the line \( \{x_2 = 0\} \), and so are collinear; the same for \( B, B', O \). Finally \( (1,3,1) = (0,0,1) + (1,3,0) \), so \( C' \) lies on the line through \( C \) and \( O \).
 
-(b) The line \( AB \) is \( \{x_2 = 0\} \), since \( \e_0 \) and \( \e_1 \) span its underlying plane. The line \( A'B' \) is spanned by \( (1,1,0) \) and \( (1,2,0) \), an independent pair inside the same plane, so \( A'B' = \{x_2 = 0\} = AB \) as well. The pair \( \{AB, A'B'\} \) therefore does not consist of distinct lines, and clause (b) of @def-perspective-triangles fails at its first requirement: there is no point "\( AB \cap A'B' \)" to speak of, the intersection being a whole line.
+(b) The line \( AB \) is \( \{x_2 = 0\} \), since \( \cvec{e}_0 \) and \( \cvec{e}_1 \) span its underlying plane. The line \( A'B' \) is spanned by \( (1,1,0) \) and \( (1,2,0) \), an independent pair inside the same plane, so \( A'B' = \{x_2 = 0\} = AB \) as well. The pair \( \{AB, A'B'\} \) therefore does not consist of distinct lines, and clause (b) of @def-perspective-triangles fails at its first requirement: there is no point "\( AB \cap A'B' \)" to speak of, the intersection being a whole line.
 
 (c) The clause that no vertex of one triangle lies on a side of the other. Here \( A' = [1:1:0] \) lies on \( AB = \{x_2 = 0\} \), and so do \( B' \) and \( O \).
 :::

@@ -15,11 +15,11 @@ The two lines do have something in common: a direction. They are going the same 
 
 ## The projective space of a vector space
 
-Let \( V \) be a vector space over \( F \). On \( V \setminus \{\0\} \) define
+Let \( V \) be a vector space over \( F \). On \( V \setminus \{\elem{0}\} \) define
 \[
-\x \sim \y \quad \text{if and only if} \quad \y = \lambda\x \text{ for some } \lambda \in F, \ \lambda \ne 0 .
+\elem{x} \sim \elem{y} \quad \text{if and only if} \quad \elem{y} = \lambda\elem{x} \text{ for some } \lambda \in F, \ \lambda \ne 0 .
 \]
-This is an equivalence relation (@def-equivalence-relation): it is reflexive with \( \lambda = 1 \); symmetric, because \( \y = \lambda\x \) with \( \lambda \ne 0 \) gives \( \x = \lambda^{-1}\y \); and transitive, because \( \y = \lambda\x \) and \( \z = \mu\y \) give \( \z = (\mu\lambda)\x \) with \( \mu\lambda \ne 0 \), a field having no zero divisors. Note that \( \0 \) had to be removed: it is equivalent only to itself, and keeping it would put a single extra point into every picture with no geometric job.
+This is an equivalence relation (@def-equivalence-relation): it is reflexive with \( \lambda = 1 \); symmetric, because \( \elem{y} = \lambda\elem{x} \) with \( \lambda \ne 0 \) gives \( \elem{x} = \lambda^{-1}\elem{y} \); and transitive, because \( \elem{y} = \lambda\elem{x} \) and \( \elem{z} = \mu\elem{y} \) give \( \elem{z} = (\mu\lambda)\elem{x} \) with \( \mu\lambda \ne 0 \), a field having no zero divisors. Note that \( \elem{0} \) had to be removed: it is equivalent only to itself, and keeping it would put a single extra point into every picture with no geometric job.
 
 *A point of projective space is a line through the origin, with the origin itself thrown away.*
 
@@ -28,29 +28,29 @@ This is an equivalence relation (@def-equivalence-relation): it is reflexive wit
 
 Let \( V \) be a finite-dimensional vector space over a field \( F \) with \( \dim V = n + 1 \). The **projective space** of \( V \) is the quotient set (@def-quotient-set)
 \[
-\nP(V) = (V \setminus \{\0\})/{\sim} ,
+\nP(V) = (V \setminus \{\elem{0}\})/{\sim} ,
 \]
-whose elements are called **points**. The point determined by \( \x \ne \0 \) is written \( [\x] \). The **dimension** of \( \nP(V) \) is
+whose elements are called **points**. The point determined by \( \elem{x} \ne \elem{0} \) is written \( [\elem{x}] \). The **dimension** of \( \nP(V) \) is
 \[
 \dim\nP(V) = \dim V - 1 = n ,
 \]
-so that \( \nP(\{\0\}) = \emptyset \) has dimension \( -1 \). We write \( \nP^n(F) = \nP(F^{n+1}) \) for **projective \( n \)-space over \( F \)**. A projective space of dimension \( 1 \) is a **projective line**, and one of dimension \( 2 \) a **projective plane**.
+so that \( \nP(\{\elem{0}\}) = \emptyset \) has dimension \( -1 \). We write \( \nP^n(F) = \nP(F^{n+1}) \) for **projective \( n \)-space over \( F \)**. A projective space of dimension \( 1 \) is a **projective line**, and one of dimension \( 2 \) a **projective plane**.
 :::
 
-Two clauses need comment. The shift by one in the dimension is not a decoration: it is what makes a projective line behave like a line and a projective plane like a plane, as @thm-affine-chart is about to confirm. And the convention \( \dim\emptyset = -1 \) looks like a dodge, but it is forced by the same shift — the empty set is \( \nP(\{\0\}) \) and \( \dim\{\0\} = 0 \) — and it will do real work in @thm-projective-dimension-formula.
+Two clauses need comment. The shift by one in the dimension is not a decoration: it is what makes a projective line behave like a line and a projective plane like a plane, as @thm-affine-chart is about to confirm. And the convention \( \dim\emptyset = -1 \) looks like a dodge, but it is forced by the same shift — the empty set is \( \nP(\{\elem{0}\}) \) and \( \dim\{\elem{0}\} = 0 \) — and it will do real work in @thm-projective-dimension-formula.
 
 ::: {#prp-projective-points-are-lines}
 [Points Are Lines Through the Origin]
 
-Let \( V \) be a finite-dimensional vector space over \( F \). The map \( [\x] \mapsto \Span(\x) \) is a bijection from \( \nP(V) \) onto the set of \( 1 \)-dimensional subspaces of \( V \).
+Let \( V \) be a finite-dimensional vector space over \( F \). The map \( [\elem{x}] \mapsto \Span(\elem{x}) \) is a bijection from \( \nP(V) \) onto the set of \( 1 \)-dimensional subspaces of \( V \).
 :::
 
 ::: {.proof}
-*Well defined.* If \( [\x] = [\y] \) then \( \y = \lambda\x \) with \( \lambda \ne 0 \), so \( \Span(\y) = \Span(\x) \) because each of \( \x, \y \) is a scalar multiple of the other. Also \( \x \ne \0 \), so \( \Span(\x) \) has dimension \( 1 \).
+*Well defined.* If \( [\elem{x}] = [\elem{y}] \) then \( \elem{y} = \lambda\elem{x} \) with \( \lambda \ne 0 \), so \( \Span(\elem{y}) = \Span(\elem{x}) \) because each of \( \elem{x}, \elem{y} \) is a scalar multiple of the other. Also \( \elem{x} \ne \elem{0} \), so \( \Span(\elem{x}) \) has dimension \( 1 \).
 
-*Injective.* If \( \Span(\x) = \Span(\y) \) with \( \x, \y \ne \0 \), then \( \y = \lambda\x \) for some \( \lambda \in F \), and \( \lambda \ne 0 \) since \( \y \ne \0 \). Hence \( [\x] = [\y] \).
+*Injective.* If \( \Span(\elem{x}) = \Span(\elem{y}) \) with \( \elem{x}, \elem{y} \ne \elem{0} \), then \( \elem{y} = \lambda\elem{x} \) for some \( \lambda \in F \), and \( \lambda \ne 0 \) since \( \elem{y} \ne \elem{0} \). Hence \( [\elem{x}] = [\elem{y}] \).
 
-*Surjective.* A \( 1 \)-dimensional subspace has a basis \( (\x) \) with \( \x \ne \0 \), and then it is \( \Span(\x) \), the image of \( [\x] \). This proves the proposition.
+*Surjective.* A \( 1 \)-dimensional subspace has a basis \( (\elem{x}) \) with \( \elem{x} \ne \elem{0} \), and then it is \( \Span(\elem{x}) \), the image of \( [\elem{x}] \). This proves the proposition.
 :::
 
 So a point of \( \nP^2(F) \) is a line through the origin of \( F^3 \), and a "line" of the projective plane will turn out to be a plane through the origin of \( F^3 \). Every statement below can be read twice: once about \( \nP(V) \) and once about subspaces of \( V \).
@@ -58,9 +58,9 @@ So a point of \( \nP^2(F) \) is a line through the origin of \( F^3 \), and a "l
 ::: {#def-homogeneous-coordinates}
 [Homogeneous Coordinates]
 
-Let \( \x = (x_0, x_1, \dots, x_n) \in F^{n+1} \) be non-zero. The **homogeneous coordinates** of the point \( [\x] \in \nP^n(F) \) are written
+Let \( \cvec{x} = (x_0, x_1, \dots, x_n) \in F^{n+1} \) be non-zero. The **homogeneous coordinates** of the point \( [\cvec{x}] \in \nP^n(F) \) are written
 \[
-[\x] = [x_0 : x_1 : \dots : x_n] ,
+[\cvec{x}] = [x_0 : x_1 : \dots : x_n] ,
 \]
 the colons recording that only the ratios are determined: for every \( \lambda \ne 0 \),
 \[
@@ -69,19 +69,19 @@ the colons recording that only the ratios are determined: for every \( \lambda \
 and not all of \( x_0, \dots, x_n \) are zero.
 :::
 
-**Coordinates run from \( 0 \).** In \( F^{n+1} \) we index the entries and the standard basis from \( 0 \), writing \( \x = (x_0, x_1, \dots, x_n) \) and \( \e_0, \dots, \e_n \), and every projective section of this chapter does the same. Subscripts start at \( 1 \) everywhere else in the book; the exception pays for itself here, because it keeps the \( n \) of \( \nP^n(F) \) equal to the dimension while the coordinates number \( n+1 \).
+**Coordinates run from \( 0 \).** In \( F^{n+1} \) we index the entries and the standard basis from \( 0 \), writing \( \cvec{x} = (x_0, x_1, \dots, x_n) \) and \( \cvec{e}_0, \dots, \cvec{e}_n \), and every projective section of this chapter does the same. Subscripts start at \( 1 \) everywhere else in the book; the exception pays for itself here, because it keeps the \( n \) of \( \nP^n(F) \) equal to the dimension while the coordinates number \( n+1 \).
 
 **Examples.**
 
 - \( \nP^0(F) = \nP(F^1) \) has exactly one point, \( [1] \), since every non-zero scalar is a non-zero multiple of \( 1 \). Its dimension is \( 0 \), as a single point should have.
 - \( \nP^1(F) \) consists of the points \( [1 : a] \) for \( a \in F \), all distinct, together with the single point \( [0 : 1] \). Indeed if \( x_0 \ne 0 \) then \( [x_0 : x_1] = [1 : x_1/x_0] \), and if \( x_0 = 0 \) then \( x_1 \ne 0 \) and \( [0 : x_1] = [0:1] \).
 - \( \nP^1(\nF_2) = \{[1:0], [1:1], [0:1]\} \) has three points. The three lines through the origin of \( \nF_2^2 \) are \( \Span((1,0)) \), \( \Span((1,1)) \), \( \Span((0,1)) \), matching @prp-projective-points-are-lines.
-- The degenerate case \( \nP(\{\0\}) = \emptyset \). It is worth keeping, because intersections produce it.
+- The degenerate case \( \nP(\{\elem{0}\}) = \emptyset \). It is worth keeping, because intersections produce it.
 
-**Non-example by minimal change.** Over \( \nR \), replace the relation by \( \x \approx \y \) when \( \y = \lambda\x \) with \( \lambda > 0 \). This is still an equivalence relation, but the quotient is not \( \nP(V) \): every projective point \( [\x] \) splits into the two classes of \( \x \) and \( -\x \). The clause that fails is the one allowing **every** non-zero \( \lambda \), and what is lost is precisely the identification of a line with itself traversed backwards.
+**Non-example by minimal change.** Over \( \nR \), replace the relation by \( \elem{x} \approx \elem{y} \) when \( \elem{y} = \lambda\elem{x} \) with \( \lambda > 0 \). This is still an equivalence relation, but the quotient is not \( \nP(V) \): every projective point \( [\elem{x}] \) splits into the two classes of \( \elem{x} \) and \( -\elem{x} \). The clause that fails is the one allowing **every** non-zero \( \lambda \), and what is lost is precisely the identification of a line with itself traversed backwards.
 
 ::: {.warning}
-**A single homogeneous coordinate means nothing.** The expression "\( x_1 = 3 \)" is not a statement about a point of \( \nP^n(F) \), since \( [1:3:0] = [2:6:0] \) and the second coordinate changed. Only two kinds of statement survive scaling: a ratio such as \( x_1/x_0 \) where \( x_0 \ne 0 \), and the vanishing or non-vanishing of a **homogeneous** expression, such as \( x_1 = 0 \) or \( x_0x_2 - x_1^2 = 0 \). Whenever a formula below names a coordinate, check that it survives replacing \( \x \) by \( \lambda\x \).
+**A single homogeneous coordinate means nothing.** The expression "\( x_1 = 3 \)" is not a statement about a point of \( \nP^n(F) \), since \( [1:3:0] = [2:6:0] \) and the second coordinate changed. Only two kinds of statement survive scaling: a ratio such as \( x_1/x_0 \) where \( x_0 \ne 0 \), and the vanishing or non-vanishing of a **homogeneous** expression, such as \( x_1 = 0 \) or \( x_0x_2 - x_1^2 = 0 \). Whenever a formula below names a coordinate, check that it survives replacing \( \cvec{x} \) by \( \lambda\cvec{x} \).
 :::
 
 ## The affine chart, and where the missing points live
@@ -103,7 +103,7 @@ Then:
 ::: {.enumerate options="label=(\alph*)"}
 1. both conditions are independent of the representative, and \( \nP^n(F) = U_0 \sqcup H_{\infty} \), a disjoint union;
 2. the map \( \iota \colon F^n \to U_0 \), \( \iota(a_1, \dots, a_n) = [1 : a_1 : \dots : a_n] \), is a bijection, with inverse \( [x_0 : \dots : x_n] \mapsto (x_1/x_0, \dots, x_n/x_0) \);
-3. \( H_{\infty} = \nP(W) \) with \( W = \{\x \in F^{n+1} : x_0 = 0\} \), so \( H_{\infty} \) has dimension \( n-1 \), and \( [0 : x_1 : \dots : x_n] \mapsto [x_1 : \dots : x_n] \) is a bijection \( H_{\infty} \to \nP^{n-1}(F) \).
+3. \( H_{\infty} = \nP(W) \) with \( W = \{\elem{x} \in F^{n+1} : x_0 = 0\} \), so \( H_{\infty} \) has dimension \( n-1 \), and \( [0 : x_1 : \dots : x_n] \mapsto [x_1 : \dots : x_n] \) is a bijection \( H_{\infty} \to \nP^{n-1}(F) \).
 :::
 
 \( U_0 \) is the **standard affine chart** and \( H_{\infty} \) the **hyperplane at infinity**.
@@ -114,15 +114,15 @@ Scaling multiplies \( x_0 \) by a non-zero number, so it cannot create or destro
 :::
 
 ::: {.proof}
-(a) If \( \y = \lambda\x \) with \( \lambda \ne 0 \) then \( y_0 = \lambda x_0 \), and a product of two elements of a field is zero only if one of them is, so \( y_0 = 0 \) exactly when \( x_0 = 0 \). Hence both defining conditions depend only on the point. Every point satisfies exactly one of them, so the union is disjoint and exhausts \( \nP^n(F) \).
+(a) If \( \cvec{y} = \lambda\cvec{x} \) with \( \lambda \ne 0 \) then \( y_0 = \lambda x_0 \), and a product of two elements of a field is zero only if one of them is, so \( y_0 = 0 \) exactly when \( x_0 = 0 \). Hence both defining conditions depend only on the point. Every point satisfies exactly one of them, so the union is disjoint and exhausts \( \nP^n(F) \).
 
-(b) *Well defined:* \( (1, a_1, \dots, a_n) \ne \0 \), and its zeroth entry is \( 1 \ne 0 \), so \( \iota(\a) \in U_0 \).
+(b) *Well defined:* \( (1, a_1, \dots, a_n) \ne \cvec{0} \), and its zeroth entry is \( 1 \ne 0 \), so \( \iota(\cvec{a}) \in U_0 \).
 
-*Injective:* if \( [1 : \a] = [1 : \a'] \) then \( (1, \a') = \lambda(1, \a) \) for some \( \lambda \ne 0 \); comparing zeroth entries gives \( \lambda = 1 \), hence \( \a' = \a \).
+*Injective:* if \( [1 : \cvec{a}] = [1 : \cvec{a}'] \) then \( (1, \cvec{a}') = \lambda(1, \cvec{a}) \) for some \( \lambda \ne 0 \); comparing zeroth entries gives \( \lambda = 1 \), hence \( \cvec{a}' = \cvec{a} \).
 
-*Surjective:* let \( [\x] \in U_0 \), so \( x_0 \ne 0 \) and \( x_0^{-1} \) exists. Then \( x_0^{-1}\x = (1, x_1/x_0, \dots, x_n/x_0) \), so \( [\x] = \iota(x_1/x_0, \dots, x_n/x_0) \). The displayed formula for the inverse is exactly this computation, and it is independent of the representative because replacing \( \x \) by \( \lambda\x \) multiplies numerator and denominator of each ratio by \( \lambda \).
+*Surjective:* let \( [\cvec{x}] \in U_0 \), so \( x_0 \ne 0 \) and \( x_0^{-1} \) exists. Then \( x_0^{-1}\cvec{x} = (1, x_1/x_0, \dots, x_n/x_0) \), so \( [\cvec{x}] = \iota(x_1/x_0, \dots, x_n/x_0) \). The displayed formula for the inverse is exactly this computation, and it is independent of the representative because replacing \( \cvec{x} \) by \( \lambda\cvec{x} \) multiplies numerator and denominator of each ratio by \( \lambda \).
 
-(c) \( W \) is a subspace of \( F^{n+1} \), being the kernel of the linear functional \( \x \mapsto x_0 \), and \( \dim W = n \) by the Rank-Nullity Theorem (@thm-rank-nullity), the functional being non-zero and hence surjective onto \( F \) (@prp-nonzero-functional-surjective). A non-zero \( \x \) has \( x_0 = 0 \) exactly when \( \x \in W \setminus \{\0\} \), so \( H_{\infty} = \nP(W) \) and \( \dim H_{\infty} = n - 1 \) by @def-projective-space. The stated map is well defined, because deleting the zeroth coordinate turns \( \lambda\x \) into \( \lambda \) times the deletion and cannot produce \( \0 \) from a non-zero \( \x \) with \( x_0 = 0 \); it is injective and surjective because inserting a zeroth coordinate \( 0 \) inverts it. This proves the theorem.
+(c) \( W \) is a subspace of \( F^{n+1} \), being the kernel of the linear functional \( \cvec{x} \mapsto x_0 \), and \( \dim W = n \) by the Rank-Nullity Theorem (@thm-rank-nullity), the functional being non-zero and hence surjective onto \( F \) (@prp-nonzero-functional-surjective). A non-zero \( \cvec{x} \) has \( x_0 = 0 \) exactly when \( \cvec{x} \in W \setminus \{\cvec{0}\} \), so \( H_{\infty} = \nP(W) \) and \( \dim H_{\infty} = n - 1 \) by @def-projective-space. The stated map is well defined, because deleting the zeroth coordinate turns \( \lambda\cvec{x} \) into \( \lambda \) times the deletion and cannot produce \( \cvec{0} \) from a non-zero \( \cvec{x} \) with \( x_0 = 0 \); it is injective and surjective because inserting a zeroth coordinate \( 0 \) inverts it. This proves the theorem.
 :::
 
 For \( n = 2 \) the statement reads: **the projective plane is the affine plane together with a projective line.** Writing it out, every point of \( \nP^2(F) \) is exactly one of
@@ -151,9 +151,9 @@ the first family being the affine plane through \( \iota \), and the last two be
     \draw[thick] (0,-1.9) -- (2.1,0.9); \fill (2.1,0.9) circle (1.6pt);
     \draw[thick, dashed] (2.1,0.9) -- (2.6,1.57);
     \fill (0,-1.9) circle (2pt);
-    \node[lab, left] at (-0.12,-1.72) {$\0$};
+    \node[lab, left] at (-0.12,-1.72) {$\cvec{0}$};
     \node[lab, align=center] at (0.6,-4.2)
-      {each line through $\0$ is one point of $\nP^2(F)$:\\ those meeting the plane $x_0=1$ give the affine chart,\\ those lying inside the plane $x_0 = 0$ give the line at infinity};
+      {each line through $\cvec{0}$ is one point of $\nP^2(F)$:\\ those meeting the plane $x_0=1$ give the affine chart,\\ those lying inside the plane $x_0 = 0$ give the line at infinity};
 \end{tikzpicture}
 \end{center}
 
@@ -209,7 +209,7 @@ A vertical line \( y_1 = c \) has \( (a_1, a_2) = (1, 0) \), so by @prp-completi
 
 Let \( V \) be a finite-dimensional vector space over \( F \). A **projective subspace** of \( \nP(V) \) is a subset of the form
 \[
-\nP(U) = \{[\x] : \x \in U \setminus \{\0\}\}
+\nP(U) = \{[\elem{x}] : \elem{x} \in U \setminus \{\elem{0}\}\}
 \]
 for a subspace \( U \) of \( V \). Its **dimension** is \( \dim U - 1 \). A projective subspace of dimension \( 0 \) is a **point**, of dimension \( 1 \) a **line**, of dimension \( 2 \) a **plane**, and of dimension \( \dim\nP(V) - 1 \) a **hyperplane**.
 :::
@@ -225,7 +225,7 @@ Let \( U \) and \( W \) be subspaces of \( V \). Then \( \nP(U) \subseteq \nP(W)
 ::: {.proof}
 \( (\impby) \) Immediate from the definition.
 
-\( (\imp) \) Suppose \( \nP(U) \subseteq \nP(W) \) and let \( \x \in U \). If \( \x = \0 \) then \( \x \in W \). Otherwise \( [\x] \in \nP(U) \subseteq \nP(W) \), so \( [\x] = [\w] \) for some \( \w \in W \setminus \{\0\} \), that is \( \x = \lambda\w \) with \( \lambda \ne 0 \); hence \( \x \in W \), \( W \) being a subspace. So \( U \subseteq W \).
+\( (\imp) \) Suppose \( \nP(U) \subseteq \nP(W) \) and let \( \elem{x} \in U \). If \( \elem{x} = \elem{0} \) then \( \elem{x} \in W \). Otherwise \( [\elem{x}] \in \nP(U) \subseteq \nP(W) \), so \( [\elem{x}] = [\elem{w}] \) for some \( \elem{w} \in W \setminus \{\elem{0}\} \), that is \( \elem{x} = \lambda\elem{w} \) with \( \lambda \ne 0 \); hence \( \elem{x} \in W \), \( W \) being a subspace. So \( U \subseteq W \).
 
 For the last claim, apply the equivalence in both directions and use that \( \subseteq \) is antisymmetric. This proves the lemma.
 :::
@@ -244,7 +244,7 @@ We write \( S \vee T = \nP(U + W) \) and call it the **join** of \( S \) and \( 
 :::
 
 ::: {.proof}
-(a) Let \( \x \ne \0 \). By @lem-projective-subspace-determines-subspace applied to \( \Span(\x) \), we have \( [\x] \in \nP(U) \) exactly when \( \x \in U \). Hence \( [\x] \in S \cap T \) exactly when \( \x \in U \) and \( \x \in W \), that is \( \x \in (U \cap W) \setminus \{\0\} \), which says \( [\x] \in \nP(U \cap W) \).
+(a) Let \( \elem{x} \ne \elem{0} \). By @lem-projective-subspace-determines-subspace applied to \( \Span(\elem{x}) \), we have \( [\elem{x}] \in \nP(U) \) exactly when \( \elem{x} \in U \). Hence \( [\elem{x}] \in S \cap T \) exactly when \( \elem{x} \in U \) and \( \elem{x} \in W \), that is \( \elem{x} \in (U \cap W) \setminus \{\elem{0}\} \), which says \( [\elem{x}] \in \nP(U \cap W) \).
 
 (b) \( U \subseteq U + W \) and \( W \subseteq U + W \), so \( \nP(U+W) \) contains \( S \cup T \) by @lem-projective-subspace-determines-subspace. Conversely, if \( \nP(Y) \supseteq S \cup T \) for a subspace \( Y \), then the same lemma gives \( U \subseteq Y \) and \( W \subseteq Y \), hence \( U + W \subseteq Y \) because \( U + W \) is the smallest subspace containing both (@thm-subspace-sum), and so \( \nP(U+W) \subseteq \nP(Y) \). This proves the proposition.
 :::
@@ -260,7 +260,7 @@ There is **no exceptional case**: the identity holds for all \( S \) and \( T \)
 :::
 
 ::: {.idea}
-There is nothing to invent. Write \( S \) and \( T \) as \( \nP(U) \) and \( \nP(W) \), apply Chapter 1's dimension formula to \( U \) and \( W \), and subtract \( 1 \) four times. The only thing that needs watching is the bookkeeping of those four \( -1 \)'s, and the reason the formula has no second case is that two of them cancel against the other two even when \( U \cap W = \{\0\} \) — which is precisely the situation the affine version could not handle.
+There is nothing to invent. Write \( S \) and \( T \) as \( \nP(U) \) and \( \nP(W) \), apply Chapter 1's dimension formula to \( U \) and \( W \), and subtract \( 1 \) four times. The only thing that needs watching is the bookkeeping of those four \( -1 \)'s, and the reason the formula has no second case is that two of them cancel against the other two even when \( U \cap W = \{\elem{0}\} \) — which is precisely the situation the affine version could not handle.
 :::
 
 ::: {.proof}
@@ -274,7 +274,7 @@ By @def-projective-subspace write \( S = \nP(U) \) and \( T = \nP(W) \); the sub
 &= \dim S + \dim T .
 \end{aligned}
 \]
-The middle step is @thm-dimension-formula-subspace-dim, which holds for **all** subspaces \( U, W \) with no hypothesis beyond finite dimension. In particular when \( U \cap W = \{\0\} \) the second term on the first line is \( 0 - 1 = -1 \), and the computation is unaffected. This proves the theorem.
+The middle step is @thm-dimension-formula-subspace-dim, which holds for **all** subspaces \( U, W \) with no hypothesis beyond finite dimension. In particular when \( U \cap W = \{\elem{0}\} \) the second term on the first line is \( 0 - 1 = -1 \), and the computation is unaffected. This proves the theorem.
 :::
 
 Compare the two formulas side by side. For flats \( A, B \) of an affine space, @thm-flat-intersection-and-join (c) gives
@@ -310,9 +310,9 @@ Let \( \nP(V) \) be a projective space of dimension at least \( 1 \). Any two di
 :::
 
 ::: {.proof}
-Let \( [\x] \ne [\y] \). Then \( \x \) and \( \y \) are linearly independent: a dependence relation with \( \x, \y \ne \0 \) would give \( \y = \lambda\x \) with \( \lambda \ne 0 \), hence \( [\x] = [\y] \). So \( U = \Span(\x, \y) \) has dimension \( 2 \) and \( \nP(U) \) is a line containing both points.
+Let \( [\elem{x}] \ne [\elem{y}] \). Then \( \elem{x} \) and \( \elem{y} \) are linearly independent: a dependence relation with \( \elem{x}, \elem{y} \ne \elem{0} \) would give \( \elem{y} = \lambda\elem{x} \) with \( \lambda \ne 0 \), hence \( [\elem{x}] = [\elem{y}] \). So \( U = \Span(\elem{x}, \elem{y}) \) has dimension \( 2 \) and \( \nP(U) \) is a line containing both points.
 
-If \( \nP(Y) \) is any line containing both, then \( \x, \y \in Y \) by @lem-projective-subspace-determines-subspace, so \( U \subseteq Y \); and \( \dim Y = 2 = \dim U \), so \( U = Y \) by @thm-dim-impl-eq. This proves the proposition.
+If \( \nP(Y) \) is any line containing both, then \( \elem{x}, \elem{y} \in Y \) by @lem-projective-subspace-determines-subspace, so \( U \subseteq Y \); and \( \dim Y = 2 = \dim U \), so \( U = Y \) by @thm-dim-impl-eq. This proves the proposition.
 :::
 
 The two statements just proved are each other's mirror images: "two distinct points lie on a unique line" and "two distinct lines meet in a unique point". Section 8 will show that this mirroring is not a coincidence.
@@ -342,9 +342,9 @@ Count the non-zero vectors and divide by the size of one equivalence class. Ever
 ::: {.proof}
 A vector of \( F^{n+1} \) is a list of \( n+1 \) entries, each chosen from \( F \) independently, so there are \( q^{n+1} \) of them and \( q^{n+1} - 1 \) non-zero ones.
 
-Fix \( \x \ne \0 \). Its equivalence class is \( \{\lambda\x : \lambda \in F, \lambda \ne 0\} \), and the map \( \lambda \mapsto \lambda\x \) is injective there: if \( \lambda\x = \mu\x \) then \( (\lambda - \mu)\x = \0 \), and \( \x \ne \0 \) forces \( \lambda = \mu \). So every class has exactly \( q - 1 \) elements.
+Fix \( \cvec{x} \ne \cvec{0} \). Its equivalence class is \( \{\lambda\cvec{x} : \lambda \in F, \lambda \ne 0\} \), and the map \( \lambda \mapsto \lambda\cvec{x} \) is injective there: if \( \lambda\cvec{x} = \mu\cvec{x} \) then \( (\lambda - \mu)\cvec{x} = \cvec{0} \), and \( \cvec{x} \ne \cvec{0} \) forces \( \lambda = \mu \). So every class has exactly \( q - 1 \) elements.
 
-The classes partition \( F^{n+1} \setminus \{\0\} \) (@thm-partition), so the number of classes is \( (q^{n+1}-1)/(q-1) \). That this equals \( 1 + q + \dots + q^n \) follows from
+The classes partition \( F^{n+1} \setminus \{\cvec{0}\} \) (@thm-partition), so the number of classes is \( (q^{n+1}-1)/(q-1) \). That this equals \( 1 + q + \dots + q^n \) follows from
 \[
 \begin{aligned}
 (q-1)(1 + q + \dots + q^n)
@@ -371,7 +371,7 @@ By @prp-projective-point-count there are \( 1 + 2 + 4 = 7 \) points. Since \( \n
 5 &= [1{:}0{:}1], & 6 &= [1{:}1{:}0], & 7 &= [1{:}1{:}1]. &&
 \end{aligned}
 \]
-A line is \( \nP(U) \) with \( \dim U = 2 \), and by @prp-projective-point-count it has \( (2^2-1)/(2-1) = 3 \) points. Since \( U = \{\0, \u, \w, \u + \w\} \) for any two distinct non-zero \( \u, \w \in U \), the lines are exactly the triples \( \{\u, \w, \u+\w\} \) of non-zero vectors. There are seven:
+A line is \( \nP(U) \) with \( \dim U = 2 \), and by @prp-projective-point-count it has \( (2^2-1)/(2-1) = 3 \) points. Since \( U = \{\cvec{0}, \cvec{u}, \cvec{w}, \cvec{u} + \cvec{w}\} \) for any two distinct non-zero \( \cvec{u}, \cvec{w} \in U \), the lines are exactly the triples \( \{\cvec{u}, \cvec{w}, \cvec{u}+\cvec{w}\} \) of non-zero vectors. There are seven:
 \[
 \begin{aligned}
 &\{1,2,3\}: x_0 = 0, &\quad &\{1,4,5\}: x_1 = 0, \\
@@ -430,7 +430,7 @@ In the picture the "midpoint" of two marked points really is their sum: \( 4 + 5
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. State @def-projective-space, and say why \( \0 \) is removed before taking the quotient.
+1. State @def-projective-space, and say why \( \elem{0} \) is removed before taking the quotient.
 2. What is \( \dim\nP(V) \) when \( \dim V = 5 \)? What is the dimension of a hyperplane of that projective space, and of what subspace of \( V \) is it the image?
 3. Decide whether \( [2 : 4 : 6] = [1 : 2 : 3] \) in \( \nP^2(\nQ) \), and whether \( [0 : 1] = [0 : 2] \) in \( \nP^1(\nF_3) \). Justify your answers.
 4. True or false: the condition \( x_1 + x_2 = 1 \) defines a subset of \( \nP^2(\nR) \). Justify your answer.
@@ -439,7 +439,7 @@ In the picture the "midpoint" of two marked points really is their sum: \( 4 + 5
 :::
 
 ::: {.solution}
-(a) \( \nP(V) = (V \setminus\{\0\})/{\sim} \) with \( \x \sim \y \) when \( \y = \lambda\x \) for some non-zero \( \lambda \), and \( \dim\nP(V) = \dim V - 1 \). The vector \( \0 \) is removed because its class is \( \{\0\} \) alone, so it would contribute one point whose span \( \Span(\0) = \{\0\} \) is the zero subspace and not a line, and @prp-projective-points-are-lines would fail.
+(a) \( \nP(V) = (V \setminus\{\elem{0}\})/{\sim} \) with \( \elem{x} \sim \elem{y} \) when \( \elem{y} = \lambda\elem{x} \) for some non-zero \( \lambda \), and \( \dim\nP(V) = \dim V - 1 \). The vector \( \elem{0} \) is removed because its class is \( \{\elem{0}\} \) alone, so it would contribute one point whose span \( \Span(\elem{0}) = \{\elem{0}\} \) is the zero subspace and not a line, and @prp-projective-points-are-lines would fail.
 
 (b) \( \dim\nP(V) = 4 \). A hyperplane has dimension \( 3 \) and is \( \nP(U) \) for a subspace \( U \) of \( V \) with \( \dim U = 4 \).
 
@@ -487,11 +487,11 @@ In \( \nP^4(F) \), let \( S \) be a plane and \( T \) a plane.
 ::: {.solution}
 Throughout, \( S = \nP(U) \) and \( T = \nP(W) \) with \( \dim U = \dim W = 3 \) inside a space of dimension \( 5 \) (for \( \nP^4 \)).
 
-(a) By @thm-projective-dimension-formula, \( \dim(S \cap T) = 4 - \dim(S \vee T) \). Now \( S \vee T \) contains \( S \), so \( \dim(S \vee T) \ge 2 \), and it is contained in \( \nP^4 \), so \( \dim(S\vee T) \le 4 \). Hence \( \dim(S \cap T) \in \{0, 1, 2\} \), and all three occur: \( 2 \) when \( S = T \); \( 1 \) when \( U \cap W \) has dimension \( 2 \), for instance \( U = \Span(\e_1,\e_2,\e_3) \), \( W = \Span(\e_1,\e_2,\e_4) \); and \( 0 \) for \( U = \Span(\e_1,\e_2,\e_3) \), \( W = \Span(\e_3,\e_4,\e_5) \).
+(a) By @thm-projective-dimension-formula, \( \dim(S \cap T) = 4 - \dim(S \vee T) \). Now \( S \vee T \) contains \( S \), so \( \dim(S \vee T) \ge 2 \), and it is contained in \( \nP^4 \), so \( \dim(S\vee T) \le 4 \). Hence \( \dim(S \cap T) \in \{0, 1, 2\} \), and all three occur: \( 2 \) when \( S = T \); \( 1 \) when \( U \cap W \) has dimension \( 2 \), for instance \( U = \Span(\cvec{e}_1,\cvec{e}_2,\cvec{e}_3) \), \( W = \Span(\cvec{e}_1,\cvec{e}_2,\cvec{e}_4) \); and \( 0 \) for \( U = \Span(\cvec{e}_1,\cvec{e}_2,\cvec{e}_3) \), \( W = \Span(\cvec{e}_3,\cvec{e}_4,\cvec{e}_5) \).
 
 (b) The computation in (a) shows \( \dim(S \cap T) \ge 4 - 4 = 0 > -1 \), so \( S \cap T \ne \emptyset \).
 
-(c) In \( \nP^5(F) = \nP(F^6) \) take \( U = \Span(\e_1,\e_2,\e_3) \) and \( W = \Span(\e_4,\e_5,\e_6) \). Then \( U \cap W = \{\0\} \), so \( S \cap T = \nP(\{\0\}) = \emptyset \), and indeed @thm-projective-dimension-formula gives \( \dim(S \vee T) + (-1) = 2 + 2 \), that is \( \dim(S\vee T) = 5 \), the whole space.
+(c) In \( \nP^5(F) = \nP(F^6) \) take \( U = \Span(\cvec{e}_1,\cvec{e}_2,\cvec{e}_3) \) and \( W = \Span(\cvec{e}_4,\cvec{e}_5,\cvec{e}_6) \). Then \( U \cap W = \{\cvec{0}\} \), so \( S \cap T = \nP(\{\cvec{0}\}) = \emptyset \), and indeed @thm-projective-dimension-formula gives \( \dim(S \vee T) + (-1) = 2 + 2 \), that is \( \dim(S\vee T) = 5 \), the whole space.
 :::
 
 ::: {#exr-projective-space-b3}
@@ -509,7 +509,7 @@ Let \( F = \nF_3 \).
 ::: {.solution}
 (a) By @prp-projective-point-count, \( \lvert\nP^2(\nF_3)\rvert = 1 + 3 + 9 = 13 \). A line is \( \nP(U) \) with \( \dim U = 2 \), equivalently the kernel of a non-zero functional on \( \nF_3^3 \), and two non-zero functionals have the same kernel exactly when they are proportional (@cor-same-null-space-iff-same-row-space applied to the \( 1 \times 3 \) matrices, or directly: a kernel of dimension \( 2 \) determines the functional up to scale). So the lines correspond to the points of \( \nP((\nF_3^3)^{*}) \), of which there are again \( 13 \).
 
-(b) Each line has \( (3^2-1)/(3-1) = 4 \) points. For the lines through a fixed point \( [\x] \): they are the \( \nP(U) \) with \( \Span(\x) \subseteq U \) and \( \dim U = 2 \), and every such \( U \) is \( \Span(\x, \y) \) for one of the \( 3^3 - 3 = 24 \) vectors \( \y \notin \Span(\x) \), while two choices \( \y, \y' \) give the same \( U \) exactly when \( \y' \in U \setminus \Span(\x) \), a set of \( 3^2 - 3 = 6 \) vectors. So each point lies on \( 24/6 = 4 \) lines. (Consistently, the incident pairs number \( 13\cdot4 = 52 \) counted by lines and \( 13\cdot4 = 52 \) counted by points.)
+(b) Each line has \( (3^2-1)/(3-1) = 4 \) points. For the lines through a fixed point \( [\cvec{x}] \): they are the \( \nP(U) \) with \( \Span(\cvec{x}) \subseteq U \) and \( \dim U = 2 \), and every such \( U \) is \( \Span(\cvec{x}, \cvec{y}) \) for one of the \( 3^3 - 3 = 24 \) vectors \( \cvec{y} \notin \Span(\cvec{x}) \), while two choices \( \cvec{y}, \cvec{y}' \) give the same \( U \) exactly when \( \cvec{y}' \in U \setminus \Span(\cvec{x}) \), a set of \( 3^2 - 3 = 6 \) vectors. So each point lies on \( 24/6 = 4 \) lines. (Consistently, the incident pairs number \( 13\cdot4 = 52 \) counted by lines and \( 13\cdot4 = 52 \) counted by points.)
 
 (c) The points with \( x_0 = 0 \) are \( [0:x_1:x_2] \) with \( (x_1,x_2) \ne (0,0) \), that is the points of \( \nP^1(\nF_3) \): \( [0:1:0] \), \( [0:1:1] \), \( [0:1:2] \) and \( [0:0:1] \). Four points, as (b) requires.
 :::
@@ -519,7 +519,7 @@ Let \( F = \nF_3 \).
 ::: {#exr-projective-space-c1}
 [C1: Other charts]
 
-Work in \( \nP^n(F) \) and fix \( j \in \{0, 1, \dots, n\} \). Let \( U_j = \{[\x] : x_j \ne 0\} \).
+Work in \( \nP^n(F) \) and fix \( j \in \{0, 1, \dots, n\} \). Let \( U_j = \{[\cvec{x}] : x_j \ne 0\} \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( U_j \) is well defined and in bijection with \( F^n \).
@@ -533,9 +533,9 @@ Work in \( \nP^n(F) \) and fix \( j \in \{0, 1, \dots, n\} \). Let \( U_j = \{[\
 \[
 (a_1, \dots, a_n) \mapsto [a_1 : \dots : a_j : 1 : a_{j+1} : \dots : a_n] ,
 \]
-with the \( 1 \) in position \( j \); it is injective because comparing the \( j \)-th entries of two proportional representatives forces the scalar to be \( 1 \), and surjective because \( [\x] = [x_j^{-1}\x] \) when \( x_j \ne 0 \).
+with the \( 1 \) in position \( j \); it is injective because comparing the \( j \)-th entries of two proportional representatives forces the scalar to be \( 1 \), and surjective because \( [\cvec{x}] = [x_j^{-1}\cvec{x}] \) when \( x_j \ne 0 \).
 
-(b) A point is \( [\x] \) with \( \x \ne \0 \), so some coordinate \( x_j \) is non-zero, and then \( [\x] \in U_j \).
+(b) A point is \( [\cvec{x}] \) with \( \cvec{x} \ne \cvec{0} \), so some coordinate \( x_j \) is non-zero, and then \( [\cvec{x}] \in U_j \).
 
 (c) \( \nP^1(\nR) = \{[1:a] : a \in \nR\} \cup \{[0:1]\} \). The chart \( U_0 \) omits exactly \( [0:1] \), and the chart \( U_1 = \{[b:1] : b \in \nR\} \cup \{[1:0]\} \) omits exactly \( [1:0] \). Both omitted points are perfectly ordinary points of \( \nP^1(\nR) \); each is at infinity for one chart and in the affine part of the other. So "at infinity" describes a relation between a point and a chosen chart, not the point itself.
 :::
@@ -555,7 +555,7 @@ Let \( F \) be a finite field with \( q \) elements.
 ::: {.solution}
 (a) A line of \( \nP^2(F) \) is \( \nP(U) \) with \( \dim U = 2 \), and by @lem-subspace-cut-out-by-annihilator such a \( U \) is the kernel of a non-zero functional \( \varphi \) on \( F^3 \), since \( \dim U^{0} = 3 - 2 = 1 \) (@thm-dimension-annihilator) and \( U \) is the common kernel of its annihilator. Two non-zero functionals have the same kernel exactly when they are proportional: if \( \ker\varphi = \ker\psi = U \), then \( \varphi \) and \( \psi \) both lie in the \( 1 \)-dimensional space \( U^{0} \), so one is a scalar multiple of the other, and the scalar is non-zero. So lines correspond to points of \( \nP((F^3)^{*}) \), and \( (F^3)^{*} \) has dimension \( 3 \) (@cor-dimension-dual-space); by @prp-projective-point-count there are \( q^2+q+1 \) of them.
 
-(b) Count incident pairs (point, line through it) in two ways. Each line has \( q+1 \) points by @prp-projective-point-count, so the count is \( (q^2+q+1)(q+1) \). By symmetry among the \( q^2+q+1 \) points — or simply dividing — each point lies on \( (q^2+q+1)(q+1)/(q^2+q+1) = q+1 \) lines, provided every point lies on the same number. That last point needs an argument. The lines through a fixed \( [\x] \) are the \( \nP(U) \) with \( \Span(\x) \subseteq U \) and \( \dim U = 2 \), and every such \( U \) is \( \Span(\x, \y) \) for some \( \y \notin \Span(\x) \), of which there are \( q^3 - q \). Two choices \( \y, \y' \) give the same \( U \) exactly when \( \y' \in U \setminus \Span(\x) \), a set of \( q^2 - q \) vectors. So the number of such \( U \) is \( (q^3-q)/(q^2-q) = q+1 \), independently of \( [\x] \).
+(b) Count incident pairs (point, line through it) in two ways. Each line has \( q+1 \) points by @prp-projective-point-count, so the count is \( (q^2+q+1)(q+1) \). By symmetry among the \( q^2+q+1 \) points — or simply dividing — each point lies on \( (q^2+q+1)(q+1)/(q^2+q+1) = q+1 \) lines, provided every point lies on the same number. That last point needs an argument. The lines through a fixed \( [\cvec{x}] \) are the \( \nP(U) \) with \( \Span(\cvec{x}) \subseteq U \) and \( \dim U = 2 \), and every such \( U \) is \( \Span(\cvec{x}, \cvec{y}) \) for some \( \cvec{y} \notin \Span(\cvec{x}) \), of which there are \( q^3 - q \). Two choices \( \cvec{y}, \cvec{y}' \) give the same \( U \) exactly when \( \cvec{y}' \in U \setminus \Span(\cvec{x}) \), a set of \( q^2 - q \) vectors. So the number of such \( U \) is \( (q^3-q)/(q^2-q) = q+1 \), independently of \( [\cvec{x}] \).
 
 (c) A hyperplane is \( \nP(U) \) with \( \dim U = n \), so it has \( (q^n-1)/(q-1) = 1 + q + \dots + q^{n-1} \) points. Subtracting from \( 1 + q + \dots + q^n \) leaves \( q^n \) points outside, in agreement with @thm-affine-chart, whose chart \( U_0 \) is exactly the complement of a hyperplane and is in bijection with \( F^n \).
 :::
@@ -573,9 +573,9 @@ Let \( A \) and \( B \) be flats of \( \nA^3(F) \).
 :::
 
 ::: {.solution}
-(a) Take \( A = \{(t, 0, 0) : t \in F\} \) and \( B = \{(0, s, 1) : s \in F\} \). A common point would need third coordinate \( 0 \) and \( 1 \), so \( A \cap B = \emptyset \). Their direction spaces are \( \Span(\e_1) \) and \( \Span(\e_2) \), which are different, so they are not parallel and \( \vec A \cap \vec B = \{\0\} \). The second case of @thm-flat-intersection-and-join (c) gives \( \dim(A \vee B) = 1 + 1 - 0 + 1 = 3 \), the whole of \( \nA^3(F) \).
+(a) Take \( A = \{(t, 0, 0) : t \in F\} \) and \( B = \{(0, s, 1) : s \in F\} \). A common point would need third coordinate \( 0 \) and \( 1 \), so \( A \cap B = \emptyset \). Their direction spaces are \( \Span(\cvec{e}_1) \) and \( \Span(\cvec{e}_2) \), which are different, so they are not parallel and \( \vec A \cap \vec B = \{\cvec{0}\} \). The second case of @thm-flat-intersection-and-join (c) gives \( \dim(A \vee B) = 1 + 1 - 0 + 1 = 3 \), the whole of \( \nA^3(F) \).
 
-(b) Under \( \iota \) of @thm-affine-chart, \( A \) becomes \( \{[1:t:0:0]\} \), whose points together with \( [0:1:0:0] \) form \( \nP(U) \) with \( U = \Span\bigl((1,0,0,0), (0,1,0,0)\bigr) \); and \( B \) becomes \( \{[1:0:s:1]\} \), giving \( \nP(W) \) with \( W = \Span\bigl((1,0,0,1), (0,0,1,0)\bigr) \). Now \( U \cap W = \{\0\} \): a vector of \( U \) has third and fourth entries \( 0 \), while a vector \( a(1,0,0,1) + b(0,0,1,0) \) of \( W \) has third entry \( b \) and fourth entry \( a \), so both \( a \) and \( b \) vanish. Hence \( S \cap T = \emptyset \) of dimension \( -1 \), and \( U + W \) has dimension \( 2 + 2 - 0 = 4 \), so \( \dim(S \vee T) = 3 \). Then \( 3 + (-1) = 1 + 1 \), as @eq-projective-dimension requires. The two projective lines still do not meet, which is correct: @cor-two-lines-meet is about a projective **plane**, and these lines do not lie in one.
+(b) Under \( \iota \) of @thm-affine-chart, \( A \) becomes \( \{[1:t:0:0]\} \), whose points together with \( [0:1:0:0] \) form \( \nP(U) \) with \( U = \Span\bigl((1,0,0,0), (0,1,0,0)\bigr) \); and \( B \) becomes \( \{[1:0:s:1]\} \), giving \( \nP(W) \) with \( W = \Span\bigl((1,0,0,1), (0,0,1,0)\bigr) \). Now \( U \cap W = \{\cvec{0}\} \): a vector of \( U \) has third and fourth entries \( 0 \), while a vector \( a(1,0,0,1) + b(0,0,1,0) \) of \( W \) has third entry \( b \) and fourth entry \( a \), so both \( a \) and \( b \) vanish. Hence \( S \cap T = \emptyset \) of dimension \( -1 \), and \( U + W \) has dimension \( 2 + 2 - 0 = 4 \), so \( \dim(S \vee T) = 3 \). Then \( 3 + (-1) = 1 + 1 \), as @eq-projective-dimension requires. The two projective lines still do not meet, which is correct: @cor-two-lines-meet is about a projective **plane**, and these lines do not lie in one.
 
-(c) Because by @prp-join-and-meet both the meet and the join of projective subspaces are again projective subspaces, coming from \( U \cap W \) and \( U + W \), and the vector-space formula @thm-dimension-formula-subspace-dim holds for those with no hypothesis whatever, the empty intersection being simply the case \( U \cap W = \{\0\} \).
+(c) Because by @prp-join-and-meet both the meet and the join of projective subspaces are again projective subspaces, coming from \( U \cap W \) and \( U + W \), and the vector-space formula @thm-dimension-formula-subspace-dim holds for those with no hypothesis whatever, the empty intersection being simply the case \( U \cap W = \{\elem{0}\} \).
 :::
