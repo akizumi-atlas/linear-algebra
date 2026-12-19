@@ -31,9 +31,9 @@ Replace each matrix by its Hermitian dilation \( \cH(\cdot) \), whose eigenvalue
 :::
 
 ::: {.proof}
-For \( \M \in M_{m \times n}(\nC) \), \( \cH(\M) = \begin{psmallmatrix} \0 & \M \\ \M^{*} & \0 \end{psmallmatrix} \) is Hermitian (@prp-hermitian-dilation). Since conjugate transposition is additive,
+For \( \M \in M_{m \times n}(\nC) \), \( \cH(\M) = \begin{psmallmatrix} \O & \M \\ \M^{*} & \O \end{psmallmatrix} \) is Hermitian (@prp-hermitian-dilation). Since conjugate transposition is additive,
 \[
-\cH(\A) - \cH(\B) = \begin{pmatrix} \0 & \A - \B \\ (\A - \B)^{*} & \0 \end{pmatrix} = \cH(\A - \B) ,
+\cH(\A) - \cH(\B) = \begin{pmatrix} \O & \A - \B \\ (\A - \B)^{*} & \O \end{pmatrix} = \cH(\A - \B) ,
 \]
 and since the entries of \( \cH(\M) \) are those of \( \M \), those of \( \M^{*} \) and zeros,
 \[
@@ -107,7 +107,7 @@ Both matrices have singular values \( (3, 1) \) in decreasing order, so the left
 :::
 
 ::: {.warning}
-**Stable singular values do not mean stable singular vectors.** Take \( 0 < \eta < 1 \), \( \A = \diag(1 + \eta, 1 - \eta) \) and \( \B = \begin{psmallmatrix} 1 & \eta \\ \eta & 1 \end{psmallmatrix} \), the pair of @exm-davis-kahan-small-gap. Both are positive definite with eigenvalues \( 1 \pm \eta \), so both have singular values \( 1 \pm \eta \), and the left side of Mirsky's inequality is \( 0 \). But the right singular vector for \( \sigma_1 \) is \( \e_1 \) for \( \A \) and \( \tfrac{1}{\sqrt2}(1, 1) \) for \( \B \), a \( 45^\circ \) turn, while \( \norm{\A - \B}_F = 2\eta \) is as small as we like. As with eigenvectors, singular vectors are controlled by gaps. Applying Section 9 to the dilations \( \cH(\A) \) and \( \cH(\B) \), whose eigenvectors are built from the singular vectors, is one way to bound them.
+**Stable singular values do not mean stable singular vectors.** Take \( 0 < \eta < 1 \), \( \A = \diag(1 + \eta, 1 - \eta) \) and \( \B = \begin{psmallmatrix} 1 & \eta \\ \eta & 1 \end{psmallmatrix} \), the pair of @exm-davis-kahan-small-gap. Both are positive definite with eigenvalues \( 1 \pm \eta \), so both have singular values \( 1 \pm \eta \), and the left side of Mirsky's inequality is \( 0 \). But the right singular vector for \( \sigma_1 \) is \( \cvec{e}_1 \) for \( \A \) and \( \tfrac{1}{\sqrt2}(1, 1) \) for \( \B \), a \( 45^\circ \) turn, while \( \norm{\A - \B}_F = 2\eta \) is as small as we like. As with eigenvectors, singular vectors are controlled by gaps. Applying Section 9 to the dilations \( \cH(\A) \) and \( \cH(\B) \), whose eigenvectors are built from the singular vectors, is one way to bound them.
 :::
 
 ## The square root is Lipschitz away from zero
@@ -151,7 +151,7 @@ The proof used only \( \alpha + \beta > 0 \), so the conclusion holds as soon as
 :::
 
 ::: {.warning}
-**The square root is not Lipschitz on all positive semidefinite matrices.** Take \( \P = \varepsilon\I_n \) with \( 0 < \varepsilon < 1 \) and \( \Q = \0 \). Then \( \norm{\P - \Q}_2 = \varepsilon \), while \( \P^{1/2} - \Q^{1/2} = \sqrt{\varepsilon}\,\I_n \) has spectral norm \( \sqrt{\varepsilon} \), which is larger by the factor \( 1/\sqrt{\varepsilon} \). That factor is unbounded as \( \varepsilon \to 0^{+} \), so no inequality \( \norm{\P^{1/2} - \Q^{1/2}}_2 \le C\norm{\P - \Q}_2 \) can hold for all \( \P, \Q \succeq 0 \). The denominator of the theorem is what records this. By the remark the theorem still applies, with denominator \( \sqrt{\varepsilon} + 0 \), and the bound \( \varepsilon/\sqrt{\varepsilon} = \sqrt{\varepsilon} \) is attained. @exr-singular-values-and-polar-c1 shows that the square root is nevertheless continuous everywhere, with a square-root modulus.
+**The square root is not Lipschitz on all positive semidefinite matrices.** Take \( \P = \varepsilon\I_n \) with \( 0 < \varepsilon < 1 \) and \( \Q = \O \). Then \( \norm{\P - \Q}_2 = \varepsilon \), while \( \P^{1/2} - \Q^{1/2} = \sqrt{\varepsilon}\,\I_n \) has spectral norm \( \sqrt{\varepsilon} \), which is larger by the factor \( 1/\sqrt{\varepsilon} \). That factor is unbounded as \( \varepsilon \to 0^{+} \), so no inequality \( \norm{\P^{1/2} - \Q^{1/2}}_2 \le C\norm{\P - \Q}_2 \) can hold for all \( \P, \Q \succeq 0 \). The denominator of the theorem is what records this. By the remark the theorem still applies, with denominator \( \sqrt{\varepsilon} + 0 \), and the bound \( \varepsilon/\sqrt{\varepsilon} = \sqrt{\varepsilon} \) is attained. @exr-singular-values-and-polar-c1 shows that the square root is nevertheless continuous everywhere, with a square-root modulus.
 :::
 
 ## The positive polar factor
@@ -160,7 +160,7 @@ Recall @thm-polar-decomposition: every \( \A \in M_n(\nC) \) is a unitary matrix
 \[
 \A = \U\P, \qquad \U \text{ unitary}, \qquad \P = \lvert\A\rvert ,
 \]
-keeping the letter \( \W \) for another use below. For invertible \( \A \) the matrix \( \A^{*}\A \) is positive definite, since \( \x^{*}\A^{*}\A\x = \norm{\A\x}^2 > 0 \) for \( \x \ne \0 \). Its eigenvalues are the \( \sigma_i(\A)^2 \) (@def-singular-values), so
+keeping the letter \( \W \) for another use below. For invertible \( \A \) the matrix \( \A^{*}\A \) is positive definite, since \( \cvec{x}^{*}\A^{*}\A\cvec{x} = \norm{\A\cvec{x}}^2 > 0 \) for \( \cvec{x} \ne \cvec{0} \). Its eigenvalues are the \( \sigma_i(\A)^2 \) (@def-singular-values), so
 \[
 \lambda_n(\A^{*}\A) = \sigma_n(\A)^2 > 0,
 \qquad
@@ -407,7 +407,7 @@ Both hold, and each is within \( 3\% \) of the true value.
 Let \( \S, \T \in M_n(\nC) \) be positive semidefinite.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( \lambda \) be an eigenvalue of the Hermitian matrix \( \S - \T \), with unit eigenvector \( \x \). Prove that \( \S^2 - \T^2 = (\S - \T)^2 + (\S - \T)\T + \T(\S - \T) \), and that \( \x^{*}(\S^2 - \T^2)\x = \lambda^2 + 2\lambda\,\x^{*}\T\x \).
+1. Let \( \lambda \) be an eigenvalue of the Hermitian matrix \( \S - \T \), with unit eigenvector \( \cvec{x} \). Prove that \( \S^2 - \T^2 = (\S - \T)^2 + (\S - \T)\T + \T(\S - \T) \), and that \( \cvec{x}^{*}(\S^2 - \T^2)\cvec{x} = \lambda^2 + 2\lambda\,\cvec{x}^{*}\T\cvec{x} \).
 2. Deduce that if \( \lambda \ge 0 \) then \( \lambda^2 \le \norm{\S^2 - \T^2}_2 \).
 3. Prove that \( \norm{\P^{1/2} - \Q^{1/2}}_2 \le \norm{\P - \Q}_2^{1/2} \) for all positive semidefinite \( \P, \Q \in M_n(\nC) \), and show that the exponent \( \tfrac12 \) cannot be replaced by anything larger.
 :::
@@ -423,13 +423,13 @@ Let \( \S, \T \in M_n(\nC) \) be positive semidefinite.
 &\qquad = \S^2 - \S\T - \T\S + \T^2 + \S\T - \T^2 + \T\S - \T^2 = \S^2 - \T^2 .
 \end{aligned}
 \]
-Since \( (\S - \T)\x = \lambda\x \) with \( \lambda \) real (@thm-self-adjoint-real-eigenvalues) and \( \S - \T \) Hermitian, also \( \x^{*}(\S - \T) = \lambda\x^{*} \). Hence \( \x^{*}(\S - \T)^2\x = \lambda^2\x^{*}\x = \lambda^2 \), \( \x^{*}(\S - \T)\T\x = \lambda\,\x^{*}\T\x \) and \( \x^{*}\T(\S - \T)\x = \lambda\,\x^{*}\T\x \). Adding gives the claim.
+Since \( (\S - \T)\cvec{x} = \lambda\cvec{x} \) with \( \lambda \) real (@thm-self-adjoint-real-eigenvalues) and \( \S - \T \) Hermitian, also \( \cvec{x}^{*}(\S - \T) = \lambda\cvec{x}^{*} \). Hence \( \cvec{x}^{*}(\S - \T)^2\cvec{x} = \lambda^2\cvec{x}^{*}\cvec{x} = \lambda^2 \), \( \cvec{x}^{*}(\S - \T)\T\cvec{x} = \lambda\,\cvec{x}^{*}\T\cvec{x} \) and \( \cvec{x}^{*}\T(\S - \T)\cvec{x} = \lambda\,\cvec{x}^{*}\T\cvec{x} \). Adding gives the claim.
 
-(b) \( \x^{*}\T\x \ge 0 \) because \( \T \succeq 0 \), so if \( \lambda \ge 0 \), (a) gives \( \lambda^2 \le \x^{*}(\S^2 - \T^2)\x \). By @thm-cauchy-schwarz and @thm-operator-norm-properties (a), \( \x^{*}\M\x \le \norm{\M\x}\norm{\x} \le \norm{\M}_2 \) for any \( \M \) and unit \( \x \). So \( \lambda^2 \le \norm{\S^2 - \T^2}_2 \).
+(b) \( \cvec{x}^{*}\T\cvec{x} \ge 0 \) because \( \T \succeq 0 \), so if \( \lambda \ge 0 \), (a) gives \( \lambda^2 \le \cvec{x}^{*}(\S^2 - \T^2)\cvec{x} \). By @thm-cauchy-schwarz and @thm-operator-norm-properties (a), \( \cvec{x}^{*}\M\cvec{x} \le \norm{\M\cvec{x}}\norm{\cvec{x}} \le \norm{\M}_2 \) for any \( \M \) and unit \( \cvec{x} \). So \( \lambda^2 \le \norm{\S^2 - \T^2}_2 \).
 
 (c) Put \( \S = \P^{1/2} \) and \( \T = \Q^{1/2} \), so \( \S^2 - \T^2 = \P - \Q \). By @lem-hermitian-spectral-norm, \( \norm{\S - \T}_2 = \lvert\lambda\rvert \) for some eigenvalue \( \lambda \) of \( \S - \T \). If \( \lambda \ge 0 \), (b) gives \( \lambda^2 \le \norm{\P - \Q}_2 \). If \( \lambda < 0 \), then \( -\lambda > 0 \) is an eigenvalue of \( \T - \S \), and (b) applied to the pair \( (\T, \S) \) gives \( \lambda^2 \le \norm{\T^2 - \S^2}_2 = \norm{\P - \Q}_2 \). In both cases \( \norm{\P^{1/2} - \Q^{1/2}}_2 = \lvert\lambda\rvert \le \norm{\P - \Q}_2^{1/2} \).
 
-For the exponent, take \( \P = \varepsilon\I \) and \( \Q = \0 \) with \( 0 < \varepsilon < 1 \), as in the warning after @thm-sqrt-perturbation. Then \( \norm{\P^{1/2} - \Q^{1/2}}_2 = \varepsilon^{1/2} \) and \( \norm{\P - \Q}_2 = \varepsilon \). If \( \varepsilon^{1/2} \le C\varepsilon^{r} \) held for all small \( \varepsilon \) with some \( r > \tfrac12 \), then \( C \ge \varepsilon^{1/2 - r} \to \infty \) as \( \varepsilon \to 0^{+} \), which is impossible. So the square root, which is not Lipschitz near singular matrices, is still continuous on all positive semidefinite matrices, with modulus \( t \mapsto t^{1/2} \).
+For the exponent, take \( \P = \varepsilon\I \) and \( \Q = \O \) with \( 0 < \varepsilon < 1 \), as in the warning after @thm-sqrt-perturbation. Then \( \norm{\P^{1/2} - \Q^{1/2}}_2 = \varepsilon^{1/2} \) and \( \norm{\P - \Q}_2 = \varepsilon \). If \( \varepsilon^{1/2} \le C\varepsilon^{r} \) held for all small \( \varepsilon \) with some \( r > \tfrac12 \), then \( C \ge \varepsilon^{1/2 - r} \to \infty \) as \( \varepsilon \to 0^{+} \), which is impossible. So the square root, which is not Lipschitz near singular matrices, is still continuous on all positive semidefinite matrices, with modulus \( t \mapsto t^{1/2} \).
 :::
 
 :::: {#exr-singular-values-and-polar-c2}
@@ -494,5 +494,5 @@ For comparison, @cor-unitary-nearest says that \( \U \) is at least as close to 
 \[
 \norm{\U - \I}_F \le \norm{\U - \A}_F + \norm{\A - \I}_F \le 2\norm{\E}_F .
 \]
-So the soft argument already locates \( \U \) within \( 2\norm{\E}_F \) of \( \I \). Part (b) improves the constant to \( \tfrac43 \) when \( \norm{\E}_2 \le \tfrac12 \), and to \( 2/(2 - \norm{\E}_2) \), which tends to \( 1 \), as \( \E \to \0 \). It also gives the spectral-norm statement, about which @cor-unitary-nearest says nothing.
+So the soft argument already locates \( \U \) within \( 2\norm{\E}_F \) of \( \I \). Part (b) improves the constant to \( \tfrac43 \) when \( \norm{\E}_2 \le \tfrac12 \), and to \( 2/(2 - \norm{\E}_2) \), which tends to \( 1 \), as \( \E \to \O \). It also gives the spectral-norm statement, about which @cor-unitary-nearest says nothing.
 :::
